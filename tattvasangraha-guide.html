@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>図解 タットヴァ・サングラハ</title>
+<meta name="description" content="サディヨージョーティス『タットヴァ・サングラハ』とアゴーラシヴァ『小註』の内容を、図と表で解説する。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{
+  --bg:#f6f3ec; --card:#fffdf8; --ink:#23201b; --muted:#6c655a; --line:#ddd5c6; --band:#efe9dd;
+  --accent:#1f5f6b; --accent-soft:#dbe9ea; --gold:#9a6b12; --gold-soft:#f5e7c6;
+  --pure:#f3e6c4; --pure-ink:#6d4b07; --impure:#dfe8ea; --impure-ink:#1f4f59; --soul:#eadcef; --soul-ink:#5b3a6b;
+  --red:#a0412d; --red-soft:#f4dfd8; --green:#3d6b2f; --green-soft:#e1ecd9;
+  --f-jp:"Zen Kaku Gothic New",system-ui,sans-serif; --f-head:"Shippori Mincho B1",serif; --f-ia:"Gentium Book Plus",Georgia,serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#191714; --card:#22201c; --ink:#ece6da; --muted:#a69d8e; --line:#3d3830; --band:#2b2823;
+    --accent:#7fc0cb; --accent-soft:#203a3f; --gold:#e0b45c; --gold-soft:#3d321b;
+    --pure:#3d321b; --pure-ink:#f0d08a; --impure:#20363b; --impure-ink:#a9d6de; --soul:#35283b; --soul-ink:#dcc0ea;
+    --red:#e58f7b; --red-soft:#3f2620; --green:#a6cf93; --green-soft:#263321;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#191714; --card:#22201c; --ink:#ece6da; --muted:#a69d8e; --line:#3d3830; --band:#2b2823;
+  --accent:#7fc0cb; --accent-soft:#203a3f; --gold:#e0b45c; --gold-soft:#3d321b;
+  --pure:#3d321b; --pure-ink:#f0d08a; --impure:#20363b; --impure-ink:#a9d6de; --soul:#35283b; --soul-ink:#dcc0ea;
+  --red:#e58f7b; --red-soft:#3f2620; --green:#a6cf93; --green-soft:#263321;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-jp);font-size:16.5px;line-height:1.9;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+i,.ia{font-family:var(--f-ia)}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+nav.toc{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.toc ol{list-style:none;margin:0 auto;padding:8px 16px;display:flex;gap:6px;overflow-x:auto;max-width:1100px;scrollbar-width:thin}
+nav.toc a{display:block;white-space:nowrap;font-size:.8rem;padding:3px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);text-decoration:none;color:var(--ink)}
+nav.toc a b{color:var(--accent);margin-right:4px}
+nav.toc a.out{background:var(--accent);color:var(--card);border-color:var(--accent)}
+header.hero{padding:40px 16px 18px}
+.eyebrow{font-size:.78rem;letter-spacing:.16em;color:var(--gold);font-weight:700}
+h1{font-family:var(--f-head);font-size:clamp(1.9rem,6vw,2.8rem);line-height:1.25;margin:.25em 0 .2em}
+h1 small{display:block;font-family:var(--f-ia);font-weight:400;font-size:.5em;color:var(--muted);margin-top:.3em}
+.lead{font-size:1.02rem}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.btns a{font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--accent);text-decoration:none}
+.btns a.pri{background:var(--accent);color:var(--card)}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:18px 0 6px}
+.summary div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.92rem;line-height:1.7}
+.summary b{display:block;font-family:var(--f-head);font-size:1.05rem;color:var(--accent);margin-bottom:2px}
+section{padding:26px 0 8px;border-top:1px solid var(--line);margin-top:22px}
+h2{font-family:var(--f-head);font-size:1.55rem;line-height:1.35;margin:0 0 .5em;display:flex;gap:.5em;align-items:baseline}
+h2 .no{color:var(--accent);font-size:1.2em}
+h3{font-family:var(--f-head);font-size:1.15rem;margin:1.4em 0 .4em}
+.kk{font-family:var(--f-ia);font-style:italic;color:var(--muted);font-size:.85rem;font-weight:400}
+.read{font-size:.82rem;margin:.2em 0 .8em}
+.read a{text-decoration:none;border-bottom:1px dotted var(--accent)}
+figure{margin:16px 0 20px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 12px 10px}
+figure .sc{overflow-x:auto;-webkit-overflow-scrolling:touch}
+figure svg{display:block;width:100%;height:auto;margin:0 auto}
+figure svg.wide{min-width:560px}
+figcaption{font-size:.82rem;color:var(--muted);margin-top:8px;line-height:1.6}
+figcaption b{color:var(--ink)}
+svg text{font-family:var(--f-jp);fill:var(--ink)}
+svg .ia{font-family:var(--f-ia);font-style:italic}
+svg .mut{fill:var(--muted)}
+svg .acc{fill:var(--accent)}
+svg .gold{fill:var(--gold)}
+svg .ln{stroke:var(--muted);stroke-width:1.4;fill:none}
+svg .lnA{stroke:var(--accent);stroke-width:1.6;fill:none}
+svg .bx{fill:var(--card);stroke:var(--line);stroke-width:1.2}
+svg .bxP{fill:var(--pure);stroke:var(--gold);stroke-width:1}
+svg .bxI{fill:var(--impure);stroke:var(--accent);stroke-width:1}
+svg .bxS{fill:var(--soul);stroke:var(--soul-ink);stroke-width:1;stroke-dasharray:5 3}
+svg .tP{fill:var(--pure-ink)} svg .tI{fill:var(--impure-ink)} svg .tS{fill:var(--soul-ink)}
+.tbl{overflow-x:auto;margin:12px 0 18px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.9rem;line-height:1.6;background:var(--card)}
+th,td{border:1px solid var(--line);padding:6px 9px;vertical-align:top;text-align:left}
+th{background:var(--band);font-weight:700;white-space:nowrap}
+td.c,th.c{text-align:center}
+td.yes{color:var(--green);text-align:center;font-weight:700}
+td.no{color:var(--red);text-align:center}
+.tag{display:inline-block;font-size:.72rem;padding:0 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-left:4px;white-space:nowrap;font-weight:700;vertical-align:1px}
+.tag.g{background:var(--gold-soft);color:var(--gold)}
+.tag.r{background:var(--red-soft);color:var(--red)}
+.note{background:var(--band);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:10px 14px;margin:14px 0;font-size:.93rem}
+.note b:first-child{color:var(--gold)}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin:12px 0}
+.flow>div{flex:1 1 120px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.86rem;line-height:1.55;position:relative}
+.flow>div b{display:block;color:var(--accent);font-size:.95rem}
+.flow>span{align-self:center;color:var(--muted);font-weight:700}
+@media (max-width:560px){.flow{flex-direction:column}.flow>span{transform:rotate(90deg);align-self:center;line-height:1}}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:12px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.9rem;line-height:1.7}
+.card h4{margin:0 0 4px;font-size:1rem;color:var(--accent)}
+.card.op h4{color:var(--red)}
+.pyr{display:flex;flex-direction:column;align-items:center;gap:5px;margin:14px 0}
+.pyr>div{text-align:center;border-radius:8px;padding:6px 10px;font-size:.88rem;line-height:1.5;border:1px solid var(--line)}
+.pyr .l0{width:34%;background:var(--gold);color:var(--card);font-weight:700;border-color:var(--gold)}
+.pyr .l1{width:52%;background:var(--pure)}
+.pyr .l2{width:68%;background:var(--pure)}
+.pyr .l3{width:84%;background:var(--impure)}
+.pyr .l4{width:100%;background:var(--band)}
+.pyr small{display:block;color:var(--muted);font-size:.78rem}
+@media (max-width:560px){.pyr>div{width:100%!important}}
+dl.gl{display:grid;grid-template-columns:minmax(8.5em,auto) 1fr;gap:4px 14px;font-size:.9rem;line-height:1.65}
+dl.gl dt{font-weight:700}
+dl.gl dt i{display:block;font-weight:400;color:var(--muted);font-size:.85em}
+dl.gl dd{margin:0;border-bottom:1px dashed var(--line);padding-bottom:4px}
+@media (max-width:560px){dl.gl{grid-template-columns:1fr}dl.gl dd{padding-left:1em}}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:18px 16px 40px;font-size:.82rem;color:var(--muted);line-height:1.7}
+</style>
+</head>
+<body>
+<nav class="toc" aria-label="目次">
+  <ol>
+    <li><a href="#about"><b>1</b>どんな本か</a></li>
+    <li><a href="#frame"><b>2</b>主・家畜・索縄</a></li>
+    <li><a href="#tower"><b>3</b>原理の塔</a></li>
+    <li><a href="#proof"><b>4</b>論証の型</a></li>
+    <li><a href="#matter"><b>5</b>元素と器官</a></li>
+    <li><a href="#cog"><b>6</b>認識のしくみ</a></li>
+    <li><a href="#deriv"><b>7</b>派生の系譜</a></li>
+    <li><a href="#samkhya"><b>8</b>サーンキヤとの違い</a></li>
+    <li><a href="#soul"><b>9</b>個我と覆い</a></li>
+    <li><a href="#maya"><b>10</b>マーヤーと微細身</a></li>
+    <li><a href="#pasu"><b>11</b>家畜の三分類</a></li>
+    <li><a href="#pure"><b>12</b>清浄道の住人</a></li>
+    <li><a href="#diksa"><b>13</b>ディークシャー</a></li>
+    <li><a href="#mantra"><b>14</b>マントラと言葉</a></li>
+    <li><a href="#siva"><b>15</b>シヴァと解脱</a></li>
+    <li><a href="#agama"><b>16</b>聖典の権威</a></li>
+    <li><a href="#rivals"><b>17</b>論敵一覧</a></li>
+    <li><a href="#gloss"><b>18</b>用語集</a></li>
+    <li><a href="tattvasangraha-taiyaku.html" class="out">対訳へ</a></li>
+    <li><a href="tattvasangraha-laghutika.html" class="out">校訂本へ</a></li>
+  </ol>
+</nav>
+
+<header class="hero wrap">
+  <div class="eyebrow">シャイヴァ・シッダーンタを図で読む</div>
+  <h1>図解 タットヴァ・サングラハ<small>Sadyojyotis, <i>Tattvasaṃgraha</i> with Aghoraśiva's <i>Laghuṭīkā</i></small></h1>
+  <p class="lead">サディヨージョーティスの『タットヴァ・サングラハ』（諸原理の綱要）は、全60偈の短い論書です。世界を構成する「原理」（<i>tattva</i>）を、足元の地から一段ずつ上へ論証し、最後にシヴァと解脱にたどり着きます。このページでは、アゴーラシヴァの『小註』（<i>Laghuṭīkā</i>）とあわせて、その内容を図と表でまとめました。</p>
+  <div class="summary">
+    <div><b>何を論じるか</b>地・水・火・風・虚空から、器官、原質、マーヤー、個我、清浄道の存在、シヴァまで。世界の「階層表」を論証する</div>
+    <div><b>どう論じるか</b>目に見える「働き」（結果）から、見えない「原理」（原因）を推論する。サーンキヤの枠組みを使いながら、それを組み替える</div>
+    <div><b>何のためか</b>原理を知ることは解脱の手段になる。そして解脱をもたらすのは、知識だけでなく、シヴァの働きであるディークシャー（入門儀礼）である</div>
+  </div>
+  <div class="btns">
+    <a class="pri" href="tattvasangraha-taiyaku.html">原文と和訳の対訳を読む</a>
+    <a href="tattvasangraha-laghutika.html">解題・和訳・校訂本</a>
+    <a href="http://www2.lit.kyushu-u.ac.jp/~kkataoka/Kataoka/Kataoka_Kei2015c.pdf">論文PDF</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ===================================================== 1 -->
+<section id="about">
+<h2><span class="no">1</span>どんな本か</h2>
+<div class="tbl"><table>
+<tr><th>本文</th><td><i>Tattvasaṃgraha</i>「諸原理の綱要」全60偈。聖典『ラウラヴァ』（<i>Rauravasūtrasaṃgraha</i>）の教義体系に基づく綱要書</td></tr>
+<tr><th>著者</th><td>サディヨージョーティス（Sadyojyotis、別名ケータパーラ／ケータカナンダナ）。シャイヴァ・シッダーンタの教義を体系化した最初期の理論家。Sanderson 2006 は、クマーリラとマンダナの間の紀元後675–725年頃に置く。師はウグラジョーティス（第60偈）</td></tr>
+<tr><th>註釈</th><td>ナーラーヤナカンタの『大註』（<i>Bṛhaṭṭīkā</i>）と、アゴーラシヴァの『小註』（<i>Laghuṭīkā</i>）。このページの説明は『小註』に従う</td></tr>
+<tr><th>註釈者</th><td>アゴーラシヴァ（Aghoraśiva）。南インドのチダムバラムを中心に活動。著作の奥書から1157/8年頃。カシミールの註釈家ナーラーヤナカンタとその子ラーマカンタ II（c. 950–1000）の理解に基づいて、多くの註釈を書いた</td></tr>
+<tr><th>和訳・原典</th><td>片岡啓 2015c「<i>Tattvasaṃgrahalaghuṭīkā</i>——和訳と原典——」『南アジア古典学』10, 173–280（KATAOKA Kei, “<i>Tattvasaṃgrahalaghuṭīkā</i>: Translation and Text,” <i>South Asian Classical Studies</i> 10）</td></tr>
+</table></div>
+
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 190" role="img" aria-label="年表：サディヨージョーティス675–725年頃、ラーマカンタII 950–1000年頃、アゴーラシヴァ1157/8年頃">
+  <line x1="40" y1="120" x2="610" y2="120" class="ln"/>
+  <g class="mut" font-size="12">
+    <text x="60" y="140" text-anchor="middle">600</text><text x="150" y="140" text-anchor="middle">700</text><text x="240" y="140" text-anchor="middle">800</text>
+    <text x="330" y="140" text-anchor="middle">900</text><text x="420" y="140" text-anchor="middle">1000</text><text x="510" y="140" text-anchor="middle">1100</text><text x="600" y="140" text-anchor="middle">1200</text>
+  </g>
+  <g stroke="var(--line)"><line x1="60" y1="115" x2="60" y2="125"/><line x1="150" y1="115" x2="150" y2="125"/><line x1="240" y1="115" x2="240" y2="125"/><line x1="330" y1="115" x2="330" y2="125"/><line x1="420" y1="115" x2="420" y2="125"/><line x1="510" y1="115" x2="510" y2="125"/><line x1="600" y1="115" x2="600" y2="125"/></g>
+  <rect x="127" y="96" width="45" height="16" rx="4" fill="var(--gold)"/>
+  <text x="150" y="62" text-anchor="middle" font-size="14" font-weight="700">サディヨージョーティス</text>
+  <text x="150" y="80" text-anchor="middle" font-size="12" class="mut">c. 675–725　本文60偈</text>
+  <rect x="375" y="96" width="45" height="16" rx="4" fill="var(--accent)"/>
+  <text x="397" y="44" text-anchor="middle" font-size="14" font-weight="700">ナーラーヤナカンタ／</text>
+  <text x="397" y="62" text-anchor="middle" font-size="14" font-weight="700">ラーマカンタ II</text>
+  <text x="397" y="80" text-anchor="middle" font-size="12" class="mut">カシミール　c. 950–1000</text>
+  <circle cx="562" cy="104" r="8" fill="var(--red)"/>
+  <text x="562" y="62" text-anchor="middle" font-size="14" font-weight="700">アゴーラシヴァ</text>
+  <text x="562" y="80" text-anchor="middle" font-size="12" class="mut">チダムバラム　1157/8頃</text>
+  <text x="40" y="175" font-size="12" class="mut">ラーマカンタ II の年代は c. 950–1000（Goodall 1998）。父ナーラーヤナカンタはその前の世代。</text>
+</svg></div>
+<figcaption><b>図1　関係する人物の年代。</b>本文から『小註』まで、約450年の隔たりがある。アゴーラシヴァはカシミールの先行註釈を踏まえて、南インドで註を書いた。</figcaption>
+</figure>
+
+<h3>著作の目的：知ることが解脱につながる</h3>
+<p>アゴーラシヴァは冒頭で、本書が書かれた理由を説明します。『マタンガ』などの聖典にある原理の説明は詳しすぎて、「智慧鈍き者」には把握しきれない。そこで要点だけを簡潔にまとめた、というのです。</p>
+<div class="flow">
+  <div><b>本書</b>知らしめるもの</div><span>→</span>
+  <div><b>原理の理解</b>知らしめられるもの＝手段</div><span>→</span>
+  <div><b>解脱</b>人間の最高の目的（上位・下位の解脱）</div>
+</div>
+<p class="read">→ 対訳で読む：<a href="tattvasangraha-taiyaku.html#s1">§1 序（第1偈）</a></p>
+</section>
+
+<!-- ===================================================== 2 -->
+<section id="frame">
+<h2><span class="no">2</span>世界観の骨組み：主・家畜・索縄</h2>
+<p>シャイヴァ・シッダーンタは、世界を三つのカテゴリーで捉えます。<strong>主</strong>（<i>pati</i>＝シヴァ）、<strong>家畜</strong>（<i>paśu</i>＝束縛された個我）、<strong>索縄</strong>（<i>pāśa</i>＝個我を縛るもの）です。本書の60偈は、この三つを下から順に説明していく構成になっています。</p>
+<figure>
+<div class="sc"><svg viewBox="0 0 640 330" role="img" aria-label="主・家畜・索縄の三角関係">
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker>
+  <marker id="arA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker></defs>
+  <rect x="220" y="20" width="200" height="66" rx="12" fill="var(--gold)"/>
+  <text x="320" y="48" text-anchor="middle" font-size="19" font-weight="700" fill="var(--card)" style="fill:var(--card)">主＝シヴァ</text>
+  <text x="320" y="72" text-anchor="middle" font-size="13" style="fill:var(--card)" class="ia">pati · 全知・全能・常に無垢</text>
+  <rect x="30" y="230" width="210" height="72" rx="12" class="bxS"/>
+  <text x="135" y="260" text-anchor="middle" font-size="18" font-weight="700" class="tS">家畜＝個我</text>
+  <text x="135" y="284" text-anchor="middle" font-size="12" class="tS">paśu · 常住・遍在・多数</text>
+  <rect x="400" y="230" width="210" height="72" rx="12" class="bxI"/>
+  <text x="505" y="260" text-anchor="middle" font-size="18" font-weight="700" class="tI">索縄</text>
+  <text x="505" y="284" text-anchor="middle" font-size="12" class="tI">pāśa · 垢・業・マーヤー</text>
+  <path d="M260,88 L160,226" class="lnA" marker-end="url(#arA)"/>
+  <text x="200" y="146" text-anchor="end" font-size="13" class="acc" font-weight="700">恩寵</text>
+  <text x="186" y="166" text-anchor="end" font-size="12" class="mut">ディークシャーで束縛を断つ</text>
+  <path d="M380,88 L480,226" class="ln" marker-end="url(#ar)"/>
+  <text x="446" y="146" font-size="13" font-weight="700">監督</text>
+  <text x="460" y="166" font-size="12" class="mut">索縄を使って開顕</text><text x="474" y="184" font-size="12" class="mut">する（k.20）</text>
+  <path d="M396,266 L244,266" class="ln" marker-end="url(#ar)"/>
+  <text x="320" y="256" text-anchor="middle" font-size="13" font-weight="700">束縛</text>
+  <text x="320" y="292" text-anchor="middle" font-size="12" class="mut">認識・行為を覆う</text>
+</svg></div>
+<figcaption><b>図2　三つのカテゴリー。</b>シヴァは索縄を排除するのではなく、それを道具として使い、個我の能力を少しずつ開いていく。最後にディークシャーで索縄そのものを断ち切る。</figcaption>
+</figure>
+<div class="tbl"><table>
+<tr><th>カテゴリー</th><th>中身</th><th>本書で扱う偈</th></tr>
+<tr><td>索縄 <i>pāśa</i></td><td>マーヤーとそこから生じる原理群（元素〜カラー）、業、垢</td><td>k.2–28</td></tr>
+<tr><td>家畜 <i>paśu</i></td><td>垢に覆われた個我。解放されると清浄我になる</td><td>k.29–45</td></tr>
+<tr><td>主 <i>pati</i></td><td>シヴァとそのシャクティ。唯一の恩寵者</td><td>k.46–59</td></tr>
+</table></div>
+</section>
+
+<!-- ===================================================== 3 -->
+<section id="tower">
+<h2><span class="no">3</span>原理の塔：下から上へ</h2>
+<p>本書は原理を<strong>地から始めて上へ</strong>説いていきます。アゴーラシヴァによれば、この順序は儀礼の手順に対応しています。ディークシャーでは「シヴァに至るために、道を逆順に除いていく」（『スヴァーヤンブヴァ』）。つまり世界が生じた順序とは逆の、〈取り込み〉（<i>saṃhāra</i>、帰滅）の順に、下から一つずつ浄化していくのです。</p>
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 790" role="img" aria-label="原理の塔：下の元素から上のシヴァまで">
+  <defs><marker id="ar2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,10 L5,0 L10,10 z" fill="var(--accent)"/></marker></defs>
+  <line x1="34" y1="770" x2="34" y2="44" stroke="var(--accent)" stroke-width="3" marker-end="url(#ar2)"/>
+  <text x="22" y="420" font-size="13" class="acc" font-weight="700" transform="rotate(-90 22 420)" text-anchor="middle">叙述の順序（取り込みの順）</text>
+  <!-- pure -->
+  <g font-size="14">
+  <rect x="60" y="40" width="420" height="34" rx="7" fill="var(--gold)"/><text x="72" y="62" font-weight="700" style="fill:var(--card)">シヴァ　＋　シャクティ</text><text x="560" y="62" text-anchor="middle" class="mut ia" font-size="13">kk.46–53</text>
+  <rect x="60" y="80" width="420" height="34" rx="7" class="bxP"/><text x="72" y="102" class="tP">サダーシヴァ・イーシュヴァラ・清浄知</text><text x="560" y="102" text-anchor="middle" class="mut" font-size="12">他書に譲る</text>
+  <rect x="60" y="120" width="420" height="34" rx="7" class="bxP"/><text x="72" y="142" class="tP">上位のマントラ主宰者（アナンタ等8人）</text><text x="560" y="142" text-anchor="middle" class="mut ia" font-size="13">kk.42–44</text>
+  <rect x="60" y="160" width="420" height="34" rx="7" class="bxP"/><text x="72" y="182" class="tP">マントラ（7000万）</text><text x="560" y="182" text-anchor="middle" class="mut ia" font-size="13">kk.34–41</text>
+  <rect x="60" y="200" width="420" height="34" rx="7" class="bxP"/><text x="72" y="222" class="tP">大マーヤー（クンダリニー）＝清浄道の質料</text><text x="560" y="222" text-anchor="middle" class="mut ia" font-size="13">ad k.45</text>
+  <rect x="60" y="248" width="420" height="40" rx="7" class="bxS"/><text x="72" y="268" class="tS" font-weight="700">個我（家畜）→ 清浄我</text><text x="72" y="283" class="tS" font-size="11">「道」の一段ではない。原理群はこの個我のためにある</text><text x="560" y="272" text-anchor="middle" class="mut ia" font-size="13">kk.29–33</text>
+  <rect x="60" y="300" width="420" height="34" rx="7" class="bxI"/><text x="72" y="322" class="tI" font-weight="700">マーヤー（根本物質）</text><text x="560" y="322" text-anchor="middle" class="mut ia" font-size="13">k.28</text>
+  <rect x="60" y="340" width="420" height="34" rx="7" class="bxI"/><text x="72" y="362" class="tI">時・制限</text><text x="560" y="362" text-anchor="middle" class="mut ia" font-size="13">ad k.26b</text>
+  <rect x="60" y="380" width="420" height="34" rx="7" class="bxI"/><text x="72" y="402" class="tI">限定的行為能力（カラー）</text><text x="560" y="402" text-anchor="middle" class="mut ia" font-size="13">kk.19–27</text>
+  <rect x="60" y="420" width="420" height="34" rx="7" class="bxI"/><text x="72" y="442" class="tI">限定的認識能力（ヴィディヤー）</text><text x="560" y="442" text-anchor="middle" class="mut ia" font-size="13">kk.14–18</text>
+  <rect x="60" y="460" width="420" height="34" rx="7" class="bxI"/><text x="72" y="482" class="tI">欲源（ラーガ）</text><text x="560" y="482" text-anchor="middle" class="mut ia" font-size="13">kk.12–13</text>
+  <rect x="60" y="500" width="420" height="34" rx="7" class="bxI"/><text x="72" y="522" class="tI">原質（未開顕のもの）</text><text x="560" y="522" text-anchor="middle" class="mut ia" font-size="13">kk.10cd–11</text>
+  <rect x="60" y="540" width="420" height="34" rx="7" class="bxI"/><text x="72" y="562" class="tI">三グナ（純質・激質・翳質）</text><text x="560" y="562" text-anchor="middle" class="mut ia" font-size="13">k.10ab</text>
+  <rect x="60" y="580" width="420" height="34" rx="7" class="bxI"/><text x="72" y="602" class="tI">内官3：統覚機能・自我意識・意官</text><text x="560" y="602" text-anchor="middle" class="mut ia" font-size="13">kk.8–9</text>
+  <rect x="60" y="620" width="420" height="34" rx="7" class="bxI"/><text x="72" y="642" class="tI">外的器官10：感覚器官5・行為器官5</text><text x="560" y="642" text-anchor="middle" class="mut ia" font-size="13">kk.6–8</text>
+  <rect x="60" y="660" width="420" height="34" rx="7" class="bxI"/><text x="72" y="682" class="tI">微細要素5（香・味・色・触・音）</text><text x="560" y="682" text-anchor="middle" class="mut ia" font-size="13">kk.4–5</text>
+  <rect x="60" y="700" width="420" height="34" rx="7" class="bxI"/><text x="72" y="722" class="tI">元素5（地・水・火・風・虚空）</text><text x="560" y="722" text-anchor="middle" class="mut ia" font-size="13">kk.2–3</text>
+  </g>
+  <text x="250" y="760" text-anchor="middle" font-size="12" class="mut">↑ ここから説き始める</text>
+  <path d="M486,40 h8 v194 h-8" class="ln"/><text x="506" y="30" font-size="12" class="gold" font-weight="700">清浄道</text>
+  <path d="M486,300 h8 v434 h-8" class="ln"/><text x="506" y="292" font-size="12" class="acc" font-weight="700">不浄道</text>
+</svg></div>
+<figcaption><b>図3　本書が論じる原理の塔。</b>青い段がマーヤーから生じる不浄道、金色の段が清浄道。右端は主に扱われる偈。清浄知・イーシュヴァラ・サダーシヴァの区別は『マタンガ』やアゴーラシヴァ自身の『ラトナトラヤ・ウッレーキニー』に譲られ、本書では詳しく論じない（§13）。個我は世界の「段」（道 <i>adhvan</i>）ではないので、紫の点線で別に描いた。</figcaption>
+</figure>
+<div class="note"><b>なぜ個我が欲源とカラーの間に入らないのか。</b>『マタンガ』などの聖典は、原質と欲源の間に個我（プルシャ）を数えます。しかし本書は個我を飛ばし、マーヤーの後（第29偈）で論じます。アゴーラシヴァの説明では、個我は有情で常住なので、地平の拠り所となる「道」ではありません。聖典がそこに個我を挙げるのは、ディークシャーでその位置にある「個我性という垢」を浄化するためです（訳注43）。</div>
+</section>
+
+<!-- ===================================================== 4 -->
+<section id="proof">
+<h2><span class="no">4</span>論証の型：働きから原理へ</h2>
+<p>本書の論証は、ほぼすべて同じ形をしています。目に見える<strong>働き（結果）</strong>があり、それは他の仕方では説明がつかない（<i>anyathānupapatti</i>）。だから、その原因として見えない<strong>原理</strong>がある、という推論です。下の表は、各原理がどの「働き」から論証されるかをまとめたものです。</p>
+<div class="tbl"><table>
+<thead><tr><th>原理</th><th>証拠となる働き・事実</th><th>偈</th></tr></thead>
+<tbody>
+<tr><td>元素5</td><td>支える（地）・まとめる（水）・熟させる（火）・並べる（風）・余地を与える（虚空）</td><td class="c">2</td></tr>
+<tr><td>微細要素5</td><td>元素は外的感覚器官で性質が捉えられる → 瓶のように原因を持つ</td><td class="c">4</td></tr>
+<tr><td>行為器官5</td><td>喋る・受け取る・排泄・喜悦・歩行</td><td class="c">6</td></tr>
+<tr><td>感覚器官5</td><td>音・触・色・味・香を感受する（<i>ālocana</i>）</td><td class="c">7</td></tr>
+<tr><td>意官</td><td>欲求＝企図（意識の集中）。器官が同時に全部は働かない</td><td class="c">8</td></tr>
+<tr><td>自我意識</td><td>開始＝意志的努力。「わたし」という把握主体の反省</td><td class="c">8</td></tr>
+<tr><td>統覚機能</td><td>認識＝対象の断定。ダルマなど八つのバーヴァの拠り所</td><td class="c">8</td></tr>
+<tr><td>三グナ</td><td>輝き出し（純質）・活動（激質）・制限（翳質）</td><td class="c">10</td></tr>
+<tr><td>原質</td><td>グナは無情で多数 → 区別のない共通の拠り所が要る</td><td class="c">10–11</td></tr>
+<tr><td>欲源</td><td>享受対象への欲求。同じ人が同じ対象に、欲を起こす時と起こさない時がある</td><td class="c">12–13</td></tr>
+<tr><td>限定的認識能力</td><td>統覚機能そのものを個我が意識する「最上位の手段」が要る</td><td class="c">14–16</td></tr>
+<tr><td>限定的行為能力</td><td>個我の認識・行為が限定的・一時的にしか現れない → 開顕者が要る</td><td class="c">19–21</td></tr>
+<tr><td>時</td><td>「遅い・早い」という観念</td><td class="c">ad 26b</td></tr>
+<tr><td>制限</td><td>Aの業の果報をBが受けない</td><td class="c">ad 26b</td></tr>
+<tr><td>マーヤー</td><td>諸原理は無情・多数・有部分なので結果 → 単一の質量因が要る</td><td class="c">28</td></tr>
+<tr><td>垢</td><td>認識・行為が開顕者を必要とする → 覆うものがある</td><td class="c">25</td></tr>
+<tr><td>シヴァ</td><td>個我は縛られて自力では動けず、索縄は無情 → 動かす有情の主体が要る</td><td class="c">53</td></tr>
+</tbody></table></div>
+<div class="note"><b>何度も出てくる反論。</b>「それは業（カルマ）で説明できるのではないか」という反論が何度も出てきます（欲源 ad k.12、カラー k.21）。答えはいつも同じで、業は果報を生じさせることで役目を終える。何でも業に帰すると、統覚機能など他の原理を立てる意味がなくなる、というものです。</div>
+</section>
+
+<!-- ===================================================== 5 -->
+<section id="matter">
+<h2><span class="no">5</span>元素・微細要素・器官</h2>
+<h3>元素と五つの性質 <span class="kk">k.3</span></h3>
+<p>ニヤーヤ学派では、地に固有の性質は香だけです。しかしサディヨージョーティスは、地が五つの性質すべてを持ち、上の元素ほど一つずつ減っていくと考えます。</p>
+<div class="tbl"><table>
+<thead><tr><th>元素</th><th class="c">香</th><th class="c">味</th><th class="c">色</th><th class="c">触</th><th class="c">音</th><th>原因となる微細要素</th></tr></thead>
+<tbody>
+<tr><td>地</td><td class="yes">●</td><td class="yes">●</td><td class="yes">●</td><td class="yes">●</td><td class="yes">●</td><td>香微細要素</td></tr>
+<tr><td>水</td><td class="no">—</td><td class="yes">●</td><td class="yes">●</td><td class="yes">●</td><td class="yes">●</td><td>味微細要素</td></tr>
+<tr><td>火</td><td class="no">—</td><td class="no">—</td><td class="yes">●</td><td class="yes">●</td><td class="yes">●</td><td>色微細要素</td></tr>
+<tr><td>風</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="yes">●</td><td class="yes">●</td><td>触微細要素</td></tr>
+<tr><td>虚空</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="yes">●</td><td>音微細要素</td></tr>
+</tbody></table></div>
+<div class="cols">
+  <div class="card"><h4>元素（<i>bhūta</i>）＝特徴が露わ</h4>粗大なので、性質の個別の特徴が捉えられる。地には「カタカタ」という音、非冷非熱の触、多様な色、六種の味、良い香・悪い香がある。</div>
+  <div class="card"><h4>微細要素（<i>tanmātra</i>）＝特徴がない</h4>微細なので、性質が限定されていない。香微細要素は、限定されない五つの性質を持つだけ。「それだけ」（<i>tan-mātra</i>）という名もここから来る。</div>
+</div>
+<p>微細要素は元素の<strong>質量因</strong>で、元素を「満たし」大きくするものでもあります。ニヤーヤ・ヴァイシェーシカの原子論は退けられます。元素は無情で、多数で、形を持つので、瓶と同じく結果だからです。究極の原因はただ一つ、マーヤーです。</p>
+<div class="note"><b>音はどの元素にもある。</b>ヴァイシェーシカは音を虚空だけの性質とします。アゴーラシヴァは、各元素にそれぞれの音があると反論します。地は「カダカダ」、水は「チャラチャラ」というように、元素ごとの擬音が挙げられています（ad k.3）。</div>
+
+<h3>器官とその働き <span class="kk">kk.5–9</span></h3>
+<div class="tbl"><table>
+<thead><tr><th>群</th><th>器官</th><th>働き</th><th>由来（自我意識の種類）</th></tr></thead>
+<tbody>
+<tr><td rowspan="5">行為器官 5</td><td>口（発話器官）</td><td>喋る</td><td rowspan="5">変化的（<i>vaikārika</i>、激質的）</td></tr>
+<tr><td>手</td><td>受け取る</td></tr>
+<tr><td>肛門</td><td>排泄</td></tr>
+<tr><td>生殖器</td><td>喜悦</td></tr>
+<tr><td>足</td><td>歩行</td></tr>
+<tr><td rowspan="5">感覚器官 5</td><td>聴覚</td><td>音を感受</td><td rowspan="6">火的（<i>taijasa</i>、純質的）</td></tr>
+<tr><td>触覚</td><td>触を感受</td></tr>
+<tr><td>視覚</td><td>色を感受</td></tr>
+<tr><td>味覚</td><td>味を感受</td></tr>
+<tr><td>嗅覚</td><td>香を感受</td></tr>
+<tr><td rowspan="3">内官 3</td><td>意官 <i>manas</i></td><td>欲求＝企図（意識の集中）</td></tr>
+<tr><td>自我意識 <i>ahaṃkāra</i></td><td>開始＝意志的努力</td><td>統覚機能から</td></tr>
+<tr><td>統覚機能 <i>buddhi</i></td><td>認識＝断定</td><td>三グナから</td></tr>
+<tr><td colspan="2">（微細要素 5）</td><td>輝かされる対象</td><td>元素の始まり（<i>bhūtādi</i>、翳質的）</td></tr>
+</tbody></table></div>
+<div class="note"><b>「手」は肉体の手ではない。</b>器官の実体は肉体の部位ではなく、そこを拠り所とする能力です。行為器官は触覚と同じく全身に行き渡っています。眉を上げるのも「手」（受け取りの器官）の働きです。それでも「手」と呼ばれるのは、その能力が手に特徴的に現れるからです（ad k.6）。</div>
+<p class="read">→ 対訳で読む：<a href="tattvasangraha-taiyaku.html#s2">§2 五大元素</a>・<a href="tattvasangraha-taiyaku.html#s3">§3 微細要素</a>・<a href="tattvasangraha-taiyaku.html#s4">§4 器官</a>・<a href="tattvasangraha-taiyaku.html#s5">§5 内官</a></p>
+</section>
+
+<!-- ===================================================== 6 -->
+<section id="cog">
+<h2><span class="no">6</span>認識のしくみ：対象が個我に届くまで</h2>
+<p>個我は対象をどのように経験（享受）するのか。第14–16偈と註をつなぎ合わせると、次のような流れになります。</p>
+<figure>
+<div class="flow">
+  <div><b>① 感覚器官</b>意官に統御されて、対象を近くに立てる</div><span>→</span>
+  <div><b>② 自我意識</b>「わたし」という把握主体として反省する</div><span>→</span>
+  <div><b>③ 統覚機能</b>対象を断定する。対象の姿をとり、楽・苦の形になる＝<em>享受対象</em></div><span>→</span>
+  <div><b>④ 限定的認識能力</b>統覚機能そのものを個我に意識させる「最上位の手段」</div><span>→</span>
+  <div><b>⑤ 個我</b>「私は楽だ」と意識する＝<em>享受</em></div>
+</div>
+<figcaption><b>図4　享受の過程。</b>直接に享受されるのは統覚機能だけで、外の対象は間接的に「享受対象」と呼ばれるにすぎない（ad k.15）。</figcaption>
+</figure>
+<div class="cols">
+  <div class="card op"><h4>反論：統覚機能は自分で輝く</h4>統覚機能は太陽のように自ら輝くのだから、自分自身も照らせるはずだ。限定的認識能力は要らない。</div>
+  <div class="card"><h4>答え：見られる側は手段を要する <span class="kk">k.16</span></h4>統覚機能は認識される側（行為の対象）なので、瓶と同じく外的なものである。太陽でさえ、見るには視覚器官が要る。</div>
+</div>
+<h3>知覚の二段階</h3>
+<p>アゴーラシヴァは、クマーリラ『シュローカヴァールッティカ』の知覚論を引きます。まず無分別の観照（<i>ālocana</i>）があり、次に普遍などによる分別的な決定が起こる、というものです。前者は感覚器官の働き、後者は統覚機能の働きに割り当てられます。さらに、断定ではない認識は常に把握主体として現れるので、個我の本質そのものだとされます（ad k.8）。</p>
+</section>
+
+<!-- ===================================================== 7 -->
+<section id="deriv">
+<h2><span class="no">7</span>派生の系譜：マーヤーから元素まで</h2>
+<p>論証の順序（下から上）とは逆に、原因から結果へと並べ直すと、次の系図になります。</p>
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 610" role="img" aria-label="マーヤーから元素までの派生関係">
+  <defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>
+  <g font-size="14" text-anchor="middle">
+  <rect x="245" y="14" width="150" height="38" rx="8" fill="var(--accent)"/><text x="320" y="38" font-weight="700" style="fill:var(--card)">マーヤー</text>
+  <rect x="55" y="94" width="150" height="38" rx="8" class="bxI"/><text x="130" y="118" class="tI">時</text>
+  <rect x="245" y="94" width="150" height="38" rx="8" class="bxI"/><text x="320" y="118" class="tI" font-weight="700">カラー</text>
+  <rect x="435" y="94" width="150" height="38" rx="8" class="bxI"/><text x="510" y="118" class="tI">制限</text>
+  <rect x="55" y="174" width="150" height="38" rx="8" class="bxI"/><text x="130" y="198" class="tI">欲源</text>
+  <rect x="245" y="174" width="150" height="38" rx="8" class="bxI"/><text x="320" y="198" class="tI" font-weight="700">原質</text>
+  <rect x="435" y="174" width="150" height="38" rx="8" class="bxI"/><text x="510" y="198" class="tI">限定的認識能力</text>
+  <rect x="245" y="254" width="150" height="38" rx="8" class="bxI"/><text x="320" y="278" class="tI">三グナ</text>
+  <rect x="245" y="334" width="150" height="38" rx="8" class="bxI"/><text x="320" y="358" class="tI">統覚機能（大）</text>
+  <rect x="245" y="414" width="150" height="38" rx="8" class="bxI"/><text x="320" y="438" class="tI">自我意識</text>
+  <rect x="20" y="514" width="190" height="38" rx="8" class="bx"/><text x="115" y="538">意官＋感覚器官5</text>
+  <rect x="225" y="514" width="190" height="38" rx="8" class="bx"/><text x="320" y="538">行為器官5</text>
+  <rect x="430" y="514" width="190" height="38" rx="8" class="bx"/><text x="525" y="538">微細要素5</text>
+  <rect x="430" y="566" width="190" height="34" rx="8" class="bx"/><text x="525" y="588">元素5</text>
+  </g>
+  <g class="ln" marker-end="url(#ar3)">
+    <path d="M300,52 L150,92"/><path d="M320,52 L320,92"/><path d="M340,52 L490,92"/>
+    <path d="M300,132 L150,172"/><path d="M320,132 L320,172"/><path d="M340,132 L490,172"/>
+    <path d="M320,212 L320,252"/><path d="M320,292 L320,332"/><path d="M320,372 L320,412"/>
+    <path d="M300,452 L130,512"/><path d="M320,452 L320,512"/><path d="M340,452 L510,512"/>
+    <path d="M525,552 L525,564"/>
+  </g>
+  <g font-size="11" class="mut">
+    <text x="150" y="470" text-anchor="middle">火的（純質）</text>
+    <text x="314" y="490" text-anchor="end">変化的（激質）</text>
+    <text x="440" y="470">元素の始まり（翳質）</text>
+    <text x="480" y="62">k.26b</text>
+    <text x="470" y="146">k.26ab（『ラウラヴァ』）</text>
+    <text x="330" y="236">k.10cd</text><text x="330" y="316">k.9</text><text x="330" y="396">k.9</text>
+  </g>
+</svg></div>
+<figcaption><b>図5　派生の系図。</b>カラーがマーヤーから生じることは第26偈b句で言われ、時と制限は「も」（<i>ca</i>）の一語に読み込まれる（訳注47）。カラーから原質・欲源・限定的認識能力が生じるのは『ラウラヴァ』の説。自我意識が三種に分かれて別々の結果を生む点は『ムリゲーンドラ』に従う（訳注38）。</figcaption>
+</figure>
+<div class="tbl"><table>
+<thead><tr><th>三グナ</th><th>主な働き</th><th>二次的な働き</th><th>自我意識での現れ</th></tr></thead>
+<tbody>
+<tr><td>純質 <i>sattva</i></td><td>輝き出し（<i>prakhyā</i>）</td><td>安定性・堅固性</td><td>火的 → 感覚器官・意官</td></tr>
+<tr><td>激質 <i>rajas</i></td><td>活動（<i>pravṛtti</i>）</td><td>獰猛さ・勇猛さ</td><td>変化的 → 行為器官</td></tr>
+<tr><td>翳質 <i>tamas</i></td><td>制限（<i>niyama</i>）</td><td>不満・鈍さ</td><td>元素の始まり → 微細要素</td></tr>
+</tbody></table></div>
+</section>
+
+<!-- ===================================================== 8 -->
+<section id="samkhya">
+<h2><span class="no">8</span>サーンキヤとの違い</h2>
+<p>本書は、サーンキヤの原理論を土台にしています。そのうえで、要所で組み替えています。対比すると、シャイヴァ・シッダーンタの独自性がよく見えます。</p>
+<div class="tbl"><table>
+<thead><tr><th>論点</th><th>サーンキヤ</th><th>本書（シャイヴァ・シッダーンタ）</th><th>偈</th></tr></thead>
+<tbody>
+<tr><td>原質とグナ</td><td>三グナの平衡状態がそのまま原質</td><td>グナは原質から生じた別の原理</td><td class="c">10–11</td></tr>
+<tr><td>大（統覚機能）の原因</td><td>原質</td><td>グナ原理</td><td class="c">9</td></tr>
+<tr><td>最上位の原因</td><td>原質</td><td>マーヤー（さらに上に清浄道）</td><td class="c">28</td></tr>
+<tr><td>欲望の位置</td><td>統覚機能のバーヴァの一つ「離欲の無」</td><td>独立した原理「欲源」</td><td class="c">12</td></tr>
+<tr><td>個我は行為主体か</td><td>見るだけで、行為しない。働くのは原質</td><td>手段を使役する行為主体。享受も行為の一種</td><td class="c">17–18</td></tr>
+<tr><td>無情なものは自分で働くか</td><td>ミルクが仔牛のために流れ出るように働く（『サーンキヤ・カーリカー』57）</td><td>ミルクも有情な母牛に促されて流れる</td><td class="c">ad 17</td></tr>
+<tr><td>個我は本来無垢か</td><td>常に無垢</td><td>無始以来垢に覆われている</td><td class="c">ad 25</td></tr>
+<tr><td>解脱の手段</td><td>知識のみ</td><td>シヴァの働き＝ディークシャー</td><td class="c">ad 30</td></tr>
+<tr><td>解脱の状態</td><td>独存</td><td>シヴァと等しくなる（全知・全能の開顕）</td><td class="c">54–58</td></tr>
+</tbody></table></div>
+<div class="note"><b>ミルクの比喩を逆手にとる。</b>サーンキヤは、無情な原質がひとりでに個我のために働く例として、仔牛のために流れ出るミルクを挙げます。アゴーラシヴァは、ミルクが流れるのは有情な母牛が促すからだ、と切り返します。無情なものを動かす有情の主体が要る、という論点は、最後にはシヴァの存在論証（第53偈）へとつながっていきます。</div>
+<p class="read">→ 対訳で読む：<a href="tattvasangraha-taiyaku.html#s6">§6 三グナ</a>・<a href="tattvasangraha-taiyaku.html#s7">§7 原質</a>・<a href="tattvasangraha-taiyaku.html#s8">§8 欲源</a>・<a href="tattvasangraha-taiyaku.html#s9">§9 限定的認識能力</a></p>
+</section>
+
+<!-- ===================================================== 9 -->
+<section id="soul">
+<h2><span class="no">9</span>個我と覆い：「開顕」という考え方</h2>
+<p>本書の中心にあるのは、<strong>個我は本来、全知・全能である</strong>という考えです。ただ、無始以来の垢に覆われているので、その能力が現れていない。カラーなどの原理は、覆いを部分的に裂いて能力を少しだけ「開顕」する道具です。ディークシャーで垢が除かれると、能力は完全に現れます。</p>
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 280" role="img" aria-label="個我の能力が垢に覆われ、カラーで部分的に開かれ、ディークシャーで完全に現れる三段階">
+  <defs><radialGradient id="gl"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#d9a133"/></radialGradient></defs>
+  <g>
+    <circle cx="110" cy="110" r="62" fill="url(#gl)"/><circle cx="110" cy="110" r="68" fill="#4a4a4a" opacity=".88"/>
+    <text x="110" y="115" text-anchor="middle" font-size="14" style="fill:#ddd">垢</text>
+    <circle cx="320" cy="110" r="62" fill="url(#gl)"/>
+    <path d="M320,110 L320,42 A68,68 0 1,1 260.6,77.5 Z" fill="#4a4a4a" opacity=".88"/>
+    <text x="340" y="150" text-anchor="middle" font-size="14" style="fill:#ddd">垢</text>
+    <text x="292" y="82" text-anchor="middle" font-size="12" style="fill:#5a3b00" font-weight="700">開顕</text>
+    <circle cx="530" cy="110" r="62" fill="url(#gl)"/><circle cx="530" cy="110" r="70" fill="none" stroke="#d9a133" stroke-width="3" stroke-dasharray="3 5"/>
+    <text x="530" y="115" text-anchor="middle" font-size="14" style="fill:#5a3b00" font-weight="700">全知・全能</text>
+  </g>
+  <g font-size="14" text-anchor="middle">
+    <text x="110" y="208" font-weight="700">① 覆われた状態</text>
+    <text x="110" y="228" font-size="12" class="mut">創造前・帰滅時</text>
+    <text x="110" y="246" font-size="12" class="mut">能力はあるが現れない</text>
+    <text x="320" y="208" font-weight="700">② 輪廻の状態</text>
+    <text x="320" y="228" font-size="12" class="mut">カラーが覆いの一部を裂く</text>
+    <text x="320" y="246" font-size="12" class="mut">限定的・一時的に現れる</text>
+    <text x="530" y="208" font-weight="700">③ 解脱</text>
+    <text x="530" y="228" font-size="12" class="mut">ディークシャーで垢を除く</text>
+    <text x="530" y="246" font-size="12" class="mut">シヴァと等しくなる</text>
+  </g>
+  <g class="ln"><path d="M190,110 h40" marker-end="url(#ar3)"/><path d="M400,110 h40" marker-end="url(#ar3)"/></g>
+</svg></div>
+<figcaption><b>図6　開顕の三段階。</b>カラー（<i>kalā</i>）は覆いを「分け裂く」（<i>kalayati</i>）もの、という語源的な説明がある（k.19）。主宰神は、不均衡なドーシャが不健全な食べ物を介して病気を起こすように、索縄を介してのみ輪廻状態の精神性を開顕する（k.20、訳注44）。</figcaption>
+</figure>
+<h3>論争：認識・行為は後から生じたものか <span class="kk">kk.22–24</span></h3>
+<div class="cols">
+  <div class="card op"><h4>前主張</h4>カラーと結び付く前には、認識・行為は把握されない。だから、それらはカラー以下との結合によって初めて作られる属性である。個我は、それが付け加わる「基体」にすぎない（訳注46）。</div>
+  <div class="card"><h4>定説</h4>把握されないのは、照らすもの（開顕者）がないからで、存在しないからではない。地中の財宝のように、あっても見つからないだけである。無常な認識が後から加わるなら、個我も変化して無常になってしまう。</div>
+</div>
+<div class="tbl"><table>
+<thead><tr><th>論点</th><th>論拠</th><th>偈</th></tr></thead>
+<tbody>
+<tr><td>「非存在」とは何か</td><td>灯明などの開顕者があるのに捉えられないものだけが「無い」。闇に隠れた瓶は「無い」のではない</td><td class="c">23</td></tr>
+<tr><td>誕生以前にもあるか</td><td>生まれたばかりの赤子にも発声などの意志的な動きがある。それは利益・不利益の想起（前世の経験）を前提とする</td><td class="c">ad 23</td></tr>
+<tr><td>能力と働きの区別</td><td>調理者は、実際に調理する前から調理能力を持っている</td><td class="c">24</td></tr>
+<tr><td>覆いの存在</td><td>認識・行為が開顕者を必要とする以上、それを覆うものがある。それが無くなれば輪廻しない</td><td class="c">25</td></tr>
+</tbody></table></div>
+<p class="read">→ 対訳で読む：<a href="tattvasangraha-taiyaku.html#s10">§10 限定的行為能力</a></p>
+</section>
+
+<!-- ===================================================== 10 -->
+<section id="maya">
+<h2><span class="no">10</span>マーヤーと微細身</h2>
+<h3>微細身＝30の原理 <span class="kk">kk.26cd–27</span></h3>
+<p>カラーから地までの原理群は、個我一人一人に固有の「微細な身体」（<i>sūkṣmadeha</i>）になります。微細身は、粗大な身体が生まれ変わっても、創造から帰滅まで（あるいは途中で解脱するまで）一人に一つです。『カーロッタラ』は、微細身を「八つのプリ」（<i>puryaṣṭaka</i>）と呼びます。アゴーラシヴァは、30の原理を八つのまとまりとして数えることで、この名と調和させます。</p>
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 150" role="img" aria-label="微細身30原理の内訳">
+  <g font-size="12" text-anchor="middle">
+  <rect x="20" y="30" width="100" height="44" fill="var(--impure)" stroke="var(--card)"/><text x="70" y="50" class="tI">元素</text><text x="70" y="66" class="tI">5</text>
+  <rect x="120" y="30" width="100" height="44" fill="var(--impure)" stroke="var(--card)"/><text x="170" y="50" class="tI">微細要素</text><text x="170" y="66" class="tI">5</text>
+  <rect x="220" y="30" width="100" height="44" fill="var(--impure)" stroke="var(--card)"/><text x="270" y="50" class="tI">感覚器官</text><text x="270" y="66" class="tI">5</text>
+  <rect x="320" y="30" width="100" height="44" fill="var(--impure)" stroke="var(--card)"/><text x="370" y="50" class="tI">行為器官</text><text x="370" y="66" class="tI">5</text>
+  <rect x="420" y="30" width="60" height="44" fill="var(--impure)" stroke="var(--card)"/><text x="450" y="50" class="tI">内官</text><text x="450" y="66" class="tI">3</text>
+  <rect x="480" y="30" width="20" height="44" fill="var(--gold-soft)" stroke="var(--card)"/><text x="490" y="92" class="mut">グナ1</text>
+  <rect x="500" y="30" width="20" height="44" fill="var(--gold-soft)" stroke="var(--card)"/><text x="512" y="108" class="mut">原質1</text>
+  <rect x="520" y="30" width="100" height="44" fill="var(--soul)" stroke="var(--card)"/><text x="570" y="50" class="tS">五つの鎧</text><text x="570" y="66" class="tS">5</text>
+  </g>
+  <path d="M20,84 h460" class="ln"/><text x="250" y="100" text-anchor="middle" font-size="12" class="mut">5つのグループ＝23</text>
+  <text x="570" y="96" text-anchor="middle" font-size="11" class="mut">カラー・時・制限</text><text x="570" y="110" text-anchor="middle" font-size="11" class="mut">・ヴィディヤー・欲源</text>
+  <text x="320" y="140" text-anchor="middle" font-size="13" font-weight="700">合計 30 ＝ 23 ＋ 1 ＋ 1 ＋ 5</text>
+</svg></div>
+<figcaption><b>図7　微細身の内訳（ad k.27ab）。</b>23（5つのグループ）＋グナ原理＋原質＋カラー以下の五つの鎧（<i>kañcuka</i>）で30になる。</figcaption>
+</figure>
+<div class="cols">
+  <div class="card"><h4>個別の原理群</h4>各個我に固有の微細身。カルマに従って、様々な地平の身体を巡る（k.26cd–27ab）。</div>
+  <div class="card"><h4>共通の原理群</h4>同じ地〜カラーが、全ての個我に共通する「地平」（<i>bhuvana</i>）＝世界の形でもある（k.27cd）。</div>
+</div>
+<h3>マーヤーの四つの属性 <span class="kk">k.28</span></h3>
+<div class="tbl"><table>
+<thead><tr><th>属性</th><th>理由</th></tr></thead>
+<tbody>
+<tr><td>常住</td><td>最上位の原因だから。さらに上の質量因を立てると無限遡及になる</td></tr>
+<tr><td>遍在</td><td>自らの結果すべてに行き渡る</td></tr>
+<tr><td>無情</td><td>質量因は必ず無情（粘土の例）</td></tr>
+<tr><td>単一</td><td>多数なら別の原因を要し、無限遡及になる。だから原子も最上位の原因ではない</td></tr>
+</tbody></table></div>
+<div class="cols">
+  <div class="card op"><h4>ヴェーダーンタ：ブラフマンが質量因</h4>退けられる。質量因なら無情になってしまう。有情・無情の両方の原因なら有部分になり、結果になってしまう。パーンチャラートラのナーラーヤナにも同じ批判が当てはまる。</div>
+  <div class="card"><h4>因中有果論</h4>大帰滅のとき、結果は微細な「能力」の形でマーヤーの中にとどまり、展開時に再び「体」の形をとる（ad k.28）。</div>
+</div>
+<p class="read">→ 対訳で読む：<a href="tattvasangraha-taiyaku.html#s11">§11 マーヤー</a></p>
+</section>
+
+<!-- ===================================================== 11 -->
+<section id="pasu">
+<h2><span class="no">11</span>家畜（個我）の三分類</h2>
+<p>個我を縛る索縄には三つの層があります。<strong>個我垢</strong>（<i>āṇavamala</i>、絶対的に無始で常住）、<strong>業</strong>（遡及的に無始）、<strong>マーヤー由来のもの</strong>（カラー以下）です。どの層を残しているかで、個我は三種類に分かれます。</p>
+<div class="tbl"><table>
+<thead><tr><th>種類</th><th class="c">個我垢</th><th class="c">業垢</th><th class="c">マーヤー垢</th><th>どういう状態か</th></tr></thead>
+<tbody>
+<tr><td>有分者 <i>sakala</i></td><td class="yes">○</td><td class="yes">○</td><td class="yes">○</td><td>カラー以下と結び付いて輪廻している。グルを依り代とする恩寵を受けるのはこの者だけ</td></tr>
+<tr><td>帰滅無分者 <i>pralayākala</i></td><td class="yes">○</td><td class="yes">○</td><td class="no">×</td><td>大帰滅でカラー以下が回収された</td></tr>
+<tr><td>知無分者 <i>vijñānākala</i></td><td class="yes">○</td><td class="no">×</td><td class="no">×</td><td>知との結合などで業も滅した</td></tr>
+</tbody></table></div>
+<figure>
+<div class="flow">
+  <div><b>シヴァの意図</b>個我を解脱させたい</div><span>→</span>
+  <div><b>垢を熟させる</b>そのために個我にカラー以下を与え、業を享受（消費）させる</div><span>→</span>
+  <div><b>垢の熟成</b>熟成の度合いに応じてシャクティが降下する</div><span>→</span>
+  <div><b>ディークシャー</b>垢・業・マーヤーの結果を断つ</div>
+</div>
+<figcaption><b>図8　創造の目的。</b>世界の創造そのものが、垢を熟させて個我を解脱させるための手段とされる（ad k.29）。</figcaption>
+</figure>
+<div class="tbl"><table>
+<thead><tr><th>批判される説</th><th>本書の反論</th></tr></thead>
+<tbody>
+<tr><td>仏教：主体は刹那滅</td><td>以前の経験を想起できない。行為者と果報の享受者が同一であることも説明できない</td></tr>
+<tr><td>ジャイナ教：個我は身体大で伸縮する</td><td>そうした個我は無情・無常になってしまう</td></tr>
+<tr><td>垢は独立の原理か</td><td>否。垢は家畜性に含まれる。垢がなければ家畜ではないから</td></tr>
+</tbody></table></div>
+<p class="read">→ 対訳で読む：<a href="tattvasangraha-taiyaku.html#s12">§12 家畜と清浄我</a></p>
+</section>
+
+<!-- ===================================================== 12 -->
+<section id="pure">
+<h2><span class="no">12</span>清浄道の住人：宇宙の役職表</h2>
+<p>束縛から解かれた個我（清浄我）の中には、シヴァに任命されて宇宙の「職務」に就く者がいます。誰がどの役職に就くかは、どの種類の個我から選ばれたかで決まります。</p>
+<div class="pyr" role="img" aria-label="役職のピラミッド">
+  <div class="l0">シヴァ<small style="color:inherit;opacity:.85">唯一の作者・恩寵者。清浄道の作者</small></div>
+  <div class="l1"><b>上位のマントラ主宰者</b>（マントラ大主宰者）8人<small>アナンタ・スークシュマ・シヴォッタマ・エーカネートラ・エーカルドラ・トリムールティ・シュリーカンタ・シカンディン ／ 知無分者から</small></div>
+  <div class="l2"><b>マントラ</b> 7000万<small>創造の初めに覆いを裂かれた個我 ／ 知無分者から</small></div>
+  <div class="l3"><b>下位のマントラ主宰者</b> 118人<small>円輪主8・シュリーカンタ1・クローダ等8・100ルドラ・ヴィーラバドラ1 ／ 帰滅無分者から ／ 不浄道の監督官</small></div>
+  <div class="l4"><b>清浄我</b>（阿闍梨・修行者・後継者など）／ その下に <b>有分者</b>（輪廻する個我）</div>
+</div>
+<div class="tbl"><table>
+<thead><tr><th>役職</th><th>出身</th><th>人数</th><th>位置・任務</th></tr></thead>
+<tbody>
+<tr><td>上位のマントラ主宰者</td><td>知無分者</td><td class="c">8</td><td>イーシュヴァラ原理に依拠。マントラ等を促し、創造・存続・帰滅・閉じ込め・恩寵の五つの御業を担う。不浄道の作者はアナンタ</td></tr>
+<tr><td>円輪主（マンダリン）</td><td>帰滅無分者</td><td class="c">8</td><td>カラーの上</td></tr>
+<tr><td>シュリーカンタ</td><td>〃</td><td class="c">1</td><td>グナ原理に住み、下位世界の作者</td></tr>
+<tr><td>クローダ等</td><td>〃</td><td class="c">8</td><td>グナの上</td></tr>
+<tr><td>100ルドラ</td><td>〃</td><td class="c">100</td><td>梵卵を支える</td></tr>
+<tr><td>ヴィーラバドラ</td><td>〃</td><td class="c">1</td><td>100ルドラの監督官</td></tr>
+<tr><td>マントラ</td><td>知無分者</td><td class="c">7000万</td><td>恩寵の「手段」</td></tr>
+</tbody></table></div>
+<div class="note"><b>上下の差は行為能力だけ。</b>マントラ大主宰者は職務垢に動かされるので、行為能力の点でシヴァに劣ります。マントラや下位の主宰者はさらに劣ります。しかし全知である点は、全員がまったく等しい。大帰滅で職務が休みになると、全員が解脱します（ad k.43d）。</div>
+<h3>恩寵の二つの経路 <span class="kk">kk.35–37</span></h3>
+<p>7000万のマントラは、半分ずつ違う仕方で働きます（訳注52・53）。</p>
+<div class="flow"><div><b>前半 3500万</b>依り代なし</div><span>：</span><div>シヴァ</div><span>→</span><div>マントラ</div><span>→</span><div>人々</div></div>
+<div class="flow"><div><b>後半 3500万</b>阿闍梨を依り代に</div><span>：</span><div>シヴァ</div><span>→</span><div>マントラ</div><span>→</span><div>阿闍梨</div><span>→</span><div>人々</div></div>
+<div class="tbl"><table>
+<thead><tr><th>恩寵行為（ディークシャー）での役割</th><th>誰が</th></tr></thead>
+<tbody>
+<tr><td>行為主体 <i>kartṛ</i></td><td>上位・下位の呪文主宰者、阿闍梨</td></tr>
+<tr><td>手段 <i>karaṇa</i></td><td>マントラ</td></tr>
+</tbody></table></div>
+<p class="read">→ 対訳で読む：<a href="tattvasangraha-taiyaku.html#s12">§12</a>（12.2.3 以下）</p>
+</section>
+
+<!-- ===================================================== 13 -->
+<section id="diksa">
+<h2><span class="no">13</span>ディークシャー：解脱をもたらす儀礼</h2>
+<p>シャイヴァ・シッダーンタでは、<strong>知識だけでは解脱できません</strong>。垢は物質（<i>dravya</i>）なので、眼の覆膜と同じく、知るだけでは取れないからです。眼科医の手術のように、ディークシャーという主宰神の働きによってのみ除かれます（ad k.30）。</p>
+<div class="cols">
+  <div class="card op"><h4>ヴェーダーンタ・サーンキヤ</h4>知のみによって解脱する</div>
+  <div class="card"><h4>本書</h4>ディークシャー＝シヴァの能力の働き。阿闍梨を依り代とする場合も、依り代なしの場合もある。毒消しのように、垢・業・マーヤーの結果を忽ちに断つ</div>
+</div>
+<h3>ディークシャーで業はどうなるか <span class="kk">kk.39–40</span></h3>
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 260" role="img" aria-label="ディークシャーと三種類の業">
+  <line x1="40" y1="40" x2="620" y2="40" class="ln"/>
+  <line x1="250" y1="22" x2="250" y2="245" stroke="var(--red)" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="250" y="16" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--red)">ディークシャー</text>
+  <line x1="470" y1="22" x2="470" y2="245" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="2 4"/>
+  <text x="470" y="16" text-anchor="middle" font-size="13" class="mut">死</text>
+  <text x="44" y="34" font-size="11" class="mut">過去</text><text x="616" y="34" font-size="11" class="mut" text-anchor="end">未来</text>
+  <g font-size="12">
+  <rect x="40" y="60" width="210" height="34" rx="6" fill="var(--band)" stroke="var(--line)"/><text x="50" y="82">多生に積まれた業</text>
+  <rect x="250" y="60" width="370" height="34" rx="6" fill="var(--red-soft)"/><text x="262" y="82" style="fill:var(--red)" font-weight="700">種子のように燃やされる</text>
+  <rect x="40" y="108" width="210" height="34" rx="6" fill="var(--band)" stroke="var(--line)"/><text x="50" y="130">今の身体を起こした業</text>
+  <rect x="250" y="108" width="220" height="34" rx="6" fill="var(--gold-soft)"/><text x="262" y="130" class="gold" font-weight="700">享受し尽くすまで身体が続く</text>
+  <rect x="250" y="156" width="370" height="34" rx="6" fill="var(--green-soft)"/><text x="262" y="178" style="fill:var(--green)" font-weight="700">ディークシャー後の行為：塩土に植えた種のように実らない</text>
+  <rect x="250" y="204" width="370" height="34" rx="6" fill="var(--accent-soft)"/><text x="262" y="219" class="acc" font-weight="700">例外：特殊な教示書に基づく行為・その違反</text><text x="262" y="233" class="acc" font-size="11">修行者のマントラ懇請は成就をもたらし、違反は失墜をもたらす</text>
+  </g>
+</svg></div>
+<figcaption><b>図9　ディークシャーと業。</b>通常のディークシャーは、今の身体を起こした業（<i>prārabdha</i>）を残す。だから受けてすぐ死ぬことはない（k.39ab、『キラナ』）。<b>即日涅槃ディークシャー</b>（<i>sadyonirvāṇa</i>）はこの業まで滅ぼすが、それでも轆轤が惰性で回り続けるように、潜在余力でしばらく身体が保たれる（『サーンキヤ・カーリカー』67cd の比喩）。</figcaption>
+</figure>
+<h3>効果の証拠：秤のディークシャー <span class="kk">k.38</span></h3>
+<div class="flow">
+  <div><b>①</b>マントラをかけた秤皿に載せ、重さを量る</div><span>→</span>
+  <div><b>②</b>「打撃マントラ」などで浄化する</div><span>→</span>
+  <div><b>③</b>もう一度量ると軽くなっている＝罪が離れた</div><span>→</span>
+  <div><b>④</b>目に見える効果から、目に見えない束縛の除去も推論できる</div>
+</div>
+<p>解毒・除霊・錬金術など、効果が目に見える分野でシヴァの聖典が有効である。だから、目に見えない解脱についても正しいと推論でき、シヴァは最高の「信頼できる人」（<i>āpta</i>）だと論証される、という論法です。</p>
+<h3>入門後の生活と誓戒違反 <span class="kk">kk.40–41</span></h3>
+<div class="tbl"><table>
+<thead><tr><th>受者のタイプ</th><th>求められること</th><th>帰趨</th></tr></thead>
+<tbody>
+<tr><td>シャクティの降下が強く、違反のない者</td><td>誓戒のお勤め（沐浴・供養など）を実行する</td><td>死後ただちに解脱</td></tr>
+<tr><td>降下が弱く、障害から違反した者</td><td>補修儀礼を行えば浄化される</td><td>行わなければ、しばらくピシャーチャの王位を経験し、<strong>その後で解脱</strong></td></tr>
+<tr><td>見返り目当てに偽って受けた者</td><td>—</td><td>救済されない。グルの方が補修儀礼を行う責任を負う</td></tr>
+<tr><td>依存的ディークシャー（<i>sāpekṣa</i>）の受者</td><td>誓戒のお勤めをすべて実行</td><td rowspan="2">お勤めを実行できること自体が、ディークシャーが完成した証拠になる</td></tr>
+<tr><td>非依存的ディークシャー（<i>nirapekṣa</i>）の受者（子供など）</td><td>グルへの奉仕・シヴァ供養をできる範囲で</td></tr>
+</tbody></table></div>
+<div class="note"><b>ヴェーダの社会秩序は守る。</b>種姓・住期（<i>varṇāśrama</i>）の慣行は、心の中でも踏み越えてはなりません。どの住期でディークシャーを受けても、その住期にとどまったままシヴァの誓戒を守ります（ad k.40）。この引用は、後で聖典の正統性を論じる場面でもう一度使われます（§16）。</div>
+</section>
+
+<!-- ===================================================== 14 -->
+<section id="mantra">
+<h2><span class="no">14</span>マントラと言葉</h2>
+<div class="cols">
+  <div class="card"><h4>第一義：マントラは「存在」</h4>語源は man（思う＝全知）＋ tra（救う＝恩寵）。第一義的には、シヴァのシャクティと、その恩寵を受けた個我（7000万のマントラ）を指す（ad k.34）。</div>
+  <div class="card"><h4>転義：マントラは「言葉」</h4>真言（音声）は無情なので、思考・救済の属性を持たない。それを「マントラ」と呼ぶのは、第一義のマントラを<em>表示する</em>からにすぎない（k.44cd）。</div>
+</div>
+<figure>
+<div class="flow">
+  <div><b>真言</b>「シヴァ」などの言葉。神像のような依り代</div><span>→</span>
+  <div><b>表示</b>言葉は必ず対象に終着する（瓶という語のように）</div><span>→</span>
+  <div><b>神格（マントラ）</b>有情の存在が真言の低唱を通じて果報を与える</div>
+</div>
+<figcaption><b>図10　真言が働く仕組み。</b>ミーマーンサーの「神格は言葉（マントラ）にすぎない」という説は退けられる。無情なものは、有情のものが監督して初めて働くからである。</figcaption>
+</figure>
+<div class="tbl"><table>
+<thead><tr><th>問い</th><th>本書の答え</th><th>偈</th></tr></thead>
+<tbody>
+<tr><td>言葉は常住か</td><td>否。言葉には配列があるので、瓶と同じく作られたもの</td><td class="c">ad 44cd</td></tr>
+<tr><td>言葉と意味の関係は常住か</td><td>否。協約（<i>saṅketa</i>）による</td><td class="c">ad 44cd</td></tr>
+<tr><td>誰が真言を作ったか</td><td>シヴァ。子に名を付けるのは子を知る父であるように、対象を知る者が命名者になる</td><td class="c">45</td></tr>
+<tr><td>言葉の質料は何か</td><td>大マーヤー（クンダリニー）。清浄道の諸世界の質料でもある</td><td class="c">ad 45</td></tr>
+</tbody></table></div>
+<h3>言語原理の展開（『ムリゲーンドラ』） <span class="kk">ad k.45</span></h3>
+<div class="flow">
+  <div><b>シャクティ</b>能力（上位ビンドゥ）</div><span>→</span>
+  <div><b>ナーダ</b>音響</div><span>→</span>
+  <div><b>ビンドゥ</b>滴</div><span>→</span>
+  <div><b>アクシャラ</b>音節</div><span>→</span>
+  <div><b>マートリカー</b>字母（音素）</div>
+</div>
+<p class="read">→ 対訳で読む：<a href="tattvasangraha-taiyaku.html#s12">§12</a>（12.2.4 マントラ、12.2.6.5 真言 以下）</p>
+</section>
+
+<!-- ===================================================== 15 -->
+<section id="siva">
+<h2><span class="no">15</span>シヴァの一性と解脱</h2>
+<h3>区別は「実在」か「名目」か <span class="kk">kk.46–50</span></h3>
+<p>呪文（マントラ）と呪文主宰者には、個我・シャクティ・シヴァという三つの側面があるとされます（k.46）。ではシヴァ自身も、アナンタやサダーシヴァなどとして多様化するのでしょうか。本書の答えは、側面によって区別の性格が違う、というものです。</p>
+<div class="tbl"><table>
+<thead><tr><th>側面</th><th>区別</th><th>理由</th></tr></thead>
+<tbody>
+<tr><td>個我の側面</td><td><span class="tag">第一義的（実在）</span></td><td>個我は多数で、開顕者の違いによって認識・行為の優劣が実際に見られる（k.49）</td></tr>
+<tr><td>シヴァ・シャクティの側面</td><td><span class="tag g">第二義的（転義）</span></td><td>シヴァは一者で変容しない。変容するなら無情な被造物になってしまう。監督する対象の違いが映っているだけ（k.47, 50）</td></tr>
+</tbody></table></div>
+<div class="cols">
+  <div class="card op"><h4>反論：ヨーガ行者のように <span class="kk">k.48ab</span></h4>ヨーガ行者が多くの身体をとるように、シヴァも無数の体をとって別名で呼ばれるのではないか。</div>
+  <div class="card"><h4>答え <span class="kk">k.48cd</span></h4>シヴァの「体」はシャクティにほかならず、それは一つ。シヴァは無垢なので、本当に身体と結び付くことはない。「五つの口・十五の目」という描写は、瞑想のためのものにすぎない。</div>
+</div>
+<div class="tbl"><table>
+<thead><tr><th>シヴァの呼び方</th><th>意味</th></tr></thead>
+<tbody>
+<tr><td>有分者（<i>sakala</i>）</td><td>職務の状態。38のカラー（サディヨージャータ等の真言）に区別されたシャクティを「体」とする</td></tr>
+<tr><td>無分者（<i>niṣkala</i>）</td><td>働きの止んだシャクティと結び付いた状態</td></tr>
+<tr><td>ハラ（<i>Hara</i>）</td><td>家畜から索縄を「取り去り」、上の位へ「連れて行く」（どちらも <i>harati</i>）者（k.53）</td></tr>
+</tbody></table></div>
+<p class="note"><b>注意：</b>同じ「有分者」（<i>sakala</i>）という語が、個我について（§11）とシヴァについてとで、違う意味で使われています。</p>
+
+<h3>二つの解脱 <span class="kk">kk.54–58</span></h3>
+<div class="cols">
+  <div class="card"><h4>下位の解脱</h4>マントラ性・マントラ主宰者性。シヴァに動かされる立場だが、マーヤーを超えて無垢なので、もう輪廻しない。いずれ上位の解脱へ赴く。</div>
+  <div class="card"><h4>上位（最上）の解脱</h4>シヴァと等しくなること（<i>śivasāmya</i>）。一切を対象とする認識・行為が輝き出す。シヴァと<em>同一</em>になるのではない。</div>
+</div>
+<div class="tbl"><table>
+<thead><tr><th></th><th>シヴァ</th><th>解脱した個我</th></tr></thead>
+<tbody>
+<tr><td>全知・全能か</td><td class="yes">○</td><td class="yes">○</td></tr>
+<tr><td>その能力に始まり・終わりはあるか</td><td>ない</td><td>ない（もともと個我にある）</td></tr>
+<tr><td>能力はどう現れたか</td><td>無始以来現れている</td><td>垢に覆われていたのを、シヴァによって開顕された</td></tr>
+<tr><td>数</td><td>一</td><td>多数。個我ごとに別々の解脱がある</td></tr>
+</tbody></table></div>
+<h3>他学派の解脱論への批判</h3>
+<div class="tbl"><table>
+<thead><tr><th>学派・説</th><th>主張</th><th>批判</th><th>偈</th></tr></thead>
+<tbody>
+<tr><td>獣主派（パーシュパタ）</td><td>主宰神の性質が個我に「転移」する</td><td>能力は以前から個我にある。形のないものは移らない。転移の実例もない</td><td class="c">56ab</td></tr>
+<tr><td>（普遍としての解脱）</td><td>解脱は牛性のような一つの普遍</td><td>普遍は類似性にすぎない。一つなら一人の解脱で全員が解脱してしまう</td><td class="c">56ab</td></tr>
+<tr><td>ヴェーダーンタ</td><td>最高我への融没</td><td>個我は何度も別々に見られてきた</td><td class="c">56cd</td></tr>
+<tr><td>ニヤーヤ</td><td>解脱では意識が無くなる</td><td>個我も能力も無始・常住なので滅しない</td><td class="c">57ab</td></tr>
+<tr><td>流れの主宰神論者</td><td>前任の主宰神の自在性が滅して、次の解脱者に生じる</td><td>きっかけであるシヴァもシャクティも無くならない</td><td class="c">57cd</td></tr>
+<tr><td>ヨーガ学派</td><td>シヴァは統覚機能などで見られる</td><td>内官は索縄の側。シヴァを見るのは、シヴァに力づけられた個我自身の能力</td><td class="c">ad 31</td></tr>
+</tbody></table></div>
+<p>これらの批判の多くは、サディヨージョーティス自身の『パラモークシャ・ニラーサ・カーリカー』での議論を下敷きにしています（訳注67–76、Watson <i>et al.</i> 2013 を参照）。</p>
+<p class="read">→ 対訳で読む：<a href="tattvasangraha-taiyaku.html#s14">§14 シヴァと解脱</a></p>
+</section>
+
+<!-- ===================================================== 16 -->
+<section id="agama">
+<h2><span class="no">16</span>聖典の権威：なぜシヴァの教えだけが正しいか</h2>
+<p>最後の第59偈の註で、アゴーラシヴァはシヴァ教典の正統性を論じます。面白いのは、ヴェーダ解釈学（ミーマーンサー）の道具立てをそのまま使っている点です。</p>
+<figure>
+<div class="flow">
+  <div><b>前提</b>全知者が説いた教えだけが正しい認識手段になる</div><span>→</span>
+  <div><b>他の聖典</b>非全知者が作ったので、互いに矛盾する（クマーリラの偈）</div><span>→</span>
+  <div><b>シヴァ教典</b>他の聖典が到達する地位を認めたうえで、それらが知らないことを照らす</div><span>→</span>
+  <div><b>結論</b>他の認識手段に否定されず、より多くの果報をもたらす。ヴェーダ信者も受け入れるべき</div>
+</div>
+<figcaption><b>図11　論証の流れ。</b>「未達の対象に達するのが正しい認識手段」という定義は、ミーマーンサーのものである。</figcaption>
+</figure>
+<div class="note"><b>クマーリラの偈の転用。</b>「善逝（ブッダ）が全知者だというなら、カピラがそうでない根拠は何か。両者とも全知者なら、なぜ見解が違うのか」。もともとクマーリラが全知者の存在を疑うために使った論法です。アゴーラシヴァはこれを、他宗教の聖典を批判するために使っています。</div>
+<div class="tbl"><table>
+<thead><tr><th>伝承が正統であるための条件（クマーリラ）</th><th>シヴァ教典の場合</th></tr></thead>
+<tbody>
+<tr><td>ヴェーダと矛盾しない</td><td>種姓・住期の慣行を守るよう説く</td></tr>
+<tr><td>根源が断たれていない</td><td>ウパニシャッド（『アタルヴァシラス』『シュヴェーターシュヴァタラ』）にリンガ供養が見える</td></tr>
+<tr><td>一部の人だけのものではない</td><td>ヴェーダに通じる者も受け入れている。叙事詩・プラーナの聖仙や英雄がシヴァを祀る（『マハーバーラタ』のナラ・ナーラーヤナ、アシュヴァッターマン、クリシュナ）</td></tr>
+</tbody></table></div>
+<p class="read">→ 対訳で読む：<a href="tattvasangraha-taiyaku.html#s14">§14</a>（14.5 シヴァだけを宥めるべし 以下）・<a href="tattvasangraha-taiyaku.html#s15">§15 結</a></p>
+</section>
+
+<!-- ===================================================== 17 -->
+<section id="rivals">
+<h2><span class="no">17</span>論敵一覧</h2>
+<p>短い本ですが、インド哲学のほぼ全学派と対話しています。</p>
+<div class="tbl"><table>
+<thead><tr><th>学派</th><th>批判される主な論点</th><th>箇所</th></tr></thead>
+<tbody>
+<tr><td>サーンキヤ</td><td>グナ＝原質、離欲の無、個我の非行為者性、ミルクの比喩、個我は常に無垢、知による解脱</td><td>kk.9–18, 25, 30</td></tr>
+<tr><td>ニヤーヤ・ヴァイシェーシカ</td><td>地は香のみ、音は虚空のみの性質、原子論、虚空の常住、行為器官の否認、感覚器官が元素からなること、解脱での意識の消滅</td><td>kk.2–9, 57</td></tr>
+<tr><td>ミーマーンサー</td><td>虚空を知覚対象とする説、神格は言葉にすぎない説、言葉の常住（一方で論法は大いに借用）</td><td>k.2, 44–45, 59</td></tr>
+<tr><td>ヴェーダーンタ</td><td>ブラフマンが質量因、知のみによる解脱、最高我への融没</td><td>kk.28, 30, 56</td></tr>
+<tr><td>パーンチャラートラ</td><td>ナーラーヤナ（最高の原質）が世界原因</td><td>k.28</td></tr>
+<tr><td>ヨーガ学派</td><td>シヴァが統覚機能などの対象になる</td><td>k.31</td></tr>
+<tr><td>獣主派（パーシュパタ）</td><td>主宰神の性質の転移としての解脱</td><td>k.56</td></tr>
+<tr><td>流れの主宰神論者</td><td>主宰神の交代</td><td>kk.47, 57</td></tr>
+<tr><td>仏教</td><td>主体の刹那滅、仏典の権威</td><td>kk.29, 59</td></tr>
+<tr><td>ジャイナ教</td><td>身体大で伸縮する個我</td><td>k.29</td></tr>
+<tr><td>チャールヴァーカ</td><td>虚空の否定</td><td>k.2</td></tr>
+</tbody></table></div>
+</section>
+
+<!-- ===================================================== 18 -->
+<section id="gloss">
+<h2><span class="no">18</span>用語集</h2>
+<dl class="gl">
+<dt>原理<i>tattva</i></dt><dd>世界を構成する階層的なカテゴリー。本書は地からシヴァまでを論証する</dd>
+<dt>不浄道・清浄道<i>aśuddhādhvan / śuddhādhvan</i></dt><dd>マーヤーから生じる下位世界と、大マーヤー（ビンドゥ）から生じる上位世界。不浄道の作者はアナンタ、清浄道の作者はシヴァ</dd>
+<dt>マーヤー<i>māyā</i></dt><dd>不浄道の唯一の質量因。常住・遍在・無情・単一</dd>
+<dt>大マーヤー・クンダリニー<i>mahāmāyā, kuṇḍalinī</i></dt><dd>清浄道の世界と真言の言葉の質量因。上位マーヤー、ビンドゥとも</dd>
+<dt>五つの鎧<i>kañcuka</i></dt><dd>カラー・時・制限・限定的認識能力・欲源。個我を限定して享受を可能にする</dd>
+<dt>限定的行為能力<i>kalā</i></dt><dd>個我を覆う垢の一部を裂いて、認識・行為を部分的に開顕するもの</dd>
+<dt>限定的認識能力<i>vidyā</i></dt><dd>統覚機能を個我に意識させる「最上位の手段」。清浄知（<i>śuddhavidyā</i>）とは別物</dd>
+<dt>欲源<i>rāga</i></dt><dd>享受対象への欲求を起こさせる原理</dd>
+<dt>開顕／開顕者<i>abhivyakti / abhivyañjaka</i></dt><dd>もともとある能力を現れさせること／現れさせるもの</dd>
+<dt>家畜<i>paśu</i></dt><dd>垢に覆われた個我。三分類がある（§11）</dd>
+<dt>索縄<i>pāśa</i></dt><dd>個我を縛るもの。垢・業・マーヤー由来のもの</dd>
+<dt>垢<i>mala</i></dt><dd>個我の認識・行為を覆う無始の物質的な覆い。知識では除けない</dd>
+<dt>微細身<i>sūkṣmadeha</i></dt><dd>カラーから地までの30原理からなる、個我ごとの身体。八つのプリとも</dd>
+<dt>地平<i>bhuvana</i></dt><dd>全ての個我に共通する世界。身体や対象の土台</dd>
+<dt>清浄我<i>śuddhātman</i></dt><dd>ディークシャーで束縛が除かれ、認識・行為が露わになった個我</dd>
+<dt>ディークシャー<i>dīkṣā</i></dt><dd>入門儀礼。恩寵の対象に向けたシヴァの能力の働き。束縛を断つ</dd>
+<dt>即日涅槃ディークシャー<i>sadyonirvāṇadīkṣā</i></dt><dd>今の身体を起こした業まで滅ぼすディークシャー</dd>
+<dt>シャクティの降下<i>śaktipāta</i></dt><dd>垢の熟成に応じて個我に降りるシヴァの能力。強さに段階がある</dd>
+<dt>マントラ<i>mantra</i></dt><dd>第一義的には恩寵の手段となる解放された個我（7000万）。転義的には、それを表示する真言</dd>
+<dt>マントラ（大）主宰者<i>mantreśvara, mantramaheśvara</i></dt><dd>役職に就いた清浄我。上位8人と下位118人（§12）</dd>
+<dt>阿闍梨・修行者・後継者<i>ācārya, sādhaka, putraka</i></dt><dd>入門者の区分。阿闍梨はディークシャーを授け、修行者は成就（享受）を目指し、後継者は阿闍梨の位を目指す</dd>
+<dt>シヴァとの同等性<i>śivasāmya</i></dt><dd>最上の解脱。一切を対象とする認識・行為がシヴァと等しく輝き出すこと</dd>
+</dl>
+</section>
+
+</main>
+<footer>
+  <p>この解説は、片岡啓「<i>Tattvasaṃgrahalaghuṭīkā</i>——和訳と原典——」『南アジア古典学』10 (2015), 173–280（KATAOKA Kei, “<i>Tattvasaṃgrahalaghuṭīkā</i>: Translation and Text,” <i>South Asian Classical Studies</i> 10）の和訳・訳注・解題をもとに、内容を図表に整理したものです。図表の構成と説明文はこのページのために作成しました。文中の「訳注N」は論文の脚注番号です。</p>
+  <p><a href="tattvasangraha-taiyaku.html">原文と和訳の対訳（解説つき）</a>　／　<a href="tattvasangraha-laghutika.html">解題・和訳・校訂本</a>　／　<a href="index.html">カーダンバリー トップ</a></p>
+</footer>
+</body>
+</html>
