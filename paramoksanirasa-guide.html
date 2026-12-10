@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>図解 パラモークシャニラーサ</title>
+<meta name="description" content="サディヨージョーティス『他派解脱説批判頌』とバッタ・ラーマカンタの註の内容を、図と表で解説する。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{
+  --bg:#f6f3ec; --card:#fffdf8; --ink:#23201b; --muted:#6c655a; --line:#ddd5c6; --band:#efe9dd;
+  --accent:#1f5f6b; --accent-soft:#dbe9ea; --gold:#9a6b12; --gold-soft:#f5e7c6;
+  --pure:#f3e6c4; --pure-ink:#6d4b07; --impure:#dfe8ea; --impure-ink:#1f4f59; --soul:#eadcef; --soul-ink:#5b3a6b;
+  --red:#a0412d; --red-soft:#f4dfd8; --green:#3d6b2f; --green-soft:#e1ecd9;
+  --f-jp:"Zen Kaku Gothic New",system-ui,sans-serif; --f-head:"Shippori Mincho B1",serif; --f-ia:"Gentium Book Plus",Georgia,serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#191714; --card:#22201c; --ink:#ece6da; --muted:#a69d8e; --line:#3d3830; --band:#2b2823;
+    --accent:#7fc0cb; --accent-soft:#203a3f; --gold:#e0b45c; --gold-soft:#3d321b;
+    --pure:#3d321b; --pure-ink:#f0d08a; --impure:#20363b; --impure-ink:#a9d6de; --soul:#35283b; --soul-ink:#dcc0ea;
+    --red:#e58f7b; --red-soft:#3f2620; --green:#a6cf93; --green-soft:#263321;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#191714; --card:#22201c; --ink:#ece6da; --muted:#a69d8e; --line:#3d3830; --band:#2b2823;
+  --accent:#7fc0cb; --accent-soft:#203a3f; --gold:#e0b45c; --gold-soft:#3d321b;
+  --pure:#3d321b; --pure-ink:#f0d08a; --impure:#20363b; --impure-ink:#a9d6de; --soul:#35283b; --soul-ink:#dcc0ea;
+  --red:#e58f7b; --red-soft:#3f2620; --green:#a6cf93; --green-soft:#263321;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-jp);font-size:16.5px;line-height:1.9;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+i,.ia{font-family:var(--f-ia)}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+nav.toc{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.toc ol{list-style:none;margin:0 auto;padding:8px 16px;display:flex;gap:6px;overflow-x:auto;max-width:1100px;scrollbar-width:thin}
+nav.toc a{display:block;white-space:nowrap;font-size:.8rem;padding:3px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);text-decoration:none;color:var(--ink)}
+nav.toc a b{color:var(--accent);margin-right:4px}
+nav.toc a.out{background:var(--accent);color:var(--card);border-color:var(--accent)}
+header.hero{padding:40px 16px 18px}
+.eyebrow{font-size:.78rem;letter-spacing:.16em;color:var(--gold);font-weight:700}
+h1{font-family:var(--f-head);font-size:clamp(1.9rem,6vw,2.8rem);line-height:1.25;margin:.25em 0 .2em}
+h1 small{display:block;font-family:var(--f-ia);font-weight:400;font-size:.5em;color:var(--muted);margin-top:.3em}
+.lead{font-size:1.02rem}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.btns a{font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--accent);text-decoration:none}
+.btns a.pri{background:var(--accent);color:var(--card)}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:18px 0 6px}
+.summary div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.92rem;line-height:1.7}
+.summary b{display:block;font-family:var(--f-head);font-size:1.05rem;color:var(--accent);margin-bottom:2px}
+section{padding:26px 0 8px;border-top:1px solid var(--line);margin-top:22px}
+h2{font-family:var(--f-head);font-size:1.55rem;line-height:1.35;margin:0 0 .5em;display:flex;gap:.5em;align-items:baseline}
+h2 .no{color:var(--accent);font-size:1.2em}
+h3{font-family:var(--f-head);font-size:1.15rem;margin:1.4em 0 .4em}
+.kk{font-family:var(--f-ia);font-style:italic;color:var(--muted);font-size:.85rem;font-weight:400}
+.read{font-size:.82rem;margin:.2em 0 .8em}
+.read a{text-decoration:none;border-bottom:1px dotted var(--accent)}
+figure{margin:16px 0 20px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 12px 10px}
+figure .sc{overflow-x:auto;-webkit-overflow-scrolling:touch}
+figure svg{display:block;width:100%;height:auto;margin:0 auto}
+figure svg.wide{min-width:560px}
+figcaption{font-size:.82rem;color:var(--muted);margin-top:8px;line-height:1.6}
+figcaption b{color:var(--ink)}
+svg text{font-family:var(--f-jp);fill:var(--ink)}
+svg .ia{font-family:var(--f-ia);font-style:italic}
+svg .mut{fill:var(--muted)}
+svg .acc{fill:var(--accent)}
+svg .gold{fill:var(--gold)}
+svg .ln{stroke:var(--muted);stroke-width:1.4;fill:none}
+svg .lnA{stroke:var(--accent);stroke-width:1.6;fill:none}
+svg .bx{fill:var(--card);stroke:var(--line);stroke-width:1.2}
+svg .bxP{fill:var(--pure);stroke:var(--gold);stroke-width:1}
+svg .bxI{fill:var(--impure);stroke:var(--accent);stroke-width:1}
+svg .bxS{fill:var(--soul);stroke:var(--soul-ink);stroke-width:1;stroke-dasharray:5 3}
+svg .tP{fill:var(--pure-ink)} svg .tI{fill:var(--impure-ink)} svg .tS{fill:var(--soul-ink)}
+.tbl{overflow-x:auto;margin:12px 0 18px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.9rem;line-height:1.6;background:var(--card)}
+th,td{border:1px solid var(--line);padding:6px 9px;vertical-align:top;text-align:left}
+th{background:var(--band);font-weight:700;white-space:nowrap}
+td.c,th.c{text-align:center}
+td.yes{color:var(--green);text-align:center;font-weight:700}
+td.no{color:var(--red);text-align:center}
+.tag{display:inline-block;font-size:.72rem;padding:0 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-left:4px;white-space:nowrap;font-weight:700;vertical-align:1px}
+.tag.g{background:var(--gold-soft);color:var(--gold)}
+.tag.r{background:var(--red-soft);color:var(--red)}
+.note{background:var(--band);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:10px 14px;margin:14px 0;font-size:.93rem}
+.note b:first-child{color:var(--gold)}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin:12px 0}
+.flow>div{flex:1 1 120px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.86rem;line-height:1.55;position:relative}
+.flow>div b{display:block;color:var(--accent);font-size:.95rem}
+.flow>span{align-self:center;color:var(--muted);font-weight:700}
+@media (max-width:560px){.flow{flex-direction:column}.flow>span{transform:rotate(90deg);align-self:center;line-height:1}}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:12px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.9rem;line-height:1.7}
+.card h4{margin:0 0 4px;font-size:1rem;color:var(--accent)}
+.card.op h4{color:var(--red)}
+.pyr{display:flex;flex-direction:column;align-items:center;gap:5px;margin:14px 0}
+.pyr>div{text-align:center;border-radius:8px;padding:6px 10px;font-size:.88rem;line-height:1.5;border:1px solid var(--line)}
+.pyr .l0{width:34%;background:var(--gold);color:var(--card);font-weight:700;border-color:var(--gold)}
+.pyr .l1{width:52%;background:var(--pure)}
+.pyr .l2{width:68%;background:var(--pure)}
+.pyr .l3{width:84%;background:var(--impure)}
+.pyr .l4{width:100%;background:var(--band)}
+.pyr small{display:block;color:var(--muted);font-size:.78rem}
+@media (max-width:560px){.pyr>div{width:100%!important}}
+dl.gl{display:grid;grid-template-columns:minmax(8.5em,auto) 1fr;gap:4px 14px;font-size:.9rem;line-height:1.65}
+dl.gl dt{font-weight:700}
+dl.gl dt i{display:block;font-weight:400;color:var(--muted);font-size:.85em}
+dl.gl dd{margin:0;border-bottom:1px dashed var(--line);padding-bottom:4px}
+@media (max-width:560px){dl.gl{grid-template-columns:1fr}dl.gl dd{padding-left:1em}}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:18px 16px 40px;font-size:.82rem;color:var(--muted);line-height:1.7}
+</style>
+</head>
+<body>
+<nav class="toc" aria-label="目次">
+  <ol>
+    <li><a href="#about"><b>1</b>どんな本か</a></li>
+    <li><a href="#plan"><b>2</b>全体の構成</a></li>
+    <li><a href="#twenty"><b>3</b>二十の解脱説</a></li>
+    <li><a href="#kin"><b>4</b>同類と異類</a></li>
+    <li><a href="#samata"><b>5</b>同等性の四つの型</a></li>
+    <li><a href="#sankranti"><b>6</b>転移説批判</a></li>
+    <li><a href="#bauddha"><b>7</b>仏教と自己</a></li>
+    <li><a href="#carvaka"><b>8</b>唯物論と刹那滅</a></li>
+    <li><a href="#laya"><b>9</b>融没と再帰</a></li>
+    <li><a href="#vedanta"><b>10</b>世界は虚妄か</a></li>
+    <li><a href="#kaivalya"><b>11</b>独存と残る業</a></li>
+    <li><a href="#ladder"><b>12</b>到達できる階層</a></li>
+    <li><a href="#concl"><b>13</b>結論と聖典観</a></li>
+    <li><a href="#gloss"><b>14</b>用語集</a></li>
+    <li><a href="paramoksanirasa-taiyaku.html" class="out">対訳へ</a></li>
+  </ol>
+</nav>
+
+<header class="hero wrap">
+  <div class="eyebrow">シャイヴァ・シッダーンタを図で読む</div>
+  <h1>図解 パラモークシャニラーサ<small>Sadyojyotis, <i>Paramokṣanirāsakārikā</i> with Bhaṭṭa Rāmakaṇṭha's <i>Vṛtti</i></small></h1>
+  <p class="lead">サディヨージョーティスの『他派解脱説批判頌』（<i>Paramokṣanirāsakārikā</i>）は、他の学派や宗派が説く「解脱」を二十通り挙げ、それが本当の解脱ではないことを一つずつ示す59偈の論書です。カシミールのバッタ・ラーマカンタが註を付けました。註は仏教、チャールヴァーカ、ヴェーダーンタ、サーンキヤなど、当時の主要な思想と正面から論争しています。このページでは、その議論を図と表で整理します。</p>
+  <div class="summary">
+    <div><b>何を論じるか</b>独存、融没、全面的消滅、主宰神との同等性など、二十通りの「解脱」。どれも本当の解脱ではないことを示す</div>
+    <div><b>何が基準か</b>解脱とは、魂に本来そなわる「知る力」と「行う力」が、覆いを除かれてシヴァと等しく顕れること（顕現としての同等性）</div>
+    <div><b>何のためか</b>弟子が劣った果報の手段に迷い込まないため。ディークシャー（入門儀礼）だけが解脱の原因であることを示す</div>
+  </div>
+  <div class="btns">
+    <a class="pri" href="paramoksanirasa-taiyaku.html">原文と和訳の対訳を読む</a>
+    <a href="paramoksanirasa-taiyaku.html#kada">科段（詳細な目次）</a>
+    <a href="tattvasangraha-guide.html">図解 タットヴァ・サングラハ</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ===================================================== 1 -->
+<section id="about">
+<h2><span class="no">1</span>どんな本か</h2>
+<div class="tbl"><table>
+<tr><th>本文</th><td><i>Paramokṣanirāsakārikā</i>「他派の解脱［説］を退ける頌」全59偈。聖典『ラウラヴァ・スートラサングラハ』（<i>Rauravasūtrasaṃgraha</i>）への註『ラウラヴァ・ヴリッティ』の一部</td></tr>
+<tr><th>著者</th><td>サディヨージョーティス（Sadyojyotis）。シャイヴァ・シッダーンタの教義を論理的に体系化した最初期の理論家。c. 675–725</td></tr>
+<tr><th>註釈</th><td><i>Paramokṣanirāsakārikāvṛtti</i>。バッタ・ラーマカンタ（Bhaṭṭa Rāmakaṇṭha）作。父はナーラーヤナカンタ。カシミールで活動。c. 950–1000</td></tr>
+<tr><th>底本</th><td>Alex Watson, Dominic Goodall, S.L.P. Anjaneya Sarma, <i>An Enquiry into the Nature of Liberation: Bhaṭṭa Rāmakaṇṭha's Paramokṣanirāsakārikāvṛtti</i>, Pondicherry 2013（IFP/EFEO）</td></tr>
+<tr><th>このサイトの和訳</th><td>サンスクリットからの直接訳。のちに Watson らの英訳と照合し、原則としてそれに従って改め、異なる点は対訳ページの解説に「Watson 訳との異同」として記した</td></tr>
+</table></div>
+
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 170" role="img" aria-label="年表：サディヨージョーティス675–725年頃、ラーマカンタ950–1000年頃">
+  <line x1="40" y1="110" x2="610" y2="110" class="ln"/>
+  <g class="mut" font-size="12">
+    <text x="60" y="130" text-anchor="middle">600</text><text x="160" y="130" text-anchor="middle">700</text><text x="260" y="130" text-anchor="middle">800</text>
+    <text x="360" y="130" text-anchor="middle">900</text><text x="460" y="130" text-anchor="middle">1000</text><text x="560" y="130" text-anchor="middle">1100</text>
+  </g>
+  <g stroke="var(--line)"><line x1="60" y1="105" x2="60" y2="115"/><line x1="160" y1="105" x2="160" y2="115"/><line x1="260" y1="105" x2="260" y2="115"/><line x1="360" y1="105" x2="360" y2="115"/><line x1="460" y1="105" x2="460" y2="115"/><line x1="560" y1="105" x2="560" y2="115"/></g>
+  <rect x="135" y="88" width="50" height="16" rx="4" fill="var(--gold)"/>
+  <text x="160" y="52" text-anchor="middle" font-size="14" font-weight="700">サディヨージョーティス</text>
+  <text x="160" y="70" text-anchor="middle" font-size="12" class="mut">c. 675–725　本文59偈</text>
+  <rect x="410" y="88" width="50" height="16" rx="4" fill="var(--accent)"/>
+  <text x="435" y="52" text-anchor="middle" font-size="14" font-weight="700">バッタ・ラーマカンタ</text>
+  <text x="435" y="70" text-anchor="middle" font-size="12" class="mut">カシミール　c. 950–1000　註</text>
+  <text x="40" y="158" font-size="12" class="mut">本文と註のあいだには、約250年の隔たりがある。</text>
+</svg></div>
+<figcaption><b>図1　著者と註釈者の年代。</b>ラーマカンタは、サディヨージョーティスの短い偈を、同時代の論争の文脈に置き直して詳しく解説した。</figcaption>
+</figure>
+
+<h3>どこに置かれた章か：ディークシャーの果報の前置き</h3>
+<p>本書には帰敬偈がありません。大きな註『ラウラヴァ・ヴリッティ』の途中の一章だからです。直前の部分では、ディークシャーで師が弟子の頭に手を置く「シヴァの手」が論じられていました。ラーマカンタは、ディークシャーの本当の果報を述べる前に、まず他派の説く果報を示し、それと対比させる、と導入します。</p>
+<div class="flow">
+  <div><b>『サルヴァーガマ・プラーマーニヤ』</b>あらゆる聖典の権威（散逸）</div><span>→</span>
+  <div><b>シヴァの手</b>ディークシャーの構成要素</div><span>→</span>
+  <div style="border-color:var(--gold);background:var(--gold-soft)"><b>本書</b>他派の解脱説の批判</div><span>→</span>
+  <div><b>『マントラヴァールッティカ』</b></div><span>→</span>
+  <div><b>『ボーガカーリカー』</b>享受</div><span>→</span>
+  <div><b>『モークシャカーリカー』</b>解脱</div>
+</div>
+<p class="read">Watson らが推定する『ラウラヴァ・ヴリッティ』の既知部分の順序。前主張の批判（本書）が、定説の確立（『モークシャカーリカー』）に先立つ。→ 対訳で読む：<a href="paramoksanirasa-taiyaku.html#s1">§1 導入</a></p>
+
+<div class="note"><b>「正しい」解脱の二つの条件</b>　第1偈の註でラーマカンタは、正しい解脱の教えとは、①ディークシャーが確かに解脱の原因であり（<i>ayogavyavaccheda</i>：結びつかないことの否定）、②ほかの手段は解脱の原因でない（<i>anyayogavyavaccheda</i>：他との結びつきの否定）ことだ、と述べます。本書全体が②の論証にあたり、最後の第59偈でこの二つが再び確認されます。</div>
+</section>
+
+<!-- ===================================================== 2 -->
+<section id="plan">
+<h2><span class="no">2</span>全体の構成</h2>
+<p>本書は四つの部分からなります。第2章で二十の説をその派の立場から説明し、第3章で同じ順序でそれを論駁します。第4章では、他派の聖典にも限られた範囲で権威があることを認めつつ、最高の善はシヴァの聖典からしか得られないと結びます。</p>
+<div class="flow">
+  <div><b>§1 導入</b>第1偈。他派の果報を示す意図</div><span>→</span>
+  <div><b>§2 記述</b>第2–7偈。二十の解脱説を、各派の立場から説明する</div><span>→</span>
+  <div><b>§3 論駁</b>第8–56偈。一つずつ退ける。全体の約8割</div><span>→</span>
+  <div><b>§4 結論</b>第57–59偈。他派の解脱は自己の消滅に等しい</div>
+</div>
+
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 430" role="img" aria-label="第3章の論駁の各節の分量（段落数）。転移説批判が131段落で最大">
+  <g font-size="12.5">
+  <text x="230" y="22" text-anchor="end" class="mut" font-size="11">論駁される説（対訳の節）</text>
+  <text x="240" y="22" class="mut" font-size="11">段落数</text>
+  </g>
+  <g font-size="12.5">
+    <text x="230" y="48" text-anchor="end">3.1 サットヴァの享受・星宿の世界</text><rect x="240" y="37" width="11" height="15" rx="2" fill="var(--accent)" opacity=".55"/><text x="257" y="49" class="mut">4</text>
+    <text x="230" y="70" text-anchor="end">3.2 ガナの主・火との同等性</text><rect x="240" y="59" width="11" height="15" rx="2" fill="var(--accent)" opacity=".55"/><text x="257" y="71" class="mut">4</text>
+    <text x="230" y="92" text-anchor="end">3.3 行為しない全知・動かされる行為</text><rect x="240" y="81" width="11" height="15" rx="2" fill="var(--accent)" opacity=".55"/><text x="257" y="93" class="mut">4</text>
+    <text x="230" y="114" text-anchor="end">3.4 主宰神より優れること</text><rect x="240" y="103" width="55" height="15" rx="2" fill="var(--accent)" opacity=".55"/><text x="301" y="115" class="mut">20</text>
+    <text x="230" y="136" text-anchor="end">3.5 単なる無垢</text><rect x="240" y="125" width="8" height="15" rx="2" fill="var(--accent)" opacity=".55"/><text x="254" y="137" class="mut">3</text>
+    <text x="230" y="158" text-anchor="end">3.6 成就者の行為・主宰神の無関心</text><rect x="240" y="147" width="19" height="15" rx="2" fill="var(--accent)" opacity=".55"/><text x="265" y="159" class="mut">7</text>
+    <text x="230" y="180" text-anchor="end">3.7–3.8 生起・憑依</text><rect x="240" y="169" width="14" height="15" rx="2" fill="var(--gold)"/><text x="260" y="181" class="mut">5</text>
+    <text x="230" y="202" text-anchor="end" font-weight="700">3.9 転移</text><rect x="240" y="191" width="360" height="15" rx="2" fill="var(--gold)"/><text x="594" y="203" text-anchor="end" font-weight="700" fill="var(--card)">131</text>
+    <text x="230" y="224" text-anchor="end">3.10 仏教の全面的消滅</text><rect x="240" y="213" width="47" height="15" rx="2" fill="var(--red)" opacity=".75"/><text x="293" y="225" class="mut">17</text>
+    <text x="230" y="246" text-anchor="end">3.11 チャールヴァーカの全面的消滅</text><rect x="240" y="235" width="74" height="15" rx="2" fill="var(--red)" opacity=".75"/><text x="320" y="247" class="mut">27</text>
+    <text x="230" y="268" text-anchor="end">3.12 知と行為主体性の消滅</text><rect x="240" y="257" width="19" height="15" rx="2" fill="var(--accent)" opacity=".55"/><text x="265" y="269" class="mut">7</text>
+    <text x="230" y="290" text-anchor="end">3.13 最高原質への融没</text><rect x="240" y="279" width="74" height="15" rx="2" fill="var(--accent)" opacity=".55"/><text x="320" y="291" class="mut">27</text>
+    <text x="230" y="312" text-anchor="end">3.14 原質・我執への融没</text><rect x="240" y="301" width="3" height="15" rx="1" fill="var(--accent)" opacity=".55"/><text x="249" y="313" class="mut">1</text>
+    <text x="230" y="334" text-anchor="end">3.15 最高我への融没</text><rect x="240" y="323" width="88" height="15" rx="2" fill="var(--accent)" opacity=".55"/><text x="334" y="335" class="mut">32</text>
+    <text x="230" y="356" text-anchor="end">3.16 独存</text><rect x="240" y="345" width="71" height="15" rx="2" fill="var(--accent)" opacity=".55"/><text x="317" y="357" class="mut">26</text>
+  </g>
+  <g font-size="11.5">
+    <rect x="240" y="388" width="12" height="10" fill="var(--gold)"/><text x="258" y="397">同類（シヴァ教内）の説</text>
+    <rect x="400" y="388" width="12" height="10" fill="var(--red)" opacity=".75"/><text x="418" y="397">自己の持続を否定する説</text>
+    <rect x="240" y="406" width="12" height="10" fill="var(--accent)" opacity=".55"/><text x="258" y="415">その他の異類の説</text>
+  </g>
+</svg></div>
+<figcaption><b>図2　第3章（論駁）の各節の分量。</b>このサイトの対訳の段落数で数えた。「主宰神の属性の転移」説への批判が飛び抜けて長く、第3章の4割を占める。次いでヴェーダーンタ、チャールヴァーカ、パーンチャラートラ、サーンキヤとの論争が続く。</figcaption>
+</figure>
+<p class="read">→ 対訳で読む：<a href="paramoksanirasa-taiyaku.html#kada">科段</a>／<a href="paramoksanirasa-taiyaku.html#s2">§2 記述</a>／<a href="paramoksanirasa-taiyaku.html#h3">§3 論駁</a>／<a href="paramoksanirasa-taiyaku.html#s4">§4 結論</a></p>
+</section>
+
+<!-- ===================================================== 3 -->
+<section id="twenty">
+<h2><span class="no">3</span>二十の解脱説</h2>
+<p>サディヨージョーティスは提唱者の名を挙げず、ラーマカンタもまれにしか挙げません。Watson らは、後代の南インドの学者トリローチャナシヴァの『シッダーンタ・サムッチャヤ』などを手がかりに、各説の提唱者をおおむね次のように同定しています（？は根拠が弱いもの）。番号は Watson らの数え方に従います。</p>
+<div class="tbl"><table>
+<tr><th class="c">#</th><th>解脱とされるもの</th><th>提唱者（Watson らの同定）</th><th class="c">記述</th><th class="c">論駁</th></tr>
+<tr><td class="c">1</td><td>独存（<i>kaivalya</i>）</td><td>サーンキヤ、ヨーガ</td><td class="c"><a href="paramoksanirasa-taiyaku.html#h2-1">2.1</a></td><td class="c"><a href="paramoksanirasa-taiyaku.html#s3-16">3.16</a></td></tr>
+<tr><td class="c">2</td><td>サットヴァの享受</td><td>サーンキヤ・ヨーガ系？</td><td class="c"><a href="paramoksanirasa-taiyaku.html#h2-2">2.2</a></td><td class="c"><a href="paramoksanirasa-taiyaku.html#s3-1">3.1</a></td></tr>
+<tr><td class="c">3</td><td>最高我（ブラフマン）への融没</td><td>不二一元論ヴェーダーンタ</td><td class="c"><a href="paramoksanirasa-taiyaku.html#h2-3">2.3</a></td><td class="c"><a href="paramoksanirasa-taiyaku.html#s3-15">3.15</a></td></tr>
+<tr><td class="c">4</td><td>最高原質への融没</td><td>パーンチャラートラ（ヴィシュヌ派）</td><td class="c"><a href="paramoksanirasa-taiyaku.html#h2-4">2.4</a></td><td class="c"><a href="paramoksanirasa-taiyaku.html#s3-13">3.13</a></td></tr>
+<tr><td class="c">5–6</td><td>原質への融没／我執などへの融没</td><td>満足派（タウシュティカ）</td><td class="c"><a href="paramoksanirasa-taiyaku.html#h2-5">2.5</a></td><td class="c"><a href="paramoksanirasa-taiyaku.html#s3-14">3.14</a></td></tr>
+<tr><td class="c">7</td><td>大ガナの主の位</td><td>プラーナ信奉者、パーシュパタ</td><td class="c"><a href="paramoksanirasa-taiyaku.html#h2-6">2.6</a></td><td class="c"><a href="paramoksanirasa-taiyaku.html#s3-2">3.2</a></td></tr>
+<tr><td class="c">8</td><td>行為主体ではないが一切を知る</td><td>『プラマーナ』聖典の信奉者（マハーヴラタ）</td><td class="c"><a href="paramoksanirasa-taiyaku.html#h2-7">2.7</a></td><td class="c"><a href="paramoksanirasa-taiyaku.html#s3-3">3.3</a></td></tr>
+<tr><td class="c">9</td><td>行為主体だが主宰神に動かされる</td><td>ソーマシッダーンティン？</td><td class="c"><a href="paramoksanirasa-taiyaku.html#h2-8">2.8</a></td><td class="c"><a href="paramoksanirasa-taiyaku.html#s3-3">3.3</a></td></tr>
+<tr><td class="c">10</td><td>光の宝庫（太陽・火）との同等性</td><td>サウラ（太陽派）、アーグネーヤ、ヴィシュヌ派</td><td class="c"><a href="paramoksanirasa-taiyaku.html#h2-9">2.9</a></td><td class="c"><a href="paramoksanirasa-taiyaku.html#s3-2">3.2</a></td></tr>
+<tr><td class="c">11</td><td>最高主宰神より優れること</td><td>ラークラ？、シッダーンタ派の一部？、シャークタ？、パタンジャリ派？</td><td class="c"><a href="paramoksanirasa-taiyaku.html#h2-10">2.10</a></td><td class="c"><a href="paramoksanirasa-taiyaku.html#s3-4">3.4</a></td></tr>
+<tr><td class="c">12</td><td>単なる無垢</td><td>ヴァイマラ？</td><td class="c"><a href="paramoksanirasa-taiyaku.html#h2-11">2.11</a></td><td class="c"><a href="paramoksanirasa-taiyaku.html#s3-5">3.5</a></td></tr>
+<tr><td class="c">13</td><td>成就者が一時主宰神の職を担い、主宰神は無関心に退く</td><td>「流れとして常住」なイーシュヴァラを説く者</td><td class="c"><a href="paramoksanirasa-taiyaku.html#h2-12">2.12</a></td><td class="c"><a href="paramoksanirasa-taiyaku.html#s3-6">3.6</a></td></tr>
+<tr><td class="c">14</td><td>星宿の世界に住むこと</td><td>特定されていない</td><td class="c"><a href="paramoksanirasa-taiyaku.html#h2-13">2.13</a></td><td class="c"><a href="paramoksanirasa-taiyaku.html#s3-1">3.1</a></td></tr>
+<tr><td class="c">15</td><td>知と行為主体性の消滅</td><td>ニヤーヤ、ヴァイシェーシカ</td><td class="c"><a href="paramoksanirasa-taiyaku.html#h2-14">2.14</a></td><td class="c"><a href="paramoksanirasa-taiyaku.html#s3-12">3.12</a></td></tr>
+<tr><td class="c">16</td><td>全面的消滅（灯火の消えるような）</td><td>仏教徒</td><td class="c"><a href="paramoksanirasa-taiyaku.html#h2-15">2.15</a></td><td class="c"><a href="paramoksanirasa-taiyaku.html#s3-10">3.10</a></td></tr>
+<tr><td class="c">17</td><td>全面的消滅（身体とともに滅ぶ）</td><td>チャールヴァーカ（唯物論）</td><td class="c"><a href="paramoksanirasa-taiyaku.html#h2-16">2.16</a></td><td class="c"><a href="paramoksanirasa-taiyaku.html#s3-11">3.11</a></td></tr>
+<tr style="background:var(--gold-soft)"><td class="c">18</td><td>主宰神の属性の<b>生起</b></td><td>カーラームカ</td><td class="c"><a href="paramoksanirasa-taiyaku.html#h2-18-1">2.18</a></td><td class="c"><a href="paramoksanirasa-taiyaku.html#s3-7">3.7</a></td></tr>
+<tr style="background:var(--gold-soft)"><td class="c">19</td><td>主宰神の属性の<b>転移</b></td><td>パーシュパタ</td><td class="c"><a href="paramoksanirasa-taiyaku.html#h2-18-2">2.18</a></td><td class="c"><a href="paramoksanirasa-taiyaku.html#s3-9">3.9</a></td></tr>
+<tr style="background:var(--gold-soft)"><td class="c">20</td><td>主宰神の属性の<b>憑依</b></td><td>カーパーリカ？</td><td class="c"><a href="paramoksanirasa-taiyaku.html#h2-18-2">2.18</a></td><td class="c"><a href="paramoksanirasa-taiyaku.html#s3-8">3.8</a></td></tr>
+</table></div>
+<p class="read">提唱者の同定は Watson, Goodall, Anjaneya Sarma 2013 の序論と訳注による（日本語で要約）。偈そのものは提唱者を名指ししない。→ 対訳で読む：<a href="paramoksanirasa-taiyaku.html#b9">第2–4偈の列挙と解説</a></p>
+</section>
+
+<!-- ===================================================== 4 -->
+<section id="kin">
+<h2><span class="no">4</span>同類と異類</h2>
+<p>二十の説は二つのグループに分けられます。十七の説は、シヴァ教以外の「異類の教典」（<i>asamānatantra</i>）の説です。残る三つ（生起・転移・憑依）は、同じシヴァ教の「同類の教典」の説です。これらは解脱を「主宰神（イーシュヴァラ）との同等性」と考える点でシッダーンタと一致します。違いは、その同等性がどのように成り立つかだけです。</p>
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 260" role="img" aria-label="二十の説の分類図。異類17説、同類3説、シッダーンタの顕現説">
+  <rect x="14" y="14" width="400" height="232" rx="14" class="bx"/>
+  <text x="30" y="40" font-size="14" font-weight="700" class="acc">異類の教典（17説）</text>
+  <text x="30" y="58" font-size="11.5" class="mut">解脱を主宰神との同等性と考えない</text>
+  <g font-size="11">
+    <rect x="30" y="72" width="178" height="74" rx="8" class="bxI"/>
+    <text x="40" y="92" font-weight="700" class="tI">自己が消える・眠る</text>
+    <text x="40" y="110" class="tI">全面的消滅（仏教・唯物論）</text>
+    <text x="40" y="126" class="tI">知と行為の消滅（ニヤーヤ）</text>
+    <text x="40" y="142" class="tI">独存（サーンキヤ）</text>
+    <rect x="220" y="72" width="182" height="74" rx="8" class="bxI"/>
+    <text x="230" y="92" font-weight="700" class="tI">何かに融けこむ</text>
+    <text x="230" y="110" class="tI">最高我（ヴェーダーンタ）</text>
+    <text x="230" y="126" class="tI">最高原質（パーンチャラートラ）</text>
+    <text x="230" y="142" class="tI">原質・我執（満足派）</text>
+    <rect x="30" y="156" width="372" height="78" rx="8" class="bxI"/>
+    <text x="40" y="176" font-weight="700" class="tI">何かに至る・何かと等しくなる・限られた能力</text>
+    <text x="40" y="194" class="tI">サットヴァの享受／星宿の世界／ガナの主の位／光の宝庫との同等</text>
+    <text x="40" y="210" class="tI">行為しない全知／動かされる行為主体／主宰神より優れる</text>
+    <text x="40" y="226" class="tI">単なる無垢／成就者の行為と主宰神の無関心</text>
+  </g>
+  <rect x="428" y="14" width="198" height="150" rx="14" fill="var(--gold-soft)" stroke="var(--gold)"/>
+  <text x="442" y="40" font-size="14" font-weight="700" class="gold">同類の教典（3説）</text>
+  <text x="442" y="58" font-size="11.5" class="mut">解脱＝主宰神との同等性</text>
+  <g font-size="12.5"><text x="446" y="84">⑱ 生起（カーラームカ）</text><text x="446" y="106">⑲ 転移（パーシュパタ）</text><text x="446" y="128">⑳ 憑依（カーパーリカ？）</text></g>
+  <text x="442" y="152" font-size="11" class="mut">同等性の「成り立ち方」が誤り</text>
+  <rect x="428" y="176" width="198" height="70" rx="14" fill="var(--accent)"/>
+  <text x="527" y="202" text-anchor="middle" font-size="14" font-weight="700" fill="var(--card)">シッダーンタ</text>
+  <text x="527" y="222" text-anchor="middle" font-size="12" fill="var(--card)">顕現（<tspan font-style="italic" font-family="var(--f-ia)">abhivyakti</tspan>）</text>
+  <text x="527" y="238" text-anchor="middle" font-size="11" fill="var(--card)">としての同等性</text>
+</svg></div>
+<figcaption><b>図3　二十の説の分類。</b>異類の17説は、本書の結論（§4）ではまとめて「自己の消滅に等しい」とされる。同類の3説も、結局は解脱者自身の知と行為が顕れないので、同じ結論に追い込まれる。</figcaption>
+</figure>
+<p class="read">→ 対訳で読む：<a href="paramoksanirasa-taiyaku.html#h2-17">2.17 異類の教典のまとめ</a>／<a href="paramoksanirasa-taiyaku.html#h2-18">2.18 解脱はイーシュヴァラとの同等性</a></p>
+
+<h3>論駁の物差し：解脱は「永続」し「欠けがない」もの</h3>
+<div class="cols">
+  <div class="card op"><h4>滅びるものは解脱ではない</h4>サットヴァの享受や星宿の世界は、享受者・住人であるかぎり、業の果報として終わりがある（§3.1）。流れとして続くものは、止めることができる。</div>
+  <div class="card op"><h4>上がいるなら願いは残る</h4>ガナの主や火・太陽の神格と等しくなっても、さらに上位の存在がある。望みが満たされていない者は解脱者ではない（§3.2）。</div>
+  <div class="card op"><h4>知だけ、行為だけは不完全</h4>魂の本性は知る力と行う力の両方。行為能力が顕れない、他者に従属している、という状態は本性の回復ではない（§3.3）。</div>
+  <div class="card op"><h4>主宰神より上は根拠がない</h4>主宰神の「融没・享受・職務」の三状態は、一つの能力の段階にすぎない。主宰神よりさらに上の能力を立てる根拠はない（§3.4）。</div>
+</div>
+</section>
+
+<!-- ===================================================== 5 -->
+<section id="samata">
+<h2><span class="no">5</span>同等性の四つの型</h2>
+<p>同類の三派とシッダーンタは、どれも「解脱とは主宰神と等しくなること」と言います。違うのは、解脱者のもつ全知・全能がどこから来るかです。サディヨージョーティスは、第7偈で四つの型を区別します。</p>
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 250" role="img" aria-label="同等性の四つの型：生起、転移、憑依、顕現">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--muted)"/></marker>
+    <marker id="arA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker>
+  </defs>
+  <!-- panel frames -->
+  <g>
+    <rect x="6" y="6" width="150" height="238" rx="10" class="bx"/>
+    <rect x="166" y="6" width="150" height="238" rx="10" class="bx"/>
+    <rect x="326" y="6" width="150" height="238" rx="10" class="bx"/>
+    <rect x="486" y="6" width="148" height="238" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/>
+  </g>
+  <g font-size="14" font-weight="700" text-anchor="middle">
+    <text x="81" y="30">① 生起</text><text x="241" y="30">② 転移</text><text x="401" y="30">③ 憑依</text><text x="560" y="30" class="acc">④ 顕現</text>
+  </g>
+  <g font-size="11" text-anchor="middle" class="ia mut">
+    <text x="81" y="46">samutpatti</text><text x="241" y="46">saṅkrānti</text><text x="401" y="46">āveśa</text><text x="560" y="46">abhivyakti</text>
+  </g>
+  <!-- Lord circles -->
+  <g font-size="11" text-anchor="middle">
+    <circle cx="81" cy="84" r="22" class="bxP"/><text x="81" y="80" class="tP">主宰神</text>
+    <circle cx="241" cy="84" r="22" class="bxP"/><text x="241" y="80" class="tP">主宰神</text>
+    <circle cx="401" cy="84" r="22" class="bxP"/><text x="401" y="80" class="tP">主宰神</text>
+    <circle cx="560" cy="84" r="22" class="bxP"/><text x="560" y="80" class="tP">主宰神</text>
+  </g>
+  <!-- souls -->
+  <g font-size="11" text-anchor="middle">
+    <circle cx="81" cy="160" r="26" class="bxS"/><text x="81" y="196" class="tS">解脱者</text>
+    <circle cx="241" cy="160" r="26" class="bxS"/><text x="241" y="196" class="tS">解脱者</text>
+    <circle cx="401" cy="160" r="26" class="bxS"/><text x="401" y="196" class="tS">解脱者</text>
+    <circle cx="560" cy="160" r="26" class="bxS"/><text x="560" y="196" class="tS">解脱者</text>
+  </g>
+  <!-- attribute dots -->
+  <circle cx="81" cy="160" r="8" fill="var(--gold)"/>
+  <text x="104" y="146" font-size="15" class="gold">✦</text>
+  <circle cx="241" cy="95" r="6" fill="none" stroke="var(--gold)" stroke-dasharray="2 2"/>
+  <circle cx="241" cy="160" r="8" fill="var(--gold)"/>
+  <path d="M241 108 L241 130" stroke="var(--gold)" stroke-width="1.8" fill="none" marker-end="url(#ar)"/>
+  <circle cx="401" cy="95" r="6" fill="var(--gold)"/>
+  <circle cx="401" cy="160" r="8" fill="var(--gold)" opacity=".45"/>
+  <path d="M401 101 L401 152" stroke="var(--gold)" stroke-width="1.6" stroke-dasharray="4 3" fill="none"/>
+  <circle cx="560" cy="95" r="6" fill="var(--gold)"/>
+  <circle cx="560" cy="160" r="8" fill="var(--gold)"/>
+  <circle cx="560" cy="160" r="17" fill="none" stroke="var(--muted)" stroke-width="3" stroke-dasharray="3 5"/>
+  <text x="560" y="126" font-size="10.5" text-anchor="middle" class="mut">垢が除かれる</text>
+  <!-- captions -->
+  <g font-size="11" text-anchor="middle">
+    <text x="81" y="216">同じ属性が</text><text x="81" y="232">新たに生じる</text>
+    <text x="241" y="216">主宰神の属性が</text><text x="241" y="232">移ってくる</text>
+    <text x="401" y="216">主宰神の属性が</text><text x="401" y="232">入り込んで働く</text>
+    <text x="560" y="216" class="acc">本来の属性が</text><text x="560" y="232" class="acc">覆いを除かれ現れる</text>
+  </g>
+</svg></div>
+<figcaption><b>図4　主宰神との同等性の四つの型。</b>金の点は全知・全能という属性。①〜③では、解脱者の全知・全能は外から来る（あるいは新たに生じる）。④シッダーンタでは、それはもともと魂にあり、垢（<i>mala</i>）という覆いが除かれて現れるだけである。</figcaption>
+</figure>
+<div class="tbl"><table>
+<tr><th>型</th><th>主張</th><th>サディヨージョーティス／ラーマカンタの批判</th><th class="c">対訳</th></tr>
+<tr><td>① 生起</td><td>解脱のとき、主宰神と同じ属性が解脱者に新たに生じる</td><td>生じるものは無常である。生じた全知・全能はいずれ失われるので、解脱が無常になる</td><td class="c"><a href="paramoksanirasa-taiyaku.html#s3-7">3.7</a></td></tr>
+<tr><td>② 転移</td><td>主宰神の属性が解脱者のもとへ移る</td><td>属性は持ち主を離れて移らない。移るなら主宰神は属性を失う。さらに、属性の持ち主が知り行うのだから、知り行うのは主宰神であって解脱者ではない</td><td class="c"><a href="paramoksanirasa-taiyaku.html#s3-9">3.9</a></td></tr>
+<tr><td>③ 憑依</td><td>主宰神の属性が解脱者に入り込んで働く</td><td>霊に憑かれた者のように、解脱者には独立性がないだけで、主宰神との同等性はない。入り込んだ属性で知り行うのは主宰神である</td><td class="c"><a href="paramoksanirasa-taiyaku.html#s3-8">3.8</a></td></tr>
+<tr><td>④ 顕現</td><td>魂に本来そなわる知と行為の能力が、垢を除かれて顕れる</td><td>シッダーンタの定説。解脱者自身が一切を知り、一切をなす</td><td class="c"><a href="paramoksanirasa-taiyaku.html#h2-17">2.17</a></td></tr>
+</table></div>
+<div class="note"><b>ポイント</b>　③の憑依説や「統御説」（主宰神が解脱者を動かして働かせる）は、主宰神の属性が主宰神にとどまったまま働くと言うので、②の転移説よりは筋が通ります。しかしどちらの場合も、属性の持ち主である主宰神が知り行うのであって、解脱者が主宰神と等しくなったことにはなりません（第29偈「実にそこにおいても、シャンブだけが一切を知り、一切をなす」）。</div>
+</section>
+
+<!-- ===================================================== 6 -->
+<section id="sankranti">
+<h2><span class="no">6</span>転移説批判：喩例はどれも当てはまらない</h2>
+<p>第3章で最も長い部分です（第13–42偈）。転移説の論者は「属性は移りうる」ことを示すために、次々と喩例を出します。サディヨージョーティスとラーマカンタは、そのどれもが本当の「転移」の例になっていないことを示します。</p>
+<div class="tbl"><table>
+<tr><th>転移論者の喩例</th><th>反論の要点</th><th class="c">対訳</th></tr>
+<tr><td>師から弟子への<b>知の伝達</b>、聖典の伝承</td><td>師の知は師から失われない。弟子には教示を原因として、よく似た別の知が生じるだけ。「転移」という語は類似について比喩的に使われている（第15偈）</td><td class="c"><a href="paramoksanirasa-taiyaku.html#h3-9-1">3.9.1</a></td></tr>
+<tr><td>伝承聖典の説く<b>功徳と罪</b>の移転（善人をそしると罪が移る）</td><td>交わりを原因として新たな功徳・罪が生じるという意味。文字通り移るなら、功徳を積む規定も贖罪の規定も意味を失う（第17–18偈）</td><td class="c"><a href="paramoksanirasa-taiyaku.html#h3-9-2">3.9.2</a></td></tr>
+<tr><td>灯火が別の灯芯へ<b>火が移る</b></td><td>別の燃料に別の灯火が生じるのであって、移るのではない。小さな灯火から大火災が起こることからも、新たな火が生じていることがわかる（第19偈）</td><td class="c"><a href="paramoksanirasa-taiyaku.html#h3-9-3">3.9.3</a></td></tr>
+<tr><td><b>麝香の香り</b>が布に移る</td><td>灯火と同じ理屈で退けられる</td><td class="c"><a href="paramoksanirasa-taiyaku.html#h3-9-4">3.9.4</a></td></tr>
+<tr><td><b>普遍</b>（牛性など）が新しく生まれた個体に移る</td><td>普遍は個物と別に認めないか、認めても新しい個物において「顕現」するだけで移るのではない。普遍は非具体的なので移動しない</td><td class="c"><a href="paramoksanirasa-taiyaku.html#h3-9-5">3.9.5</a></td></tr>
+<tr><td>聖地<b>ケーダーラの水</b>の力が、それを用いる人と食事をともにする人に移る</td><td>水は実体なので、移ることは認められる（成就者の剣が手元に移るように）。しかし属性の移動の例にはならない（第23偈）</td><td class="c"><a href="paramoksanirasa-taiyaku.html#h3-9-6">3.9.6</a></td></tr>
+<tr><td>非精神的な物（粘土など）に<b>精神性</b>が移る</td><td>属性は持ち主を離れて別の物に存在しない。陶工の精神は陶工にとどまったまま粘土の変化の原因となる。「粘土に精神がある」は比喩的な言い方（第26偈）</td><td class="c"><a href="paramoksanirasa-taiyaku.html#h3-9-7">3.9.7</a></td></tr>
+</table></div>
+
+<h3>定説側の喩例：湯の熱さ</h3>
+<div class="flow">
+  <div><b>湯が熱い</b>熱さは水の属性に見える</div><span>→</span>
+  <div><b>実は</b>水に入り込んだ見えない火の属性</div><span>→</span>
+  <div><b>同様に</b>解脱者に見える主宰神の属性も、主宰神にとどまったまま働いている</div>
+</div>
+<p>この喩えは、属性がもとの持ち主（火、主宰神）を離れないことを示します。そうであれば、属性が移ると言う転移説は、自分の喩例で自分を否定してしまいます。ただし、これは転移説に対する「仮の」答えです。シッダーンタ自身の解脱論は、湯の喩えではなく、本来ある能力の顕現です（§3.9.9）。</p>
+<p class="read">→ 対訳で読む：<a href="paramoksanirasa-taiyaku.html#h3-9-8">3.9.8 定説の論者の喩例</a>／<a href="paramoksanirasa-taiyaku.html#h3-9-9">3.9.9 定説と転移説の違い</a>／<a href="paramoksanirasa-taiyaku.html#h3-9-16">3.9.16 転移説は主宰神との不二に帰着する</a></p>
+<div class="note"><b>転移説の行き着く先</b>　転移説では、解脱者の中で知り行うのは主宰神の属性です。解脱者自身の知と行為は顕れません。結局、解脱者は主宰神の中に吸収されるのと同じになり、「主宰神との不二」に帰着します（§3.9.16）。第4章で、転移論者が「知者たちのあいだで自らを学者と思っている者たち」と皮肉られるのはこのためです（第57偈）。</div>
+</section>
+
+<!-- ===================================================== 7 -->
+<section id="bauddha">
+<h2><span class="no">7</span>仏教との論争：自己は持続するか</h2>
+<p>仏教徒は、解脱を灯火が消えるような全面的消滅と考えます。その前提は、持続する自己（アートマン）はない、という無我説です。サディヨージョーティスは第43偈で、「老人が若いころの経験を想起する」ことを根拠に持続する自己を示します。ラーマカンタの註は、本書で最も哲学的に密度の高い部分です。</p>
+<div class="flow">
+  <div><b>定説側</b>老人が若いころを想起する。経験した者と想起する者は同じはず</div><span>→</span>
+  <div><b>仏教側</b>記憶は心の流れに残った潜在印象で説明できる。シッダーンタも潜在印象は心に置くではないか</div><span>→</span>
+  <div><b>仏教側</b>心の作用と別の自己は知覚されず、推論もできない。推論された自己は「照らされるもの」で、自己ではない</div><span>→</span>
+  <div><b>ラーマカンタ</b>そこまでは認める。だが、把握者の照明そのものは、持続するものとして自ら輝いている</div>
+</div>
+<div class="cols">
+  <div class="card"><h4>ラーマカンタが認めること</h4>・記憶は心（統覚）の潜在印象から生じる<br>・自己は心の作用と別に、推論によって知られるものではない<br>・照らすもの（認識主体）は、自ら照らし出されていなければならない</div>
+  <div class="card"><h4>ラーマカンタの主張</h4>・把握者の照明は、対象が変わっても、作用が生滅しても、同じものとして輝いている<br>・それは推論ではなく、自己認識によって直接に知られる<br>・論拠は「想起」という作用ではなく、「かつて経験したのはこの私だ」と自ら知っている「想起者であること」</div>
+</div>
+<h3>最後の争点：持続は「仮託」か</h3>
+<div class="cols">
+  <div class="card op"><h4>仏教側</h4>持続する自己の現れは、刹那の連続に、概念的な思考が「同じものだ」と仮託した錯覚である。川の流れが一つに見えるのと同じ。</div>
+  <div class="card"><h4>ラーマカンタ</h4>仮託されたものは「対象」として現れるはず。だが自己の持続は、対象としてではなく、見る側の本性として現れている。前後を結びつける仮託の働き自体が、持続する把握者を前提とする。</div>
+</div>
+<p class="read">→ 対訳で読む：<a href="paramoksanirasa-taiyaku.html#s3-10">3.10 仏教徒の全面的消滅説</a>／<a href="paramoksanirasa-taiyaku.html#h3-10-3">3.10.3 ラーマカンタの立場</a>／<a href="paramoksanirasa-taiyaku.html#h3-10-6">3.10.6 論拠は想起者であること</a></p>
+</section>
+
+<!-- ===================================================== 8 -->
+<section id="carvaka">
+<h2><span class="no">8</span>チャールヴァーカと刹那滅</h2>
+<p>唯物論者チャールヴァーカは、意識は元素の組み合わせから生じ、身体とともに滅びると考えます。前世も来世もありません。サディヨージョーティスは、生まれたばかりの赤子の行動から前世を論証します（第44–46偈）。</p>
+<h3>生まれたばかりの赤子の論証</h3>
+<div class="flow">
+  <div><b>観察</b>生まれた日の赤子が乳を求め、むせずに飲み込む</div><span>→</span>
+  <div><b>欲求と努力</b>それは反射ではなく、欲求にもとづく行動</div><span>→</span>
+  <div><b>記憶</b>欲求には「これは益になる」という記憶が要る</div><span>→</span>
+  <div><b>前世</b>この世ではまだ経験していないので、前世の経験による</div><span>→</span>
+  <div><b>無始</b>生まれの連鎖は無始。無始のものは滅びない</div>
+</div>
+<h3>刹那滅論との対決：効果的作用</h3>
+<p>反論者は、仏教論理学（ダルマキールティ以降）の刹那滅論証を持ち出します。「実在するもの＝効果的作用（<i>arthakriyā</i>）をなすもの」と定義すれば、常住のものは同時にも順次にも作用をなしえないので、実在しない。だから持続する自己もない、という議論です。</p>
+<div class="tbl"><table>
+<tr><th>仏教側の三肢論法（種子の例）</th><th>ラーマカンタの答え</th></tr>
+<tr><td>① 能力があるなら、補助因（土・水）がなくても芽を出すはず</td><td rowspan="3">持続する存在は「補助因がそろったときに結果を生む」という一つの本性をもつ。補助因が順にそろえば、結果も順に生じる。チャイトラが、鎌があれば刈り、鍋があれば炊くのと同じで、本性が変わるわけではない</td></tr>
+<tr><td>② 能力がないなら、補助因があっても芽を出さないはず</td></tr>
+<tr><td>③ 補助因が能力を与えるなら、種子は前後で別物になる</td></tr>
+</table></div>
+<p>さらに、持続する自己は自己認識によって直接に知られ（知覚）、「本性が止むかどうか」を考察すること自体が持続する主体を前提とする（推論）。したがって刹那性は知覚と推論の両方によって否定される、とラーマカンタは論じます。</p>
+<p class="read">→ 対訳で読む：<a href="paramoksanirasa-taiyaku.html#h3-11-1">3.11.1 赤子の行動</a>／<a href="paramoksanirasa-taiyaku.html#h3-11-5">3.11.5 効果的作用</a>／<a href="paramoksanirasa-taiyaku.html#h3-11-6">3.11.6 存在の持続は知覚で成り立つ</a></p>
+</section>
+
+<!-- ===================================================== 9 -->
+<section id="laya">
+<h2><span class="no">9</span>融没説と「再帰」の難点</h2>
+<p>パーンチャラートラは最高原質へ、満足派は原質や我執へ、ヴェーダーンタは最高我（ブラフマン）へ、解脱者が融けこむと説きます。サディヨージョーティスの基本的な批判は、どれにも共通です。</p>
+<div class="flow">
+  <div><b>融没先は質料因</b>世界を生み出す素材として転変する</div><span>→</span>
+  <div><b>再び創造</b>世界が再び創られるとき、質料因はまた転変する</div><span>→</span>
+  <div><b>再帰</b>融けこんだ個我も、また出てくる。解脱は永続しない</div>
+</div>
+<div class="flow">
+  <div><b>戻らないなら</b>融没して区別がまったくなくなる</div><span>→</span>
+  <div><b>自己の消滅</b>それは個我の消滅と同じ</div><span>→</span>
+  <div><b>愚かさの極み</b>自分が消えることを最高の目的とする「愚者たちの第一の力士」（第57偈）</div>
+</div>
+<h3>「共通の随伴」と「類似」の区別</h3>
+<p>パーンチャラートラ側は、壺・皿・破片がすべて粘土を伴うから粘土を原因とするように、自己と原質も一つの「有」を伴うので共通の原因をもつ、と論じていました。ラーマカンタはこれに対し、二つの概念を区別します。</p>
+<div class="cols">
+  <div class="card"><h4>随伴（<i>anvaya</i>）</h4>粘土が壺にも皿にも破片にも貫いているように、共通の質料因を示すもの。対象として並べて見比べられるものについてしか把握できない。自己は把握する側なので、自己どうしの随伴は捉えられない。</div>
+  <div class="card"><h4>類似（<i>sādṛśya</i>）</h4>同じ語で呼ばれることの根拠にすぎない。自己どうしに類似はあっても、共通の質料因があることにはならない。「アクシャ」がサイコロ・車軸・感官を指すように、語の適用に共通の実体は要らない。</div>
+</div>
+<p class="read">→ 対訳で読む：<a href="paramoksanirasa-taiyaku.html#s3-13">3.13 最高原質への融没</a>／<a href="paramoksanirasa-taiyaku.html#h3-13-5">3.13.5 自己には共通の随伴がない</a>／<a href="paramoksanirasa-taiyaku.html#h3-13-5-6-2">3.13.5.6.2 随伴と類似の違い</a></p>
+</section>
+
+<!-- ===================================================== 10 -->
+<section id="vedanta">
+<h2><span class="no">10</span>世界は虚妄か：ヴェーダーンタ批判</h2>
+<p>不二一元論者は「世界は虚妄なので、実はブラフマンの結果ではない。だから融没した者が戻るという難点は当たらない」と反論します。ラーマカンタは、世界が虚妄だという根拠を一つずつ検討します。マンダナ・ミシュラ『ブラフマシッディ』の議論も念頭に置かれています。</p>
+<div class="tbl"><table>
+<tr><th>虚妄の根拠（ヴェーダーンタ側）</th><th>ラーマカンタの反論</th><th class="c">対訳</th></tr>
+<tr><td>覚知を本質としないから</td><td>実在であって、かつ他によって知られるものであることに矛盾はない</td><td class="c"><a href="paramoksanirasa-taiyaku.html#h3-15-2-1">3.15.2.1</a></td></tr>
+<tr><td>考察に耐えないから</td><td>考察で決められないのは人の落ち度であって、存在の落ち度ではない。決められないなら「わからない」と言うべきで、疑いを定説に格上げしている</td><td class="c"><a href="paramoksanirasa-taiyaku.html#h3-15-2-2">3.15.2.2</a></td></tr>
+<tr><td>天啓聖典がそう説くから</td><td>聖典が真実なら、ブラフマン以外に真実のもの（聖典）がある。聖典も虚偽なら、虚偽のものから真実は知られない</td><td class="c"><a href="paramoksanirasa-taiyaku.html#h3-15-2-3">3.15.2.3</a></td></tr>
+<tr><td>知覚は「ある」だけを捉え、差別を捉えない</td><td>差別の知覚が先にあり、「AはBでない」という理解はそれに基づく。また自己認識によって、自己どうしの区別も確立している</td><td class="c"><a href="paramoksanirasa-taiyaku.html#h3-15-2-4">3.15.2.4–5</a></td></tr>
+</table></div>
+<div class="note"><b>ブラフマンは質料因</b>　最後にラーマカンタは推論を示します。「ブラフマンには真実には意識はない。質料因だから。糸のように」。世界に変化する質料因は非精神的でなければなりません。ブラフマンに「意識」「歓喜」があると言うのは、「桟敷が叫ぶ」（桟敷の上の人々が叫ぶ）のと同じ換喩にすぎない、と論じます（§3.15.2.6）。</div>
+</section>
+
+<!-- ===================================================== 11 -->
+<section id="kaivalya">
+<h2><span class="no">11</span>独存とサーンキヤの残る業</h2>
+<p>サーンキヤの解脱者は、原質との区別を知ることで独存に至ると言います。サディヨージョーティスは、彼らの知がグナ（原質）との結びつきしか断たないことを指摘します（第53–56偈）。</p>
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 250" role="img" aria-label="サーンキヤの独存では、グナより上の原理に関わる業が残ることを示す図">
+  <rect x="20" y="20" width="260" height="34" rx="6" class="bxP"/><text x="150" y="42" text-anchor="middle" font-size="13" class="tP">清浄道（シヴァ〜清浄知）</text>
+  <rect x="20" y="62" width="260" height="34" rx="6" class="bxI"/><text x="150" y="84" text-anchor="middle" font-size="13" class="tI">マーヤー</text>
+  <rect x="20" y="104" width="260" height="34" rx="6" class="bxI"/><text x="150" y="126" text-anchor="middle" font-size="13" class="tI">カラー・ヴィディヤー・執着・時・限定</text>
+  <rect x="20" y="146" width="260" height="34" rx="6" class="bx"/><text x="150" y="168" text-anchor="middle" font-size="13">プルシャ（個我）</text>
+  <rect x="20" y="188" width="260" height="44" rx="6" class="bx" fill="var(--band)"/><text x="150" y="208" text-anchor="middle" font-size="13">原質・グナ以下</text><text x="150" y="224" text-anchor="middle" font-size="11" class="mut">サーンキヤの25原理の範囲</text>
+  <path d="M296 62 L296 138" class="lnA"/><path d="M290 62 L296 62 M290 138 L296 138" class="lnA"/>
+  <text x="308" y="88" font-size="12.5" font-weight="700" class="acc">サーンキヤが知らない原理</text>
+  <text x="308" y="106" font-size="12">ここで享受されるべき業が残る</text>
+  <text x="308" y="124" font-size="12">→ 再び生まれる</text>
+  <path d="M296 188 L296 232" stroke="var(--red)" stroke-width="1.6" fill="none"/><path d="M290 188 L296 188 M290 232 L296 232" stroke="var(--red)" stroke-width="1.6"/>
+  <text x="308" y="206" font-size="12.5" font-weight="700" fill="var(--red)">サーンキヤの知が断つもの</text>
+  <text x="308" y="224" font-size="12">グナとの結びつきだけ</text>
+  <text x="308" y="168" font-size="12" class="mut">個我には垢（mala）もなお残る</text>
+</svg></div>
+<figcaption><b>図5　独存者に残るもの。</b>シッダーンタの原理体系では、サーンキヤの25原理の上に、執着・限定的知・限定的行為能力・時・限定・マーヤーなどの原理がある。サーンキヤの知は、その上位の原理に関わる業までは焼かない。</figcaption>
+</figure>
+<div class="cols">
+  <div class="card op"><h4>反論：業は一生で清算される</h4>サーンキヤの一派は、すべての業はただ一つの生まれだけを生む、と言う。そうなら独存者に残る業はない。</div>
+  <div class="card"><h4>答え：業は多くの生まれを生む</h4>インドラの位と地獄のように、相反する果報を同じ一生で受けることはできない。業は潜在印象として原質の中にとどまり、熟すべき時に熟す。</div>
+</div>
+<div class="note"><b>シッダーンタにも「独存者」はいる</b>　業もマーヤーも離れたが、垢だけが残る「知によって独存する者」（<i>vijñānākala</i>）です。彼らはまだ解脱者ではありません。垢を残したまま知と行為の能力が働かない独存は、眠ったような闇の状態であり、自己を殺すことに等しい、とされます（§3.16.2–3）。</div>
+<p class="read">→ 対訳で読む：<a href="paramoksanirasa-taiyaku.html#s3-16">3.16 独存</a>／<a href="paramoksanirasa-taiyaku.html#h3-16-1-3">3.16.1.3 業は多くの生まれを生む</a>／<a href="paramoksanirasa-taiyaku.html#h3-16-3">3.16.3 独存は解脱ではない</a></p>
+</section>
+
+<!-- ===================================================== 12 -->
+<section id="ladder">
+<h2><span class="no">12</span>他派の解脱で到達できる階層</h2>
+<p>ラーマカンタは、他派の聖典を全否定しません。他派の教えが明らかにできる最高の原理は、そのままその派の「解脱」で到達できる上限でもある、と考えます。チャールヴァーカは粗大元素より上には行けず、サーンキヤは自分たちの認める25原理より上には行けません。本書では、どの派がどこまで行けるかは『アーガマ・プラーマーニヤ・ウパニヤーサ』（散逸）に譲られています。Watson らは、その引用と、トリローチャナシヴァ『シッダーンタ・サムッチャヤ』の記述から、次のような対応を再構成しています。</p>
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 500" role="img" aria-label="シャイヴァの36原理の階層と、各派の解脱が到達できる位置">
+  <g font-size="12.5">
+  <!-- tattva column -->
+  <rect x="14" y="10" width="170" height="26" rx="5" fill="var(--gold)"/><text x="99" y="28" text-anchor="middle" font-weight="700" fill="var(--card)">シヴァ</text>
+  <rect x="14" y="40" width="170" height="26" rx="5" class="bxP"/><text x="99" y="58" text-anchor="middle" class="tP">シャクティ</text>
+  <rect x="14" y="70" width="170" height="26" rx="5" class="bxP"/><text x="99" y="88" text-anchor="middle" class="tP">サダーシヴァ</text>
+  <rect x="14" y="100" width="170" height="26" rx="5" class="bxP"/><text x="99" y="118" text-anchor="middle" class="tP">イーシュヴァラ</text>
+  <rect x="14" y="130" width="170" height="26" rx="5" class="bxP"/><text x="99" y="148" text-anchor="middle" class="tP">清浄知</text>
+  <rect x="14" y="166" width="170" height="26" rx="5" class="bxI"/><text x="99" y="184" text-anchor="middle" class="tI">マーヤー</text>
+  <rect x="14" y="196" width="170" height="26" rx="5" class="bxI"/><text x="99" y="214" text-anchor="middle" class="tI" font-size="11.5">カラーなど五つの鎧</text>
+  <rect x="14" y="226" width="170" height="26" rx="5" class="bx"/><text x="99" y="244" text-anchor="middle">プルシャ</text>
+  <rect x="14" y="262" width="170" height="26" rx="5" class="bx" fill="var(--band)"/><text x="99" y="280" text-anchor="middle">原質（未顕現）</text>
+  <rect x="14" y="292" width="170" height="26" rx="5" class="bx" fill="var(--band)"/><text x="99" y="310" text-anchor="middle">グナ</text>
+  <rect x="14" y="322" width="170" height="26" rx="5" class="bx" fill="var(--band)"/><text x="99" y="340" text-anchor="middle">ブッディ（統覚）</text>
+  <rect x="14" y="352" width="170" height="26" rx="5" class="bx" fill="var(--band)"/><text x="99" y="370" text-anchor="middle">我執・意・感官</text>
+  <rect x="14" y="382" width="170" height="26" rx="5" class="bx" fill="var(--band)"/><text x="99" y="400" text-anchor="middle">微細元素</text>
+  <rect x="14" y="412" width="170" height="26" rx="5" class="bx" fill="var(--band)"/><text x="99" y="430" text-anchor="middle">粗大元素</text>
+  </g>
+  <!-- region labels -->
+  <g font-size="10.5" class="mut">
+    <text x="14" y="462">清浄道（金）・マーヤー以下の不浄道（青）・サーンキヤの25原理（灰）</text>
+  </g>
+  <!-- placements -->
+  <g font-size="12.5">
+    <path d="M190 23 L214 23" class="lnA"/><text x="220" y="27" class="acc" font-weight="700">シッダーンタ：顕現としての同等性（シヴァと等しい）</text>
+    <path d="M190 113 L214 113" class="ln"/><text x="220" y="117">⑨ 主宰神に動かされる行為主体　／　⑬ 流れとして常住〔T〕</text>
+    <path d="M190 143 L214 143" class="ln"/><text x="220" y="147">⑧ 行為しない全知（マハーヴラタ）</text>
+    <path d="M190 179 L214 179" stroke="var(--gold)" stroke-width="1.6"/><text x="220" y="183"><tspan class="gold" font-weight="700">⑲ 転移（パーシュパタ）</tspan>　／　⑱ 生起・⑳ 憑依〔T〕</text>
+    <path d="M190 239 L214 239" class="ln"/><text x="220" y="243">⑦ ガナの主の位（プラーナ派）　／　③ ヴェーダーンタ</text>
+    <path d="M190 275 L214 275" class="ln"/><text x="220" y="279">④ パーンチャラートラ</text>
+    <path d="M190 305 L214 305" class="ln"/><text x="220" y="309">① サーンキヤ・ヨーガ（グナの頂）　／　② サットヴァの享受〔T〕</text>
+    <path d="M190 335 L214 335" class="ln"/><text x="220" y="339">⑮ ニヤーヤ・ヴァイシェーシカ　／　⑯ 仏教</text>
+    <path d="M190 425 L214 425" class="ln"/><text x="220" y="429">⑰ チャールヴァーカ　／　⑩ 光の宝庫との同等〔T〕</text>
+  </g>
+  <text x="14" y="484" font-size="10.5" class="mut">〔T〕＝トリローチャナシヴァによる配当。それ以外はラーマカンタの配当（Watson ら 2013 序論の表による）。</text>
+</svg></div>
+<figcaption><b>図6　他派の解脱が到達できる原理の位置。</b>番号は§3の表の番号。⑤⑥（満足派）はそれぞれ原質・我執への融没を説くので、その位置が上限と考えられる。⑪⑫⑭は表に配当がない。チャールヴァーカの位置は Watson らの序論の説明による。</figcaption>
+</figure>
+<div class="note"><b>意外な点</b>　Watson らが指摘するように、シッダーンタと同じく「主宰神との同等性」を説く同類の三派（生起・転移・憑依）は、最も高い位置に置かれるわけではありません。マーヤー原理にとどまり、その上には清浄知のマハーヴラタや、イーシュヴァラ原理の派が置かれています。</div>
+<p class="read">→ 対訳で読む：<a href="paramoksanirasa-taiyaku.html#h4-2">4.2 すべての聖典に権威がある</a>／<a href="paramoksanirasa-taiyaku.html#h4-3">4.3 他の聖典によって得られる果報</a>／原理の体系については<a href="tattvasangraha-guide.html">図解 タットヴァ・サングラハ</a>も参照</p>
+</section>
+
+<!-- ===================================================== 13 -->
+<section id="concl">
+<h2><span class="no">13</span>結論と聖典観</h2>
+<div class="pyr">
+  <div class="l0">シヴァの聖典<small style="color:inherit">36原理すべてを説く。最高の善はここからのみ</small></div>
+  <div class="l1">同類の教典（生起・転移・憑依）<small>マーヤー原理まで</small></div>
+  <div class="l2">ヴェーダーンタ・プラーナ・パーンチャラートラ<small>プルシャ・原質まで</small></div>
+  <div class="l3">サーンキヤ・ヨーガ・ニヤーヤ・仏教<small>グナ・統覚まで</small></div>
+  <div class="l4">チャールヴァーカ<small>粗大元素まで</small></div>
+</div>
+<div class="cols">
+  <div class="card"><h4>第57偈：自己の消滅</h4>どの論者の解脱にも、知る者・知られるもの・知ることのどれかが欠けている。それは結局、自己の消滅に等しい。シッダーンタの解脱だけが、知者性の顕現である。</div>
+  <div class="card"><h4>第58偈：他の聖典の権威</h4>他の聖典も権威がないわけではない。知覚が色や音だけを照らすように、限られた対象を照らす認識手段である。ただ「執着など」より上の原理を語らないので、知者たちはマーヤーより下の住処にとどまる。</div>
+  <div class="card"><h4>第59偈：何のために述べたか</h4>弟子たちが劣った果報の手段に向かわないため。善を求める者は、シヴァの聖典にのみ取り組むべきである。最高の姿の善はここからこそ得られる。</div>
+</div>
+<p>ラーマカンタは最後の偈で、ナーラーヤナカンタの息子である自分が、深遠で理解されにくいサディヨージョーティスの偈に「明瞭な解明」を作った、と結びます。</p>
+<p class="read">→ 対訳で読む：<a href="paramoksanirasa-taiyaku.html#s4">§4 結論</a>／<a href="paramoksanirasa-taiyaku.html#b394">ラーマカンタの結びの偈</a></p>
+</section>
+
+<!-- ===================================================== 14 -->
+<section id="gloss">
+<h2><span class="no">14</span>用語集</h2>
+<dl class="gl">
+<dt>解脱<i>mokṣa</i></dt><dd>シッダーンタでは、魂に本来そなわる全知性・全能性が、垢を除かれてシヴァと等しく顕れること</dd>
+<dt>主宰神との同等性<i>īśvarasamatā</i></dt><dd>解脱を主宰神と等しくなることと見る考え。成り立ち方により生起・転移・憑依・顕現の四型がある</dd>
+<dt>顕現<i>abhivyakti</i></dt><dd>もともとある能力が、覆いを除かれて現れること。シッダーンタの立場</dd>
+<dt>生起<i>samutpatti</i></dt><dd>主宰神と同じ属性が解脱者に新たに生じるという説（カーラームカ）</dd>
+<dt>転移<i>saṅkrānti</i></dt><dd>主宰神の属性が解脱者へ移るという説（パーシュパタ）。本書で最も長く論駁される</dd>
+<dt>憑依<i>āveśa</i></dt><dd>主宰神の属性が解脱者に入り込んで働くという説</dd>
+<dt>同類／異類の教典<i>samāna- / asamānatantra</i></dt><dd>シヴァ教内の教典／それ以外の教典</dd>
+<dt>独存<i>kaivalya</i></dt><dd>サーンキヤ・ヨーガの解脱。自己が原質から離れて孤立すること</dd>
+<dt>融没<i>laya</i></dt><dd>最高我、最高原質、原質、我執などに解脱者が融けこむこと</dd>
+<dt>知によって独存する者<i>vijñānākala</i></dt><dd>業とマーヤーを離れたが、垢が残っている個我。シッダーンタでは解脱者ではない</dd>
+<dt>垢<i>mala</i></dt><dd>個我の知と行為を覆う、無始の覆い。ディークシャーによって除かれる</dd>
+<dt>ディークシャー<i>dīkṣā</i></dt><dd>入門儀礼。シッダーンタでは唯一の解脱の原因</dd>
+<dt>効果的作用<i>arthakriyā</i></dt><dd>結果を生み出す働き。仏教論理学では実在の基準とされ、刹那滅論証の根拠になる</dd>
+<dt>随伴<i>anvaya</i></dt><dd>粘土が壺や皿を貫くように、結果に共通の質料因が伴っていること</dd>
+<dt>類似<i>sādṛśya</i></dt><dd>似ていること。同じ語で呼ばれる根拠にはなるが、共通の原因を示さない</dd>
+<dt>仮託<i>āropa</i></dt><dd>本来ないものを、あるものに重ねて見ること。仏教は自己の持続を仮託と見る</dd>
+</dl>
+</section>
+
+</main>
+<footer>
+  <p>この解説は、Alex Watson, Dominic Goodall, S.L.P. Anjaneya Sarma, <i>An Enquiry into the Nature of Liberation: Bhaṭṭa Rāmakaṇṭha's Paramokṣanirāsakārikāvṛtti, a Refutation of Twenty Conceptions of Liberation</i> (Pondicherry: IFP/EFEO, 2013) の校訂本文に基づく、このサイトの和訳と解説をもとに作成しました。提唱者の同定、『ラウラヴァ・ヴリッティ』の構成、到達できる原理の配当などは、同書の序論と訳注の内容を日本語で要約したものです。英訳の文言は引用していません。図2の分量は、このサイトの対訳の段落数で数えたものです。</p>
+  <p><a href="paramoksanirasa-taiyaku.html">原文と和訳の対訳（解説つき）</a>　／　<a href="tattvasangraha-guide.html">図解 タットヴァ・サングラハ</a>　／　<a href="index.html">カーダンバリー トップ</a></p>
+</footer>
+</body>
+</html>
