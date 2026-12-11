@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>図解 モークシャ・カーリカー</title>
+<meta name="description" content="サディヨージョーティス『解脱頌』（モークシャ・カーリカー）とラーマカンタの註の内容を、図と表で解説する。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{
+  --bg:#f6f3ec; --card:#fffdf8; --ink:#23201b; --muted:#6c655a; --line:#ddd5c6; --band:#efe9dd;
+  --accent:#1f5f6b; --accent-soft:#dbe9ea; --gold:#9a6b12; --gold-soft:#f5e7c6;
+  --pure:#f3e6c4; --pure-ink:#6d4b07; --impure:#dfe8ea; --impure-ink:#1f4f59; --soul:#eadcef; --soul-ink:#5b3a6b;
+  --red:#a0412d; --red-soft:#f4dfd8; --green:#3d6b2f; --green-soft:#e1ecd9;
+  --f-jp:"Zen Kaku Gothic New",system-ui,sans-serif; --f-head:"Shippori Mincho B1",serif; --f-ia:"Gentium Book Plus",Georgia,serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#191714; --card:#22201c; --ink:#ece6da; --muted:#a69d8e; --line:#3d3830; --band:#2b2823;
+    --accent:#7fc0cb; --accent-soft:#203a3f; --gold:#e0b45c; --gold-soft:#3d321b;
+    --pure:#3d321b; --pure-ink:#f0d08a; --impure:#20363b; --impure-ink:#a9d6de; --soul:#35283b; --soul-ink:#dcc0ea;
+    --red:#e58f7b; --red-soft:#3f2620; --green:#a6cf93; --green-soft:#263321;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#191714; --card:#22201c; --ink:#ece6da; --muted:#a69d8e; --line:#3d3830; --band:#2b2823;
+  --accent:#7fc0cb; --accent-soft:#203a3f; --gold:#e0b45c; --gold-soft:#3d321b;
+  --pure:#3d321b; --pure-ink:#f0d08a; --impure:#20363b; --impure-ink:#a9d6de; --soul:#35283b; --soul-ink:#dcc0ea;
+  --red:#e58f7b; --red-soft:#3f2620; --green:#a6cf93; --green-soft:#263321;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-jp);font-size:16.5px;line-height:1.9;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+i,.ia{font-family:var(--f-ia)}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+nav.toc{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.toc ol{list-style:none;margin:0 auto;padding:8px 16px;display:flex;gap:6px;overflow-x:auto;max-width:1100px;scrollbar-width:thin}
+nav.toc a{display:block;white-space:nowrap;font-size:.8rem;padding:3px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);text-decoration:none;color:var(--ink)}
+nav.toc a b{color:var(--accent);margin-right:4px}
+nav.toc a.out{background:var(--accent);color:var(--card);border-color:var(--accent)}
+header.hero{padding:40px 16px 18px}
+.eyebrow{font-size:.78rem;letter-spacing:.16em;color:var(--gold);font-weight:700}
+h1{font-family:var(--f-head);font-size:clamp(1.9rem,6vw,2.8rem);line-height:1.25;margin:.25em 0 .2em}
+h1 small{display:block;font-family:var(--f-ia);font-weight:400;font-size:.5em;color:var(--muted);margin-top:.3em}
+.lead{font-size:1.02rem}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.btns a{font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--accent);text-decoration:none}
+.btns a.pri{background:var(--accent);color:var(--card)}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:18px 0 6px}
+.summary div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.92rem;line-height:1.7}
+.summary b{display:block;font-family:var(--f-head);font-size:1.05rem;color:var(--accent);margin-bottom:2px}
+section{padding:26px 0 8px;border-top:1px solid var(--line);margin-top:22px}
+h2{font-family:var(--f-head);font-size:1.55rem;line-height:1.35;margin:0 0 .5em;display:flex;gap:.5em;align-items:baseline}
+h2 .no{color:var(--accent);font-size:1.2em}
+h3{font-family:var(--f-head);font-size:1.15rem;margin:1.4em 0 .4em}
+.kk{font-family:var(--f-ia);font-style:italic;color:var(--muted);font-size:.85rem;font-weight:400}
+.read{font-size:.82rem;margin:.2em 0 .8em}
+.read a{text-decoration:none;border-bottom:1px dotted var(--accent)}
+figure{margin:16px 0 20px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 12px 10px}
+figure .sc{overflow-x:auto;-webkit-overflow-scrolling:touch}
+figure svg{display:block;width:100%;height:auto;margin:0 auto}
+figure svg.wide{min-width:560px}
+figcaption{font-size:.82rem;color:var(--muted);margin-top:8px;line-height:1.6}
+figcaption b{color:var(--ink)}
+svg text{font-family:var(--f-jp);fill:var(--ink)}
+svg .ia{font-family:var(--f-ia);font-style:italic}
+svg .mut{fill:var(--muted)}
+svg .acc{fill:var(--accent)}
+svg .gold{fill:var(--gold)}
+svg .ln{stroke:var(--muted);stroke-width:1.4;fill:none}
+svg .lnA{stroke:var(--accent);stroke-width:1.6;fill:none}
+svg .bx{fill:var(--card);stroke:var(--line);stroke-width:1.2}
+svg .bxP{fill:var(--pure);stroke:var(--gold);stroke-width:1}
+svg .bxI{fill:var(--impure);stroke:var(--accent);stroke-width:1}
+svg .bxS{fill:var(--soul);stroke:var(--soul-ink);stroke-width:1;stroke-dasharray:5 3}
+svg .tP{fill:var(--pure-ink)} svg .tI{fill:var(--impure-ink)} svg .tS{fill:var(--soul-ink)}
+.tbl{overflow-x:auto;margin:12px 0 18px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.9rem;line-height:1.6;background:var(--card)}
+th,td{border:1px solid var(--line);padding:6px 9px;vertical-align:top;text-align:left}
+th{background:var(--band);font-weight:700;white-space:nowrap}
+td.c,th.c{text-align:center}
+td.yes{color:var(--green);text-align:center;font-weight:700}
+td.no{color:var(--red);text-align:center}
+.tag{display:inline-block;font-size:.72rem;padding:0 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-left:4px;white-space:nowrap;font-weight:700;vertical-align:1px}
+.tag.g{background:var(--gold-soft);color:var(--gold)}
+.tag.r{background:var(--red-soft);color:var(--red)}
+.note{background:var(--band);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:10px 14px;margin:14px 0;font-size:.93rem}
+.note b:first-child{color:var(--gold)}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin:12px 0}
+.flow>div{flex:1 1 120px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.86rem;line-height:1.55;position:relative}
+.flow>div b{display:block;color:var(--accent);font-size:.95rem}
+.flow>span{align-self:center;color:var(--muted);font-weight:700}
+@media (max-width:560px){.flow{flex-direction:column}.flow>span{transform:rotate(90deg);align-self:center;line-height:1}}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:12px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.9rem;line-height:1.7}
+.card h4{margin:0 0 4px;font-size:1rem;color:var(--accent)}
+.card.op h4{color:var(--red)}
+.pyr{display:flex;flex-direction:column;align-items:center;gap:5px;margin:14px 0}
+.pyr>div{text-align:center;border-radius:8px;padding:6px 10px;font-size:.88rem;line-height:1.5;border:1px solid var(--line)}
+.pyr .l0{width:34%;background:var(--gold);color:var(--card);font-weight:700;border-color:var(--gold)}
+.pyr .l1{width:52%;background:var(--pure)}
+.pyr .l2{width:68%;background:var(--pure)}
+.pyr .l3{width:84%;background:var(--impure)}
+.pyr .l4{width:100%;background:var(--band)}
+.pyr small{display:block;color:var(--muted);font-size:.78rem}
+@media (max-width:560px){.pyr>div{width:100%!important}}
+dl.gl{display:grid;grid-template-columns:minmax(8.5em,auto) 1fr;gap:4px 14px;font-size:.9rem;line-height:1.65}
+dl.gl dt{font-weight:700}
+dl.gl dt i{display:block;font-weight:400;color:var(--muted);font-size:.85em}
+dl.gl dd{margin:0;border-bottom:1px dashed var(--line);padding-bottom:4px}
+@media (max-width:560px){dl.gl{grid-template-columns:1fr}dl.gl dd{padding-left:1em}}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:18px 16px 40px;font-size:.82rem;color:var(--muted);line-height:1.7}
+svg .bxG{fill:var(--band);stroke:var(--line);stroke-width:1}
+.grid5 td,.grid5 th{text-align:center}
+.grid5 td.l{text-align:left}
+.pyr .l0 small{color:var(--card);opacity:.9}
+</style>
+</head>
+<body>
+<nav class="toc" aria-label="目次">
+  <ol>
+    <li><a href="#about"><b>1</b>どんな本か</a></li>
+    <li><a href="#plan"><b>2</b>全体の構成</a></li>
+    <li><a href="#isvara"><b>3</b>主宰神の論証</a></li>
+    <li><a href="#advaita"><b>4</b>三つは別々</a></li>
+    <li><a href="#sakti"><b>5</b>力と働き</a></li>
+    <li><a href="#sakala"><b>6</b>有分にして無分</a></li>
+    <li><a href="#moksa"><b>7</b>解脱とは</a></li>
+    <li><a href="#jnana"><b>8</b>知では解脱しない</a></li>
+    <li><a href="#siddha"><b>9</b>解脱者の力</a></li>
+    <li><a href="#saktipata"><b>10</b>力の降下</a></li>
+    <li><a href="#krama"><b>11</b>解脱の階梯</a></li>
+    <li><a href="#diksa"><b>12</b>ディークシャーと師</a></li>
+    <li><a href="#sivajnana"><b>13</b>シヴァの知</a></li>
+    <li><a href="#para"><b>14</b>他派の解脱説</a></li>
+    <li><a href="#agama"><b>15</b>聖典の権威</a></li>
+    <li><a href="#gloss"><b>16</b>用語集</a></li>
+    <li><a href="mokshakarika-taiyaku.html" class="out">対訳へ</a></li>
+  </ol>
+</nav>
+
+<header class="hero wrap">
+  <div class="eyebrow">シャイヴァ・シッダーンタを図で読む</div>
+  <h1>図解 モークシャ・カーリカー<small>Sadyojyotis, <i>Mokṣakārikā</i> with Bhaṭṭa Rāmakaṇṭha's <i>Vṛtti</i></small></h1>
+  <p class="lead">サディヨージョーティスの『解脱頌』（<i>Mokṣakārikā</i>）は、『享受頌』（<i>Bhogakārikā</i>）の続編として、世界の作者である主宰神と、解脱とその手段を157偈で説く論書です。カシミールのバッタ・ラーマカンタが註を付けました。主宰神の存在論証から始まり、解脱とは何か、なぜ知やヨーガでは解脱できないのか、シヴァの力の降下とディークシャー（入門儀礼）、そして他派の解脱説の否定へと進みます。このページでは、その議論を図と表で整理します。</p>
+  <div class="summary">
+    <div><b>解脱とは</b>垢などの束縛が断ち切られることと、自己がもともともつ全知・全能が発現すること。自己はシヴァと「等しく」なるが、シヴァに溶け込むのではない</div>
+    <div><b>誰が解き放つか</b>作者はシヴァ、手段はシヴァの力、解き放たれる対象が自己。自己は自分で自分を解き放てない</div>
+    <div><b>どうやって</b>垢が熟したとき、シヴァの力が降りる。師（阿闍梨）のうちに住むシヴァが、マントラを手段とするディークシャーによって束縛を断つ</div>
+  </div>
+  <div class="btns">
+    <a class="pri" href="mokshakarika-taiyaku.html">原文と和訳の対訳を読む</a>
+    <a href="mokshakarika-taiyaku.html#kada">科段（詳細な目次）</a>
+    <a href="bhogakarika-guide.html">図解 ボーガ・カーリカー</a>
+    <a href="paramoksanirasa-guide.html">図解 パラモークシャニラーサ</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ===================================================== 1 -->
+<section id="about">
+<h2><span class="no">1</span>どんな本か</h2>
+<div class="tbl"><table>
+<tr><th>本文</th><td><i>Mokṣakārikā</i>「解脱についての頌」全157偈。聖典『ラウラヴァ』のシッダーンタにもとづいて「手段をともなう享受と解脱」を説くという『ボーガ・カーリカー』第2偈の宣言のうち、解脱の部分を受けもつ</td></tr>
+<tr><th>著者</th><td>サディヨージョーティス（Sadyojyotis）。c. 675–725。シャイヴァ・シッダーンタの教義を論理的に体系化した最初期の理論家。跋文（第157偈）によれば、師はウグラジョーティス（Ugrajyotis）</td></tr>
+<tr><th>註釈</th><td><i>Mokṣakārikāvṛtti</i>。バッタ・ラーマカンタ（Bhaṭṭa Rāmakaṇṭha）作。10世紀後半、カシミール。ナーラーヤナカンタの子。『パラモークシャニラーサ』『タットヴァトラヤ・ニルナヤ』などにも註を書いた。帰敬偈でサディヨージョーティスとブリハスパティを「師たちにとってさえ礼拝すべき二人」と讃える</td></tr>
+<tr><th>底本</th><td><i>Aṣṭaprakaraṇam</i>（Devakottai 1925）所収。このサイトの対訳は Muktabodha の電子テクスト（M00006）を、刊本（pp. 245–278）の二種の OCR と照合して用いた</td></tr>
+<tr><th>関連する書</th><td>『ボーガ・カーリカー』（享受）の続編。他派の解脱説は、同じ著者の『パラモークシャニラーサ・カーリカー』でより詳しく一つずつ論駁される</td></tr>
+</table></div>
+
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 200" role="img" aria-label="サディヨージョーティスの三つの論書の関係：享受頌、解脱頌、他派解脱説批判">
+  <rect x="20" y="20" width="180" height="70" rx="10" class="bxI"/>
+  <text x="110" y="48" text-anchor="middle" font-size="15" font-weight="700" class="tI">ボーガ・カーリカー</text>
+  <text x="110" y="70" text-anchor="middle" font-size="12" class="mut">享受・享受者・手段・垢</text>
+  <rect x="230" y="20" width="180" height="70" rx="10" class="bxP"/>
+  <text x="320" y="48" text-anchor="middle" font-size="15" font-weight="700" class="tP">モークシャ・カーリカー</text>
+  <text x="320" y="70" text-anchor="middle" font-size="12" class="mut">主宰神・解脱・ディークシャー</text>
+  <rect x="440" y="20" width="180" height="70" rx="10" class="bx"/>
+  <text x="530" y="48" text-anchor="middle" font-size="14" font-weight="700">パラモークシャニラーサ</text>
+  <text x="530" y="70" text-anchor="middle" font-size="12" class="mut">他派の解脱説20種の論駁</text>
+  <line x1="200" y1="55" x2="226" y2="55" class="lnA" marker-end="url(#ar1)"/>
+  <line x1="410" y1="55" x2="436" y2="55" class="ln" stroke-dasharray="4 3"/>
+  <defs><marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker></defs>
+  <text x="213" y="112" text-anchor="middle" font-size="11" class="mut">続編</text>
+  <text x="423" y="112" text-anchor="middle" font-size="11" class="mut">§15 を詳説</text>
+  <line x1="20" y1="140" x2="620" y2="140" class="ln"/>
+  <rect x="40" y="132" width="60" height="16" rx="4" fill="var(--gold)"/>
+  <text x="70" y="170" text-anchor="middle" font-size="12">サディヨージョーティス</text>
+  <text x="70" y="186" text-anchor="middle" font-size="11" class="mut">c. 675–725</text>
+  <rect x="420" y="132" width="80" height="16" rx="4" fill="var(--accent)"/>
+  <text x="460" y="170" text-anchor="middle" font-size="12">ラーマカンタ（註）</text>
+  <text x="460" y="186" text-anchor="middle" font-size="11" class="mut">10世紀後半　カシミール</text>
+</svg></div>
+<figcaption><b>図1　三つの論書と年代。</b>『解脱頌』は『享受頌』が残した主題、すなわち世界の作者と解脱を扱う。註の冒頭で、ラーマカンタは『享受頌』第2偈と第73偈を引いて、両書のつながりを示す。</figcaption>
+</figure>
+<p class="read">→ 対訳で読む：<a href="mokshakarika-taiyaku.html#s1">§1 序——帰敬と主題</a></p>
+</section>
+
+<!-- ===================================================== 2 -->
+<section id="plan">
+<h2><span class="no">2</span>全体の構成</h2>
+<p>議論は大きく四つに分かれます。前半の約3分の1（第1–43偈）は、解脱をなす者である主宰神を論証します。続いて解脱の定義と、他の解脱観の否定（第44–72偈）。そのあと、解脱が実際にどう起こるのか——解脱者の階層、ディークシャー、師、シヴァの知られ方（第72–117偈）。最後に他派の解脱説を退け、シヴァの聖典の権威を論じて結びます（第118–157偈）。</p>
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 452" role="img" aria-label="全体の構成：17節と偈の範囲">
+<g font-size="11" class="mut">
+<text x="201.3" y="22" text-anchor="middle">1</text><line x1="201.3" y1="28" x2="201.3" y2="392" stroke="var(--line)" stroke-dasharray="2 3"/>
+<text x="262.4" y="22" text-anchor="middle">25</text><line x1="262.4" y1="28" x2="262.4" y2="392" stroke="var(--line)" stroke-dasharray="2 3"/>
+<text x="326.1" y="22" text-anchor="middle">50</text><line x1="326.1" y1="28" x2="326.1" y2="392" stroke="var(--line)" stroke-dasharray="2 3"/>
+<text x="389.8" y="22" text-anchor="middle">75</text><line x1="389.8" y1="28" x2="389.8" y2="392" stroke="var(--line)" stroke-dasharray="2 3"/>
+<text x="453.5" y="22" text-anchor="middle">100</text><line x1="453.5" y1="28" x2="453.5" y2="392" stroke="var(--line)" stroke-dasharray="2 3"/>
+<text x="517.2" y="22" text-anchor="middle">125</text><line x1="517.2" y1="28" x2="517.2" y2="392" stroke="var(--line)" stroke-dasharray="2 3"/>
+<text x="598.7" y="22" text-anchor="middle">157</text><line x1="598.7" y1="28" x2="598.7" y2="392" stroke="var(--line)" stroke-dasharray="2 3"/>
+</g>
+<a href="mokshakarika-taiyaku.html#s2"><text x="8" y="49" font-size="12.5"><tspan class="acc" font-weight="700">§2</tspan> 主宰神の存在論証</text></a>
+<rect x="200.0" y="38" width="43.3" height="15" rx="3" class="bxP"/>
+<text x="248.3" y="50" font-size="11" class="mut">1–17</text>
+<a href="mokshakarika-taiyaku.html#s3"><text x="8" y="71" font-size="12.5"><tspan class="acc" font-weight="700">§3</tspan> 不二論への反論</text></a>
+<rect x="243.3" y="60" width="20.4" height="15" rx="3" class="bxP"/>
+<text x="268.7" y="72" font-size="11" class="mut">18–25</text>
+<a href="mokshakarika-taiyaku.html#s4"><text x="8" y="93" font-size="12.5"><tspan class="acc" font-weight="700">§4</tspan> シヴァの力と働き</text></a>
+<rect x="261.1" y="82" width="22.9" height="15" rx="3" class="bxP"/>
+<text x="289.1" y="94" font-size="11" class="mut">25–33</text>
+<a href="mokshakarika-taiyaku.html#s5"><text x="8" y="115" font-size="12.5"><tspan class="acc" font-weight="700">§5</tspan> 全知・有分にして無分</text></a>
+<rect x="281.5" y="104" width="30.6" height="15" rx="3" class="bxP"/>
+<text x="317.1" y="116" font-size="11" class="mut">33–44</text>
+<a href="mokshakarika-taiyaku.html#s6"><text x="8" y="137" font-size="12.5"><tspan class="acc" font-weight="700">§6</tspan> 解脱とは何か</text></a>
+<rect x="309.6" y="126" width="7.6" height="15" rx="3" class="bxI"/>
+<text x="322.2" y="138" font-size="11" class="mut">44–46</text>
+<a href="mokshakarika-taiyaku.html#s7"><text x="8" y="159" font-size="12.5"><tspan class="acc" font-weight="700">§7</tspan> 知による解脱説への反論</text></a>
+<rect x="314.6" y="148" width="22.9" height="15" rx="3" class="bxI"/>
+<text x="342.6" y="160" font-size="11" class="mut">46–54</text>
+<a href="mokshakarika-taiyaku.html#s8"><text x="8" y="181" font-size="12.5"><tspan class="acc" font-weight="700">§8</tspan> 束縛による発現説への反論</text></a>
+<rect x="335.0" y="170" width="30.6" height="15" rx="3" class="bxI"/>
+<text x="370.6" y="182" font-size="11" class="mut">54–65</text>
+<a href="mokshakarika-taiyaku.html#s9"><text x="8" y="203" font-size="12.5"><tspan class="acc" font-weight="700">§9</tspan> ヨーガなどへの反論</text></a>
+<rect x="363.1" y="192" width="7.6" height="15" rx="3" class="bxI"/>
+<text x="375.7" y="204" font-size="11" class="mut">65–67</text>
+<a href="mokshakarika-taiyaku.html#s10"><text x="8" y="225" font-size="12.5"><tspan class="acc" font-weight="700">§10</tspan> 力の降下と垢の成熟</text></a>
+<rect x="368.2" y="214" width="15.3" height="15" rx="3" class="bxI"/>
+<text x="388.4" y="226" font-size="11" class="mut">67–72</text>
+<a href="mokshakarika-taiyaku.html#s11"><text x="8" y="247" font-size="12.5"><tspan class="acc" font-weight="700">§11</tspan> 解脱の階梯</text></a>
+<rect x="380.9" y="236" width="61.1" height="15" rx="3" class="bxS"/>
+<text x="447.0" y="248" font-size="11" class="mut">72–95</text>
+<a href="mokshakarika-taiyaku.html#s12"><text x="8" y="269" font-size="12.5"><tspan class="acc" font-weight="700">§12</tspan> ディークシャーと師</text></a>
+<rect x="442.0" y="258" width="12.7" height="15" rx="3" class="bxS"/>
+<text x="459.8" y="270" font-size="11" class="mut">96–100</text>
+<a href="mokshakarika-taiyaku.html#s13"><text x="8" y="291" font-size="12.5"><tspan class="acc" font-weight="700">§13</tspan> シヴァはどう知られるか</text></a>
+<rect x="454.8" y="280" width="40.8" height="15" rx="3" class="bxS"/>
+<text x="500.5" y="292" font-size="11" class="mut">101–116</text>
+<a href="mokshakarika-taiyaku.html#s14"><text x="8" y="313" font-size="12.5"><tspan class="acc" font-weight="700">§14</tspan> ディークシャーの果報</text></a>
+<rect x="495.5" y="302" width="4.0" height="15" rx="3" class="bxS"/>
+<text x="504.5" y="314" font-size="11" class="mut">117</text>
+<a href="mokshakarika-taiyaku.html#s15"><text x="8" y="335" font-size="12.5"><tspan class="acc" font-weight="700">§15</tspan> 他派の解脱説の否定</text></a>
+<rect x="498.1" y="324" width="63.7" height="15" rx="3" class="bx"/>
+<text x="566.8" y="336" font-size="11" class="mut">118–142</text>
+<a href="mokshakarika-taiyaku.html#s16"><text x="8" y="357" font-size="12.5"><tspan class="acc" font-weight="700">§16</tspan> シヴァの聖典の権威</text></a>
+<rect x="559.2" y="346" width="35.7" height="15" rx="3" class="bx"/>
+<text x="599.9" y="358" font-size="11" class="mut">142–155</text>
+<a href="mokshakarika-taiyaku.html#s17"><text x="8" y="379" font-size="12.5"><tspan class="acc" font-weight="700">§17</tspan> 結び——伝承と跋文</text></a>
+<rect x="592.4" y="368" width="7.6" height="15" rx="3" class="bx"/>
+<text x="605.0" y="380" font-size="11" class="mut">155–157</text>
+<rect x="20" y="391" width="22" height="13" rx="3" class="bxP"/><text x="48" y="402" font-size="12">主宰神論</text>
+<rect x="175" y="391" width="22" height="13" rx="3" class="bxI"/><text x="203" y="402" font-size="12">解脱とは何か</text>
+<rect x="330" y="391" width="22" height="13" rx="3" class="bxS"/><text x="358" y="402" font-size="12">解脱の手立て</text>
+<rect x="485" y="391" width="22" height="13" rx="3" class="bx"/><text x="513" y="402" font-size="12">他派批判と聖典</text>
+</svg></div>
+<figcaption><b>図2　節と偈の範囲。</b>節番号は対訳ページの科段による。偈の途中で節が切り替わる箇所があるため、隣り合う節で偈番号が重なる。ラベルをクリックすると対訳のその節へ移る。</figcaption>
+</figure>
+</section>
+
+<!-- ===================================================== 3 -->
+<section id="isvara">
+<h2><span class="no">3</span>主宰神の存在論証——五つの論敵<span class="kk">MK 1–17</span></h2>
+<p>第1–2偈は主宰神シヴァを定義します。「垢との結びつきが生じたことがなく、全知・全能・遍在、有分にして無分、無限、意志のすぐ後に結果をなす」シヴァが、諸力によってマーヤーを撹乱し、享受者のために世界をつくる、というものです。根拠は、<b>非精神的なものは、知恵ある作者に促されなければ結果を生まない</b>という一つの原則です。これを、作者なしで世界を説明しようとする五つの立場に順に当てはめます。</p>
+<div class="tbl"><table>
+<tr><th>論敵</th><th>主張</th><th>反論の要点</th><th>偈</th></tr>
+<tr><td>サーンキヤ</td><td>多彩な布が多彩な糸から生じるように、多彩な世界は多彩な種子（質料因）から生じる</td><td>糸は織工の知と行為がなければ布にならない。世界の種子（マーヤー）も主宰神の知と行為がなければ原因にならない</td><td class="c">3–5</td></tr>
+<tr><td>ミーマーンサー</td><td>世界の多彩さも人々の果報も、業の多彩さから説明できる</td><td>業（見えない力、アドリシュタ）は非精神的。農耕と同じく、知恵ある作者を必要とする</td><td class="c">6–7</td></tr>
+<tr><td>自己作者説</td><td>種子が多くの精神的存在（自己）と結びつけば、人々だけで世界は生じる</td><td>結合が一般的なら結果は常に生じてしまう。特定のものならその原因が要る。自己も種子も自分から相手に向かわない</td><td class="c">8–11</td></tr>
+<tr><td>本性論</td><td>世界の種子が本性によって世界をつくる。結局は本性に行き着く</td><td>その本性は「独立したものの活動」か「他に促されたものの活動」か。前者は実例がない。後者なら促す者が主宰神</td><td class="c">12–15</td></tr>
+<tr><td>力だけ説</td><td>意志の力だけが最高の力。その高まりと静まりで、世界の活動と帰滅が起こる</td><td>力の高まりには原因が要る。それが大主宰神。力そのものが全知だと言うなら、名前の争いにすぎない</td><td class="c">16–18</td></tr>
+</table></div>
+<div class="flow">
+  <div><b>前提</b>世界は結果である（多彩で、部分からなる）</div><span>→</span>
+  <div><b>原則</b>非精神的な質料因は、知恵ある作者に促されて結果をなす（織工と糸、農夫と業）</div><span>→</span>
+  <div><b>結論</b>マーヤーを撹乱して世界をつくる知恵ある作者がいる。それがシヴァ</div>
+</div>
+<div class="note"><b>補足</b>　註は、この作者が一人であることも論じる。世界は多くの部分からなるが、すべてが「享受者の享受」という一つの目的に仕えている。目的を一つにする複合物（宮殿など）は一つの知性によってつくられる。だから作者も一人である（第1–2偈註）。</div>
+<p class="read">→ 対訳で読む：<a href="mokshakarika-taiyaku.html#s2">§2 主宰神の存在論証</a>／<a href="mokshakarika-taiyaku.html#h2-2">2.2 サーンキヤ</a>／<a href="mokshakarika-taiyaku.html#h2-3">2.3 ミーマーンサー</a>／<a href="mokshakarika-taiyaku.html#h2-5">2.5 本性論</a></p>
+</section>
+
+<!-- ===================================================== 4 -->
+<section id="advaita">
+<h2><span class="no">4</span>不二論への反論——三つは別々<span class="kk">MK 18–25</span></h2>
+<p>ヴェーダーンタなどの不二論は言います。「見る力と行為の力をもつ最高の自己から、享受者と享受対象の区別によって世界が生じる。それなら別の主宰神は要らない」。サディヨージョーティスは、<b>結果は原因の性質に従う</b>という原則からこれを退けます。</p>
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 260" role="img" aria-label="不二論への反論の図：一つの最高自己から精神的・非精神的な世界が生じるとすると矛盾が起こる。よって主宰神・享受者・世界の種子は別々">
+  <rect x="20" y="20" width="270" height="56" rx="10" class="bx"/>
+  <text x="155" y="44" text-anchor="middle" font-size="13.5" font-weight="700">最高の自己（一者）</text>
+  <text x="155" y="64" text-anchor="middle" font-size="11.5" class="mut">不二論者の想定</text>
+  <line x1="90" y1="76" x2="70" y2="110" class="ln"/><line x1="220" y1="76" x2="240" y2="110" class="ln"/>
+  <rect x="20" y="110" width="110" height="40" rx="8" class="bxS"/><text x="75" y="135" text-anchor="middle" font-size="12.5" class="tS">精神的（享受者）</text>
+  <rect x="180" y="110" width="110" height="40" rx="8" class="bxI"/><text x="235" y="135" text-anchor="middle" font-size="12.5" class="tI">非精神的（世界）</text>
+  <g font-size="11.5">
+    <text x="20" y="176">① 原因は両方の性質をもつことになる</text>
+    <text x="20" y="194">② 相反する性質が同じ基体にあれば、互いに滅ぼし合う</text>
+    <text x="20" y="212">③ 質料因なので、土と同じく非精神的になる</text>
+    <text x="20" y="230">④ 生じた享受者も、壺と同じく非精神的になる</text>
+    <text x="20" y="248">⑤ 土と同じく、撹乱する別の作者が必要になる</text>
+  </g>
+  <line x1="315" y1="20" x2="315" y2="250" stroke="var(--line)"/>
+  <text x="480" y="38" text-anchor="middle" font-size="13" font-weight="700" class="acc">シッダーンタの答え（第24–25偈）</text>
+  <rect x="410" y="56" width="140" height="44" rx="8" class="bxP"/><text x="480" y="83" text-anchor="middle" font-size="13" font-weight="700" class="tP">大主宰神（シヴァ）</text>
+  <rect x="335" y="170" width="130" height="44" rx="8" class="bxS"/><text x="400" y="197" text-anchor="middle" font-size="13" class="tS">享受者（自己たち）</text>
+  <rect x="495" y="170" width="130" height="44" rx="8" class="bxI"/><text x="560" y="197" text-anchor="middle" font-size="13" class="tI">世界の種子（マーヤー）</text>
+  <line x1="460" y1="100" x2="410" y2="168" class="lnA"/><line x1="500" y1="100" x2="550" y2="168" class="lnA"/>
+  <text x="412" y="135" font-size="11" class="acc" text-anchor="end">促す</text><text x="548" y="135" font-size="11" class="acc">撹乱する</text>
+  <text x="480" y="240" text-anchor="middle" font-size="11.5" class="mut">三者はそれぞれ別の実在</text>
+</svg></div>
+<figcaption><b>図3　一者から二種の世界は生じない。</b>精神的なものと非精神的なものが一つの原因から生じるとすると、矛盾が次々に生じる。よって、力をもつ大主宰神、享受者、世界の種子は「それぞれ別々のもの」と確定される（第24偈後半–第25偈前半）。この三つは、のちのシッダーンタで「主・家畜・束縛」（pati・paśu・pāśa）と呼ばれる三つの範疇にあたる。</figcaption>
+</figure>
+<p class="read">→ 対訳で読む：<a href="mokshakarika-taiyaku.html#s3">§3 不二論への反論</a></p>
+</section>
+
+<!-- ===================================================== 5 -->
+<section id="sakti">
+<h2><span class="no">5</span>シヴァの力とその働き<span class="kk">MK 25–33</span></h2>
+<p>シヴァの力は<b>ただ一つ</b>で、あらゆる知と行為を姿とします（第25偈後半）。知の力・行為の力と呼び分けたり、行為の力をヴァーマー・ジェーシュター・ラウドリーの三つに分けたりするのは、働きの違いによる呼び名にすぎず、実在として別なのではありません。</p>
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 220" role="img" aria-label="シヴァの一つの力が知の力と行為の力に、行為の力がヴァーマー・ジェーシュター・ラウドリーに呼び分けられる">
+  <rect x="245" y="14" width="150" height="44" rx="10" fill="var(--gold)"/>
+  <text x="320" y="41" text-anchor="middle" font-size="14" font-weight="700" fill="var(--card)" style="fill:var(--card)">シヴァの力（一つ）</text>
+  <line x1="290" y1="58" x2="170" y2="88" class="ln"/><line x1="350" y1="58" x2="470" y2="88" class="ln"/>
+  <rect x="90" y="88" width="160" height="40" rx="8" class="bxP"/><text x="170" y="113" text-anchor="middle" font-size="13" class="tP">知の力（見る力）</text>
+  <rect x="390" y="88" width="160" height="40" rx="8" class="bxP"/><text x="470" y="113" text-anchor="middle" font-size="13" class="tP">行為の力</text>
+  <line x1="440" y1="128" x2="330" y2="158" class="ln"/><line x1="470" y1="128" x2="470" y2="158" class="ln"/><line x1="500" y1="128" x2="610" y2="158" class="ln" transform="translate(-10,0)"/>
+  <rect x="270" y="158" width="120" height="48" rx="8" class="bxI"/><text x="330" y="179" text-anchor="middle" font-size="13" class="tI">ヴァーマー</text><text x="330" y="197" text-anchor="middle" font-size="11" class="mut">抑え（維持など）</text>
+  <rect x="410" y="158" width="120" height="48" rx="8" class="bxI"/><text x="470" y="179" text-anchor="middle" font-size="13" class="tI">ジェーシュター</text><text x="470" y="197" text-anchor="middle" font-size="11" class="mut">分解（帰滅）</text>
+  <rect x="550" y="158" width="80" height="48" rx="8" class="bxI"/><text x="590" y="179" text-anchor="middle" font-size="13" class="tI">ラウドリー</text><text x="590" y="197" text-anchor="middle" font-size="11" class="mut">除去（恩寵）</text>
+  <text x="20" y="190" font-size="11.5" class="mut">区別は働きによる呼び名で、</text>
+  <text x="20" y="207" font-size="11.5" class="mut">実在としては別でない</text>
+</svg></div>
+<figcaption><b>図4　一つの力と、その呼び分け。</b>第32偈後半–第33偈前半：行為の力は「抑え・分解・除去」という働きによって三種に分かれる。註は、維持・保護・生成は輪廻にとどめるので抑え（ヴァーマー）、回収としての帰滅はジェーシュター、束縛の除去である恩寵はラウドリーの働きとする。</figcaption>
+</figure>
+<h3>主宰神の働きの順序</h3>
+<p>第26–32偈は、主宰神の働きを、家畜（縛られた魂）の側から見た順序で語ります。円環の最後の「恩寵」だけが、輪廻から外へ出る出口です。</p>
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 300" role="img" aria-label="主宰神の働きの循環：抑え、促し、創造、維持、帰滅、そして恩寵による解き放ち">
+  <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker>
+  <marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--gold)"/></marker></defs>
+  <g font-size="12.5">
+  <rect x="200" y="14" width="160" height="50" rx="10" class="bxI"/><text x="280" y="36" text-anchor="middle" font-weight="700" class="tI">① 抑え</text><text x="280" y="54" text-anchor="middle" font-size="11" class="mut">垢をもつ人々を抑える（26）</text>
+  <rect x="400" y="70" width="170" height="50" rx="10" class="bxI"/><text x="485" y="92" text-anchor="middle" font-weight="700" class="tI">② 促し</text><text x="485" y="110" text-anchor="middle" font-size="11" class="mut">享受への渇望が生じる（27–28）</text>
+  <rect x="400" y="160" width="170" height="50" rx="10" class="bxI"/><text x="485" y="182" text-anchor="middle" font-weight="700" class="tI">③ 創造</text><text x="485" y="200" text-anchor="middle" font-size="11" class="mut">種子を撹乱する（28–29）</text>
+  <rect x="200" y="216" width="160" height="50" rx="10" class="bxI"/><text x="280" y="238" text-anchor="middle" font-weight="700" class="tI">④ 維持</text><text x="280" y="256" text-anchor="middle" font-size="11" class="mut">享受の手段を保つ（29–30）</text>
+  <rect x="10" y="115" width="160" height="50" rx="10" class="bxI"/><text x="90" y="137" text-anchor="middle" font-weight="700" class="tI">⑤ 帰滅</text><text x="90" y="155" text-anchor="middle" font-size="11" class="mut">休息を与える（30–31）</text>
+  </g>
+  <path d="M360,40 Q440,40 470,68" class="ln" marker-end="url(#ar2)"/>
+  <path d="M485,120 L485,158" class="ln" marker-end="url(#ar2)"/>
+  <path d="M470,210 Q440,240 362,241" class="ln" marker-end="url(#ar2)"/>
+  <path d="M200,241 Q100,240 92,167" class="ln" marker-end="url(#ar2)"/>
+  <path d="M92,115 Q100,40 198,39" class="ln" marker-end="url(#ar2)"/>
+  <rect x="200" y="112" width="160" height="56" rx="10" class="bxP"/><text x="280" y="135" text-anchor="middle" font-size="13" font-weight="700" class="tP">⑥ 恩寵（解き放ち）</text><text x="280" y="155" text-anchor="middle" font-size="11" class="mut">垢と抑えが終わるとき（32）</text>
+  <path d="M360,140 L610,140" stroke="var(--gold)" stroke-width="2" fill="none" marker-end="url(#ar3)" stroke-dasharray="6 3"/>
+  <text x="600" y="132" text-anchor="end" font-size="11.5" class="gold" style="fill:var(--gold)">輪廻の外へ</text>
+</svg></div>
+<figcaption><b>図5　主宰神の働き。</b>抑えられ、業と結びついた家畜を主は促し、享受への渇望を生じさせる。清浄な道のヴィディエーシャ、不浄な道のアナンタのうちに発現して世界をつくり、維持し、維持の終わりには帰滅によって休息を与える。抑えと垢の働きが尽きたとき、主は「ただディークシャーの力によって」解き放つ（第32偈前半）。</figcaption>
+</figure>
+<p class="read">→ 対訳で読む：<a href="mokshakarika-taiyaku.html#s4">§4 シヴァの力とその働き</a>／<a href="mokshakarika-taiyaku.html#h4-2">4.2 ヴァーマー・ジェーシュター・ラウドリー</a>／<a href="mokshakarika-taiyaku.html#h4-3">4.3 抑止・促し・創造・維持・帰滅・恩寵</a></p>
+</section>
+
+<!-- ===================================================== 6 -->
+<section id="sakala">
+<h2><span class="no">6</span>全知であり、有分にして無分<span class="kk">MK 33–44</span></h2>
+<p>布の作者が、材料・道具・用途をともなう布を知っているように、すべての作者であるシヴァは、すべてをあるがままに知っています（第34–36偈）。これが全知の論証です。第1偈の「有分にして無分」（<i>sakala niṣkala</i>）という一見矛盾する規定は、「カラー」（<i>kalā</i>）という語の二つの意味で説明されます。</p>
+<div class="tbl"><table>
+<tr><th></th><th>有分（<i>sakala</i>）といわれる理由</th><th>無分（<i>niṣkala</i>）といわれる理由</th></tr>
+<tr><th>シヴァ</th><td>自らのうちの知と行為の二つの力が「カラー（光の部分）の塊」のように輝く。それと結びついてすべてを知り、なす（37–38）</td><td>家畜のように、マーヤー由来のカラー（身体の原理）の塊と結びつくことは決してない（38–39）</td></tr>
+<tr><th>家畜（縛られた魂）</th><td>マーヤー由来のカラーなどの原理と結びついて、はじめて知と行為が部分的に働く</td><td>—（帰滅のあいだカラーを失った魂は「無カラー者」と呼ばれるが、知と行為は働かない）</td></tr>
+</table></div>
+<div class="cols">
+  <div class="card op"><h4>反論（第39–40偈）</h4>無分なら、知も作者であることもないはずだ。知と行為は、カラーの群と結びついた精神的存在にしか見られないのだから。</div>
+  <div class="card"><h4>答え（第40–43偈）</h4>家畜がカラーを必要とするのは、見ることと行為が垢に<b>抑えられている</b>から。主宰神には抑えがないので不要。もし主宰神もカラーと結びつかねばならないなら、彼は家畜になり、別の主宰神が要る。また「カラーをつくってから結びつく」なら、つくる時点で既に無分のまま知と行為をもっている。</div>
+</div>
+<p class="read">→ 対訳で読む：<a href="mokshakarika-taiyaku.html#s5">§5 全知・有分無分</a>／<a href="mokshakarika-taiyaku.html#h5-3">5.3 身体なしに知と行為はありうるか</a></p>
+</section>
+
+<!-- ===================================================== 7 -->
+<section id="moksa">
+<h2><span class="no">7</span>解脱とは何か——文法の「格」で読む<span class="kk">MK 44–46</span></h2>
+<p>本書の中心となる定義が第44偈後半–第45偈です。「垢などの束縛の断ち切りと、あらゆる知と行為の発現、それが解脱である」。解脱には<b>否定面</b>（束縛がなくなる）と<b>肯定面</b>（自己に本来ある全知・全能が現れる）の二つがあります。そのうえで、文法学の格（<i>kāraka</i>）の枠組みで、解脱という行為の参与者を割り振ります。</p>
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 250" role="img" aria-label="解脱という行為の格：作者シャンブ、手段シヴァの力、対象自己。解脱の内容は束縛の断ち切りと知と行為の発現">
+  <rect x="220" y="14" width="200" height="62" rx="12" class="bxP"/>
+  <text x="320" y="40" text-anchor="middle" font-size="16" font-weight="700" class="tP">解脱（mokṣa）</text>
+  <text x="320" y="62" text-anchor="middle" font-size="11.5" class="mut">解き放つという行為</text>
+  <line x1="260" y1="76" x2="110" y2="130" class="lnA"/><line x1="320" y1="76" x2="320" y2="130" class="lnA"/><line x1="380" y1="76" x2="530" y2="130" class="lnA"/>
+  <rect x="20" y="130" width="180" height="70" rx="10" class="bx"/>
+  <text x="110" y="152" text-anchor="middle" font-size="12" class="acc" font-weight="700">作者 kartṛ</text>
+  <text x="110" y="174" text-anchor="middle" font-size="14" font-weight="700">シャンブ（シヴァ）</text>
+  <text x="110" y="192" text-anchor="middle" font-size="11" class="mut">常に解き放たれている</text>
+  <rect x="230" y="130" width="180" height="70" rx="10" class="bx"/>
+  <text x="320" y="152" text-anchor="middle" font-size="12" class="acc" font-weight="700">手段 karaṇa</text>
+  <text x="320" y="174" text-anchor="middle" font-size="14" font-weight="700">シヴァ自身の力</text>
+  <text x="320" y="192" text-anchor="middle" font-size="11" class="mut">ディークシャーとして働く</text>
+  <rect x="440" y="130" width="180" height="70" rx="10" class="bxS"/>
+  <text x="530" y="152" text-anchor="middle" font-size="12" class="acc" font-weight="700">対象 karman</text>
+  <text x="530" y="174" text-anchor="middle" font-size="14" font-weight="700" class="tS">自己（家畜）</text>
+  <text x="530" y="192" text-anchor="middle" font-size="11" class="mut">解き放たれるもの</text>
+  <text x="320" y="232" text-anchor="middle" font-size="12">解脱 ＝ ① 垢などの束縛の断ち切り ＋ ② あらゆる知と行為の発現</text>
+</svg></div>
+<figcaption><b>図6　解脱の格。</b>解脱は「対象に属する形をとる」（第46偈前半）。作者シヴァはもとから解き放たれているので、解き放たれるのは自己の側である。次の節以下は、この割り振りに異を唱える説——自己が作者だ、束縛が自らやむ、知やヨーガが手段だ——を一つずつ退けていく。</figcaption>
+</figure>
+<div class="tbl"><table>
+<tr><th>魂の種類</th><th>もつ束縛</th><th>解脱で除かれるもの</th></tr>
+<tr><td>識独存者（<i>vijñānakevalin</i>）</td><td>垢</td><td>垢</td></tr>
+<tr><td>帰滅独存者（<i>pralayakevalin</i>）</td><td>垢・業</td><td>垢・業</td></tr>
+<tr><td>有分者（<i>sakala</i>）</td><td>垢・業・マーヤー</td><td>垢・業・マーヤー</td></tr>
+</table></div>
+<p>註は、解脱を「いずれか一つの束縛の断ち切り」とする説、意識の消滅とする説、作者でないこと（独存）とする説、主宰神の性質が移ってくるとする説を、この定義に合わないとして退けます。これらの説は『パラモークシャニラーサ』で詳しく論駁されています。</p>
+<p class="read">→ 対訳で読む：<a href="mokshakarika-taiyaku.html#s6">§6 解脱とは何か</a></p>
+</section>
+
+<!-- ===================================================== 8 -->
+<section id="jnana">
+<h2><span class="no">8</span>なぜ知やヨーガでは解脱しないのか<span class="kk">MK 46–54, 65–67</span></h2>
+<p>シッダーンタの一部の論者は言います。「解脱は享受と同じく自己によってなされる。自己が作者であり、識別知などが手段だ」（第46–47偈）。サディヨージョーティスの答えの鍵は、<b>垢は無知そのものではなく、無知の原因となる物質（実在）である</b>という点です。</p>
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 230" role="img" aria-label="二種の無知：誤った判断から生じる無知は識別知でやむが、物質を原因とする無知は原因の除去でしかやまない。垢は後者">
+  <rect x="20" y="16" width="290" height="96" rx="10" class="bx"/>
+  <text x="165" y="40" text-anchor="middle" font-size="13.5" font-weight="700">判断から生じる無知</text>
+  <text x="165" y="62" text-anchor="middle" font-size="12" class="mut">非識別の決知から生じる</text>
+  <text x="165" y="84" text-anchor="middle" font-size="12">→ 識別の知によってやむ</text>
+  <text x="165" y="102" text-anchor="middle" font-size="11" class="mut">例：縄を蛇と見誤る</text>
+  <rect x="330" y="16" width="290" height="96" rx="10" class="bxI"/>
+  <text x="475" y="40" text-anchor="middle" font-size="13.5" font-weight="700" class="tI">物質を原因とする無知</text>
+  <text x="475" y="62" text-anchor="middle" font-size="12" class="mut">目の病（ガラス）などによる</text>
+  <text x="475" y="84" text-anchor="middle" font-size="12">→ 原因を除くことでしかやまない</text>
+  <text x="475" y="102" text-anchor="middle" font-size="11" class="mut">いくら知っても見えるようにはならない</text>
+  <rect x="330" y="136" width="290" height="78" rx="10" class="bxP"/>
+  <text x="475" y="160" text-anchor="middle" font-size="13.5" font-weight="700" class="tP">垢（mala）はこちら</text>
+  <text x="475" y="182" text-anchor="middle" font-size="12">自己の精神性を無始から抑える別の実在</text>
+  <text x="475" y="202" text-anchor="middle" font-size="12">→ 除去はディークシャーによる（51）</text>
+  <line x1="475" y1="112" x2="475" y2="134" class="lnA"/>
+  <g font-size="11.5"><text x="20" y="146">垢が無知そのものなら——</text>
+  <text x="30" y="166">・空虚なものなら、除く知は無益</text>
+  <text x="30" y="186">・自己の性質なら、除けない</text>
+  <text x="30" y="206">・除けるなら、自己の性質ではない（49–50）</text></g>
+</svg></div>
+<figcaption><b>図7　二種の無知と垢。</b>垢が物質的な実在である以上、知はそれを除く手段にならない。さらに、主宰神・垢・マーヤーの支配下にある自己は、それらから自分を解き放つ力をもたない（第51–53偈）。束縛のほうも、縄が自分で縛って自分でほどくことがないように、自らやむことはない（第53–54偈）。</figcaption>
+</figure>
+<div class="cols">
+  <div class="card op"><h4>ヨーガ・知・苦行（第65–66偈）</h4>これらは心（内的器官）など、享受の手段の働きにすぎない。享受の手段はマーヤー由来の束縛である。束縛の働きは束縛を除く手段にならない。</div>
+  <div class="card"><h4>剣の喩え（第66–67偈）</h4>どれほど激しい手段も自分自身を断ち切らない。どれほど鋭い剣の刃も、自分自身を切ることはない。</div>
+</div>
+<p class="read">→ 対訳で読む：<a href="mokshakarika-taiyaku.html#s7">§7 知による解脱説への反論</a>／<a href="mokshakarika-taiyaku.html#h7-2">7.2 垢は物質であり，知では除かれない</a>／<a href="mokshakarika-taiyaku.html#s9">§9 ヨーガなどによる解脱説への反論</a></p>
+</section>
+
+<!-- ===================================================== 9 -->
+<section id="siddha">
+<h2><span class="no">9</span>解脱者の力は束縛が発現させる力と違う<span class="kk">MK 54–65</span></h2>
+<p>論敵は言います。「束縛（カラーなどの原理）こそが、知る者であること・作者であることを発現させる。解脱はその二つの発現なのだから、解脱は束縛によってなされる」（第54–55偈）。答えは、<b>束縛が発現させる知と行為と、解脱者（成就者）の力とは、まったく性質が違う</b>というものです。</p>
+<div class="tbl"><table>
+<tr><th>性質</th><th>束縛が発現させる知と行為</th><th>成就者の力</th></tr>
+<tr><td class="l">順序</td><td>順序を伴う（一つずつ知る）</td><td>知られるもの・なされるべきものに同時にある</td></tr>
+<tr><td class="l">存続</td><td>滅びることを旨とする</td><td>不滅。シヴァの力が常にそばにある</td></tr>
+<tr><td class="l">妨げ</td><td>妨げられる</td><td>束縛の働きにも、別の発現にも妨げられない</td></tr>
+<tr><td class="l">対象</td><td>わずかな対象しかもたない</td><td>あらゆるものを対象とする</td></tr>
+<tr><td class="l">愛着</td><td>束縛の働きに執着する（妻への愛着など）</td><td>束縛を圧倒し、愛着をもたない</td></tr>
+<tr><td class="l">束縛との関係</td><td>束縛に染められている</td><td>束縛の種子はシヴァの意志によって焼かれ、再び圧倒されない</td></tr>
+</table></div>
+<div class="note"><b>反論と答え（第62–64偈）</b>　「発現させられたものは、発現させるものが近くにある間だけ現れる。成就者の力も同じではないか」。——成就者の力を発現させるのはシヴァの力であり、それは常にそばにある。だから成就者の力は滅びない。</div>
+<p class="read">→ 対訳で読む：<a href="mokshakarika-taiyaku.html#s8">§8 解脱は束縛によって発現するのではない</a>／<a href="mokshakarika-taiyaku.html#h8-2">8.2 解脱者の力は束縛の発現させるものとは違う</a></p>
+</section>
+
+<!-- ===================================================== 10 -->
+<section id="saktipata">
+<h2><span class="no">10</span>力の降下と垢の成熟<span class="kk">MK 67–72</span></h2>
+<p>なぜ全員が同時に解脱しないのか。シヴァはえこひいきをするのか。この問いに答えるのが「力の降下」（<i>śaktipāta</i>、恩寵）の理論です。論敵は「抑える力の職務の期間が過ぎて垢が自らやめば、知と行為は自然に発現する。シヴァが解脱をなすのではない」と言います（第67–69偈）。</p>
+<div class="cols">
+  <div class="card op"><h4>自然説（論敵）</h4>垢は時が来れば自らやみ、残りの束縛もやむ。そのとき清浄な知と行為が自然に現れる。主宰神は要らない。</div>
+  <div class="card op"><h4>無条件説</h4>シヴァの恩寵は完全に独立で、何の条件も必要としない。——これでは誰が先に解脱するかが恣意的になる。</div>
+  <div class="card op"><h4>業の均衡説</h4>相反する二つの業が同じ強さで拮抗して止まったとき、力が降りる。——業は享受の条件であって、解脱の条件ではない。</div>
+  <div class="card"><h4>ラーマカンタの立場</h4>力の降下は<b>垢の成熟</b>（<i>malaparipāka</i>）を条件とする。垢は非精神的なので、ある魂で先に熟しても、えこひいきにはならない。条件に従うことはシヴァの独立を損なわない。独立でないとは、別の主宰神に依存することだからである。</div>
+</div>
+<div class="flow">
+  <div><b>垢の成熟</b>抑える力の職務の時が過ぎる</div><span>→</span>
+  <div><b>力の降下</b>シヴァが力の三叉戟で束縛の網を裂く（71）</div><span>→</span>
+  <div><b>発現</b>あらゆる知と行為を姿とする二種の無垢な力が現れる（72）</div>
+</div>
+<p>第69–71偈の答え：主宰神は、維持の時に帰滅をなさず、業のない者に享受を与えません。精神的・非精神的なあらゆるものは彼に従属しているので、それらの活動にも停止にも、彼こそが原因です。垢がやむことも、主宰神なしには起こりません。</p>
+<p class="read">→ 対訳で読む：<a href="mokshakarika-taiyaku.html#s10">§10 力の降下と垢の成熟</a></p>
+</section>
+
+<!-- ===================================================== 11 -->
+<section id="krama">
+<h2><span class="no">11</span>解脱の階梯——ヴィディエーシュヴァラとマントラ<span class="kk">MK 72–95</span></h2>
+<p>恩寵を受けた魂は、すぐに完全な解脱に至るとは限りません。創造の初めに、主は一部の魂に知と行為を発現させ、宇宙の運営にあたる「職務」（<i>adhikāra</i>）を与えます。彼らはその職務が終わったときに、シヴァと等しい解脱に至ります。</p>
+<div class="pyr">
+  <div class="l0">シヴァ<small>恩寵の源。創造の初めに意志によって恩寵を与える</small></div>
+  <div class="l1">8人のヴィディエーシュヴァラ（マントレーシュヴァラ）<small>アナンタ・スークシュマ・シヴォーッタマ・エーカネートラ・エーカルドラ・トリムールティ・シュリーカンタ・シカンディン。後の者ほど行為の力が劣る（72–73, 87）</small></div>
+  <div class="l2">7千万のマントラ<small>無分・有分の魂を、知と行為の発現によってマントラとする。「七つ、七つ」が聖典の定め（73–74, 85）</small></div>
+  <div class="l3">── マーヤーの原理 ──<small>ここより上は無分（カラーと結びつかない）。マントラとマントレーシュヴァラはマーヤーより上に職務をもつ（75）</small></div>
+  <div class="l4">マーヤーの胎内を司るルドラたち（計118）<small>8人のマンダラの主、クローデーシャをはじめとする八人組（シュリーカンタを含む）、ヴィーラバドラを筆頭とする百人のルドラ。カラーと結びつくが、カラーに従属しない（77–84）</small></div>
+</div>
+<div class="tbl"><table>
+<tr><th>誰が</th><th>何をするか</th><th>いつ解脱するか</th><th>偈</th></tr>
+<tr><td>マントラの前半</td><td>創造のすぐ後、その時に集められた人々に恩寵を与える</td><td>職務を果たして、すぐに不滅のシヴァと合一</td><td class="c">88–89</td></tr>
+<tr><td>マントラの残り</td><td>シヴァがつくった随伴神・肢（アンガ）・シャンバラ・マンダラとともに、師のうちのシャンブに促されて他者を解き放つ</td><td>職務の終わりに</td><td class="c">90–91</td></tr>
+<tr><td>下位のマントレーシャ（ルドラたち）</td><td>自らの世界より下で、生き物たちにふさわしい享受と解脱を与える</td><td>職務の終わりに</td><td class="c">92</td></tr>
+<tr><td>スークシュマなどとアナンタ</td><td>アナンタは創造・維持・帰滅・抑え・恩寵の五つの働きをなす</td><td>職務の終わりに、ハラの促しで、シヴァと等しい解脱へ</td><td class="c">87, 93–94</td></tr>
+</table></div>
+<div class="note"><b>要点</b>　「職務」は働きに依存するので、どれほど高位の存在にも期限がある（第86偈）。期限が来れば、アナンタでさえ「他への依存から解き放たれて、主と等しいことを得る」（第94偈）。過去の創造でも未来の創造でも、シャンカラはこうして人々を解き放ってきたし、これからも解き放つ（第95偈）。</div>
+<p class="read">→ 対訳で読む：<a href="mokshakarika-taiyaku.html#s11">§11 解脱の階梯</a>／<a href="mokshakarika-taiyaku.html#h11-2">11.2 マーヤーの胎内を司るルドラたち</a>／<a href="mokshakarika-taiyaku.html#h11-3">11.3 マントラの職務とその期限</a></p>
+</section>
+
+<!-- ===================================================== 12 -->
+<section id="diksa">
+<h2><span class="no">12</span>ディークシャーと師<span class="kk">MK 96–100, 117</span></h2>
+<p>人間にとっての解脱の手段はディークシャー（入門儀礼）です。儀礼を行うのは人間の阿闍梨ですが、本当に解き放つのは<b>阿闍梨のうちに住むシヴァ</b>です。シヴァは、自らの力で引き寄せた人々を、マントラを手段とするディークシャーの力によって解き放ちます（第96偈）。</p>
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 120" role="img" aria-label="師の系譜：マントレーシャ、ルドラ、神々、聖仙の主、聖仙である人間、人間">
+  <defs><marker id="ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker></defs>
+  <g font-size="12.5" text-anchor="middle">
+  <rect x="6" y="30" width="92" height="44" rx="8" class="bxP"/><text x="52" y="57" class="tP">マントレーシャ</text>
+  <rect x="112" y="30" width="92" height="44" rx="8" class="bxP"/><text x="158" y="57" class="tP">ルドラ</text>
+  <rect x="218" y="30" width="92" height="44" rx="8" class="bxI"/><text x="264" y="57" class="tI">神々</text>
+  <rect x="324" y="30" width="92" height="44" rx="8" class="bxI"/><text x="370" y="57" class="tI">聖仙の主</text>
+  <rect x="430" y="30" width="92" height="44" rx="8" class="bxS"/><text x="476" y="51" class="tS">聖仙である</text><text x="476" y="67" class="tS">人間</text>
+  <rect x="536" y="30" width="98" height="44" rx="8" class="bxS"/><text x="585" y="57" class="tS">人間</text>
+  </g>
+  <g><line x1="98" y1="52" x2="110" y2="52" class="lnA" marker-end="url(#ar4)"/><line x1="204" y1="52" x2="216" y2="52" class="lnA" marker-end="url(#ar4)"/><line x1="310" y1="52" x2="322" y2="52" class="lnA" marker-end="url(#ar4)"/><line x1="416" y1="52" x2="428" y2="52" class="lnA" marker-end="url(#ar4)"/><line x1="522" y1="52" x2="534" y2="52" class="lnA" marker-end="url(#ar4)"/></g>
+  <text x="320" y="104" text-anchor="middle" font-size="11.5" class="mut">教えは上から下へ伝わる（第97–98偈）。人間の世界では、最上の再生族（バラモン）がヴァルナの秩序にある者たちに教える</text>
+</svg></div>
+<figcaption><b>図8　師の系譜。</b>人間の師は、上位の存在から連なる伝承の末端に位置する。</figcaption>
+</figure>
+<div class="tbl"><table>
+<tr><th>資格</th><th>誰に</th><th>偈</th></tr>
+<tr><td>ディークシャーを受けること</td><td>四つのヴァルナすべて</td><td class="c">99</td></tr>
+<tr><td>修行者（サーダカ）になること</td><td>四つのヴァルナすべて</td><td class="c">99</td></tr>
+<tr><td>師（阿闍梨）になること</td><td>バラモンだけ。ディークシャーを受け、力・統御される対象・成し遂げられるべきものとともにシヴァを知り、師によって任じられた者</td><td class="c">99–100</td></tr>
+</table></div>
+<h3>ディークシャーの果報</h3>
+<div class="cols">
+  <div class="card"><h4>師とディークシャーを受けた者</h4>身体の終わり（死）に、シヴァと等しいことを得る（第117偈前半）。ディークシャーは、まだ働き始めていない業を焼き尽くすが、いまの身体を生んだ業は残る。例外は死を目前にした者などに授ける「即時涅槃のディークシャー」で、残りの業もその場で尽きる。</div>
+  <div class="card"><h4>修行者（サーダカ）</h4>この世やより上の世界で望んだ享受（成就、シッディ）を味わい、その享受の終わりに、同じく必ず解脱に至る（第117偈後半）。</div>
+</div>
+<p class="read">→ 対訳で読む：<a href="mokshakarika-taiyaku.html#s12">§12 ディークシャーと師</a>／<a href="mokshakarika-taiyaku.html#h12-3">12.3 誰がディークシャーを受け，誰が師になれるか</a>／<a href="mokshakarika-taiyaku.html#s14">§14 ディークシャーの果報</a></p>
+</section>
+
+<!-- ===================================================== 13 -->
+<section id="sivajnana">
+<h2><span class="no">13</span>シヴァはどのように知られるか<span class="kk">MK 101–116</span></h2>
+<p>他派は「シヴァは統覚（ブッディ）の知によって照らし出される」と考えます。しかし統覚は、享受対象であり、束縛の一つです。享受者である自己でさえ統覚の対象にならないのに、自ら輝くシヴァを照らし出せるはずがありません（第101–105偈）。三つの喩えがこれを示します。</p>
+<div class="cols">
+  <div class="card"><h4>足枷（第106偈）</h4>統覚の働きは束縛なので、足枷と同じく、大主宰神を照らし出せない。</div>
+  <div class="card"><h4>薪と火（第107–108偈）</h4>焼かれる薪が、焼く火を照らし出すことはない。束縛は、シヴァによって焼かれ圧倒されるものである。</div>
+  <div class="card"><h4>流星と太陽（第108偈）</h4>圧倒される流星が、圧倒する太陽を照らし出すことはない。</div>
+</div>
+<div class="flow">
+  <div><b>束縛による知</b>統覚・言葉・ヨーガの働き。シヴァに到達しない（110）</div><span>→</span>
+  <div><b>シヴァの力の光</b>シヴァという太陽の光が精神の眼を力づける</div><span>→</span>
+  <div><b>シヴァを見る</b>覆いの去った自己が、力などとともにシヴァを見る（111）</div>
+</div>
+<div class="note"><b>では、なぜ言葉やマントラでシヴァが知られるのか（第112–116偈）</b>　マントラとタントラを本質とする言葉や、カラーのうちに、シヴァが<b>発現</b>して精神の眼を力づけるからである。身体に憑いた霊が、その人の普段と違う振る舞いから知られるように、マントラにシヴァが発現していることは、束縛の働きとは違う結果から知られる。灯火は焼かれる油のうちに現れて輝く。同じように、自他を照らすシヴァは、自らは照らさないもののうちに発現する。</div>
+<p class="read">→ 対訳で読む：<a href="mokshakarika-taiyaku.html#s13">§13 シヴァはどのように知られるか</a>／<a href="mokshakarika-taiyaku.html#h13-1">13.1 言葉とマントラにシヴァが発現する</a></p>
+</section>
+
+<!-- ===================================================== 14 -->
+<section id="para">
+<h2><span class="no">14</span>他派の解脱説の否定<span class="kk">MK 118–142</span></h2>
+<p>手段をともなう解脱を述べたあと、それを確かなものにするため、四つの他派の解脱説が退けられます。いずれも、解脱を「シヴァと等しくなり、知と行為の両方が完全に発現すること」とするシッダーンタの定義と照らし合わせて批判されます。</p>
+<div class="tbl"><table>
+<tr><th>派</th><th>解脱とは</th><th>反論の要点</th><th>偈</th></tr>
+<tr><td>マハーヴラタ派<br><small>（頭蓋骨を携えるシヴァ教の苦行者）</small></td><td>解脱者は全知になるが、作者であることはシヴァだけにある。作者が多ければ、考えが食い違って結果が生じなくなるから</td><td>解脱者は貪・瞋を離れ、すべてを対象とする考えをもつので、意志は食い違わない。作者でないまま全知というのは不合理。行為の力が滅びたまま精神性だけが発現することはない。それなら解脱者は家畜と変わらない</td><td class="c">118–129</td></tr>
+<tr><td>パーシュパタ派</td><td>解脱において、主宰神の性質が解脱者に移る（移行説）</td><td>性質がすべて移れば、主宰神は主宰神でなくなる。一部分なら、性質が部分をもつことになる。そもそも性質は自らの基体を離れて別の基体へ行かない</td><td class="c">129–131</td></tr>
+<tr><td>ヴェーダーンタ</td><td>最高の自己（ブラフマン）への没入。一であると見ることが手段</td><td>最高の自己にはすでに見た過失（§4）がある。それに没入した者も同じ過失に汚される。解き放たれる者・解き放つこと・作者に区別がなければ、解脱は成り立たない。認識手段は区別があってこそ働く</td><td class="c">131–134</td></tr>
+<tr><td>サーンキヤ</td><td>独存（<i>kaivalya</i>）。識別知の修習によって、人（プルシャ）が原質から離れる</td><td>精神性のない独存を、なぜ解脱と呼ぶのか。識別知はグナ（統覚）が示したものを人が見ることになり、それなら人は誤って見る者になる。人がグナの対象にならないことは既に述べた</td><td class="c">134–142</td></tr>
+</table></div>
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 200" role="img" aria-label="解脱で発現する知と行為の比較：シッダーンタは両方、マハーヴラタ派は知だけ、サーンキヤは両方なし">
+  <text x="200" y="24" text-anchor="middle" font-size="12.5" font-weight="700">知（全知）</text>
+  <text x="300" y="24" text-anchor="middle" font-size="12.5" font-weight="700">行為（全能）</text>
+  <text x="470" y="24" text-anchor="middle" font-size="12.5" font-weight="700">シヴァとの関係</text>
+  <g font-size="12.5">
+  <text x="14" y="60">シッダーンタ</text><circle cx="200" cy="55" r="11" fill="var(--green)"/><circle cx="300" cy="55" r="11" fill="var(--green)"/><text x="470" y="60" text-anchor="middle">等しくなる（別のまま）</text>
+  <text x="14" y="98">マハーヴラタ派</text><circle cx="200" cy="93" r="11" fill="var(--green)"/><circle cx="300" cy="93" r="11" fill="none" stroke="var(--red)" stroke-width="2"/><text x="470" y="98" text-anchor="middle">知だけ等しい</text>
+  <text x="14" y="136">パーシュパタ派</text><circle cx="200" cy="131" r="11" fill="var(--gold)"/><circle cx="300" cy="131" r="11" fill="var(--gold)"/><text x="470" y="136" text-anchor="middle">シヴァの性質が移ってくる</text>
+  <text x="14" y="174">サーンキヤ</text><circle cx="200" cy="169" r="11" fill="none" stroke="var(--red)" stroke-width="2"/><circle cx="300" cy="169" r="11" fill="none" stroke="var(--red)" stroke-width="2"/><text x="470" y="174" text-anchor="middle">主宰神を立てない（独存）</text>
+  </g>
+</svg></div>
+<figcaption><b>図9　解脱で何が発現するか。</b>緑の丸は自らのものとして発現すること、赤の輪は発現しないこと、金の丸は他（主宰神）から移ってくること。ヴェーダーンタは解脱者が最高の自己と区別なく一つになるとするので、この表に並べにくい。シッダーンタは、解脱者が知と行為の両方でシヴァと「等しく」なるが、シヴァと一つになるのではないとする。</figcaption>
+</figure>
+<p class="read">→ 対訳で読む：<a href="mokshakarika-taiyaku.html#s15">§15 他派の解脱説の否定</a>／<a href="mokshakarika-taiyaku.html#h15-1">15.1 マハーヴラタ派</a>／<a href="mokshakarika-taiyaku.html#h15-2">15.2 パーシュパタ派</a>／<a href="mokshakarika-taiyaku.html#h15-3">15.3 ヴェーダーンタ</a>／<a href="mokshakarika-taiyaku.html#h15-4">15.4 サーンキヤ</a>／<a href="paramoksanirasa-guide.html">図解 パラモークシャニラーサ</a></p>
+</section>
+
+<!-- ===================================================== 15 -->
+<section id="agama">
+<h2><span class="no">15</span>シヴァの聖典の権威と伝承<span class="kk">MK 142–157</span></h2>
+<p>他の論者たちの見解は、家畜と束縛について、成し遂げるべきものも手段も欠いているので、それ自体が束縛を本質としています。シヴァの聖典は、それらより多くの対象をもち、否定されることがありません。その理由が四つの角度から述べられます。</p>
+<div class="tbl"><table>
+<tr><th>論点</th><th>内容</th><th>偈</th></tr>
+<tr><td>捨てるべきもの</td><td>他の見解は束縛を本質とするので、賢者は捨てるべきである。シヴァの聖典は家畜・束縛などの特殊性を照らし出し、より多くの対象をもつ</td><td class="c">142–144</td></tr>
+<tr><td>矛盾しない</td><td>他の見解を否定しても、それらの対象についての認識手段性は否定しない。他の聖典に定められたヴァルナとアーシュラマの規範も許容する。ヴェーダ学者も、ヴェーダの果報にまさるものの手段として受け入れてよい</td><td class="c">144–147</td></tr>
+<tr><td>否定されない</td><td>シヴァの聖典は他の見解の対象と果報を述べたうえで、自らに固有のものを示す。逆に、他の見解はシヴァの聖典の対象を扱わないので、それを否定できない。シヴァの聖典は無始の時から成立している</td><td class="c">147–152</td></tr>
+<tr><td>選び取るべき</td><td>主の力は妨げられないので、果報がないことはありえない。たとえ果報が同じでも、ディークシャーだけで解脱を、より軽い手段で成就を与えるので、受け入れるべきである</td><td class="c">152–155</td></tr>
+</table></div>
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 130" role="img" aria-label="伝承：シヴァから代々伝わり、ルルがアートレーヤに説き、ウグラジョーティスに学んだサディヨージョーティスが偈に綴り、ラーマカンタが註を書いた">
+  <defs><marker id="ar5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>
+  <g font-size="12.5" text-anchor="middle">
+  <rect x="6" y="24" width="86" height="44" rx="8" fill="var(--gold)"/><text x="49" y="51" style="fill:var(--card)" font-weight="700">シヴァ</text>
+  <rect x="112" y="24" width="96" height="44" rx="8" class="bxP"/><text x="160" y="44" class="tP">聖仙の王</text><text x="160" y="60" class="tP">ルル</text>
+  <rect x="228" y="24" width="96" height="44" rx="8" class="bxP"/><text x="276" y="51" class="tP">アートレーヤ</text>
+  <rect x="344" y="24" width="96" height="44" rx="8" class="bxI"/><text x="392" y="44" class="tI">ウグラ</text><text x="392" y="60" class="tI">ジョーティス</text>
+  <rect x="460" y="24" width="86" height="44" rx="8" class="bxI"/><text x="503" y="44" class="tI">サディヨー</text><text x="503" y="60" class="tI">ジョーティス</text>
+  <rect x="566" y="24" width="68" height="44" rx="8" class="bx"/><text x="600" y="44">ラーマ</text><text x="600" y="60">カンタ</text>
+  </g>
+  <g><line x1="92" y1="46" x2="110" y2="46" class="ln" marker-end="url(#ar5)" stroke-dasharray="3 3"/><line x1="208" y1="46" x2="226" y2="46" class="ln" marker-end="url(#ar5)"/><line x1="324" y1="46" x2="342" y2="46" class="ln" marker-end="url(#ar5)" stroke-dasharray="3 3"/><line x1="440" y1="46" x2="458" y2="46" class="ln" marker-end="url(#ar5)"/><line x1="546" y1="46" x2="564" y2="46" class="ln" marker-end="url(#ar5)" stroke-dasharray="3 3"/></g>
+  <g font-size="11" class="mut" text-anchor="middle"><text x="101" y="90">代々</text><text x="217" y="90">説く（155）</text><text x="449" y="90">教える（157）</text><text x="555" y="90">註</text></g>
+  <text x="320" y="118" text-anchor="middle" font-size="11.5" class="mut">点線は間に世代が入る、または直接の師弟ではないつながり</text>
+</svg></div>
+<figcaption><b>図10　跋文に述べられた伝承。</b>手段をともなう享受と解脱はシヴァから代々伝わり、聖仙の王ルルがアートレーヤに明らかにした（第155偈）。慈悲深いサディヨージョーティスが、鈍い知の者を目覚めさせるために簡略に明瞭に偈に綴った（第156偈）。師は「あらゆる学問の川が流れ込む大海」ウグラジョーティスである（第157偈）。</figcaption>
+</figure>
+<p class="read">→ 対訳で読む：<a href="mokshakarika-taiyaku.html#s16">§16 シヴァの聖典の権威</a>／<a href="mokshakarika-taiyaku.html#s17">§17 結び——伝承と跋文</a></p>
+</section>
+
+<!-- ===================================================== 16 -->
+<section id="gloss">
+<h2><span class="no">16</span>用語集</h2>
+<dl class="gl">
+<dt>解脱<i>mokṣa</i></dt><dd>垢などの束縛の断ち切りと、あらゆる知と行為の発現。解脱者はシヴァと「等しく」なる</dd>
+<dt>主宰神・大主宰神<i>īśvara / maheśvara</i></dt><dd>世界の作者であるシヴァ。垢と結びついたことがなく、全知・全能</dd>
+<dt>家畜<i>paśu</i></dt><dd>垢に縛られた個我。「原子」（<i>aṇu</i>）、「人」（<i>pudgala</i>）とも呼ばれる</dd>
+<dt>束縛<i>pāśa</i></dt><dd>垢・業・マーヤー（とマーヤー由来の原理）。自己を縛る縄</dd>
+<dt>垢<i>mala</i></dt><dd>自己の精神性（知と行為）を無始から抑える物質的な実在。無知そのものではなく無知の原因</dd>
+<dt>世界の種子<i>jagadbīja</i></dt><dd>マーヤー。不浄な世界の非精神的な質料因</dd>
+<dt>有分／無分<i>sakala / niṣkala</i></dt><dd>シヴァについては、知と行為の力という「光の部分」をもつので有分、マーヤー由来のカラーと結びつかないので無分</dd>
+<dt>ヴァーマー・ジェーシュター・ラウドリー</dt><dd>シヴァの一つの行為の力を、抑え・分解・除去という働きで呼び分けた名</dd>
+<dt>抑え<i>nirodha / tirodhāna</i></dt><dd>シヴァが垢をもつ人々を輪廻にとどめる働き</dd>
+<dt>恩寵<i>anugraha</i></dt><dd>束縛を除いて解き放つシヴァの働き</dd>
+<dt>力の降下<i>śaktipāta</i></dt><dd>垢の成熟を条件として、シヴァの力が魂に降りること</dd>
+<dt>垢の成熟<i>malaparipāka</i></dt><dd>垢の働きが尽きて、恩寵を受けうる状態になること。魂ごとに時期が異なる</dd>
+<dt>ディークシャー<i>dīkṣā</i></dt><dd>入門儀礼。阿闍梨のうちのシヴァが、マントラを手段として束縛を断つ。人間にとっての解脱の手段</dd>
+<dt>阿闍梨・師<i>ācārya / guru / deśika</i></dt><dd>ディークシャーを授ける者。バラモンで、師によって任じられた者</dd>
+<dt>修行者<i>sādhaka</i></dt><dd>ディークシャーを受け、成就（享受）を求めて修行する者。享受の終わりに解脱する</dd>
+<dt>成就者<i>siddha</i></dt><dd>解脱した者。その知と行為の力は束縛を圧倒し、滅びない</dd>
+<dt>ヴィディエーシュヴァラ<i>vidyeśvara / mantreśvara</i></dt><dd>アナンタをはじめとする8人。マーヤーより上で職務をもつ</dd>
+<dt>マントラ<i>mantra</i></dt><dd>ここでは、恩寵を受けて知と行為を発現させた魂たち（7千万）。職務の終わりに解脱する</dd>
+<dt>職務<i>adhikāra</i></dt><dd>宇宙の運営にかかわる役目。働きに依存するので期限がある</dd>
+<dt>独存<i>kaivalya</i></dt><dd>サーンキヤの解脱。人（プルシャ）が原質から離れること。本書は「精神性のない解脱」として退ける</dd>
+</dl>
+</section>
+
+</main>
+<footer>
+  <p>この解説は、Muktabodha Indological Research Institute の電子テクスト（M00006；底本 <i>Aṣṭaprakaraṇam</i>, Devakottai 1925）を刊本の二種の OCR と照合した本文にもとづく、このサイトの和訳と解説をもとに作成しました。節の分け方と見出しはこのサイトによるものです。図2の偈の範囲は、対訳の節見出しにしたがっています。</p>
+  <p><a href="mokshakarika-taiyaku.html">原文と和訳の対訳（解説つき）</a>　／　<a href="bhogakarika-guide.html">図解 ボーガ・カーリカー</a>　／　<a href="paramoksanirasa-guide.html">図解 パラモークシャニラーサ</a>　／　<a href="index.html">カーダンバリー トップ</a></p>
+</footer>
+</body>
+</html>
