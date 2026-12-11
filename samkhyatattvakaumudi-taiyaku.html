@@ -1,0 +1,1063 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sāṃkhyatattvakaumudī 対訳</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Devanagari:wght@400;600&display=swap">
+<style>
+
+/* Layout: 読み物の1カラム（約44em）。図と表は同じ幅の白いパネル。節はテキストの頁順に並べ、各節の頭に原典の頁番号を置く。 */
+:root{
+  --paper:#F2F4F6; --card:#FFFFFF; --ink:#17212B; --muted:#56616E; --line:#D3D9E0;
+  --accent:#0E6673; --accent-soft:#DCEEF0;
+  --jati:#B0432B; --jati-soft:#F8E2DB;
+  --ans:#2C7A4B; --ans-soft:#DDF0E3;
+  --gold:#8F6400; --gold-soft:#F6EBCF;
+  --band:#E5EAF0; --tz:#6A4C9C;
+  --f-display:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-body:"Gentium Book Plus","Zen Kaku Gothic New","Hiragino Sans","Yu Gothic","Noto Sans JP",serif;
+  --f-ia:"Gentium Book Plus","Noto Serif","Times New Roman",serif;
+  --measure:44em;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; --tz:#B9A2EE; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; --tz:#B9A2EE; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.9;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:var(--measure);margin-inline:auto}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.35;margin:0}
+h2{font-size:clamp(1.5rem,4.2vw,2rem);font-weight:800}
+h3{font-size:1.18rem;font-weight:800;margin-top:2.2em;margin-bottom:.5em}
+p{margin:0 0 1em}
+a{color:var(--accent)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+i,.ia{font-family:var(--f-ia)}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;color:var(--accent);font-weight:700}
+.muted{color:var(--muted)}
+.cap{font-size:.86rem;color:var(--muted);line-height:1.75}
+
+/* nav */
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line);
+  margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));
+  padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:auto;white-space:nowrap}
+nav.toc ol{list-style:none;margin:0 auto;padding:0;display:flex;gap:6px;max-width:var(--measure)}
+nav.toc a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-size:.84rem;
+  padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+nav.toc a b{font-family:var(--f-ia);color:var(--accent);font-weight:700}
+
+/* hero */
+header.hero{padding-block:44px 8px}
+.hero h1{font-size:clamp(2.3rem,8vw,3.6rem);font-weight:800;letter-spacing:.01em;margin-block:.2em .15em;font-family:var(--f-ia)}
+.hero .sub{font-family:var(--f-display);font-size:1.18rem;font-weight:600;margin-bottom:1.1em}
+.sample{display:inline-block;font-size:.8rem;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:6px;padding:2px 10px;margin-bottom:1em}
+
+section{padding-block:48px 8px;border-top:1px solid var(--line);margin-top:36px}
+section.first{border-top:0;margin-top:8px}
+.sec-head{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:baseline;margin-bottom:1em}
+.sec-no{font-family:var(--f-display);font-weight:800;font-size:2.4rem;line-height:1;color:var(--accent)}
+.sec-head .sub{grid-column:1 / -1;color:var(--muted);font-size:.92rem;margin-top:6px}
+.pg{font-family:var(--f-ia);font-size:.8rem;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:1px 7px;margin-right:6px;white-space:nowrap}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:12px;margin:0}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-width:0}
+.facts dt{font-size:.76rem;letter-spacing:.12em;color:var(--accent);font-weight:700}
+.facts dd{margin:4px 0 0;line-height:1.7}
+.facts small{color:var(--muted);font-size:.84rem}
+
+/* source text */
+.mula{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px 10px 10px 4px;padding:12px 16px;margin-block:1.2em}
+.mula .src{font-family:var(--f-ia);font-size:1.08rem;line-height:1.75}
+.mula .tr{font-size:.95rem;margin-top:6px;color:var(--ink)}
+.mula .ref{font-size:.76rem;letter-spacing:.08em;color:var(--muted);font-weight:700;display:block;margin-bottom:2px}
+.mula.sutra{border-left-color:var(--gold)}
+.mula.sutra .src{font-weight:700}
+
+/* tables */
+.tbl{overflow-x:auto;margin-block:1.2em 1.6em;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.65}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+thead th{font-size:.78rem;letter-spacing:.06em;color:var(--muted);background:var(--band);font-weight:700;white-space:nowrap}
+td.k{font-weight:700}
+td.k i{white-space:nowrap}
+td .sm{display:block;font-size:.8rem;color:var(--muted);font-weight:400}
+.tbl.min table{min-width:640px}
+tr.grp td{background:var(--band);font-weight:700;font-size:.8rem;letter-spacing:.04em}
+tr.here td{background:var(--gold-soft)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--f-ia)}
+
+/* pills */
+.pill{display:inline-block;font-size:.74rem;font-weight:700;padding:0 8px;border-radius:999px;white-space:nowrap;line-height:1.8}
+.pill.j{background:var(--jati-soft);color:var(--jati)}
+.pill.a{background:var(--ans-soft);color:var(--ans)}
+.pill.g{background:var(--gold-soft);color:var(--gold)}
+.pill.c{background:var(--accent-soft);color:var(--accent)}
+
+/* dialogue */
+.talk{display:grid;gap:10px;margin-block:1.2em}
+.talk .row{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;align-items:start}
+.talk .who{font-size:.8rem;font-weight:700;padding-top:10px;text-align:right;line-height:1.4}
+.talk .who i{display:block;font-weight:400;font-size:.78rem;color:var(--muted)}
+.talk .say{border-radius:10px;padding:10px 14px;font-size:.94rem;line-height:1.7;min-width:0}
+.talk .v .say{background:var(--accent-soft)} .talk .v .who{color:var(--accent)}
+.talk .j .say{background:var(--jati-soft)} .talk .j .who{color:var(--jati)}
+.talk .u .say{background:var(--ans-soft)} .talk .u .who{color:var(--ans)}
+@media (max-width:560px){.talk .row{grid-template-columns:minmax(0,1fr)}.talk .who{text-align:left;padding-top:0}}
+
+/* chart card */
+.karte{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);margin-block:1.2em}
+.karte div{padding:10px 14px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);min-width:0}
+.karte dt{font-size:.74rem;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.karte dt i{color:var(--accent);font-weight:700;margin-left:4px}
+.karte dd{margin:2px 0 0;font-size:.94rem;line-height:1.6}
+.karte-h{background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:10px 10px 0 0;font-weight:700;font-size:.9rem;margin-top:1.4em}
+.karte-h + .karte{border-radius:0 0 10px 10px;margin-top:0}
+
+/* figures */
+figure{margin:1.6em 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+figure .scroll{overflow-x:auto}
+figcaption{font-size:.86rem;color:var(--muted);margin-top:10px;line-height:1.75}
+figcaption b{color:var(--ink)}
+svg text{font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif}
+svg text.ia{font-family:var(--f-ia)}
+.s-ink{fill:var(--ink)} .s-muted{fill:var(--muted)} .s-acc{fill:var(--accent)} .s-jati{fill:var(--jati)} .s-ans{fill:var(--ans)} .s-gold{fill:var(--gold)}
+.s-card{fill:var(--card)} .s-paper{fill:var(--paper)} .s-accsoft{fill:var(--accent-soft)} .s-jatisoft{fill:var(--jati-soft)} .s-anssoft{fill:var(--ans-soft)} .s-goldsoft{fill:var(--gold-soft)} .s-band{fill:var(--band)}
+.st-line{stroke:var(--line)} .st-ink{stroke:var(--ink)} .st-muted{stroke:var(--muted)} .st-acc{stroke:var(--accent)} .st-jati{stroke:var(--jati)} .st-ans{stroke:var(--ans)} .st-gold{stroke:var(--gold)}
+.nofill{fill:none}
+
+/* callouts */
+.point{background:var(--gold-soft);border-radius:10px;padding:14px 18px;margin-block:1.4em}
+.point .lbl{font-size:.76rem;letter-spacing:.12em;font-weight:700;color:var(--gold);display:block;margin-bottom:2px}
+.point p:last-child{margin:0}
+
+/* quiz */
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-block:10px}
+summary{cursor:pointer;font-weight:700}
+details p{margin:.6em 0 0;font-size:.94rem}
+
+dl.gloss{display:grid;grid-template-columns:minmax(9em,auto) minmax(0,1fr);gap:0;margin:0;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+dl.gloss dt,dl.gloss dd{padding:7px 12px;border-bottom:1px solid var(--line);margin:0}
+dl.gloss dt{font-family:var(--f-ia);font-style:italic;font-weight:700;color:var(--accent)}
+dl.gloss dd{font-size:.93rem}
+@media (max-width:520px){dl.gloss{grid-template-columns:minmax(0,1fr)}dl.gloss dt{border-bottom:0;padding-bottom:0}}
+
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:.84rem;color:var(--muted)}
+footer p{margin-bottom:.6em}
+.vprose{font-weight:400;font-style:normal}
+.vind{display:inline-block;padding-left:2.5em}
+
+
+html,body{margin:0}
+body{overflow-x:clip}
+.mula .src.deva{font-family:"Noto Serif Devanagari","Sanskrit Text","Mangal",serif;font-size:1.12rem;line-height:2.05;overflow-wrap:anywhere}
+.mula.sutra .src.deva{font-weight:600}
+.mula .tr{font-size:.98rem;line-height:1.95;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.mula .exp{margin-top:12px;padding:12px 14px;background:var(--band);border-radius:8px;font-size:.92rem;line-height:1.9}
+.mula .exp .lbl{display:inline-block;font-size:.74rem;letter-spacing:.12em;font-weight:700;color:var(--accent);margin-bottom:4px}
+.mula .exp p{margin:0 0 .7em}
+.mula .exp p:last-child{margin-bottom:0}
+.mula .exp .stk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .stk .lbl{color:var(--gold)}
+.mula .exp .chk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .chk .lbl{color:var(--accent)}
+.mula .nt{font-size:.82rem;color:var(--muted);margin-top:6px;line-height:1.7}
+.mula .nt::before{content:"注　";font-weight:700;color:var(--gold)}
+.mula .ref{font-family:var(--f-ia)}
+.hero .deva-title{font-family:"Noto Serif Devanagari",serif;font-size:clamp(1.4rem,5vw,2rem);color:var(--accent);margin:0}
+.tbl td a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:10px;margin-block:1em}
+.howto div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.9rem;line-height:1.7}
+.howto b{display:block;font-size:.76rem;letter-spacing:.1em;color:var(--accent)}
+
+
+.mula.sutra .src.ia.vi,.mula .src.ia.vi{font-weight:400;font-style:italic;font-size:.98rem;color:var(--muted);line-height:1.7;margin-top:4px;overflow-wrap:anywhere}
+.kno{font-family:var(--f-ia);font-size:.72rem;font-style:normal;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:4px;padding:0 6px;margin:0 4px;white-space:nowrap}
+.mula .tr p,.mula .exp p{margin:0 0 .6em}
+.mula .tr p:last-child{margin-bottom:0}
+.sub-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+h5.sub-h{font-family:var(--f-display);font-size:.95rem;font-weight:700;margin:1.5em 0 .35em;color:var(--ink-2,var(--ink))}
+.kada ol{list-style:none;margin:0;padding-left:1.1em;border-left:1px solid var(--line)}
+.kada > ol{padding-left:0;border-left:0}
+.kada li{margin:.15em 0;line-height:1.6}
+.kada a{color:var(--ink);text-decoration:none}
+.kada a:hover{color:var(--accent);text-decoration:underline}
+.kada .n{font-family:var(--f-ia);font-size:.82rem;font-weight:700;color:var(--accent);margin-right:.5em}
+.kada .s{font-family:var(--f-ia);font-size:.8rem;font-style:italic;color:var(--muted);margin-left:.5em}
+.kada li.l1{margin-top:.7em}
+.kada li.l1 > a{font-weight:700}
+.kada details > summary{cursor:pointer;color:var(--muted);font-size:.9rem;margin-bottom:.4em}
+h4.sub-h{font-family:var(--f-display);font-size:1.02rem;font-weight:800;margin:1.8em 0 .4em;color:var(--ink)}
+.sub-h .snum{font-family:var(--f-ia);font-size:.85rem;font-weight:700;color:var(--accent)}
+.sub-h .sk{font-family:var(--f-ia);font-size:.85rem;font-weight:400;color:var(--muted)}
+.chapter-band{text-align:center;padding-block:64px 24px}
+.chapter-band .ch-title{font-size:clamp(1.9rem,6vw,2.6rem);margin-top:.2em}
+.mula .exp .stk.first{margin-top:0;padding-top:0;border-top:0}
+.point.stk-pt .lbl{color:var(--accent)}
+.mula .exp .stk.pv3 .lbl{color:var(--ans)}
+.mula .exp .stk.pv3 p{margin:0}
+.mula .exp .stk.tz .lbl,.howto b.tzb{color:var(--tz)}
+.mula .exp .stk.tz p{margin:0 0 .5em}
+.mula .exp .stk.tz p:last-child{margin-bottom:0}
+.mula .exp .stk.tz b{color:var(--tz);font-weight:700}
+.tznote{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--tz);border-radius:10px;padding:12px 16px;margin-top:1.2em;font-size:.92rem;line-height:1.85}
+.tznote h3{margin-top:0;color:var(--tz);font-size:1.05rem}
+.tznote ul{margin:.3em 0 0;padding-left:1.2em}
+.tznote li{margin-bottom:.35em}
+nav.toc a.chp{background:var(--accent);color:var(--card);border-color:var(--accent);font-weight:700}
+
+
+/* additions for the Tattvasaṃgraha page */
+.mula .tr blockquote.q{margin:.5em 0 .6em 1.2em;padding:2px 0 2px 12px;border-left:2px solid var(--line);color:var(--ink)}
+.mula .tr blockquote.q p{margin:0 0 .3em}
+.mula .tr p.cl{margin-top:-.3em}
+.mula .tr ol.lab{list-style:none;margin:.4em 0;padding:0 0 0 2.6em}
+.mula .tr ol.lab li{position:relative;margin:.2em 0}
+.mula .tr ol.lab li>.n{position:absolute;left:-2.6em;width:2.4em;text-align:right;color:var(--muted)}
+.mula .tw{overflow-x:auto;max-width:100%;margin:.5em 0}
+.mula .tr,.mula .exp{min-width:0;overflow-wrap:anywhere}
+.mula table.trt{width:auto;font-size:.86rem;border-collapse:collapse}
+.mula table.trt td{padding:2px 10px;border-bottom:0}
+.mula table.trt td.br{border-right:1px solid var(--line)}
+.mula table.trt td.bt{border-top:1px solid var(--line)}
+.mula table.trt td.bl{border-left:1px solid var(--line)}
+.mula table.trt td.ac{text-align:center} .mula table.trt td.ar{text-align:right}
+.mula .exp p{margin:0 0 .4em;line-height:1.85}
+.mula .exp p:last-child{margin-bottom:0}
+.mula :target{background:var(--gold-soft);border-radius:4px}
+.mula .ref a{color:var(--muted)}
+.mula .tr blockquote.trv,.mula .tr .vn{all:unset}
+
+</style>
+<style>
+/* additions for the Tattvakaumudī page */
+.hero h1{font-size:clamp(1.8rem,8vw,3.6rem);overflow-wrap:anywhere}
+.mula.quote{border-left-color:var(--line);background:var(--card)}
+.mula.quote .src.deva{font-size:1.04rem}
+.mula.root{border-left-color:var(--tz)}
+.mula.root .ref{color:var(--tz)}
+.kada .s{font-size:.76rem}
+.sec-head .sub .ia{font-style:italic;margin-right:6px}
+.chapter-band .ia{font-style:italic;margin-top:.4em}
+</style>
+</head>
+<body>
+<nav class="toc" aria-label="目次">
+  <ol>
+    <li><a href="#intro">入口</a></li>
+    <li><a href="#map">全体の地図</a></li><li><a href="#s1"><b>1</b>苦と，知ろうとする欲求</a></li><li><a href="#s2"><b>2</b>聖典に説かれる手段とそ…</a></li><li><a href="#s3"><b>3</b>二十五原理の四分類</a></li><li><a href="#s4"><b>4</b>認識手段の定義と数</a></li><li><a href="#s5"><b>5</b>三つの認識手段の定義</a></li><li><a href="#s6"><b>6</b>三つの認識手段の守備範囲</a></li><li><a href="#s7"><b>7</b>存在するのに認識されな…</a></li><li><a href="#s8"><b>8</b>根本原質は結果から知ら…</a></li><li><a href="#s9"><b>9</b>因中有果論</a></li><li><a href="#s10"><b>10</b>顕現したものと未顕現の…</a></li><li><a href="#s11"><b>11</b>顕現・未顕現の共通性と…</a></li><li><a href="#s12"><b>12</b>三つのグナの本質・目的…</a></li><li><a href="#s13"><b>13</b>三グナの性質と灯火の譬え</a></li><li><a href="#s14"><b>14</b>「区別されない」などの…</a></li><li><a href="#s15"><b>15</b>未顕現の原因が存在する…</a></li>
+  </ol>
+</nav>
+
+<header class="hero wrap">
+  <div class="eyebrow">サーンキヤを読む</div>
+  <h1>Sāṃkhyatattvakaumudī</h1>
+  <p class="deva-title" lang="sa">साङ्ख्यतत्त्वकौमुदी</p>
+  <p class="sub">ヴァーチャスパティミシュラ『サーンキヤ・タットヴァ・カウムディー』（サーンキヤの真理の月光）を，原文・和訳でテキスト順に読む</p>
+  <span class="sample">対訳　第1–15偈と註</span>
+  <p>イーシュヴァラクリシュナ『サーンキヤ・カーリカー』への注釈のうち，後世もっとも広く読まれたのがこの書です。著者ヴァーチャスパティミシュラは，ニヤーヤ・ヨーガ・ヴェーダーンタ・ミーマーンサーのすべてに注釈を書いた学匠で，この注でも，<strong>認識手段の厳密な定義</strong>，<strong>因中有果論をめぐるニヤーヤ学派との論争</strong>，<strong>プルシャがブッディに映るという映像説</strong>など，他学派の議論を踏まえた精密な解釈を展開します。</p>
+  <p>このページでは，第1偈から第15偈までの本偈と注を，デーヴァナーガリーの原文とサンスクリットからの和訳とで，段落ごとに対照させました。必要に応じて「解説」を付け，Gauḍapāda の注など他の解釈との違いにも触れています。</p>
+</header>
+
+<main>
+<section id="intro" class="first wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">まず30秒で</h2></div>
+  <dl class="facts">
+    <div><dt>本偈の著者</dt><dd>Īśvarakṛṣṇa（イーシュヴァラクリシュナ）<br><small>4–5世紀頃。『サーンキヤ・カーリカー』72偈は現存最古のサーンキヤの体系書</small></dd></div>
+    <div><dt>註釈</dt><dd>Vācaspatimiśra（ヴァーチャスパティミシュラ）<br><small>9–10世紀頃，ミティラー地方の学匠。ニヤーヤの『タートパリヤ・ティーカー』，ヨーガの『タットヴァ・ヴァイシャーラディー』，ヴェーダーンタの『バーマティー』などの著者。この注でも自著『ニヤーヤ・ヴァールッティカ・タートパリヤ・ティーカー』に言及する</small></dd></div>
+    <div><dt>書名</dt><dd><i>Sāṃkhyatattvakaumudī</i><br><small>「サーンキヤの真理の月光」。略して『タットヴァ・カウムディー』（TK）</small></dd></div>
+    <div><dt>本文の範囲</dt><dd>第1偈から第15偈までの注<br><small>第16偈以下は収めていない。冒頭の帰敬偈と導入の数文も含まない</small></dd></div>
+    <div><dt>和訳</dt><dd>このページのためにサンスクリットから訳したもの<br><small>Gaṅgānātha Jhā の英訳（1896年）を参照した。［　］は訳者の補い，（　）は言い換え・原語</small></dd></div>
+    <div><dt>この対訳</dt><dd>15の本偈と120の注のブロック<br><small>注の文を意味のまとまりごとに区切って並べた</small></dd></div>
+  </dl>
+
+  <h3>このページの読み方</h3>
+  <div class="howto">
+    <div><b>番号</b>各ブロック左上の <span class="ia">SK k.7</span> は本偈（<i>Sāṃkhyakārikā</i>），<span class="ia">TK ad k.7</span> はその偈に対するヴァーチャスパティの注。節見出しの <span class="pg">k.7</span> はその節が扱う偈</div>
+    <div><b>原文</b>デーヴァナーガリー。本偈は金色の線のブロックで，<span class="kno">k.4</span> は偈の番号。引用を含む注は灰色の線のブロック</div>
+    <div><b>和訳</b>サンスクリットからの訳。本偈の訳は TK の解釈に沿っている</div>
+    <div><b>解説</b>灰色の欄。論の流れ，術語，論敵，典拠を短く説明した</div>
+  </div>
+</section>
+
+<section id="map" class="wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">全体の地図</h2><span class="sub">本偈ごとに節を立てた。注は各偈の後に置かれ，末尾で次の偈を導入する</span></div>
+  <p>第1–2偈は論書を学ぶ理由，第3偈は二十五原理の分類，第4–8偈は認識手段，第9偈は因中有果論，第10–14偈は顕現・未顕現・プルシャの異同と三グナ，第15偈は根本原質の存在論証にあたります。注の分量は，他学派との論争を含む第5偈と第9偈で特に多くなっています。</p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>節</th><th>見出し</th><th>偈</th><th>内容</th></tr></thead>
+      <tbody>
+<tr><td class="num">§1</td><td class="k"><a href="#s1">苦と，知ろうとする欲求</a></td><td class="num">k.1</td><td class="sm">論書が求められる四つの条件・三種の苦・見られる手段の不十分さ</td></tr>
+<tr><td class="num">§2</td><td class="k"><a href="#s2">聖典に説かれる手段とその欠陥</a></td><td class="num">k.2</td><td class="sm">アーヌシュラヴィカ・祭式の不浄と消滅と優劣・弁別知がよりすぐれている</td></tr>
+<tr><td class="num">§3</td><td class="k"><a href="#s3">二十五原理の四分類</a></td><td class="num">k.3</td><td class="sm">原質・原質かつ変異物・変異物・どちらでもないもの</td></tr>
+<tr><td class="num">§4</td><td class="k"><a href="#s4">認識手段の定義と数</a></td><td class="num">k.4</td><td class="sm">pramāṇa の一般的定義・三種であること・世間の認識手段</td></tr>
+<tr><td class="num">§5</td><td class="k"><a href="#s5">三つの認識手段の定義</a></td><td class="num">k.5</td><td class="sm">知覚・推理（vīta と avīta）・信頼できる言葉・他の認識手段の還元</td></tr>
+<tr><td class="num">§6</td><td class="k"><a href="#s6">三つの認識手段の守備範囲</a></td><td class="num">k.6</td><td class="sm">感官を超えたものは推理で，推理でも届かないものは聖典で</td></tr>
+<tr><td class="num">§7</td><td class="k"><a href="#s7">存在するのに認識されない八つの場合</a></td><td class="num">k.7</td><td class="sm">遠すぎる・近すぎる・感官の損傷・意の不安定・微細・遮蔽・圧倒・混在</td></tr>
+<tr><td class="num">§8</td><td class="k"><a href="#s8">根本原質は結果から知られる</a></td><td class="num">k.8</td><td class="sm">微細ゆえに見えない・結果からの推理・因果をめぐる四つの説</td></tr>
+<tr><td class="num">§9</td><td class="k"><a href="#s9">因中有果論</a></td><td class="num">k.9</td><td class="sm">五つの理由・布は糸と別でない・顕現と隠没</td></tr>
+<tr><td class="num">§10</td><td class="k"><a href="#s10">顕現したものと未顕現のものの違い</a></td><td class="num">k.10</td><td class="sm">原因をもつ・無常・遍在しない・動き・多数・依存・しるし・部分・従属</td></tr>
+<tr><td class="num">§11</td><td class="k"><a href="#s11">顕現・未顕現の共通性とプルシャの異質性</a></td><td class="num">k.11</td><td class="sm">三グナ・区別されない・対象・共通・精神をもたない・生み出す</td></tr>
+<tr><td class="num">§12</td><td class="k"><a href="#s12">三つのグナの本質・目的・はたらき</a></td><td class="num">k.12</td><td class="sm">喜・不喜・沈鬱／照明・活動・抑止／五つの相互関係</td></tr>
+<tr><td class="num">§13</td><td class="k"><a href="#s13">三グナの性質と灯火の譬え</a></td><td class="num">k.13</td><td class="sm">軽さ・刺激・重さ／対立するものの協同／なぜグナは三つなのか</td></tr>
+<tr><td class="num">§14</td><td class="k"><a href="#s14">「区別されない」などの性質と未顕現のものの成立</a></td><td class="num">k.14</td><td class="sm">三グナから成ることからの推理・結果は原因のグナを本質とする</td></tr>
+<tr><td class="num">§15</td><td class="k"><a href="#s15">未顕現の原因が存在する理由</a></td><td class="num">k.15</td><td class="sm">分化と無分化・能力・限られていること・同質性</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s1" class="wrap first">
+  <div class="sec-head"><span class="sec-no">1</span><h2>苦と，知ろうとする欲求</h2><span class="sub"><span class="pg">k.1</span>論書が求められる四つの条件・三種の苦・見られる手段の不十分さ</span></div>
+<p>Vācaspati はまず，この論書の主題がなぜ「知ろうと望まれる」のかを，四つの条件に分けて論じます。苦があること，それを捨てたいと望むこと，それが根絶できること，そしてそのための容易な手段が他にないこと。第1偈はこの四つすべてを満たしていることを示す偈として読まれます。</p>
+<div class="mula sutra" id="k1">
+  <span class="ref">SK k.1</span>
+  <div class="src deva" lang="sa">दुःखत्रयाभिघाताज्जिज्ञासा तदपघातके हेतौ ।<br>दृष्टे सापार्था चेन्नैकान्तात्यन्ततोऽभावात् ॥ १ ॥<span class="kno">k.1</span></div>
+  <div class="tr"><p>三種の苦に打たれるので，それを打ち払う手段について，知ろうとする欲求が［起こる］．「見られる［手段］があるから，それは無意味である」と言うなら，そうではない．［見られる手段には苦の除去が］確実にも永続的にもないからである．</p></div>
+</div>
+<div class="mula" id="b1">
+  <span class="ref">TK ad k.1</span>
+  <div class="src deva" lang="sa">एवं हि शास्त्रविषयो न जिज्ञास्येत यदि दुःखं नाम जगति न स्यात् । सद्वा जिहासितम् । जिहासितं वाशक्यसमुच्छेदम् । अशक्यसमुच्छेदता द्वेधा । दुःखस्य नित्यत्वाद्वा तदुच्छेदोपायापरिज्ञानाद्वा । शक्यसमुच्छेदत्वेऽपि च शास्त्रविषयस्य ज्ञानस्यानुपायत्वाद्वा सुकरस्योपायान्तरस्य सद्भावाद्वा ।</div>
+  <div class="tr"><p>実に，もし世間に苦というものがなかったなら，あるいは［あっても］捨て去りたいと望まれないものであったなら，あるいは捨て去りたいと望まれても根絶できないものであったなら，このように論書の主題が知ろうと望まれることはないであろう．根絶できないということには二通りある．苦が常住であるからか，その根絶の手段が知られていないからか，である．また，根絶できるとしても，論書の主題である知が手段とならないからか，容易な別の手段が存在するからか［で，知ろうと望まれないことがありうる］．</p></div><div class="exp"><span class="lbl">解説</span><p>Vācaspati の議論の枠組み。論書の主題（＝二十五原理の知）を人が求めるのは，(1) 苦がある，(2) それを捨てたいと望む，(3) 根絶できる，(4) 論書の知がその手段であり，しかも他に容易な手段がない，という条件がそろうときだけである。以下，第1偈の語句をこの四条件に当てはめて解釈していく。冒頭の「このように」は，この前に置かれた導入を受けている。</p></div>
+</div>
+<div class="mula" id="b2">
+  <span class="ref">TK ad k.1</span>
+  <div class="src deva" lang="sa">तत्र न तावद्दुःखं नास्ति नाप्यजिहासितमित्युक्तं दुःखत्रयाभिघातादिति । दुःखानां त्रयं दुःखत्रयम् । तत्खल्वाध्यात्मिकमाधिभौतिकमाधिदैविकं च ।</div>
+  <div class="tr"><p>そのうち，まず，苦が存在しないのでもなく，捨て去りたいと望まれないのでもない，ということが「三種の苦に打たれるので」と述べられた．苦の三つが「三種の苦」である．それは実に，内的なもの（ādhyātmika），生きものに由来するもの（ādhibhautika），神霊に由来するもの（ādhidaivika）である．</p></div>
+</div>
+<div class="mula" id="b3">
+  <span class="ref">TK ad k.1</span>
+  <div class="src deva" lang="sa">तत्राध्यात्मिकं द्विविधं शारीरं मानसं च । शारीरं वातपित्तश्लेष्मणां वैषम्यनिमित्तम् । मानसं कामक्रोधलोभमोहभयेर्ष्याविषयविशेषदर्शननिबन्धनम् । सर्वं चैतदान्तरोपायसाध्यत्वादाध्यात्मिकं दुःखम् । बाह्योपायसाध्यं दुःखं द्वेधा । आधिभौतिकमाधिदैविकं च । तत्राधिभौतिकं मानुषपशुमृगपक्षिसरीसृपस्थावरनिमित्तम् । आधिदैविकं यक्षराक्षसविनायकग्रहाद्यावेशनिबन्धनम् ।</div>
+  <div class="tr"><p>そのうち内的な苦は二種，身体的なものと精神的なものである．身体的な苦は，風・胆汁・粘液の不均衡を原因とする．精神的な苦は，欲望・怒り・貪り・迷妄・恐れ・嫉妬，そして特定の対象［を見ないこと］などに起因する．これらはすべて内的な手段によって治されるべきものであるから，内的な苦である．外的な手段によって治されるべき苦は二種，生きものに由来するものと神霊に由来するものである．そのうち生きものに由来する苦は，人間・家畜・野獣・鳥・蛇・植物を原因とする．神霊に由来する苦は，夜叉・羅刹・ヴィナーヤカ・惑星などの憑依に起因する．</p></div><div class="exp"><span class="lbl">解説</span><p>Vācaspati は三種の苦を，治すための手段が内的か外的かで分ける。Gauḍapāda の注（寒さ・暑さ・風・雨・落雷など）と違い，「神霊に由来する苦」を夜叉や惑星などの憑依としている点に注意。精神的な苦の列挙の末尾は伝本によって語形が揺れており，ここでは「特定の対象を見ないこと」の意に解した。</p></div>
+</div>
+<div class="mula" id="b4">
+  <span class="ref">TK ad k.1</span>
+  <div class="src deva" lang="sa">तदेतत्प्रत्यात्मनि वेदनीयं दुःखं रजःपरिणामभेदो न शक्यं प्रत्याख्यातुम् । तदनेन दुःखत्रयेणान्तःकरणवर्तिना चेतनाशक्तेः प्रतिकूलतयाभिसम्बन्धोऽभिघातः । एतावता प्रतिकूलवेदनीयत्वं जिहासाहेतुरुक्तम् ।</div>
+  <div class="tr"><p>各人によって感受されるこの苦は，ラジャスの転変の一種であり，否定することはできない．この，内的器官（antaḥkaraṇa）にある三種の苦と，精神の力（cetanāśakti）とが，好ましくないものとして結びつくことが「打たれること」（abhighāta）である．これによって，好ましくないものとして感受されることが，捨て去ろうとする願いの原因であると述べられた．</p></div><div class="exp"><span class="lbl">解説</span><p>苦はブッディ（内的器官）の中にあるラジャスの変化であって，プルシャ（精神の力）そのものにあるのではない。それが精神の力と「好ましくないものとして」関わることを abhighāta と呼ぶ。苦の所在をプラクリティの側に置く，サーンキヤらしい説明である。</p></div>
+</div>
+<div class="mula" id="b5">
+  <span class="ref">TK ad k.1</span>
+  <div class="src deva" lang="sa">यद्यपि न संनिरुध्यते दुःखं तथापि तदभिभवः शक्यं कर्तुमित्युपरिष्टान्निवेदयिष्यते । तथा चोपपन्नं तदपघातके हेताविति । तस्य दुःखत्रयस्यापघातकस्तदपघातकः । उपसर्जनस्यापि बुद्ध्या संनिकृष्टस्य तदा परामर्शः । अपघातकश्च हेतुः शास्त्रव्युत्पाद्यो नान्य इत्याशयः ।</div>
+  <div class="tr"><p>苦は［完全に］止められはしないけれども，それを圧倒することはできる，ということは後で示されるであろう．そうであれば，「それを打ち払う手段について」ということも妥当である．その三種の苦を打ち払うものが「それを打ち払うもの」である．［複合語の中で］従属的な語であっても，そのとき知性に近くあるので，［代名詞「それ」で］指し示されるのである．そして，打ち払う手段とは論書によって教えられるべきものであって，他のものではない，というのが趣意である．</p></div><div class="exp"><span class="lbl">解説</span><p>Vācaspati の読む本文は tadapaghātake（それを打ち払う）。文法的な注意として，「それ」（tad）が指す「三種の苦」は先行の複合語 duḥkhatrayābhighāta の従属要素なので，ふつうは代名詞で受けられないが，心に浮かんでいるので受けられる，と弁明している。</p></div>
+</div>
+<div class="mula" id="b6">
+  <span class="ref">TK ad k.1</span>
+  <div class="src deva" lang="sa">अत्र शङ्कते दृष्टे सापार्था चेत् । अयमर्थः । अस्तु दुःखत्रयं जिहासतु च तच्चेतनो भवतु च तच्छक्यहानं सहतां च शास्त्रगम्य उपायस्तदुच्छेत्तुम् । तथाप्यत्र प्रेक्षावतां जिज्ञासायुक्ता । दृष्टस्यैवोपायस्य तदुच्छेदकस्य सुकरस्य विद्यमानत्वात्तत्त्वज्ञानस्य त्वनेकजन्माभ्यासपरम्परायाससाध्यतयातिदुष्करत्वात् ।</div>
+  <div class="tr"><p>ここで疑問を出す——「見られる［手段］があるのに，それは無意味だというなら」．その意味はこうである．三種の苦があるとしよう．精神ある者がそれを捨て去りたいと望むとしよう．それが捨て去ることのできるものであるとしよう．論書によって知られる手段がそれを根絶できるとしよう．それでもここで，思慮ある者たちが知ろうと望むのは妥当でない．それを根絶する容易な見られる手段がまさに存在するからであり，一方，原理の知は，多くの生にわたる修習の連続という苦労によって達成されるべきものなので，きわめて困難だからである．</p></div>
+</div>
+<div class="mula quote" id="b7">
+  <span class="ref">TK ad k.1（引用を含む）</span>
+  <div class="src deva" lang="sa">तथा च लौकिकानामाभाणकः । अर्के चेन्मधु विन्देत किमर्थं पर्वतं व्रजेत् । इष्टस्यार्थस्य संसिद्धौ को विद्वान्यत्नमाचरेत् ॥ इति ।</div>
+  <div class="tr"><p>そこで世間の人々の諺がある——「もしアルカの木に蜜が見つかるなら，何のために山へ行こうか．望む目的が成就するのに，どんな賢者が努力をしようか」と．</p></div><div class="exp"><span class="lbl">解説</span><p>arka は植物の名だが，「近く」の意の語との掛詞と解されることが多い。手近なところで目的が果たせるなら，わざわざ遠くまで行く者はいない，という諺。</p></div>
+</div>
+<div class="mula" id="b8">
+  <span class="ref">TK ad k.1</span>
+  <div class="src deva" lang="sa">सन्ति चोपायाः शतं शारीरदुःखप्रतीकारायेषत्करा भिषजां वरैरुपदिष्टाः । मानसस्यापि तापस्य प्रतीकाराय मनोज्ञस्त्रीपानान्नभोजनविलेपनवस्त्रालंकारादिविषयसंप्राप्तिरुपाय ईषत्करः । एवमाधिभौतिकस्य दुःखस्य नीतिशास्त्राभ्यासकुशलतानिरत्ययस्थानाध्यासनादिः प्रतीकारहेतुरीषत्करः । तथाधिदैविकस्य दुःखस्य मणिमन्त्राद्युपयोगः सुकरः प्रतीकारोपाय इति ।</div>
+  <div class="tr"><p>そして，身体的な苦を治すためには，最良の医者たちが教えた，たやすく行える数百の手段がある．精神的な苦痛を治すためにも，心地よい女性・飲み物・食べ物・塗香・衣服・装身具などの対象を得ることが，たやすい手段である．同様に，生きものに由来する苦については，政治学（nītiśāstra）の修習に熟達することや，危険のない場所に住むことなどが，たやすい対処の原因である．同様に，神霊に由来する苦については，宝石や呪文などを用いることが容易な対処の手段である，と．</p></div>
+</div>
+<div class="mula" id="b9">
+  <span class="ref">TK ad k.1</span>
+  <div class="src deva" lang="sa">निराकरोति । नेति । कुतः । एकान्तात्यन्ततोऽभावात् । एकान्तो दुःखनिवृत्तेरवश्यंभावः । अत्यन्तो दुःखस्य निवृत्तस्य पुनरनुत्पादः । तयोरेकान्तात्यन्तयोरभाव एकान्तात्यन्ततोऽभावः । एकान्तात्यन्तत इति षष्ठीस्थाने सार्वविभक्तिकस्तसिः ।</div>
+  <div class="tr"><p>［これを］退ける——「そうではない」．なぜか．「確実かつ永続的には［それが］ないから」．確実（ekānta）とは，苦の止滅が必ず起こることである．永続（atyanta）とは，止んだ苦が再び生じないことである．その確実と永続とがないことが「確実かつ永続的にはないこと」である．ekāntātyantataḥ の接辞 tasi は，属格の位置にあり，どの格にも用いられる（sārvavibhaktika）ものである．</p></div><div class="exp"><span class="lbl">解説</span><p>Gauḍapāda が ekānta を「必ず」，atyanta を「永久に」と言い換えるだけなのに対し，Vācaspati は atyanta を「止んだ苦が再び生じないこと」と明確に定式化する。この二つの基準は第2偈以下の議論でもくり返し用いられる。</p></div>
+</div>
+<div class="mula" id="b10">
+  <span class="ref">TK ad k.1</span>
+  <div class="src deva" lang="sa">एतदुक्तं भवति । यथाविधि रसायनकामिनीनीतिशास्त्राभ्यासमन्त्राद्युपयोगेऽपि तस्य तस्याध्यात्मिकादेर्दुःखस्यानिवृत्तेर्दर्शनातनैकान्तिकत्वं निवृत्तस्यापि पुनरुत्पत्तिदर्शनादनात्यन्तिकत्वमिति सुकरोऽप्यैकान्तिकात्यन्तिकदुःखनिवृत्तेर्न दृष्ट उपाय इति नापार्था जिज्ञासेत्यर्थः ।</div>
+  <div class="tr"><p>言われていることはこうである．規定どおりに強壮薬（rasāyana）・女性・政治学の修習・呪文などを用いても，それぞれの内的などの苦が止まないことが見られるので，確実でないこと［が知られ］，止んだものもまた生じることが見られるので，永続的でないこと［が知られる］．だから，見られる手段は容易ではあっても，確実かつ永続的な苦の止滅の［手段］ではない．したがって，知ろうと望むことは無意味ではない，という意味である．</p></div>
+</div>
+<div class="mula" id="b11">
+  <span class="ref">TK ad k.1</span>
+  <div class="src deva" lang="sa">यद्यपि दुःखममङ्गलं तथापि तदपघातो मङ्गलमेवेति युक्तं तत्कीर्तनमिति ।</div>
+  <div class="tr"><p>苦は不吉なものではあるけれども，その打ち払いはまさに吉祥であるから，それ（苦）を［論書の冒頭で］述べるのは妥当である，と．</p></div><div class="exp"><span class="lbl">解説</span><p>論書は吉祥な語で始めるべきだという慣習に対し，冒頭が「苦」という不吉な語で始まることを弁明している。</p></div>
+</div>
+<div class="mula" id="b12">
+  <span class="ref">TK ad k.1</span>
+  <div class="src deva" lang="sa">इति दुःखविरोधी सुखविशेषः स्वसत्तया समूलघातमपहन्ति दुःखम् । न चैष क्षयी । तथा हि श्रूयते अपाम सोमममृता अभूमेति । तत्क्षये कुतोऽमृतत्वसंभवः । तस्माद्वैदिकस्य तापत्रयप्रतीकारहेतोर्मुहूर्तयामाहोरात्रमाससंवत्सरादिनिर्वर्तनीयतयानेकजन्मपरंपरायाससंपादनीयाद्विवेकज्ञानादीषत्करत्वात्पुनरपि व्यर्था जिज्ञासेत्याशङ्क्याह ॥</div>
+  <div class="tr"><p>［また次のように聞かれる．］このように，苦と対立する特別な楽［である天界］は，自らの存在によって苦を根こそぎ滅ぼす．しかもこれは尽きるものではない．なぜなら「われらはソーマを飲んだ，不死となった」と聞かれるからである．それが尽きるなら，どうして不死がありえようか．それゆえ，三種の苦痛を治すヴェーダの手段は，一ムフールタ・一ヤーマ・一昼夜・一月・一年などで完了しうるので，多くの生の連続の苦労によって達成されるべき弁別知よりもたやすいから，やはり知ろうと望むことは無意味である——と疑って，［次の偈を］述べる．</p></div><div class="exp"><span class="lbl">解説</span><p>冒頭の「このように」（iti）は，天界の楽を描く引用を受けているが，この本文ではその引用が見えない。「われらはソーマを飲んだ，不死となった」は『リグ・ヴェーダ』8.48.3 の句。ムフールタは約48分，ヤーマは約3時間。祭式なら短期間で済むのに，弁別知は多くの生を要する，というのが反論者の論点で，これに第2偈が答える。</p></div>
+</div>
+</section>
+<section id="s2" class="wrap">
+  <div class="sec-head"><span class="sec-no">2</span><h2>聖典に説かれる手段とその欠陥</h2><span class="sub"><span class="pg">k.2</span>アーヌシュラヴィカ・祭式の不浄と消滅と優劣・弁別知がよりすぐれている</span></div>
+<p>第2偈は，ヴェーダの祭式もまた「見られる手段」と同じく欠陥をもつことを示し，それと反対の手段，すなわち顕現・未顕現・知る者の弁別知が「よりすぐれている」と結論します。Vācaspati は，祭式の殺生をめぐるミーマーンサー学派との論争にまで踏み込みます。</p>
+<div class="mula sutra" id="k2">
+  <span class="ref">SK k.2</span>
+  <div class="src deva" lang="sa">दृष्टवदानुश्रविकः स ह्यविशुद्धिक्षयातिशययुक्तः ।<br>तद्विपरीतः श्रेयान्व्यक्ताव्यक्तज्ञविज्ञानात् ॥ २ ॥<span class="kno">k.2</span></div>
+  <div class="tr"><p>聖典に説かれる［手段］も，見られる［手段］と同様である．それは不浄・消滅・優劣をともなうからである．それと反対のものがよりすぐれている．［それは］顕現したもの・未顕現のもの・知る者の識別知から［生じる］．</p></div>
+</div>
+<div class="mula" id="b13">
+  <span class="ref">TK ad k.2</span>
+  <div class="src deva" lang="sa">गुरुपाठादनुश्रूयत इत्यनुश्रवो वेदः । एतदुक्तम्भवति । श्रूयत एव परम्न केनचित्क्रियत इति । तत्र भव आनुश्रविकस्तत्र प्राप्तो ज्ञात इति यावत् ।</div>
+  <div class="tr"><p>師の誦するのに従って聞かれる（anu-śrū）ので，アヌシュラヴァとはヴェーダである．言われていることはこうである．［ヴェーダは］ただ聞かれるのみであって，誰によっても作られない，と．そこに属するもの（tatra bhava）がアーヌシュラヴィカ，すなわちそこ（ヴェーダ）において得られたもの，知られたもの，という意味である．</p></div>
+</div>
+<div class="mula" id="b14">
+  <span class="ref">TK ad k.2</span>
+  <div class="src deva" lang="sa">आनुश्रविकोऽपि दृष्टेन तुल्यं वर्तते । ऐकान्तिकात्यन्तिकदुःखप्रतीकारानुपायत्वस्योभयत्रापि तुल्यत्वात् । यद्यप्यानुश्रविक इति सामान्याभिधानं तथापि कर्मकलापाभिप्रायं द्रष्टव्यं विवेकज्ञानस्याप्यानुश्रविकत्वात् । तथा च श्रूयत आत्मा ज्ञातव्यः प्रकृतितो विवेक्तव्यः न स पुनरावर्तत इति ।</div>
+  <div class="tr"><p>アーヌシュラヴィカ［な手段］もまた，見られる［手段］と同様である．確実かつ永続的な苦の対処の手段でないことは，両者に共通だからである．「アーヌシュラヴィカ」は一般的な呼称であるけれども，祭式行為の総体を意図したものと見るべきである．弁別知もまたアーヌシュラヴィカ（ヴェーダに説かれるもの）だからである．すなわち，「アートマンは知られるべきである，原質から区別されるべきである」「彼は再び戻らない」と聞かれる．</p></div><div class="exp"><span class="lbl">解説</span><p>ヴェーダには弁別知も説かれているので，ここで退けられる「聖典の手段」は祭式に限られる，と範囲を絞る。ヴェーダの権威そのものを否定しないための注意である。「彼は再び戻らない」はウパニシャッドの句（『チャーンドーギヤ』8.15.1 など）。</p></div>
+</div>
+<div class="mula" id="b15">
+  <span class="ref">TK ad k.2</span>
+  <div class="src deva" lang="sa">अस्यां प्रतिज्ञायां हेतुमाह स ह्यविशुद्धिक्षयातिशययुक्तः । अविशुद्धिः सोमादियागस्य पशुबीजादिवधसाधनता ।</div>
+  <div class="tr"><p>この主張に理由を述べる——「それは不浄・消滅・優劣をともなうから」．不浄とは，ソーマ祭などが，動物や穀物の種子などを殺すことを手段としていることである．</p></div>
+</div>
+<div class="mula quote" id="b16">
+  <span class="ref">TK ad k.2（引用を含む）</span>
+  <div class="src deva" lang="sa">यथाह स्मात्र भगवान्पञ्चशिखाचार्यः स्वल्पः सङ्करः सपरिहारः सप्रत्यवमर्ष इति ।</div>
+  <div class="tr"><p>この点について，尊者パンチャシカ師が「わずかな混入であり，除去可能であり，耐えられるものである」と言ったとおりである．</p></div><div class="exp"><span class="lbl">解説</span><p>パンチャシカの句は『ヨーガ・スートラ』2.13 への Vyāsa の注にも引かれる。</p></div>
+</div>
+<div class="mula" id="b17">
+  <span class="ref">TK ad k.2</span>
+  <div class="src deva" lang="sa">स्वल्पः सङ्करो ज्योतिष्टोमादिजन्मनः प्रधानपूर्वस्य पशुहिंसादिजन्मनानर्थहेतुनापूर्वेण सपरिहारः । शक्यो हि कियता प्रायश्चित्तेन परिहर्तुम् । अथ प्रमादतः प्रायश्चित्तमपि नाचरितं प्रधानकर्मविपाकसमये च पच्यते तथापि यावदसावनर्थं सूते तावत्सप्रत्यवमर्षः । मृष्यन्ते हि पुण्यसंभारोपनीतसुधाह्रदावगाहिनः कुशलाः पापमात्रोपपादितां दुःखवह्निकणिकाम् ।</div>
+  <div class="tr"><p>「わずかな混入」とは，ジョーティシュトーマ祭などから生じた主たるアプールヴァに，動物の殺害などから生じた，災いの原因であるアプールヴァが［混じること］である．「除去可能」とは，いくらかの贖罪によって取り除くことができるからである．たとえ不注意によって贖罪が行われず，主たる行為の果報が熟する時に［その災いも］熟するとしても，それが災いを生む間は「耐えられる」．なぜなら，功徳の集積によってもたらされた甘露の湖に浸っている熟達者たちは，罪だけによって生じた苦の火花を耐え忍ぶからである．</p></div><div class="exp"><span class="lbl">解説</span><p>アプールヴァ（apūrva）は，祭式が後に果報をもたらすまで存続する目に見えない力。祭式の功徳に殺生の罪がわずかに混じるので，天界の楽にも小さな苦が混じる，という説明である。</p></div>
+</div>
+<div class="mula" id="b18">
+  <span class="ref">TK ad k.2</span>
+  <div class="src deva" lang="sa">न च मा हिंस्यात्सर्वा भूतानीति सामान्यशास्त्रं विशेषशास्त्रेणाग्नीषोमीयं पशुमालभेतेत्यनेन बाध्यत इति युक्तम् । विरोधाभावात् । विरोधे हि बलीयसा दुर्बलं बाध्यते । न चास्ति विरोधो भिन्नविषयत्वात् । मा हिंस्यादिति निषेधेन हिंसाया अनर्थहेतुभावो ज्ञाप्यते न त्वक्रत्वर्थत्वमपि । न चानर्थहेतुत्वक्रतूपकारकत्वयोः कश्चिद्विरोधः । सा हि पुरुषस्य दोषमावक्ष्यति क्रतोश्चोपकरिष्यतीति ।</div>
+  <div class="tr"><p>また，「すべての生きものを害してはならない」という一般の規定が，「アグニとソーマに捧げる動物を供犠すべし」という特別の規定によって退けられる，というのは妥当でない．矛盾がないからである．矛盾があれば，より強いものによって弱いものが退けられる．しかし矛盾はない．対象が異なるからである．「害してはならない」という禁止によって知らされるのは，殺害が災いの原因であることであって，［殺害が］祭式のためのものでないことまでではない．そして，災いの原因であることと祭式を助けるものであることとのあいだには，何の矛盾もない．なぜなら，それ（殺害）は人に罪をもたらし，かつ祭式を助けるであろうから．</p></div><div class="exp"><span class="lbl">解説</span><p>ミーマーンサー学派は，特別規定が一般規定に優先するので，祭式での殺生は罪にならないと考えた。Vācaspati は，二つの規定は「殺生が罪をもたらす」ことと「殺生が祭式を助ける」ことを別々に教えているだけで矛盾しない，と論じ，祭式の殺生にも罪が残ると結論する。</p></div>
+</div>
+<div class="mula" id="b19">
+  <span class="ref">TK ad k.2</span>
+  <div class="src deva" lang="sa">क्षयातिशयौ फलगतावप्युपाय उपचरितौ । क्षयित्वं च स्वर्गादेः सत्त्वे सति कार्यत्वादनुमितम् । ज्योतिष्टोमादयः स्वर्गमात्रस्य साधनं वाजपेयादयश्च स्वाराज्यस्येत्यतिशययुक्तत्वम् । परसंपदुत्कर्षो हि हीनसंपदं पुरुषं दुःखाकरोति ।</div>
+  <div class="tr"><p>消滅と優劣は果報に属するものであるが，手段に比喩的に述べられている．そして天界などが尽きるものであることは，存在するものでありながら作られたものであることから推理される．ジョーティシュトーマ祭などは天界だけの手段であり，ヴァージャペーヤ祭などは自主権（svārājya）の［手段である］から，優劣をともなう．他人の富の勝れていることは，富の劣った人を苦しめるからである．</p></div>
+</div>
+<div class="mula" id="b20">
+  <span class="ref">TK ad k.2</span>
+  <div class="src deva" lang="sa">अपाम सोमममृता अभूमेति चामृताभिधानं चिरस्थेमानमुपलक्षयति । यदाहुराभूतसंप्लवं स्थानममृतत्वं हि भाष्यते ।</div>
+  <div class="tr"><p>また「われらはソーマを飲んだ，不死となった」という「不死」の語は，長く存続することを表している．次のように言われるとおりである．「元素の帰滅に至るまで存続することが，不死と呼ばれる」．</p></div><div class="exp"><span class="lbl">解説</span><p>第1偈の注の最後で反論者が持ち出した句への答え。ヴェーダの「不死」は文字どおりの不死ではなく，世界の帰滅までの長い存続のことだ，と解する。</p></div>
+</div>
+<div class="mula quote" id="b21">
+  <span class="ref">TK ad k.2（引用を含む）</span>
+  <div class="src deva" lang="sa">अत एव च श्रुतिः । न कर्मणा न प्रजया धनेन त्यागेनैके अमृतत्वमानशुः । परेण नाकं निहितं गुहायां विभ्राजते यद्यतयो विशन्ति ॥ तथा । कर्मभिर्मृत्युमृषयो निषेदुः प्रजावन्तो द्रविणमीहमानाः । तथापरे ऋषयो मनीषिणः परं कर्मभ्योऽमृतत्वमानशुः ॥ इति ।</div>
+  <div class="tr"><p>だからこそ，天啓聖典にもこうある——「行為によっても，子孫によっても，財によっても［不死は得られない］．ある人々は放棄によって不死を得た．天界のかなたに，洞窟に置かれて輝くもの，そこへ修行者たちは入る」．また，「子孫をもち財を求める聖仙たちは，行為によって死に就いた．しかし他の賢い聖仙たちは，行為を越えた不死を得た」と．</p></div><div class="exp"><span class="lbl">解説</span><p>前半は『マハーナーラーヤナ・ウパニシャッド』『カイヴァルヤ・ウパニシャッド』などに見える句。</p></div>
+</div>
+<div class="mula" id="b22">
+  <span class="ref">TK ad k.2</span>
+  <div class="src deva" lang="sa">तदेतत्सर्वमभिप्रेत्याह तद्विपरीतः श्रेयान् । तस्मादानुश्रविकाद्दुःखापघातकादुपायात्सोमादेरविशुद्धादनित्यसातिशयफलाद्विपरीतो विशुद्धो हिंसादिसङ्करभावान्नित्यनिरतिशयफलोऽसकृदपुनरावृत्तिश्रुतेः । न च कार्यत्वेनानित्यता फलस्य युक्ता भावकार्यस्य तथात्वाद्दुःखप्रध्वंसस्य च कार्यस्य तद्वैपरीत्यात् । न च दुःखान्तरोत्पादः कारणाप्रवृत्तौ कार्यस्यानुत्पादाद्विवेकज्ञानोपजननपर्यन्तत्वाच्च कारणस्य प्रवृत्तेः । एतच्चोपरिष्टादुपपादयिष्यते ।</div>
+  <div class="tr"><p>これらすべてを意図して「それと反対のものがよりすぐれている」と言う．苦を打ち払う聖典の手段であるソーマ祭などは，不浄で，無常で優劣のある果報をもつ．それとは反対の，清浄な——殺害などの混入がないから——，常住で優劣のない果報をもつ［手段がある］．「再び戻らない」という聖典の句がくり返し聞かれるからである．また，作られたものであるから果報が無常だというのは妥当でない．それ（作られたものは無常であること）は存在物たる結果についていえることで，苦の消滅という結果はそれとは反対だからである．また，別の苦が生じることもない．原因がはたらかなければ結果は生じず，原因［であるプラクリティ］のはたらきは弁別知が生じるまでだからである．これは後で論証されるであろう．</p></div><div class="exp"><span class="lbl">解説</span><p>解脱も知によって「作られた」結果なら，天界と同じく無常ではないか，という反論への答え。消滅（pradhvaṃsa）は作られても終わることがない，とする。</p></div>
+</div>
+<div class="mula" id="b23">
+  <span class="ref">TK ad k.2</span>
+  <div class="src deva" lang="sa">अक्षरार्थस्तु तस्मादानुश्रविकाद्दुःखापघातकाद्धेतोर्विपरीतः सत्त्वपुरुषान्यताप्रत्ययः साक्षात्कारो दुःखापघातको हेतुः । अत एव श्रेयान् । आनुश्रविको हि वेदविहितत्वान्मात्रया दुःखापघातकत्वाच्च प्रशस्यः । सत्त्वपुरुषान्यताप्रत्ययोऽपि प्रशस्यः । तदनयोः प्रशस्ययोर्मध्ये सत्त्वपुरुषान्यताप्रत्ययः श्रेयान् ।</div>
+  <div class="tr"><p>字義はこうである．苦を打ち払うその聖典の手段とは反対の，サットヴァとプルシャの別異の認識（sattvapuruṣānyatāpratyaya），すなわち直証（sākṣātkāra）が，苦を打ち払う手段である．だからこそ「よりすぐれている」．聖典の手段も，ヴェーダに規定されているので，またある程度は苦を打ち払うので，称賛すべきものである．サットヴァとプルシャの別異の認識もまた称賛すべきものである．その称賛すべき二つのうちで，サットヴァとプルシャの別異の認識がよりすぐれている．</p></div><div class="exp"><span class="lbl">解説</span><p>śreyān は比較級なので，祭式も「よい」が識別知は「よりよい」という意味になる，という語法上の説明。ここでの「サットヴァ」はブッディのこと。</p></div>
+</div>
+<div class="mula" id="b24">
+  <span class="ref">TK ad k.2</span>
+  <div class="src deva" lang="sa">कुतः पुनरस्योत्पत्तिरिति । अत उक्तं व्यक्ताव्यक्तज्ञविज्ञानादिति । व्यक्तं चाव्यक्तं च ज्ञश्च व्यक्ताव्यक्तज्ञास्तेषां विज्ञानं विवेकेन ज्ञानं व्यक्ताव्यक्तज्ञविज्ञानम् । व्यक्तज्ञानपूर्वकमव्यक्तस्य तत्कारणस्य ज्ञानम् । तयोः पारार्थ्येनात्मा परो ज्ञायत इति ज्ञानक्रमेण क्रमाभिधानम् ।</div>
+  <div class="tr"><p>では，これはどこから生じるのか．それゆえ「顕現したもの・未顕現のもの・知る者の識別知から」と言われた．顕現したもの，未顕現のもの，知る者が「顕現・未顕現・知る者」であり，それらの識別知，すなわち区別して知ることが「顕現・未顕現・知る者の識別知」である．顕現したものの知に基づいて，その原因である未顕現のものの知がある．その二つが他者のためにあることから，他者であるアートマンが知られる——という知の順序に従って，［語の］順序が述べられている．</p></div>
+</div>
+<div class="mula" id="b25">
+  <span class="ref">TK ad k.2</span>
+  <div class="src deva" lang="sa">एतदुक्तं भवति । श्रुतिस्मृतीतिहासपुराणेभ्यो व्यक्तादीन्विवेकेन श्रुत्वा शास्त्रयुक्त्या च व्यवस्थाप्य दीर्घकालादरनैरन्तर्यसत्कारसेविताद्भावनामयात्तत्त्वाभ्यासान्नास्मि न मे नाहमित्यपरिशेषमविपर्ययाद्विशुद्धं केवलमुत्पद्यते ज्ञानमिति । तदेवं प्रेक्षावदपेक्षितार्थत्वेन शास्त्रारम्भं समाधाय शास्त्रमारभमाणः श्रोतुर्बुद्धिसमवधानाय तदर्थं संक्षेपतः प्रतिजानीते ॥</div>
+  <div class="tr"><p>言われていることはこうである．天啓聖典・伝承聖典・史伝・プラーナから，顕現したものなどを区別して聞き，論書の道理によって確定し，長い期間，敬意をもって，間断なく，丁重に行われた，瞑想から成る原理の修習によって，「私はない，私のものはない，私ではない」という，残りのない，錯誤がないので清浄な，純粋な知が生じる，と．このように，思慮ある者が求める目的をもつものとして論書を始めることを正当化したうえで，論書を始めるにあたり，聞き手の注意を集めるために，その内容を要約して宣言する．</p></div><div class="exp"><span class="lbl">解説</span><p>聞く（聖典）→考える（論理）→修習する（瞑想）という三段階。「長い期間，間断なく，丁重に」は『ヨーガ・スートラ』1.14 の表現に通じ，引用部分は第64偈の文言そのものである。</p></div>
+</div>
+</section>
+<section id="s3" class="wrap">
+  <div class="sec-head"><span class="sec-no">3</span><h2>二十五原理の四分類</h2><span class="sub"><span class="pg">k.3</span>原質・原質かつ変異物・変異物・どちらでもないもの</span></div>
+<p>第3偈は，論書の主題全体を四つに分けて要約します。Vācaspati は，「原質であること」を「別の原理の質料因であること」と定義し直して，牛や木も地の変異物ではないか，という疑問に答えます。</p>
+<div class="mula sutra" id="k3">
+  <span class="ref">SK k.3</span>
+  <div class="src deva" lang="sa">मूलप्रकृतिरविकृतिर्महदाद्याः प्रकृतिविकृतयः सप्त ।<br>षोडशकस्तु विकारो न प्रकृतिर्न विकृतिः पुरुषः ॥ ३ ॥<span class="kno">k.3</span></div>
+  <div class="tr"><p>根本原質は変異物ではない．マハットをはじめとする七つは，原質でもあり変異物でもある．十六からなるものは変異物にすぎない．プルシャは原質でも変異物でもない．</p></div>
+</div>
+<div class="mula" id="b26">
+  <span class="ref">TK ad k.3</span>
+  <div class="src deva" lang="sa">संक्षेपतो हि शास्त्रार्थस्य चतस्रो विधाः । कश्चिदर्थः प्रकृतिरेव कश्चिद्विकृतिरेव कश्चित्प्रकृतिविकृतिः कश्चिदनुभयः ।</div>
+  <div class="tr"><p>要約すれば，論書の主題には四種がある．あるものは原質のみ，あるものは変異物のみ，あるものは原質かつ変異物，あるものはどちらでもない．</p></div>
+</div>
+<div class="mula" id="b27">
+  <span class="ref">TK ad k.3</span>
+  <div class="src deva" lang="sa">तत्र का प्रकृतिरिति । अत आह प्रकृतिरविकृतिः । प्रकरोतीति प्रकृतिः प्रधानं सत्त्वरजस्तमसां साम्यावस्था । साविकृतिः प्रकृतिरेवेत्यर्थः । कस्मादिति । अत उक्तं मूलेति । मूलं चासौ प्रकृतिश्चेति मूलप्रकृतिः । विश्वस्य कार्यकलापस्य सा मूलं न त्वस्या मूलान्तरमस्त्यनवस्थाप्रसङ्गात् । न चानवस्थायां प्रमाणमस्तीति भावः ।</div>
+  <div class="tr"><p>そのうち，原質とは何か．それゆえ「原質は変異物ではない」と言う．「生み出す（pra-kṛ）ので原質（prakṛti）」であり，それはプラダーナ，すなわちサットヴァ・ラジャス・タマスの均衡状態である．それは変異物ではない，すなわちただ原質のみである，という意味である．なぜか．それゆえ「根本の」と言われた．根本であり原質であるのが根本原質である．それは全世界，すなわち結果の総体の根本であるが，それにはさらに別の根本はない．無限遡及になるからである．そして無限遡及には認識手段がない，という趣意である．</p></div>
+</div>
+<div class="mula" id="b28">
+  <span class="ref">TK ad k.3</span>
+  <div class="src deva" lang="sa">कतमाः पुनः प्रकृतिविकृतयः कियत्यश्चेति । अत उक्तम् । महदाद्याः प्रकृतिविकृतयः सप्त । प्रकृतयश्च ता विकृतयश्चेति प्रकृतिविकृतयः सप्त । तथा हि महत्तत्त्वमहंकारस्य प्रकृतिर्विकृतिश्च मूलप्रकृतेः । एवमहंकारतत्त्वं तन्मात्राणामिन्द्रियाणां च प्रकृतिर्विकृतिश्च महतः । एवं पञ्च तन्मात्राणि भूतानामाकाशादीनां प्रकृतयो विकृतयश्चाहंकारस्य ।</div>
+  <div class="tr"><p>では，原質かつ変異物とはどれで，いくつあるのか．それゆえ「マハットをはじめとする七つは原質かつ変異物である」と言われた．原質でもあり変異物でもあるのが「原質かつ変異物」で，七つである．すなわち，マハットという原理は，アハンカーラの原質であり，根本原質の変異物である．同様にアハンカーラという原理は，微細要素と器官の原質であり，マハットの変異物である．同様に五つの微細要素は，虚空などの元素の原質であり，アハンカーラの変異物である．</p></div>
+</div>
+<div class="mula" id="b29">
+  <span class="ref">TK ad k.3</span>
+  <div class="src deva" lang="sa">अथ का विकृतिः कियती चेति । अत उक्तं षोडशकस्तु विकार इति । षोडशसंख्यापरिमाणो गणः षोडशकः । तुशब्दोऽवधारणे भिन्नक्रमः । पञ्च भूतान्येकादशेन्द्रियाणीति षोडशको गणो विकार एव न च प्रकृतिः यद्यपि पृथिव्यादीनामपि गोवृक्षादयो विकारा एवं तद्विकारभेदानां पयोबीजादीनां दध्यङ्कुरादयस्तथापि गवादयो बीजादयो वा न पृथिव्यादिभ्यस्तत्त्वान्तरम् । तत्त्वान्तरस्योपादानत्वं च प्रकृतित्वमिहाभिप्रेतमित्यदोषः ।</div>
+  <div class="tr"><p>では，変異物とは何で，いくつあるのか．それゆえ「しかし十六からなるものは変異物である」と言われた．十六という数を量とする群が「十六からなるもの」である．tu の語は限定（avadhāraṇa）の意で，語順を離れて［「変異物」に］かかる．五つの元素と十一の器官という十六からなる群は，変異物のみであって原質ではない．地などにも牛や木などという変異物があり，同様にその変異物の区別である乳や種子などにもヨーグルトや芽などがあるけれども，牛などや種子などは，地などとは別の原理ではない．そしてここで「原質であること」とは，別の原理の質料因であることが意図されているので，欠点はない．</p></div><div class="exp"><span class="lbl">解説</span><p>「原質（prakṛti）」の定義の精密化。乳がヨーグルトを生むように，粗大要素からもさまざまなものが生じるが，それらは新しい「原理（tattva）」ではない。だから粗大要素は「原質」に数えない，という説明である。</p></div>
+</div>
+<div class="mula" id="b30">
+  <span class="ref">TK ad k.3</span>
+  <div class="src deva" lang="sa">अनुभयमाह न प्रकृतिर्न विकृतिः पुरुष इति । एतत्सर्वमुपरिष्टादुपपादयिष्यते । तमिममर्थं प्रामाणिकं कर्तुमभिमताः प्रमाणभेदा दर्शनीयाः । न च सामान्यलक्षणमन्तरेण शक्यं विशेषलक्षणं कर्तुमिति प्रमाणसामान्यं तावल्लक्षयति ॥</div>
+  <div class="tr"><p>どちらでもないものを「プルシャは原質でも変異物でもない」と言う．これらすべては後で論証されるであろう．この主題を認識手段によって確立するために，承認されている認識手段の種類を示さなければならない．そして一般的定義なしに特殊的定義をすることはできないので，まず認識手段一般を定義する．</p></div>
+</div>
+</section>
+<section id="s4" class="wrap">
+  <div class="sec-head"><span class="sec-no">4</span><h2>認識手段の定義と数</h2><span class="sub"><span class="pg">k.4</span>pramāṇa の一般的定義・三種であること・世間の認識手段</span></div>
+<p>第4偈で Vācaspati は，認識手段（pramāṇa）の一般的定義を示します。プルシャの覚知（bodha）を「結果」とし，ブッディのはたらきを「手段」とする，サーンキヤ独特の認識論の出発点です。偈の語順どおりではなく，意味の順に説明していると自ら断っています。</p>
+<div class="mula sutra" id="k4">
+  <span class="ref">SK k.4</span>
+  <div class="src deva" lang="sa">दृष्टमनुमानमाप्तवचनं च सर्वप्रमाणसिद्धत्वात् ।<br>त्रिविधं प्रमाणमिष्टं प्रमेयसिद्धिः प्रमाणाद्धि ॥ ४ ॥<span class="kno">k.4</span></div>
+  <div class="tr"><p>知覚，推理，信頼できる言葉の三種が，認識手段として認められる．あらゆる認識手段は［この三つのうちに］成立するからである．認識されるべきものの成立は，まさに認識手段によるのだから．</p></div>
+</div>
+<div class="mula" id="b31">
+  <span class="ref">TK ad k.4</span>
+  <div class="src deva" lang="sa">अत्र च प्रमाणमिति समाख्या लक्ष्यपदं तन्निर्वचनं च लक्षणम् । प्रमीयतेऽनेनेति निर्वचनात्प्रमां प्रति करणत्वं गम्यते । असंदिग्धविपरीतानधिगतविषया चित्तवृत्तिः बोधः पौरुषेयः फलं प्रमा तत्साधनं प्रमाणमिति संशयविपर्ययस्मृतिसाधनानां प्रमाणेष्वप्रसङ्गः ।</div>
+  <div class="tr"><p>ここで「認識手段」という名称は定義される語であり，その語源解釈が定義である．「これによって正しく知られる（pra-mā）」という語源解釈から，正しい認識（pramā）に対する道具であることが理解される．疑いがなく，誤りがなく，未だ知られていない対象をもつ心のはたらき（cittavṛtti）があり，［それについての］プルシャの覚知（bodha）が結果，すなわち正しい認識であり，その手段が認識手段である．こうして，疑い・誤り・想起の手段が認識手段に含まれることが避けられる．</p></div><div class="exp"><span class="lbl">解説</span><p>サーンキヤ認識論の要。ブッディが対象の形をとったはたらき（vṛtti）が「手段」，それがプルシャに映って生じる覚知が「結果」とされる。「未だ知られていない」の条件によって想起が，「疑いがなく」「誤りがなく」によって疑いと誤認が除かれる。</p></div>
+</div>
+<div class="mula" id="b32">
+  <span class="ref">TK ad k.4</span>
+  <div class="src deva" lang="sa">संख्याविप्रतिपत्तिं निराकरोति त्रिविधमिति । तिस्रो विधा अस्य प्रमाणसामान्यस्येति त्रिविधं न न्यूनं नाप्यधिकमित्यर्थः । विशेषलक्षणानन्तरं चैतदुपपादयिष्यामः ।</div>
+  <div class="tr"><p>数についての異説を退けて「三種」と言う．この認識手段一般に三つの種類があるので「三種」，すなわち少なくも多くもない，という意味である．これは特殊な定義の後で論証しよう．</p></div>
+</div>
+<div class="mula" id="b33">
+  <span class="ref">TK ad k.4</span>
+  <div class="src deva" lang="sa">कतमास्ता विधा इति । अत आह दृष्टमनुमानमाप्तवचनं चेति । एतच्च लौकिकप्रमाणाभिप्रायं लोकव्युत्पादनार्थत्वाच्छास्त्रस्य तस्यैवाधिकारात् । आर्षं तु विज्ञानं योगिनां न लोकप्रतिपादनायालमिति सदपि नाभिहितमनधिकारात् ।</div>
+  <div class="tr"><p>その種類とはどれか．それゆえ「知覚・推理・信頼できる言葉」と言う．これは世間の認識手段を意図したものである．論書は世間の人々を教えるためのものであり，それ（世間の認識手段）だけが関わるからである．一方，ヨーギンたちの聖仙的な知（ārṣa vijñāna）は，存在するけれども，世間に教えることには役立たないので，関わらないから述べられなかった．</p></div>
+</div>
+<div class="mula" id="b34">
+  <span class="ref">TK ad k.4</span>
+  <div class="src deva" lang="sa">स्यादेतत् । मा भून्न्यूनमधिकं च कस्मान्न भवति । संगिरन्ते हि वादिन उपमानादीन्यपि प्रमाणानीति । अत आह सर्वप्रमाणसिद्धत्वात् । एष्वेव दृष्टानुमानाप्तवचनेषु सर्वेषां प्रमाणानां सिद्धत्वादन्तर्भावादित्यर्थः । एतच्चोपपादयिष्यत इत्युक्तम् ।</div>
+  <div class="tr"><p>こういう［反論］があるかもしれない．少なくはないとしても，なぜ多くないのか．論者たちは類比なども認識手段として認めているではないか．それゆえ「あらゆる認識手段が［そこに］成立するから」と言う．知覚・推理・信頼できる言葉のうちにこそ，すべての認識手段が成立する，すなわち含まれるから，という意味である．これも論証されるであろう，と述べた．</p></div>
+</div>
+<div class="mula" id="b35">
+  <span class="ref">TK ad k.4</span>
+  <div class="src deva" lang="sa">अथ प्रमेयव्युत्पादनाय प्रवृत्तं शास्त्रं कस्मात्प्रमाणं सामान्यतो विशेषतश्च लक्षयतीति । अत आह प्रमेयसिद्धिः प्रमाणाद्धि । सिद्धिः प्रतीतिः । सेयमार्यार्थक्रमानुरोधेन पाठक्रममनादृत्य व्याख्याता ॥</div>
+  <div class="tr"><p>では，認識対象を教えるために始まった論書が，なぜ認識手段を一般的にも特殊的にも定義するのか．それゆえ「なぜなら，認識対象の成立は認識手段からであるから」と言う．成立とは認識である．このようにこの［偈］は，アーリヤー詩節の意味の順序に従い，読む順序を顧みずに説明された．</p></div>
+</div>
+</section>
+<section id="s5" class="wrap">
+  <div class="sec-head"><span class="sec-no">5</span><h2>三つの認識手段の定義</h2><span class="sub"><span class="pg">k.5</span>知覚・推理（vīta と avīta）・信頼できる言葉・他の認識手段の還元</span></div>
+<p>第5偈の注は本書の中でもっとも長い部分の一つです。知覚の定義に映像説（プルシャがブッディに映る）を組み込み，推理を肯定的推理（vīta）と否定的推理（avīta）に分け，信頼できる言葉を「妥当な聖典」と解します。最後に，他学派が立てる類比・要請・非存在・包含・伝承を，三つの認識手段に還元します。</p>
+<div class="mula sutra" id="k5">
+  <span class="ref">SK k.5</span>
+  <div class="src deva" lang="sa">प्रतिविषयाध्यवसायो दृष्टं त्रिविधमनुमानमाख्यातम् ।<br>तल्लिङ्गलिङ्गिपूर्वकमाप्तश्रुतिराप्तवचनं तु ॥ ५ ॥<span class="kno">k.5</span></div>
+  <div class="tr"><p>知覚とは，それぞれの対象についての確定である．推理は三種と説かれ，それは証因と証因をもつものとに基づく．一方，信頼できる言葉とは，信頼できる聖典である．</p></div>
+</div>
+<div class="mula" id="b36">
+  <span class="ref">TK ad k.5</span>
+  <div class="src deva" lang="sa">अत्र दृष्टमिति लक्ष्यनिर्देशः परिशिष्टं तु लक्षणम् । समानासमानजातीयव्यवच्छेदो लक्षणार्थः । अवयवार्थस्तु विषिण्वन्ति विषयिणमवबध्नन्ति स्वेन रूपेण निरूपणीयं कुर्वन्तीति यावत् ।</div>
+  <div class="tr"><p>ここで「知覚」は定義される語の指示であり，残りが定義である．定義の目的は，同類と異類からの区別である．語の構成要素の意味はこうである．「（viṣ）結びつける」，すなわち対象をもつもの［である認識］を結びつけ，自らの姿によって規定されるものにする，というのが対象（viṣaya）である．</p></div>
+</div>
+<div class="mula" id="b37">
+  <span class="ref">TK ad k.5</span>
+  <div class="src deva" lang="sa">विषयाः पृथिव्यादयः सुखादयश्चास्मदादीनामविषयाश्च तन्मात्रलक्षणा योगिनामूर्ध्वस्रोतसां च विषयाः । विषयं विषयं प्रति वर्तत इति प्रतिविषयमिन्द्रियम् । वृत्तिश्च संनिकर्षः अर्थसंनिकृष्टमिन्द्रियमित्यर्थः । तस्मिन्नध्यवसायस्तदाश्रित इत्यर्थः ।</div>
+  <div class="tr"><p>対象とは，地などや楽などであり，われわれのような者にとっての対象である．また［われわれにとっては］対象でない，微細要素を特徴とするものは，ヨーギンたちや上方の流れをもつ者たち（神々）にとっての対象である．対象ごとにはたらくので，「対象ごとの」とは器官のことである．はたらきとは接触である．対象に接触した器官，という意味である．それに対する確定，すなわちそれに依拠する［確定］，という意味である．</p></div>
+</div>
+<div class="mula" id="b38">
+  <span class="ref">TK ad k.5</span>
+  <div class="src deva" lang="sa">अध्यवसायश्च बुद्धिव्यापारो ज्ञानम् । उपात्तविषयाणामिन्द्रियाणां वृत्तौ सत्यां बुद्धेस्तमोऽभिभवे सति यः सत्त्वसमुद्रेकः सोऽध्यवसाय इति च वृत्तिरिति च ज्ञानमिति चाख्यायते । इदं तत्प्रमाणम् । अनेन यश्चेतनाशक्तेरनुग्रहस्तत्फलं प्रमाबोधः ।</div>
+  <div class="tr"><p>確定とはブッディのはたらき，すなわち知である．対象を捉えた器官がはたらくとき，ブッディのタマスが圧倒されて，サットヴァが高まること——それが「確定」とも「はたらき（vṛtti）」とも「知」とも呼ばれる．これがその認識手段である．これによって精神の力（cetanāśakti）が受ける恩恵（anugraha），それが結果，すなわち正しい認識としての覚知である．</p></div>
+</div>
+<div class="mula" id="b39">
+  <span class="ref">TK ad k.5</span>
+  <div class="src deva" lang="sa">बुद्धितत्त्वं हि प्राकृतत्वादचेतनमिति तदीयोऽध्यवसायोऽप्यचेतनो घटादिवत् । एवं बुद्धितत्त्वस्य सुखादयोऽपि परिणामभेदा अचेतनाः । पुरुषस्तु सुखाद्यननुषङ्गी चेतनः । सोऽयं बुद्धितत्त्ववर्तिना ज्ञानसुखादिना तत्प्रतिबिम्बितस्तच्छायापत्त्या ज्ञानसुखादिमानिव भवतीति तेनानुगृह्यते । चितिच्छायापत्त्या चाचेतनापि बुद्धिस्तदध्यवसायश्च चेतन इव भवतीति ।</div>
+  <div class="tr"><p>なぜなら，ブッディという原理は原質から生じたものなので精神をもたず，だからその確定も，壺などのように精神をもたない．同様にブッディという原理の転変の諸相である楽なども精神をもたない．一方プルシャは，楽などと結びつかない精神である．このプルシャが，ブッディという原理にある知や楽などに映り込み，その影を受けることによって，知や楽などをもつかのようになる——これがそれによって恩恵を受けることである．そして精神の影を受けることによって，精神をもたないブッディもその確定も，精神をもつかのようになる．</p></div><div class="exp"><span class="lbl">解説</span><p>Vācaspati の映像説。プルシャはブッディの状態に「映り込む」ことで知や楽をもつかのように見え，逆にブッディは精神の影を受けて精神をもつかのように見える。ここでは「プルシャがブッディに映る」方向と「精神がブッディに影を落とす」方向の両方が語られている。</p></div>
+</div>
+<div class="mula quote" id="b40">
+  <span class="ref">TK ad k.5（引用を含む）</span>
+  <div class="src deva" lang="sa">यथा वक्ष्यति । तस्मात्तत्संयोगादचेतनं चेतनावदिव लिङ्गम् । गुणकर्तृत्वे च तथा कर्तेव भवत्युदासीनः ॥ इति ।</div>
+  <div class="tr"><p>［自在黒が］述べるであろうとおりである——「それゆえ，それとの結合によって，精神をもたない微細身は精神をもつかのようになる．またグナが行為者であるのに，無関心なもの（プルシャ）が行為者であるかのようになる」と．</p></div><div class="exp"><span class="lbl">解説</span><p>第20偈の引用。</p></div>
+</div>
+<div class="mula" id="b41">
+  <span class="ref">TK ad k.5</span>
+  <div class="src deva" lang="sa">अत्राध्यवसायग्रहणेन संशयं व्यवच्छिनत्ति । संशयस्यानवस्थितग्रहणेनानिश्चितरूपत्वात् । निश्चयोऽध्यवसाय इत्यनर्थान्तरम् । विषयग्रहणेनासद्विषयं विपर्ययमपाकरोति । प्रतिग्रहणेन चेन्द्रियार्थसंनिकर्षसूचनादनुमानस्मृत्यादयः पराकृता भवन्ति । तदेवं समानासमानजातीयव्यवच्छेदकत्वात्प्रतिविषयाध्यवसाय इति दृष्टस्य सम्पूर्णं लक्षणम् । लक्षणान्तराणि तैर्थिकानां न दूषितानि विस्तरभयादिति ।</div>
+  <div class="tr"><p>ここで「確定」の語によって疑いを除く．疑いは不安定な把握であるから，確定されていない形のものだからである．「確定（adhyavasāya）」と「決定（niścaya）」は同じ意味である．「対象」の語によって，存在しない対象をもつ誤認を退ける．そして「ごとの（prati）」の語によって，器官と対象の接触が示されるので，推理や想起などが退けられる．このように，同類と異類から区別するので，「対象ごとの確定」というのが知覚の完全な定義である．異教徒たちの他の定義は，冗長になるのを恐れて批判しなかった，と．</p></div>
+</div>
+<div class="mula" id="b42">
+  <span class="ref">TK ad k.5</span>
+  <div class="src deva" lang="sa">नानुमानं प्रमाणमिति वदता लोकायतिकेनाप्रतिपन्नः संदिग्धो विपर्यस्तो वा पुरुषः प्रतिपाद्यते । न च पुरुषान्तरगता अज्ञानसंदेहविपर्ययाः शक्या अर्वाग्दृशा प्रतिपत्तुं नापि मानान्तरेण तदभावात् । अनवधृताज्ञानसंशयविपर्यासस्तु यं कंचन पुरुषं प्रति वर्तमानोऽनवधेयवचनतया प्रेक्षावद्भिरुन्मत्तवदुपेक्ष्येत । तदनेनाज्ञानादयः परपुरुषवर्तिनोऽभिप्रायभेदाद्वचनाल्लिङ्गादनुमातव्या इत्यकामेनाप्यनुमानमभ्युपेयम् ।</div>
+  <div class="tr"><p>推理は認識手段ではないと説くローカーヤタ（順世派）は，［相手を］理解していない人，疑っている人，あるいは誤っている人として［相手に］教えようとしている．しかし，他人のうちにある無知・疑い・誤りは，近くしか見ない者（凡人）には［知覚によって］知ることができず，他の認識手段によっても［知ることはできない］．それ（他の認識手段）が［ローカーヤタには］ないからである．無知・疑い・誤りを確かめずに誰彼かまわず語りかける者は，その言葉が聞くに値しないので，思慮ある者たちから狂人のように無視されるであろう．それゆえ，他人のうちにある無知などは，意図の違いから，言葉という証因によって推理されるべきであるから，［ローカーヤタも］望まずとも推理を認めなければならない．</p></div><div class="exp"><span class="lbl">解説</span><p>推理を否定するローカーヤタ（唯物論者）への古典的な反論。人に何かを教えようとする以上，相手が無知であることを相手の言葉から推理しているはずだ，という自己論駁の指摘である。</p></div>
+</div>
+<div class="mula" id="b43">
+  <span class="ref">TK ad k.5</span>
+  <div class="src deva" lang="sa">तत्र प्रत्यक्षकार्यत्वादनुमानं प्रत्यक्षादनन्तरं निरूपणीयम् । तत्रापि सामान्यलक्षणपूर्वकत्वाद्विशेषलक्षणस्यानुमानसामान्यं तावल्लक्षयति लिङ्गलिङ्गिपूर्वकमिति । लिङ्गं व्याप्यं लिङ्गि व्यापकम् । शङ्कितसमारोपितोपाधिनिराकरणेन स्वभावप्रतिबद्धं व्याप्यं येन प्रतिबद्धं तद्व्यापकम् । लिङ्गलिङ्गिग्रहणेन विषयवाचिना विषयिणं प्रत्ययमुपलक्षयति । धूमादिर्व्याप्यो वह्न्यादिर्व्यापक इति यः प्रत्ययस्तत्पूर्वकम् । लिङ्गिग्रहणं चावर्तनीयम् । तेन लिङ्गमस्यास्तीति पक्षधर्मताज्ञानमपि दर्शितं भवति । तद्व्याप्यव्यापकपक्षधर्मताज्ञानपूर्वकमनुमानमित्यनुमानसामान्यलक्षणं लक्षितम् ।</div>
+  <div class="tr"><p>そのうち推理は知覚を結果とする［，すなわち知覚に基づく］ので，知覚の直後に考察されるべきである．そこでも，特殊的定義は一般的定義に基づくので，まず推理一般を「証因と証因をもつものとに基づく」と定義する．証因とは遍充されるもの（vyāpya），証因をもつものとは遍充するもの（vyāpaka）である．疑われた，あるいは誤って付与された付帯条件（upādhi）を退けることによって，本性的に結びついたものが遍充されるもの，それが結びついている相手が遍充するものである．対象を表す「証因・証因をもつもの」の語によって，対象をもつもの，すなわち認識を指し示している．「煙などは遍充されるもの，火などは遍充するもの」という認識，それに基づくもの［が推理である］．また「証因をもつもの」の語はくり返して読まれるべきである．それによって「これ（主題）に証因がある」という主題所属性の知も示されたことになる．こうして，遍充されるもの・遍充するものの知と主題所属性の知とに基づくものが推理である，と推理一般の定義が示された．</p></div><div class="exp"><span class="lbl">解説</span><p>推理の一般的定義。liṅgaliṅgipūrvakam を二度読むことで，(1) 煙と火の遍充関係の知，(2)「山に煙がある」という主題所属性の知，の二つを読み込む。ニヤーヤ学派の推理論を踏まえた説明である。</p></div>
+</div>
+<div class="mula" id="b44">
+  <span class="ref">TK ad k.5</span>
+  <div class="src deva" lang="sa">अनुमानविशेषांस्तन्त्रान्तरे लक्षितान्स्मारयति त्रिविधमनुमानमिति । तत्सामान्यतो लक्षितं विशेषतस्त्रिविधम् । पूर्ववच्छेषवत्सामान्यतोदृष्टं चेति । तत्र प्रथमं तावद्द्विविधम् । वीतमवीतं च । अन्वयमुखेन प्रवर्तमानं विधायकं वीतं व्यतिरेकमुखेन प्रवर्तमानं निषेधकमवीतम् ॥</div>
+  <div class="tr"><p>他の体系で定義された推理の特殊な種類を，「推理は三種と説かれた」と思い起こさせる．それは一般的には［上のように］定義され，特殊的には三種である．以前のものをもつもの・残りをもつもの・共通性によって見られるもの，である．そのうちまず［推理は］二種である．肯定的（vīta）と否定的（avīta）とである．肯定的随伴によってはたらき，肯定するものが肯定的推理，否定的随伴によってはたらき，否定するものが否定的推理である．</p></div>
+</div>
+<div class="mula" id="b45">
+  <span class="ref">TK ad k.5</span>
+  <div class="src deva" lang="sa">तत्रावीतं शेषवत् । शिष्यते परिशिष्यत इति शेषः । स एव विषयतया यस्यास्त्यनुमानस्य तच्छेषवद्यदाहुः प्रसक्तप्रतिषेधेऽन्यत्राप्रसङ्गाच्छिष्यमाणे संप्रत्यय इति । अस्य चावीतस्य व्यतिरेकिण उदाहरणमग्रेऽभिधास्यते ।</div>
+  <div class="tr"><p>そのうち否定的推理が「残りをもつもの」である．「残る（śiṣ），残される」ので「残り」である．それが対象としてある推理が「残りをもつもの」である．［古人が］言うとおりである——「可能性のあったものが否定され，他には可能性がないので，残されたものについて確信が生じる」．この否定的推理の例は，後で述べられるであろう．</p></div>
+</div>
+<div class="mula" id="b46">
+  <span class="ref">TK ad k.5</span>
+  <div class="src deva" lang="sa">वीतं च द्वेधा । दृष्टस्वलक्षणसामान्यविषयं यत्तत्पूर्ववत् । पूर्वं प्रसिद्धं दृष्टस्वलक्षणसामान्यमिति यावत् । तदस्य विषयत्वेनास्त्यनुमानस्येति पूर्ववत् । यथा धूमाद्वह्नित्वसामान्यस्य विशेषः पर्वतेऽनुमीयते तस्य च वह्नित्वसामान्यस्य स्वलक्षणं वह्निविशेषो दृष्टं रसवत्याम् ।</div>
+  <div class="tr"><p>肯定的推理も二種である．個物（svalakṣaṇa）が見られた普遍を対象とするものが「以前のものをもつもの」である．「以前の」とは，以前に確立された，すなわち個物が見られた普遍，という意味である．それがこの推理の対象としてあるので「以前のものをもつもの」である．たとえば，煙から，火性という普遍の特殊が山に推理される．そしてその火性という普遍の個物，すなわち特定の火は，台所で見られている．</p></div>
+</div>
+<div class="mula" id="b47">
+  <span class="ref">TK ad k.5</span>
+  <div class="src deva" lang="sa">अपरं च वीतं सामान्यतोदृष्टमदृष्टस्वलक्षणसामान्यविषयं यथेन्द्रियविषयमनुमानम् । अत्र हि रूपादिज्ञानानां क्रियात्वेन करणवत्त्वमनुमीयते । यद्यपि करणत्वसामान्यस्य छिदादौ वाश्यादि स्वलक्षणमुपलब्धं तथापि यज्जातीयं रूपादिज्ञाने करणत्वमनुमीयते तज्जातीयस्य करणत्वस्य न दृष्टं स्वलक्षणं प्रत्यक्षेण । इन्द्रियजातीयं हि तत्करणत्वम् । न चेन्द्रियत्वस्य सामान्यस्य स्वलक्षणं प्रत्यक्षगोचरोऽर्वाग्दृशां यथा वह्नित्वस्य सामान्यस्य स्वलक्षणं वह्निः । सोऽयं पूर्ववतः सामान्यतोदृष्टात्सत्यपि वीतत्वेन तुल्यत्वे विशेषः । अत्र दृष्टं दर्शनं सामान्यतः सामान्यस्य । सार्वविभक्तिकस्तसिः । अदृष्टस्वलक्षणस्य सामान्यस्य दर्शनमनुमानमित्यर्थः । सर्वं चैतदस्माभिर्न्यायवार्त्तिकतात्पर्यटीकायां व्युत्पादितमिति नेहोक्तं विस्तरभयादिति ।</div>
+  <div class="tr"><p>もう一つの肯定的推理は「共通性によって見られるもの」で，個物が見られていない普遍を対象とする．たとえば器官を対象とする推理である．ここでは，色などの知が行為であることから，それが道具をもつことが推理される．道具性という普遍の個物として，切ることなどにおける斧などは知覚されているけれども，色などの知において推理される道具性と同類の道具性の個物は，知覚によって見られていない．なぜならその道具性は器官の類に属するものであり，器官性という普遍の個物は，近くしか見ない者の知覚の領域ではないからである．火性という普遍の個物が火である［ように知覚される］のとは違う．これが，肯定的推理である点では等しいとしても，「以前のものをもつもの」と「共通性によって見られるもの」との違いである．ここで dṛṣṭa は見ること，sāmānyataḥ は普遍の［の意］である．tasi はどの格にも用いられる．個物が見られていない普遍を見ること，それが推理である，という意味である．これらすべては私たちが『ニヤーヤ・ヴァールッティカ・タートパリヤ・ティーカー』で説明したので，冗長を恐れてここでは述べない，と．</p></div><div class="exp"><span class="lbl">解説</span><p>Vācaspati の推理の分類は，Gauḍapāda の伝統的な三分類（雲から雨，海水の一口から全体の塩味など）とまったく異なる。根本原質やプルシャの推理は，個物を一度も見たことのない普遍についての「共通性によって見られる」推理に当たる。器官の推理はその典型例で，見る行為があるから見る道具（眼の器官）がある，と推す。『ニヤーヤ・ヴァールッティカ・タートパリヤ・ティーカー』は Vācaspati 自身のニヤーヤ学の注釈。</p></div>
+</div>
+<div class="mula" id="b48">
+  <span class="ref">TK ad k.5</span>
+  <div class="src deva" lang="sa">प्रयोजकवृद्धशब्दस्य श्रवणसमनन्तरं प्रयोज्यवृद्धस्य प्रवृत्तिहेतुज्ञानानुमानपूर्वकत्वाच्छब्दार्थसंबन्धग्रहस्य स्वार्थसंबन्धज्ञानसहकारिणश्च शब्दस्यार्थप्रत्यायकत्वादनुमानानन्तरं शब्दं लक्षयत्याप्तश्रुतिराप्तवचनं त्विति । आप्तवचनमिति लक्ष्यनिर्देशः शेषं लक्षणम् । आप्ता प्राप्ता युक्तेति यावत् । आप्ता चासौ श्रुतिश्चेत्याप्तश्रुतिः । श्रुतिर्वाक्यजनितं वाक्यार्थज्ञानम् । तच्च स्वतःप्रमाणमपौरुषेयवेदजनितत्वेन सकलदोषाशङ्काविनिर्मुक्तं युक्तं भवति ।</div>
+  <div class="tr"><p>教える長老の言葉を聞いた直後に，教えられる長老がはたらき出すことから，その行動の原因である知を推理することに基づいて，語と意味の関係の把握があり，また語は，自らの意味との関係の知を補助因として意味を知らせるので，推理の後に言葉を「一方，信頼できる言葉とは信頼できる聖典である」と定義する．「信頼できる言葉」は定義される語の指示，残りが定義である．「信頼できる（āptā）」とは，得られた，すなわち妥当な（yukta），という意味である．信頼でき，かつ聖典（śruti）であるのが「信頼できる聖典」である．聖典とは，文から生じた文意の知である．そしてそれは，人の作でないヴェーダから生じるので，あらゆる欠陥の疑いを離れており，自ら妥当である（svataḥpramāṇa）から，妥当である．</p></div><div class="exp"><span class="lbl">解説</span><p>言葉の意味は，大人どうしのやりとりを見て子どもが推理しながら覚える，という古典的な言語習得論を前提にしている。Vācaspati は āptaśruti を「信頼できる人と聖典」（Gauḍapāda）ではなく，「妥当な聖典の知」と一語に解する。</p></div>
+</div>
+<div class="mula" id="b49">
+  <span class="ref">TK ad k.5</span>
+  <div class="src deva" lang="sa">एवं वेदमूलस्मृतीतिहासपुराणजनितमपि ज्ञानं युक्तम् । आदिविदुषश्च कपिलस्य कल्पादौ कल्पान्तराधीतश्रुतेः स्मरणसंभवः सुप्तप्रबुद्धस्येव पूर्वेद्युरवगतानामर्थानाम् । तथा चावट्यजैगीषव्ययोः संवादे भगवान्जैगीषव्यो दशमहाकल्पवर्ति जन्मस्मरणमात्मन उवाच दशसु महासर्गेषु विपरिवर्तमानेन मयेत्यादिना संदर्भेण ।</div>
+  <div class="tr"><p>同様に，ヴェーダに根ざす伝承聖典・史伝・プラーナから生じた知も妥当である．また，最初の賢者カピラには，前の劫で学んだ天啓聖典を劫の初めに想起することがありうる．眠りから覚めた人が前日に知った事柄を［想起する］ように．たとえば，アーヴァティヤとジャイギーシャヴィヤの対話において，尊者ジャイギーシャヴィヤは，「十の大創造のあいだ転生してきた私によって……」などの一節で，十の大劫にわたる自らの生の記憶を語った．</p></div><div class="exp"><span class="lbl">解説</span><p>カピラの教えがヴェーダに根ざすことを示すための議論。ジャイギーシャヴィヤの対話は『ヨーガ・スートラ』3.18 への Vyāsa の注に見える。</p></div>
+</div>
+<div class="mula" id="b50">
+  <span class="ref">TK ad k.5</span>
+  <div class="src deva" lang="sa">आप्तवचनेनायुक्ताः शाक्यभिक्षुनिर्ग्रन्थकसंसारमोचकादीनामागमाभासाः पराकृता भवन्ति । अयुक्तत्वं चैतेषां विगानाच्छिन्नमूलत्वात्प्रमाणविरुद्धाभिधानात्कैश्चिदेव म्लेच्छादिभिः पुरुषापसदैः पशुप्रायैः परिग्रहाद्बोद्धव्यम् ।</div>
+  <div class="tr"><p>「信頼できる言葉」によって，妥当でない，仏教の比丘・ジャイナの裸形行者・サンサーラモーチャカなどの似非聖典が退けられる．それらが妥当でないことは，［互いに］食い違うこと，根拠を欠くこと，認識手段に反することを説くこと，ムレーッチャなど一部の，獣にも等しい最低の人々だけに受け入れられていることから知られるべきである．</p></div><div class="exp"><span class="lbl">解説</span><p>正統派の立場からの他派批判。サンサーラモーチャカは，生きものを殺すことで輪廻から解放するという説をもつとされた一派。表現は当時の論争の口調そのままである。</p></div>
+</div>
+<div class="mula" id="b51">
+  <span class="ref">TK ad k.5</span>
+  <div class="src deva" lang="sa">तुशब्देनानुमानाद्व्यवच्छिनत्ति । वाक्यार्थो हि प्रमेयं न च तद्धर्मो वाक्यं येन तत्र लिङ्गं भवेत् । न च वाक्यं वाक्यार्थं बोधयत्संबन्धग्रहमपेक्षते । अभिनवकविविरचितस्य वाक्यस्यादृष्टपूर्वस्याननुभूतचरवाक्यार्थबोधकत्वादिति ।</div>
+  <div class="tr"><p>tu の語によって［言葉を］推理から区別する．なぜなら，文意が認識対象であって，文はその属性ではないので，それ（文意）について証因となることはないからである．また，文は文意を知らせるとき，［個々の文と文意との］関係の把握を必要としない．新しい詩人が作った，以前に見たことのない文が，以前に経験したことのない文意を知らせるからである，と．</p></div><div class="exp"><span class="lbl">解説</span><p>言葉を推理に還元するヴァイシェーシカ学派などの説への反論。新しく作られた文でも意味が通じることが，言葉が独立の認識手段である根拠とされる。</p></div>
+</div>
+<div class="mula" id="b52">
+  <span class="ref">TK ad k.5</span>
+  <div class="src deva" lang="sa">एवं प्रमाणसामान्यलक्षणेषु तद्विशेषलक्षणेषु च सत्सु यानि प्रमाणान्तराण्युपमानादीन्यभ्युपेयन्ते वादिभिस्तान्युक्तलक्षणेष्वन्तर्भवन्ति । तथा हि । उपमानं तावद्यथा गौस्तथा गवय इति वाक्यम् । तज्जनिता धीरागम एव । योऽप्ययं गवयशब्दो गोसदृशवाचक इति प्रत्ययः सोऽप्यनुमानम् । यो हि शब्दो यत्र वृद्धैः प्रयुज्यते सोऽसति वृत्त्यन्तरे तस्य वाचको यथा गोशब्दो गोत्वस्य । प्रयुज्यते चैष गवयशब्दो गोसदृश इति तस्यैव वाचक इति ज्ञानमनुमानमेव । यत्तु गवयस्य चक्षुःसंनिकृष्टस्य गोसादृश्यज्ञानं तत्प्रत्यक्षम् । अत एव स्मर्यमाणायां गवि गवयसादृश्यज्ञानं प्रत्यक्षम् । न ह्यन्यद्गवि सादृश्यमन्यच्च गवये । भूयोऽवयवसामान्ययोगो जात्यन्तरवर्ती जात्यन्तरे सादृश्यमुच्यते । सामान्ययोगश्चैकश्चेद्गवये प्रत्यक्षो गव्यपि तथेति नोपमानस्य प्रमेयान्तरमस्ति यत्र प्रमाणं भवेदिति न प्रमाणान्तरमुपमानमिति ।</div>
+  <div class="tr"><p>このように，認識手段一般の定義とその特殊な定義があるので，論者たちが認める類比などの他の認識手段は，述べられた定義のうちに含まれる．すなわち，まず類比とは「牛のようにガヴァヤがいる」という文である．それから生じる知はまさに言葉である．また「ガヴァヤという語は牛に似たものを表す」という認識，それも推理である．なぜなら，ある語が長老たちによってあるものについて用いられるなら，他の用法がない場合，それはそのものを表す．牛という語が牛性を［表す］ように．そしてこのガヴァヤという語は牛に似たものについて用いられる．だからそれを表す——という知は推理にほかならない．一方，眼に接したガヴァヤについての「牛に似ている」という知，それは知覚である．だからこそ，想起された牛についての「ガヴァヤに似ている」という知も知覚である．なぜなら，牛における類似とガヴァヤにおける類似とは別のものではないからである．類似とは，別の類にある多くの部分の共通性との結びつきが，他の類において言われるものである．そして共通性との結びつきが一つであるなら，それがガヴァヤにおいて知覚されるとき，牛においても同様である．こうして類比には［独自の］別の認識対象がなく，それについて認識手段となるようなものはないので，類比は別の認識手段ではない．</p></div><div class="exp"><span class="lbl">解説</span><p>類比（upamāna）の還元。ニヤーヤ学派やミーマーンサー学派が類比に割り当てる認識を，言葉・推理・知覚に振り分ける。ガヴァヤは牛に似た野生の動物。</p></div>
+</div>
+<div class="mula" id="b53">
+  <span class="ref">TK ad k.5</span>
+  <div class="src deva" lang="sa">एवमर्थापत्तिरपि न प्रमाणान्तरम् । तथा हि जीवतश्चैत्रस्य गृहाभावदर्शनेन बहिर्भावस्यादृष्टस्य कल्पनमर्थापत्तिरभिमता वृद्धानाम् । साप्यनुमानमेव । यदा खलु सन्नेकत्र नास्ति तदान्यत्रास्ति यदाव्यापक एकत्रास्ति तदा नान्यत्रेति सुकरः स्वशरीरे व्याप्तिग्रहः । तथा च सतो गृहाभावदर्शनेन लिङ्गेन बहिर्भावदर्शनमनुमानम् ।</div>
+  <div class="tr"><p>同様に，要請（arthāpatti）も別の認識手段ではない．たとえば，生きているチャイトラが家にいないのを見て，見られていない外にいることを想定すること，それが古人の認める要請である．それも推理にほかならない．なぜなら，存在するものが一か所にいないときは他の場所にいる，遍在しないものが一か所にいるときは他の場所にはいない，という遍充の把握は，自分の身体において容易だからである．したがって，存在するものが家にいないのを見るという証因によって，外にいることを見るのが推理である．</p></div>
+</div>
+<div class="mula" id="b54">
+  <span class="ref">TK ad k.5</span>
+  <div class="src deva" lang="sa">न च चैत्रस्य सत्त्वेन गृहाभावः शक्योऽज्ञातुं येनासिद्धो गृहाभावो हेतुः स्याद्गृहाभावेन वा सत्त्वमपह्नूयते येन सत्त्वमेवानुपपद्यमानमात्मानं न बहिरवस्थापयेत् । तथा हि चैत्रस्य गृहासत्त्वेन सत्त्वमात्रं वा विरुध्यते गृहसत्त्वं वा । न तावद्यत्रक्वचनसत्त्वस्यास्ति विरोधो गृहासत्त्वेन भिन्नविषयत्वात् । देशसामान्येन गृहविशेषाक्षेपोऽपि पाक्षिक इति समानविषयतया विरोध इति चेत् । न । प्रमाणनिश्चितस्य गृहासत्त्वस्य पाक्षिकतया सांशयिकेन गृहसत्त्वेन प्रतिक्षेपयोगात् । नापि प्रमाणनिश्चितो गृहभावः पाक्षिकमस्य गृहसत्त्वं प्रतिक्षिपन्सत्त्वमपि प्रतिक्षेप्तुं सांशयिकत्वं चापनेतुमर्हतीति युक्तम् । गृहावच्छिन्नेन चैत्राभावेन गृहसत्त्वं विरुद्धत्वात्प्रतिक्षिप्यते न तु सत्त्वमात्रं तस्य तत्रौदासीन्यात् । तस्माद्गृहाभावेन सिद्धेन सतो बहिर्भावोऽनुमीयत इति युक्तम् । एतेन विरुद्धयोः प्रमाणयोर्विषयव्यवस्थयाविरोधापादनमर्थापत्तेर्विषय इति निरस्तमवच्छिन्नानवच्छिन्नयोर्विरोधाभावात् । उदाहरणान्तराणि चार्थापत्तेरनुमानेऽन्तर्भावनीयानि । तस्मान्न प्रमाणान्तरमर्थापत्तिरिति सिद्धम् ।</div>
+  <div class="tr"><p>また，チャイトラが存在することによって，家にいないことが知られえなくなる——そうであれば家にいないことは不成立の理由になる——のでもなく，家にいないことによって存在が否定される——そうであれば存在そのものが成り立たず，自らを外に置くこともできない——のでもない．すなわち，チャイトラが家にいないことと矛盾するのは，単なる存在か，家にいることか．まず，どこかに存在することは家にいないことと矛盾しない．対象が異なるからである．「場所一般によって特定の家も含意されうるので，対象が同じであり，矛盾する」と言うなら，そうではない．認識手段によって確定された家にいないことが，可能性にとどまる疑わしい家での存在によって否定されることはありえないからである．また，認識手段によって確定された家にいないことが，可能性にとどまる彼の家での存在を否定しつつ，存在そのものまで否定し，疑わしさを取り除くことができる，というのも妥当でない．家に限定されたチャイトラの不在によって否定されるのは，矛盾するので家での存在であって，単なる存在ではない．それ（家での不在）はそれ（単なる存在）について無関与だからである．それゆえ，確立した家にいないことによって，存在するものが外にいることが推理される，というのが妥当である．これによって，「矛盾する二つの認識手段のあいだに，対象を区分することで無矛盾をもたらすのが要請の対象である」という［説］も退けられた．限定されたものと限定されないものとのあいだには矛盾がないからである．要請の他の例も推理に含めるべきである．それゆえ，要請は別の認識手段ではないことが確立した．</p></div><div class="exp"><span class="lbl">解説</span><p>ミーマーンサー学派（クマーリラ）は，「チャイトラは生きている」という知と「家にいない」という知が一見矛盾するので，それを解消するために「外にいる」と想定する独自の認識手段（要請）が必要だと考えた。Vācaspati は，「生きている」と「家にいない」はそもそも矛盾しないので，ふつうの推理で十分だと論じる。</p></div>
+</div>
+<div class="mula" id="b55">
+  <span class="ref">TK ad k.5</span>
+  <div class="src deva" lang="sa">एवमभावोऽपि प्रत्यक्षमेव । न हि भूतलस्य परिणामविशेषात्कैवल्यलक्षणादन्यो घटाभावो नाम । प्रतिक्षणं परिणामिनो हि सर्व एव भावा ऋते चितिशक्तेः । स च परिणामभेद ऐन्द्रियक इति नास्ति प्रत्यक्षानवरुद्धो विषयो यत्राभावाह्वयं प्रमाणान्तरमभ्युपेयमिति ।</div>
+  <div class="tr"><p>同様に，非存在（abhāva）もまた知覚にほかならない．床の，［壺を欠いた］単独性を特徴とする特定の転変のほかに，壺の非存在というものはないからである．精神の力を除いて，すべての存在はまさに刹那ごとに転変するものだからである．そしてその転変の特殊は感官でとらえられるものであるから，知覚が及ばない対象で，非存在と呼ばれる別の認識手段を認めるべきものはない．</p></div><div class="exp"><span class="lbl">解説</span><p>「床に壺がない」ことは，壺のない床という床そのものの状態であり，床を見る知覚でとらえられる。ミーマーンサー学派（クマーリラ派）が非存在を独立の認識手段とするのへの反論。</p></div>
+</div>
+<div class="mula" id="b56">
+  <span class="ref">TK ad k.5</span>
+  <div class="src deva" lang="sa">संभवस्तु यथा खार्यां द्रोणाढकप्रस्थावगमः । स चानुमानमेव । खारीत्वं हि द्रोणाद्यविनाभूतं प्रतीतं खार्यां द्रोणादिसत्त्वमवगमयति । यच्चानिर्दिष्टप्रवक्तृकं प्रवादमात्रमिति होचुर्वृद्धा इत्यैतिह्यं यथेहवटे यक्षः प्रवसतीति तदप्रमाणमनिर्दिष्टप्रवक्तृत्वेन सांशयिकत्वात् । आप्तप्रवक्तृत्वनिश्चये त्वागम इत्युपपन्नं त्रिविधं प्रमाणमिति ।</div>
+  <div class="tr"><p>包含（saṃbhava）とは，たとえば1カーリーのうちに1ドローナ・1アーダカ・1プラスタ［が含まれること］を知ることである．それも推理にほかならない．カーリーであることはドローナなどと不可離であると知られているので，カーリーにドローナなどが存在することを知らせるからである．また，語り手が示されない，「長老たちはこう言った」というただの伝聞——たとえば「ここの榕樹には夜叉が住む」——という伝承（aitihya）は，語り手が示されないので疑わしいから，認識手段ではない．語り手が信頼できると確定されれば，それは言葉（聖典）である．こうして認識手段が三種であることは妥当である．</p></div><div class="exp"><span class="lbl">解説</span><p>カーリー・ドローナ・アーダカ・プラスタは穀物を量る升の単位で，大きい単位は小さい単位を含む。</p></div>
+</div>
+<div class="mula" id="b57">
+  <span class="ref">TK ad k.5</span>
+  <div class="src deva" lang="sa">एवं तावद्व्यक्ताव्यक्तज्ञलक्षणप्रमेयसिद्ध्यर्थं प्रमाणानि लक्षितानि । तत्र व्यक्तं पृथिव्यादिस्वरूपतः पांसुलपदोऽपि प्रत्यक्षतः प्रतिपद्यते पूर्ववता चानुमानेन धूमादिदर्शनाद्वह्न्यादीति तद्व्युत्पादनाय मन्दप्रयोजनं शास्त्रमिति दुरधिगममनेन व्युत्पादनीयम् । तत्र यत्प्रमाणं यत्र शक्तं तदुक्तलक्षणेभ्यो निष्कृष्य दर्शयति ॥</div>
+  <div class="tr"><p>このように，まず，顕現したもの・未顕現のもの・知る者を特徴とする認識対象を成立させるために，認識手段が定義された．そのうち顕現したもの，すなわち地などは，その本来の姿においては，足を泥で汚した者（田舎者）でさえ知覚によって知り，また煙などを見て火などを［知るように］「以前のものをもつもの」という推理によって知る．だからそれを教えることには論書の目的はほとんどない．それゆえ，知りがたいものをこれによって教えるべきである．そこで，どの認識手段がどこで有効であるかを，述べた定義から抜き出して示す．</p></div>
+</div>
+</section>
+<section id="s6" class="wrap">
+  <div class="sec-head"><span class="sec-no">6</span><h2>三つの認識手段の守備範囲</h2><span class="sub"><span class="pg">k.6</span>感官を超えたものは推理で，推理でも届かないものは聖典で</span></div>
+<p>第6偈は，三つの認識手段が何を知るのかを割り振ります。Vācaspati は，「共通性によって見られる」推理だけでなく「残りをもつ」（否定的）推理も含めて読み，天界やアプールヴァのような推理の届かないものは聖典で知られる，と説明します。</p>
+<div class="mula sutra" id="k6">
+  <span class="ref">SK k.6</span>
+  <div class="src deva" lang="sa">सामान्यतस्तु दृष्टादतीन्द्रियाणां प्रतीतिरनुमानात् ।<br>तस्मादपि चासिद्धं परोक्षमाप्तागमात्सिद्धम् ॥ ६ ॥<span class="kno">k.6</span></div>
+  <div class="tr"><p>一方，感官を超えたものは，共通性によって見られる推理から認識される．それによっても成立しない目に見えないものは，信頼できる聖典から成立する．</p></div>
+</div>
+<div class="mula" id="b58">
+  <span class="ref">TK ad k.6</span>
+  <div class="src deva" lang="sa">तुशब्दः प्रत्यक्षपूर्ववद्भ्याम्विशिनष्टि । सामान्यतोदृष्टादतीन्द्रियाणाम्प्रधानपुरुषादीनाम्प्रतीतिश्चितिच्छायापत्तिर्बुद्धेरध्यवसाय इत्यर्थः । उपलक्षणम्चैतत् । शेषवत इत्यपि द्रष्टव्यम् ।</div>
+  <div class="tr"><p>tu の語は，知覚と「以前のものをもつもの」［という推理］から区別する．「共通性によって見られる［推理］から，感官を超えたもの，すなわちプラダーナやプルシャなどの認識がある」——［認識とは］精神の影を受けたブッディの確定，という意味である．またこれは例示（upalakṣaṇa）である．「残りをもつもの［から］も」と見るべきである．</p></div>
+</div>
+<div class="mula" id="b59">
+  <span class="ref">TK ad k.6</span>
+  <div class="src deva" lang="sa">तत्किम्सर्वेष्वतीन्द्रियेषु सामान्यतोदृष्टमेव प्रवर्तते । तथा च यत्र तन्नास्ति महदाद्यारम्भक्रमे स्वर्गापूर्वदेवतादौ च तेषामभावः प्राप्त इति । अत आह तस्मादपि चेति । तस्मादपीति सिद्धे चकारेण शेषवत इति समुच्चितम् ।</div>
+  <div class="tr"><p>では，あらゆる感官を超えたものについて，共通性によって見られる推理だけがはたらくのか．そうだとすると，それがはたらかないところ，すなわちマハットなどの生起の順序や，天界・アプールヴァ・神格などについては，それらの非存在が帰結してしまう．それゆえ「それによっても」などと言う．「それによっても」で［共通性によって見られる推理が］言われたうえで，「また（ca）」の語によって「残りをもつもの」も合わせ含められている．</p></div><div class="exp"><span class="lbl">解説</span><p>展開の順序（マハット→アハンカーラ→…）や天界などは推理では確かめられないので，聖典によって知られる，とする。サーンキヤの体系のどの部分が推理に，どの部分が聖典に依存するかを区分している。</p></div>
+</div>
+<div class="mula" id="b60">
+  <span class="ref">TK ad k.6</span>
+  <div class="src deva" lang="sa">स्यादेतत् । यथा गगनकुसुमकूर्मरोमनरविषाणादिषु प्रत्यक्षमप्रवर्तमानम्तदभावमवगमयत्येवम्प्रधानादिष्वपि । तत्कथम्तेषाम्सामान्यतोदृष्टादिभ्यः सिद्धिरिति । अत आह ॥</div>
+  <div class="tr"><p>こういう［反論］があるかもしれない．空の花，亀の毛，人の角などについて，知覚がはたらかないことがそれらの非存在を知らせるように，プラダーナなどについても同様である．どうしてそれらが共通性によって見られる推理などから成立するのか．それゆえ［次の偈を］言う．</p></div>
+</div>
+</section>
+<section id="s7" class="wrap">
+  <div class="sec-head"><span class="sec-no">7</span><h2>存在するのに認識されない八つの場合</h2><span class="sub"><span class="pg">k.7</span>遠すぎる・近すぎる・感官の損傷・意の不安定・微細・遮蔽・圧倒・混在</span></div>
+<p>第7偈は，存在するものが知覚されない場合を八つ挙げます。Vācaspati は偈の末尾の「また」から九つ目の「未顕現」（anudbhava）を読み込み，知覚に適したものが見えないときだけ非存在が言える，という原則を示します。</p>
+<div class="mula sutra" id="k7">
+  <span class="ref">SK k.7</span>
+  <div class="src deva" lang="sa">अतिदूरात्सामीप्यादिन्द्रियघातान्मनोऽनवस्थानात् ।<br>सौक्ष्म्याद्व्यवधानादभिभवात्समानाभिहाराच्च ॥ ७ ॥<span class="kno">k.7</span></div>
+  <div class="tr"><p>遠すぎることから，近すぎることから，感官の損傷から，意が定まらないことから，微細さから，遮蔽から，圧倒から，似たものとの混在から［存在するものも認識されない］．</p></div>
+</div>
+<div class="mula" id="b61">
+  <span class="ref">TK ad k.7</span>
+  <div class="src deva" lang="sa">अनुपलब्धिरिति वक्ष्यमाणं सिंहावलोकितेनानुषञ्जनीयम् । यथोत्पतन्वियति पतत्री अतिदूरतया सन्नपि प्रत्यक्षेण अनुपलभ्यते । सामीप्यादित्यत्राप्यतिरनुवर्तनीयः यथा लोचनस्थमञ्जनमतिसामीप्यान्न दृश्यते । इन्द्रियघातोऽन्धबधिरत्वादि ।</div>
+  <div class="tr"><p>「認識されない」という，［次の偈で］述べられる語を，獅子の振り返り（siṃhāvalokita）によって［この偈に］補うべきである．たとえば，空へ飛び立った鳥は，存在していても遠すぎるので知覚によって認識されない．「近さから」にも「過度に（ati）」を補うべきである．たとえば，眼にある眼薬は近すぎるので見えない．感官の損傷とは盲目や聾などである．</p></div><div class="exp"><span class="lbl">解説</span><p>「獅子の振り返り」は，獅子が進みながら後ろを振り返るように，後の語を前に補って読む解釈技法の名。</p></div>
+</div>
+<div class="mula" id="b62">
+  <span class="ref">TK ad k.7</span>
+  <div class="src deva" lang="sa">मनोऽनवस्थानाद्यथा कामाद्युपप्लुतमनाः स्फीतालोकमध्यवर्तिनमिन्द्रियसंनिकृष्टमप्यर्थमपश्यति । सौक्ष्म्याद्यथेन्द्रियसंनिकृष्टं परमाण्वादि प्रणिहितमना अपि न पश्यति । व्यवधानाद्यथा कुड्यादिव्यवहितं राजदारादि न पश्यति । अभिभवाद्यथाहनि सौरीभिर्भाभिरभिभूतं ग्रहनक्षत्रमण्डलं न पश्यति । समानाभिहाराद्यथा तोयदविमुक्तानुदबिन्दून्जलाशये न पश्यति ।</div>
+  <div class="tr"><p>意が定まらないことから——たとえば，欲望などに乱された心の人は，明るい光のただ中にあり，感官に接している対象をも見ない．微細さから——たとえば，感官に接している原子などを，注意を集中した人でも見ない．遮蔽から——たとえば，壁などで隔てられた王の后などを見ない．圧倒から——たとえば，昼間，太陽の光に圧倒された惑星や星宿の輪を見ない．似たものとの混在から——たとえば，雨雲から落ちた水滴を池の中に見ない．</p></div>
+</div>
+<div class="mula" id="b63">
+  <span class="ref">TK ad k.7</span>
+  <div class="src deva" lang="sa">चकारोऽनुक्तसमुच्चयार्थः । तेनानुद्भवोऽपि संगृहीतः । तद्यथा क्षीराद्यवस्थायां दध्याद्यनुद्भवान्न दृश्यते ।</div>
+  <div class="tr"><p>「また（ca）」は，述べられていないものを含める意味である．それによって，未顕現（anudbhava）も含められる．たとえば，乳などの状態にあるとき，ヨーグルトなどは顕現していないので見られない．</p></div><div class="exp"><span class="lbl">解説</span><p>九つ目の「未顕現」の追加は，結果が原因のうちに潜在している（第9偈の因中有果論）ことを，知覚の理論の側からあらかじめ支えるものである。</p></div>
+</div>
+<div class="mula" id="b64">
+  <span class="ref">TK ad k.7</span>
+  <div class="src deva" lang="sa">एतदुक्तं भवति । न प्रत्यक्षनिवृत्तिमात्राद्वस्त्वभावो भवत्यतिप्रसङ्गात् । तथा हि गृहाद्विनिर्गतो गृहजनमपश्यंस्तदभावं निश्चिनुयात् । अपि तु योग्यप्रत्यक्षनिवृत्तेरयमभावं निश्चिनोति । न च प्रधानपुरुषादिष्वस्ति प्रत्यक्षयोग्यतेति तन्निवृत्तिमात्रात्तदभावनिश्चयोऽयुक्तः प्रामाणिकानामिति ।</div>
+  <div class="tr"><p>言われていることはこうである．単に知覚がはたらかないことから事物の非存在があるのではない．過大適用になるからである．すなわち，家から出た人は，家の人々を見ないので，その非存在を確定してしまうであろう．そうではなく，［知覚されるのに］適した知覚がはたらかないことから，人は非存在を確定するのである．そしてプラダーナやプルシャなどには知覚されうる適性がないので，単にその［知覚が］はたらかないことからその非存在を確定するのは，認識手段に通じた者にとって妥当でない，と．</p></div>
+</div>
+</section>
+<section id="s8" class="wrap">
+  <div class="sec-head"><span class="sec-no">8</span><h2>根本原質は結果から知られる</h2><span class="sub"><span class="pg">k.8</span>微細ゆえに見えない・結果からの推理・因果をめぐる四つの説</span></div>
+<p>第8偈は，根本原質が見えない理由を「微細さ」とし，それが結果から知られると述べます。Vācaspati はここで因果をめぐる四つの説を整理し，サーンキヤの因中有果論（第9偈）へと議論をつなぎます。</p>
+<div class="mula sutra" id="k8">
+  <span class="ref">SK k.8</span>
+  <div class="src deva" lang="sa">सौक्ष्म्यात्तदनुपलब्धिर्नाभावात्कार्यतस्तदुपलब्धेः ।<br>महदादि तच्च कार्यं प्रकृतिसरूपं विरूपं च ॥ ८ ॥<span class="kno">k.8</span></div>
+  <div class="tr"><p>それが認識されないのは微細さのためであって，存在しないからではない．結果からそれが認識されるからである．その結果とはマハットなどであり，原質と同じ姿をもち，また異なる姿をもつ．</p></div>
+</div>
+<div class="mula" id="b65">
+  <span class="ref">TK ad k.8</span>
+  <div class="src deva" lang="sa">कतमत्पुनरेतेषु कारणं प्रधानादीनामनुपलब्धाविति । अत आह सौक्ष्म्यात्तदनुपलब्धिः । अथाभावादेव सप्तमरसवदेतेषामनुपलब्धिः कस्मान्न भवतीति । अत आह नाभावात् । कुतः । कार्यतस्तदुपलब्धेः ।</div>
+  <div class="tr"><p>では，これらのうち，プラダーナなどが認識されないことの原因はどれか．それゆえ「微細さのためにそれは認識されない」と言う．では，第七の味のように，存在しないからこそ認識されないのではないのか．それゆえ「存在しないからではない」と言う．なぜか．「結果からそれが認識されるからである」．</p></div><div class="exp"><span class="lbl">解説</span><p>味は六つ（甘・酸・塩・辛・苦・渋）とされるので，「第七の味」は存在しないものの例。</p></div>
+</div>
+<div class="mula" id="b66">
+  <span class="ref">TK ad k.8</span>
+  <div class="src deva" lang="sa">तदिति प्रधानं परामृशति । पुरुषोपलब्धौ तु प्रमाणं वक्ष्यति संघातपरार्थत्वादिति । दृढतरप्रमाणावधारिते हि प्रत्यक्षमप्रवर्तमानमयोग्यत्वान्न प्रवर्तत इति कल्पते । सप्तमस्तु रसो न प्रमाणेनावधारित इति न तत्र प्रत्यक्षस्यायोग्यता शक्याध्यवसातुमित्यभिप्रायः ।</div>
+  <div class="tr"><p>「それ」はプラダーナを指す．プルシャの認識については，「集合体は他者のためにあるから」（第17偈）と認識手段を述べるであろう．より確かな認識手段によって確定されたものについてこそ，知覚がはたらかないのは不適格だからはたらかないのだ，と考えられる．しかし第七の味は認識手段によって確定されていないので，それについて知覚が不適格であると確定することはできない，という趣意である．</p></div>
+</div>
+<div class="mula" id="b67">
+  <span class="ref">TK ad k.8</span>
+  <div class="src deva" lang="sa">किं पुनस्तत्कार्यं यतः प्रधानानुमानमिति । अत आह । महदादि तच्च कार्यम् । एतच्च यथा गमकं तथोपरिष्टादुपपादयिष्यते । तस्य च कार्यस्य विवेकज्ञानोपयोगिनी सारूप्यवैरूप्ये आह प्रकृतिसरूपं विरूपं च । एते चोपरिष्टाद्विभजनीये इति । कार्यात्कारणमात्रं गम्यते ।</div>
+  <div class="tr"><p>では，プラダーナを推理するもととなるその結果とは何か．それゆえ「その結果とはマハットなどである」と言う．これがどのようにして［原因を］知らせるのかは，後で論証されるであろう．そしてその結果の，弁別知に役立つ，［原質との］同形性と異形性を「原質と同じ姿をもち，異なる姿をもつ」と言う．これらは後で区別して説明されるべきものである．［ところで，］結果からは原因一般だけが知られる．</p></div><div class="exp"><span class="lbl">解説</span><p>同形性と異形性は第10・11偈で具体的に述べられる。最後の一文は，結果から推されるのは「何らかの原因」にすぎず，それがどのような原因かは因果論しだいだ，という次の議論への導入。</p></div>
+</div>
+<div class="mula" id="b68">
+  <span class="ref">TK ad k.8</span>
+  <div class="src deva" lang="sa">सन्ति चात्र वादिनां विप्रतिपत्तयः । केचिदाहुरसतः सज्जायत इति । एकस्य सतो विवर्तः कार्यजातं न वस्तु सदित्यपरे । अन्ये तु सतोऽसज्जायत इति । सतः सज्जायत इति वृद्धाः ।</div>
+  <div class="tr"><p>そしてここには論者たちの異説がある．ある者たちは，無から有が生じると言う．他の者たちは，結果の総体は一つの有の仮現（vivarta）であって，実在するものではないと言う．また別の者たちは，有から無が生じると言う．有から有が生じる，というのが古老たち（サーンキヤ）である．</p></div><div class="exp"><span class="lbl">解説</span><p>四つの因果説。(1) 無から有：仏教，(2) 一つの有の仮現：ヴェーダーンタの不二一元論，(3) 有なる原因から，それまで無であった結果：ニヤーヤ・ヴァイシェーシカ（因中無果論），(4) 有から有：サーンキヤ（因中有果論）。</p></div>
+</div>
+<div class="mula" id="b69">
+  <span class="ref">TK ad k.8</span>
+  <div class="src deva" lang="sa">तत्र पूर्वस्मिन्पक्षत्रये प्रधानं न सिध्यति । सुखदुःखमोहभेदवच्छब्दाद्यात्मकं हि जगत्कारणं प्रधानं सत्त्वरजस्तमःस्वभावम् । यदि पुनरसतः सज्जायतऽसन्निरुपाख्यं कारणं सुखादिरूपशब्दाद्यात्मकं कथं स्यात् । सदसतोस्तादात्म्यानुपपत्तेः । अथ सतो विवर्तः शब्दादिप्रपञ्चस्तथापि सतः सज्जायत इति न स्यात् । नास्याद्वयस्य प्रपञ्चात्मकत्वमपि त्वप्रपञ्चस्य प्रपञ्चात्मतया भासनं भ्रान्तिरेव । येषामपि कणभक्षाक्षचरणादीनां सत एव कारणादसतो जन्म तेषामपि सदसतोरेकत्वानुपपत्तेरकार्यात्मकं प्रधानं सिध्यति । अतः प्रधानसिद्ध्यर्थं प्रथमं तावत्सत्कार्यं प्रतिजानीते ॥</div>
+  <div class="tr"><p>そのうち前の三つの立場ではプラダーナは成立しない．なぜなら，楽・苦・迷妄の区別をもつ音などを本質とする世界の原因であるプラダーナは，サットヴァ・ラジャス・タマスを本性とするものだからである．もし無から有が生じるなら，無であり何ものとも言えない原因が，どうして楽などの姿をもつ音などを本質とするものであろうか．有と無の同一性は成り立たないからである．もしまた音などの多様な現れが有の仮現であるとしても，有から有が生じるということにはならないであろう．この不二なるものが多様な現れを本質とするのではなく，多様でないものが多様な現れとして現れることは，まさに錯誤にほかならないからである．また，カナブクシャ（カナーダ）やアクシャチャラナ（ガウタマ）など，有なる原因から無［であった結果］が生まれるとする人々にとっても，有と無の同一性が成り立たないので，結果を本質としないプラダーナ［しか］成立しない．それゆえ，プラダーナを成立させるために，まず因中有果論を宣言する．</p></div><div class="exp"><span class="lbl">解説</span><p>他の三説では，原因と結果が本質を同じくしないので，「結果が三グナから成るから原因も三グナから成る」という推理が成り立たない。だから根本原質の論証には，まず因中有果論が必要になる。カナブクシャはヴァイシェーシカの祖カナーダ，アクシャチャラナはニヤーヤの祖ガウタマの異名。</p></div>
+</div>
+</section>
+<section id="s9" class="wrap">
+  <div class="sec-head"><span class="sec-no">9</span><h2>因中有果論</h2><span class="sub"><span class="pg">k.9</span>五つの理由・布は糸と別でない・顕現と隠没</span></div>
+<p>第9偈は，結果が原因のはたらきの前から原因のうちに存在するという因中有果論を，五つの理由で論証します。Vācaspati はおもにニヤーヤ・ヴァイシェーシカ学派を相手に，布と糸が別のものでないことを四つの推理で示し，最後に「生起」そのものをめぐる反論を相手にそのまま返します。</p>
+<div class="mula sutra" id="k9">
+  <span class="ref">SK k.9</span>
+  <div class="src deva" lang="sa">असदकरणादुपादानग्रहणात्सर्वसंभवाभावात् ।<br>शक्तस्य शक्यकरणात्कारणभावाच्च सत्कार्यम् ॥ ९ ॥<span class="kno">k.9</span></div>
+  <div class="tr"><p>無いものは作られないから，質料因を取るから，あらゆるものからあらゆるものが生じることはないから，能力あるものは可能なものを作るから，そして［結果は］原因の本性をもつから，結果は［原因のうちに］存在する．</p></div>
+</div>
+<div class="mula" id="b70">
+  <span class="ref">TK ad k.9</span>
+  <div class="src deva" lang="sa">सत्कार्यं कारणव्यापारात्प्रागिति शेषः । तथा च न सिद्धसाधनं नैयायिकतनयैरुद्भावनीयम् । यद्यपि च बीजमृत्पिण्डादिप्रध्वंसानन्तरमङ्कुरघटाद्युत्पत्तिरुपलभ्यते तथापि न प्रध्वंसस्य कारणत्वमपि तु भावस्यैव बीजाद्यवयवस्य । अभावात्तु भावस्योत्पत्तौ तस्य सर्वत्र सुलभत्वात्सर्वत्र कार्योत्पादप्रसङ्ग इति न्यायवार्त्तिकतात्पर्यटीकायामुपपादितमस्माभिः । प्रपञ्चप्रत्यय एवासति बाधके न शक्यो मिथ्येति वदितुमिति कणभक्षाक्षचरणमतमवशिष्यते । तत्रेदं प्रतिज्ञातं सत्कार्यमिति ।</div>
+  <div class="tr"><p>「結果は存在する」——「原因のはたらきの前に」が補われる．だから，ニヤーヤ学派の徒は「既に成立していることを論証している」と非難すべきでない．また，種子や土塊などが壊れた直後に芽や壺などが生じることが認められるけれども，壊滅が原因なのではなく，存在する種子などの部分こそが［原因である］．非存在から存在が生じるとすれば，それ（非存在）はどこでも容易に得られるので，どこでも結果が生じることになってしまう——と私たちは『ニヤーヤ・ヴァールッティカ・タートパリヤ・ティーカー』で論証した．多様な世界の認識は，否定するものがない限り，虚偽だと言うことはできない．こうしてカナブクシャとアクシャチャラナの説が残る．それについて，「結果は存在する」と主張された．</p></div><div class="exp"><span class="lbl">解説</span><p>前偈で挙げた四説のうち，仏教説（無から有）と不二一元論（仮現）を手短に退け，本格的な相手をニヤーヤ・ヴァイシェーシカに絞る。「生じた後に結果が存在する」ことは誰でも認めるので，主張は「生じる前に」存在する，という点にある。</p></div>
+</div>
+<div class="mula" id="b71">
+  <span class="ref">TK ad k.9</span>
+  <div class="src deva" lang="sa">अत्र हेतुमाह असदकरणात् । असच्चेत्कारणव्यापारात्पूर्वं कार्यं नास्य सत्त्वं कर्तुं शक्यम् । न हि नीलं शिल्पिसहस्रेणापि पीतं कर्तुं शक्यते । सदसत्त्वे घटस्य धर्माविति चेत्तथाप्यसति धर्मिणि न तस्य धर्म इति सत्त्वं तदवस्थमेव तथा च नासत्त्वम् । असंबद्धेनातदात्मनासत्त्वेन कथमसन्घटः । तस्मात्कारणव्यापारादूर्ध्वमिव प्रागपि सदेव कार्यमिति ।</div>
+  <div class="tr"><p>ここに理由を述べる．「無いものは作られないから」．もし結果が原因のはたらきの前に無であるなら，それを有にすることはできない．青は千人の職人によっても黄にすることはできないからである．「有と無は壺の属性である」と言うなら，それでも属性の保持者が無であれば，その属性はありえないので，存在はそのまま残り，したがって無ではない．［壺と］結びつかず，それを本質としない無によって，どうして壺が無であろうか．それゆえ，原因のはたらきの後と同様に，前にも結果はまさに存在する，と．</p></div>
+</div>
+<div class="mula" id="b72">
+  <span class="ref">TK ad k.9</span>
+  <div class="src deva" lang="sa">करणं चास्य सतोऽभिव्यक्तिरवशिष्यते । सतश्चाभिव्यक्तिरुपपन्ना यथा पीडनेन तिलेषु तैलस्य अवघातेन धान्येषु तण्डुलानां दोहनेन सौरभेयीषु पयसः । असतः करणे तु न निदर्शनं किंचिदस्ति नो खल्वभिव्यज्यमानमुत्पद्यमानं वा क्वचिदसद्दृष्टम् ।</div>
+  <div class="tr"><p>そして，存在するこれ［である結果］を作ることとして残るのは，顕現（abhivyakti）である．存在するものの顕現は妥当である．たとえば，圧搾によって胡麻の中の油が，脱穀によって籾の中の米粒が，乳搾りによって牝牛の中の乳が［顕れる］．しかし無いものを作ることについては何の実例もない．顕現するもの，あるいは生じるもので，無であるものはどこにも見られないからである．</p></div>
+</div>
+<div class="mula" id="b73">
+  <span class="ref">TK ad k.9</span>
+  <div class="src deva" lang="sa">इतश्च कारणव्यापारात्प्राक्सदेव कार्यमित्याह उपादानग्रहणात् । उपादानानि कारणानि तेषां ग्रहणं कार्येण उपादानैः कार्यस्य संबन्धादिति यावत् । एतदुक्तं भवति कार्येण सम्बद्धं कारणं कार्यजनकम् । संबन्धश्च कार्यस्यासतो न भवति । तस्मात्सदिति ।</div>
+  <div class="tr"><p>さらに，原因のはたらきの前に結果はまさに存在する，と言う——「質料因を取るから」．質料因とは原因であり，その「取ること」とは結果と［の結びつき］，すなわち質料因と結果が結びついていることから，という意味である．言われていることはこうである．結果と結びついた原因が結果を生む．そして結びつきは，無である結果にはありえない．それゆえ［結果は］存在する，と．</p></div><div class="exp"><span class="lbl">解説</span><p>Gauḍapāda は「ヨーグルトが欲しい人は牛乳を取る」と，人が材料を選ぶことと解したが，Vācaspati は upādānagrahaṇa を「質料因と結果の結びつき」と解する。</p></div>
+</div>
+<div class="mula" id="b74">
+  <span class="ref">TK ad k.9</span>
+  <div class="src deva" lang="sa">स्यादेतत् । असंबद्धमेव कस्मात्कारणैः कार्यं न जन्यते । तथा चासदेवोत्पत्स्यत इति । अत आह सर्वसंभवाभावात् । असंबद्धस्य जन्यत्वेऽसंबद्धत्वाविशेषेण सर्वं कार्यजातं सर्वस्मात्सम्भवेत् । न चैतदस्ति । तस्मात्सम्बद्धं सम्बद्धेन जन्यते यथाहुः सांख्यवृद्धाः ।</div>
+  <div class="tr"><p>こういう［反論］があるかもしれない．なぜ，結びついていないままの結果が原因によって生み出されないのか．そうすれば，無であるものが生じるであろう．それゆえ「あらゆるものからあらゆるものが生じることはないから」と言う．結びついていないものが生み出されるなら，結びついていないことに変わりはないので，あらゆる結果があらゆるものから生じるであろう．しかしそうではない．それゆえ，結びついたものが，結びついたものによって生み出される．サーンキヤの古老たちが言うとおりである——</p></div>
+</div>
+<div class="mula quote" id="b75">
+  <span class="ref">TK ad k.9（引用を含む）</span>
+  <div class="src deva" lang="sa">असत्त्वे नास्ति संबन्धः कारणैः सत्त्वसङ्गिभिः । असंबद्धस्य चोत्पत्तिमिच्छतो न व्यवस्थितिः ॥ इति ।</div>
+  <div class="tr"><p>「無であれば，存在に結びつく原因との結びつきはない．結びつかないものの生起を望む者には，［因果の］秩序がない」と．</p></div>
+</div>
+<div class="mula" id="b76">
+  <span class="ref">TK ad k.9</span>
+  <div class="src deva" lang="sa">स्यादेतत् । असंबद्धमपि तदेव करोति यत्र यत्कारणं शक्तम् । शक्तिश्च कार्यदर्शनादवगम्यते । तेन नाव्यवस्थेति । अत आह शक्तस्य शक्यकरणात् । सा शक्तिः शक्तकारणाश्रया सर्वत्र वा स्याच्छक्ये वा । सर्वत्र चेत्तदवस्थैवाव्यवस्था । शक्ये चेत्कथमसति शक्ये तत्रेति वक्तव्यम् । शक्तिभेद एव तादृशो यतः किंचिदेव कार्यं न सर्वमिति चेत् । हन्त भोः शक्तिविशेषः कार्यसम्बद्धोऽसंबद्धो वा । सम्बद्धत्वे नासता संबन्ध इति सत्कार्यम् । असंबद्धत्वे सैवाव्यवस्थेति सुष्ठूक्तं शक्तस्य शक्यकरणादिति ।</div>
+  <div class="tr"><p>こういう［反論］があるかもしれない．結びついていなくても，ある原因は，それが能力をもつところのものだけを作る．そして能力は結果を見ることから知られる．だから無秩序にはならない，と．それゆえ「能力あるものは可能なものを作るから」と言う．その能力は，能力ある原因に依拠しつつ，あらゆるものに対してあるのか，可能なもの［である特定の結果］に対してあるのか．あらゆるものに対してであれば，無秩序はそのままである．可能なものに対してであれば，可能なものが無であるのに，どうしてそれに対して［能力がある］のかを言わなければならない．「能力の違いそのものがそのようであって，それによってある結果だけが［生じ］，すべてではないのだ」と言うなら，さあ君よ，その特定の能力は結果と結びついているのか，結びついていないのか．結びついているなら，無と結びつくことはないので，結果は存在する．結びついていないなら，同じ無秩序になる．だから「能力あるものは可能なものを作るから」というのはよく言われた．</p></div>
+</div>
+<div class="mula" id="b77">
+  <span class="ref">TK ad k.9</span>
+  <div class="src deva" lang="sa">इतश्च सत्कार्यमित्याह कारणभावाच्च कार्यस्य कारणात्मकत्वात् । न हि कारणाद्भिन्नं कार्यं कारणं च सदिति कथं तदभिन्नं कार्यमसद्भवेत् । कार्यस्य कारणाभेदसाधकानि च प्रमाणानि पटस्तन्तुभ्योऽभिद्यते । तद्धर्मत्वात् । इह यद्यतो भिद्यते तत्तस्य धर्मोऽभवति यथा गौरश्वस्य । धर्मश्च पटस्तन्तूनाम् । तस्मान्नार्थान्तरम् । उपादानोपादेयभावाच्च नार्थान्तरत्वं तन्तुपटयोः । ययोरर्थान्तरत्वं न तयोरुपादानोपादेयभावो यथा घटपटयोः । उपादानोपादेयभावश्च तन्तुपटयोः । तस्मान्नार्थान्तरत्वमिति ।</div>
+  <div class="tr"><p>さらに「結果は存在する」と言う——「原因の本性であるから」，すなわち結果は原因を本質とするからである．結果は原因と別のものではなく，原因は存在する．そうであれば，それと別でない結果がどうして無であろうか．そして結果が原因と別でないことを証明する認識手段がある．［第一に］布は糸と別でない．それ（糸）の属性であるから．ここで，あるものが他と別であれば，それは他の属性ではない．牛が馬の［属性でない］ように．そして布は糸の属性である．それゆえ別のものではない．［第二に］質料と質料をもつものの関係にあるから，糸と布は別のものではない．別のものである二つには，質料と質料をもつものの関係はない．壺と布のように．そして糸と布には質料と質料をもつものの関係がある．それゆえ別のものではない，と．</p></div>
+</div>
+<div class="mula" id="b78">
+  <span class="ref">TK ad k.9</span>
+  <div class="src deva" lang="sa">इतश्च नार्थान्तरत्वं तन्तुपटयोः । संयोगाप्राप्त्यभावात् । अर्थान्तरत्वे हि संयोगो दृष्टो यथा कुण्डबदरयोः । अप्राप्तिर्वा यथा हिमवद्विन्ध्ययोः । न चेह संयोगाप्राप्ती । तस्मान्नार्थान्तरत्वमिति । इतश्च तन्तुभ्यः पटोऽभिद्यते । गुरुत्वान्तरकार्याग्रहणात् । इह यद्यस्माद्भिन्नं तस्य गुरुत्वान्तरं कार्यं गृह्यते यथा पलिकस्य रुचकस्य गुरुत्वकार्यो योऽवनतिविशेषस्ततो द्विपलिकस्य स्वस्तिकस्य गुरुत्वकार्योऽवनतिभेदोऽधिकः । न च तथा तन्तुगुरुत्वकार्यात्पटगुरुत्वस्य कार्यान्तरं दृश्यते । तस्मादभिन्नः पट इति । तान्येतान्यवीतान्यभेदसाधकानि ।</div>
+  <div class="tr"><p>［第三に］さらに，糸と布は別のものではない．結合（saṃyoga）も非接触（aprāpti）もないから．別のものであれば結合が見られる．鉢となつめの実のように．あるいは非接触が［見られる］．ヒマーラヤ山とヴィンディヤ山のように．しかしここには結合も非接触もない．それゆえ別のものではない，と．［第四に］さらに，布は糸と別でない．別の重さの結果がとらえられないから．ここで，あるものが他と別であれば，その別の重さの結果がとらえられる．たとえば，1パラの重さのルチャカ（首飾り）の重さの結果である傾きよりも，2パラの重さのスヴァスティカ（装身具）の重さの結果である傾きは大きい．しかし，糸の重さの結果とは別の，布の重さの結果は見られない．それゆえ布は［糸と］別でない，と．これらが，不別異を証明する否定的推理（avīta）である．</p></div><div class="exp"><span class="lbl">解説</span><p>第5偈の注で予告された否定的推理の実例。どれも「別のものなら～があるはずだが，ない」という形の推理である。パラは重さの単位で，秤の傾きの差が重さの差を示す。</p></div>
+</div>
+<div class="mula" id="b79">
+  <span class="ref">TK ad k.9</span>
+  <div class="src deva" lang="sa">तदेवमभेदे सिद्धे तन्तव एव तेन तेन संस्थानविशेषेण परिणताः पटो न तन्तुभ्योऽर्थान्तरम् । स्वात्मनि क्रियाविरोधसंबन्धबुद्धिव्यपदेशार्थक्रियाभेदाश्च नैकान्तिकं भेदं साधयितुमर्हन्ति । एकस्मिन्नपि तत्तद्विशेषाविर्भावतिरोभावाभ्यामेतेषामविरोधात् । यथा कूर्मस्याङ्गानि कूर्मशरीरे निविशमानानि तिरोभवन्ति निःसरन्ति चाविर्भवन्ति न च कूर्मतस्तदङ्गान्युत्पद्यन्ते ध्वंसन्ते वा एवमेकस्या मृदः सुवर्णस्य वा कुटकटकादयो निःसरन्त आविर्भवन्त उत्पद्यन्त इत्युच्यते निविशमानास्तिरोभवन्तो नश्यन्तीत्युच्यते । न पुनरसतामुत्पादः सतां वा निरोधो यथाह भगवान्कृष्णद्वैपायनः नासतो विद्यते भावो नाभावो विद्यते सत इति । यथा कूर्मः स्वावयवेभ्यः संकोचिविकासिभ्यो न भिन्न एवं कुटकटकादयोऽपि मृत्सुवर्णादिभ्यो न भिन्नाः । एवं च तन्तुषु पट इति व्यपदेशो यथेह वने तिलका इत्युपपन्नः ।</div>
+  <div class="tr"><p>このように不別異が成立すると，糸こそが，それぞれの特定の配置へと転変して布となるのであり，布は糸と別のものではない．そして，自己に対して作用することの矛盾，［全体と部分の］関係，認識，呼称，目的達成作用の違いは，絶対的な別異を証明しえない．一つのものにおいても，それぞれの特殊が現れたり隠れたりすることによって，これらは矛盾しないからである．たとえば，亀の手足は，亀の体に入るときは隠れ，出るときは現れるが，亀から手足が生じたり滅したりするのではない．同様に，一つの土や金から，壺や腕輪などが出てきて現れるのが「生じる」と言われ，入って隠れるのが「滅する」と言われる．しかし，無いものの生起や，有るものの消滅があるのではない．尊者クリシュナ・ドゥヴァイパーヤナが「無いものに有はなく，有るものに無はない」と言うとおりである．亀が縮んだり伸びたりする自らの手足と別のものでないように，壺や腕輪なども土や金などと別のものではない．そしてこうであれば，「糸に布がある」という呼称も，「この森にティラカ樹がある」というように妥当である．</p></div><div class="exp"><span class="lbl">解説</span><p>ニヤーヤ学派は，布と糸が別のものである根拠として，(1) 糸が自分自身を作ることはできない，(2) 両者に関係（内属）がある，(3) 「糸」と「布」という別々の認識，(4) 別々の呼称，(5) 布は覆いになるが糸はならないという作用の違い，を挙げた。Vācaspati は，これらはすべて「現れ（āvirbhāva）と隠れ（tirobhāva）」で説明できるとする。クリシュナ・ドゥヴァイパーヤナ（ヴィヤーサ）の句は『バガヴァッド・ギーター』2.16。</p></div>
+</div>
+<div class="mula" id="b80">
+  <span class="ref">TK ad k.9</span>
+  <div class="src deva" lang="sa">न चार्थक्रियाभेदो भेदमापादयति । एकस्यापि नानार्थक्रियादर्शनाद्यथैक एव वह्निर्दाहकः पाचकश्च । नाप्यर्थक्रियाव्यवस्था वस्तुभेदे हेतुः । तेषामेव समस्तव्यस्तानामर्थक्रियाव्यवस्थादर्शनात् । यथा प्रत्येकं विष्टयो दर्शनलक्षणामर्थक्रियां कुर्वन्ति न शिबिकावहनं मिलितास्तु शिबिकां वहन्त्येवं तन्तवः प्रत्येकं प्रावरणमकुर्वाणा अपि मिलिता आविर्भूतपटभावाः प्रावरिष्यन्ति ।</div>
+  <div class="tr"><p>また，目的達成作用の違いも別異をもたらさない．一つのものにも多くの目的達成作用が見られるからである．たとえば，一つの火が焼くものでもあり煮るものでもある．また，目的達成作用の区分も事物の別異の原因ではない．同じものが，集まっているときと個々のときとで，目的達成作用が区分されるのが見られるからである．たとえば，担ぎ手たちは個々には［道を］見るという作用をするが輿を担ぎはしない．しかし集まれば輿を担ぐ．同様に糸も，個々には覆いとならないが，集まって布の状態を現すと覆いとなるであろう．</p></div>
+</div>
+<div class="mula" id="b81">
+  <span class="ref">TK ad k.9</span>
+  <div class="src deva" lang="sa">स्यादेतत् । आविर्भावः पटस्य कारणव्यापारात्प्राक्सन्नसन्वा । सचेदसन्प्राप्तमसत उत्पादनम् । अथ सन्कृतं तर्हि करणेन । न हि सति कारणाणां व्यापारं पश्यामः । आविर्भावे चाविर्भावान्तरकल्पनेनानवस्थाप्रसङ्गः । तस्मादाविर्भूतपटभावास्तन्तवः क्रियन्त इति रिक्तं वचः ।</div>
+  <div class="tr"><p>こういう［反論］があるかもしれない．布の顕現は，原因のはたらきの前に有るのか無いのか．もし無いなら，無いものの生起が帰結する．もし有るなら，原因は無用である．すでに有るものに原因のはたらきを見ることはないからである．また，顕現についてさらに別の顕現を想定すれば，無限遡及になる．だから「布の状態を顕わにした糸が作られる」というのは空しい言葉である，と．</p></div>
+</div>
+<div class="mula" id="b82">
+  <span class="ref">TK ad k.9</span>
+  <div class="src deva" lang="sa">अथासदुत्पद्यत इति केयमसत उत्पत्तिः सती असती वा । सती चेत्कृतं करणेन असती चेत्तत्राप्युत्पत्त्यन्तरमित्यनवस्था । अथोत्पत्तिः पटान्नार्थान्तरमपि तु पट एवासौ तथापि यावदुक्तं भवति पट इति तावदुक्तं भवत्युत्पद्यत इति । ततश्च पट इत्युक्त उत्पद्यत इति न वाच्यं पौनरुक्त्याद्विनश्यतीत्यपि न वाच्यं विरोधात् । तस्मादियं पटोत्पत्तिः स्वकारणसमवायो वा स्वसत्तासमवायो वा उभयथापि नोत्पद्यते । अथ च तदर्थानि कारणानि व्याप्रियन्त एवं पटादेः सत एवाविर्भावाय कारणापेक्षेत्युपपन्नम् । न च पटरूपेण कारणानां संबन्धः । तद्रूपस्याक्रियात्वात्क्रियासंबन्धित्वाच्च कारणानामन्यथा कारणत्वाभावात् । तस्मात्सत्कार्यमिति पुष्कलम् ।</div>
+  <div class="tr"><p>［答える．］では，［あなたの説で］無いものが生じるとするなら，この無いものの生起とは，有るのか無いのか．有るなら原因は無用であり，無いならそれにもまた別の生起が［必要となり］，無限遡及となる．また，生起は布と別のものではなく布そのものであるとしても，「布」と言われた限りにおいて「生じる」と言われたことになる．そうすると，「布」と言われたときに「生じる」と言うべきではない．重複だからである．「滅する」とも言うべきではない．矛盾だからである．それゆえ，この布の生起は，自らの原因への内属であれ，自らの存在性への内属であれ，どちらにしても生じるものではない．それでもそのために原因ははたらく．同様に，存在する布などの顕現のために原因が必要だ，というのも妥当である．また，原因は布の姿［そのもの］と結びつくのではない．その姿は作用ではないからであり，原因は作用と結びつくものであって，そうでなければ原因ではないからである．それゆえ，因中有果論は十分に確立した．</p></div><div class="exp"><span class="lbl">解説</span><p>「顕現は有るのか無いのか」という反論を，「では生起は有るのか無いのか」と相手にそのまま返す論法。ニヤーヤ学派自身も，生起（＝原因への内属）そのものは生じないのに原因がはたらくことを認めているのだから，顕現についても同じことが言える，とする。</p></div>
+</div>
+<div class="mula" id="b83">
+  <span class="ref">TK ad k.9</span>
+  <div class="src deva" lang="sa">तदेवं प्रधानसाधनानुगुणं सत्कार्यमुपपाद्य यादृशं तत्प्रधानं साधनीयं तादृशमादर्शयितुं विवेकज्ञानोपयोगि व्यक्ताव्यक्तवैरूप्यं तावदाह ॥</div>
+  <div class="tr"><p>このように，プラダーナの論証にかなう因中有果論を論証したので，論証されるべきプラダーナがどのようなものかを示すために，弁別知に役立つ，顕現したものと未顕現のものとの異なる性質を，まず述べる．</p></div>
+</div>
+</section>
+<section id="s10" class="wrap">
+  <div class="sec-head"><span class="sec-no">10</span><h2>顕現したものと未顕現のものの違い</h2><span class="sub"><span class="pg">k.10</span>原因をもつ・無常・遍在しない・動き・多数・依存・しるし・部分・従属</span></div>
+<p>第10偈は，顕現したものの九つの性質を挙げ，未顕現のものはその反対だとします。Vācaspati の解釈には，liṅga を「（プラダーナを推理させる）しるし」と，sāvayava を「結合をもつ」と読むなど，Gauḍapāda と大きく異なる点があります。</p>
+<div class="mula sutra" id="k10">
+  <span class="ref">SK k.10</span>
+  <div class="src deva" lang="sa">हेतुमदनित्यमव्यापि सक्रियमनेकमाश्रितं लिङ्गम् ।<br>सावयवं परतन्त्रं व्यक्तं विपरीतमव्यक्तम् ॥ १० ॥<span class="kno">k.10</span></div>
+  <div class="tr"><p>顕現したものは，原因をもち，無常で，遍在せず，動きをもち，多数で，依存し，しるしであり，部分をもち，他に従属する．未顕現のものはその反対である．</p></div>
+</div>
+<div class="mula" id="b84">
+  <span class="ref">TK ad k.10</span>
+  <div class="src deva" lang="sa">व्यक्तं हेतुमथेतुः कारणं तद्वत् । यस्य च यो हेतुस्तदुपरिष्टाद्वक्ष्यति । अनित्यं विनाशि तिरोभावीत्यर्थः । अव्यापि सर्वं परिणामि न व्याप्नोति । कारणेन हि कार्यं विष्टं न कार्येण कारणम् । न च बुद्ध्यादयः प्रधानं वेविषतीत्यव्यापकाः ।</div>
+  <div class="tr"><p>顕現したものは「原因をもつ」．原因（hetu）とは原因（kāraṇa）であり，それをもつもの［の意］である．何が何の原因であるかは後で述べるであろう．「無常」とは，滅するもの，すなわち隠れるもの，という意味である．「遍在しない」とは，転変するすべてのものに行きわたらない［ということである］．なぜなら，結果は原因によって行きわたられるが，原因は結果によって［行きわたられ］ないからである．そしてブッディなどはプラダーナに行きわたらないので，遍在しない．</p></div><div class="exp"><span class="lbl">解説</span><p>「無常」は消えてなくなることではなく「隠れる」こと，と因中有果論に合わせて言い換えている。</p></div>
+</div>
+<div class="mula" id="b85">
+  <span class="ref">TK ad k.10</span>
+  <div class="src deva" lang="sa">सक्रियं परिस्पन्दवत् । तथा हि बुद्ध्यादय उपात्तमुपात्तं देहं त्यजन्ति देहान्तरं चोपाददत इति तेषां परिस्पन्दः । शरीरपृथिव्यादीनां च परिस्पन्दः प्रसिद्ध एव । अनेकं प्रतिपुरुषं बुद्ध्यादीनां भेदात् । पृथिव्याद्यपि शरीरघटादिभेदेनानेकमेव ।</div>
+  <div class="tr"><p>「動きをもつ」とは運動をもつ，ということである．すなわち，ブッディなどは，取った身体を次々に捨て，別の身体を取るので，それらには運動がある．身体や地などの運動はよく知られている．「多数」——ブッディなどはプルシャごとに別であるから．地なども身体や壺などの区別によって多数である．</p></div>
+</div>
+<div class="mula" id="b86">
+  <span class="ref">TK ad k.10</span>
+  <div class="src deva" lang="sa">आश्रितम् । स्वकारणमाश्रितं बुद्ध्यादिकार्यम् । अभेदेऽपि कथंचिद्भेदविवक्षयाश्रयाश्रयिभावो यथेह वने तिलका इत्युक्तम् । लिङ्गं प्रधानस्य । यथा चैते बुद्ध्यादयः प्रधानस्य लिङ्गं तथोपरिष्टाद्वक्ष्यति । प्रधानं तु प्रधानस्यालिङ्गं पुरुषस्य लिङ्गं भवदपीति भावः ।</div>
+  <div class="tr"><p>「依存する」——ブッディなどの結果は，自らの原因に依存する．別でなくても，何らかの別異を言おうとして，依存するものと依存されるものの関係がある．「この森にティラカ樹がある」というように，と述べた．「しるし（liṅga）」——プラダーナの［しるし］である．これらブッディなどがどのようにプラダーナのしるしであるかは，後で述べるであろう．しかしプラダーナはプラダーナのしるしではない．プルシャのしるしではありうるとしても，という趣意である．</p></div><div class="exp"><span class="lbl">解説</span><p>Gauḍapāda は liṅga を「帰滅するもの（laya）」と解したが，Vācaspati は「プラダーナを推理させるしるし」と解する。根本原質もプルシャを推理させるしるしにはなりうる（第17偈）ので，「しるしでない」は「プラダーナ自身のしるしではない」という意味に限られる。</p></div>
+</div>
+<div class="mula" id="b87">
+  <span class="ref">TK ad k.10</span>
+  <div class="src deva" lang="sa">सावयवम् । अवयवनमवयवो मिश्रणं संयोग इति यावत् । अप्राप्तिपूर्वा प्राप्तिः संयोगस्तेन सह वर्तत इति सावयवम् । तथा हि पृथिव्यादयः परस्परं संयुज्यन्त एवमन्येऽपि । न तु प्रधानस्य बुद्ध्यादिभिः संयोगस्तादात्म्यात् । नापि सत्त्वरजस्तमसां परस्परं संयोगोऽप्राप्तेरभावात् ।</div>
+  <div class="tr"><p>「部分をもつ（sāvayava）」．avayava とは結びつくこと，混ざること，すなわち結合（saṃyoga）である．以前に接していなかったものが接することが結合であり，それをともなうのが sāvayava である．すなわち，地などは互いに結合する．他のものも同様である．しかし，プラダーナとブッディなどとの結合はない．同一性があるからである．またサットヴァ・ラジャス・タマスどうしの結合もない．接していないことがないからである．</p></div><div class="exp"><span class="lbl">解説</span><p>avayava を「部分」ではなく「結合」と解する独特の読み。三グナはもともと離れたことがないので，「新たに接する」結合はありえない。</p></div>
+</div>
+<div class="mula" id="b88">
+  <span class="ref">TK ad k.10</span>
+  <div class="src deva" lang="sa">परतन्त्रं बुद्ध्यादि । बुद्ध्या हि कार्येऽहंकारे जनयितव्ये प्रकृत्यापूरोपेक्ष्यते । अन्यथा क्षीणा सती नालमहंकारं जनयितुमिति स्थितिः । एवमहंकारादिभिरपि स्वकार्यजनन इति सर्वं स्वकार्ये प्रकृत्यापूरमपेक्षते । तेन प्रकृतिं परामपेक्षमाणं कार्योपजनने परतन्त्रं व्यक्तम् ।</div>
+  <div class="tr"><p>「他に従属する」——ブッディなど．なぜなら，ブッディは，結果であるアハンカーラを生むにあたって，原質による補充（āpūra）を必要とする．そうでなければ，尽きてしまってアハンカーラを生むことができない，というのが定説である．同様にアハンカーラなども自らの結果を生むにあたって［原質による補充を必要とする］．このようにすべては，自らの結果において原質による補充を必要とする．だから，結果を生むにあたって他である原質を必要とする顕現したものは，他に従属する．</p></div><div class="exp"><span class="lbl">解説</span><p>「原質による補充」は『ヨーガ・スートラ』4.2 にも見える考え方。ブッディがアハンカーラを生むたびに目減りしないのは，根本原質から補充されるからだ，とする。</p></div>
+</div>
+<div class="mula" id="b89">
+  <span class="ref">TK ad k.10</span>
+  <div class="src deva" lang="sa">विपरीतमव्यक्तं व्यक्तात् । अहेतुमन्नित्यं व्यापि निष्क्रियं यद्यप्यव्यक्तस्यास्ति परिणामलक्षणा क्रिया तथापि परिस्पन्दो नास्ति एकमनाश्रितमलिङ्गं निरवयवं स्वतन्त्रम् । तदनेन प्रबन्धेन व्यक्ताव्यक्तयोर्वैधर्म्यमुक्तम् । संप्रति तयोः साधर्म्यं पुरुषस्य च वैधर्म्यमाह ॥</div>
+  <div class="tr"><p>未顕現のものは，顕現したものの反対である．［すなわち］原因をもたず，常住で，遍在し，動きをもたず——未顕現のものには転変という作用はあるけれども，運動はない——，一つで，依存せず，しるしでなく，部分をもたず，自立している．こうして，この論述によって顕現したものと未顕現のものとの異なる性質が述べられた．いまや，両者の共通の性質と，プルシャの異なる性質とを述べる．</p></div>
+</div>
+</section>
+<section id="s11" class="wrap">
+  <div class="sec-head"><span class="sec-no">11</span><h2>顕現・未顕現の共通性とプルシャの異質性</h2><span class="sub"><span class="pg">k.11</span>三グナ・区別されない・対象・共通・精神をもたない・生み出す</span></div>
+<p>第11偈は，顕現したものと未顕現のものの共通点を六つ挙げ，プルシャがその反対であることを述べます。Vācaspati は「対象である」「共通である」を唯識派（外界の対象を認めない仏教）への反論として読み，「プルシャもまた同様」の解釈にも答えます。</p>
+<div class="mula sutra" id="k11">
+  <span class="ref">SK k.11</span>
+  <div class="src deva" lang="sa">त्रिगुणमविवेकि विषयः सामान्यमचेतनं प्रसवधर्मि ।<br>व्यक्तं तथा प्रधानं तद्विपरीतस्तथा च पुमान् ॥ ११ ॥<span class="kno">k.11</span></div>
+  <div class="tr"><p>顕現したものは，三つのグナをもち，区別されず，対象であり，共通であり，精神をもたず，生み出す性質をもつ．プラダーナもまた同様である．プルシャはそれと反対であり，また同様でもある．</p></div>
+</div>
+<div class="mula" id="b90">
+  <span class="ref">TK ad k.11</span>
+  <div class="src deva" lang="sa">त्रयो गुणाः सुखदुःखमोहा अस्येति त्रिगुणम् । तदनेन सुखादीनामात्मगुणत्वम्पराभिमतमपाकृतम् ।</div>
+  <div class="tr"><p>三つのグナ，すなわち楽・苦・迷妄がこれにあるので「三つのグナをもつ」．これによって，他学派の認める，楽などがアートマンの属性であることが退けられた．</p></div><div class="exp"><span class="lbl">解説</span><p>ニヤーヤ・ヴァイシェーシカ学派は楽・苦をアートマンの属性とするが，サーンキヤではそれらはプラクリティ（ブッディ）の側にある。</p></div>
+</div>
+<div class="mula" id="b91">
+  <span class="ref">TK ad k.11</span>
+  <div class="src deva" lang="sa">अविवेकि । यथा प्रधानम्स्वतो न विविच्यत एवम्महदादयोऽपि न प्रधानाद्विविच्यन्ते तदात्मकत्वात् । अथवा सम्भूयकारिताविवेकः । न हि किंचिदेकम्पर्याप्तम्कार्येऽपि तु सम्भूय ।</div>
+  <div class="tr"><p>「区別されない」．プラダーナがそれ自体から区別されないように，マハットなども，それを本質とするので，プラダーナから区別されない．あるいは，協同して作用することが［「区別されない」の意味］である．なぜなら，どの一つも結果に対して単独で十分ではなく，協同して［はたらく］からである．</p></div>
+</div>
+<div class="mula" id="b92">
+  <span class="ref">TK ad k.11</span>
+  <div class="src deva" lang="sa">ये त्वाहुर्विज्ञानमेव हर्षविषादशब्दाद्याकारम्न पुनरितोऽन्यस्तद्धर्मेति तान्प्रत्याह विषय इति । विषयो ग्राह्यो विज्ञानाद्बहिरिति यावत् । सामान्यम्साधारणम् । विज्ञानरूपत्वे त्वसाधारण्याद्विज्ञानानाम्वृत्तिरूपाणाम्तेऽप्यसाधारणाः स्युः । तथा च नर्तकीभ्रूलताभङ्ग एकस्मिन्बहूनाम्प्रतिसंधानम्युक्तम् । अन्यथा तन्न स्यादिति भावः ।</div>
+  <div class="tr"><p>一方，「知（vijñāna）こそが喜び・悲しみ・音などの形をとるのであって，それとは別に，それらを属性とするものはない」と言う人々に対して，「対象である」と言う．対象とは把握されるもの，すなわち知の外にあるもの，という意味である．「共通である」とは，共有されるもの，ということである．もし［対象が］知の形であるなら，はたらきの形をとる知はそれぞれ個別的なので，それら（対象）も個別的になってしまうであろう．そして，踊り子の眉の動き一つに多くの人［の視線］が合わさることは妥当である．そうでなければそれはありえないであろう，という趣意である．</p></div><div class="exp"><span class="lbl">解説</span><p>唯識派（vijñānavāda）への反論。一人の踊り子の眉の動きを観客全員が同時に見る，という事実は，対象が各人の心の中だけにあるのではなく，外に共通のものとしてあることを示す，とする。</p></div>
+</div>
+<div class="mula" id="b93">
+  <span class="ref">TK ad k.11</span>
+  <div class="src deva" lang="sa">अचेतनम् । सर्व एव प्रधानबुद्ध्यादयोऽचेतना न तु वैनाशिकवच्चैतन्यम्बुद्धेरित्यर्थः । प्रसवधर्मि । प्रसवरूपो धर्मः सोऽस्यास्ति प्रसवधर्मि । प्रसवधर्मेति वक्तव्ये मत्वर्थीयः प्रसवधर्मस्य नित्ययोगमाख्यातुम् । सरूपविरूपपरिणामाभ्याम्न कदाचिदपि वियुज्यत इत्यर्थः ।</div>
+  <div class="tr"><p>「精神をもたない」．プラダーナもブッディなどもすべて精神をもたない．仏教徒（vaināśika，すべては滅すると説く者）のように，ブッディに精神性があるのではない，という意味である．「生み出す性質をもつ」．生み出すことを形とする性質がこれにあるので prasavadharmin である．prasavadharma と言うべきところを，所有を表す接辞を用いたのは，生み出す性質との常住の結びつきを示すためである．同形の転変と異形の転変から，いつも決して離れない，という意味である．</p></div><div class="exp"><span class="lbl">解説</span><p>同形の転変（sarūpapariṇāma）は帰滅の状態でグナがそれぞれ同じ姿のまま変化し続けること，異形の転変は展開して異なる結果を生むこと。根本原質は休むことなくどちらかの転変をしている，という Vācaspati の考え方。</p></div>
+</div>
+<div class="mula" id="b94">
+  <span class="ref">TK ad k.11</span>
+  <div class="src deva" lang="sa">व्यक्तवृत्तमव्यक्तेऽतिदिशति तथा प्रधानम् । आभ्याम्वैधर्म्यम्पुरुषस्याह तद्विपरीतः पुमान् । स्यादेतत् । अहेतुमन्नित्यत्वादि प्रधानसाधर्म्यमस्ति पुरुषस्य एवमनेकत्वम्व्यक्तसाधर्म्यम् । तत्कथमुच्यते तद्विपरीतः पुमानिति । अत आह तथा च । चकारोऽप्यर्थः । यद्यप्यहेतुमत्त्वादि साधर्म्यम्तथाप्यत्रैगुण्यादि वैपरीत्यमित्यर्थः ।</div>
+  <div class="tr"><p>顕現したものについて述べたことを未顕現のものに及ぼす——「プラダーナもまた同様」．この二つとのプルシャの異なる性質を「プルシャはそれと反対である」と言う．こういう［反論］があるかもしれない．原因をもたないこと，常住であることなどはプラダーナと共通の性質としてプルシャにあり，同様に多数であることは顕現したものと共通の性質である．それなのにどうして「プルシャはそれと反対」と言われるのか．それゆえ「また同様に」と言う．ca の語は「も」の意味である．原因をもたないことなどの共通性はあるけれども，三グナをもたないことなどの反対性はある，という意味である．</p></div><div class="exp"><span class="lbl">解説</span><p>「また同様に（tathā ca）」を，プルシャにも顕現・未顕現と共通する点（未顕現との「原因をもたない」，顕現との「多数」）があることを認める句と読む。Gauḍapāda はこの句を未顕現との共通性だけで読み，「プルシャも一つ」としてしまった。</p></div>
+</div>
+<div class="mula" id="b95">
+  <span class="ref">TK ad k.11</span>
+  <div class="src deva" lang="sa">त्रिगुणमित्युक्तम् । तत्र के ते गुणास्त्रयः किम्च तदुपलक्षितमिति । अत आह ॥</div>
+  <div class="tr"><p>「三つのグナをもつ」と言われた．では，その三つのグナとは何か，それによって何が示されるのか．それゆえ［次の偈を］言う．</p></div>
+</div>
+</section>
+<section id="s12" class="wrap">
+  <div class="sec-head"><span class="sec-no">12</span><h2>三つのグナの本質・目的・はたらき</h2><span class="sub"><span class="pg">k.12</span>喜・不喜・沈鬱／照明・活動・抑止／五つの相互関係</span></div>
+<p>第12偈は三グナを，本質（楽・苦・迷妄），目的（照明・活動・抑止），はたらき（互いに圧倒し，依存し，生み出し，対をなす）の三つの面から規定します。Vācaspati は，楽と苦が互いの単なる欠如ではないことや，グナが互いを生んでも無常にならないことを論じます。</p>
+<div class="mula sutra" id="k12">
+  <span class="ref">SK k.12</span>
+  <div class="src deva" lang="sa">प्रीत्यप्रीतिविषादात्मकाः प्रकाशप्रवृत्तिनियमार्थाः ।<br>अन्योन्याभिभवाश्रयजननमिथुनवृत्तयश्च गुणाः ॥ १२ ॥<span class="kno">k.12</span></div>
+  <div class="tr"><p>グナは，喜・不喜・沈鬱を本質とし，照明・活動・抑止を目的とし，互いに圧倒し，依存し，生み出し，対をなしてはたらく．</p></div>
+</div>
+<div class="mula" id="b96">
+  <span class="ref">TK ad k.12</span>
+  <div class="src deva" lang="sa">गुण इति परार्थाः । सत्त्वं लघु प्रकाशकमित्यत्र च सत्त्वादयः क्रमेण निर्देक्ष्यन्ते । तदनागतावेक्षणेन तन्त्रयुक्त्या प्रीत्यादीनां यथासंख्यं वेदितव्यम् । एतदुक्तं भवति । प्रीतिः सुखं प्रीत्यात्मकः सत्त्वगुणः । अप्रीतिर्दुःखमप्रीत्यात्मको रजोगुणः । विषादो मोहो विषादात्मकस्तमोगुण इति ।</div>
+  <div class="tr"><p>「グナ」とは，他者のためにあるもの［の意］である．また「サットヴァは軽く照らすもの」［という次の偈］で，サットヴァなどが順に示されるであろう．それゆえ，後のことを見越す論書の技法（tantrayukti）によって，喜などは順に［サットヴァなどに対応すると］知るべきである．言われていることはこうである．喜とは楽であり，喜を本質とするのがサットヴァ・グナ．不喜とは苦であり，不喜を本質とするのがラジャス・グナ．沈鬱とは迷妄であり，沈鬱を本質とするのがタマス・グナである，と．</p></div><div class="exp"><span class="lbl">解説</span><p>guṇa を「従属するもの，他者（プルシャ）のためにあるもの」と解する。この偈にはサットヴァ・ラジャス・タマスの名がまだ出てこないので，次の偈を先取りして対応させる，という説明。</p></div>
+</div>
+<div class="mula" id="b97">
+  <span class="ref">TK ad k.12</span>
+  <div class="src deva" lang="sa">ये तु मन्यन्ते प्रीतिर्न दुःखाभावादतिरिच्यत एवं दुःखमपि न प्रीत्यभावादन्यदिति तान्प्रत्यात्मग्रहणम् । नेतरेतराभावाः सुखादयोऽपि तु भावाः । आत्मशब्दस्य भाववाचकत्वात् । प्रीतिरात्मा भावो येषां ते प्रीत्यात्मानः । एवमन्यदपि व्याख्येयम् । भावरूपता चैषामनुभवसिद्धा । परस्परभावात्मकत्वे तु परस्पराश्रयापत्तेरेकस्याप्यसिद्धेरुभयसिद्धिरिति भावः ।</div>
+  <div class="tr"><p>一方，「喜は苦の非存在とは別のものではない．同様に苦も喜の非存在と別のものではない」と考える人々に対して，「本質（ātman）」の語［を用いる］．楽などは互いの非存在ではなく，存在するもの（bhāva）である．ātman という語は存在を表すからである．喜が本質，すなわち存在であるものが「喜を本質とするもの」である．他のものも同様に解釈すべきである．そしてこれらが存在の形をしていることは経験によって確立している．互いの非存在を本質とするなら，相互依存になるので，一方も成立せず，［したがって］両方とも成立しない，という趣意である．</p></div>
+</div>
+<div class="mula" id="b98">
+  <span class="ref">TK ad k.12</span>
+  <div class="src deva" lang="sa">स्वरूपमेषामुक्त्वा प्रयोजनमाह प्रकाशप्रवृत्तिनियमार्थाः । अत्रापि यथासंख्यमेव । रजः प्रवर्तकत्वात्सर्वत्र लघु सत्त्वं प्रवर्तयेद्यदि तमसा गुरुणा नियम्येत । तमोनियतं तु क्वचिदेव प्रवर्तयतीति तमो नियमार्थम् ।</div>
+  <div class="tr"><p>それらの本性を述べて，目的を「照明・活動・抑止を目的とする」と言う．ここも順に［対応する］．ラジャスは動かすものなので，軽いサットヴァをいたるところで動かすであろう，もし重いタマスによって抑えられなければ．タマスに抑えられて，ある所でだけ動かす．だからタマスは抑止を目的とする．</p></div>
+</div>
+<div class="mula" id="b99">
+  <span class="ref">TK ad k.12</span>
+  <div class="src deva" lang="sa">प्रयोजनमुक्त्वा क्रियामाह अन्योन्याभिभवाश्रयजननमिथुनवृत्तयः । वृत्तिः क्रिया । सा च प्रत्येकमभिसंबध्यते । अन्योन्याभिभववृत्तयः । एषामन्यतमेनार्थवशादुद्भूतेनान्यतममभिभूयते । तथा हि सत्त्वं रजस्तमसी अभिभूय शान्तामात्मनो वृत्तिं लभते । एवं रजः सत्त्वतमसी अभिभूय घोराम् । एवं तमः सत्त्वरजसी अभिभूय मूढामिति ।</div>
+  <div class="tr"><p>目的を述べて，はたらきを「互いに圧倒し，依存し，生み出し，対をなしてはたらく」と言う．はたらき（vṛtti）とは作用である．それは［圧倒などの］それぞれに結びつけられる．［第一に］互いに圧倒するはたらき．これらのうちのある一つが，［プルシャの］目的に応じて現れると，他のものが圧倒される．すなわちサットヴァは，ラジャスとタマスを圧倒して，自らの穏やかなはたらきを得る．同様にラジャスは，サットヴァとタマスを圧倒して激しい［はたらきを］，同様にタマスは，サットヴァとラジャスを圧倒して愚鈍な［はたらきを得る］，と．</p></div><div class="exp"><span class="lbl">解説</span><p>穏やか（śānta）・激しい（ghora）・愚鈍（mūḍha）は，第38偈で粗大要素の三つの性質として再び現れる語。</p></div>
+</div>
+<div class="mula" id="b100">
+  <span class="ref">TK ad k.12</span>
+  <div class="src deva" lang="sa">अन्योन्याश्रयवृत्तयः । यद्यप्याधाराधेयभावो नाश्रयार्थस्तथापि यदपेक्षया यस्य क्रिया स तस्याश्रयः । तथा हि सत्त्वं प्रवृत्तिनियमावाश्रित्य रजस्तमसोः प्रकाशेनोपकरोति । रजः प्रकाशनियमावाश्रित्य प्रवृत्त्येतरयोः । तमः प्रकाशप्रवृत्ती आश्रित्य नियमेनेतरयोरिति ।</div>
+  <div class="tr"><p>［第二に］互いに依存するはたらき．依存（āśraya）の意味は，支えるものと支えられるものの関係ではないけれども，あるものの作用が何かに依るとき，それがそのものの依り所である．すなわちサットヴァは，活動と抑止に依って，照明によってラジャスとタマスを助ける．ラジャスは，照明と抑止に依って，活動によって他の二つを［助ける］．タマスは，照明と活動に依って，抑止によって他の二つを［助ける］，と．</p></div>
+</div>
+<div class="mula" id="b101">
+  <span class="ref">TK ad k.12</span>
+  <div class="src deva" lang="sa">अन्योन्यजननवृत्तयः । अन्यतमोऽन्यतमं जनयति । जननं च परिणामः । स च गुणानां सदृशरूपः । अत एव न हेतुमत्त्वं तत्त्वान्तरस्य हेतोरभावात् । नाप्यनित्यत्वं तत्त्वान्तरे लयाभावात् ।</div>
+  <div class="tr"><p>［第三に］互いに生み出すはたらき．ある一つが他の一つを生む．生むとは転変である．そしてそれは，グナにとっては同形の［転変］である．だからこそ，［グナは］原因をもつものではない．別の原理である原因がないからである．無常でもない．別の原理への帰入がないからである．</p></div><div class="exp"><span class="lbl">解説</span><p>グナが互いを「生む」と言っても，それは同じグナの姿のままの転変なので，第10偈で根本原質について言われた「原因をもたない」「常住」と矛盾しない，という説明。</p></div>
+</div>
+<div class="mula quote" id="b102">
+  <span class="ref">TK ad k.12（引用を含む）</span>
+  <div class="src deva" lang="sa">अन्योन्यमिथुनवृत्तयः । अन्योन्यसहचरा अविनिर्भागवर्तिन इति यावत् । चः समुच्चये । भवति चात्रागमः अन्योन्यमिथुनाः सर्वे सर्वे सर्वत्रगामिनः । रजसो मिथुनं सत्त्वं सत्त्वस्य मिथुनं रजः । तमसश्चापि मिथुने ते सत्त्वरजसी उभे । उभयोः सत्त्वरजसोर्मिथुनं तम उच्यते । नैषामादिः संप्रयोगो वियोगो वोपलभ्यते । इति ।</div>
+  <div class="tr"><p>［第四に］互いに対をなすはたらき．互いに伴い，分かちがたく存在する，という意味である．ca は列挙の意である．これについて伝承がある——「すべては互いに対をなし，すべてはいたるところに行きわたる．ラジャスの対はサットヴァ，サットヴァの対はラジャス．タマスの対もまたサットヴァとラジャスの両者．サットヴァとラジャスの両者の対はタマスと言われる．これらの最初の結合や分離は認められない」と．</p></div><div class="exp"><span class="lbl">解説</span><p>同じ詩句の一部は Gauḍapāda の注にも引かれている。</p></div>
+</div>
+<div class="mula" id="b103">
+  <span class="ref">TK ad k.12</span>
+  <div class="src deva" lang="sa">प्रकाशप्रवृत्तिनियमार्था इत्युक्तम् । तत्र के त इत्थंभूताः कुतश्चेति । अत आह ॥</div>
+  <div class="tr"><p>「照明・活動・抑止を目的とする」と言われた．では，そのようなものとはどれで，なぜなのか．それゆえ［次の偈を］言う．</p></div>
+</div>
+</section>
+<section id="s13" class="wrap">
+  <div class="sec-head"><span class="sec-no">13</span><h2>三グナの性質と灯火の譬え</h2><span class="sub"><span class="pg">k.13</span>軽さ・刺激・重さ／対立するものの協同／なぜグナは三つなのか</span></div>
+<p>第13偈は三グナの性質を述べ，互いに対立するグナが灯火のように協同すると言います。Vācaspati は Gauḍapāda と同じ女性の例を用いながら，そこから「グナはちょうど三つである」ことを論証します。</p>
+<div class="mula sutra" id="k13">
+  <span class="ref">SK k.13</span>
+  <div class="src deva" lang="sa">सत्त्वं लघु प्रकाशकमिष्टमुपष्टम्भकं चलं च रजः ।<br>गुरु वरणकमेव तमः प्रदीपवच्चार्थतो वृत्तिः ॥ १३ ॥<span class="kno">k.13</span></div>
+  <div class="tr"><p>サットヴァは軽く照らすものと認められている．ラジャスは刺激し動くもの，タマスはまさに重く覆うものである．そして［それらは］灯火のように，目的のためにはたらく．</p></div>
+</div>
+<div class="mula" id="b104">
+  <span class="ref">TK ad k.13</span>
+  <div class="src deva" lang="sa">सत्त्वमेव लघु प्रकाशकमिष्टं सांख्याचार्यैः । तत्र कार्यस्योद्गमने हेतुर्धर्मो लाघवं गौरवप्रतिद्वंद्वि । यतोऽग्नेरूर्ध्वं ज्वलनं भवति तदेव लाघवं कस्यचित्तिर्यग्गमने हेतुर्यथा वायोः । एवं करणानां वृत्तिपटुत्वे हेतुर्लाघवं गुरुत्वे हि मन्दानि स्युरिति सत्त्वस्य प्रकाशात्मत्वमुक्तम् ।</div>
+  <div class="tr"><p>サットヴァこそが軽く照らすものと，サーンキヤの師たちによって認められている．そのうち，［物の］上昇の原因である性質が軽さであり，重さと対立するものである．それによって火は上に燃え上がる．その同じ軽さが，あるものにとっては横に動く原因となる．風のように．同様に，器官のはたらきが鋭いことの原因が軽さである．重ければ鈍くなってしまうからである．こうして，サットヴァが照明を本質とすることが述べられた．</p></div>
+</div>
+<div class="mula" id="b105">
+  <span class="ref">TK ad k.13</span>
+  <div class="src deva" lang="sa">सत्त्वतमसी स्वयमक्रियतया स्वकार्ये प्रवृत्तिं प्रत्यवसीदन्ती रजसोपष्टभ्येते अवसादात्प्रच्याव्य स्वकार्य उत्साहं प्रयत्नं कार्येते । तदिदमुक्तमुपस्तम्भकं रज इति । कस्मादिति । अत उक्तं चलमिति । तदनेन रजः प्रवृत्त्यर्थं दर्शितम् ।</div>
+  <div class="tr"><p>サットヴァとタマスは，自らは作用をもたないので，自らの結果へと向かうことに沈み込んでいるが，ラジャスによって支えられ，沈滞から動かされて，自らの結果への意欲，すなわち努力をさせられる．これが「ラジャスは刺激するもの」と言われたことである．なぜか．それゆえ「動くもの」と言われた．これによって，ラジャスが活動を目的とすることが示された．</p></div>
+</div>
+<div class="mula" id="b106">
+  <span class="ref">TK ad k.13</span>
+  <div class="src deva" lang="sa">रजस्तु चलतया परितस्त्रैगुण्यं चालयद्गुरुणा वृण्वता तमसा तत्र तत्र प्रवृत्तिप्रतिबन्धेन क्वचिदेव प्रवर्तत इति ततस्ततो व्यावृत्त्या तमो नियामकमुक्तं गुरु वरणकमेव तम इति । एवकारः प्रत्येकं भिन्नक्रमः सम्बध्यते सत्त्वमेव रज एव तम एवेति ।</div>
+  <div class="tr"><p>ラジャスは動くものなので，三グナをいたるところで動かそうとするが，重く覆うタマスによって，そこかしこで活動が妨げられて，ある所でだけ活動する．このように，そこかしこから退けるので，タマスは抑えるものとして「タマスはまさに重く覆うもの」と言われた．「まさに（eva）」の語は，語順を離れてそれぞれに結びつく．サットヴァこそ，ラジャスこそ，タマスこそ，と．</p></div>
+</div>
+<div class="mula" id="b107">
+  <span class="ref">TK ad k.13</span>
+  <div class="src deva" lang="sa">ननु च परस्परविरोधशीला गुणाः सुन्दोपसुन्दवत्परस्परं ध्वंसन्त इत्येव युक्तं प्रागेवैषामेकक्रियाकर्तृतेति । अत आह प्रदीपवच्चार्थतो वृत्तिः । दृष्टमेव तद्यथा वर्तितैले अनलविरोधिनी अथ च मिलिते सहानलेन रूपप्रकाशलक्षणं कार्यं कुरुतः यथा च वातपित्तश्लेष्माणः परस्परं विरोधिनः शरीरधरणलक्षणकार्यकारिणः । एवं सत्त्वरजस्तमांसि मिथोविरुद्धान्यप्यनुवर्त्स्यन्ति च कार्यं करिष्यन्ति च । अर्थत इति पुरुषार्थत इति यथा वक्ष्यति पुरुषार्थ एव हेतुर्न केनचित्कार्यते करणमिति ।</div>
+  <div class="tr"><p>しかし，互いに対立する性質をもつグナは，スンダとウパスンダのように互いに滅ぼし合う，というのが道理であり，まして一つの作用の主体となることはない［のではないか］．それゆえ「そして灯火のように，目的のためにはたらく」と言う．これはまさに見られることである．たとえば灯心と油は火に対立するものであるのに，火と一緒になれば，色を照らすという結果をなす．また風・胆汁・粘液は互いに対立するのに，身体を保つという結果をなす．同様に，サットヴァ・ラジャス・タマスも，互いに対立するけれども，［互いに］従い，結果をなすであろう．「目的のため」とはプルシャの目的のため，ということである．［自在黒が］「プルシャの目的だけが原因であり，器官は何ものにも動かされない」（第31偈）と述べるであろうとおりである．</p></div><div class="exp"><span class="lbl">解説</span><p>スンダとウパスンダは『マハーバーラタ』の兄弟の阿修羅で，天女ティローッタマーを奪い合って殺し合った。灯火の譬えに体液の譬えを加えている。</p></div>
+</div>
+<div class="mula" id="b108">
+  <span class="ref">TK ad k.13</span>
+  <div class="src deva" lang="sa">अत्र च सुखदुःखमोहाः परस्परं विरोधिनः स्वानुरूपाणि सुखदुःखमोहात्मकान्येव निमित्तानि कल्पयन्ति । तेषां च परस्परमभिभाव्यभिभावकभावान्नानात्वम् । तद्यथा स्त्री रूपयौवनकुलशीलसम्पन्ना स्वामिनं सुखाकरोति । तत्कस्य हेतोः । स्वामिनं प्रति तस्याः सुखरूपसमुद्भवात् । सैव स्त्री सपत्नीर्दुःखाकरोति । तत्कस्य हेतोः । ताः प्रति तस्या दुःखरूपसमुद्भवात् । एवं पुरुषान्तरम्तामविन्दत्सैव मोहयति । तत्कस्य हेतोः । तत्प्रति तस्या मोहरूपसमुद्भवात् ।</div>
+  <div class="tr"><p>そしてここで，互いに対立する楽・苦・迷妄は，自らにふさわしい，楽・苦・迷妄を本質とする原因（nimitta）を想定させる．そしてそれらには，互いに圧倒するものと圧倒されるものという関係があるので，多様性がある．たとえば，容色・若さ・家柄・徳をそなえた女性は夫を楽しませる．それはなぜか．夫に対しては彼女の楽の姿が現れるからである．同じ女性が［夫の］他の妻たちを苦しめる．それはなぜか．彼女たちに対しては彼女の苦の姿が現れるからである．同様に，彼女を得られない別の男を，同じ彼女が迷わせる．それはなぜか．彼に対しては彼女の迷妄の姿が現れるからである．</p></div>
+</div>
+<div class="mula" id="b109">
+  <span class="ref">TK ad k.13</span>
+  <div class="src deva" lang="sa">अनया च स्त्रिया सर्वे भावा व्याख्याताः । तत्र यत्सुखहेतुस्तत्सुखात्मकं सत्त्वम् । यद्दुःखहेतुस्तद्दुःखात्मकं रजः । यन्मोहहेतुस्तन्मोहात्मकं तमः । सुखप्रकाशलाघवानां चैकस्मिन्युगपदुद्भूतावविरोधः । सहदर्शनात् । तस्मात्सुखदुःखमोहैरिव विरोधिभिरविरोधिभिः सुखप्रकाशलाघवैर्न निमित्तभेदा उन्नीयन्त एवं दुःखोपस्तम्भप्रवर्तकत्वैरेवं मोहगुरुत्वावरणैरिति सिद्धं त्रैगुण्यमिति ।</div>
+  <div class="tr"><p>この女性［の例］によって，すべての存在が説明された．そのうち，楽の原因であるもの，それは楽を本質とするサットヴァである．苦の原因であるもの，それは苦を本質とするラジャスである．迷妄の原因であるもの，それは迷妄を本質とするタマスである．そして，楽・照明・軽さは，一つのもののうちに同時に現れても矛盾しない．一緒に見られるからである．それゆえ，対立する楽・苦・迷妄から［別々の原因が推されるの］とは違って，対立しない楽・照明・軽さからは別々の原因は推されない．同様に苦・刺激・活動させることから，同様に迷妄・重さ・覆うことから［も別々の原因は推されない］．こうして，三グナであること［だけ］が確立した，と．</p></div><div class="exp"><span class="lbl">解説</span><p>なぜグナはちょうど三つなのか，という論証。互いに対立する性質（楽と苦と迷妄）は別々の原因を要するが，両立する性質（楽と照明と軽さ）は一つの原因で足りる。だから原因は三つで過不足がない。</p></div>
+</div>
+<div class="mula" id="b110">
+  <span class="ref">TK ad k.13</span>
+  <div class="src deva" lang="sa">स्यादेतत् । अनुभूयमानेषु पृथिव्यादिष्वनुभवसिद्धा भवन्त्वविवेकित्वादयः । ये पुनः सत्त्वादयो नानुभवपथमारोहन्ति तेषां कुतस्त्यमविवेकित्वं विषयत्वं सामान्यत्वमचेतनत्वं प्रसवधर्मित्वं चेति । अत आह ॥</div>
+  <div class="tr"><p>こういう［反論］があるかもしれない．経験される地などについては，区別されないことなどが経験によって確立しているとしよう．しかし，経験の道にのぼらないサットヴァなどについて，区別されないこと，対象であること，共通であること，精神をもたないこと，生み出す性質をもつことが，どこから［知られる］のか．それゆえ［次の偈を］言う．</p></div>
+</div>
+</section>
+<section id="s14" class="wrap">
+  <div class="sec-head"><span class="sec-no">14</span><h2>「区別されない」などの性質と未顕現のものの成立</h2><span class="sub"><span class="pg">k.14</span>三グナから成ることからの推理・結果は原因のグナを本質とする</span></div>
+<p>第14偈は，第11偈で挙げた性質が経験を超えたグナについても成り立つこと，そして未顕現のもの（根本原質）そのものが成立することを論証します。Vācaspati はここで，原子から世界を組み立てるヴァイシェーシカ学派への反論を予告します。</p>
+<div class="mula sutra" id="k14">
+  <span class="ref">SK k.14</span>
+  <div class="src deva" lang="sa">अविवेक्यादिः सिद्धस्त्रैगुण्यात्तद्विपर्ययाभावात् ।<br>कारणगुणात्मकत्वात्कार्यस्याव्यक्तमपि सिद्धम् ॥ १४ ॥<span class="kno">k.14</span></div>
+  <div class="tr"><p>区別されないことなどは，三グナから成ることから成立する．その反対のもの［には三グナ］がないからである．結果は原因のグナを本質とするので，未顕現のものもまた成立する．</p></div>
+</div>
+<div class="mula" id="b111">
+  <span class="ref">TK ad k.14</span>
+  <div class="src deva" lang="sa">अविवेकित्वमविवेकि । यथा द्व्येकयोर्द्विवचनैकवचन इत्यत्र द्वित्वैकत्वयोरिति । अन्यथा द्व्येकेष्विति स्यादिति ।</div>
+  <div class="tr"><p>「区別されないもの（aviveki）」とは，区別されないこと（avivekitva）である．「dvyekayor dvivacanaikavacane（二と一とには両数と単数［の語尾を用いる］）」において，［dvi・eka が］二であること・一であることの［意味である］ように．そうでなければ「dvyekeṣu」となったであろう．</p></div><div class="exp"><span class="lbl">解説</span><p>パーニニ文法 1.4.22 を例にした語法の説明。性質をもつものを表す語が，性質そのもの（～であること）を表す場合がある，とする。</p></div>
+</div>
+<div class="mula" id="b112">
+  <span class="ref">TK ad k.14</span>
+  <div class="src deva" lang="sa">कुतः पुनरविवेकित्वादेः सिद्धिरिति । अत आह त्रैगुण्यात् । यद्यत्सुखदुःखमोहात्मकं तत्तदविवेक्यादियोगि यथेदमनुभूयमानं व्यक्तमिति स्फुटत्वादन्वयो नोक्तः । व्यतिरेकमाह तद्विपर्ययाभावादविवेक्यादिविपर्यये पुरुषे त्रैगुण्याभावात् । अथवा व्यक्ताव्यक्ते पक्षीकृत्यान्वयाभावेनावीत एव हेतुस्त्रैगुण्यादिति वक्तव्यः ।</div>
+  <div class="tr"><p>では，区別されないことなどは何から成立するのか．それゆえ「三グナから成ることから」と言う．楽・苦・迷妄を本質とするものはすべて，区別されないことなどと結びつく．たとえば，経験されるこの顕現したもののように——というので，［これは］明白なので，肯定的随伴は述べられなかった．否定的随伴を「その反対のもの［には三グナ］がないから」と述べる．区別されないことなどの反対であるプルシャには，三グナから成ることがないからである．あるいは，顕現したものと未顕現のものを主題とすれば，肯定的随伴［の実例］がないので，「三グナから成ることから」という理由は否定的推理にほかならない，と言うべきである．</p></div>
+</div>
+<div class="mula" id="b113">
+  <span class="ref">TK ad k.14</span>
+  <div class="src deva" lang="sa">स्यादेतत् । अव्यक्तसिद्धौ सत्यां तस्याविवेक्यादयो धर्माः सिध्यन्ति । अव्यक्तमेव त्वद्यापि न सिध्यति । तत्कथमविवेक्यादेः सिद्धिरिति । अत आह कारणगुणात्मकत्वात्कार्यस्याव्यक्तमपि सिद्धम् । अयमभिसंधिः । कार्यं हि कारणगुणात्मकं दृष्टं यथा तन्त्वादिगुणात्मकं पटादि । तथा महदादिलक्षणेनापि कार्येण सुखदुःखमोहरूपेण स्वकारणगतसुखदुःखमोहात्मना भवितव्यम् । तथा च तत्कारणं सुखदुःखमोहात्मकं प्रधानमव्यक्तं सिद्धं भवति ।</div>
+  <div class="tr"><p>こういう［反論］があるかもしれない．未顕現のものが成立していれば，その区別されないことなどの性質が成立する．しかし未顕現のものそのものがまだ成立していない．それなのにどうして［その］区別されないことなどが成立するのか．それゆえ「結果は原因のグナを本質とするので，未顕現のものもまた成立する」と言う．その意図はこうである．結果は原因のグナを本質とすることが見られる．たとえば，布などは糸などのグナを本質とする．同様に，マハットなどを特徴とする，楽・苦・迷妄の形をした結果も，自らの原因にある楽・苦・迷妄を本質とするはずである．こうして，その原因である，楽・苦・迷妄を本質とするプラダーナ，すなわち未顕現のものが成立する．</p></div>
+</div>
+<div class="mula" id="b114">
+  <span class="ref">TK ad k.14</span>
+  <div class="src deva" lang="sa">स्यादेतत् । व्यक्ताद्व्यक्तमुत्पद्यत इति कणभक्षाक्षचरणतनयाः । परमाणवो हि व्यक्ताः । तैर्द्व्यणुकादिक्रमेण पृथिव्यादिलक्षणं कार्यं व्यक्तमारभ्यते पृथिव्यादिषु च कारणगुणप्रक्रमेण रूपाद्युत्पत्तिः । तस्माद्व्यक्ताद्व्यक्तस्य तद्गुणस्य चोत्पत्तेः कृतमव्यक्तेनादृष्टचरेणेति । अत आह ॥</div>
+  <div class="tr"><p>こういう［反論］があるかもしれない．「顕現したものから顕現したものが生じる」とカナブクシャとアクシャチャラナの徒は［言う］．原子は顕現したものだからである．それら（原子）によって，二原子体などの順序で，地などを特徴とする顕現した結果が造られ，また地などにおいては，原因のグナの順序によって色などが生じる．それゆえ，顕現したものから顕現したものとそのグナが生じるのだから，見たこともない未顕現のものなど無用である，と．それゆえ［次の偈を］言う．</p></div><div class="exp"><span class="lbl">解説</span><p>ヴァイシェーシカ学派の原子論からの反論。目に見えない根本原質を立てなくても，原子から世界を説明できるではないか，という。次の第15偈がこれに答える。</p></div>
+</div>
+</section>
+<section id="s15" class="wrap">
+  <div class="sec-head"><span class="sec-no">15</span><h2>未顕現の原因が存在する理由</h2><span class="sub"><span class="pg">k.15</span>分化と無分化・能力・限られていること・同質性</span></div>
+<p>第15偈は，個々のもの（マハットなど）の根本原因として未顕現のものが存在することを，五つの理由で論証します。Vācaspati は偈の順序を入れ替え，まず「原因と結果の分化と無分化」から説明し，「限られていること」によってマハットより先の原因が必要なことを示します。</p>
+<div class="mula sutra" id="k15">
+  <span class="ref">SK k.15</span>
+  <div class="src deva" lang="sa">भेदानां परिमाणात्समन्वयाच्छक्तितः प्रवृत्तेश्च ।<br>कारणकार्यविभागादविभागाद्वैश्वरूप्यस्य ॥ १५ ॥<span class="kno">k.15</span></div>
+  <div class="tr"><p>個々のものには限りがあるから，同質性があるから，能力によってはたらくから，原因と結果の分化から，多様な形のものの無分化から，［原因である未顕現のものが存在する（第16偈前半）］．</p></div>
+</div>
+<div class="mula" id="b115">
+  <span class="ref">TK ad k.15</span>
+  <div class="src deva" lang="sa">भेदानां विशेषाणां महदादीनां भूतान्तानां कारणं मूलकारणमस्त्यव्यक्तम् । कुतः । कारणकार्यविभागादविभागाद्वैश्वरूप्यस्य ।</div>
+  <div class="tr"><p>個々のもの（bheda），すなわち特殊なもの，マハットから元素に至るものの原因，すなわち根本原因である未顕現のものが存在する．なぜか．「原因と結果の分化から，多様な形のものの無分化から」．</p></div><div class="exp"><span class="lbl">解説</span><p>「原因である未顕現のものが存在する」は次の第16偈前半（kāraṇam asty avyaktam）の語で，第15偈の理由はすべてここにかかる。</p></div>
+</div>
+<div class="mula" id="b116">
+  <span class="ref">TK ad k.15</span>
+  <div class="src deva" lang="sa">कारणे सत्कार्यमिति स्थितम् । तथा च यथा कूर्मशरीरे सन्त्येवाङ्गानि निश्चरन्ति विभज्यन्त इदं कूर्मस्य शरीरमेतान्येतस्याङ्गानीत्येवं निविशमानानि तस्मिन्नव्यक्तीभवन्त्येवं मृत्पिण्डाद्धेमपिण्डाद्वा कार्याणि कुटकटकादीनि सन्त्येवाविर्भवन्ति विभज्यन्ते सन्त्येव पृथिव्यादीनि कारणात्तन्मात्रादाविर्भवन्ति विभज्यन्ते सन्त्येव तन्मात्राण्यहंकारात्कारणात्सन्नेवाहंकारः कारणान्महतः सन्नेव च महान्परमाव्यक्तादिति । सोऽयं कारणात्परमाव्यक्तात्साक्षात्पारंपर्येणान्वितस्य विश्वस्य कार्यस्य विभागः ।</div>
+  <div class="tr"><p>原因の中に結果が存在することは確定している．そうであれば，亀の体のうちにまさに存在している手足が出てきて「これが亀の体，これらがその手足」と分化し，入っていくときにはそのうちに未顕現となるように，土塊や金塊から，壺や腕輪などの結果が，まさに存在していながら現れて分化し，地などがまさに存在していながら原因である微細要素から現れて分化し，微細要素がまさに存在していながら原因であるアハンカーラから，アハンカーラがまさに存在していながら原因であるマハットから，マハットがまさに存在していながら最高の未顕現のものから［現れて分化する］．これが，最高の未顕現のものという原因から，直接・間接に連なる全世界という結果が分化することである．</p></div>
+</div>
+<div class="mula" id="b117">
+  <span class="ref">TK ad k.15</span>
+  <div class="src deva" lang="sa">प्रतिसर्गे मृत्पिण्डं हेमपिण्डं वा कुटकटकादयो निर्विशन्तोऽव्यक्तीभवन्ति तत्कारणरूपमेवानभिव्यक्तं कार्यमपेक्ष्याव्यक्तं भवति । एवं पृथिव्यादयस्तन्मात्राणि विशन्तः स्वापेक्षया तन्मात्राण्यव्यक्तयन्त्येवं तन्मात्राण्यहंकारं विशन्त्यहंकारमव्यक्तयन्त्येवमहंकारो महान्तमाविशन्महान्तमव्यक्तयति महान्स्वं कारणं विशन्प्रकृतिमव्यक्तयति । प्रकृतेस्तु न क्वचिन्निवेश इति सा सर्वकार्याणामव्यक्तमेव । सोऽयमविभागः प्रकृतौ वैश्वरूप्यस्य नानारूपस्य कार्यस्य । स्वार्थिकः ष्यञ् । तस्मात्कारणे कार्यस्य सत एव विभागाविभागाभ्यामव्यक्तं कारणमस्तीति ।</div>
+  <div class="tr"><p>帰滅（pratisarga）のときには，壺や腕輪などが土塊や金塊に入って未顕現となり，その原因の姿そのものが，顕現していない結果を基準として「未顕現」となる．同様に，地などは微細要素に入り，自らを基準として微細要素を未顕現にする．同様に微細要素はアハンカーラに入ってアハンカーラを未顕現にし，同様にアハンカーラはマハットに入ってマハットを未顕現にし，マハットは自らの原因に入って原質を未顕現にする．しかし原質はどこにも入らないので，それはすべての結果にとっての未顕現そのものである．これが，原質における，多様な形をした結果の無分化である．［vaiśvarūpya の］-ya（ṣyañ）は語の意味を変えない（svārthika）接辞である．それゆえ，原因のうちにまさに存在している結果の分化と無分化とによって，未顕現の原因が存在する，と．</p></div><div class="exp"><span class="lbl">解説</span><p>「未顕現」とは，結果を基準にして原因を見たときの呼び名である。微細要素も地から見れば「未顕現」だが，どこにも入らない原質だけが，あらゆる結果にとって絶対の「未顕現」である。</p></div>
+</div>
+<div class="mula" id="b118">
+  <span class="ref">TK ad k.15</span>
+  <div class="src deva" lang="sa">इतश्चाव्यक्तमस्तीत्याह शक्तितः प्रवृत्तेश्च । कारणशक्तितः कार्यं प्रवर्तत इति सिद्धम् । अशक्तात्कारणात्कार्यस्यानुत्पत्तेः । न हि सत्कार्यपक्षे कार्यस्याव्यक्तताया अन्यस्यां शक्तावस्ति प्रमाणम् । अयमेव हि सिकताभ्यस्तिलानां तैलोत्पादकानां भेदो यदेतेष्वेव तैलमस्त्यनागतावस्थं न सिकतास्विति ।</div>
+  <div class="tr"><p>さらに，未顕現のものが存在することを「能力によってはたらくから」と言う．結果は原因の能力によって生じる，ということは確定している．能力のない原因からは結果は生じないからである．因中有果論の立場では，結果が未顕現の状態にあること以外に，能力［というもの］について認識手段はない．胡麻が砂と違って油を生むものであるという違いは，まさに胡麻にだけ油が未来の状態で存在し，砂にはない，ということにほかならない．</p></div>
+</div>
+<div class="mula" id="b119">
+  <span class="ref">TK ad k.15</span>
+  <div class="src deva" lang="sa">स्यादेतत् । शक्तितः प्रवृत्तिः कारणकार्यविभागाविभागौ च महत एव परमाव्यक्तत्वं साधयिष्यत इति कृतं ततः परेणाव्यक्तेनेति । अत आह परिमाणात् । परिमितत्वादव्यापित्वादिति यावत् । विवादाध्यासिता भेदा अव्यक्तकारणवन्तः । परिमितत्वात् । घटादिवत् । घटादयो हि परिमिता अव्यक्तहेतुका दृष्टाः । उक्तमेतद्यथा कार्यस्याव्यक्तावस्था कारणमेवेति । यन्महतः कारणं तत्परमाव्यक्तम् । ततः परतराव्यक्तकल्पनायां प्रमाणाभावात् ।</div>
+  <div class="tr"><p>こういう［反論］があるかもしれない．能力によるはたらき，原因と結果の分化と無分化は，マハットこそが最高の未顕現のものであることを論証するであろう．それより先の未顕現のものなど無用である，と．それゆえ「限りがあるから」と言う．限られている，すなわち遍在しないから，という意味である．争点となっている個々のものは，未顕現の原因をもつ．限られているから．壺などのように．壺などは限られており，未顕現の原因をもつことが見られる．結果の未顕現の状態こそが原因である，ということはすでに述べた．マハットの原因であるもの，それが最高の未顕現のものである．それより先の未顕現のものを想定することには認識手段がないからである．</p></div><div class="exp"><span class="lbl">解説</span><p>マハット（ブッディ）も遍在しない「限られたもの」なので，さらにその原因が必要になる。一方，根本原質より先の原因を立てる根拠はないので，そこで止まる。</p></div>
+</div>
+<div class="mula" id="b120">
+  <span class="ref">TK ad k.15</span>
+  <div class="src deva" lang="sa">इतश्च विवादाध्यासिता भेदा अव्यक्तकारणवन्तः । समन्वयात् । भिन्नानां सरूपता समन्वयः । सुखदुःखमोहसमन्विता हि बुद्ध्यादयोऽध्यवसायादिलक्षणाः प्रतीयन्ते । यानि च यद्रूपसमनुगतानि तानि तत्स्वभावाव्यक्तकारणानि यथा मृद्धेमपिण्डसमनुगताः कुटमुकुटादयो मृद्धेमपिण्डाव्यक्तकारणा इति कारणमस्त्यव्यक्तं भेदानामिति सिद्धम् । अव्यक्तं साधयित्वास्य प्रवृत्तिप्रकारमाह ॥</div>
+  <div class="tr"><p>さらに，争点となっている個々のものは未顕現の原因をもつ．同質性から．異なるものが同じ形をもつことが同質性である．ブッディなどは，確定などを特徴としているが，楽・苦・迷妄をともなうものとして認識される．そして，ある形に貫かれているものは，その本性をもつ未顕現のものを原因とする．たとえば，土塊や金塊に貫かれた壺や冠などは，土塊や金塊を未顕現の原因とする．こうして，個々のものには未顕現の原因が存在する，ということが確立した．未顕現のものを論証したので，そのはたらきの仕方を述べる．</p></div><div class="exp"><span class="lbl">解説</span><p>最後の一文は第16偈への導入。この対訳はここまでを収める。</p></div>
+</div>
+</section>
+
+<footer class="wrap">
+  <p><strong>テキストについて</strong>　本文：Vācaspatimiśra, <i>Sāṃkhyatattvakaumudī</i>（第1–15偈への注）。本偈の読みは TK の注が前提とする形に従った（第1偈 tadapaghātake，第8偈 kāryatas tadupalabdheḥ / prakṛtisarūpaṃ virūpaṃ ca など）。デーヴァナーガリーはローマ字表記から機械的に転写した。</p>
+  <p>参照した英訳：Gaṅgānātha Jhā (tr.), <i>The Tattva-Kaumudī of Vāchaspati Miśra</i>, Bombay: Tookaram Tatya, 1896.</p>
+  <p>和訳と解説はこのページのためにサンスクリットから作成した。英訳の文章そのものは引用していない。和訳は試訳であり，正確な読みは校訂本で確かめられたい。</p>
+</footer>
+</main>
+</body>
+</html>
