@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>図解 タットヴァトラヤ</title>
+<meta name="description" content="サディヨージョーティス『三原理の確定』とバッタ・ラーマカンタの註の内容を、図と表で解説する。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+:root{
+  --bg:#f6f3ec; --card:#fffdf8; --ink:#23201b; --muted:#6c655a; --line:#ddd5c6; --band:#efe9dd;
+  --accent:#1f5f6b; --accent-soft:#dbe9ea; --gold:#9a6b12; --gold-soft:#f5e7c6;
+  --pure:#f3e6c4; --pure-ink:#6d4b07; --impure:#dfe8ea; --impure-ink:#1f4f59; --soul:#eadcef; --soul-ink:#5b3a6b;
+  --red:#a0412d; --red-soft:#f4dfd8; --green:#3d6b2f; --green-soft:#e1ecd9;
+  --f-jp:"Zen Kaku Gothic New",system-ui,sans-serif; --f-head:"Shippori Mincho B1",serif; --f-ia:"Gentium Book Plus",Georgia,serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#191714; --card:#22201c; --ink:#ece6da; --muted:#a69d8e; --line:#3d3830; --band:#2b2823;
+    --accent:#7fc0cb; --accent-soft:#203a3f; --gold:#e0b45c; --gold-soft:#3d321b;
+    --pure:#3d321b; --pure-ink:#f0d08a; --impure:#20363b; --impure-ink:#a9d6de; --soul:#35283b; --soul-ink:#dcc0ea;
+    --red:#e58f7b; --red-soft:#3f2620; --green:#a6cf93; --green-soft:#263321;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#191714; --card:#22201c; --ink:#ece6da; --muted:#a69d8e; --line:#3d3830; --band:#2b2823;
+  --accent:#7fc0cb; --accent-soft:#203a3f; --gold:#e0b45c; --gold-soft:#3d321b;
+  --pure:#3d321b; --pure-ink:#f0d08a; --impure:#20363b; --impure-ink:#a9d6de; --soul:#35283b; --soul-ink:#dcc0ea;
+  --red:#e58f7b; --red-soft:#3f2620; --green:#a6cf93; --green-soft:#263321;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-jp);font-size:16.5px;line-height:1.9;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+i,.ia{font-family:var(--f-ia)}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+nav.toc{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.toc ol{list-style:none;margin:0 auto;padding:8px 16px;display:flex;gap:6px;overflow-x:auto;max-width:1100px;scrollbar-width:thin}
+nav.toc a{display:block;white-space:nowrap;font-size:.8rem;padding:3px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);text-decoration:none;color:var(--ink)}
+nav.toc a b{color:var(--accent);margin-right:4px}
+nav.toc a.out{background:var(--accent);color:var(--card);border-color:var(--accent)}
+header.hero{padding:40px 16px 18px}
+.eyebrow{font-size:.78rem;letter-spacing:.16em;color:var(--gold);font-weight:700}
+h1{font-family:var(--f-head);font-size:clamp(1.9rem,6vw,2.8rem);line-height:1.25;margin:.25em 0 .2em}
+h1 small{display:block;font-family:var(--f-ia);font-weight:400;font-size:.5em;color:var(--muted);margin-top:.3em}
+.lead{font-size:1.02rem}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.btns a{font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--accent);text-decoration:none}
+.btns a.pri{background:var(--accent);color:var(--card)}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:18px 0 6px}
+.summary div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.92rem;line-height:1.7}
+.summary b{display:block;font-family:var(--f-head);font-size:1.05rem;color:var(--accent);margin-bottom:2px}
+section{padding:26px 0 8px;border-top:1px solid var(--line);margin-top:22px}
+h2{font-family:var(--f-head);font-size:1.55rem;line-height:1.35;margin:0 0 .5em;display:flex;gap:.5em;align-items:baseline}
+h2 .no{color:var(--accent);font-size:1.2em}
+h3{font-family:var(--f-head);font-size:1.15rem;margin:1.4em 0 .4em}
+.kk{font-family:var(--f-ia);font-style:italic;color:var(--muted);font-size:.85rem;font-weight:400}
+.read{font-size:.82rem;margin:.2em 0 .8em}
+.read a{text-decoration:none;border-bottom:1px dotted var(--accent)}
+figure{margin:16px 0 20px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 12px 10px}
+figure .sc{overflow-x:auto;-webkit-overflow-scrolling:touch}
+figure svg{display:block;width:100%;height:auto;margin:0 auto}
+figure svg.wide{min-width:560px}
+figcaption{font-size:.82rem;color:var(--muted);margin-top:8px;line-height:1.6}
+figcaption b{color:var(--ink)}
+svg text{font-family:var(--f-jp);fill:var(--ink)}
+svg .ia{font-family:var(--f-ia);font-style:italic}
+svg .mut{fill:var(--muted)}
+svg .acc{fill:var(--accent)}
+svg .gold{fill:var(--gold)}
+svg .ln{stroke:var(--muted);stroke-width:1.4;fill:none}
+svg .lnA{stroke:var(--accent);stroke-width:1.6;fill:none}
+svg .bx{fill:var(--card);stroke:var(--line);stroke-width:1.2}
+svg .bxP{fill:var(--pure);stroke:var(--gold);stroke-width:1}
+svg .bxI{fill:var(--impure);stroke:var(--accent);stroke-width:1}
+svg .bxS{fill:var(--soul);stroke:var(--soul-ink);stroke-width:1;stroke-dasharray:5 3}
+svg .tP{fill:var(--pure-ink)} svg .tI{fill:var(--impure-ink)} svg .tS{fill:var(--soul-ink)}
+.tbl{overflow-x:auto;margin:12px 0 18px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.9rem;line-height:1.6;background:var(--card)}
+th,td{border:1px solid var(--line);padding:6px 9px;vertical-align:top;text-align:left}
+th{background:var(--band);font-weight:700;white-space:nowrap}
+td.c,th.c{text-align:center}
+td.yes{color:var(--green);text-align:center;font-weight:700}
+td.no{color:var(--red);text-align:center}
+.tag{display:inline-block;font-size:.72rem;padding:0 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-left:4px;white-space:nowrap;font-weight:700;vertical-align:1px}
+.tag.g{background:var(--gold-soft);color:var(--gold)}
+.tag.r{background:var(--red-soft);color:var(--red)}
+.note{background:var(--band);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:10px 14px;margin:14px 0;font-size:.93rem}
+.note b:first-child{color:var(--gold)}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin:12px 0}
+.flow>div{flex:1 1 120px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.86rem;line-height:1.55;position:relative}
+.flow>div b{display:block;color:var(--accent);font-size:.95rem}
+.flow>span{align-self:center;color:var(--muted);font-weight:700}
+@media (max-width:560px){.flow{flex-direction:column}.flow>span{transform:rotate(90deg);align-self:center;line-height:1}}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:12px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.9rem;line-height:1.7}
+.card h4{margin:0 0 4px;font-size:1rem;color:var(--accent)}
+.card.op h4{color:var(--red)}
+.pyr{display:flex;flex-direction:column;align-items:center;gap:5px;margin:14px 0}
+.pyr>div{text-align:center;border-radius:8px;padding:6px 10px;font-size:.88rem;line-height:1.5;border:1px solid var(--line)}
+.pyr .l0{width:34%;background:var(--gold);color:var(--card);font-weight:700;border-color:var(--gold)}
+.pyr .l1{width:52%;background:var(--pure)}
+.pyr .l2{width:68%;background:var(--pure)}
+.pyr .l3{width:84%;background:var(--impure)}
+.pyr .l4{width:100%;background:var(--band)}
+.pyr small{display:block;color:var(--muted);font-size:.78rem}
+@media (max-width:560px){.pyr>div{width:100%!important}}
+dl.gl{display:grid;grid-template-columns:minmax(8.5em,auto) 1fr;gap:4px 14px;font-size:.9rem;line-height:1.65}
+dl.gl dt{font-weight:700}
+dl.gl dt i{display:block;font-weight:400;color:var(--muted);font-size:.85em}
+dl.gl dd{margin:0;border-bottom:1px dashed var(--line);padding-bottom:4px}
+@media (max-width:560px){dl.gl{grid-template-columns:1fr}dl.gl dd{padding-left:1em}}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:18px 16px 40px;font-size:.82rem;color:var(--muted);line-height:1.7}
+</style>
+</head>
+<body>
+<nav class="toc" aria-label="目次">
+  <ol>
+    <li><a href="#about"><b>1</b>どんな本か</a></li>
+    <li><a href="#plan"><b>2</b>全体の構成</a></li>
+    <li><a href="#three"><b>3</b>三原理の比較</a></li>
+    <li><a href="#siva"><b>4</b>シヴァの三つの状態</a></li>
+    <li><a href="#souls"><b>5</b>個我と三つの束縛</a></li>
+    <li><a href="#mala"><b>6</b>一つの垢と多数の能力</a></li>
+    <li><a href="#ripen"><b>7</b>垢の熟成と解脱</a></li>
+    <li><a href="#debate"><b>8</b>自立的シャクティ降下説との論争</a></li>
+    <li><a href="#gloss"><b>9</b>用語集</a></li>
+    <li><a href="tattvatraya-taiyaku.html" class="out">対訳へ</a></li>
+  </ol>
+</nav>
+
+<header class="hero wrap">
+  <div class="eyebrow">シャイヴァ・シッダーンタを図で読む</div>
+  <h1>図解 タットヴァトラヤ<small>Sadyojyotis, <i>Tattvatrayanirṇaya</i> with Bhaṭṭa Rāmakaṇṭha's <i>Vivṛti</i></small></h1>
+  <p class="lead">サディヨージョーティスの『三原理の確定』（<i>Tattvatrayanirṇaya</i>）は、シヴァ・個我・マーヤーという三つの原理を比べ、互いの共通性と違いを確定する32偈の小論です。カシミールのバッタ・ラーマカンタが註を付けました。シヴァと個我を分けるものとして<b>垢</b>（<i>mala</i>）が持ち出され、後半の大部分は、全個我に一つしかない垢がなぜ個我ごとに時を違えて解脱をもたらすのか、という問題にあてられます。</p>
+  <div class="summary">
+    <div><b>何を論じるか</b>シヴァ・個我・マーヤーの三原理。どれも常住・遍在で、大帰滅のあとにも残る。その共通性と違い</div>
+    <div><b>中心の問題</b>垢は全個我に一つ。それなら全員が同時に縛られ、同時に解脱するはずではないか</div>
+    <div><b>答え</b>垢は一つだが能力は個我ごとに別で、それぞれ別の時に「熟す」。主宰神はその熟成を見てディークシャーを施す</div>
+  </div>
+  <div class="btns">
+    <a class="pri" href="tattvatraya-taiyaku.html">原文と和訳の対訳を読む</a>
+    <a href="tattvatraya-taiyaku.html#kada">科段（詳細な目次）</a>
+    <a href="paramoksanirasa-guide.html">図解 パラモークシャニラーサ</a>
+    <a href="tattvasangraha-guide.html">図解 タットヴァ・サングラハ</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ===================================================== 1 -->
+<section id="about">
+<h2><span class="no">1</span>どんな本か</h2>
+<div class="tbl"><table>
+<tr><th>本偈</th><td>サディヨージョーティス（別名ケータパーラ）『三原理の確定』。全32偈、アーリヤー調。結偈で著者は自らを『スヴァーヤンブヴァ』の註作者と名のる</td></tr>
+<tr><th>註</th><td>バッタ・ラーマカンタ（ナーラーヤナカンタの子）の『解明』（<i>Vivṛti</i>）。ダールヴァービサーラ（ジェーラム川とチェナーブ川の間の丘陵地帯）で書かれた</td></tr>
+<tr><th>底本</th><td>Goodall, Kataoka, Acharya, Yokochi 2008（『南アジア古典学』3, 311–384）。註は写本 L（ラクナウ、シャーラダー文字）一本だけによる初版。本偈はアゴーラシヴァ註とともに既刊</td></tr>
+<tr><th>和訳</th><td>片岡 2008b（『南アジア古典学』3, 275–310）</td></tr>
+</table></div>
+
+<figure><div class="sc"><svg class="wide" viewBox="0 0 640 170" role="img" aria-label="年表：サディヨージョーティス675–725年頃、ラーマカンタ950–1000年頃、アゴーラシヴァ1157年頃">
+  <line x1="40" y1="110" x2="610" y2="110" class="ln"/>
+  <g class="mut" font-size="12">
+    <text x="40" y="130" text-anchor="middle">600</text><text x="173" y="130" text-anchor="middle">800</text>
+    <text x="307" y="130" text-anchor="middle">1000</text><text x="440" y="130" text-anchor="middle">1200</text>
+  </g>
+  <g class="ln"><line x1="40" y1="105" x2="40" y2="115"/><line x1="173" y1="105" x2="173" y2="115"/><line x1="307" y1="105" x2="307" y2="115"/><line x1="440" y1="105" x2="440" y2="115"/></g>
+  <rect x="90" y="90" width="34" height="18" rx="4" fill="var(--gold)"/>
+  <text x="107" y="50" text-anchor="middle" font-size="13" font-weight="700" class="gold">サディヨージョーティス</text>
+  <text x="107" y="70" text-anchor="middle" font-size="12" class="mut">c. 675–725　本偈32偈</text>
+  <rect x="273" y="90" width="34" height="18" rx="4" fill="var(--accent)"/>
+  <text x="290" y="50" text-anchor="middle" font-size="13" font-weight="700" class="acc">ラーマカンタ</text>
+  <text x="290" y="70" text-anchor="middle" font-size="12" class="mut">カシミール　c. 950–1000　註</text>
+  <rect x="408" y="90" width="8" height="18" rx="2" fill="var(--muted)"/>
+  <text x="470" y="50" text-anchor="middle" font-size="13" font-weight="700" class="mut">アゴーラシヴァ</text>
+  <text x="470" y="70" text-anchor="middle" font-size="12" class="mut">南インド　1157年頃　別の註</text>
+  <text x="40" y="158" font-size="12" class="mut">本偈の読みはラーマカンタとアゴーラシヴァで所々異なり、校訂者は偈によって後者が原形に近いと見る。</text>
+</svg></div>
+<figcaption><b>年代</b>　サディヨージョーティスの年代は Sanderson 2006 による。本偈にはラーマカンタとアゴーラシヴァの二つの註があり、対訳の各偈の「異読」欄に両系統の読みの違いを示した。</figcaption></figure>
+
+<div class="note"><b>どんな位置にある本か</b>　ラーマカンタの導入によれば、36原理の確定は『タットヴァ・サングラハ』などですでに済んでいる。本書は、その中で特に重要な「享受者（個我）・享受対象（マーヤー）・享受付与者（シヴァ）」の三つだけを取り出して比べる別の一書である。アゴーラシヴァは、『タットヴァ・サングラハ』が『ラウラヴァ』の教義を、本書が『スヴァーヤンブヴァ』の教義を明らかにすると述べる。</div>
+<p class="read">→ 対訳で読む：<a href="tattvatraya-taiyaku.html#s1-1">1.1 帰敬偈</a>／<a href="tattvatraya-taiyaku.html#s1-2">1.2 関係・内容・目的</a>／<a href="tattvatraya-taiyaku.html#v32">第32偈（結偈）</a></p>
+</section>
+
+<!-- ===================================================== 2 -->
+<section id="plan">
+<h2><span class="no">2</span>全体の構成</h2>
+<div class="flow">
+  <div><b>§1 序</b>kk.1–4　帰敬、著作の目的、三原理の共通性と相違</div><span>→</span>
+  <div><b>§2 シヴァ</b>kk.5–6　最高主宰神と解脱した主宰神、シヴァの三状態</div><span>→</span>
+  <div><b>§3 個我</b>kk.7–9　垢による閉じ込め、ディークシャーによる解放</div><span>→</span>
+  <div><b>§4 垢</b>kk.10–31　垢の存在、単一性と能力の多数性、熟成、論争</div><span>→</span>
+  <div><b>§5 結</b>k.32</div>
+</div>
+
+<figure><div class="sc"><svg class="wide" viewBox="0 0 640 230" role="img" aria-label="各節の偈の数：序4、シヴァ2、個我3、垢22、結1">
+  <text x="200" y="22" text-anchor="end" class="mut" font-size="11">節</text>
+  <text x="210" y="22" class="mut" font-size="11">偈の数（1偈＝17px）</text>
+  <g font-size="12.5">
+    <text x="200" y="48" text-anchor="end">§1 序</text><rect x="210" y="37" width="68" height="15" rx="2" fill="var(--gold)"/><text x="284" y="49" class="mut" font-size="11">4</text>
+    <text x="200" y="72" text-anchor="end">§2 シヴァ</text><rect x="210" y="61" width="34" height="15" rx="2" fill="var(--gold)"/><text x="250" y="73" class="mut" font-size="11">2</text>
+    <text x="200" y="96" text-anchor="end">§3 個我</text><rect x="210" y="85" width="51" height="15" rx="2" fill="var(--gold)"/><text x="267" y="97" class="mut" font-size="11">3</text>
+    <text x="200" y="120" text-anchor="end">§4.1 解脱の多様性</text><rect x="210" y="109" width="119" height="15" rx="2" fill="var(--accent)"/><text x="335" y="121" class="mut" font-size="11">7（kk.10–16）</text>
+    <text x="200" y="144" text-anchor="end">§4.2 垢の変容</text><rect x="210" y="133" width="85" height="15" rx="2" fill="var(--accent)"/><text x="301" y="145" class="mut" font-size="11">5（kk.17–21）</text>
+    <text x="200" y="168" text-anchor="end">§4.3 主宰神の自立性</text><rect x="210" y="157" width="144" height="15" rx="2" fill="var(--red)" opacity=".8"/><text x="360" y="169" class="mut" font-size="11">8.5（kk.22–30ab）</text>
+    <text x="200" y="192" text-anchor="end">§4.4 まとめ・§5 結</text><rect x="210" y="181" width="42" height="15" rx="2" fill="var(--gold)"/><text x="258" y="193" class="mut" font-size="11">2.5</text>
+  </g>
+  <text x="20" y="222" font-size="11.5" class="mut">32偈のうち22偈が垢の議論。とくに§4.3は自立的シャクティ降下説との論争にあてられる。</text>
+</svg></div>
+<figcaption><b>分量</b>　偈の数は和訳の科文による。半偈で区切れる箇所（4.3 と 4.4 の境の第30偈）は半分ずつ数えた。</figcaption></figure>
+<p class="read">→ 対訳で読む：<a href="tattvatraya-taiyaku.html#kada">科段</a>／<a href="tattvatraya-taiyaku.html#map">全体の地図</a></p>
+</section>
+
+<!-- ===================================================== 3 -->
+<section id="three">
+<h2><span class="no">3</span>三原理の比較 <span class="kk">kk.3–4</span></h2>
+<p>第3偈は三原理に共通する三つの性質を、第4偈はシヴァ・個我とマーヤーを分ける三つの性質を挙げます。</p>
+<div class="tbl"><table>
+<tr><th>性質</th><th class="c">シヴァ<br><small>śambhu</small></th><th class="c">個我<br><small>puruṣa</small></th><th class="c">マーヤー<br><small>māyā</small></th><th>説明</th></tr>
+<tr><td>常住</td><td class="yes">○</td><td class="yes">○</td><td class="yes">○</td><td>大帰滅でもこの三つだけは「目覚めて」いる（k.3）</td></tr>
+<tr><td>遍在</td><td class="yes">○</td><td class="yes">○</td><td class="yes">○</td><td>マーヤーも自らの結果を覆い尽くすので遍在する</td></tr>
+<tr><td>行為主体としての能力</td><td class="yes">○</td><td class="yes">○</td><td class="yes">△</td><td>マーヤーは非精神的なので、原因であることを「行為主体性」と呼ぶ</td></tr>
+<tr><td>数</td><td class="c">無限</td><td class="c">無限</td><td class="c">一つ</td><td>シヴァが無数なのは解脱したシヴァたちを含むから（k.4）</td></tr>
+<tr><td>変容して結果を生む</td><td class="no">×</td><td class="no">×</td><td class="yes">○</td><td>変容するものは粘土のように無情物である</td></tr>
+<tr><td>精神性（cit）</td><td class="yes">○</td><td class="yes">○</td><td class="no">×</td><td>シヴァと個我は精神性そのものを本質とする</td></tr>
+</table></div>
+<figure><div class="sc"><svg class="wide" viewBox="0 0 640 220" role="img" aria-label="三原理の図。シヴァと個我は精神的、マーヤーは非精神的。三つとも常住・遍在で、大帰滅を越えて残る">
+  <rect x="10" y="10" width="620" height="200" rx="14" class="bx"/>
+  <text x="26" y="34" font-size="12" class="mut">常住・遍在・行為主体としての能力（k.3）……大帰滅でも残る</text>
+  <rect x="30" y="50" width="380" height="140" rx="12" fill="var(--accent-soft)" stroke="var(--accent)"/>
+  <text x="46" y="72" font-size="12" class="acc" font-weight="700">精神性あり・数は無限・変容しない（k.4ab）</text>
+  <rect x="50" y="88" width="160" height="84" rx="10" class="bxP"/>
+  <text x="130" y="122" text-anchor="middle" font-size="16" font-weight="700" class="tP">シヴァ</text>
+  <text x="130" y="144" text-anchor="middle" font-size="11" class="tP">最高主宰神＋解脱したシヴァたち</text>
+  <text x="130" y="160" text-anchor="middle" font-size="11" class="tP">サダーシヴァ・イーシュヴァラ</text>
+  <rect x="230" y="88" width="160" height="84" rx="10" class="bxS"/>
+  <text x="310" y="122" text-anchor="middle" font-size="16" font-weight="700" class="tS">個我</text>
+  <text x="310" y="144" text-anchor="middle" font-size="11" class="tS">垢に覆われた無数の魂</text>
+  <rect x="430" y="50" width="180" height="140" rx="12" class="bxI"/>
+  <text x="520" y="72" text-anchor="middle" font-size="12" class="tI" font-weight="700">精神性なし・一つ・変容する</text><text x="520" y="88" text-anchor="middle" font-size="11" class="tI">（k.4cd）</text>
+  <text x="520" y="122" text-anchor="middle" font-size="16" font-weight="700" class="tI">マーヤー</text>
+  <text x="520" y="144" text-anchor="middle" font-size="11" class="tI">不浄界の素材因</text>
+  <text x="520" y="160" text-anchor="middle" font-size="11" class="tI">上位マーヤー＝純粋知は清浄界の素材</text>
+</svg></div>
+<figcaption><b>三原理</b>　「シヴァ」の項には、最高シヴァのほか、解脱したシヴァたちとサダーシヴァ・イーシュヴァラの二原理も含まれる。マーヤーの単一性は、多数であることを示す根拠がなく、全派生物に「魅惑すること」が一貫して伴っていることから論証される。</figcaption></figure>
+<div class="note"><b>大帰滅で何が残るか</b>　劫末の火のルドラがマーヤー原理までを焼き尽くしても三原理は残る。ブリハスパティパーダは、大帰滅でもヴィディイェーシュヴァラたちの位が残り順に繰り上がると説いたが、ラーマカンタはこれを退ける。英訳注は、実際には垢とカルマも大帰滅を越えて残るのに、ここでは触れられていないと指摘する（英訳注32）。</div>
+<p class="read">→ 対訳で読む：<a href="tattvatraya-taiyaku.html#v3">第3偈</a>／<a href="tattvatraya-taiyaku.html#v4ab">第4偈前半</a>／<a href="tattvatraya-taiyaku.html#v4cd">第4偈後半</a></p>
+</section>
+
+<!-- ===================================================== 4 -->
+<section id="siva">
+<h2><span class="no">4</span>シヴァの三つの状態 <span class="kk">kk.5–6</span></h2>
+<div class="cols">
+  <div class="card"><h4>最高主宰神</h4>全知・全能が無始に成立している。束縛を一度も受けたことがない。五つの仕業（創造・存続・帰滅・閉じ込め・恩寵）を行う。</div>
+  <div class="card"><h4>解脱した主宰神たち</h4>もとは束縛された個我。最高シヴァの恩寵によって束縛が止み、シヴァ性が開顕した。属性は等しいが「始まりをもつ」。宇宙の仕業は行わない。</div>
+</div>
+<p>第6偈によれば、一者であるシヴァには行為との関わり方に応じて三つの状態があり、それが三つの原理として区別されます（和訳注）。</p>
+<div class="pyr">
+  <div class="l0">シヴァ<small style="color:inherit">カラーを伴わない（niṣkala）・可能力をもつ（śakta）</small></div>
+  <div class="l1">サダーシヴァ<small>伴いかつ伴わない（sakalaniṣkala）・取り掛かった（udyukta）</small></div>
+  <div class="l2">イーシュヴァラ<small>カラーを伴う（sakala）・行為を開始した（pravṛtta）</small></div>
+</div>
+<div class="note"><b>誰から見た区別か</b>　最高主宰神の側から見れば、三つは一者の状態の違いにすぎない。しかし聖別によってそれぞれの位に到達する個我にとっては、行為能力の粗大・微細・最上の違いに応じた実際の区別がある。なおアゴーラシヴァは第6偈を別の読み（<i>kṛtavarga</i>）で解し、校訂者たちはこの偈ではそちらが原形に近いと見る（英訳注40・序論）。</div>
+<p class="read">→ 対訳で読む：<a href="tattvatraya-taiyaku.html#v5">第5偈</a>／<a href="tattvatraya-taiyaku.html#v6">第6偈</a>／<a href="tattvatraya-taiyaku.html#s2">§2 シヴァ</a></p>
+</section>
+
+<!-- ===================================================== 5 -->
+<section id="souls">
+<h2><span class="no">5</span>個我と三つの束縛 <span class="kk">kk.1, 3, 7–9</span></h2>
+<p>個我を縛るものは三種あり、残っている束縛の数によって個我は三つに分かれます（和訳注）。</p>
+<div class="tbl"><table>
+<tr><th>個我の種類</th><th class="c">垢<br><small>āṇava</small></th><th class="c">業<br><small>kārma</small></th><th class="c">マーヤー由来<br><small>māyīya</small></th><th>どんな状態か</th></tr>
+<tr><td>解脱者 <i>mukta</i></td><td class="c">—</td><td class="c">—</td><td class="c">—</td><td>シヴァと等しくなった者（解脱したシヴァ）</td></tr>
+<tr><td>智慧独存者 <i>vijñānākala</i></td><td class="no">●</td><td class="c">—</td><td class="c">—</td><td>知などによって業が尽きたが、垢が残る</td></tr>
+<tr><td>帰滅独存者 <i>pralayākala</i></td><td class="no">●</td><td class="no">●</td><td class="c">—</td><td>大帰滅でマーヤー由来の身体を失っている</td></tr>
+<tr><td>カラーを伴う者 <i>sakala</i></td><td class="no">●</td><td class="no">●</td><td class="no">●</td><td>私たち。身体・器官をもって世界に生きる</td></tr>
+</table></div>
+<div class="flow">
+  <div><b>閉じ込める</b>ヴァーマー（シヴァの力）が垢を統べて</div><span>→</span>
+  <div><b>縛る</b>マーヤー由来の束縛（身体・器官・世界）</div><span>→</span>
+  <div><b>浄める</b>ディークシャー（入門儀礼）</div><span>→</span>
+  <div><b>目覚めさせる</b>知識など</div>
+</div>
+<p>第9偈の四つの動詞に、ラーマカンタはそれぞれの働き手を配します。個我は無始にシヴァの支配下にあり、垢に閉じ込められているので、自分の力では自らを無垢にできません（k.8）。</p>
+<div class="note"><b>垢は「実体」</b>　垢は心の上の無知ではなく実体（<i>dravya</i>）である。だから正しい知によっては除かれず、白内障の膜が眼科医の施術でしか除けないように、主宰神の働きであるディークシャーによってのみ除かれる（『スヴァーヤンブヴァ』2:24cd「解脱させるのはディークシャーだけ」）。</div>
+<p class="read">→ 対訳で読む：<a href="tattvatraya-taiyaku.html#v7">第7偈</a>／<a href="tattvatraya-taiyaku.html#v8cd">第8偈後半</a>／<a href="tattvatraya-taiyaku.html#v9">第9偈</a></p>
+</section>
+
+<!-- ===================================================== 6 -->
+<section id="mala">
+<h2><span class="no">6</span>一つの垢と多数の能力 <span class="kk">kk.7, 10–11</span></h2>
+<p>垢が存在するのは、個我の知と行為の力が<b>常住</b>だからです（k.10）。力が常にあるのに輪廻の中で全知でないのなら、それを覆うものがあるはずです。ニヤーヤのように知は身体があるときだけ生じると考えれば、垢は要りません。サディヨージョーティスは、精神の力は主宰神の力と同じく常住であり、身体がないときに見えないのは開顕するものがないからだ、と答えます。</p>
+<figure><div class="sc"><svg class="wide" viewBox="0 0 640 250" role="img" aria-label="垢は一つだが、その能力は個我ごとに別で、それぞれ別の時に熟成する">
+  <ellipse cx="320" cy="48" rx="120" ry="30" fill="var(--red-soft)" stroke="var(--red)"/>
+  <text x="320" y="44" text-anchor="middle" font-size="16" font-weight="700" fill="var(--red)">垢（mala）</text>
+  <text x="320" y="63" text-anchor="middle" font-size="11" class="mut">無始・実体・全個我に一つ</text>
+  <g class="ln">
+    <line x1="230" y1="70" x2="90" y2="130"/><line x1="270" y1="76" x2="230" y2="130"/><line x1="370" y1="76" x2="410" y2="130"/><line x1="410" y1="70" x2="550" y2="130"/>
+  </g>
+  <text x="320" y="110" text-anchor="middle" font-size="11.5" class="mut">能力（śakti）は個我ごとに別（k.11cd）</text>
+  <g font-size="11.5">
+    <rect x="30" y="130" width="120" height="44" rx="8" fill="var(--red-soft)" stroke="var(--red)" opacity=".95"/><text x="90" y="150" text-anchor="middle">能力 A</text><text x="90" y="166" text-anchor="middle" class="mut" font-size="10.5">未熟</text>
+    <rect x="170" y="130" width="120" height="44" rx="8" fill="var(--red-soft)" stroke="var(--red)" opacity=".7"/><text x="230" y="150" text-anchor="middle">能力 B</text><text x="230" y="166" text-anchor="middle" class="mut" font-size="10.5">熟しつつある</text>
+    <rect x="350" y="130" width="120" height="44" rx="8" fill="var(--gold-soft)" stroke="var(--gold)"/><text x="410" y="150" text-anchor="middle">能力 C</text><text x="410" y="166" text-anchor="middle" class="gold" font-size="10.5">熟した→停止へ</text>
+    <rect x="490" y="130" width="120" height="44" rx="8" class="bx" stroke-dasharray="4 3"/><text x="550" y="150" text-anchor="middle" class="mut">（停止）</text><text x="550" y="166" text-anchor="middle" class="mut" font-size="10.5">解脱した</text>
+  </g>
+  <g font-size="12" font-weight="700">
+    <circle cx="90" cy="206" r="16" class="bxS"/><text x="90" y="211" text-anchor="middle" class="tS">個我</text>
+    <circle cx="230" cy="206" r="16" class="bxS"/><text x="230" y="211" text-anchor="middle" class="tS">個我</text>
+    <circle cx="410" cy="206" r="16" class="bxS"/><text x="410" y="211" text-anchor="middle" class="tS">個我</text>
+    <circle cx="550" cy="206" r="22" class="bxP"/><text x="550" y="210" text-anchor="middle" class="tP" font-size="11">シヴァ</text>
+  </g>
+  <text x="20" y="244" font-size="11.5" class="mut">一つの垢が全員を縛るが、その覆う力は個我ごとに別々で、熟す時・度合い・仕方も違う（k.12）。</text>
+</svg></div>
+<figcaption><b>単一性と多数性</b>　垢がもし多数なら、「非精神的で多数のものは結果である」というサーンキヤ流の推論により始まりをもつことになり、無始の束縛を説明できない（英訳注52）。逆に能力まで一つなら、全員が同時に縛られ同時に解脱してしまう。本書の答えはこの両方を避ける。</figcaption></figure>
+<p class="read">→ 対訳で読む：<a href="tattvatraya-taiyaku.html#v10ab">第10偈</a>／<a href="tattvatraya-taiyaku.html#v11ab">第11偈前半</a>／<a href="tattvatraya-taiyaku.html#v11cd">第11偈後半</a></p>
+</section>
+
+<!-- ===================================================== 7 -->
+<section id="ripen">
+<h2><span class="no">7</span>垢の熟成と解脱 <span class="kk">kk.12–21</span></h2>
+<p>垢は変容（熟成）し、ある熟成に達すると、ある時、ある個我について、ある仕方で個我の力を閉じ込めるのをやめます（k.12）。初期聖典での手がかりは『スヴァーヤンブヴァ』1:17cd「それ（垢）が衰えると、最高の至福へ行こうとする欲求が生じる」で、本書で繰り返し引かれます。</p>
+<div class="flow">
+  <div><b>垢の熟成</b>主宰神が慈悲から垢を停止へと向かわせる（kk.17–19）</div><span>→</span>
+  <div><b>シャクティ降下</b>熟成の度合いに釣り合った強さで恩寵が降る（英訳注74）</div><span>→</span>
+  <div><b>解脱への欲求</b>世の出来事に平静になり、解脱を求める者となる</div><span>→</span>
+  <div><b>ディークシャー</b>残るカルマの果報を呪術的に早回しで経験させて消す（英訳注86）</div><span>→</span>
+  <div><b>垢の停止</b>索縄が除かれるとき垢の束縛もやむ（kk.15–16）</div>
+</div>
+<div class="cols">
+  <div class="card"><h4>「時」とは何か（k.12）</h4>垢が熟すための「時」は、マーヤーの派生物である通常の時ではなく、垢が変容を本性とすることそのもの。大帰滅で通常の時がなくても、帰滅独存者などの垢は変容するからである（英訳注75–76）。</div>
+  <div class="card"><h4>帰滅・睡眠時の変容（k.21cd）</h4>大帰滅のマーヤーが結果を生まずに自分の中で力を蓄えるように、垢も、結果を生まない自己の本性のうちでの変容をする。</div>
+  <div class="card"><h4>熟すまでは有効にされる（k.20）</h4>垢は熟さないまま消えることはない。熟すまでは主宰神によってその働きが「実を結ぶ」ようにされる。職務を終えることが熟成である。</div>
+</div>
+<p class="read">→ 対訳で読む：<a href="tattvatraya-taiyaku.html#v12">第12偈</a>／<a href="tattvatraya-taiyaku.html#v16">第16偈</a>／<a href="tattvatraya-taiyaku.html#v17">第17–19偈</a>／<a href="tattvatraya-taiyaku.html#v21cd">第21偈後半</a></p>
+</section>
+
+<!-- ===================================================== 8 -->
+<section id="debate">
+<h2><span class="no">8</span>自立的シャクティ降下説との論争 <span class="kk">kk.13–30</span></h2>
+<p>論敵の「自立的シャクティ降下論者」（<i>svatantraśaktipātavādin</i>）は、恩寵の降下は主宰神の意志だけで決まると説きます。それなら垢の熟成を想定する必要はない、というのです。サディヨージョーティスとラーマカンタは、その主張をカルマやマーヤーに当てはめて切り返します。</p>
+<div class="tbl"><table>
+<tr><th>論敵の主張</th><th>答えの要点</th><th class="c">対訳</th></tr>
+<tr><td>主宰神だけを原因とすれば、全員同時解脱の難点は避けられる</td><td>主宰神は愛憎なく個我を差別しないので、主宰神だけが原因なら、かえって全員同時解脱になる。解脱の違いは垢の時と性質によってのみ説明がつく</td><td class="c"><a href="tattvatraya-taiyaku.html#v13">k.13</a></td></tr>
+<tr><td>垢の熟成に依存するなら主宰神は独立でなくなる</td><td>機因に依存しても独立性は損なわれない。享受についてカルマに依存しても独立であるのと同じ。非独立とは別の主宰神に依存すること</td><td class="c"><a href="tattvatraya-taiyaku.html#v13">k.13註</a></td></tr>
+<tr><td>垢が自然に変容するなら、解脱は主宰神の仕業でなくなる</td><td>マーヤーやカルマも変容を本性とするのに、創造・帰滅の作者は主宰神とされる。垢の変容についても同じく主宰神が作者</td><td class="c"><a href="tattvatraya-taiyaku.html#v17a">k.17a</a>・<a href="tattvatraya-taiyaku.html#v17">17–19</a></td></tr>
+<tr><td>垢を停止させるなら、なぜ全員に一斉にしないのか</td><td>では、なぜカルマを一斉に享受させないのか。「違いがないから同時に」という理由はカルマについて不定になる</td><td class="c"><a href="tattvatraya-taiyaku.html#v22">k.22</a>・<a href="tattvatraya-taiyaku.html#v23ab">23ab</a></td></tr>
+<tr><td>カルマには多数性・時の違い・強弱という違いがある</td><td>同じ違いが垢の能力にもある。だから垢についても「違いがない」は成り立たない</td><td class="c"><a href="tattvatraya-taiyaku.html#v23bcd">k.23bcd</a></td></tr>
+<tr><td>（切り返し）力は主宰神とマーヤーに常にある</td><td>それなら身体を一度に作って全カルマを同時に享受させればよいはず。そうしないのは「違いがないから同時に」が成り立たない証拠</td><td class="c"><a href="tattvatraya-taiyaku.html#v24">kk.24–25</a></td></tr>
+<tr><td>カルマが順に享受されるのを見て、主宰神が順に熟させると推論する</td><td>垢についても同じ。カルマの熟成は経験から、垢の熟成は聖典から知られる（英訳注110）</td><td class="c"><a href="tattvatraya-taiyaku.html#v26abc">k.26</a>・<a href="tattvatraya-taiyaku.html#v27">27</a></td></tr>
+<tr><td>（切り返し）大帰滅の長さ</td><td>なぜ主宰神は一瞬休ませてすぐ再創造しないのか。論敵も「原質の本性」と答えるほかない</td><td class="c"><a href="tattvatraya-taiyaku.html#v28">k.28</a></td></tr>
+<tr><td>（切り返し）創造開始時の順序</td><td>なぜ原理をマーヤーから直接すべて生じさせず、決まった順で生じさせるのか。解脱とその機因も同じこと</td><td class="c"><a href="tattvatraya-taiyaku.html#v29">kk.29–30ab</a></td></tr>
+</table></div>
+<figure><div class="sc"><svg class="wide" viewBox="0 0 640 200" role="img" aria-label="論証の構造：違いがないから同時に変容する、という遍充がカルマ・マーヤーで破れる">
+  <rect x="10" y="14" width="300" height="80" rx="10" class="bx"/>
+  <text x="160" y="38" text-anchor="middle" font-size="12.5" font-weight="700" class="red" fill="var(--red)">論敵の論証</text>
+  <text x="160" y="60" text-anchor="middle" font-size="12">垢は全個我で同時に熟成するはず</text>
+  <text x="160" y="80" text-anchor="middle" font-size="12" class="mut">理由：個我のあいだに違いがないから</text>
+  <rect x="330" y="14" width="300" height="80" rx="10" class="bx"/>
+  <text x="480" y="38" text-anchor="middle" font-size="12.5" font-weight="700" class="acc">定説側の反例</text>
+  <text x="480" y="60" text-anchor="middle" font-size="12">カルマ・マーヤーも違いがないのに</text>
+  <text x="480" y="80" text-anchor="middle" font-size="12" class="mut">同時には熟さない → 理由は不定</text>
+  <line x1="310" y1="54" x2="330" y2="54" class="lnA"/>
+  <rect x="120" y="116" width="400" height="66" rx="10" fill="var(--gold-soft)" stroke="var(--gold)"/>
+  <text x="320" y="140" text-anchor="middle" font-size="12.5" font-weight="700" class="gold">論敵の逃げ道も塞がれる</text>
+  <text x="320" y="162" text-anchor="middle" font-size="12">「カルマには違いがある」と言えば、同じ違いが垢にもある</text>
+  <line x1="160" y1="94" x2="250" y2="116" class="ln"/><line x1="480" y1="94" x2="390" y2="116" class="ln"/>
+</svg></div>
+<figcaption><b>論証の型</b>　論敵の「違いがないから」という理由は、カルマについて不定（<i>anaikāntika</i>）になり、弁明すれば垢について不成立（<i>asiddha</i>）になる（和訳注・英訳注98）。「お互い様」と言い逃れることは、ダルマキールティ『論争の理論』の言う敗北の立場として退けられる。</figcaption></figure>
+<p class="read">→ 対訳で読む：<a href="tattvatraya-taiyaku.html#s4-3">§4.3 主宰神の自立性・恣意性をめぐる問題</a>／<a href="tattvatraya-taiyaku.html#s4-4">§4.4 垢のまとめ</a></p>
+</section>
+
+<!-- ===================================================== 9 -->
+<section id="gloss">
+<h2><span class="no">9</span>用語集</h2>
+<dl class="gl">
+<dt>三原理<i>tattvatraya</i></dt><dd>シヴァ（享受付与者）・個我（享受者）・マーヤー（享受対象）。常住・遍在で大帰滅でも残る</dd>
+<dt>垢<i>mala, āṇava</i></dt><dd>個我の知と行為の力を無始に覆う実体。全個我に一つだが、その能力は個我ごとに別</dd>
+<dt>熟成<i>paripāka</i></dt><dd>垢の変容。ある度合いに達すると、その個我について垢が覆う働きをやめる</dd>
+<dt>シャクティの降下<i>śaktipāta</i></dt><dd>シヴァの恩寵の力が個我に降ること。本書では垢の熟成に釣り合って起こる</dd>
+<dt>自立的シャクティ降下論者<i>svatantraśaktipātavādin</i></dt><dd>恩寵の降下は主宰神の意志だけで決まり、他の要因に依存しないと説く論敵</dd>
+<dt>ディークシャー<i>dīkṣā</i></dt><dd>入門儀礼。カルマとマーヤーの束縛を除き、垢の束縛をやませる唯一の解脱の手段</dd>
+<dt>索縄<i>pāśa</i></dt><dd>個我を縛るもの。垢・業・マーヤー由来の三種</dd>
+<dt>大帰滅<i>mahāpralaya</i></dt><dd>マーヤー原理までのすべての派生物が撤収される時期。宇宙の「睡眠」</dd>
+<dt>智慧独存者<i>vijñānākala</i></dt><dd>業とマーヤーを離れたが、垢だけが残る個我</dd>
+<dt>帰滅独存者<i>pralayākala</i></dt><dd>大帰滅でマーヤー由来の身体を失い、垢と業が残る個我</dd>
+<dt>カラーを伴う者<i>sakala</i></dt><dd>三種の束縛すべてをもつ個我。身体をもって世界に生きる私たち</dd>
+<dt>サダーシヴァ・イーシュヴァラ<i>sadāśiva, īśvara</i></dt><dd>シヴァが行為に「取り掛かった」状態と「行為を開始した」状態。原理として区別される</dd>
+<dt>ヴィディイェーシュヴァラ<i>vidyeśvara</i></dt><dd>清浄界に住む八人のマントレーシュヴァラ（アナンタなど）</dd>
+<dt>不定／不成立<i>anaikāntika / asiddha</i></dt><dd>論証因の誤り。理由が反例をもつこと／理由が主題に当てはまらないこと</dd>
+</dl>
+</section>
+
+</main>
+<footer>
+  <p>この解説は、Dominic Goodall, Kei Kataoka, Diwakar Acharya, Yuko Yokochi, “A First Edition and Translation of Bhaṭṭa Rāmakaṇṭha’s <i>Tattvatrayanirṇayavivṛti</i>, a Treatise on Śiva, Souls and Māyā, with Detailed Treatment of Mala,” 『南アジア古典学』（<i>South Asian Classical Studies</i>）3 (2008), 311–384 の校訂本文と、片岡啓「<i>Tattvatrayanirṇayavivṛti</i> 和訳」『南アジア古典学』3 (2008), 275–310 をもとに作成しました。「英訳注n」は同論文の英訳の注番号で、英訳の文章は転載せず内容を日本語で要約しています。サディヨージョーティスの年代は Sanderson 2006 によります。</p>
+  <p><a href="tattvatraya-taiyaku.html">原文と和訳の対訳（解説つき）</a>　／　<a href="paramoksanirasa-guide.html">図解 パラモークシャニラーサ</a>　／　<a href="tattvasangraha-guide.html">図解 タットヴァ・サングラハ</a>　／　<a href="index.html">カーダンバリー トップ</a></p>
+</footer>
+</body>
+</html>
