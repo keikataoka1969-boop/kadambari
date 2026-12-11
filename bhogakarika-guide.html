@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>図解 ボーガ・カーリカー</title>
+<meta name="description" content="サディヨージョーティス『享受頌』（ボーガ・カーリカー）とアゴーラシヴァの註の内容を、図と表で解説する。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{
+  --bg:#f6f3ec; --card:#fffdf8; --ink:#23201b; --muted:#6c655a; --line:#ddd5c6; --band:#efe9dd;
+  --accent:#1f5f6b; --accent-soft:#dbe9ea; --gold:#9a6b12; --gold-soft:#f5e7c6;
+  --pure:#f3e6c4; --pure-ink:#6d4b07; --impure:#dfe8ea; --impure-ink:#1f4f59; --soul:#eadcef; --soul-ink:#5b3a6b;
+  --red:#a0412d; --red-soft:#f4dfd8; --green:#3d6b2f; --green-soft:#e1ecd9;
+  --f-jp:"Zen Kaku Gothic New",system-ui,sans-serif; --f-head:"Shippori Mincho B1",serif; --f-ia:"Gentium Book Plus",Georgia,serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#191714; --card:#22201c; --ink:#ece6da; --muted:#a69d8e; --line:#3d3830; --band:#2b2823;
+    --accent:#7fc0cb; --accent-soft:#203a3f; --gold:#e0b45c; --gold-soft:#3d321b;
+    --pure:#3d321b; --pure-ink:#f0d08a; --impure:#20363b; --impure-ink:#a9d6de; --soul:#35283b; --soul-ink:#dcc0ea;
+    --red:#e58f7b; --red-soft:#3f2620; --green:#a6cf93; --green-soft:#263321;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#191714; --card:#22201c; --ink:#ece6da; --muted:#a69d8e; --line:#3d3830; --band:#2b2823;
+  --accent:#7fc0cb; --accent-soft:#203a3f; --gold:#e0b45c; --gold-soft:#3d321b;
+  --pure:#3d321b; --pure-ink:#f0d08a; --impure:#20363b; --impure-ink:#a9d6de; --soul:#35283b; --soul-ink:#dcc0ea;
+  --red:#e58f7b; --red-soft:#3f2620; --green:#a6cf93; --green-soft:#263321;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-jp);font-size:16.5px;line-height:1.9;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+i,.ia{font-family:var(--f-ia)}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+nav.toc{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.toc ol{list-style:none;margin:0 auto;padding:8px 16px;display:flex;gap:6px;overflow-x:auto;max-width:1100px;scrollbar-width:thin}
+nav.toc a{display:block;white-space:nowrap;font-size:.8rem;padding:3px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);text-decoration:none;color:var(--ink)}
+nav.toc a b{color:var(--accent);margin-right:4px}
+nav.toc a.out{background:var(--accent);color:var(--card);border-color:var(--accent)}
+header.hero{padding:40px 16px 18px}
+.eyebrow{font-size:.78rem;letter-spacing:.16em;color:var(--gold);font-weight:700}
+h1{font-family:var(--f-head);font-size:clamp(1.9rem,6vw,2.8rem);line-height:1.25;margin:.25em 0 .2em}
+h1 small{display:block;font-family:var(--f-ia);font-weight:400;font-size:.5em;color:var(--muted);margin-top:.3em}
+.lead{font-size:1.02rem}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.btns a{font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--accent);text-decoration:none}
+.btns a.pri{background:var(--accent);color:var(--card)}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:18px 0 6px}
+.summary div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.92rem;line-height:1.7}
+.summary b{display:block;font-family:var(--f-head);font-size:1.05rem;color:var(--accent);margin-bottom:2px}
+section{padding:26px 0 8px;border-top:1px solid var(--line);margin-top:22px}
+h2{font-family:var(--f-head);font-size:1.55rem;line-height:1.35;margin:0 0 .5em;display:flex;gap:.5em;align-items:baseline}
+h2 .no{color:var(--accent);font-size:1.2em}
+h3{font-family:var(--f-head);font-size:1.15rem;margin:1.4em 0 .4em}
+.kk{font-family:var(--f-ia);font-style:italic;color:var(--muted);font-size:.85rem;font-weight:400}
+.read{font-size:.82rem;margin:.2em 0 .8em}
+.read a{text-decoration:none;border-bottom:1px dotted var(--accent)}
+figure{margin:16px 0 20px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 12px 10px}
+figure .sc{overflow-x:auto;-webkit-overflow-scrolling:touch}
+figure svg{display:block;width:100%;height:auto;margin:0 auto}
+figure svg.wide{min-width:560px}
+figcaption{font-size:.82rem;color:var(--muted);margin-top:8px;line-height:1.6}
+figcaption b{color:var(--ink)}
+svg text{font-family:var(--f-jp);fill:var(--ink)}
+svg .ia{font-family:var(--f-ia);font-style:italic}
+svg .mut{fill:var(--muted)}
+svg .acc{fill:var(--accent)}
+svg .gold{fill:var(--gold)}
+svg .ln{stroke:var(--muted);stroke-width:1.4;fill:none}
+svg .lnA{stroke:var(--accent);stroke-width:1.6;fill:none}
+svg .bx{fill:var(--card);stroke:var(--line);stroke-width:1.2}
+svg .bxP{fill:var(--pure);stroke:var(--gold);stroke-width:1}
+svg .bxI{fill:var(--impure);stroke:var(--accent);stroke-width:1}
+svg .bxS{fill:var(--soul);stroke:var(--soul-ink);stroke-width:1;stroke-dasharray:5 3}
+svg .tP{fill:var(--pure-ink)} svg .tI{fill:var(--impure-ink)} svg .tS{fill:var(--soul-ink)}
+.tbl{overflow-x:auto;margin:12px 0 18px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.9rem;line-height:1.6;background:var(--card)}
+th,td{border:1px solid var(--line);padding:6px 9px;vertical-align:top;text-align:left}
+th{background:var(--band);font-weight:700;white-space:nowrap}
+td.c,th.c{text-align:center}
+td.yes{color:var(--green);text-align:center;font-weight:700}
+td.no{color:var(--red);text-align:center}
+.tag{display:inline-block;font-size:.72rem;padding:0 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-left:4px;white-space:nowrap;font-weight:700;vertical-align:1px}
+.tag.g{background:var(--gold-soft);color:var(--gold)}
+.tag.r{background:var(--red-soft);color:var(--red)}
+.note{background:var(--band);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:10px 14px;margin:14px 0;font-size:.93rem}
+.note b:first-child{color:var(--gold)}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin:12px 0}
+.flow>div{flex:1 1 120px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.86rem;line-height:1.55;position:relative}
+.flow>div b{display:block;color:var(--accent);font-size:.95rem}
+.flow>span{align-self:center;color:var(--muted);font-weight:700}
+@media (max-width:560px){.flow{flex-direction:column}.flow>span{transform:rotate(90deg);align-self:center;line-height:1}}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:12px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.9rem;line-height:1.7}
+.card h4{margin:0 0 4px;font-size:1rem;color:var(--accent)}
+.card.op h4{color:var(--red)}
+.pyr{display:flex;flex-direction:column;align-items:center;gap:5px;margin:14px 0}
+.pyr>div{text-align:center;border-radius:8px;padding:6px 10px;font-size:.88rem;line-height:1.5;border:1px solid var(--line)}
+.pyr .l0{width:34%;background:var(--gold);color:var(--card);font-weight:700;border-color:var(--gold)}
+.pyr .l1{width:52%;background:var(--pure)}
+.pyr .l2{width:68%;background:var(--pure)}
+.pyr .l3{width:84%;background:var(--impure)}
+.pyr .l4{width:100%;background:var(--band)}
+.pyr small{display:block;color:var(--muted);font-size:.78rem}
+@media (max-width:560px){.pyr>div{width:100%!important}}
+dl.gl{display:grid;grid-template-columns:minmax(8.5em,auto) 1fr;gap:4px 14px;font-size:.9rem;line-height:1.65}
+dl.gl dt{font-weight:700}
+dl.gl dt i{display:block;font-weight:400;color:var(--muted);font-size:.85em}
+dl.gl dd{margin:0;border-bottom:1px dashed var(--line);padding-bottom:4px}
+@media (max-width:560px){dl.gl{grid-template-columns:1fr}dl.gl dd{padding-left:1em}}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:18px 16px 40px;font-size:.82rem;color:var(--muted);line-height:1.7}
+svg .bxG{fill:var(--band);stroke:var(--line);stroke-width:1}
+.grid5 td,.grid5 th{text-align:center}
+.grid5 td.l{text-align:left}
+</style>
+</head>
+<body>
+<nav class="toc" aria-label="目次">
+  <ol>
+    <li><a href="#about"><b>1</b>どんな本か</a></li>
+    <li><a href="#plan"><b>2</b>全体の構成</a></li>
+    <li><a href="#bhoga"><b>3</b>享受とは</a></li>
+    <li><a href="#tattva"><b>4</b>原理の系統図</a></li>
+    <li><a href="#bhuta"><b>5</b>元素と性質</a></li>
+    <li><a href="#indriya"><b>6</b>器官と内的器官</a></li>
+    <li><a href="#king"><b>7</b>王と兵士</a></li>
+    <li><a href="#bhava"><b>8</b>八つの状態</a></li>
+    <li><a href="#bhoktr"><b>9</b>享受者の論証</a></li>
+    <li><a href="#kancuka"><b>10</b>鎧</a></li>
+    <li><a href="#sukshma"><b>11</b>微細身</a></li>
+    <li><a href="#bhuvana"><b>12</b>諸世界</a></li>
+    <li><a href="#maya"><b>13</b>マーヤー</a></li>
+    <li><a href="#mala"><b>14</b>垢の論証</a></li>
+    <li><a href="#klesha"><b>15</b>煩悩</a></li>
+    <li><a href="#gloss"><b>16</b>用語集</a></li>
+    <li><a href="bhogakarika-taiyaku.html" class="out">対訳へ</a></li>
+  </ol>
+</nav>
+
+<header class="hero wrap">
+  <div class="eyebrow">シャイヴァ・シッダーンタを図で読む</div>
+  <h1>図解 ボーガ・カーリカー<small>Sadyojyotis, <i>Bhogakārikā</i> with Aghoraśiva's <i>Vṛtti</i></small></h1>
+  <p class="lead">サディヨージョーティスの『享受頌』（<i>Bhogakārikā</i>）は、縛られた魂が「享受」（<i>bhoga</i>）を得るしくみを146偈で説く論書です。南インドのアゴーラシヴァが註を付けました。享受の資格、享受の手段となる諸原理、享受の場である諸世界、その根本の材料であるマーヤー、そして享受の根本原因である垢（<i>mala</i>）を順に論じます。このページでは、その体系を図と表で整理します。</p>
+  <div class="summary">
+    <div><b>何を論じるか</b>享受とその手段。元素から感官・内的器官・グナ・原質・カラーまでの諸原理、微細身、諸世界、マーヤー、垢</div>
+    <div><b>享受とは</b>統覚（ブッディ）に生じた楽・苦などの状態の影が、自己の精神性に映って顕れること。水に映る月にたとえられる</div>
+    <div><b>なぜ享受するか</b>自己は本来シヴァと同じく全知・全能だが、垢に覆われている。垢と業があるので、マーヤー由来の手段を通して享受する</div>
+  </div>
+  <div class="btns">
+    <a class="pri" href="bhogakarika-taiyaku.html">原文と和訳の対訳を読む</a>
+    <a href="bhogakarika-taiyaku.html#kada">科段（詳細な目次）</a>
+    <a href="tattvasangraha-guide.html">図解 タットヴァ・サングラハ</a>
+    <a href="paramoksanirasa-guide.html">図解 パラモークシャニラーサ</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ===================================================== 1 -->
+<section id="about">
+<h2><span class="no">1</span>どんな本か</h2>
+<div class="tbl"><table>
+<tr><th>本文</th><td><i>Bhogakārikā</i>「享受についての頌」全146偈。聖典『ラウラヴァ』のシッダーンタにもとづき、手段をともなう享受を論理によって整えて説く（第2偈）</td></tr>
+<tr><th>著者</th><td>サディヨージョーティス（Sadyojyotis）。シャイヴァ・シッダーンタの教義を論理的に体系化した最初期の理論家。c. 675–725。跋文では「ケータカの子」と呼ばれる</td></tr>
+<tr><th>註釈</th><td><i>Bhogakārikāvṛtti</i>。アゴーラシヴァ（Aghoraśiva）作。12世紀、南インドのチダムバラムで活動。サディヨージョーティスらの小論書（「八小論書」）に註を書いた</td></tr>
+<tr><th>底本</th><td><i>Aṣṭaprakaraṇam</i>, ed. Kṛṣṇa Śāstrī, Devakottai 1925。このサイトの対訳は Muktabodha の電子テクスト（M00005, CC BY-NC 4.0）を、印刷本・OCR・Borody の転写と照合して用いた</td></tr>
+<tr><th>対になる書</th><td>本書は享受だけを扱い、解脱とその手段は「別の章（論書）」に譲る（P430）。同じ著者の『モークシャ・カーリカー』がそれにあたる</td></tr>
+</table></div>
+
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 170" role="img" aria-label="年表：サディヨージョーティス675–725年頃、アゴーラシヴァ12世紀">
+  <line x1="30" y1="110" x2="620" y2="110" class="ln"/>
+  <g class="mut" font-size="12">
+    <text x="60" y="130" text-anchor="middle">600</text><text x="140" y="130" text-anchor="middle">700</text><text x="220" y="130" text-anchor="middle">800</text>
+    <text x="300" y="130" text-anchor="middle">900</text><text x="380" y="130" text-anchor="middle">1000</text><text x="460" y="130" text-anchor="middle">1100</text><text x="540" y="130" text-anchor="middle">1200</text>
+  </g>
+  <g stroke="var(--line)"><line x1="60" y1="105" x2="60" y2="115"/><line x1="140" y1="105" x2="140" y2="115"/><line x1="220" y1="105" x2="220" y2="115"/><line x1="300" y1="105" x2="300" y2="115"/><line x1="380" y1="105" x2="380" y2="115"/><line x1="460" y1="105" x2="460" y2="115"/><line x1="540" y1="105" x2="540" y2="115"/></g>
+  <rect x="120" y="88" width="40" height="16" rx="4" fill="var(--gold)"/>
+  <text x="140" y="52" text-anchor="middle" font-size="14" font-weight="700">サディヨージョーティス</text>
+  <text x="140" y="70" text-anchor="middle" font-size="12" class="mut">c. 675–725　本文146偈</text>
+  <rect x="300" y="88" width="80" height="16" rx="4" fill="var(--line)"/>
+  <text x="340" y="84" text-anchor="middle" font-size="11" class="mut">ラーマカンタ（カシミール）</text>
+  <rect x="460" y="88" width="80" height="16" rx="4" fill="var(--accent)"/>
+  <text x="500" y="52" text-anchor="middle" font-size="14" font-weight="700">アゴーラシヴァ</text>
+  <text x="500" y="70" text-anchor="middle" font-size="12" class="mut">チダムバラム　12世紀　註</text>
+  <text x="30" y="158" font-size="12" class="mut">カシミールで成立したシッダーンタの論書群が、のちに南インドで註釈・継承された。</text>
+</svg></div>
+<figcaption><b>図1　著者と註釈者の年代。</b>アゴーラシヴァはおよそ450年後の南インドで註を書いた。註には『ムリゲーンドラ』『マタンガ』『キラナ』『スヴァーヤンブヴァ』『タットヴァ・サングラハ』などの引用が多い。</figcaption>
+</figure>
+<p class="read">→ 対訳で読む：<a href="bhogakarika-taiyaku.html#s1">§1 序</a></p>
+</section>
+
+<!-- ===================================================== 2 -->
+<section id="plan">
+<h2><span class="no">2</span>全体の構成</h2>
+<p>本書は「誰が享受するのか」から始まり、享受の手段を下（元素）から上（カラー）へ順にたどり、享受の場（諸世界）、材料（マーヤー）、根本原因（垢）へと進みます。節の分け方はこのサイトの対訳によるものです。</p>
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 400" role="img" aria-label="全体の構成：15節と偈の範囲">
+  <g font-size="12.5">
+  <!-- scale: 146 verses -> 440px from x=180 -->
+  <text x="180" y="18" class="mut" font-size="11">k.1</text><text x="620" y="18" class="mut" font-size="11" text-anchor="end">k.146</text>
+  <g>
+    <text x="10" y="40">1 序</text><rect x="180" y="29" width="6" height="14" rx="2" fill="var(--muted)"/><text x="192" y="40" class="mut" font-size="11">kk.1–2</text>
+    <text x="10" y="62">2 享受の資格と本質</text><rect x="186" y="51" width="6" height="14" rx="2" fill="var(--accent)"/><text x="198" y="62" class="mut" font-size="11">kk.3–4</text>
+    <text x="10" y="84">3 元素</text><rect x="192" y="73" width="48" height="14" rx="2" fill="var(--accent)"/><text x="246" y="84" class="mut" font-size="11">kk.5–20</text>
+    <text x="10" y="106">4 器官と内的器官</text><rect x="240" y="95" width="84" height="14" rx="2" fill="var(--accent)"/><text x="330" y="106" class="mut" font-size="11">kk.21–48</text>
+    <text x="10" y="128">5 王と兵士</text><rect x="324" y="117" width="15" height="14" rx="2" fill="var(--accent)"/><text x="345" y="128" class="mut" font-size="11">kk.49–53</text>
+    <text x="10" y="150">6 統覚の状態と認識</text><rect x="339" y="139" width="30" height="14" rx="2" fill="var(--accent)"/><text x="375" y="150" class="mut" font-size="11">kk.54–63</text>
+    <text x="10" y="172">7 享受者の論証</text><rect x="369" y="161" width="60" height="14" rx="2" fill="var(--red)"/><text x="435" y="172" class="mut" font-size="11">kk.64–82　他派との論争</text>
+    <text x="10" y="194">8 上位の原理（鎧）</text><rect x="429" y="183" width="66" height="14" rx="2" fill="var(--accent)"/><text x="501" y="194" class="mut" font-size="11">kk.83–104</text>
+    <text x="10" y="216">9 微細身と自己の多数性</text><rect x="495" y="205" width="18" height="14" rx="2" fill="var(--accent)"/><text x="519" y="216" class="mut" font-size="11">kk.105–110</text>
+    <text x="10" y="238">10 諸世界</text><rect x="513" y="227" width="18" height="14" rx="2" fill="var(--gold)"/><text x="537" y="238" class="mut" font-size="11">kk.111–116</text>
+    <text x="10" y="260">11 マーヤー</text><rect x="531" y="249" width="18" height="14" rx="2" fill="var(--gold)"/><text x="555" y="260" class="mut" font-size="11">kk.117–122</text>
+    <text x="10" y="282">12 垢の論証</text><rect x="549" y="271" width="27" height="14" rx="2" fill="var(--soul-ink)"/><text x="582" y="282" class="mut" font-size="11">kk.123–131</text>
+    <text x="10" y="304">13 垢の本性</text><rect x="576" y="293" width="24" height="14" rx="2" fill="var(--soul-ink)"/><text x="606" y="304" class="mut" font-size="11" text-anchor="end"></text>
+    <text x="10" y="326">14 慢心などの煩悩</text><rect x="600" y="315" width="20" height="14" rx="2" fill="var(--soul-ink)"/>
+    <text x="10" y="348">15 註釈者の跋文</text><rect x="617" y="337" width="3" height="14" rx="1" fill="var(--muted)"/>
+  </g>
+  <text x="10" y="380" font-size="11" class="mut">青＝享受の手段、赤＝享受者（自己）の論証、金＝享受の場と材料、紫＝垢。13節はkk.132–139、14節はkk.140–146。</text>
+  </g>
+</svg></div>
+<figcaption><b>図2　節と偈の範囲。</b>分量のうえでは、享受の手段（3–8節）が全体の半分以上を占める。7節では、享受者としての自己の存在を、仏教・チャールヴァーカ・サーンキヤ・ニヤーヤと論争しながら論証する。</figcaption>
+</figure>
+<div class="flow">
+  <div><b>資格</b>垢をもち、主宰神に促された魂（§2）</div><span>→</span>
+  <div><b>手段</b>元素から鎧まで（§3–8）</div><span>→</span>
+  <div><b>享受者</b>自己の存在と本性（§7・§9）</div><span>→</span>
+  <div><b>場と材料</b>諸世界とマーヤー（§10–11）</div><span>→</span>
+  <div style="border-color:var(--soul-ink);background:var(--soul)"><b>根本原因</b>垢と煩悩（§12–14）</div>
+</div>
+</section>
+
+<!-- ===================================================== 3 -->
+<section id="bhoga">
+<h2><span class="no">3</span>享受とは何か</h2>
+<p>第3偈は享受の資格を述べます。垢（「塗膏」<i>añjana</i>）をもつ魂たちに、主宰神（アナンタ）に促されて、業の潜在余力に応じて享受への渇望が生じます。第4偈は享受そのものを定義します。主宰神の意志が入り込んだ「世界の種子」（マーヤー）から流れ出た手段によって成就される、「統覚の作用による染色」が享受です。</p>
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 250" role="img" aria-label="享受の成り立ち：主宰神がマーヤーを撹乱し、手段が生じ、統覚の状態が自己に映る">
+  <g font-size="13">
+  <rect x="14" y="20" width="140" height="50" rx="8" fill="var(--gold)"/><text x="84" y="42" text-anchor="middle" fill="var(--card)" font-weight="700">主宰神</text><text x="84" y="60" text-anchor="middle" fill="var(--card)" font-size="11">アナンタ（シヴァの意志）</text>
+  <rect x="14" y="110" width="140" height="50" rx="8" class="bxI"/><text x="84" y="132" text-anchor="middle" class="tI" font-weight="700">マーヤー</text><text x="84" y="150" text-anchor="middle" class="tI" font-size="11">世界の種子</text>
+  <path d="M84 70 L84 108" class="lnA" marker-end="url(#ar)"/><text x="92" y="94" font-size="11" class="acc">撹乱する</text>
+  <rect x="200" y="110" width="150" height="50" rx="8" class="bx"/><text x="275" y="132" text-anchor="middle" font-weight="700">享受の手段</text><text x="275" y="150" text-anchor="middle" font-size="11" class="mut">カラー〜元素、身体、世界</text>
+  <path d="M154 135 L198 135" class="ln" marker-end="url(#ar)"/>
+  <rect x="396" y="110" width="110" height="50" rx="8" class="bx" fill="var(--band)"/><text x="451" y="132" text-anchor="middle" font-weight="700">統覚</text><text x="451" y="150" text-anchor="middle" font-size="11" class="mut">楽・苦・迷妄の状態</text>
+  <path d="M350 135 L394 135" class="ln" marker-end="url(#ar)"/>
+  <rect x="530" y="100" width="98" height="70" rx="10" class="bxS"/><text x="579" y="128" text-anchor="middle" class="tS" font-weight="700">自己</text><text x="579" y="146" text-anchor="middle" class="tS" font-size="11">精神性</text><text x="579" y="160" text-anchor="middle" class="tS" font-size="11">（垢に覆われる）</text>
+  <path d="M506 135 L528 135" stroke="var(--soul-ink)" stroke-width="1.6" stroke-dasharray="4 3" fill="none" marker-end="url(#ar)"/>
+  <text x="517" y="196" text-anchor="middle" font-size="11.5" class="tS">影が映る＝享受</text>
+  <rect x="200" y="20" width="306" height="50" rx="8" class="bxS"/><text x="353" y="42" text-anchor="middle" class="tS" font-weight="700">資格：垢＋業の潜在余力</text><text x="353" y="60" text-anchor="middle" class="tS" font-size="11">享受への渇望が生じる（第3偈）</text>
+  <text x="14" y="232" font-size="11.5" class="mut">享受対象も手段もマーヤー由来で非精神的。享受者は精神的だが不浄な自己である（第123偈）。</text>
+  </g>
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker></defs>
+</svg></div>
+<figcaption><b>図3　享受の成り立ち。</b>主宰神がマーヤーを撹乱すると、そこから微細身や身体・世界などの手段が生じる。統覚に生じた楽・苦などの状態が自己の精神性に映ると、享受が成り立つ。</figcaption>
+</figure>
+<div class="cols">
+  <div class="card"><h4>享受の定義（第73偈）</h4>享受者の享受とは、享受対象の影に染められた、精神性の顕現である。</div>
+  <div class="card"><h4>影の結びつき（第74–75偈）</h4>非精神的な享受対象は、精神性と結びつくと精神的なもののように現れる。遍在者（自己）の享受は影であり、水に映る月のようなものである。</div>
+  <div class="card"><h4>自己は変化しない（第78–79偈）</h4>享受で染まるのは自己が透明だからで、自己が転変するからではない。身体が転変しても、人は転変しない。</div>
+</div>
+<p class="read">→ 対訳で読む：<a href="bhogakarika-taiyaku.html#s2">§2 享受の資格と本質</a>／<a href="bhogakarika-taiyaku.html#h7-5">7.5 享受とは精神性の顕現である</a>／<a href="bhogakarika-taiyaku.html#h7-7">7.7 享受者は変化しない</a></p>
+</section>
+
+<!-- ===================================================== 4 -->
+<section id="tattva">
+<h2><span class="no">4</span>原理の系統図——マーヤーから元素まで</h2>
+<p>本書は、享受の手段を元素から上へとたどります。下の図は逆に、上から生成の順に並べたものです。原質（プラクリティ）とグナを別の原理として立てること、我執の三つの部分の配当がサーンキヤと異なることが特徴です。</p>
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 560" role="img" aria-label="マーヤーから元素までの原理の生成系統図">
+  <g font-size="13">
+  <rect x="245" y="10" width="150" height="34" rx="7" class="bxI"/><text x="320" y="32" text-anchor="middle" class="tI" font-weight="700">マーヤー</text>
+  <path d="M320 44 L320 62" class="ln"/>
+  <rect x="245" y="62" width="150" height="34" rx="7" class="bxI"/><text x="320" y="84" text-anchor="middle" class="tI" font-weight="700">カラー</text>
+  <text x="405" y="84" font-size="11" class="mut">行為主体性を働かせる</text>
+  <!-- kala children -->
+  <path d="M320 96 L320 108 L80 108 L80 122 M320 108 L230 108 L230 122 M320 108 L520 108 L520 122" class="ln"/>
+  <rect x="14" y="122" width="130" height="34" rx="7" class="bxI"/><text x="79" y="144" text-anchor="middle" class="tI">ヴィディヤー</text>
+  <rect x="164" y="122" width="130" height="34" rx="7" class="bxI"/><text x="229" y="144" text-anchor="middle" class="tI">欲着（ラーガ）</text>
+  <text x="154" y="175" text-anchor="middle" font-size="11" class="mut">対で生じる（第104偈）</text>
+  <rect x="455" y="122" width="130" height="34" rx="7" class="bx" fill="var(--band)"/><text x="520" y="144" text-anchor="middle">原質</text>
+  <text x="590" y="144" font-size="11" class="mut">単独</text>
+  <path d="M520 156 L520 190" class="ln"/>
+  <rect x="455" y="190" width="130" height="34" rx="7" class="bx" fill="var(--band)"/><text x="520" y="212" text-anchor="middle">グナ（三性質）</text>
+  <path d="M520 224 L520 250 L320 250 L320 262" class="ln"/>
+  <rect x="245" y="262" width="150" height="34" rx="7" class="bx" fill="var(--band)"/><text x="320" y="284" text-anchor="middle">統覚（ブッディ）</text>
+  <path d="M320 296 L320 316" class="ln"/>
+  <rect x="245" y="316" width="150" height="34" rx="7" class="bx" fill="var(--band)"/><text x="320" y="338" text-anchor="middle">我執（三つの部分）</text>
+  <path d="M320 350 L320 364 L100 364 L100 378 M320 364 L320 378 M320 364 L540 364 L540 378" class="ln"/>
+  <rect x="14" y="378" width="172" height="46" rx="7" class="bx"/><text x="100" y="397" text-anchor="middle" font-weight="700">タイジャサ</text><text x="100" y="415" text-anchor="middle" font-size="11" class="mut">サットヴァ性</text>
+  <rect x="234" y="378" width="172" height="46" rx="7" class="bx"/><text x="320" y="397" text-anchor="middle" font-weight="700">ヴァイカーリカ</text><text x="320" y="415" text-anchor="middle" font-size="11" class="mut">ラジャス性</text>
+  <rect x="454" y="378" width="172" height="46" rx="7" class="bx"/><text x="540" y="397" text-anchor="middle" font-weight="700">ブーターディ</text><text x="540" y="415" text-anchor="middle" font-size="11" class="mut">タマス性</text>
+  <path d="M100 424 L100 440 M320 424 L320 440 M540 424 L540 440" class="ln"/>
+  <rect x="14" y="440" width="172" height="46" rx="7" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="100" y="459" text-anchor="middle" class="acc">意＋知覚器官5</text><text x="100" y="477" text-anchor="middle" font-size="11" class="mut">照らすもの</text>
+  <rect x="234" y="440" width="172" height="46" rx="7" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="320" y="459" text-anchor="middle" class="acc">行為器官5</text><text x="320" y="477" text-anchor="middle" font-size="11" class="mut">働くもの</text>
+  <rect x="454" y="440" width="172" height="46" rx="7" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="540" y="459" text-anchor="middle" class="acc">微細元素5</text><text x="540" y="477" text-anchor="middle" font-size="11" class="mut">照らされるもの</text>
+  <path d="M540 486 L540 502" class="ln"/>
+  <rect x="454" y="502" width="172" height="34" rx="7" class="bx"/><text x="540" y="524" text-anchor="middle">粗大元素5</text>
+  <text x="14" y="520" font-size="11" class="mut">時（カーラ）と限定（ニヤティ）も鎧に数えられる。</text>
+  <text x="14" y="538" font-size="11" class="mut">本偈は論じず、註が補う（§10）。</text>
+  </g>
+</svg></div>
+<figcaption><b>図4　原理の生成系統図。</b>カラーからヴィディヤーと欲着が対で、原質が単独で生じる。原質がグナの質料因となり、グナが統覚を、統覚の別の部分が我執を生む。我執の三つの部分から、性質の対応する三つの群れが生じる。「結果は原因の性質に従う」（第43偈）。</figcaption>
+</figure>
+<h3>我執の三つの部分：サーンキヤとの違い</h3>
+<div class="tbl"><table>
+<tr><th>我執の部分</th><th>性質</th><th>本書（第35–45偈）</th><th>『サーンキヤ・カーリカー』25</th></tr>
+<tr><td>タイジャサ <i>taijasa</i></td><td>サットヴァ</td><td>意と知覚器官（照らすもの）</td><td>二つの群れを助ける</td></tr>
+<tr><td>ヴァイカーリカ <i>vaikārika</i></td><td>ラジャス</td><td>行為器官（働くもの）</td><td>十一の器官</td></tr>
+<tr><td>ブーターディ <i>bhūtādi</i></td><td>タマス</td><td>微細元素（照らされるもの）</td><td>微細元素</td></tr>
+</table></div>
+<div class="note"><b>なぜ配当を変えるか</b>　サットヴァ性の我執から、照らす知覚器官と働く行為器官の両方が生じるとすると、性質の違うものが同じ原因から生じることになり、「変化物から生じる無秩序を防ぐことはできない」（第44偈）。結果は原因の性質に従う、という原則を徹底した配当です。</div>
+<p class="read">→ 対訳で読む：<a href="bhogakarika-taiyaku.html#h4-7">4.7 我執の三つの部分</a>／<a href="bhogakarika-taiyaku.html#h4-9">4.9 行為器官と微細元素の生起</a>／<a href="bhogakarika-taiyaku.html#h8-2">8.2 我執は統覚から生じる</a>〜<a href="bhogakarika-taiyaku.html#h8-4">8.4 原質</a></p>
+</section>
+
+<!-- ===================================================== 5 -->
+<section id="bhuta">
+<h2><span class="no">5</span>元素と性質</h2>
+<p>五つの元素（地・水・火・風・虚空）は、自らの微細元素によって満たされ養われ、性質・作用・器官の基体となることで享受の手段になります（第5偈）。各元素の性質の分布は第9–11偈に述べられます。</p>
+<div class="tbl"><table class="grid5">
+<tr><th>性質</th><th>地</th><th>水</th><th>火</th><th>風</th><th>虚空</th></tr>
+<tr><td class="l">香</td><td>芳しい・芳しくない</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="no">—</td></tr>
+<tr><td class="l">味</td><td>六種（辛・酸・鹹・甘・渋・苦）</td><td>甘のみ</td><td class="no">—</td><td class="no">—</td><td class="no">—</td></tr>
+<tr><td class="l">色</td><td>白・赤・黄・黒など多種</td><td>白のみ</td><td>輝く色</td><td class="no">—</td><td class="no">—</td></tr>
+<tr><td class="l">触</td><td>冷たくも熱くもない<br><small>熟成から生じる</small></td><td>冷たい</td><td>熱い</td><td>冷たくも熱くもない<br><small>熟成から生じない</small></td><td class="no">—</td></tr>
+<tr><td class="l">声</td><td>カタカタ</td><td>チャラチャラ</td><td>ダマダマ</td><td>シャカシャカ</td><td>こだま</td></tr>
+<tr><th>固有の作用</th><td>保持</td><td>集合</td><td>熟成</td><td>配置</td><td>空間を与える</td></tr>
+</table></div>
+<div class="note"><b>声は虚空だけの性質ではない</b>　ヴァイシェーシカは声を虚空だけの性質とします。アゴーラシヴァは、太鼓など声の拠り所で声が聞こえること、地・水・火・風それぞれに固有の音があることを挙げて退けます。虚空の声は「こだま」です（第11偈の註）。擬音語は対訳の訳語です。</div>
+<h3>性質と性質保持者は別ではない</h3>
+<div class="flow">
+  <div><b>香などを捉えないと</b>地についての知は決して生じない</div><span>／</span>
+  <div><b>水などを捉えなくても</b>地についての知は生じる</div><span>→</span>
+  <div style="border-color:var(--accent)"><b>結論（第16偈）</b>地は香などと別のものではなく、水などとは別のもの</div>
+</div>
+<p>巻いた布に描かれた絵が少しずつ見えてくるように、地などは順に顕れるので、「芳しい地」のような限定するもの・限定されるものの関係で知られます（第13–14偈）。さらに、元素は外的感官で捉えられる性質をもつので壺と同じく「結果」であり、その原因として微細元素が推論されます（第12・18–20偈）。</p>
+<p class="read">→ 対訳で読む：<a href="bhogakarika-taiyaku.html#s3">§3 元素</a>／<a href="bhogakarika-taiyaku.html#h3-5">3.5 性質と性質保持者は別でない</a></p>
+</section>
+
+<!-- ===================================================== 6 -->
+<section id="indriya">
+<h2><span class="no">6</span>器官と内的器官</h2>
+<div class="cols">
+  <div class="card"><h4>行為器官（第21–23偈）</h4>生殖器＝歓喜、足＝移動、肛門＝排泄、口＝言葉、手＝把持。働きの有無がその器官に依存するので五つ。眉を動かすなどの働きは、これらに含まれるので器官は無数にならない。</div>
+  <div class="card"><h4>知覚器官（第24–26偈）</h4>耳・皮膚・眼・舌・鼻。働きは、対象が近くにあるときの粗い把握（<i>ālocana</i>）。器官は単なる場所（耳の穴など）ではない。場所があっても能力が欠ければ知は生じない。</div>
+  <div class="card"><h4>内的器官（第27偈）</h4>外的器官だけでは、意欲・発動・覚知は成り立たない。それぞれを成り立たせるのが、意・我執・統覚。</div>
+</div>
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 210" role="img" aria-label="三つの内的器官とその作用">
+  <g font-size="13">
+  <rect x="14" y="20" width="190" height="80" rx="9" class="bx"/><text x="109" y="46" text-anchor="middle" font-weight="700">意 <tspan class="ia" font-weight="400">manas</tspan></text><text x="109" y="68" text-anchor="middle" class="acc">意欲 <tspan class="ia">icchā</tspan></text><text x="109" y="88" text-anchor="middle" font-size="11" class="mut">素早く動く・一度に一つの知</text>
+  <rect x="225" y="20" width="190" height="80" rx="9" class="bx"/><text x="320" y="46" text-anchor="middle" font-weight="700">我執 <tspan class="ia" font-weight="400">ahaṅkāra</tspan></text><text x="320" y="68" text-anchor="middle" class="acc">発動 <tspan class="ia">saṃrambha</tspan></text><text x="320" y="88" text-anchor="middle" font-size="11" class="mut">五つの風を動かす・「私」の意識</text>
+  <rect x="436" y="20" width="190" height="80" rx="9" class="bx"/><text x="531" y="46" text-anchor="middle" font-weight="700">統覚 <tspan class="ia" font-weight="400">buddhi</tspan></text><text x="531" y="68" text-anchor="middle" class="acc">覚知 <tspan class="ia">bodha</tspan></text><text x="531" y="88" text-anchor="middle" font-size="11" class="mut">構想・了解・想起</text>
+  <rect x="14" y="128" width="612" height="60" rx="9" fill="var(--band)" stroke="var(--line)"/>
+  <text x="320" y="152" text-anchor="middle" font-weight="700">輿を担ぐ人々のように（第28偈）</text>
+  <text x="320" y="174" text-anchor="middle" font-size="12" class="mut">内に向かう器官と外に向かう器官が一緒になって意欲などを生む。一つが欠けると働きは起こらない。</text>
+  </g>
+</svg></div>
+<figcaption><b>図5　三つの内的器官と、それが成り立たせる三つの作用。</b>作用が違うので原因（器官）も三つ別にある（第47偈）。想起・直観などはどれも「覚知させる」ので、まとめて統覚の作用とされる。</figcaption>
+</figure>
+<h3>退けられる三つの説</h3>
+<div class="cols">
+  <div class="card op"><h4>生気が内的器官だ（第30–31偈）</h4>生気（風）は努力なしには働かない。その努力を成り立たせる器官が別に要る。風なので、外の風と同じく精神性も顕れない。</div>
+  <div class="card op"><h4>発動は感官の共通の作用だ（第34偈）</h4>感官のどれか一つが欠けても「私」の意識は生じる。だから我執は感官とは別にある。</div>
+  <div class="card op"><h4>感官は元素からなる（第37–42偈）</h4>根拠とされる「対象の限定」がそもそも成り立たない。皮膚は四つの元素の触を捉え、眼は三つの実体の色を捉える。対象の限定の原因は、人の目的を与える業である。</div>
+</div>
+<div class="note"><b>統覚は意識されないのか</b>　ニヤーヤは統覚（知）を自己の性質とし、それ自体は享受されるものではないとします。サディヨージョーティスは、グナを伴う点では他の物と同じなのに、統覚だけを「意識されないもの」とする論理を皮肉ります（第48偈）。統覚も享受対象です。</div>
+<p class="read">→ 対訳で読む：<a href="bhogakarika-taiyaku.html#s4">§4 器官と内的器官</a>／<a href="bhogakarika-taiyaku.html#h4-8">4.8 感官が元素からなるという説の否定</a>／<a href="bhogakarika-taiyaku.html#h4-11">4.11 統覚は享受対象である</a></p>
+</section>
+
+<!-- ===================================================== 7 -->
+<section id="king">
+<h2><span class="no">7</span>王と兵士——手段と享受対象の階層</h2>
+<div class="flow">
+  <div><b>王</b>勝利のために兵士を用いる</div><span>＝</span>
+  <div><b>個我</b>覚知のために統覚などを用いる</div><span>／</span>
+  <div><b>勝利は兵士の上に起こる</b>が、行為主体は王</div><span>＝</span>
+  <div><b>覚知は統覚の上に起こる</b>が、行為主体は人</div>
+</div>
+<p>兵士にとって勝利は自分のためではないように、統覚など（「大」）にとっても覚知は自分のためではありません。だから統覚などは、人の覚知の<b>手段</b>です（第50–53偈）。内と外の器官は享受の直接の手段であり、享受対象もそれなしには享受がないので手段に数えられます（第49偈）。</p>
+<div class="pyr">
+  <div class="l0">享受者：人（個我）</div>
+  <div class="l1">最上の享受対象：統覚の「姿」（八つの状態）と、そこから生じる「認識」<small>迷妄・苦・楽の形をとる（第54偈）</small></div>
+  <div class="l3">直接の手段：内的器官・外的器官</div>
+  <div class="l4">間接の享受対象：マーヤーから世界までの事物<small>統覚の覚知を生むためにある</small></div>
+</div>
+<p class="read">→ 対訳で読む：<a href="bhogakarika-taiyaku.html#s5">§5 王と兵士の喩え</a>／<a href="bhogakarika-taiyaku.html#h6-1">6.1 享受対象の区分</a></p>
+</section>
+
+<!-- ===================================================== 8 -->
+<section id="bhava">
+<h2><span class="no">8</span>統覚の八つの状態と四つの認識</h2>
+<p>統覚には、業から生じる八つの「状態」（<i>bhāva</i>）があります。サーンキヤの枠組み（『サーンキヤ・カーリカー』23）と同じ八つですが、タマス性3・ラジャス性1・サットヴァ性4と分けます（第55偈）。これらは解脱で完全に消えるので、自己の性質ではありません（第56偈）。</p>
+<div class="tbl"><table>
+<tr><th>性質</th><th>状態</th><th>修得的・自然的な状態の果報（第57偈）</th></tr>
+<tr><td rowspan="3">タマス</td><td>非法 <i>adharma</i></td><td>下界（地獄）へ赴く</td></tr>
+<tr><td>無知 <i>ajñāna</i></td><td>束縛</td></tr>
+<tr><td>無主宰力 <i>anaiśvarya</i></td><td>挫折</td></tr>
+<tr><td>ラジャス</td><td>欲着 <i>rāga</i></td><td>輪廻</td></tr>
+<tr><td rowspan="4">サットヴァ</td><td>法 <i>dharma</i></td><td>天界</td></tr>
+<tr><td>知 <i>jñāna</i></td><td>解脱（他学派のいう解脱）</td></tr>
+<tr><td>離欲 <i>vairāgya</i></td><td>原質への融没</td></tr>
+<tr><td>主宰力 <i>aiśvarya</i></td><td>挫折<small>（第3句と同じ語。暫定）</small></td></tr>
+</table></div>
+<p>状態には生得的（<i>sāṃsiddhika</i>）・修得的（<i>vainayika</i>）・自然的（<i>prākṛta</i>）の三種があり、生得的なものには別の果報の系列（生存・地位からの転落・障り・享受への執着・従う者の上に立つこと・正しい見方・享受への無関心）が説かれます（第58–59偈）。偈が簡潔なため、対応関係の和訳は暫定的です。</p>
+<h3>状態が粗大化した四つの「認識」</h3>
+<div class="cols">
+  <div class="card"><h4>成就 <i>siddhi</i>（第60偈）</h4>顕れたもの・顕れていないもの・知る者についての正しい覚知。欲着だけに塗られた法などから生じる。</div>
+  <div class="card"><h4>満足 <i>tuṣṭi</i>（第61偈）</h4>下位の原理で自己を捉えたと思い込み、「目的を果たした」と思う知。</div>
+  <div class="card"><h4>無能力 <i>aśakti</i>（第62偈）</h4>感官の欠如によって、歓喜などの働きに能力がないこと。</div>
+  <div class="card"><h4>倒錯 <i>viparyaya</i>（第63偈）</h4>事物のとおりでない知。</div>
+</div>
+<p class="read">→ 対訳で読む：<a href="bhogakarika-taiyaku.html#s6">§6 統覚の状態と認識</a></p>
+</section>
+
+<!-- ===================================================== 9 -->
+<section id="bhoktr">
+<h2><span class="no">9</span>享受者の論証——五つの論敵</h2>
+<p>統覚の知は「生じたもの」として経験されるので、享受されるものです。そしてその経験そのものが享受であり、享受者がいることを知らしめます。「成就させる者なしに成就はない」からです（第64–65偈）。この自己の存在をめぐって、本書は五つの立場と論争します。</p>
+<div class="tbl"><table>
+<tr><th>論敵</th><th>主張</th><th>反論の要点</th></tr>
+<tr><td>仏教<span class="tag r">§7.2</span></td><td>推論は知覚との合致がなければ認識手段でない。知を離れた自己はない</td><td>知覚自身も別の認識手段との合致を必要としない。推論の逸脱は肯定的・否定的随伴で退けられる。「一般的に見られたもの」の推論で、身体の活動から統覚、統覚の覚知から享受者が推論される（第66–69偈）</td></tr>
+<tr><td>チャールヴァーカ<span class="tag r">§7.3</span></td><td>地などの集合（身体）が享受者だ</td><td>身体の精神性は、どの認識手段でも確定できない。元素があっても精神性のない場合がある。身体は粗糖などと同じく享受されるもの（第70–72偈）</td></tr>
+<tr><td>感官精神論<span class="tag r">§7.4</span></td><td>感官が精神的だ</td><td>感官は享受されるもの・器官なので非精神的。享受者は精神を本性とする人（第72偈）</td></tr>
+<tr><td>サーンキヤ<span class="tag r">§7.6</span></td><td>人は転変しないので享受しない。行為主体は原質だ</td><td>享受しないなら享受者と解脱者の区別がなくなり、人のための原質の活動も無意味になる（第76–77偈）</td></tr>
+<tr><td>ニヤーヤ<span class="tag r">§7.8</span></td><td>精神性は自己に内属する性質（知）だ</td><td>精神性は人の本来の姿そのもの。「人にだけ知が生じる」ことを業で説明しても、業は自己にない。迷妄が迷妄的なものと別でないように、精神性は精神的な事物と別でない（第80–82偈）</td></tr>
+</table></div>
+<div class="note"><b>変化しない享受者</b>　自己が享受するなら変化して無常になる、という反論には、マーヤーによって成し遂げられるのは本来の姿の顕現であって変化ではない、と答えます。享受対象による染色は自己が透明だからであり、転変ではありません（第78–79偈）。</div>
+<p class="read">→ 対訳で読む：<a href="bhogakarika-taiyaku.html#s7">§7 享受者の論証</a></p>
+</section>
+
+<!-- ===================================================== 10 -->
+<section id="kancuka">
+<h2><span class="no">10</span>鎧——カラー・ヴィディヤー・欲着、そして時と限定</h2>
+<p>原質より上位にあって自己を包み、享受を可能にする原理を「鎧」（<i>kañcuka</i>）と呼びます。本偈は三つを論じ（第83偈）、註が残りの二つを補います。</p>
+<div class="tbl"><table>
+<tr><th>原理</th><th>はたらき</th><th>論証の要点</th></tr>
+<tr><td>カラー <i>kalā</i></td><td>働かせるもの</td><td>人は独立した行為主体だが、業・感官などは斧のような道具なので、それを使う行為主体がいる。ただし自己は束縛されているので、その行為主体性はカラーの恩恵による（第98–103偈）</td></tr>
+<tr><td>ヴィディヤー <i>vidyā</i></td><td>器官</td><td>統覚は三グナからなり区別がないので、自らの覚知を区別して人に示せない。灯火を見るときに眼が要るように、統覚を見分ける器官がヴィディヤー（第93–97偈）</td></tr>
+<tr><td>欲着 <i>rāga</i></td><td>染めるもの</td><td>享受対象を経験したのちに執着が起こる。その執着を成り立たせるため、享受に染める欲着がある。統覚の「姿」としての欲着とは別のもの（第90–92偈）</td></tr>
+<tr><td>時 <i>kāla</i><span class="tag g">註</span></td><td>区切るもの</td><td>享受を「長く」「短く」と区切る。ニヤーヤの常住の時と違い、マーヤーから生じた無常のもの</td></tr>
+<tr><td>限定 <i>niyati</i><span class="tag g">註</span></td><td>定めるもの</td><td>業の果報が、その業をなした本人に確実に帰するよう定める。王が盗賊から収穫を守るように</td></tr>
+</table></div>
+<div class="note"><b>なぜカラーが要るか</b>　自己の行為主体性が何にも依存しないなら、カラーとの結合以前から自己はすべてをなし、最高主宰神のように全知になってしまいます。全知者が自分の苦のために行為することはありえません（第101–103偈）。</div>
+<p class="read">→ 対訳で読む：<a href="bhogakarika-taiyaku.html#s8">§8 上位の原理</a>／<a href="bhogakarika-taiyaku.html#h8-7">8.7 カラーと人の行為主体性</a>／<a href="bhogakarika-taiyaku.html#h8-8">8.8 カラーからの生起、時と限定</a></p>
+</section>
+
+<!-- ===================================================== 11 -->
+<section id="sukshma">
+<h2><span class="no">11</span>微細身と自己の多数性</h2>
+<p>地からカラーまでの原理の集まりが微細身（「運び身」<i>ātivāhika</i>）です。業を享受によって運び去る（滅ぼす）のでこう呼ばれ、普通の者の感官では捉えられません（第7–8偈）。業に従って胎から胎へ移り、各世界で生まれる粗大な身体に入って果報を受けます（第112偈）。</p>
+<div class="cols">
+  <div class="card"><h4>人ごとに別々（第105–107偈）</h4>微細身が全員に一つなら、楽・苦の違いを説明できない。「業の違いによる」と言っても、業をなすこと自体が微細身との結びつきによるので、微細身が一つなら業も違いようがない。</div>
+  <div class="card"><h4>自己は多数（第108偈）</h4>同じ理由で自己も多数。一人が楽しみ別の人が苦しみ、一人が生まれ別の人が死ぬことは、自己が一つなら成り立たない（不二論批判）。</div>
+  <div class="card"><h4>微細身は遍在しない（第109–110偈）</h4>結果なので壺のように遍在しない。一方、自己は遍在する。自己が限られた大きさなら、解脱で全知になることが自己の転変になってしまう。</div>
+</div>
+<p class="read">→ 対訳で読む：<a href="bhogakarika-taiyaku.html#h3-2">3.2 微細身</a>／<a href="bhogakarika-taiyaku.html#s9">§9 微細身と自己の多数性</a></p>
+</section>
+
+<!-- ===================================================== 12 -->
+<section id="bhuvana">
+<h2><span class="no">12</span>諸世界——原理ごとの層</h2>
+<p>微細身は人ごとの「個別的な創造」、諸世界は多くの人が共に住む「共通の創造」です（第111偈）。諸世界は原理ごとに層をなし、各層に統べる神格がいます（第112–116偈とその註）。</p>
+<div class="pyr">
+  <div class="l0">カラー：ヴァーマなど八つの円（六十四の大都城）</div>
+  <div class="l1">根本原質：クローデーシャら八ルドラの都の列</div>
+  <div class="l2">性質の頂（グナマスタカ）：ヴァーマデーヴァら十三ルドラ</div>
+  <div class="l2">性質の原理：クリタなどの八群／統覚：ピシャーチャなど八つの神的な生まれ</div>
+  <div class="l3">微細元素〜我執：グヒヤ・アティグヒヤ・グヒヤタラ・パヴィトラ・スターヌの五つの八群</div>
+  <div class="l3">微細元素から生じた元素：ヴィーラバドラが統べる百ルドラの世界</div>
+  <div class="l4">粗大元素（梵卵の内）：地獄からサティヤ界まで<small>下＝カーラーグニ、中＝ハータカ（地下界の主）、上＝シュリーカンタ（ルドラ界の主）</small></div>
+</div>
+<p>このほか、時と限定の原理にもそれぞれ世界があります（『ムリゲーンドラ』の引用）。書物によって世界の数が違うのは、ある世界を別の世界に含めて数えるからにすぎない、とアゴーラシヴァは言います。</p>
+<p class="read">→ 対訳で読む：<a href="bhogakarika-taiyaku.html#s10">§10 世界の創造</a>／<a href="bhogakarika-taiyaku.html#h10-2">10.2 諸世界の配列</a></p>
+</section>
+
+<!-- ===================================================== 13 -->
+<section id="maya">
+<h2><span class="no">13</span>マーヤー——世界の最上の質料因</h2>
+<div class="cols">
+  <div class="card"><h4>世界の種子（第117偈）</h4>カラー以下の不浄な世界すべての、直接・間接の質料因。帰滅のとき世界がその中に「収まる」（<i>mā</i>）ので「マーヤー」。</div>
+  <div class="card"><h4>力の集まり（第118偈）</h4>多様で無限の結果が見られるので、多様な力をもつ。因中有果論により、結果はすべて力の形でそこにある。</div>
+  <div class="card"><h4>一つで常住（第119偈）</h4>多数の非精神的なものは壺のように滅びる。マーヤーは多数ではないので、非精神的でも常住。</div>
+  <div class="card"><h4>遍在（第120偈）</h4>無限の人々のために、あらゆる所ですべての結果を生む。転変は全体ではなく一部分で起こる（ギーと虫の喩え）。</div>
+</div>
+<h3>なぜ帰滅があるのか</h3>
+<div class="flow">
+  <div><b>マーヤーの休息</b>享受を生み続けたマーヤーの力を、眠りで回復させる</div><span>＋</span>
+  <div><b>自己の休息</b>生存に疲れた者たちを休ませる</div><span>＋</span>
+  <div><b>業の成熟</b>眠りのあいだも主は業を成熟させる</div>
+</div>
+<p>輪廻は無始なので、創造が何回目かを数えることはできません（第122偈）。清浄なマーヤー（ビンドゥ）と清浄道の世界も聖典は説きますが、そこへの到達は下位の解脱なので、享受を論じる本書では扱いません。</p>
+<p class="read">→ 対訳で読む：<a href="bhogakarika-taiyaku.html#s11">§11 マーヤー</a></p>
+</section>
+
+<!-- ===================================================== 14 -->
+<section id="mala">
+<h2><span class="no">14</span>垢の論証——享受の根本原因</h2>
+<p>自己は本来シヴァと同じく全知・全能です。それなのにわずかに知るためにもカラーなどを必要とするのは、知と行為が覆われているからです。覆いのない太陽の光は、照らし出す道具を必要としません（第124・129–131偈）。その覆いが垢（<i>mala</i>）、ここでは「対象をもつこと」（<i>viṣayitva</i>）と呼ばれます。</p>
+<h3>垢と業、どちらが原因か</h3>
+<div class="tbl"><table>
+<tr><th>存在</th><th class="c">垢</th><th class="c">業</th><th class="c">生まれる（マーヤーと結びつく）</th><th>この例が示すこと</th></tr>
+<tr><td>有カラー者 <i>sakala</i>（普通の輪廻者）</td><td class="yes">あり</td><td class="yes">あり</td><td class="yes">生まれる</td><td>両方そろうと生まれる</td></tr>
+<tr><td>識独存者 <i>vijñānakevalin</i></td><td class="yes">あり</td><td class="no">なし</td><td class="no">生まれない</td><td>垢だけでは足りない（第128偈）</td></tr>
+<tr><td>解脱者</td><td class="no">なし</td><td class="no">なし</td><td class="no">生まれない</td><td>業の力は垢なしには働かない（第126偈）</td></tr>
+</table></div>
+<div class="note"><b>結論</b>　「業だけで十分」（第125偈）も「垢だけで十分」（第127偈）も成り立たない。垢と業の二つがそろって、マーヤーとの結びつきの原因となる。</div>
+<h3>垢の四つの特徴と、人ごとの力</h3>
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 230" role="img" aria-label="垢は一つだが、自己ごとに定まった力をもつ">
+  <g font-size="13">
+  <rect x="220" y="14" width="200" height="56" rx="10" fill="var(--soul)" stroke="var(--soul-ink)"/>
+  <text x="320" y="38" text-anchor="middle" class="tS" font-weight="700">垢（一つ）</text>
+  <text x="320" y="58" text-anchor="middle" class="tS" font-size="11">無始・無始の結びつき・共通・不滅</text>
+  <g class="ln"><path d="M260 70 L90 120"/><path d="M290 70 L240 120"/><path d="M350 70 L400 120"/><path d="M380 70 L550 120"/></g>
+  <g font-size="12">
+  <rect x="30" y="120" width="120" height="40" rx="8" class="bxS"/><text x="90" y="138" text-anchor="middle" class="tS">力 A</text><text x="90" y="153" text-anchor="middle" class="tS" font-size="10.5">自己 A を覆う</text>
+  <rect x="180" y="120" width="120" height="40" rx="8" class="bx" stroke-dasharray="4 3"/><text x="240" y="138" text-anchor="middle" class="mut">力 B（成熟・退く）</text><text x="240" y="153" text-anchor="middle" class="acc" font-size="10.5">自己 B だけ解脱</text>
+  <rect x="340" y="120" width="120" height="40" rx="8" class="bxS"/><text x="400" y="138" text-anchor="middle" class="tS">力 C</text><text x="400" y="153" text-anchor="middle" class="tS" font-size="10.5">自己 C を覆う</text>
+  <rect x="490" y="120" width="120" height="40" rx="8" class="bxS"/><text x="550" y="143" text-anchor="middle" class="tS">……</text>
+  </g>
+  <text x="320" y="196" text-anchor="middle" font-size="12" class="mut">一人の解脱で全員が解脱することはない。力の退く時期は人ごとに違う（第132・139偈）。</text>
+  </g>
+</svg></div>
+<figcaption><b>図6　垢の単一性と力の多数性。</b>垢は全員に共通の一つのものだが、自己ごとに定まった無数の力をもつ。ある人の力が成熟して退けば、その人だけが解脱する。</figcaption>
+</figure>
+<div class="cols">
+  <div class="card op"><h4>結びつきに始まりがあるなら（第134–135偈）</h4>原因があれば無限遡及。原因がなければ、解脱者やシヴァにも原因なしに縛りが生じ、解脱も主宰神もなくなる。</div>
+  <div class="card op"><h4>垢が人ごとに別々なら（第136偈）</h4>多数の非精神的なものは無常なので、生じたり滅したりし、上の過失に戻る。</div>
+  <div class="card op"><h4>無始の垢が滅するなら（第137偈）</h4>同じく不生のマーヤー・シヴァ・自己も滅することになる。</div>
+  <div class="card op"><h4>大迷妄が垢だ（第133偈）</h4>プラクリティ由来の大迷妄はカラーとの結びつきの後に生じる。最初に覆われていない魂を、後から覆うことはできない。</div>
+</div>
+<div class="note"><b>生来の縛りと外来の縛り</b>　無始から自己を覆う垢だけが「生来の」（<i>sahaja</i>）縛りであり、マーヤーと業は後から加わる「外来の」（<i>āgantuka</i>）縛りです（第139偈の註）。</div>
+<p class="read">→ 対訳で読む：<a href="bhogakarika-taiyaku.html#s12">§12 垢の論証</a>／<a href="bhogakarika-taiyaku.html#s13">§13 垢の本性</a></p>
+</section>
+
+<!-- ===================================================== 15 -->
+<section id="klesha">
+<h2><span class="no">15</span>慢心などの煩悩と三つの状態</h2>
+<p>『マタンガ』などは、迷妄・慢心などを「生来の垢」と呼びます。サディヨージョーティスは、これらは垢そのものの働きではない、とします。カラーをもたない魂には、垢があってもこれらが現れないからです（第140偈）。アゴーラシヴァはこう調停します。煩悩はマーヤー由来のグナを質料因とし、垢を補助因として生じるので「生来の」と呼ばれる、と。</p>
+<div class="tbl"><table>
+<tr><th>性質</th><th>煩悩（第143偈）</th></tr>
+<tr><td>タマス</td><td>慢心 <i>mada</i>・迷妄 <i>moha</i></td></tr>
+<tr><td>サットヴァ</td><td>執着 <i>abhiṣvaṅga</i></td></tr>
+<tr><td>ラジャス</td><td>苦悩 <i>paritāpa</i>・惑乱 <i>bhrama</i></td></tr>
+</table></div>
+<p>これらは内的器官にある性質の働きであり、これと別の「垢の働き」としての慢心などはありません（第143–144偈）。垢そのものの働きは、知と行為を妨げることと、業と組んで輪廻を引き起こすことの二つだけです（第145偈）。</p>
+<div class="flow">
+  <div><b>原理に溶け込んだ者</b><i>pralayākala</i><br>煩悩は<b style="display:inline">眠っている</b></div><span>→</span>
+  <div><b>ヨーガ行者</b><br>堤に<b style="display:inline">抑えられている</b></div><span>→</span>
+  <div style="border-color:var(--red)"><b>対象に執着する者</b><i>sakala</i><br>多様で<b style="display:inline">強大</b></div>
+</div>
+<p>最終偈（第146偈）は、煩悩の状態をこの三種の者に配分します。アゴーラシヴァが挙げる異読「途切れたり強大であったり」（<i>vicchinnodāra</i>）は、『ヨーガ・スートラ』2.4 の煩悩の四状態と同じ語彙です。こうして手段をともなう享受が説き終えられ、解脱は別の論書に譲られます。</p>
+<p class="read">→ 対訳で読む：<a href="bhogakarika-taiyaku.html#s14">§14 慢心などの煩悩</a>／<a href="bhogakarika-taiyaku.html#s15">§15 跋文</a></p>
+</section>
+
+<!-- ===================================================== 16 -->
+<section id="gloss">
+<h2><span class="no">16</span>用語集</h2>
+<dl class="gl">
+<dt>享受<i>bhoga</i></dt><dd>統覚に生じた楽・苦などの状態の影が、自己の精神性に映って顕れること</dd>
+<dt>享受の手段<i>bhogasādhana</i></dt><dd>カラーから元素までの原理、身体、世界。すべてマーヤー由来で非精神的</dd>
+<dt>垢<i>mala</i></dt><dd>自己の知と行為を無始から覆うもの。一つで常住だが、人ごとに定まった力をもつ。「塗膏」<i>añjana</i>、「対象をもつこと」<i>viṣayitva</i>、「パシュ」とも呼ばれる</dd>
+<dt>三つの束縛</dt><dd>垢・業・マーヤー。これらをもつ魂を有カラー者（<i>sakala</i>）という</dd>
+<dt>マーヤー<i>māyā</i></dt><dd>不浄な世界の最上の質料因。世界の種子。一つ・常住・遍在・非精神的</dd>
+<dt>カラー<i>kalā</i></dt><dd>マーヤーから生じる最初の原理。自己の行為主体性を一部分働かせる</dd>
+<dt>鎧<i>kañcuka</i></dt><dd>カラー・ヴィディヤー・欲着・時・限定。自己を包んで享受を可能にする原理</dd>
+<dt>微細身<i>sūkṣmadeha / ātivāhika</i></dt><dd>地からカラーまでの原理の集まり。人ごとに別々で、胎から胎へ移る</dd>
+<dt>統覚<i>buddhi</i></dt><dd>覚知を担う内的器官。八つの状態をもち、最上の享受対象となる</dd>
+<dt>状態<i>bhāva</i></dt><dd>統覚の法・非法・知・無知・離欲・欲着・主宰力・無主宰力の八つ</dd>
+<dt>認識<i>pratyaya</i></dt><dd>状態が粗大化したもの。成就・満足・無能力・倒錯の四種</dd>
+<dt>識独存者<i>vijñānakevalin</i></dt><dd>垢だけが残り、業とマーヤーをもたない魂。生まれない</dd>
+<dt>帰滅無カラー者<i>pralayākala</i></dt><dd>帰滅でマーヤーに溶け込み、カラーをもたない魂。煩悩は眠っている</dd>
+<dt>生来の／外来の<i>sahaja / āgantuka</i></dt><dd>垢は生来の縛り、マーヤーと業は外来の縛り</dd>
+<dt>主宰神<i>īśvara</i></dt><dd>ここではアナンタ。シヴァの意志のもとでマーヤーを撹乱し、不浄な創造をなす</dd>
+</dl>
+</section>
+
+</main>
+<footer>
+  <p>この解説は、Muktabodha Indological Research Institute の電子テクスト（M00005, CC BY-NC 4.0；底本 <i>Aṣṭaprakaraṇam</i>, ed. Kṛṣṇa Śāstrī, Devakottai 1925）にもとづく、このサイトの和訳と解説をもとに作成しました。節の分け方と見出しはこのサイトによるものです。図2の偈の範囲は、対訳の節見出しにしたがっています。</p>
+  <p><a href="bhogakarika-taiyaku.html">原文と和訳の対訳（解説つき）</a>　／　<a href="paramoksanirasa-guide.html">図解 パラモークシャニラーサ</a>　／　<a href="tattvasangraha-guide.html">図解 タットヴァ・サングラハ</a>　／　<a href="index.html">カーダンバリー トップ</a></p>
+</footer>
+</body>
+</html>
