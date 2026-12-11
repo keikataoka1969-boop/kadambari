@@ -1,0 +1,1644 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Svāyambhuvasūtrasaṃgraha 対訳</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Devanagari:wght@400;600&display=swap">
+<style>
+
+/* Layout: 読み物の1カラム（約44em）。図と表は同じ幅の白いパネル。節はテキストの頁順に並べ、各節の頭に原典の頁番号を置く。 */
+:root{
+  --paper:#F2F4F6; --card:#FFFFFF; --ink:#17212B; --muted:#56616E; --line:#D3D9E0;
+  --accent:#0E6673; --accent-soft:#DCEEF0;
+  --jati:#B0432B; --jati-soft:#F8E2DB;
+  --ans:#2C7A4B; --ans-soft:#DDF0E3;
+  --gold:#8F6400; --gold-soft:#F6EBCF;
+  --band:#E5EAF0; --tz:#6A4C9C;
+  --f-display:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-body:"Gentium Book Plus","Zen Kaku Gothic New","Hiragino Sans","Yu Gothic","Noto Sans JP",serif;
+  --f-ia:"Gentium Book Plus","Noto Serif","Times New Roman",serif;
+  --measure:44em;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; --tz:#B9A2EE; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; --tz:#B9A2EE; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.9;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:var(--measure);margin-inline:auto}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.35;margin:0}
+h2{font-size:clamp(1.5rem,4.2vw,2rem);font-weight:800}
+h3{font-size:1.18rem;font-weight:800;margin-top:2.2em;margin-bottom:.5em}
+p{margin:0 0 1em}
+a{color:var(--accent)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+i,.ia{font-family:var(--f-ia)}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;color:var(--accent);font-weight:700}
+.muted{color:var(--muted)}
+.cap{font-size:.86rem;color:var(--muted);line-height:1.75}
+
+/* nav */
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line);
+  margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));
+  padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:auto;white-space:nowrap}
+nav.toc ol{list-style:none;margin:0 auto;padding:0;display:flex;gap:6px;max-width:var(--measure)}
+nav.toc a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-size:.84rem;
+  padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+nav.toc a b{font-family:var(--f-ia);color:var(--accent);font-weight:700}
+
+/* hero */
+header.hero{padding-block:44px 8px}
+.hero h1{font-size:clamp(2.3rem,8vw,3.6rem);font-weight:800;letter-spacing:.01em;margin-block:.2em .15em;font-family:var(--f-ia)}
+.hero .sub{font-family:var(--f-display);font-size:1.18rem;font-weight:600;margin-bottom:1.1em}
+.sample{display:inline-block;font-size:.8rem;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:6px;padding:2px 10px;margin-bottom:1em}
+
+section{padding-block:48px 8px;border-top:1px solid var(--line);margin-top:36px}
+section.first{border-top:0;margin-top:8px}
+.sec-head{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:baseline;margin-bottom:1em}
+.sec-no{font-family:var(--f-display);font-weight:800;font-size:2.4rem;line-height:1;color:var(--accent)}
+.sec-head .sub{grid-column:1 / -1;color:var(--muted);font-size:.92rem;margin-top:6px}
+.pg{font-family:var(--f-ia);font-size:.8rem;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:1px 7px;margin-right:6px;white-space:nowrap}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:12px;margin:0}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-width:0}
+.facts dt{font-size:.76rem;letter-spacing:.12em;color:var(--accent);font-weight:700}
+.facts dd{margin:4px 0 0;line-height:1.7}
+.facts small{color:var(--muted);font-size:.84rem}
+
+/* source text */
+.mula{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px 10px 10px 4px;padding:12px 16px;margin-block:1.2em}
+.mula .src{font-family:var(--f-ia);font-size:1.08rem;line-height:1.75}
+.mula .tr{font-size:.95rem;margin-top:6px;color:var(--ink)}
+.mula .ref{font-size:.76rem;letter-spacing:.08em;color:var(--muted);font-weight:700;display:block;margin-bottom:2px}
+.mula.sutra{border-left-color:var(--gold)}
+.mula.sutra .src{font-weight:700}
+
+/* tables */
+.tbl{overflow-x:auto;margin-block:1.2em 1.6em;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.65}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+thead th{font-size:.78rem;letter-spacing:.06em;color:var(--muted);background:var(--band);font-weight:700;white-space:nowrap}
+td.k{font-weight:700}
+td.k i{white-space:nowrap}
+td .sm{display:block;font-size:.8rem;color:var(--muted);font-weight:400}
+.tbl.min table{min-width:640px}
+tr.grp td{background:var(--band);font-weight:700;font-size:.8rem;letter-spacing:.04em}
+tr.here td{background:var(--gold-soft)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--f-ia)}
+
+/* pills */
+.pill{display:inline-block;font-size:.74rem;font-weight:700;padding:0 8px;border-radius:999px;white-space:nowrap;line-height:1.8}
+.pill.j{background:var(--jati-soft);color:var(--jati)}
+.pill.a{background:var(--ans-soft);color:var(--ans)}
+.pill.g{background:var(--gold-soft);color:var(--gold)}
+.pill.c{background:var(--accent-soft);color:var(--accent)}
+
+/* dialogue */
+.talk{display:grid;gap:10px;margin-block:1.2em}
+.talk .row{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;align-items:start}
+.talk .who{font-size:.8rem;font-weight:700;padding-top:10px;text-align:right;line-height:1.4}
+.talk .who i{display:block;font-weight:400;font-size:.78rem;color:var(--muted)}
+.talk .say{border-radius:10px;padding:10px 14px;font-size:.94rem;line-height:1.7;min-width:0}
+.talk .v .say{background:var(--accent-soft)} .talk .v .who{color:var(--accent)}
+.talk .j .say{background:var(--jati-soft)} .talk .j .who{color:var(--jati)}
+.talk .u .say{background:var(--ans-soft)} .talk .u .who{color:var(--ans)}
+@media (max-width:560px){.talk .row{grid-template-columns:minmax(0,1fr)}.talk .who{text-align:left;padding-top:0}}
+
+/* chart card */
+.karte{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);margin-block:1.2em}
+.karte div{padding:10px 14px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);min-width:0}
+.karte dt{font-size:.74rem;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.karte dt i{color:var(--accent);font-weight:700;margin-left:4px}
+.karte dd{margin:2px 0 0;font-size:.94rem;line-height:1.6}
+.karte-h{background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:10px 10px 0 0;font-weight:700;font-size:.9rem;margin-top:1.4em}
+.karte-h + .karte{border-radius:0 0 10px 10px;margin-top:0}
+
+/* figures */
+figure{margin:1.6em 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+figure .scroll{overflow-x:auto}
+figcaption{font-size:.86rem;color:var(--muted);margin-top:10px;line-height:1.75}
+figcaption b{color:var(--ink)}
+svg text{font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif}
+svg text.ia{font-family:var(--f-ia)}
+.s-ink{fill:var(--ink)} .s-muted{fill:var(--muted)} .s-acc{fill:var(--accent)} .s-jati{fill:var(--jati)} .s-ans{fill:var(--ans)} .s-gold{fill:var(--gold)}
+.s-card{fill:var(--card)} .s-paper{fill:var(--paper)} .s-accsoft{fill:var(--accent-soft)} .s-jatisoft{fill:var(--jati-soft)} .s-anssoft{fill:var(--ans-soft)} .s-goldsoft{fill:var(--gold-soft)} .s-band{fill:var(--band)}
+.st-line{stroke:var(--line)} .st-ink{stroke:var(--ink)} .st-muted{stroke:var(--muted)} .st-acc{stroke:var(--accent)} .st-jati{stroke:var(--jati)} .st-ans{stroke:var(--ans)} .st-gold{stroke:var(--gold)}
+.nofill{fill:none}
+
+/* callouts */
+.point{background:var(--gold-soft);border-radius:10px;padding:14px 18px;margin-block:1.4em}
+.point .lbl{font-size:.76rem;letter-spacing:.12em;font-weight:700;color:var(--gold);display:block;margin-bottom:2px}
+.point p:last-child{margin:0}
+
+/* quiz */
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-block:10px}
+summary{cursor:pointer;font-weight:700}
+details p{margin:.6em 0 0;font-size:.94rem}
+
+dl.gloss{display:grid;grid-template-columns:minmax(9em,auto) minmax(0,1fr);gap:0;margin:0;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+dl.gloss dt,dl.gloss dd{padding:7px 12px;border-bottom:1px solid var(--line);margin:0}
+dl.gloss dt{font-family:var(--f-ia);font-style:italic;font-weight:700;color:var(--accent)}
+dl.gloss dd{font-size:.93rem}
+@media (max-width:520px){dl.gloss{grid-template-columns:minmax(0,1fr)}dl.gloss dt{border-bottom:0;padding-bottom:0}}
+
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:.84rem;color:var(--muted)}
+footer p{margin-bottom:.6em}
+.vprose{font-weight:400;font-style:normal}
+.vind{display:inline-block;padding-left:2.5em}
+
+
+html,body{margin:0}
+body{overflow-x:clip}
+.mula .src.deva{font-family:"Noto Serif Devanagari","Sanskrit Text","Mangal",serif;font-size:1.12rem;line-height:2.05;overflow-wrap:anywhere}
+.mula.sutra .src.deva{font-weight:600}
+.mula .tr{font-size:.98rem;line-height:1.95;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.mula .exp{margin-top:12px;padding:12px 14px;background:var(--band);border-radius:8px;font-size:.92rem;line-height:1.9}
+.mula .exp .lbl{display:inline-block;font-size:.74rem;letter-spacing:.12em;font-weight:700;color:var(--accent);margin-bottom:4px}
+.mula .exp p{margin:0 0 .7em}
+.mula .exp p:last-child{margin-bottom:0}
+.mula .exp .stk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .stk .lbl{color:var(--gold)}
+.mula .exp .chk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .chk .lbl{color:var(--accent)}
+.mula .nt{font-size:.82rem;color:var(--muted);margin-top:6px;line-height:1.7}
+.mula .nt::before{content:"注　";font-weight:700;color:var(--gold)}
+.mula .ref{font-family:var(--f-ia)}
+.hero .deva-title{font-family:"Noto Serif Devanagari",serif;font-size:clamp(1.4rem,5vw,2rem);color:var(--accent);margin:0}
+.tbl td a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:10px;margin-block:1em}
+.howto div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.9rem;line-height:1.7}
+.howto b{display:block;font-size:.76rem;letter-spacing:.1em;color:var(--accent)}
+
+
+.mula.sutra .src.ia.vi,.mula .src.ia.vi{font-weight:400;font-style:italic;font-size:.98rem;color:var(--muted);line-height:1.7;margin-top:4px;overflow-wrap:anywhere}
+.kno{font-family:var(--f-ia);font-size:.72rem;font-style:normal;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:4px;padding:0 6px;margin:0 4px;white-space:nowrap}
+.mula .tr p,.mula .exp p{margin:0 0 .6em}
+.mula .tr p:last-child{margin-bottom:0}
+.sub-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+h5.sub-h{font-family:var(--f-display);font-size:.95rem;font-weight:700;margin:1.5em 0 .35em;color:var(--ink-2,var(--ink))}
+.kada ol{list-style:none;margin:0;padding-left:1.1em;border-left:1px solid var(--line)}
+.kada > ol{padding-left:0;border-left:0}
+.kada li{margin:.15em 0;line-height:1.6}
+.kada a{color:var(--ink);text-decoration:none}
+.kada a:hover{color:var(--accent);text-decoration:underline}
+.kada .n{font-family:var(--f-ia);font-size:.82rem;font-weight:700;color:var(--accent);margin-right:.5em}
+.kada .s{font-family:var(--f-ia);font-size:.8rem;font-style:italic;color:var(--muted);margin-left:.5em}
+.kada li.l1{margin-top:.7em}
+.kada li.l1 > a{font-weight:700}
+.kada details > summary{cursor:pointer;color:var(--muted);font-size:.9rem;margin-bottom:.4em}
+h4.sub-h{font-family:var(--f-display);font-size:1.02rem;font-weight:800;margin:1.8em 0 .4em;color:var(--ink)}
+.sub-h .snum{font-family:var(--f-ia);font-size:.85rem;font-weight:700;color:var(--accent)}
+.sub-h .sk{font-family:var(--f-ia);font-size:.85rem;font-weight:400;color:var(--muted)}
+.chapter-band{text-align:center;padding-block:64px 24px}
+.chapter-band .ch-title{font-size:clamp(1.9rem,6vw,2.6rem);margin-top:.2em}
+.mula .exp .stk.first{margin-top:0;padding-top:0;border-top:0}
+.point.stk-pt .lbl{color:var(--accent)}
+.mula .exp .stk.pv3 .lbl{color:var(--ans)}
+.mula .exp .stk.pv3 p{margin:0}
+.mula .exp .stk.tz .lbl,.howto b.tzb{color:var(--tz)}
+.mula .exp .stk.tz p{margin:0 0 .5em}
+.mula .exp .stk.tz p:last-child{margin-bottom:0}
+.mula .exp .stk.tz b{color:var(--tz);font-weight:700}
+.tznote{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--tz);border-radius:10px;padding:12px 16px;margin-top:1.2em;font-size:.92rem;line-height:1.85}
+.tznote h3{margin-top:0;color:var(--tz);font-size:1.05rem}
+.tznote ul{margin:.3em 0 0;padding-left:1.2em}
+.tznote li{margin-bottom:.35em}
+nav.toc a.chp{background:var(--accent);color:var(--card);border-color:var(--accent);font-weight:700}
+
+
+/* additions for the Tattvasaṃgraha page */
+.mula .tr blockquote.q{margin:.5em 0 .6em 1.2em;padding:2px 0 2px 12px;border-left:2px solid var(--line);color:var(--ink)}
+.mula .tr blockquote.q p{margin:0 0 .3em}
+.mula .tr p.cl{margin-top:-.3em}
+.mula .tr ol.lab{list-style:none;margin:.4em 0;padding:0 0 0 2.6em}
+.mula .tr ol.lab li{position:relative;margin:.2em 0}
+.mula .tr ol.lab li>.n{position:absolute;left:-2.6em;width:2.4em;text-align:right;color:var(--muted)}
+.mula .tw{overflow-x:auto;max-width:100%;margin:.5em 0}
+.mula .tr,.mula .exp{min-width:0;overflow-wrap:anywhere}
+.mula table.trt{width:auto;font-size:.86rem;border-collapse:collapse}
+.mula table.trt td{padding:2px 10px;border-bottom:0}
+.mula table.trt td.br{border-right:1px solid var(--line)}
+.mula table.trt td.bt{border-top:1px solid var(--line)}
+.mula table.trt td.bl{border-left:1px solid var(--line)}
+.mula table.trt td.ac{text-align:center} .mula table.trt td.ar{text-align:right}
+.mula .exp p{margin:0 0 .4em;line-height:1.85}
+.mula .exp p:last-child{margin-bottom:0}
+.mula :target{background:var(--gold-soft);border-radius:4px}
+.mula .ref a{color:var(--muted)}
+.mula .tr blockquote.trv,.mula .tr .vn{all:unset}
+
+</style>
+<style>
+/* additions for the Paramokṣanirāsa / Svāyambhuva pages */
+.mula.quote{border-left-color:var(--line);background:var(--card)}
+.mula.quote .src.deva{font-size:1.04rem}
+.mula.root{border-left-color:var(--tz)}
+.mula.root .ref{color:var(--tz)}
+.kada .s{font-size:.76rem}
+.sec-head .sub .ia{font-style:italic;margin-right:6px}
+.chapter-band .ia{font-style:italic;margin-top:.4em}
+.chapter-band .deva-title{margin-top:.3em}
+.mula .src.ia.vi{font-size:.95rem}
+</style>
+</head>
+<body>
+<nav class="toc" aria-label="目次">
+  <ol>
+    <li><a href="svayambhuva-guide.html" class="chp">図解へ</a></li>
+    <li><a href="#intro">入口</a></li>
+    <li><a href="#map">全体の地図</a></li><li><a href="#kada">科段</a></li><li><a href="#s1"><b>1</b>魂の考察</a></li><li><a href="#s2"><b>2</b>束縛の考察</a></li><li><a href="#s3"><b>3</b>恩寵の力</a></li><li><a href="#s4"><b>4</b>道（アドヴァン）</a></li>
+  </ol>
+</nav>
+<header class="hero wrap">
+  <div class="eyebrow">シャイヴァ・シッダーンタを読む</div>
+  <h1>Svāyambhuvasūtrasaṃgraha</h1>
+  <p class="deva-title" lang="sa">स्वायंभुवसूत्रसंग्रहः विद्यापादः</p>
+  <p class="sub">聖典『スヴァーヤンブヴァ・スートラサングラハ』知識部（ヴィディヤーパーダ）とサディヨージョーティスの註を，原文・和訳でテキスト順に読む</p>
+  <span class="sample">対訳　全4章69偈と註</span>
+  <p><a href="svayambhuva-guide.html">→ 図解 スヴァーヤンブヴァ・スートラサングラハ（魂の三つの状態・三つの束縛・三十六原理・力の降り方・六つの道などを図と表で）</a></p>
+  <p>シャイヴァ・シッダーンタの二十八聖典（アーガマ）の一つ『スヴァーヤンブヴァ』の，教理を扱う「知識部」です。冒頭で「知識とディークシャー」を主題に掲げ，<strong>魂（パシュ）・束縛（パーシャ）・恩寵の力（シャクティ）・道（アドヴァン）</strong>の四章で，縛られた魂がシヴァの恩寵とディークシャー（入門儀礼）によって解き放たれるまでの道筋を説きます。</p>
+  <p>註釈者サディヨージョーティスはこの派の最初期の理論家で，マラ（根源的な汚れ）の存在をサーンキヤなど他派に対して論証し，遍在する魂と主にとって「道」とは何かを，ディークシャーの儀礼の順序から説明します。このページでは，Filliozat 1994 の校訂テクストを底本とした本文（デーヴァナーガリー）と，サンスクリットからの和訳とを，段落ごとに対照させました。必要に応じて「解説」を付けています。</p>
+</header>
+
+<main>
+<section id="intro" class="first wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">まず30秒で</h2></div>
+  <dl class="facts">
+    <div><dt>本文</dt><dd><i>Svāyambhuvasūtrasaṃgraha</i>, vidyāpāda<br><small>シャイヴァ・シッダーンタの二十八根本聖典のうち，伝承の一覧で第13に数えられ，サダーシヴァのアゴーラ面から生じたとされる『スヴァーヤンブヴァ』の知識部。スヴァヤンブー（ブラフマー）が師ニダネーシャから受けた言葉を弟子たちに語る，という枠をもつ。スヴァヤンブー自身の偈は 1.1, 1.4, 1.7–8, 3.7–9 で，残りはニダネーシャの言葉とされる</small></dd></div>
+    <div><dt>註釈</dt><dd>Sadyojyotis（サディヨージョーティス）<br><small>シャイヴァ・シッダーンタ最初期の理論家。675–725年頃。『ラウラヴァ・ヴリッティ』『モークシャ・カーリカー』『ナレーシュヴァラ・パリークシャー』などの作者。師はウグラジョーティ。この註（ṭīkā）は第4章第7偈で終わる</small></dd></div>
+    <div><dt>構成</dt><dd>4章・69偈<br><small>第1章 魂の考察（20偈）・第2章 束縛の考察（26偈）・第3章 恩寵の力（16偈）・第4章 道（7偈）。偈番号は Filliozat 版による</small></dd></div>
+    <div><dt>底本</dt><dd>Pierre-Sylvain Filliozat 1994<br><small><i>The Tantra of Svayaṃbhū, vidyāpāda, with the commentary of Sadyojyoti</i>, New Delhi: IGNCA / Motilal Banarsidass（Kalāmūlaśāstra Series 13）。異読（pāṭhabheda）の番号と脚注を除いた本文のみ。OCR に由来する明らかな誤りは校訂本の読みに戻した</small></dd></div>
+    <div><dt>和訳</dt><dd>このページのためにサンスクリットから訳したもの<br><small>Filliozat の英訳と照合し，解釈が分かれる箇所は原則として Filliozat 訳に従った。［　］は訳者の補い，（　）は言い換え・原語。［反論］［答］は対論の話者の区別</small></dd></div>
+    <div><dt>この対訳</dt><dd>235のブロック<br><small>原文の段落を単位として，偈（スートラ）・引用・註を区別して並べた。偈にはローマ字転写を添えた</small></dd></div>
+  </dl>
+
+  <h3>このページの読み方</h3>
+  <div class="howto">
+    <div><b>番号</b>各ブロック左上の <span class="ia">SvSS 1.5</span> は本文（<i>Svāyambhuvasūtrasaṃgraha</i>）第1章第5偈，<span class="ia">Vṛtti ad 1.5</span> はそこまでの偈に対するサディヨージョーティスの註</div>
+    <div><b>原文</b>デーヴァナーガリー。偈は紫の線のブロックで，下にローマ字転写。<span class="kno">1.5</span> は偈の番号。灰色の線は引用と奥書</div>
+    <div><b>和訳</b>サンスクリットからの訳。註が引く偈の語句は「　」で示した</div>
+    <div><b>解説</b>灰色の欄。論の流れ，術語，論敵，典拠を短く説明した</div>
+  </div>
+</section>
+
+<section id="map" class="wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">全体の地図</h2><span class="sub">章ごとに，このページで付けた小見出しを並べた</span></div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>章</th><th>見出し</th><th>偈</th><th>小見出し</th></tr></thead>
+      <tbody>
+<tr><td class="num">1</td><td class="k"><a href="#s1">魂の考察</a><span class="sm">paśuvicāraḥ</span></td><td class="num">vv.1–20</td><td class="sm">帰敬と主題の提示・解脱への道筋——力の降下からディークシャーへ</td></tr>
+<tr><td class="num">2</td><td class="k"><a href="#s2">束縛の考察</a><span class="sm">pāśavicāraḥ</span></td><td class="num">vv.1–26</td><td class="sm">マラ——無始の汚れ・マーヤー——世界の種子・カルマン——果報と身体の原因・三つの実在と三つの結果・ディークシャーだけが解き放つ</td></tr>
+<tr><td class="num">3</td><td class="k"><a href="#s3">恩寵の力</a><span class="sm">anugrahaśaktiḥ</span></td><td class="num">vv.1–16</td><td class="sm">シヴァの力——一つにして多・力の降り方——アナンタから世界の主まで・道（アドヴァン）への問い・主の答え——除去の順序としての道</td></tr>
+<tr><td class="num">4</td><td class="k"><a href="#s4">道（アドヴァン）</a><span class="sm">adhvā</span></td><td class="num">vv.1–7</td><td class="sm">六つの道・シヴァの原理——十の規定・オームとしてのシヴァ</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="kada" class="wrap kada">
+  <div class="sec-head"><h2 style="grid-column:1/-1">詳しい科段</h2><span class="sub">章の題は本文の奥書による。小見出しはこのページで付けた。項目をクリックすると本文のその箇所へ移る</span></div>
+  <details open><summary>科段を開く／閉じる</summary>
+  <ol><li class="l1"><a href="#s1"><span class="n">1</span>第1章　魂の考察</a><span class="s">paśuvicāraḥ</span><ol><li class="l2"><a href="#h1-1"><span class="n">1.1</span>帰敬と主題の提示</a><span class="s">maṅgalaṃ pratijñā ca</span></li><li class="l2"><a href="#h1-2"><span class="n">1.2</span>解脱への道筋——力の降下からディークシャーへ</a><span class="s">śaktipātaḥ dīkṣā ca</span></li></ol></li><li class="l1"><a href="#s2"><span class="n">2</span>第2章　束縛の考察</a><span class="s">pāśavicāraḥ</span><ol><li class="l2"><a href="#h2-1"><span class="n">2.1</span>マラ——無始の汚れ</a><span class="s">ānavamalaḥ</span></li><li class="l2"><a href="#h2-2"><span class="n">2.2</span>マーヤー——世界の種子</a><span class="s">māyātattvam</span></li><li class="l2"><a href="#h2-3"><span class="n">2.3</span>カルマン——果報と身体の原因</a><span class="s">karmabandhaḥ</span></li><li class="l2"><a href="#h2-4"><span class="n">2.4</span>三つの実在と三つの結果</a><span class="s">trayo &#x27;rthāḥ</span></li><li class="l2"><a href="#h2-5"><span class="n">2.5</span>ディークシャーだけが解き放つ</a><span class="s">dīkṣaiva mocayati</span></li></ol></li><li class="l1"><a href="#s3"><span class="n">3</span>第3章　恩寵の力</a><span class="s">anugrahaśaktiḥ</span><ol><li class="l2"><a href="#h3-1"><span class="n">3.1</span>シヴァの力——一つにして多</a><span class="s">śivaśaktiḥ</span></li><li class="l2"><a href="#h3-2"><span class="n">3.2</span>力の降り方——アナンタから世界の主まで</a><span class="s">śaktinipātakramaḥ</span></li><li class="l2"><a href="#h3-3"><span class="n">3.3</span>道（アドヴァン）への問い</a><span class="s">adhvapraśnaḥ</span></li><li class="l2"><a href="#h3-4"><span class="n">3.4</span>主の答え——除去の順序としての道</a><span class="s">adhvasiddhiḥ</span></li></ol></li><li class="l1"><a href="#s4"><span class="n">4</span>第4章　道（アドヴァン）</a><span class="s">adhvā</span><ol><li class="l2"><a href="#h4-1"><span class="n">4.1</span>六つの道</a><span class="s">ṣaḍvidho &#x27;dhvā</span></li><li class="l2"><a href="#h4-2"><span class="n">4.2</span>シヴァの原理——十の規定</a><span class="s">śivatattvam</span></li><li class="l2"><a href="#h4-3"><span class="n">4.3</span>オームとしてのシヴァ</a><span class="s">oṃkārātmā śivaḥ</span></li></ol></li></ol>
+  </details>
+</section>
+
+<section id="s1" class="wrap">
+<div class="chapter-band" id="s1-top"><div class="eyebrow">第1章</div><h2 class="ch-title">魂の考察</h2><p class="deva-title" lang="sa">प्रथमः पटलः पशुविचारः</p><p class="muted ia" lang="sa-Latn">paśuvicāraḥ　<span class="pg">vv.1–20</span></p></div>
+<h3 class="sub-h" id="h1-1"><span class="snum">1.1</span>帰敬と主題の提示 <span class="sk"><i>maṅgalaṃ pratijñā ca</i></span></h3>
+<div class="mula sutra root" id="b1">
+  <span class="ref">SvSS 1.1</span>
+  <div class="src deva" lang="sa">शिवं प्रणम्य परमं निधनेशमतः परम् ।<br>ज्ञानदीक्षे प्रवक्ष्यामि ते शृणुध्वं समाहिताः ॥ १ ॥<span class="kno">1.1</span></div>
+  <div class="src ia vi" lang="sa-Latn">śivaṃ praṇamya paramaṃ nidhaneśamataḥ param |<br>jñānadīkṣe pravakṣyāmi te śṛṇudhvaṃ samāhitāḥ || 1 ||</div>
+  <div class="tr"><p>最高のシヴァに，また［輪廻を］終わらせる主（ニダネーシャ）に礼拝して，それから私は知識（jñāna）とディークシャー（dīkṣā）とを説こう．汝らは心を集中してその二つを聞け．</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>スヴァヤンブーが弟子たちに語る冒頭の偈．四つの句がそれぞれ①シヴァへの礼拝，②師ニダネーシャへの礼拝，③主題（知識とディークシャー）の提示，④聴き手への心の集中の要請にあたる，と註は読む．</p></div>
+</div>
+<div class="mula" id="b2">
+  <span class="ref">Vṛtti ad 1.1</span>
+  <div class="src deva" lang="sa">अत्र चाद्येन पादेन स्वयंभूः सर्वार्थज्ञानकर्तृत्वलक्षणशिवत्वेनोपेतं विघ्नविनाशहेतुमशिवापहं शिवप्रदं चाणुभ्यः शिवं प्रणमति । शिवस्य विशेषलक्षणं यदि हि मुक्तात्मनामप्यस्ति तेन परमम् यतस्तेषामादिसिद्धं शिवत्वम् । यस्यानादिसिद्धं तं परमं शिवं प्रणम्य । द्वितीयेन शिवप्रसादात् प्रध्वस्तबन्धनमाविर्भूतसर्वार्थदृक्क्रियं सर्वानुग्राहकं स्वगुरुं निधनेशं प्रणम्य । तृतीयेन सकलतन्त्रस्थवस्तुज्ञानदीक्षादिकं प्रतिजानाति । द्वन्द्वनिर्देशश्चात्र ज्ञानदीक्षे इति द्वयोरपि प्राधान्यज्ञापनार्थः । कस्यचिज्ज्ञानं प्रधानं कस्य चिद्दीक्षेति दीक्षाव्याख्यानयोरारम्भकर्तुर्ज्ञानं प्रधानं मुमुक्षोस्तु दीक्षैवेति । प्रयोजनोपन्यासश्चात्र पुरतोऽवस्थितः । ततः प्रयोजनं गौरवसूत्रं पश्यतोऽत्र प्रस्तुतप्रतिज्ञया ममापि क्वचिदर्थकथने सूत्रविभागकरणे संक्षेपकरणे च कर्तृत्वमस्तीति ज्ञापयति । संक्षेपकरणं चात्र न पूर्वस्य महतो ग्रन्थस्याल्पेन ग्रन्थान्तरेणार्थकथनम्, किंतु पूर्वस्यैव ग्रन्थस्य प्रकृतावुक्ता[नाम]ङ्गानां वि[कृ]तावर्थप्राप्तानां यान्यनुवादकानि सूत्राणि तेषामर्थवादसूत्राणां च परित्यागेनेतरग्रन्थकथनम् । ननु गौरवे सूत्रे ज्ञानमुपन्यस्तम्, इह तु दीक्षाज्ञानयोरुपन्यासः । न परं गौरवसूत्रे ज्ञानमेवोपन्यस्तम्, किंतूपरि दीक्षा च भविष्यतीति । आदिसूत्रे ज्ञानपदेन दीक्षापि संगृहीतेति ज्ञापयति ।</div>
+  <div class="tr"><p>ここで第一の句によって，スヴァヤンブーは，一切の対象についての知者であり行為主体であることを特徴とするシヴァ性（śivatva）をそなえ，魂たちのために障害を滅ぼす原因であり，不吉を除き，吉祥（＝解脱）を与えるシヴァに礼拝する．シヴァの固有の特徴は解脱した魂たちにもあるので，それゆえ「最高の」という．彼ら［解脱者］のシヴァ性は始まりをもって成就したものだからである．［したがって第一句の意味は］「そのシヴァ性が無始以来成就している最高のシヴァに礼拝して」である．第二［の句］によって，シヴァの恩寵によって束縛が破壊され，一切の対象についての見と作用とが顕現し，すべての者に恩寵を与える自らの師ニダネーシャに礼拝して，第三［の句］によって，すべてのタントラにある事柄である知識・ディークシャーなどを［主題として］提示する．またここで「知識とディークシャー」（jñānadīkṣe）と並列複合語で示したのは，両者がともに主要であることを知らせるためである．ある者には知識が主要であり，ある者にはディークシャーが主要である．すなわち，ディークシャーと［教えの］解説とを始める者（師）には知識が主要であり，解脱を求める者にはディークシャーこそが［主要］である．</p><p>また，［この書の］目的の提示は後（第2偈）に置かれている．それゆえ，目的［を述べる］師の言葉（gaurava-sūtra）を見ている［スヴァヤンブー］は，ここで述べた主題の提示によって，「私にも，ある箇所では意味を述べること，スートラの区分を行うこと，要約を行うことについて作者としての役割がある」と知らせる．ここでいう要約とは，先行する大部の書の意味を別の短い書で述べることではない．そうではなく，その先行する書そのものの中から，基本祭（prakṛti）で述べられた補助要素で派生祭（vikṛti）では意味上おのずと得られるものを繰り返して述べるスートラと，賞讃文（arthavāda）のスートラとを省いて，残りの本文を述べることである．</p><p>［反論］師の言葉（第2偈）では知識が提示されているのに，ここではディークシャーと知識とが提示されている．［答］師の言葉で提示されているのは知識だけではない．ディークシャーも後で［説かれることに］なる．［このようにして］最初のスートラでは「知識」の語によってディークシャーも包摂されている，と知らせているのである．</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>「師の言葉」（gaurava-sūtra）は，スヴァヤンブーがその師ニダネーシャから受けたとされるスートラ．本書は，ニダネーシャの言葉（第2偈・第5偈など）と，それを編んだスヴァヤンブー自身の偈（第1・4・7・8偈など）とから成る，とサディヨージョーティスは区別して読む．書名『スヴァーヤンブヴァ・スートラサングラハ』（スヴァヤンブーによるスートラの集成）はこの理解と合う．要約の説明はミーマーンサーの用語（基本祭と派生祭，賞讃文）を借りている．</p></div>
+</div>
+<div class="mula" id="b3">
+  <span class="ref">Vṛtti ad 1.1</span>
+  <div class="src deva" lang="sa">चतुर्थेन शिवशक्तिनिपाताद् दीक्षया चापि संस्कृतान् ज्ञानार्थिनोऽधिकारयोग्यान्स्वशिष्यान् बालखिल्यादीन् समाधायावस्थापयति । समाहितचेतसो हि शैवं वस्तु युक्तियुक्तमवधारयितुं क्षमाः ।</div>
+  <div class="tr"><p>第四［の句］によって，シヴァの力（śakti）の降下とディークシャーとによって浄められ，知識を求め，［それを受ける］資格にふさわしい自らの弟子たち，ヴァーラキリヤたちなどを，心を集中させ，その状態に留まらせる．心を集中した者たちこそが，シヴァに関わる事柄を道理にかなったしかたで確定することができるからである．</p></div>
+</div>
+<div class="mula" id="b4">
+  <span class="ref">Vṛtti ad 1.1</span>
+  <div class="src deva" lang="sa">एवं देवगुरुनमस्क्रिय[i] प्रतिज्ञां च [कृत्वा] स्वशिष्यान् बालखिल्यान् समाधायावस्थाप्य तदवबोधाय सकलतन्त्रार्थसंग्राहकं गौरवसूत्रं पठति अथेत्यादि ।</div>
+  <div class="tr"><p>このように神と師とに礼拝し，主題の提示を［行い］，自らの弟子ヴァーラキリヤたちを集中させて留まらせたうえで，彼らに理解させるために，すべてのタントラの意味を要約する師の言葉「それから……」を唱える．</p></div>
+</div>
+<div class="mula sutra root" id="b5">
+  <span class="ref">SvSS 1.2</span>
+  <div class="src deva" lang="sa">अथात्ममलमायाख्यकर्मबन्धविमुक्तये ।<br>व्यक्तये च शिवत्वस्य शिवाज्ज्ञानं प्रवर्तते ॥ २ ॥<span class="kno">1.2</span></div>
+  <div class="src ia vi" lang="sa-Latn">athātmamalamāyākhyakarmabandhavimuktaye |<br>vyaktaye ca śivatvasya śivājjñānaṃ pravartate || 2 ||</div>
+  <div class="tr"><p>それから，魂を，マラ・マーヤー・カルマンという束縛から解き放つために，またシヴァ性を顕現させるために，シヴァから知識が流れ出る．</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>本書全体の要約とされる「師の言葉」．三つの束縛（パーシャ）——根源的な汚れ（mala），世界の質料因マーヤーとそこから生じたもの，行為の余力（karman）——からの解放と，魂に本来そなわるシヴァ性の顕現．この二つが，シヴァから出る「知識」の目的とされる．</p></div>
+</div>
+<div class="mula" id="b6">
+  <span class="ref">Vṛtti ad 1.2</span>
+  <div class="src deva" lang="sa">अथेति भविनां चिच्छक्तिसंनिरोधकर्त्रधिकारक्षयाभिमुखभावादनन्तरमनुग्रहाय ज्ञानं प्रवर्तत इति । आत्मा व्यापको नित्यः शिवसमः । तस्य शिवत्वसंनिरोधको मलः । तेन प्रतिब[द्ध]शिवत्वोऽसौ नोपायं विना ज्ञेयं कृत्यं वा ज्ञातुं कर्तुं वा शक्नोति । तस्यापि भोगोपायापेक्षस्य मायाख्यो बन्धः कलादिकः प्रतिपद्यते । माया जगद्योनिः । तत्कार्यो बन्धो यः स तयाख्यायते । भोगसाधनेनोपेतस्य भोगायाभिप्रेतस्य भोग्यं कर्म धर्माधर्मसमाख्यातमिति । अयमात्मनो मलादिकस्त्रिविधो बन्धः, यतो ह्यनेन युक्तस्य न सर्वत्र युगपच्छिवत्वं विराजते । तस्यात्मनोऽस्मात्रिविधाद्बन्धाद् विमुक्तये शिवत्वस्य च व्यक्तये शिवाद् अनुजिघृक्षातो ज्ञानं प्रवर्तते । पशुभ्यः पाशेभ्यश्च यज्ज्ञानं प्रवर्तते तत्पाशव्यङ्ग्यत्वात् पाशरूपत्वाच्च प्रत्युत पाशानां द्रढिमानं जनयति । शिवस्तु पशुपाशविलक्षणः पाशप्रतिपक्षीभूतः सकलसामर्थ्योपचितः । तस्माद्यत्प्रवर्तते तत्पाशानां निवृत्तये पर्याप्तं दृढं च । समानजातीयस्य प्रतिब[द्ध]शक्तिकस्य समानजातीयमेवाप्रतिब[द्ध]शक्तिकं शक्तिव्यञ्जकम् । शिवश्चात्मनः समानजातीयः । तस्य प्रतिब[द्ध]शिवत्वस्याप्रतिब[द्ध]शिवत्वोऽसौ शिवत्वव्यक्तये स्वं ज्ञानं प्रवर्तयतीति युक्तम् । तज्ज्ञानं द्विरूपं शब्दरूपमवबोधरूपं च । तदवबोधरूपं शब्दरूपारूढमर्थेषु प्रवर्तते ।</div>
+  <div class="tr"><p>「それから」（atha）とは，生存にある者たち（bhavin）の，精神の力を覆う［マラの］行為主体としての役割（adhikāra）が尽きる方向に向かったその直後に，恩寵のために知識が流れ出る，という意味である．魂は遍在し，常住で，シヴァと等しい．その［魂の］シヴァ性を覆うものがマラである．それによってシヴァ性を妨げられた魂は，手段なしには知られるべきものを知ることも，なすべきことをなすこともできない．手段を必要とするその［魂］にも，カラーなどの，マーヤーと呼ばれる束縛が与えられる．マーヤーは世界の母胎である．その所産である束縛が，それ（マーヤー）の名で呼ばれる．享受の手段をそなえ，享受しようとする者が享受するのがカルマンであり，ダルマ・アダルマと呼ばれる．これがマラなど魂の三種の束縛である．なぜなら，これと結びついた者には，シヴァ性がすべてについて同時に輝くことはないからである．その魂をこの三種の束縛から解き放つために，またシヴァ性を顕現させるために，シヴァから，恩寵を与えようとする意志によって，知識が流れ出る．</p><p>縛られた魂（paśu）や束縛（pāśa）から流れ出る知識は，束縛によって顕わにされるものであり，それ自体が束縛であるから，かえって束縛を強めるだけである．しかしシヴァは縛られた魂とも束縛とも異なり，束縛の対立者であり，あらゆる能力をそなえている．それゆえ彼から流れ出るものは，束縛を止めるのに十分であり，強力である．同類のもので，その力を妨げられているものにとっては，同類のもので力を妨げられていないものこそが，その力を顕わにするものである．そしてシヴァは魂と同類である．［それゆえ］シヴァ性を妨げられていない彼が，シヴァ性を妨げられているその［魂］のシヴァ性を顕現させるために，自らの知識を流れ出させるのは道理にかなっている．その知識には二つのかたちがある．言葉のかたちと認識（avabodha）のかたちである．認識のかたちのものは，言葉のかたちのものに乗って，対象に働きかける．</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>「同類のものだけが同類の力を顕わにする」という原理によって，魂の解放者はシヴァでなければならないことが示される．縛られた者の教え（ヴェーダなどを念頭に置く）は束縛を強めるだけだ，という主張は，後の §1.3 の議論に結びつく．</p></div>
+</div>
+<div class="mula" id="b7">
+  <span class="ref">Vṛtti ad 1.2</span>
+  <div class="src deva" lang="sa">नन्विदं फलं दीक्षायाः । सत्यम्, किंतु ज्ञानमाचार्यस्य साध्यं साधनं च ज्ञापयति । स च तस्माद्विदितसाध्यसाधनोऽनुग्राह्याणां साध्यसिद्धये साधनं प्रयोक्तुं शक्नोति ।</div>
+  <div class="tr"><p>［反論］これ（シヴァ性の顕現）はディークシャーの果報である．［答］その通りである．しかし知識は，師（ācārya）に，達成されるべきものと手段とを知らせる．そしてそれ（知識）によって達成されるべきものと手段とを知った彼は，恩寵を受けるべき者たちのために，達成されるべきものを成就させる手段を用いることができる．</p></div>
+</div>
+<div class="mula" id="b8">
+  <span class="ref">Vṛtti ad 1.2</span>
+  <div class="src deva" lang="sa">सर्वत्र च मुक्तिवादिनो मुक्तिसिद्धये ज्ञानमेव प्रतिजानन्ते । न चानुष्ठानं विनासौ भवितुमर्हति । यत्रापि च ज्ञानादेवेति तत्रापि च हेयाद्यनुष्ठानमवश्यंभावीति ।</div>
+  <div class="tr"><p>また，あらゆる学派で解脱を説く者たちは，解脱の成就のために知識だけを掲げる．しかしそれ（解脱）は実践なしにはありえない．「知識だけから」と言われる場合でも，避けるべきことなどについての実践は必ず伴う．</p></div>
+</div>
+<div class="mula" id="b9">
+  <span class="ref">Vṛtti ad 1.2</span>
+  <div class="src deva" lang="sa">यद्वा शिवाज्ज्ञानं प्रवर्तत इति ज्ञानं शक्तिः । सा च द्विरूपा, अवबोधरूपा दीक्षारूपा च । यथा च सवितुर्गभस्तिरर्थप्रकाशिका दाहमपि कुर्वती प्रकाशरूपतां न जहातीत्युभयरूपापि प्रकाश इत्युच्यते, एवं शिवशक्तिरप्यर्थान् प्रकाशयतीति बोध इत्युच्यते, यदा पाशानां विनिवृत्तिमात्मनश्च शिवत्वव्यक्तिं च करोति तदा दीक्षेत्युच्यते, तत्रापि ज्ञानरूपतां न जहातीति तेनोभयरूपापि ज्ञानमित्युक्ता ।</div>
+  <div class="tr"><p>あるいは，「シヴァから知識が流れ出る」において，知識とは力（śakti）のことである．そしてそれ（力）には二つのかたちがある．認識のかたちとディークシャーのかたちである．太陽の光線は，事物を照らし出し，焼くこともするが，照らすものという性質を捨てないので，両方のかたちでありながら「照らすもの」と呼ばれる．それと同じように，シヴァの力も，事物を照らし出すので「認識」と呼ばれ，束縛を止め，魂のシヴァ性を顕現させるときには「ディークシャー」と呼ばれるが，その場合も知識という性質を捨てないので，両方のかたちでありながら「知識」と呼ばれるのである．</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>知識とディークシャーは別々のものではなく，一つのシヴァの力の二つの働きである．第1偈で「知識とディークシャー」を並べたこととの整合をとる解釈．</p></div>
+</div>
+<div class="mula" id="b10">
+  <span class="ref">Vṛtti ad 1.2</span>
+  <div class="src deva" lang="sa">मलमायाख्यकर्मबन्धयुक्तमनुग्राह्यलक्षणम् । एतद्व्यस्तं समस्तं च विवक्षितम् । केषांचिन्मलयुक्तानामनुग्रहः केषांचिन्मलकर्मयुक्तानामनुग्रहः केषांचिन्मलमायाख्ययुक्तानामनुग्रहः केषांचिन्मलमायाख्य कर्मयुक्तानामनुग्रहः । कुतः । एतद्व्यस्तं समस्तं चैव विवक्षितमिति । यतो ह्यकलानामपि शोध्यत्वं बोध्यत्वं च वक्ष्यति । ते च द्विरूपाः, विज्ञानाकलाः प्रलयाकलाश्च । तेषामुभयेषामपि मायाख्यस्तावन्नास्ति । विज्ञानाकलाः क्षीणकर्माणः । तेषां मल एव केवलोऽस्ति । प्रलयाकलानां मलः कर्म चास्ति । तेषां द्विप्रकाराणामपि ये निरधिकारेणानुग्रहेणानुगृहीतास्ते शिवतुल्या भवन्ति, ये साधिकारेणानुगृहीतास्ते मायातीता विद्याविद्येश्वरा भवन्ति । मलमायाख्ययुक्तानामप्यनुग्रहः संभविष्यति । कुतश्चिदुपायात्क्षीणे कर्मणि मायाख्यो बन्धः स्वकारणे प्रलयं याति । तस्य प्रलयाभिमुख्यकाल एव कदाचित् परमेश्वरशक्तेरनुग्रहप्रवृत्तिकालस्या नियतत्वात्, आत्मनोऽपि चिच्छक्तिसंनिरोधकर्त्रधिकारक्षयाभिमुख्यकालस्यानियतत्वात्, तदनुग्रहो भवत्यपि । अस्मदादीनां मायादिमण्डलस्थानां च विद्याविद्येश्वराणां च मलमायाख्यकर्मयुक्तानां [चा]नुग्रहः । यतस्तेषामपि मायादिमण्डलस्थानां विद्याविद्येश्वराणां कलादियुक्तानां भोगभुजां सतामनुग्रहः ।</div>
+  <div class="tr"><p>マラ・マーヤー所産・カルマンの束縛と結びついていることが，恩寵を受けるべき者の特徴である．これは，個別にも全体としても意図されている．ある者にはマラだけと結びついた者への恩寵があり，ある者にはマラとカルマンと結びついた者への恩寵があり，ある者にはマラとマーヤー所産と結びついた者への恩寵があり，ある者にはマラ・マーヤー所産・カルマンと結びついた者への恩寵がある．なぜか．これは個別にも全体としても意図されているからである．なぜなら，カラーをもたない者（akala）たちも浄められるべき者，目覚めさせられるべき者であると［後で］述べるからである．彼らには二種類ある．知によってカラーを離れた者（vijñānākala）と，宇宙の帰滅（pralaya）によってカラーを離れた者（pralayākala）とである．この両者にはマーヤー所産は［もはや］ない．ヴィジュニャーナーカラはカルマンが尽きている．彼らにはマラだけがある．プララヤーカラにはマラとカルマンとがある．この二種の者のうち，役割（adhikāra）を伴わない恩寵によって恩寵を受けた者はシヴァと等しくなり，役割を伴う恩寵によって恩寵を受けた者は，マーヤーを超えたヴィディヤー（マントラ）とヴィディエーシュヴァラになる．</p><p>マラとマーヤー所産と結びついた者への恩寵もありうるであろう．何らかの手段によってカルマンが尽きると，マーヤー所産の束縛はその質料因へと帰滅する．その帰滅に向かうちょうどその時に，ときとして［恩寵がありうる］．最高主宰神の力が恩寵を働かせる時は定まっておらず，魂の精神の力を覆う［マラの］行為主体としての役割が尽きようとする時も定まっていないので，その［魂への］恩寵もありうるのである．また，マーヤーなどの領域にいる我々のような者や，ヴィディヤーとヴィディエーシュヴァラ，すなわちマラ・マーヤー所産・カルマンと結びついた者への恩寵もある．なぜなら，マーヤーなどの領域にいて，カラーなどと結びつき，享受を味わっているヴィディヤーとヴィディエーシュヴァラにさえ恩寵があるからである．</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>束縛の組み合わせによる恩寵を受ける者の四分類．①マラのみ＝ヴィジュニャーナーカラ，②マラ＋カルマン＝プララヤーカラ，③マラ＋マーヤー所産＝カルマンが尽きてマーヤー所産が帰滅しつつある者，④マラ＋マーヤー所産＋カルマン＝我々のようなサカラ（およびマーヤー領域にいるマントラ・マントレーシュヴァラ）．図解の「三つの束縛と魂の種類」を参照．</p></div>
+</div>
+<div class="mula" id="b11">
+  <span class="ref">Vṛtti ad 1.2</span>
+  <div class="src deva" lang="sa">इदं तर्हि शिवाज्ज्ञानं प्रवर्तत इत्यनुग्रहोपायलक्षणमव्यापकम्, यत इच्छामात्रेणापि केषांचिदनुग्रह इष्यते । सा चेच्छा ज्ञानेनाव्याप्तेति । इच्छापि शिवशक्तिरेव । सा च दानक्षपणलक्षणत्वाद्दीक्षान्तःपातिनीति बोधरूपत्वापरित्यागाच्च ज्ञानमित्यनेन व्याप्यत एवेति ।</div>
+  <div class="tr"><p>［反論］それならば，「シヴァから知識が流れ出る」という恩寵の手段の特徴づけは包括的でない．ある者たちには［シヴァの］意志だけによる恩寵も認められているからである．そしてその意志は知識に含まれない．［答］意志もシヴァの力にほかならない．そしてそれは，［知を］与え［束縛を］滅ぼすことを特徴とするのでディークシャーに含まれ，また認識という性質を捨てないので，「知識」という語にまさしく包摂される．</p></div>
+</div>
+<div class="mula" id="b12">
+  <span class="ref">Vṛtti ad 1.2</span>
+  <div class="src deva" lang="sa">तदेकमपीत्यादि –</div>
+  <div class="tr"><p>「それは一つであるが」云々——</p></div>
+</div>
+<div class="mula sutra root" id="b13">
+  <span class="ref">SvSS 1.3</span>
+  <div class="src deva" lang="sa">तदेकमप्यनेकत्वं शिववक्त्राम्बुजोद्भवम् ।<br>परापरेण भेदेन गच्छत्यर्थप्रतिश्रयात् ॥ ३ ॥<span class="kno">1.3</span></div>
+  <div class="src ia vi" lang="sa-Latn">tadekamapyanekatvaṃ śivavaktrāmbujodbhavam |<br>parāpareṇa bhedena gacchatyarthapratiśrayāt || 3 ||</div>
+  <div class="tr"><p>シヴァの蓮華のような口から生まれたその［知識］は，一つであるけれども，対象に依拠することによって，上位と下位という区別によって多数性に至る．</p></div>
+</div>
+<div class="mula" id="b14">
+  <span class="ref">Vṛtti ad 1.3</span>
+  <div class="src deva" lang="sa">तत्तु ज्ञानमेकं शिवशक्तेरेकत्वश्रुतेः । तदेकमपि सद् अनेकत्वं गच्छति । शिववक्त्राम्बुजोद्भवम् । शिवस्य वक्त्रं व्यञ्जनत्राणरूपा शक्तिः । गुरोर्वा यद्वक्त्रं तच्छिवस्य वक्त्रम्, यतो गुरावारूढः शिवः । तेन ज्ञानं वक्ति । तदुभयरूपमिति । विकसितत्वात्सितत्वाच्चाम्बुजम् । तस्मादुद्भवं प्रवृत्तम् ।</div>
+  <div class="tr"><p>その知識は一つである．シヴァの力が一つであると聖典に説かれるからである．それは一つでありながら多数性に至る．「シヴァの蓮華のような口から生まれた」．シヴァの「口」とは，顕わにし守ることをかたちとする力である．あるいは，師（グル）の口がシヴァの口である．シヴァは師に乗り移っているからである．彼（シヴァ）はそれ（師の口）によって知識を語る．［それゆえ口には］その両方のかたちがある．開いているから，また白い（清らかな）から「蓮華」である．それから「生まれた」とは，流れ出た，ということである．</p></div>
+</div>
+<div class="mula" id="b15">
+  <span class="ref">Vṛtti ad 1.3</span>
+  <div class="src deva" lang="sa">तस्माज्ज्ञानस्य केन भेदेनानेकत्वं गच्छति । परापरेण भेदेन । अवबोधरूपं तावच्छुद्धमार्गप्रकाशकं परम् । अशुद्धमार्गप्रकाशकमपरम् । शुद्धमार्गप्रकाशकमपि शिवप्रकाशकं सदाशिवादिप्रकाशकमित्यादि पुनः परापरम् । अशुद्धमार्गप्रकाशकमपि पशुत्वप्रकाशकं मायाप्रकाशकमित्यादि पुनः परापरम् । दीक्षारूपमपि नैष्ठिकं परम्, भौतिकमपरम् । नैष्ठिकमपि निर्बीजं सबीजमित्यादि पुनः परापरम् । भौतिकमपि शिवधर्मि परम् लोकधर्म्यपरम् । शब्दरूपमपि ज्ञानस्यैव विशेषः । तदप्येकमेकत्वान् मातृकायाः । तदेकमपि सत्परापरेण भेदेन अनेकत्वं [गच्छति] । शिवज्ञानं परम् यच्छिवेनाचार्यनिरपेक्षेण प्रवर्तितम् । रुद्रज्ञानमपरम् यतस्तद्रूपेण रुद्राधिकरणेन शिवेन प्रवर्तितम् । शिवज्ञानमपि प्रवृत्तिक्रमाद् यजनक्रमादध्येतृक्रमाच्च पुनः परापरम् । रुद्रज्ञानमप्येवं परापरम् । उपभेदानामपि परापरत्वमस्ति । तस्मिन्सति ज्ञानमप्यनेकत्वं गच्छतीति पुनः परापरम् ।</div>
+  <div class="tr"><p>では，知識はどのような区別によって多数性に至るのか．「上位と下位という区別によって」である．まず，認識のかたちのものは，清浄な道（śuddhādhvan）を照らすものが上位であり，不浄な道を照らすものが下位である．清浄な道を照らすものも，シヴァを照らすもの，サダーシヴァなどを照らすもの，等々として，さらに上位・下位がある．不浄な道を照らすものも，縛られた魂の状態を照らすもの，マーヤーを照らすもの，等々として，さらに上位・下位がある．ディークシャーのかたちのものも，ナイシュティカ（究極の成就を目指すもの）が上位であり，バウティカ（世間的な享受を伴うもの）が下位である．ナイシュティカも，種子のないもの（nirbīja）と種子のあるもの（sabīja）などとして，さらに上位・下位がある．バウティカも，シヴァに関わる務めをもつものが上位，世間に関わる務めをもつものが下位である．言葉のかたちのものも知識の一種にほかならない．それも一つである．音素の母体（mātṛkā）が一つだからである．それは一つでありながら，上位と下位という区別によって多数性に［至る］．師の姿によらずにシヴァによって流れ出させられたシヴァの知識（śivajñāna）が上位である．ルドラの知識（rudrajñāna）は下位である．ルドラを拠り所とするシヴァによって，その姿で流れ出させられたものだからである．シヴァの知識も，流出の順序，祭祀の順序，学ぶ者の順序によって，さらに上位・下位がある．ルドラの知識も同様に上位・下位がある．副次的な区分にも上位・下位がある．そうであれば，知識は多数性に至るので，さらに上位・下位がある．</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>シヴァの「知識＝力」の三つのかたち（認識・ディークシャー・言葉）それぞれに上下の区別が重なっていく．言葉のかたちの区別は，シャイヴァ・シッダーンタの28聖典がシヴァ所説の10（シヴァベーダ）とルドラ所説の18（ルドラベーダ）に分かれるという伝承に対応する．</p></div>
+</div>
+<div class="mula" id="b16">
+  <span class="ref">Vṛtti ad 1.3</span>
+  <div class="src deva" lang="sa">यदेकमपि सदनेकत्वं गच्छति तत्र न तन्मुख्यतः, किंतूपचारात् । कस्मादुपचार-बीजादिति । अर्थप्रतिश्रयात् अर्थोपाधिवशात् । अर्थश्चानेकः । तस्यानेकत्वाज्ज्ञानमप्यनेकत्वं गच्छति । अवबोधरूपस्य तावदर्थो विषयः । स चानेकः । दीक्षारूपस्यार्थः फलं मन्त्रादिसाधनं च । स चानेकः । शब्दरूपस्याप्यर्थो विषयो रचनाविषयश्च । स चानेकः । एवमर्थस्या-नेकत्वाज्ज्ञानमप्यनेकत्वं गच्छतीति ।</div>
+  <div class="tr"><p>一つでありながら多数性に至るものの場合，その［多数性］は本来の意味においてではなく，転用（upacāra）によってである．転用の根拠は何か．「対象に依拠することによって」，すなわち対象という限定要因（upādhi）の力によってである．対象は多数である．それが多数であるので，知識も多数性に至る．まず認識のかたちのものの対象（artha）は［認識の］対象（viṣaya）であり，それは多数である．ディークシャーのかたちのものの対象は，果報と，マントラなどの手段とであり，それは多数である．言葉のかたちのものの対象も，［語の指す］対象と，［書の］構成の主題とであり，それは多数である．このように対象が多数であるので，知識も多数性に至るのである．</p></div>
+</div>
+<div class="mula" id="b17">
+  <span class="ref">Vṛtti ad 1.3</span>
+  <div class="src deva" lang="sa">परापरेण भेदेनेति परेण कामिकादिना शिवज्ञानभेदेनापरेण वेदादिना पशुज्ञानभेदेनेति केषांचिद्व्याख्यानं तदप्रकृतार्थस्पर्शि । प्रकृतमुक्तफलसाधकस्य ज्ञानस्यैवानेकत्वम् । न च वेदादीनामुक्तफलसाधकत्वं युक्तम् । उक्तफलसाधकत्वे शैवस्यातिरेकोऽस्ति वेदादीनां चापरत्व-हानिः । ननु च “या शक्तिर्देवदेवस्य ज्ञानं सैव” इति प्रतिपाद्य वेदादिज्ञानभेदेन शिवज्ञानं भिद्यत इति वक्ष्यति । सत्यम्, किंतु तत्र तच्छब्दराशेरविशिष्टस्य प्रमितत्वाद्युक्तं वक्तुम् इह विशिष्टमेवोक्तफलसाधकं ज्ञानं प्रकृतम् । किं च शब्दराशेर्विशेषश्चाबाधितः शिवात्मकः, अन्यतरश्च पाशात्मकः । यः शिवात्मकः स कामिकादिभेदेन भिद्यते, यस्तु पाशात्मकः स वेदादिभेदेन । किमर्थमेवं कल्प्यते । यतो न पाशात्मकं वस्तु शिवाद्यं प्रकाशयितुं शक्नोति । नापि शैवमनुग्ग्राहकम् । निर्दिष्टेऽर्थे परत्वप्रतिपत्तिं जनयति । इदं तर्हि “या शक्तिर्देव-देवस्य” इति कथम् । यावती पदार्थज्ञानस्य शक्तिः, सा सर्वा देवदेवस्य शक्तिः, यतस्तेन प्रयुक्त्या प्रवर्तते । तत्रैका तत्समवायिनी, अन्यापि पदार्थान्तरवर्तिनीति विशेषः । तस्मादुक्तफलसाधकस्यैव ज्ञानस्य परापरेण भेदेनेत्यत्र परापरत्वं युक्तं व्याख्यातुम् ।</div>
+  <div class="tr"><p>「上位と下位という区別によって」を，「上位，すなわちカーミカなどのシヴァの知識の区分によって，下位，すなわちヴェーダなどの縛られた魂の知識の区分によって」と解釈する者たちがいるが，それは当面の文脈に触れていない．当面の文脈は，前述の果報（第2偈）を成就させる知識そのものの多数性である．ヴェーダなどが前述の果報を成就させるとするのは適切でない．［もしそれらが］前述の果報を成就させるのであれば，シヴァの［知識］が余計なものとなり，ヴェーダなどが下位であることも失われる．</p><p>［反論］しかし［この書は］「神々の神の力，それがすなわち知識である」と述べたうえで，シヴァの知識がヴェーダなどの知識の区分によって分かれると［後で］述べるであろう．［答］その通りである．しかしそこでは，言葉の集まりを区別なしに考察しているので，そう言うのは適切である．ここでは，前述の果報を成就させる特定の知識だけが主題である．さらに，言葉の集まりの中には，何ものにも否定されないシヴァを本質とする種類と，束縛を本質とするもう一つの種類とがある．シヴァを本質とするものはカーミカなどの区分によって分かれ，束縛を本質とするものはヴェーダなどの区分によって分かれる．なぜこのように考えるのか．束縛を本質とするものは，シヴァなどの実在を照らし出すことができず，シヴァから出たものでもなく，恩寵を与えるものでもないからである．［そしてこの書の本文は］指し示した対象について優位性の理解を生じさせる．</p><p>［反論］それならば「神々の神の力」とはどういうことか．［答］事物の知識の力はどれほどあろうとも，すべて神々の神の力である．それは彼の促しによって働くからである．ただし，一つは彼に内属するもの，もう一つは他の事物にも存するもの，という違いがある．それゆえ，「上位と下位という区別によって」における上位・下位は，前述の果報を成就させる知識についてのみ説明するのが適切である．</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>先行する註釈者の解釈（上位＝シヴァ聖典，下位＝ヴェーダ）を退ける一節．サディヨージョーティスは，ヴェーダを「束縛を本質とする言葉」と位置づけつつ，ここでの上下はあくまで解脱に役立つシヴァの知識の内部の区別だと限定する．引用「神々の神の力……」は本書の後の章（Filliozat の番号で V.4）にある句．</p></div>
+</div>
+<div class="mula" id="b18">
+  <span class="ref">Vṛtti ad 1.3</span>
+  <div class="src deva" lang="sa">एवमेतदित्यादि स्वयंभुव[:] श्लोकः । अनेन हि स्वयंभूरनन्तरोक्तस्य गोरवसूत्रद्वयस्य भविष्यतां च गुरुसूत्राणामर्थविभागं दर्शयति ।</div>
+  <div class="tr"><p>「このように，これを」云々はスヴァヤンブーの偈である．これによってスヴァヤンブーは，直前に述べた師の二つの言葉と，これから述べられる師の言葉との意味の区分を示す．</p></div>
+</div>
+<div class="mula sutra root" id="b19">
+  <span class="ref">SvSS 1.4</span>
+  <div class="src deva" lang="sa">एवमेतत्सुरेशानः शास्त्रसद्भावमुत्तमम् ।<br>सूत्रद्वयेन संगृह्य प्राह विस्तरशः पुनः ॥ ४ ॥<span class="kno">1.4</span></div>
+  <div class="src ia vi" lang="sa-Latn">evametatsureśānaḥ śāstrasadbhāvamuttamam |<br>sūtradvayena saṃgṛhya prāha vistaraśaḥ punaḥ || 4 ||</div>
+  <div class="tr"><p>このように，神々の主（ニダネーシャ）は，この最高の教えの真意を二つのスートラで要約してから，再び詳しく語った．</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>スヴァヤンブー自身の偈．第2・3偈が要約，第5偈以下がその詳説であることを示す．</p></div>
+</div>
+<div class="mula" id="b20">
+  <span class="ref">Vṛtti ad 1.4</span>
+  <div class="src deva" lang="sa">शास्त्रसद्भावमिति ज्ञानस्य सद्भावं विशेषणविशेष्यत्वेन व्यवस्थितम् । तत्र सारभूतमात्मादिम् उत्तमं पशुदृशामगोचरं संगृह्य पिण्डीकृत्य प्राह ।</div>
+  <div class="tr"><p>「教えの真意」とは，知識の真意，すなわち限定するものと限定されるものとして確立しているもののことである．その中で精髄である魂などを，「最高の」すなわち縛られた魂の見の及ばないものを，「要約して」すなわち一つにまとめて，語ったのである．</p></div>
+</div>
+<div class="mula" id="b21">
+  <span class="ref">Vṛtti ad 1.4</span>
+  <div class="src deva" lang="sa">अथात्माविमल इत्यादि नैधनेशं सूत्रम् ।</div>
+  <div class="tr"><p>「それから魂は，無垢でない」云々はニダネーシャのスートラである．</p></div>
+</div>
+<div class="mula sutra root" id="b22">
+  <span class="ref">SvSS 1.5</span>
+  <div class="src deva" lang="sa">अथात्माविमलो बद्धः पुनर्मुक्तश्च दीक्षया ।<br>विज्ञेयः स त्रिधावस्थः केवलः सकलोऽमलः ॥ ५ ॥<span class="kno">1.5</span></div>
+  <div class="src ia vi" lang="sa-Latn">athātmāvimalo baddhaḥ punarmuktaśca dīkṣayā |<br>vijñeyaḥ sa tridhāvasthaḥ kevalaḥ sakalo’malaḥ || 5 ||</div>
+  <div class="tr"><p>それから，魂は無垢でない［状態にある］が，縛られ，さらにディークシャーによって解き放たれる．それは三つの状態にあると知られるべきである．孤立したもの（kevala），カラーを伴うもの（sakala），垢のないもの（amala）である．</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>魂の三つの状態．①ケーヴァラ＝マラだけに覆われ，カラーなど身体・器官をまだ持たない状態（無垢でない），②サカラ＝カラーなどマーヤーの所産を与えられて輪廻している状態（縛られた），③アマラ＝ディークシャーによってマラが除かれた解脱の状態．第1章全体はこの三状態の順に進む．</p></div>
+</div>
+<div class="mula" id="b23">
+  <span class="ref">Vṛtti ad 1.5</span>
+  <div class="src deva" lang="sa">अथेति शास्त्रसद्भावस्य संग्रहकरणादनन्तरं विस्तारव्याख्यानमिति । शास्त्रसद्भावस्या दावुपन्यस्त आत्मा व्याक्रियते । स च त्र्यवस्थ अविमलो बद्धो मुक्त इति । न विमल अविमल अत्यन्तमलिन इत्यर्थः । स एव च पुनर्मलयुक्तः कर्मानुरक्तश्च सन् बद्धः कलादिना बन्धेन । स एव च पुनर्मुक्तो मलादिकाद्दीक्षाख्येन साधनात्मना ।</div>
+  <div class="tr"><p>「それから」とは，教えの真意を要約した直後に，詳しい解説［が続く］ということである．教えの真意の冒頭に示された魂が［いま］分析される．それは三つの状態にある．無垢でない，縛られた，解き放たれた，である．「無垢でない」（avimala）とは，垢を離れていない，すなわち極度に垢に覆われている，という意味である．その同じ［魂］が，さらにマラと結びつき，カルマンに染められて，カラーなどの束縛によって「縛られた」ものとなる．その同じ［魂］が，さらに，ディークシャーと呼ばれる成就の手段によって，マラなどから「解き放たれた」ものとなる．</p></div>
+</div>
+<div class="mula" id="b24">
+  <span class="ref">Vṛtti ad 1.5</span>
+  <div class="src deva" lang="sa">अविमलस्य बद्धस्य च न विशेषः, येनोभयोरप्यवैमल्यं बन्धवत्त्वात्, पशुद्दङ्मुक्तस्य शैवमुक्तस्य च न विशेष इति विशेषमाह – केवलः सकलोऽमल इति । सत्यपि बन्धे केवलः कलादिकलापरहितः सन्नविमलः । सत्यप्यवैमल्ये सकलः कलादिकलापयुक्तः सन् बद्धः । पशुद्दङ्मुक्तो मलयुक्तः, शैवस्तु अमलो मुक्त इति ।</div>
+  <div class="tr"><p>［反論］無垢でない魂と縛られた魂との間には違いがない．両者とも束縛をもつので，ともに無垢でないからである．また，縛られた魂の見をもつ解脱者と，シヴァの［見をもつ］解脱者との間にも違いがない．［答］それゆえ［ニダネーシャは］違いを述べる．「孤立したもの，カラーを伴うもの，垢のないもの」と．束縛はあっても，カラーなどの集まりを欠いているので「孤立したもの」であるのが，無垢でない［魂］である．無垢でない状態にあっても，カラーなどの集まりと結びついているので「カラーを伴うもの」であるのが，縛られた［魂］である．縛られた魂の見による解脱者はマラと結びついているが，シヴァの［見による解脱者］は「垢のない」解き放たれた者である．</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>「縛られた魂の見による解脱」（paśudṛṅmukta）は，サーンキヤなど他派の教えによる「解脱」を指す．マラが残っているので真の解脱ではない，というシャイヴァ・シッダーンタの立場（『パラモークシャニラーサ』の主題）がここにも現れる．</p></div>
+</div>
+<div class="mula" id="b25">
+  <span class="ref">Vṛtti ad 1.5</span>
+  <div class="src deva" lang="sa">एवमात्माविस्तरेण व्याख्यातः । तस्येदानीमाध्यायपरिसमाप्तेरतिविस्तरव्याख्यानम् अचेतन इत्यादि ।</div>
+  <div class="tr"><p>このように魂は詳しくなく説明された．［ここから］章の終わりまで，それをきわめて詳しく説明する．「精神をもたない」云々——</p></div>
+</div>
+<div class="mula sutra root" id="b26">
+  <span class="ref">SvSS 1.6</span>
+  <div class="src deva" lang="sa">अचेतनो विभुर्नित्यो गुणहीनोऽक्रियोऽप्रभुः ।<br>व्याघातभागशक्तश्च शोध्यो बोध्योऽकलः पशुः ॥ ६ ॥<span class="kno">1.6</span></div>
+  <div class="src ia vi" lang="sa-Latn">acetano vibhurnityo guṇahīno’kriyo’prabhuḥ |<br>vyāghātabhāgaśaktaśca śodhyo bodhyo’kalaḥ paśuḥ || 6 ||</div>
+  <div class="tr"><p>カラーをもたない縛られた魂（akala paśu）は，精神をもたず，遍在し，常住で，補助要素（guṇa）をもたず，作用をもたず，主権をもたず，覆蔵を受け，力がなく，浄められるべきもの，目覚めさせられるべきものである．</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>ケーヴァラ（孤立）状態の魂の十の規定．「精神をもたない」は精神そのものがないのではなく，マラに覆われて対象に働かない，の意であることが註で説明される．</p></div>
+</div>
+<div class="mula" id="b27">
+  <span class="ref">Vṛtti ad 1.6</span>
+  <div class="src deva" lang="sa">केवलार्थव्याकृतिः । चैतन्यं ज्ञानकर्तृत्वरूपं बलमात्मनः । तन्नित्यम् । तदत्र ज्ञानमात्रं विवक्षितम् । न सकलं तदस्य मलेन संनिरुद्धत्वात् । तन्नार्थेषु प्रवर्तत इति अचेतनः । चैतन्यस्याभिव्यक्तिश्रुतेः विभुः । यतोऽस्य यत्र यत्र व्यञ्जकस्तत्र तत्र गुणव्यक्तिर्भविष्यति, अवस्थाविशिष्टस्य श्रुतत्वात् । इयं चावस्थास्य निवर्तिष्यत इति नित्यः । नित्यस्य च ततो निवर्त्यार्हत्वं न भवतीति । तदन्यस्यानित्यस्य स्वकारणादुत्पन्नस्य स्वकारणे प्रलयो यत्तदनित्यत्वं तदस्य नास्तीति । भोगसिद्धयर्थमस्याङ्गानि गुणाः कलादयः, तैर्हीनो गुणहीन इति ।</div>
+  <div class="tr"><p>［これは］「孤立したもの」（kevala）の意味の説明である．精神性（caitanya）とは，知と行為主体性とをかたちとする魂の力である．それは常住である．ここではそのうち知だけが意図されている．それは完全な［かたちで顕現してはい］ない．この［魂］はマラによって覆われているからである．それは対象に働かない．それゆえ「精神をもたない」．精神性が顕現すると聖典に説かれるので「遍在する」．なぜなら，この［魂］にとって，顕わにするものがあるところならどこにでも，属性の顕現があるであろうからである．特定の状態に限定された［精神性の顕現］が説かれているからである．そして［終わるのは］この状態であり，［魂そのものではない］．それゆえ「常住」である．常住なものは，それ（状態の終わり）によって終わるにふさわしいものではない．自らの質料因から生じた他の無常なものにとっての無常性，すなわち自らの質料因への帰滅は，この［魂］にはない．享受の成就のためにこの［魂］の補助となるのが，カラーなどの「補助要素」（guṇa）であり，それを欠くので「補助要素をもたない」．</p></div>
+</div>
+<div class="mula" id="b28">
+  <span class="ref">Vṛtti ad 1.6</span>
+  <div class="src deva" lang="sa">अकरणा या क्रिया सास्य निरुद्धक्रियाशक्तित्वान्नास्तीत्यक्रियः । अप्रभुः – प्रभुत्वं सकलकारकेशित्वमैश्वर्यं तदस्य संनिरुद्धमित्यप्रभुः । व्याघातः शिवात्तिरस्कारः । तिरोभावं भजत इति व्याघातभाक् । स्वयं मलं विदार्य नात्मीयं बलमर्थेषु प्रवर्तयितुं शक्नोतीत्यशक्तः । शोध्यः – एतस्यामवस्थायां शिवेन मलतोऽपि शोध्यः । बोध्यश्चासौ मुकुलीकृतशक्तिजालः सन् प्रविकसितशक्तिजालः कार्यः । क एवं व्याख्यायते । अकलः पशुः । कलादिकलापरहितत्वादकलः । पशुत्वयोगात् पाश्यत्वाच्च पशुः । ये चैते विभुत्वादयोऽवस्थान्तरे दृष्टास्तेऽपि न दोषाय, यतो नैवं विवक्षितं येऽन्यस्यामवस्थायां धर्मा न सन्ति त एव वक्तव्या इति, किंतु य एव तस्यामवस्थायां धर्मास्त एव वक्तव्या इति ।</div>
+  <div class="tr"><p>器官によらない作用は，この［魂］にはない．作用の力が覆われているからである．それゆえ「作用をもたない」．「主権をもたない」——主権とは，すべての行為要素を支配すること，すなわち自在性であり，それがこの［魂］においては覆われているので，「主権をもたない」．「覆蔵」（vyāghāta）とは，シヴァによる覆い隠し（tiraskāra）である．覆い隠しを受けるので「覆蔵を受ける」．自らマラを破って自分の力を対象に向けることができないので「力がない」．「浄められるべきもの」——この状態にあって，シヴァによってマラからさえ浄められるべきものである．また「目覚めさせられるべきもの」——力の網を蕾のように閉じたこの［魂］は，力の網を開いたものにされるべきである．このように説明されているのは誰か．「カラーをもたない縛られた魂」である．カラーなどの集まりを欠いているので「カラーをもたない」．縛られた魂の性質（paśutva＝マラ）と結びついているので，また縛られている（pāśya）ので「縛られた魂」（paśu）である．他の状態で見られる遍在性などがここにあっても欠点にはならない．なぜなら，他の状態にない性質だけを述べるべきだという意図ではなく，その状態にある性質を述べるべきだという意図だからである．</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>「覆蔵」（tirobhāva, tiraskāra）は，シヴァの五つの働き（創造・維持・帰滅・覆蔵・恩寵）の一つ．マラが自らの「行為主体としての役割」を果たし終えるまで，シヴァがそれを働かせておくことをいう．</p></div>
+</div>
+<div class="mula" id="b29">
+  <span class="ref">Vṛtti ad 1.6</span>
+  <div class="src deva" lang="sa">प्राक्प्रोक्तं स्वयंभुवा “...सुरेशानः...प्राह विस्तरशः पुनः” इति । तत्रैतदाशङ्क्यते । यदिदमात्मनोऽतिविस्तारव्याख्यानं तत्स्वकृतैः श्लोकैः स्वयंभूः करोतीति । तन्निवृत्यर्थं पूर्वं मायात्मकाद्बन्धादित्यादि स्वकृतं श्लोकद्वयमाह ।</div>
+  <div class="tr"><p>前にスヴァヤンブーは「神々の主は……再び詳しく語った」（第4偈）と述べた．これについて，「魂のこのきわめて詳しい説明を，スヴァヤンブーは自作の偈で行っているのではないか」という疑いが生じる．それを除くために，［スヴァヤンブーは］「前には，マーヤーから成る束縛から」云々という自作の二つの偈を述べる．</p></div>
+</div>
+<div class="mula sutra root" id="b30">
+  <span class="ref">SvSS 1.7–8</span>
+  <div class="src deva" lang="sa">पूर्वं मायात्मकाद्बन्धादित्थमात्मा स्थितो मया ।<br>प्रोक्तो गुरुमुखोक्तेन श्लोकबन्धेन हे द्विजाः ॥ ७ ॥<br>भोक्ता भोजकभावेन नानाभोगविसर्पिणा ।<br>सांप्रतं प्रोच्यते बद्धो बन्धेनात्मा कलादिना ॥ ८ ॥<span class="kno">1.7–8</span></div>
+  <div class="src ia vi" lang="sa-Latn">pūrvaṃ māyātmakādbandhāditthamātmā sthito mayā |<br>prokto gurumukhoktena ślokabandhena he dvijāḥ || 7 ||<br>bhoktā bhojakabhāvena nānābhogavisarpiṇā |<br>sāṃprataṃ procyate baddho bandhenātmā kalādinā || 8 ||</div>
+  <div class="tr"><p>前には，マーヤーから成る束縛［と結びつく］以前のこのような魂を，私は師の口から語られた偈の作品によって述べた，おお再生族たちよ．</p><p>いまは，享受者である魂が，享受させるものという性質によって，さまざまな享受へと［魂を］駆り立てる，カラーなどの束縛によって縛られている［ことを］述べる．</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>スヴァヤンブー自身の二偈．第6偈までがケーヴァラの魂，第9偈以下がサカラ（縛られた）魂の説明であることを示す区切りの偈．Filliozat はこれを第7・8偈と数える．</p></div>
+</div>
+<div class="mula" id="b31">
+  <span class="ref">Vṛtti ad 1.7–8</span>
+  <div class="src deva" lang="sa">तत्राद्यः श्लोकः स्पष्टः । द्वितीयस्तु व्याक्रियते । तत्र चार्थान्तरमस्ति । भोगक्रियां कर्तुमर्हतीति भोक्ता । मलयुक्तः कर्मोपगतः शिवेन च भोगाभिमुखीकृतो भोगक्रियां कर्तुमर्हतीति । एवंविधः सन्नात्मा वद्धो वन्धेन । केन भावेन । भोजकभावेन भोजकत्वेन । एतदेव कलादेर्बन्धत्वं यद्भोक्तारं भोजयति । किंविशिष्टेन । नानाभोगविसर्पिणा भोक्तारं नानाभोगेषु कर्तव्येषु विसर्पयितुं प्रवर्तयितुं शीलमस्येति । अनेन गुरुमुखोक्तेन ... सांप्रतं प्रोच्यते बद्धो बन्धेनात्मना कलादिना । इदमर्थान्तरम् – यादृश आत्मा येन भावेन यादृशेन बन्धेन बद्ध इति।</div>
+  <div class="tr"><p>そのうち第一の偈は明らかである．第二の偈を説明する．そこには新しい対象［の提示］がある．「享受者」とは，享受という作用を行うにふさわしい者である．マラと結びつき，カルマンを伴い，シヴァによって享受に向けられた［魂］は，享受という作用を行うにふさわしい．このような魂が「束縛によって縛られている」．どのような性質によってか．「享受させるものという性質によって」，すなわち享受させることによってである．享受者に享受させること，まさにこれがカラーなどの束縛性である．［その束縛は］どのように限定されているか．「さまざまな享受へと駆り立てる」，すなわち，なされるべきさまざまな享受へと享受者を駆り立て，働かせることを常とするものによって［縛られている］．このように師の口から語られた［偈の作品によって］，カラーなどの束縛によって縛られた魂がいま語られる．これが新しい対象である．すなわち，どのような魂が，どのような性質によって，どのような束縛によって縛られているか，ということである．</p></div>
+</div>
+<div class="mula" id="b32">
+  <span class="ref">Vṛtti</span>
+  <div class="src deva" lang="sa">अत्यन्तमलिनस्येत्यादि नैधनेशं सूत्रम् –</div>
+  <div class="tr"><p>「極度に汚れた」云々はニダネーシャのスートラである——</p></div>
+</div>
+<div class="mula sutra root" id="b33">
+  <span class="ref">SvSS 1.9</span>
+  <div class="src deva" lang="sa">अत्यन्तमलिनस्यास्य प्रागुक्तस्याविकारिणः ।<br>कला संश्लेषमायाति शिवेच्छानुविधायिनी ॥ ९ ॥<span class="kno">1.9</span></div>
+  <div class="src ia vi" lang="sa-Latn">atyantamalinasyāsya prāguktasyāvikāriṇaḥ |<br>kalā saṃśleṣamāyāti śivecchānuvidhāyinī || 9 ||</div>
+  <div class="tr"><p>極度に汚れた，前に述べた，変化しないこの［魂］に，シヴァの意志に従うカラーが結びつきにやって来る．</p></div>
+</div>
+<div class="mula" id="b34">
+  <span class="ref">Vṛtti ad 1.9</span>
+  <div class="src deva" lang="sa">निबिडमलावकुण्ठितस्यास्याकलात्मनः । भवति हि बद्धात्मनोऽपि मलिनात्यन्तत्वम् । यतस्तस्य क्वचित्क्वचिच्चैतन्यप्रवृत्तिर्दृश्यते, साप्यस्य नास्तीत्यत्यन्तमलिनः । किमत्रैवाचेतनादिसूत्रेऽत्यन्तमलिन[त्व]युक्तस्य । न । पागुक्तस्य पूर्वसूत्रेऽविमलः केवल इत्यनेनोक्तस्य । कथ[म]विमलमुक्तम् । केवलत्वात्तत्प्रोत्सारिकाः कला न सन्तीत्यतो गम्यते अत्यन्तमलिन इति ।</div>
+  <div class="tr"><p>［「この」とは］濃いマラに覆われて働きを封じられた，このカラーをもたない［魂］に，である．縛られた魂にもマラが極度であることはある．しかし，その［縛られた魂］には，あちこちで精神の働きが見られるのに対し，この［カラーをもたない魂］にはそれさえないので，「極度に汚れた」のである．［反論］この「精神をもたない」云々のスートラ（第6偈）でだけ述べられた，極度の汚れをもつ［魂のことか］．［答］そうではない．「前に述べた」，すなわち前のスートラで「無垢でない……孤立したもの」（第5偈）によって述べられた［魂のこと］である．［反論］どうして［それが］無垢でないと述べられているのか．［答］孤立しているので，それ（マラ）を押しのけるカラーなどがない．それゆえ「極度に汚れた」と理解されるのである．</p></div>
+</div>
+<div class="mula" id="b35">
+  <span class="ref">Vṛtti ad 1.9</span>
+  <div class="src deva" lang="sa">अवस्थान्तरप्राप्तिमतः क्षीरादेर्विकारः परिणामो दृष्टः, आत्मनोऽप्यवस्थान्तरप्राप्तिमत्त्वाद्विकारः प्रसक्त इत्यत आह – अविकारिण इति । अवस्थान्तरप्राप्तिमत्त्वेऽप्यात्मनो न विकार इति । अवस्थितस्य धर्मिणः पूर्वद्रव्यत्वनिवृत्तौ द्रव्यान्तरत्वेन व्यवस्थानं विकारः । आत्मनस्तु मलावकुण्ठितबलस्य मलप्रोत्सारिणा तस्य बलप्रकटत्वमवस्थान्तरप्राप्तिः, अतो न विकारः । न हि घटस्य पटावकुण्ठितस्वरूपस्य पटप्रोत्सारिणा स्वरूपप्रकटत्वं विकार इति ।</div>
+  <div class="tr"><p>別の状態に至る乳などには，変化すなわち転変が見られる．魂も別の状態に至るので，変化があることになってしまう．それゆえ「変化しない」と言う．魂が別の状態に至るとしても，変化はない．変化とは，存続する性質保持者が，以前の実体としてのあり方を失って，別の実体として確立することである．しかし魂の場合，マラに力を覆われていたものが，マラを押しのけるものによってその力が現れること，それが別の状態に至ることであるから，変化ではない．布で姿を覆われていた壺の姿が，布を取り除くものによって現れることが変化ではないのと同じである．</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>魂の不変性．縛られた状態から解脱への移行も，魂そのものの転変ではなく，覆いが取れて本来の力が「顕現する」こと（abhivyakti）だとする．シャイヴァ・シッダーンタの解脱論の基本．</p></div>
+</div>
+<div class="mula" id="b36">
+  <span class="ref">Vṛtti ad 1.9</span>
+  <div class="src deva" lang="sa">एवमस्याकलात्मनोऽत्यन्तमलिनस्य मलप्रोत्सारणाय प्रथमतः कला संश्लेषमायाति । सा चाचेतनत्वान्न स्वतन्त्रा, किंतु शिवेच्छानुविधायिनी । तदनन्तरं शिवेच्छानुविधायिन एव विद्यादयः संश्लेषमाया[न]तीति ।</div>
+  <div class="tr"><p>このように，マラによって極度に汚れたこのカラーをもたない魂のマラを押しのけるために，まず最初にカラーが結びつきにやって来る．そしてそれは精神をもたないので独立ではなく，シヴァの意志に従うものである．その後に，やはりシヴァの意志に従うヴィディヤーなどが結びつきにやって来る．</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>マーヤーの所産であるカラーなどは，魂を縛るものであると同時に，マラを少しずつ押しのけて精神の働きを部分的に顕わにするものでもある．束縛そのものが恩寵の準備となる，という逆説的な構図．</p></div>
+</div>
+<div class="mula" id="b37">
+  <span class="ref">Vṛtti ad 1.9</span>
+  <div class="src deva" lang="sa">कलादीनां येन यस्याङ्गस्योपकृतौ यैश्च भोगान्निष्पाद्यात्मा भुङ्क्ते, तत्सर्वमाह – कलोद्बलितचैतन्य इत्यादि ।</div>
+  <div class="tr"><p>カラーなどのうち，どれがどの［要素］を助けて，またどれによって［魂が］享受を成り立たせて享受するのか，そのすべてを述べる．「カラーによって強められた精神性をもち」云々——</p></div>
+</div>
+<div class="mula sutra root" id="b38">
+  <span class="ref">SvSS 1.10</span>
+  <div class="src deva" lang="sa">कलोद्बलितचैतन्यो विद्यादर्शितगोचरः ।<br>रागेण रञ्जितश्चापि बुद्ध्यादिकरणैस्ततः ॥ १० ॥<span class="kno">1.10</span></div>
+  <div class="src ia vi" lang="sa-Latn">kalodbalitacaitanyo vidyādarśitagocaraḥ |<br>rāgeṇa rañjitaścāpi buddhyādikaraṇaistataḥ || 10 ||</div>
+  <div class="tr"><p>カラーによって精神性を強められ，ヴィディヤーによって領域を示され，ラーガによって染められ，それからブッディなどの器官によって……</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>第10偈は第11偈へと続く一文．カラー（限定された行為能力），ヴィディヤー（限定された知），ラーガ（執着）——いわゆる「覆い」（kañcuka）に数えられる原理——が魂を享受へと駆り立てる．</p></div>
+</div>
+<div class="mula" id="b39">
+  <span class="ref">Vṛtti ad 1.10</span>
+  <div class="src deva" lang="sa">कलया कर्तृभूतयोद्बलितं समर्थितमभिव्यञ्जितं चैतन्यं यस्येति । कर्तृत्वमात्रं कला व्यनक्ति, ज्ञानरूपं तु विद्यादयः । तस्य विद्यैव व्यञ्जिका यतस्तस्याः कर्मणि व्यापारादनन्तरं तद्भवति । इतरस्तु तत्त्वग्रामः । कर्तृकर्मणोस्तूपकारकत्वात्तस्य व्यञ्जक उच्यते । तच्च द्विरूपं प्रमाणरूपं फलरूपं च । यदानेन गोचरमालोचयति तदा प्रमाणम् । यदा कारकव्यापारेणावसानिकं निष्पादितम् तदा तत्फलम् । अनन्तरमेव प्रमाणरूपमुच्यते । भोगोऽस्य वेदनेत्यत्र फलं वक्ष्यतीति ।</div>
+  <div class="tr"><p>行為主体であるカラーによって精神性を「強められた」，すなわち能力を与えられ，顕わにされた者，という意味である．カラーは行為主体性だけを顕わにし，知のかたちのものはヴィディヤーなどが［顕わにする］．その［行為主体性］を顕わにするものもヴィディヤーにほかならない．それ（ヴィディヤー）が行為対象に対して働いた直後にそれ（行為主体性の顕現）が生じるからである．また，それとは別の原理の一群がある．それは行為主体と行為対象とを助けるので，それ（行為主体性）を顕わにするものと言われる．そしてそれには二つのかたちがある．認識手段（pramāṇa）のかたちと，結果（phala）のかたちとである．それによって［魂が］領域を見るとき，それは認識手段である．行為要素の働きによって最終的なものが成し遂げられるとき，それは結果である．認識手段のかたちのものはすぐ後に述べられ，結果は「享受とはこの［魂］の感受である」（第12偈）において述べられるであろう．</p></div>
+</div>
+<div class="mula" id="b40">
+  <span class="ref">Vṛtti ad 1.10</span>
+  <div class="src deva" lang="sa">एवं कलासंसर्गाद्वयक्तकर्तृत्वोऽपि नादृष्टे विषये प्रवर्तते, गोचरदर्शनं च न करणं विनेत्यत आह विद्यादर्शितगोचर इति सूत्रग्रन्थः । विद्यया दर्शित उपलम्भितो गोचरो ऽस्येति । विद्या गोचरं दर्शयतीति पुंसः करणत्वं प्रतिपद्यते । गोचरश्चात्र साक्षात्पुरुषस्य शब्दाद्यनुरञ्जितसुखदुःखमोहरूपा बुद्धेर्वृत्तिः, पारम्पर्येण शब्दादय इति ।</div>
+  <div class="tr"><p>［反論］このようにカラーとの結びつきによって行為主体性が顕わになっても，見たことのない対象には働きかけない．そして器官なしには領域を見ることはない．それゆえ，スートラの本文は「ヴィディヤーによって領域を示され」と言う．ヴィディヤーによって領域が「示された」，すなわち知覚させられた者，という意味である．ヴィディヤーが領域を示すので，［ヴィディヤーは］魂にとって器官の位置を得る．またここで［魂の］領域とは，直接には，音などに染められた，快・苦・迷いのかたちをとるブッディの変容であり，間接には音などである．</p></div>
+</div>
+<div class="mula" id="b41">
+  <span class="ref">Vṛtti ad 1.10</span>
+  <div class="src deva" lang="sa">एवमुपलब्धगोचरोऽपि सक्तयभावान्न प्रवर्तत इत्यत आह रागेण रञ्जितः [इति] । रागेण जनितसक्तिर्दुःखमोहोत्कटमपि भोग्यं सुखत्वेन प्रतिपद्यते तदुपादानाय प्रवर्तते नेतरथा ।</div>
+  <div class="tr"><p>［反論］このように領域を知覚しても，執着がなければ働かない．それゆえ「ラーガによって染められ」と言う．ラーガによって執着を生じさせられた者は，苦と迷いがまさっている享受対象をさえ快として受けとめ，それを手に入れるために働く．そうでなければ［働か］ない．</p></div>
+</div>
+<div class="mula" id="b42">
+  <span class="ref">Vṛtti ad 1.10</span>
+  <div class="src deva" lang="sa">एवमेतेन तत्त्वत्रयेण जनितप्रवृत्तिः पुमान्ततो बुद्ध्यादिभिः करणैर्भोग्यतां निष्पादयति । अत्र च प्रधानस्य गुणानां तन्मात्राणां भूतानां चाग्रहणं प्रवृत्त्यङ्गत्वात् । तानि हि बुद्ध्याद्युपकरणानि न साक्षात्प्रवृत्त्यङ्गानीति । तत्र प्रधानस्य गुणानां च पूरकत्वात् तन्मात्राणां भूतानां त्वधिष्ठेयत्वेनेति । कालनियत्योश्च प्रवृत्तप्रयोजकत्वादत्राग्रहणम् । कालो हि प्रवृत्तमेव पुरुषं त्रुट्यादिभिः कलयति । नियतिरपि प्रवृत्तमेव यत्र कर्मफलं तत्र नियमयतीति ।</div>
+  <div class="tr"><p>このようにこの三つの原理によって働きを生じさせられた魂は，それからブッディなどの器官によって［領域を］享受対象とする．ここで，根本原質（pradhāna），グナ，微細元素（tanmātra），粗大元素が挙げられていないのは，［ここで言われているのが］働きの補助要素だからである．それら［根本原質など］はブッディなどの補助要素であって，働きの直接の補助要素ではない．そのうち根本原質とグナは［ブッディなどを］満たすものとして，微細元素と粗大元素は［ブッディなどの］拠り所として［補助する］．またカーラ（時間）とニヤティ（定め）がここで挙げられていないのは，それらが働き始めた［魂］を促すものだからである．カーラは，働き始めた魂を，刹那などによって計る．ニヤティも，働き始めた［魂］を，行為の果報があるところへと統制する．</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>ここで説明されている「純粋でない道」の原理（tattva）の系列は，マーヤー → カラー → ヴィディヤー・ラーガ・カーラ・ニヤティ → 根本原質（グナ）→ ブッディ → 我執 → マナス・感官 → 微細元素 → 粗大元素．図解の「三十六原理」を参照．</p></div>
+</div>
+<div class="mula" id="b43">
+  <span class="ref">Vṛtti ad 1.10</span>
+  <div class="src deva" lang="sa">एवमार्जितभोग्यं मायाद्यवनिपर्यन्तेत्यादि ।</div>
+  <div class="tr"><p>このように享受対象を獲得した［魂について］，「マーヤーに始まり大地に終わる」云々——</p></div>
+</div>
+<div class="mula sutra root" id="b44">
+  <span class="ref">SvSS 1.11</span>
+  <div class="src deva" lang="sa">मायाद्यवनिपर्यन्ततत्त्वभूतात्मवर्त्मनि ।<br>भुङ्क्ते तत्र स्थितो भोगान्भोगैकरसिकः पुमान् ॥ ११ ॥<span class="kno">1.11</span></div>
+  <div class="src ia vi" lang="sa-Latn">māyādyavaniparyantatattvabhūtātmavartmani |<br>bhuṅkte tatra sthito bhogānbhogaikarasikaḥ pumān || 11 ||</div>
+  <div class="tr"><p>マーヤーに始まり大地に終わる，原理・身体・内的なものの道に立って，享受だけを好む魂は，［さまざまな］享受を享受する．</p></div>
+</div>
+<div class="mula" id="b45">
+  <span class="ref">Vṛtti ad 1.11</span>
+  <div class="src deva" lang="sa">मायादिकेऽवनिपर्यन्ततत्त्वभूतात्मवर्त्मनि । तत्त्ववर्त्म चात्र भुवनत्वेन व्यवस्थितं परिगृह्यते । भूतानां भुवनजातानां शरीराणां वर्त्म । आत्मग्रहणेनात्रात्मनः साक्षादुपकारकत्वाद्भावप्रत्ययसंतानं वर्त्म परिगृह्यते । तत्र च भुवनभूतभावाख्ये त्रिविधे वर्त्मनि भोग्यभोक्तृत्वेन स्थितो भोगं भुङ्क्त आसादयति प्राप्नोति । अयं चेश्वरेण बलाद्भोगे नियुक्तः । तेनानिच्छन्नपि कदाचिद् भुङ्क्त इति प्राप्ते सति, उच्यते भोगैकरसिक [इति] भोगेष्वेकैकेषु रसिको निष्ठाभिलाषोऽस्येति । एतदुक्तं भवति -</div>
+  <div class="tr"><p>［複合語は］「マーヤーに始まる，大地に終わる原理・身体・内的なもの（ātman）の道において」と［分析される］．ここで原理の道とは，世界（bhuvana）として確立したものが取られている．身体（bhūta）とは，世界に生まれた身体であり，その道である．ここで「アートマン」という語によっては，ブッディの性向（bhāva）と認識（pratyaya）の連続が道として取られている．それらは魂を直接に助けるからである．そして，世界・身体・性向と呼ばれるこの三種の道に，享受対象の享受者として立って，享受を「享受する」，すなわち得る，到達する．［ここで］「この［魂］は主宰神によって力ずくで享受に任じられているので，望まないのにときに享受する」という［理解］が生じうるので，「享受だけを好む」と言われる．一つ一つの享受において，好み，すなわち没頭しようとする欲求をもつ者である．次のように言われている．</p></div>
+</div>
+<div class="mula quote" id="b46">
+  <span class="ref">引用</span>
+  <div class="src deva" lang="sa">“ तमिच्छन्भुङ्क्ते यतो मलीमसमपि भोगं भुञ्जानो न विरज्यते ” इति ।</div>
+  <div class="tr"><p>「それを望んで享受する．なぜなら，汚れた享受を享受していても嫌になることがないからである．」</p></div>
+</div>
+<div class="mula" id="b47">
+  <span class="ref">Vṛtti ad 1.11</span>
+  <div class="src deva" lang="sa">अनेन च रागस्य भोगकालेऽपि व्यापारोऽस्तीति ज्ञापयति । विद्यायाश्च करणत्वाद्भोगनिष्पत्तौ व्यापारो लब्ध एव, यतो कर्तुः करणं विना न कर्मणि क्रिया दृष्टा । न चान्यस्याः करणत्वं गोचरदर्शन उक्तम् ।</div>
+  <div class="tr"><p>またこれによって，ラーガが享受の時にも働いていることを知らせる．またヴィディヤーは器官であるので，享受の成就においても働いていることはおのずと得られる．行為主体の行為対象に対する作用が，器官なしに見られることはないからである．そして，領域を示すことについて，他のもの（ヴィディヤー以外）が器官であるとは述べられていない．</p></div>
+</div>
+<div class="mula" id="b48">
+  <span class="ref">Vṛtti ad 1.11</span>
+  <div class="src deva" lang="sa">को भोगः कुतश्चेति । भोगोऽस्य वेदनेत्यादि ।</div>
+  <div class="tr"><p>享受とは何か，何から［生じるの］か．「享受とはこの［魂］の感受である」云々——</p></div>
+</div>
+<div class="mula sutra root" id="b49">
+  <span class="ref">SvSS 1.12</span>
+  <div class="src deva" lang="sa">भोगोऽस्य वेदना पुंसः सुखदुःखादिलक्षणा ।<br>तां समर्थितचैतन्यः पुमानभ्येति कर्मतः ॥ १२ ॥<span class="kno">1.12</span></div>
+  <div class="src ia vi" lang="sa-Latn">bhogo’sya vedanā puṃsaḥ sukhaduḥkhādilakṣaṇā |<br>tāṃ samarthitacaitanyaḥ pumānabhyeti karmataḥ || 12 ||</div>
+  <div class="tr"><p>享受とは，この魂の，快・苦などを特徴とする感受（vedanā）である．精神性に能力を与えられた魂は，カルマンに応じてそれに至る．</p></div>
+</div>
+<div class="mula" id="b50">
+  <span class="ref">Vṛtti ad 1.12</span>
+  <div class="src deva" lang="sa">वेदना संवित्तिरनुभवः । सुखदुःखादिभिर्विषयैरुपरक्तत्वात्तैरेव लक्ष्यते विशिष्यते, सुखा वेदना दुःखा वेदना मूढा वेदनेति । तां च प्रवृत्तिवत्कलासमर्थितचैतन्यः कलयावियुक्त एव पुमानभ्येति प्राप्नोति कर्मत आलम्बनात् । सुखदुःखमोहभावेन परिणतं कर्म पुंसां वेदनाया आलम्बनं भवतीति ।</div>
+  <div class="tr"><p>「感受」とは，意識，経験である．快・苦などの対象に染められているので，それらによって「特徴づけられる」，すなわち限定される．快い感受，苦しい感受，迷った感受，というように．そして，働き［に至る］のと同じように，カラーによって精神性に能力を与えられた，すなわちカラーから離れていない魂が，支え（ālambana）であるカルマンに応じて，それに「至る」，すなわち得る．快・苦・迷いのあり方に転変したカルマンが，魂の感受の支えとなるのである．</p></div>
+</div>
+<div class="mula" id="b51">
+  <span class="ref">Vṛtti ad 1.12</span>
+  <div class="src deva" lang="sa">कर्मतश्च शरीराणीत्यादि ।</div>
+  <div class="tr"><p>「そしてカルマンに応じて身体が」云々——</p></div>
+</div>
+<div class="mula sutra root" id="b52">
+  <span class="ref">SvSS 1.13</span>
+  <div class="src deva" lang="sa">कर्मतश्च शरीराणि विषयाः करणानि च ।<br>भोगसंसिद्धये भोक्तुर्भवन्ति न भवन्ति च ॥ १३ ॥<span class="kno">1.13</span></div>
+  <div class="src ia vi" lang="sa-Latn">karmataśca śarīrāṇi viṣayāḥ karaṇāni ca |<br>bhogasaṃsiddhaye bhokturbhavanti na bhavanti ca || 13 ||</div>
+  <div class="tr"><p>そしてカルマンに応じて，身体，対象，器官が，享受者の享受の成就のために，あったりなかったりする．</p></div>
+</div>
+<div class="mula" id="b53">
+  <span class="ref">Vṛtti ad 1.13</span>
+  <div class="src deva" lang="sa">शरीरादीनां यावपि भावा[भा]वौ भोगस्य निमित्तभूतौ तावपि कर्मतो निमित्तादिति । सर्वथा यत्किंचिद्भोगनिमित्तं तत्सर्वं कर्मत इति । तत्रोदाहरणम्, पुत्रान्नादिभावः सुखभोगनिमित्तम्, अहिकण्टकादिभावो दुःखभोगनिमित्तमिति पुत्रान्नाद्यभावो दुःखभोगनिमित्तम्, अहिकण्टकाद्यभावः सुखभोगनिमित्तम् । बद्धात्मनः परां काष्ठामाह - एवं मायाञ्जनस्थ इत्यादि ।</div>
+  <div class="tr"><p>享受の原因となる身体などの有と無も，それ自体，原因であるカルマンによる．どのようなしかたであれ，享受の原因であるものはすべてカルマンによる．その例は［次の通りである］．息子や食物などがあることは快の享受の原因であり，蛇や棘などがあることは苦の享受の原因である．息子や食物などがないことは苦の享受の原因であり，蛇や棘などがないことは快の享受の原因である．</p><p>縛られた魂の極限の状態を述べる．「このようにマーヤーの染料の中に立つ」云々——</p></div>
+</div>
+<div class="mula sutra root" id="b54">
+  <span class="ref">SvSS 1.14</span>
+  <div class="src deva" lang="sa">एवं मायाञ्जनस्थोऽणुर्निजदोषतिरस्कृतः ।<br>याति तन्मयतां तेषु मायाभोगेषु रञ्जितः ॥ १४ ॥<span class="kno">1.14</span></div>
+  <div class="src ia vi" lang="sa-Latn">evaṃ māyāñjanastho’ṇurnijadoṣatiraskṛtaḥ |<br>yāti tanmayatāṃ teṣu māyābhogeṣu rañjitaḥ || 14 ||</div>
+  <div class="tr"><p>このように，マーヤーの染料の中に立つ微小な魂（aṇu）は，自らの汚れ（doṣa）に覆い隠され，マーヤーの享受に染められて，それらと一体になる．</p></div>
+</div>
+<div class="mula" id="b55">
+  <span class="ref">Vṛtti ad 1.14</span>
+  <div class="src deva" lang="sa">एवम् उक्तेन क्रमेण कलया कर्तृरूपया प्र[वर्तितो विद्यया विवेच्य] बुद्ध्यादिभिरुपसंस्कृतः । मायाञ्जनानि मायायाः कार्याणि । यानि भोग्यानि तान्यत्र परिगृह्यन्ते । तानि चातिरमणीयमात्मानं [आसा]द्यातिसंसर्गाद्विशुद्धस्फटिकप्रख्यमणेरुपाधानप्रख्यान्यन्यच्छायं तमञ्जयन्ति स्वनि[र्भा]सं कुर्वन्तीत्यञ्जनानि । तेषु स्थितोऽणुरतिरमणीयबुद्ध्या परत्वबुद्ध्या च । निजेन च दोषेण मलेन तिरस्कृतोऽधो नियामितः, नोर्ध्वं शिवादिकं पश्यतीति । तैश्च मायात्मकैर्भोगक्रियाविषये रञ्जितः सक्त एव । मायाभोगेषु तन्मयतां याति, तदव्यतिरिक्तमात्मानं मन्य[ते] तदुपकारेणानुगृहीतस्तदुपघातेन चाहं हत इति । संसारीत्यादि ।</div>
+  <div class="tr"><p>「このように」とは，上に述べた順序で，行為主体のかたちのカラーによって［働かされ，ヴィディヤーによって弁別して］，ブッディなどによって整えられて，ということである．「マーヤーの染料」（māyāñjana）とはマーヤーの所産である．そのうち享受対象であるものがここで取られている．それらは，きわめて美しい魂に［近づいて］，密接に結びつくことによって，純粋な水晶のような宝石のそばに置かれたものと同じように，それに別の色を「塗る」（añjayanti），すなわち自分の姿を映させるので「染料」である．それらの中に，「きわめて美しい」という思いと，「最高のものだ」という思いとをもって立つのが微小な魂である．そして自らの「汚れ」，すなわちマラによって「覆い隠され」，下に向けて縛られ，上のシヴァなどを見ない．そしてマーヤーから成るそれら［享受］によって，享受の作用の対象に「染められ」，すなわち執着している．マーヤーの享受において「それらと一体になる」，すなわち，「私はそれの助けによって恵まれる」「私はそれの害によって打たれる」と，自己をそれと区別のないものと考える．</p><p>「輪廻するもの」云々——</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>水晶の比喩．透明な水晶がそばに置かれた花の色に染まって見えるように，本来清浄な魂がマーヤーの所産の色を帯び，それを自分だと思い込む．サーンキヤの比喩をシッダーンタが取り込んだもの．</p></div>
+</div>
+<div class="mula sutra root" id="b56">
+  <span class="ref">SvSS 1.15</span>
+  <div class="src deva" lang="sa">संसारी विषयी भोक्ता क्षेत्री क्षेत्रज्ञ एव च ।<br>शरीरी चेति बद्धात्मा सकलश्चोच्यते बुधैः ॥ १५ ॥<span class="kno">1.15</span></div>
+  <div class="src ia vi" lang="sa-Latn">saṃsārī viṣayī bhoktā kṣetrī kṣetrajña eva ca |<br>śarīrī ceti baddhātmā sakalaścocyate budhaiḥ || 15 ||</div>
+  <div class="tr"><p>縛られた魂は，識者たちによって，輪廻するもの，領域をもつもの，享受者，田をもつもの，田を知るもの，身体をもつもの，そしてカラーを伴うもの（sakala）と呼ばれる．</p></div>
+</div>
+<div class="mula" id="b57">
+  <span class="ref">Vṛtti ad 1.15</span>
+  <div class="src deva" lang="sa">बद्धात्मनः पर्यायनामानि । संसरति शरीराद्यादानेनेति संसारी । विषयोऽस्य भोग्यत्वेन विद्यत इति विषयी । भोगं भुङ्क्त इति भोक्ता । क्षेत्रमस्य स्वशक्तिव्यक्तिकृन्मनोऽधिकरणमस्तीति क्षेत्री । क्षेत्रं पाशजालं भोग्यत्वेनावस्थितं जानातीति क्षेत्रज्ञः । शरीरमस्य भोगायतनत्वेनास्तीति शरीरी । कलादिभिः सह वर्तत इति सकल इति ।</div>
+  <div class="tr"><p>［これらは］縛られた魂の同義語である．身体などを取ることによって「輪廻する」（saṃsarati）ので「輪廻するもの」（saṃsārin）．享受対象として領域（viṣaya）があるので「領域をもつもの」（viṣayin）．享受を享受するので「享受者」（bhoktṛ）．自らの力を顕わにする拠り所であるマナスという「田」（kṣetra）をもつので「田をもつもの」（kṣetrin）．享受対象として確立している束縛の網という田を知るので「田を知るもの」（kṣetrajña）．享受の住処として身体をもつので「身体をもつもの」（śarīrin）．カラーなどとともにあるので「カラーを伴うもの」（sakala）である．</p></div>
+</div>
+<h3 class="sub-h" id="h1-2"><span class="snum">1.2</span>解脱への道筋——力の降下からディークシャーへ <span class="sk"><i>śaktipātaḥ dīkṣā ca</i></span></h3>
+<div class="mula" id="b58">
+  <span class="ref">Vṛtti ad 1.15</span>
+  <div class="src deva" lang="sa">एवं बद्धात्मा व्याख्यातः । इदानीं मुक्तात्मा व्याक्रियते । स केन क्रमेण मुच्यत इति । शिवेच्छयेत्यादि ।</div>
+  <div class="tr"><p>このように縛られた魂が説明された．いまや解脱した魂が説明される．それはどのような順序で解き放たれるのか．「シヴァの意志によって」云々——</p></div>
+</div>
+<div class="mula sutra root" id="b59">
+  <span class="ref">SvSS 1.16</span>
+  <div class="src deva" lang="sa">शिवेच्छया पुरानन्ता शैवी शैवार्थदायिका ।<br>सा शक्तिरापतत्याद्या पुंसो जन्मन्यपश्चिमे ॥ १६ ॥<span class="kno">1.16</span></div>
+  <div class="src ia vi" lang="sa-Latn">śivecchayā purānantā śaivī śaivārthadāyikā |<br>sā śaktirāpatatyādyā puṃso janmanyapaścime || 16 ||</div>
+  <div class="tr"><p>シヴァの意志によって，［ディークシャーより］前に，無限で，シヴァに属し，シヴァの境地（śaivārtha）を与える，その根源的な力（śakti）が，魂の最後の生において降りかかる．</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>いわゆる「力の降下」（śaktipāta）．マラの力が尽きかけた魂に，シヴァの恩寵の力が降りる．これがディークシャーの前提となる．</p></div>
+</div>
+<div class="mula" id="b60">
+  <span class="ref">Vṛtti ad 1.16</span>
+  <div class="src deva" lang="sa">शिवस्येच्छया प्रयुक्ता शक्तिरापतति । शिवेच्छै [व शक्तिरिति] तत्कथमेतदिति । नाव्यतिरेकेऽपि दोषाय, यतः पूर्वं शिवस्येच्छाख्यशक्तेर्व्यापारः – अस्य पुंसोऽनुग्रहं करोमीति, अनन्तरं च शक्तिरापतत्येतमर्थमभिप्रेत्योक्तम् - शिवेच्छया शक्तिरापततीति । पुरा पूर्वं दीक्षातः । अनन्तापरिमितत्वाज् जन्मप्रलयलक्षणेन चान्तद्वयेन रहितत्वादनन्तवृत्तित्वाच्च । शिवेच्छया प्रयुज्यमानत्वादाणवी पाशात्मिका चान्या मा भविष्यतीति शैवीत्युक्ता । शिवस्य स्वात्मनि वर्तत इति । तिरोभावशक्तिरप्येवंविधेति । शैवार्थ-दायिका, शैवार्थः सर्वज्ञतादिको गु [णः] ... [तम] र्थं ददातीति तत्तुल्यमभिव्यनक्तीति । शैवार्थः पशुपाशमन्त्रमन्त्रेश्वरलक्षणः शिवस्य परिग्रहे वर्तत इति तं ददाति [तस्याधिपतित्वं करोतीति] । सा शक्तिरापतति आगच्छति । आद्या प्रधानभूता कारणभूता दीक्षायाः । यमसावापततीति तस्यावश्यं दीक्षा भवतीति । कमसावापतति । पुंसः पुमांसमापतति यावत् । पुंसा सह संबध्यत इति यावत् । कदा । पुंसो जन्मन्यपश्चिमे आवसानि [के] जन्मनि । मलशक्तिरीश्वरशक्तितिरस्कृताधिकारा समाप्यते । तदपश्चिमं जन्मेति । न तस्माज्जन्मनो ऽन्यजन्मास्तीति ।</div>
+  <div class="tr"><p>シヴァの意志に促された力が降りかかる．［反論］シヴァの意志こそが［力である］のに，どうしてこう［言う］のか．［答］区別がないとしても欠点にはならない．なぜなら，まずシヴァの意志と呼ばれる力の働き——「この魂に恩寵を与えよう」——があり，その後に力が降りかかる，という意味を意図して「シヴァの意志によって力が降りかかる」と言われたのである．「前に」とは，ディークシャーより前に，である．「無限の」とは，限りがないから，また生起と帰滅とを特徴とする二つの終わりを欠くから，また働きが無限であるからである．［魂に属し］束縛を本質とする別の［力］と取られないように，シヴァの意志に促されるものであるから「シヴァに属する」と言われた．シヴァ自身の内にある，という意味である．［反論］覆蔵の力も同様のものである．［答それゆえ］「シヴァの境地を与える」．シヴァの境地とは全知性などの属性であり，……その境地を与える，すなわちそれと等しいものを顕わにする，という意味である．あるいは，シヴァの境地とは，縛られた魂・束縛・マントラ・マントレーシュヴァラから成る，シヴァの領有のうちにあるものであり，それを与える，［すなわちその支配者とする］という意味である．その力が「降りかかる」，すなわち来る．「根源的な」とは，主要な，ディークシャーの原因である，ということである．それが降りかかる者には，必ずディークシャーがある．それは誰に降りかかるのか．「魂に」，すなわち魂に降りかかる，魂と結びつく，ということである．いつか．「魂の最後の生において」，すなわち終わりの生においてである．［そのとき］マラの力は，主宰神の力によってその役割を覆い隠されて，終わる．それが最後の生である．その生よりのちに別の生はない．</p></div>
+</div>
+<div class="mula" id="b61">
+  <span class="ref">Vṛtti ad 1.16</span>
+  <div class="src deva" lang="sa">तन्निपातादित्यादि ।</div>
+  <div class="tr"><p>「その降下によって」云々——</p></div>
+</div>
+<div class="mula sutra root" id="b62">
+  <span class="ref">SvSS 1.17</span>
+  <div class="src deva" lang="sa">तन्निपातात्क्षरत्यस्य मलं संसारकारणम् ।<br>क्षीणे तस्मिन्यियासा स्यात्परं निःश्रेयसं प्रति ॥ १७ ॥<span class="kno">1.17</span></div>
+  <div class="src ia vi" lang="sa-Latn">tannipātātkṣaratyasya malaṃ saṃsārakāraṇam |<br>kṣīṇe tasminyiyāsā syātparaṃ niḥśreyasaṃ prati || 17 ||</div>
+  <div class="tr"><p>その［力の］降下によって，この［魂］の，輪廻の原因であるマラが流れ落ちる．それが衰えたとき，最高の至福（niḥśreyasa）に向かって行こうとする欲求（yiyāsā）が生じる．</p></div>
+</div>
+<div class="mula" id="b63">
+  <span class="ref">Vṛtti ad 1.17</span>
+  <div class="src deva" lang="sa">तस्याः शक्तेर्निपातादनुग्राह्यानुग्राहकलक्षणसंश्लेषात् । क्षरत्यस्य मलम् । तन्न तावत्स्वयं क्षरति, [न] बन्धनं स्वयं बन्धकत्वं विमुञ्चति, [नाप्य]णुस्तस्य क्षरणे कारणं तस्मात्तत्सकाशात्तस्य दुर्बलत्वात् । दौर्बल्यं च तेनैव संनिरुद्धशक्तित्वात् । ताभ्यां च बलीयसी शिवशक्तिः । अतस्तन्निपातात्क्षरत्यधो य[ा]त्यस्य पुंसो मलमिति । तच्च क्षरणं तदौन्मुख्यलक्षणात् कार्यतोऽधिगम्यते, यतस्तस्य प्राङ् मलेन संनिरुद्धशक्तेर्न दृष्टमिति । अस्मात्क्षरणं मलस्याधोनियामकत्वमात्रमेव, यतो विशेषयति - संसारकारणम् इति । यतः संसारकारणम्, मलं क्षरतीति । एतदुक्तं भवति - मलस्य संसारकारणत्वमधोनियामकत्वं निवर्तत इति दीक्षायाः सार्थकत्वम् । यदि चात्र मलस्य सर्वात्मना क्षरणमिष्यते, ततो दीक्षाया आनर्थक्यं प्रसज्जतेति । क्षीणे तस्मिन्मले यियासा यातुमिच्छा स्यात् । परं निःश्रेयसं पति निःश्रेयसभागयं पुमान् । तानि चास्य तारतम्ययोगभावेन स्थितानि । परं च निरतिशयनिःश्रेयसमनेन यातव्यम् । तत्कदाहं यास्यामि, तत्प्राप्त्यै को वा उपायो भवेद्येन तदाहं यास्यामीत्येवंविधा सा यियासा स्यादिति ।</div>
+  <div class="tr"><p>その力の「降下によって」，すなわち恩寵を受ける者と恩寵を与える者という関係の結合によって．「この［魂］のマラが流れ落ちる」．それはまず，自ら流れ落ちるのではない．束縛が自ら束縛する性質を捨てることは［ない］．［また］微小な魂がそれの流出の原因であるのでも［ない］．それ（マラ）と比べて弱いからである．そして［魂が］弱いのは，まさにそれ（マラ）によって力を覆われているからである．その両者よりもシヴァの力の方が強い．それゆえ，その降下によって，この魂のマラが「流れ落ちる」，すなわち下へ行くのである．そしてその流出は，それ（至福）へ向かうことを特徴とする結果から知られる．なぜならそれは，以前マラによって力を覆われていた［魂］には見られなかったからである．それゆえ［ここでいう］流出とは，マラが［魂を］下へ縛りつける働きのみ［の流出］である．なぜなら「輪廻の原因である」と限定しているからである．輪廻の原因であるかぎりでのマラが流れ落ちる，ということである．次のことが言われている．「マラの輪廻の原因であること，下へ縛りつけることが止む．それゆえディークシャーには意味がある．」もしここでマラが全面的に流れ落ちると認めるなら，ディークシャーが無意味であることになってしまう．</p><p>そのマラが衰えたとき，「行こうとする欲求」，すなわち行きたいという欲求が生じる．「最高の至福に向かって」——この魂は［さまざまな］至福にあずかる者である．それらはこの者にとって段階をなしている．そしてこの者が行くべきは，これ以上のものがない最高の至福である．「いつ私はそこへ行けるのか，それを得るための手段は何か，それによって私はそこへ行けるのだろうか」——このようなものが行こうとする欲求である．</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>マラは力の降下で「部分的に」衰えるにすぎない．全面的に除かれるのはディークシャーによってである．そうでなければディークシャーが無意味になる，という議論は，シッダーンタにおける儀礼の必要性の主張の典型．</p></div>
+</div>
+<div class="mula" id="b64">
+  <span class="ref">Vṛtti ad 1.17</span>
+  <div class="src deva" lang="sa">स देशिकमनुप्राप्येत्यादि ।</div>
+  <div class="tr"><p>「彼は師のもとに至って」云々——</p></div>
+</div>
+<div class="mula sutra root" id="b65">
+  <span class="ref">SvSS 1.18</span>
+  <div class="src deva" lang="sa">स देशिकमनुप्राप्य दीक्षाविच्छिन्नबन्धनः ।<br>प्रयाति शिवसायुज्यं निर्मलो निरनुप्लवः ॥ १८ ॥<span class="kno">1.18</span></div>
+  <div class="src ia vi" lang="sa-Latn">sa deśikamanuprāpya dīkṣāvicchinnabandhanaḥ |<br>prayāti śivasāyujyaṃ nirmalo niranuplavaḥ || 18 ||</div>
+  <div class="tr"><p>彼は師（deśika）のもとに至り，ディークシャーによって束縛を断たれて，垢なく，［対象を］追い流れることもなく，シヴァとの合一（śivasāyujya）に至る．</p></div>
+</div>
+<div class="mula" id="b66">
+  <span class="ref">Vṛtti ad 1.18</span>
+  <div class="src deva" lang="sa">स यियासावान् शिवेच्छयाधिकृतमेव देशिकं प्राप्नोति । तम् अनुप्राप्य तस्माद्दीक्षामासादयति । दीक्षया विच्छिन्नशेषबन्धनः सन् प्रयाति प्राप्नोति शिवसायुज्यं शिवेन सहयुग्भावं तुल्यत्वम् । विच्छिन्नबन्धन इत्यस्य व्याख्यानं निर्मलो निरनुप्लव इति । अनु संतानेन प्लवनं विषयसातत्यगमनमनुप्लवः । स यस्माद्येषु कलादिषु सत्सु विषयेषु च भवति तैः सह निर्धूतो व्यावर्तत इति । यद्वा सायुज्यं गतः किंरूप इति । निर्मलो निरनुप्लव इति । यदवस्थाद्वये प्रागुक्ते धर्मद्वयं दृष्टम्, तदस्य शिवसायुज्यं गतस्य नास्तीति ।</div>
+  <div class="tr"><p>行こうとする欲求をもつ「彼」は，シヴァの意志によってまさに［その役に］任じられた師に至る．彼のもとに至って，彼からディークシャーを得る．ディークシャーによって残りの束縛を断たれて，「シヴァとの合一」，すなわちシヴァとの結びつき，等しさに「至る」，すなわち到達する．「束縛を断たれ」の説明が「垢なく，追い流れることもなく」である．「追い流れること」（anuplava）とは，後を追って（anu）流れること，すなわち対象の連続を追って行くことである．カラーなどや対象があるときに生じるそれが，それらとともに払い落とされ，取り除かれた者［が「追い流れることもない」者である］．あるいは，［問］合一に至った者はどのようなかたちであるか．［答］「垢なく，追い流れることもなく」である．前に述べた二つの状態に見られた二つの性質が，シヴァとの合一に至ったこの者にはない，ということである．</p></div>
+</div>
+<div class="mula" id="b67">
+  <span class="ref">Vṛtti ad 1.18</span>
+  <div class="src deva" lang="sa">शिवसायुज्यं गतो जन्म नाप्नोतीति । अनेन क्रमयोगेनेत्यादि ।</div>
+  <div class="tr"><p>シヴァとの合一に至った者は生を得ない．「この順次の結合によって」云々——</p></div>
+</div>
+<div class="mula sutra root" id="b68">
+  <span class="ref">SvSS 1.19</span>
+  <div class="src deva" lang="sa">अनेन क्रमयोगेन परां केवलतां गतः ।<br>अनाद्यशुद्धिशून्यत्वात्प्राप्नोति न भवान्तरम् ॥ १९ ॥<span class="kno">1.19</span></div>
+  <div class="src ia vi" lang="sa-Latn">anena kramayogena parāṃ kevalatāṃ gataḥ |<br>anādyaśuddhiśūnyatvātprāpnoti na bhavāntaram || 19 ||</div>
+  <div class="tr"><p>この順次の結合によって最高の独存（kevalatā）に至った者は，無始の不浄を欠いているので，別の生存を得ない．</p></div>
+</div>
+<div class="mula" id="b69">
+  <span class="ref">Vṛtti ad 1.19</span>
+  <div class="src deva" lang="sa">क्रमेण योगः क्रमयोगः पूर्वं शक्त्या सह योगः, ततो मलक्षरणेन योगः, ततो यियासया, ततो देशिकेन, ततो दीक्षया, ततो विच्छिन्नबन्धनत्वेन । एवम् अनेन क्रमयोगेन परां केवलतां गतो भवति । केवलस्य भावः केवलता, एकाकिता । नासौ परा, यतस्तस्यामपि तस्य... द्वितीयोऽस्ति । शिवसायुज्यलक्षणा तु परा केवलता, यतस्तस्यां न किंचिदपि द्वितीयमस्ति । तां गतः प्राप्तः सन् । अनादिमत्यशुद्धिर्मलस्तच्छून्यत्वात् । प्रापोति न भवान्तरम् । न हि कारणं विना कार्यमुत्पद्यते । सत्यपि कर्मणि पुनर्भवबीजमशुद्धिर्मलः । तच्छून्यत्वात्कुतो भवान्तरप्राप्तिरिति । आदिमत्यशुद्धिः पञ्चपर्वादिविपर्ययः, तच्छून्यस्य केवलस्य दृष्टा भवान्तरप्राप्तिरिति तन्निषेधायानादिमदग्रहणमिति ।</div>
+  <div class="tr"><p>「順次の結合」とは，順々の結合である．まず力との結合，次にマラの流出との結合，次に行こうとする欲求との，次に師との，次にディークシャーとの，次に束縛が断たれた状態との［結合］である．このようにこの順次の結合によって「最高の独存に至る」．独存（kevalatā）とは独存者（kevala）のあり方，孤独であることである．それ（第5偈の「孤立したもの」）は最高ではない．その状態にもその［魂］には第二のもの［マラ］があるからである．しかしシヴァとの合一を特徴とする独存は最高である．その状態には何ら第二のものがないからである．それに「至った」，到達した者が，「無始の」不浄すなわちマラを欠いているので，「別の生存を得ない」．原因なしに結果は生じない．カルマンがあっても，再生の種子は不浄すなわちマラである．それを欠いているのに，どうして別の生存を得ることがあろうか．始まりのある不浄とは五種の誤解（viparyaya）などである．それを欠いている独存者［例えばサーンキヤの独存者］にも別の生存を得ることが見られる．それを除くために「無始の」という語が用いられているのである．</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>サーンキヤの「独存」（kaivalya）を意識した議論．サーンキヤの解脱者は始まりのある誤解（無明など五種）を除いたにすぎず，無始のマラを残しているので再生しうる．シャイヴァの解脱だけが「最高の独存」である．</p></div>
+</div>
+<div class="mula" id="b70">
+  <span class="ref">Vṛtti ad 1.19</span>
+  <div class="src deva" lang="sa">आत्मव्याख्यानोपसंहाराय मलादिव्याख्यानोपक्रमाय च – इत्थमात्मेत्यादि ।</div>
+  <div class="tr"><p>魂の説明を締めくくり，マラなどの説明を始めるために，「このように魂は」云々——</p></div>
+</div>
+<div class="mula sutra root" id="b71">
+  <span class="ref">SvSS 1.20</span>
+  <div class="src deva" lang="sa">इत्थमात्मा समाख्यातः सर्वावस्थास्ववस्थितः ।<br>साम्प्रतं प्रोच्यते ब्रह्मन् पाशजालमनन्तकम् ॥ २० ॥<span class="kno">1.20</span></div>
+  <div class="src ia vi" lang="sa-Latn">itthamātmā samākhyātaḥ sarvāvasthāsvavasthitaḥ |<br>sāmprataṃ procyate brahman pāśajālamanantakam || 20 ||</div>
+  <div class="tr"><p>このように，あらゆる状態に置かれた魂が説明された．いまや，おおブラフマンよ，果てしない束縛の網が語られる．</p></div>
+</div>
+<div class="mula" id="b72">
+  <span class="ref">Vṛtti ad 1.20</span>
+  <div class="src deva" lang="sa">आगन्तुकानां पाशानामानन्त्यात्तत्समुदायापेक्षया मलादीनां पाशानां संघातो जालमनन्तकम् । यदा तु पाशा एव पुंस्त्वावरणत्वाज्जालमिव जालम् तच्चान[न्त] कमिति, तदा तु प्रत्येकमनन्तत्वं व्याख्यातव्यम् । तत्र तावन्मलस्यापरिमितत्वादनन्तकम् । अपरिमितत्वं चाण्वानन्त्यव्यापकत्वादनन्तशक्तित्वाच्च । पुरुषगुणनिरोधिकाः शक्त्यस्तस्य विद्यन्ते । ताश्च प्रतिपुरुषवर्तिन्यः । पुरुषाणामानन्त्यात् ता अप्यनन्ता भवन्ति । मायातत्त्वमप्येवमपरिमितत्वादनन्तकम् । अपरिमितत्वं च विकारानन्त्यव्यापकत्वात् किंचानन्तशक्तित्वाच्च । विकारोत्पत्तिशक्त्यस्तस्मिन् वर्तन्ते । विकाराणामानन्त्यात्ता अप्यनन्ता इति । मायेयान्यपि तत्त्वभावभुवनरूपाणि प्रतिपुरुषवर्तीन्यनियतत्वादनन्तकानि । भुवनरूपाण्यपि प्रतिस्रोतोवर्तीनि, स्रोतसां चानन्त्यादनन्तकानि । कर्माण्यपि प्रतिपुरुषवर्तीन्यनियतत्वादनन्तकानि किं चानन्तव्यक्तित्वाच्चेति ॥</div>
+  <div class="tr"><p>外来の束縛は無限にあるので，その集まりという観点から，マラなどの束縛の集合が「果てしない網」である．しかし束縛それぞれが，魂のあり方を覆うので網のような「網」であり，その網が果てしない，と［取る］場合には，それぞれの果てしなさを説明しなければならない．まずマラは計り知れないので果てしない．計り知れないのは，無限の微小な魂に遍在するからであり，また無限の力をもつからである．それには魂の属性を妨げる力がある．それらは魂ごとに存在する．魂は無限であるから，それらも無限である．マーヤーの原理も同様に，計り知れないので果てしない．計り知れないのは，無限の変化物に遍在するからであり，さらに無限の力をもつからである．それには変化物を生み出す力がある．変化物は無限であるから，それらも無限である．原理・性向・世界というかたちのマーヤーの所産も，魂ごとに存在し定まっていないので果てしない．世界のかたちのものも，流れ（srotas）ごとに存在し，流れは無限であるので果てしない．カルマンも魂ごとに存在し，定まっていないので，さらに無限の現れをもつので，果てしない．</p></div>
+</div>
+<div class="mula quote" id="b73">
+  <span class="ref">奥書</span>
+  <div class="src deva" lang="sa">इति स्वायम्भुवसूत्रसंग्रहे पशुविचारपटलः प्रथमः ॥</div>
+  <div class="tr"><p>以上，『スヴァーヤンブヴァ・スートラサングラハ』における「魂の考察」の第1章．</p></div>
+</div>
+<div class="mula quote" id="b74">
+  <span class="ref">奥書</span>
+  <div class="src deva" lang="sa">इति स्वायम्भुवसूत्रसंग्रहे प्रथमस्य [पटलस्य] सद्योज्योतिष्कृता टीका समाप्ता ॥</div>
+  <div class="tr"><p>以上，『スヴァーヤンブヴァ・スートラサングラハ』第1［章］へのサディヨージョーティス作の註，終わる．</p></div>
+</div>
+</section>
+<section id="s2" class="wrap">
+<div class="chapter-band" id="s2-top"><div class="eyebrow">第2章</div><h2 class="ch-title">束縛の考察</h2><p class="deva-title" lang="sa">द्वितीयः पटलः पाशविचारः</p><p class="muted ia" lang="sa-Latn">pāśavicāraḥ　<span class="pg">vv.1–26</span></p></div>
+<h3 class="sub-h" id="h2-1"><span class="snum">2.1</span>マラ——無始の汚れ <span class="sk"><i>ānavamalaḥ</i></span></h3>
+<div class="mula" id="b75">
+  <span class="ref">Vṛtti</span>
+  <div class="src deva" lang="sa">प्रतिज्ञायार्थकथनायाह अथानादिमल इत्यादि ।</div>
+  <div class="tr"><p>［この章の］主題を提示したうえで意味を述べるために，「それから無始のマラが」云々と言う——</p></div>
+</div>
+<div class="mula sutra root" id="b76">
+  <span class="ref">SvSS 2.1</span>
+  <div class="src deva" lang="sa">अथानादिमलः पुंसां पशुत्वं परिकीर्तितम् ।<br>तुषकम्बुकवज्ज्ञेयं मायावापाङ्कुरस्य तत् ॥ १ ॥<span class="kno">2.1</span></div>
+  <div class="src ia vi" lang="sa-Latn">athānādimalaḥ puṃsāṃ paśutvaṃ parikīrtitam |<br>tuṣakambukavajjñeyaṃ māyāvāpāṅkurasya tat || 1 ||</div>
+  <div class="tr"><p>それから，魂たちの無始のマラが，［その］縛られた魂であること（paśutva）であると称される．それは，マーヤーが膨らみ芽を出すための，籾殻と外皮のようなものと知られるべきである．</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>マラ（ānavamala）の定義．籾殻があってはじめて籾は水を吸って膨らみ芽を出す．同じように，マラがあってはじめてマーヤーはカラーなどの所産を生み出す．マーヤーの所産（身体・器官・世界）は，マラという「土台」があるから魂に与えられる．</p></div>
+</div>
+<div class="mula" id="b77">
+  <span class="ref">Vṛtti ad 2.1</span>
+  <div class="src deva" lang="sa">अथेत्यादिसूत्रोपन्यस्तमात्मानं व्याख्याय तदनन्तरम् उपन्यासक्रमेणैव मलादयो व्याक्रियन्त इति । मलिनीकरोति दृक्क्रियात्मकं तेजः प्रच्छादयतीति मलः । स च नेदानीं मलिनीकरोति किंत्वनादिः प्रवर्तत एव । स चैतत्कार्यकर्तृत्वे त्वनादिसंबन्ध इति यावत् । तत्संबन्धस्य चानिमित्तत्वात्तस्याप्यनादित्वं सिद्धमेव । अनादिश्चासौ मलश्चेति । मलस्यानादित्वमात्रमुक्तं स्यात् । न, अनादिसंबन्धत्वम् “अनाद्यशुद्धिशून्यत्वात्” इत्यनेन गतार्थमपि भवति ।</div>
+  <div class="tr"><p>「それから」で始まるスートラ（1.2）で提示された魂を説明したので，その後に，提示の順序どおりにマラなどが説明される．見と作用とから成る光輝を「汚す」（malinīkaroti），すなわち覆うので「マラ」である．それはいま汚し始めたのではなく，無始以来働いている．すなわち，その結果［＝覆うこと］の行為主体であることと無始の関係をもつ，ということである．その関係には原因がないので，それにも無始であることがおのずと成り立つ．［複合語は］「無始であり，かつマラである」［と分析される］．［反論それでは］マラの無始性だけが述べられたことになろう．［答］そうではない．無始の関係をもつことは，「無始の不浄を欠いているので」（1.19）によってすでに理解されている．</p></div>
+</div>
+<div class="mula" id="b78">
+  <span class="ref">Vṛtti ad 2.1</span>
+  <div class="src deva" lang="sa">केषामसावनादिमलः । पुंसाम् । अत्र च मलस्यैकवचननिर्देशात्पुंसां बहुवचननिर्देशात् सर्वेषां मलवतां पुंसामेक एव मल इति । तच्च पुंसां पशुत्वं परिकीर्तितम् । तस्मिन्मले सति पुमांसः पशव इत्युच्यन्ते । कलादिभिश्च पाशैः पाश्यन्त इति । एतदुक्तं भवति “पुंसां पशुशब्दप्रवृत्तौ कलादिपाशैः पाश्यत्वे च तन्निमित्तम्” इति ।</div>
+  <div class="tr"><p>その無始のマラは誰のものか．「魂たちの」である．そしてここでマラが単数で，魂が複数で示されているので，マラをもつすべての魂にとってマラはただ一つである．そしてそれが，魂たちの「縛られた魂であることと称される」．そのマラがあるとき，魂たちは縛られた魂（paśu）と呼ばれ，またカラーなどの束縛（pāśa）によって縛られる（pāśyante）．次のことが言われている．「魂について paśu という語が用いられること，カラーなどの束縛によって縛られることの原因はそれである」と．</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>マラは魂の数だけあるのではなく一つの実体で，その「力」（śakti）が魂ごとに働く（1.20 の註も参照）．これはサディヨージョーティスとその後のシッダーンタに共通する説．</p></div>
+</div>
+<div class="mula" id="b79">
+  <span class="ref">Vṛtti ad 2.1</span>
+  <div class="src deva" lang="sa">किंच तुषकम्बुकवदित्यादि । यथा तुषकम्बुकः शालितण्डुलानामावापस्योच्छूनतायां प्रसवाभिमुखीभावस्याङ्कुरोत्पत्तेश्च निमित्तम्, एवं मायायाः शिवेच्छावशादावापस्य प्रसवाभिमुखीभावस्य कलाद्यङ्कुरोत्पत्तेश्च निमित्तमिति । एतदुक्तं भवति “यस्य हि तदस्ति तं प्रति माया प्रसवाभिमुखीभवति कलार्दीश्चोत्पादयति” इति ।</div>
+  <div class="tr"><p>さらに「籾殻と外皮のように」云々．籾殻と外皮が，稲の粒の「膨らみ」（āvāpa），すなわち水を吸って芽を出そうとする状態と，芽の発生との原因であるように，［マラは］マーヤーが，シヴァの意志の力によって膨らむこと，すなわち生み出そうとする状態と，カラーなどの芽の発生との原因である．次のことが言われている．「それ（マラ）をもつ者に対して，マーヤーは生み出そうとする状態になり，カラーなどを生み出す」と．</p></div>
+</div>
+<div class="mula" id="b80">
+  <span class="ref">Vṛtti ad 2.1</span>
+  <div class="src deva" lang="sa">किं च तत्सद्भाववश इत्यादि ।</div>
+  <div class="tr"><p>さらに「その存在に依存して」云々——</p></div>
+</div>
+<div class="mula sutra root" id="b81">
+  <span class="ref">SvSS 2.2</span>
+  <div class="src deva" lang="sa">तत्सद्भाववशोऽज्ञादिपाशौघः पौरुषः स्थितः ।<br>तस्मात्तत्तत्त्वतो ज्ञेयं मोक्षमक्षयमिच्छता ॥ २ ॥<span class="kno">2.2</span></div>
+  <div class="src ia vi" lang="sa-Latn">tatsadbhāvavaśo’jñādipāśaughaḥ pauruṣaḥ sthitaḥ |<br>tasmāttattattvato jñeyaṃ mokṣamakṣayamicchatā || 2 ||</div>
+  <div class="tr"><p>その［マラの］存在に依存して，魂にある無知などの束縛の群れが確立している．それゆえ，尽きることのない解脱を望む者は，それをその真実において知るべきである．</p></div>
+</div>
+<div class="mula" id="b82">
+  <span class="ref">Vṛtti ad 2.2</span>
+  <div class="src deva" lang="sa">तस्य सद्भावोऽस्तित्वं तद्वशस्तदायत्तः, तत्सद्भावे भवति विद्यते न तदसद्भावे, तत्सद्भाववश इति । कोऽसौ । अचेतनादिसूत्रपठितो ऽज्ञादिपाशौघः । अज्ञ इत्यज्ञत्वं व्याघातभावत्वं शोध्यत्वं बोध्यत्वं चेत्यज्ञादयः । अज्ञादिपाशानां मलानामोघः । पौरुषः पशुत्वा-वकुण्ठितपुरुषवर्तित्वात् । स्थितो नागन्तुकः । क्वैते चाज्ञादयः । मूलपाशपशुत्वे सति विद्यन्ते । यथा च पशुत्वे सति पुरुषे स्थित इति, अन्यतमेष्वपि सत्त्वादुत्पद्यत इति, एतेऽपि पाशा इति । न तु परमार्थतः पाशाः, किं तु पशुत्वसंनिरुद्धबलस्य पुरुषस्यैते धर्मा एव । एवं सर्वानर्थमूलत्वं पशुत्वस्य व्याख्यातम् ।</div>
+  <div class="tr"><p>「その存在に依存して」とは，その存在，すなわちあることに依存し，それに従属して，ということである．それがあるときにあり，それがないときにはない，というのが「その存在に依存して」である．それは何か．「精神をもたない」云々のスートラ（1.6）で挙げられた「無知などの束縛の群れ」である．「無知」とは無知であること，覆蔵を受けること，浄められるべきであること，目覚めさせられるべきであること，これらが「無知など」である．無知などの束縛，すなわち汚れの群れである．縛られた魂であることによって働きを封じられた魂（puruṣa）にあるので「魂にある」（pauruṣa）．「確立している」とは，外来のものではない，ということである．無知などはどこにあるのか．根本の束縛である縛られた魂であること（paśutva）があるときにある．縛られた魂であることがあるとき［この群れが］魂に確立していると言われるように，［無知などの］それぞれもその存在から生じるので，これらも束縛である．しかし究極的には束縛ではなく，縛られた魂であることによって力を覆われた魂の性質にすぎない．このようにして，縛られた魂であることがあらゆる不幸の根本であることが説明された．</p></div>
+</div>
+<div class="mula" id="b83">
+  <span class="ref">Vṛtti ad 2.2</span>
+  <div class="src deva" lang="sa">यस्मात्सर्वानर्थमूलम्, तस्मादुच्छेदाय तत्त्वतो ज्ञेयम् । न च तदविदितं व्युच्छेत्तुं शक्यम् । न च तस्मिन्नव्युच्छिन्ने सत्यक्षयो मोक्षो भवति । अतस्तत्त्वतो परमार्थतो ज्ञेयम् अनुग्राह्याणाम् अक्षय[म्] शिवसायुज्यलक्षणं मोक्षं कर्तुमिच्छता ।</div>
+  <div class="tr"><p>あらゆる不幸の根本である「から」，それゆえ，根絶するために「その真実において知るべきである」．そしてそれは，知られないまま根絶することはできない．そしてそれが根絶されないかぎり，尽きることのない解脱はない．それゆえ，恩寵を受けるべき者たちのうちで，尽きることのない，シヴァとの合一を特徴とする解脱を得ようと「望む者は」，それを「その真実において」，すなわち究極のしかたで知るべきである．</p></div>
+</div>
+<div class="mula" id="b84">
+  <span class="ref">Vṛtti ad 2.2</span>
+  <div class="src deva" lang="sa">ये पशुमतप्रणीता मोक्षाः, ते तस्मिन्नव्युच्छिन्न एव भवन्तीति । अतस्ते क्षयधर्मिणः । कथम् । ये तावत्परमात्मादिषूपादानेषु लीनाः, ते तेषु परिणमत्सु पुनर्निवर्तिष्यन्ते । येऽपि न क्वचिल्लीनाः केवलाः, तेऽपि स्वानुष्ठितप्रक्षयवशात्तामवस्थां विहास्यन्तीति क्षयधर्मिणः । शिवसायुज्यलक्षणस्तु मोक्षोऽक्षयः, न तत्र पुनरावृत्तिरिति ।</div>
+  <div class="tr"><p>縛られた魂の教えが説く解脱は，それ（マラ）が根絶されないままで生じる．それゆえ，それらは尽きる性質をもつ．どのようにしてか．最高我などの質料因に融没した者たちは，それらが［再び］転変するときに，［解脱から］戻ってくるであろう．どこにも融没せずに孤立している者たちも，自ら行った［行の果報］が尽きることによって，その状態を捨てるであろう．それゆえ尽きる性質をもつ．しかしシヴァとの合一を特徴とする解脱は尽きることがない．そこから再び戻ることはない．</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>他派の解脱（ヴェーダーンタの最高我への融没，サーンキヤの独存など）は「尽きる」，シャイヴァの解脱は尽きない．『パラモークシャニラーサ』で詳しく展開される論点の要約．</p></div>
+</div>
+<div class="mula" id="b85">
+  <span class="ref">Vṛtti ad 2.2</span>
+  <div class="src deva" lang="sa">तत्कुतो ज्ञेयम् । पतिज्ञानादेव । यतः पतिज्ञानैकगम्यं तदित्यादि ।</div>
+  <div class="tr"><p>それは何から知られるべきか．主（pati）の知識からのみである．なぜなら「それは主の知識によってのみ」云々——</p></div>
+</div>
+<div class="mula sutra root" id="b86">
+  <span class="ref">SvSS 2.3</span>
+  <div class="src deva" lang="sa">पतिज्ञानैकगम्यं तदितरेषामगोचरम् ।<br>तेन तज्ज्ञानिभिर्मुक्तोऽशुद्धात्मा सोच्यतेऽबुधैः ॥ ३ ॥<span class="kno">2.3</span></div>
+  <div class="src ia vi" lang="sa-Latn">patijñānaikagamyaṃ taditareṣāmagocaram |<br>tena tajjñānibhirmukto’śuddhātmā socyate’budhaiḥ || 3 ||</div>
+  <div class="tr"><p>それ（マラ）は主の知識によってのみ理解され，他の［知識］の対象ではない．それゆえ，その［他の］知識をもつ無知な者たちは，不浄な魂を「解脱した」と言う．</p></div>
+</div>
+<div class="mula" id="b87">
+  <span class="ref">Vṛtti ad 2.3</span>
+  <div class="src deva" lang="sa">अत्र चैकग्रहणमवधारणार्थम्, पतिज्ञानस्यैवैकस्य गम्यं तदिति । अवधारणे फलं दर्शयति – इतरेषां पशुज्ञानानाम् अगोचरम् इति । येन च कारणेनेतरेषामगोचरं तेन तज्ज्ञानिभिरितरज्ञानिभिरशुद्धात्मैव मुक्त इत्युच्यते । अबुधैरिति कारणं, यतस्तेऽबुधाः पशुत्वविषयबोधरहिता इति ।</div>
+  <div class="tr"><p>ここで「のみ」（eka）の語は限定のためである．それは主の知識だけによって理解される，ということである．限定の効果を示す．「他の」，すなわち縛られた魂の知識の「対象ではない」．そして，他の［知識］の対象でないという理由によって，「その知識をもつ者たち」，すなわち他の知識をもつ者たちによって，不浄な魂そのものが「解脱した」と言われる．「無知な者たちによって」が理由である．彼らは無知である，すなわち縛られた魂であることを対象とする理解を欠いているからである．</p></div>
+</div>
+<div class="mula" id="b88">
+  <span class="ref">Vṛtti ad 2.3</span>
+  <div class="src deva" lang="sa">अथ तेषां सर्वार्थदर्शित्वात् कारुणिकत्वाच् चायुक्तमनृतवक्तृत्वम् । किंतु तैरनुक्तत्वादश्वशृङ्गवदशुद्धिरेव नास्तीति । यद्यशुद्धिरित्यादि ।</div>
+  <div class="tr"><p>［反論］しかし彼ら［他派の開祖］は一切の対象を見る者であり，慈悲深いので，偽りを語るとするのは不適切である．むしろ，彼らによって説かれていないのだから，馬の角のように，不浄そのものが存在しないのである．［答それゆえ］「もし不浄が」云々——</p></div>
+</div>
+<div class="mula sutra root" id="b89">
+  <span class="ref">SvSS 2.4</span>
+  <div class="src deva" lang="sa">यद्यशुद्धिर्न पुंसोऽस्ति सक्तिर्भोगेषु किंकृता ।<br>शुद्धे पुंसि न तद्भोगो जाघटीति विपश्चितः ॥ ४ ॥<span class="kno">2.4</span></div>
+  <div class="src ia vi" lang="sa-Latn">yadyaśuddhirna puṃso’sti saktirbhogeṣu kiṃkṛtā |<br>śuddhe puṃsi na tadbhogo jāghaṭīti vipaścitaḥ || 4 ||</div>
+  <div class="tr"><p>もし魂に不浄がないならば，享受への執着は何によって作られるのか．清浄な魂には，その享受はまったく成り立たない——と識者は［言う］．</p></div>
+</div>
+<div class="mula" id="b90">
+  <span class="ref">Vṛtti ad 2.4</span>
+  <div class="src deva" lang="sa">अशुद्धयाविद्ययाशुद्धस्य पुंसो भोगस्य क्रियाविषयेष्वनित्याशुचिदुःखानात्मस्वभावेषु सक्तिर्भोगेषु । किमु[त] न हि शुद्धस्य निरञ्जनस्याशुद्धेषु सक्तिर्भवति । अथाशुद्धिवादिनोऽपि रागतः सक्तिः, नाशुद्धित इति । सत्यम्, किं तु न रागः शुद्धस्याशुद्धेषु सक्तिं कर्तुं शक्नोति । भोगाभ्यासतस्तर्हि भविष्यतीति । शुद्धे पुंसि सति तस्य भोग एव तावन्न जाघटीति युक्त्या युज्यते, किमुत तदभ्यासः । तस्माच्च सक्तिरिति । किं कारणम् । यतो न हि शुद्धस्य शिवस्य भोगः संभवति । भोगो हि संज्ञानं स्यात् ।</div>
+  <div class="tr"><p>「不浄」すなわち無明によって不浄である魂には，享受の作用の対象，すなわち無常・不浄・苦・非我を本性とするもの［である］「享受」への執着がある．ましてや，清浄で汚れのない［魂］には，不浄なものへの執着はない．［反論］不浄［の存在］を説く者にとっても，執着はラーガから［生じるの］であって，不浄からではない．［答］その通りである．しかしラーガは，清浄な者に不浄なものへの執着を作り出すことはできない．［反論］それならば享受を繰り返すことから［執着が］生じるであろう．［答］魂が清浄であれば，まずその享受そのものが「まったく成り立たない」，すなわち道理によって裏づけられない．ましてやその繰り返しは［なおさらである］．それゆえ執着も［成り立たない］．なぜか．清浄なシヴァには享受がありえないからである．［もしあるとすれば］享受は［シヴァの］意識であることになろう．</p></div>
+</div>
+<div class="mula" id="b91">
+  <span class="ref">Vṛtti ad 2.4</span>
+  <div class="src deva" lang="sa">चिच्छक्तयुपरञ्जिता बुद्धिरिति चेत्, शिवशक्तिरियम्, अशुद्धगोचर उपरक्तत्वात्साप्यशुद्धेत्यतोऽपि न युक्तिमान् । न हि शुद्धस्य निरञ्जनस्य शक्तिव्यक्तिरशुद्धा दृष्टेति । तत्र युक्तिमान् भवति, यतः पुंसश्चैतन्यं भोगकारणमस्ति, तेन हि भोगमासादयति – नाशुद्धौ शुद्धिं कल्पयित्वान्यच्चैतन्यमपि कल्पनीयम् – अचेतनस्य भोगानुपपत्तेरिति । अथ चेद्युक्तिमानित्यादि ।</div>
+  <div class="tr"><p>［反論］精神の力に染められたブッディ［が享受である］というなら——［答］これ（精神の力）はシヴァの力であり，不浄な対象において染められるので，それも不浄となる．それゆえこれによっても［享受は］道理によって裏づけられない．清浄で汚れのないものの力の顕現が不浄であるのは見られないからである．</p><p>［反論］その場合，［享受は］道理によって裏づけられる．魂の精神性が享受の原因としてあり，それによって［魂は］享受を得るのだから．——不浄なもののうちに清浄さを想定して，別の精神性を想定するべきではない．——精神をもたないものには享受が成り立たないからである．「もし……道理によって裏づけられるなら」云々——</p></div>
+</div>
+<div class="mula sutra root" id="b92">
+  <span class="ref">SvSS 2.5</span>
+  <div class="src deva" lang="sa">अथ चेद्युक्तिमान्भोगः सा युक्तिर्नोपपद्यते ।<br>मुक्तसंसारवर्त्मस्थविशेषाप्रतिपत्तितः ॥ ५ ॥<span class="kno">2.5</span></div>
+  <div class="src ia vi" lang="sa-Latn">atha cedyuktimānbhogaḥ sā yuktirnopapadyate |<br>muktasaṃsāravartmasthaviśeṣāpratipattitaḥ || 5 ||</div>
+  <div class="tr"><p>もし享受が［そのように］道理によって裏づけられると言うなら，その道理は成り立たない．解脱した者と輪廻の道にいる者との違いが理解されなくなるからである．</p></div>
+</div>
+<div class="mula" id="b93">
+  <span class="ref">Vṛtti ad 2.5</span>
+  <div class="src deva" lang="sa">यद्युक्तया युक्त्या युक्तिमान्भोग इति मन्यसे, सा युक्तिर्नोपपद्यते । मुक्तसंसारवर्त्मस्थविशेषाप्रतिपत्तित इति दूषणम् । तया युक्त्याभ्युपगम्यमानया मुक्तसंसारवर्त्मस्थयोर विशेषः स्यात्, उभयोरपि चैतन्योपपत्तेः । अयं मुक्तोऽयं संसारवर्त्मस्थ इत्ययं विशेषो न स्यादिति । तस्मादभ्युपगन्तव्य इत्यादि</div>
+  <div class="tr"><p>もし先に述べた道理によって享受が道理によって裏づけられると考えるなら，その道理は成り立たない．「解脱した者と……違いが理解されなくなるから」が論難である．君が認めるその道理によれば，解脱した者と輪廻の道にいる者との間に違いがなくなるであろう．両者とも精神性をもつことが成り立つからである．「これは解脱した者，これは輪廻の道にいる者」というこの違いがなくなるであろう．「それゆえ認めなければならない」云々——</p></div>
+</div>
+<div class="mula sutra root" id="b94">
+  <span class="ref">SvSS 2.6</span>
+  <div class="src deva" lang="sa">तस्मादभ्युपगन्तव्यो विशेषः पुंमलात्मकः ।<br>यस्मिन्नसति मुक्तात्मा बद्धात्मा च सतीष्यते ॥ ६ ॥<span class="kno">2.6</span></div>
+  <div class="src ia vi" lang="sa-Latn">tasmādabhyupagantavyo viśeṣaḥ puṃmalātmakaḥ |<br>yasminnasati muktātmā baddhātmā ca satīṣyate || 6 ||</div>
+  <div class="tr"><p>それゆえ，魂のマラを本質とする区別のもとを認めなければならない．それがないとき魂は解脱した者，それがあるとき縛られた者と認められる．</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>マラの存在論証の結論．精神性（caitanya）は解脱者にも縛られた者にもある．両者を区別するには，精神性とは別の何か——マラ——を認めるほかない．</p></div>
+</div>
+<div class="mula" id="b95">
+  <span class="ref">Vṛtti ad 2.6</span>
+  <div class="src deva" lang="sa">यस्मान्मलं विनायमविशेषदोषप्रसङ्गः, तस्मादवश्यं तत्समाधानायाभ्युपगन्तव्यः । विशेषयतीति विशेषः । पुंसो[र्मु]क्तसंसारवर्त्मस्थयोर्मलात्मकः मलरूपः । कथमेकोऽपि सन् द्वयोर्विशेष इति - यस्मिन्नसतीत्यादि । एकं सत्त्वेन विशेषयति अन्यं चासत्त्वे[ने]ति । नन्वन्य एव विशेषोऽस्ति । कोऽसौ । यस्य मायात्मका विकारा विद्यन्ते स [बद्धः], न विद्यन्ते स मुक्त इति । विद्यते चास्माकमशुद्धिः पञ्चपर्वविपर्ययः । स यस्यास्ति स बद्धः ।</div>
+  <div class="tr"><p>マラなしでは区別がないという過失が生じるので，それゆえ，それを解決するために必ず［それを］認めなければならない．区別するので「区別のもと」（viśeṣa）である．「魂の」，すなわち解脱した者と輪廻の道にいる者という二つの魂の，「マラを本質とする」，すなわちマラのかたちの［区別のもと］である．どうして一つでありながら二つのものの区別のもとなのか．「それがないとき」云々．一方をその存在によって，他方をその非存在によって区別するのである．</p><p>［反論］しかし別の区別のもとがある．それは何か．マーヤーから成る変化物がある者が［縛られた者］であり，ない者が解脱した者である．あるいは，我々［の説］には五種の誤解という不浄がある．それがある者が縛られた者であり，</p></div>
+</div>
+<div class="mula" id="b96">
+  <span class="ref">Vṛtti ad 2.6</span>
+  <div class="src deva" lang="sa">यस्य नास्ति स मुक्त इति । विद्यमाना वा मायात्मका विकारा यस्यार्थसाधनाय प्रवर्तन्ते स बद्धः, यस्य न प्रवर्तन्ते स मुक्त इति । यत्तावदुक्तित्रयेणापि विमुक्तस्य लक्षणमुक्तमतस्तदयुक्तम्, यतः केवलस्य न तदस्ति, न चासौ मुक्त इति । अमुक्तत्वं च तस्याज्ञत्वात्, सुषुप्त्यवस्थावस्थितासुवत् । यैरपि सर्वज्ञो मुक्त इत्युक्तः, तैरपि स चाभ्युपगतायामेवाखिलप्रक्रियायां सर्वशब्दोऽपि विवक्षितः । न तेनैवासौ परमार्थतः सर्वज्ञः शिवा[द्यप]रिज्ञानात् ।</div>
+  <div class="tr"><p>ない者が解脱した者である．あるいは，マーヤーから成る変化物が，［たとえ］あっても，その目的の成就のために働く者が縛られた者，働かない者が解脱した者である．［答］これら三つの言明で述べられた解脱した者の特徴は不適切である．なぜなら，孤立した者（kevala）にはそれ（マーヤーの変化物など）はないが，その者は解脱していないからである．その者が解脱していないのは無知だからである．熟睡の状態にある［者の］生命の息のように．また「全知者が解脱者である」と言う者たちも，自分たちが認める全過程について「全」という語を意図しているのである．それによってはその者は究極的には全知ではない．シヴァなどを知らないからである．</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>反論者の示す三つの区別の基準——①マーヤーの所産の有無（サーンキヤ的），②五種の誤解の有無（サーンキヤの五種の viparyaya），③所産が魂のために働くか否か——は，すべて「孤立した魂」（ケーヴァラ）に当てはまるので解脱の基準にならない．ケーヴァラには所産も誤解もないが，マラがあるので解脱していない．</p></div>
+</div>
+<div class="mula" id="b97">
+  <span class="ref">Vṛtti ad 2.6</span>
+  <div class="src deva" lang="sa">यच्च ब[द्ध]स्य लक्षणमुक्तम्, तन्निराकरणायाह - तद्भावभाविन इत्यादि ।</div>
+  <div class="tr"><p>また［三つの言明で］縛られた者について述べられた特徴を退けるために，「その存在によって存在する」云々と言う——</p></div>
+</div>
+<div class="mula sutra root" id="b98">
+  <span class="ref">SvSS 2.7</span>
+  <div class="src deva" lang="sa">तद्भावभाविनो भावाः सर्वे मायात्मकाः पशोः ।<br>द्विविधं साधयन्तीह पुरुषार्थं परापरम् ॥ ७ ॥<span class="kno">2.7</span></div>
+  <div class="src ia vi" lang="sa-Latn">tadbhāvabhāvino bhāvāḥ sarve māyātmakāḥ paśoḥ |<br>dvividhaṃ sādhayantīha puruṣārthaṃ parāparam || 7 ||</div>
+  <div class="tr"><p>マーヤーから成るすべてのものは，それ（マラ）が存在することによって，縛られた魂にとって存在するものであり，それらはこの世において，上位と下位という二種の人間の目的を成就させる．</p></div>
+</div>
+<div class="mula" id="b99">
+  <span class="ref">Vṛtti ad 2.7</span>
+  <div class="src deva" lang="sa">तत्राद्यस्य पक्षस्य दूषणम् । तद्व्यतिरिक्तस्य मलस्य सद्भावे मायात्मकभा[वाः] पशोः संसारिपुरुषस्य भवन्ति, न तस्यासद्भाव इति ।</div>
+  <div class="tr"><p>そのうち第一の見解の論難．それらとは別のマラが存在するとき，マーヤーから成るものが「縛られた魂」すなわち輪廻する魂にとって存在するのであり，それが存在しないときには［存在し］ない．</p></div>
+</div>
+<div class="mula" id="b100">
+  <span class="ref">Vṛtti ad 2.7</span>
+  <div class="src deva" lang="sa">सर्वग्रहणं द्वितीयस्य पक्षस्य निराकरणार्थम् । न परं तस्य सद्भावे मायात्मका भावाः तत्त्वभावभुवनभूताख्याः पशोर्भवन्ति, प्रत्ययाख्या अपि तत्सद्भाव एव भवन्तीति । प्रत्ययान्तःपाती च विपर्ययः ।</div>
+  <div class="tr"><p>「すべての」の語は第二の見解を退けるためである．それ（マラ）が存在するとき，原理・性向・世界・身体と呼ばれるマーヤーから成るものが縛られた魂にとって存在するだけでなく，認識（pratyaya）と呼ばれるものもそれが存在するときにのみ存在する．そして誤解は認識に含まれる．</p></div>
+</div>
+<div class="mula" id="b101">
+  <span class="ref">Vṛtti ad 2.7</span>
+  <div class="src deva" lang="sa">तृतीयस्य पक्षस्योत्तरार्धेन निराकरणम् । न परं तद्भावभाविनो भावाः सर्वे मायात्मकाः पशोः, किंतु तत्सद्भाव एव द्विविधं साधयन्तीह भावमण्डले पुरुषार्थं परापरम् । परं सुखलक्षणम्, अपरं दुःखमोहलक्षणमिति । मतान्तराभिप्रायेण वा पुरुषार्थस्य परापरत्वम् । परं कैवल्यादिरूपम्, अपरं सुखदुःखमोहरूपम् ।</div>
+  <div class="tr"><p>第三の見解は後半によって退けられる．マーヤーから成るすべてのものは，それが存在することによって縛られた魂にとって存在するだけでなく，それが存在するときにのみ，「この世」すなわち存在の領域において，上位と下位という二種の人間の目的を成就させる．上位は快を特徴とし，下位は苦と迷いを特徴とする．あるいは，他の教説の意図によって人間の目的の上位・下位［が言われている］．上位は独存などのかたちのもの，下位は快・苦・迷いのかたちのものである．</p></div>
+</div>
+<div class="mula" id="b102">
+  <span class="ref">Vṛtti ad 2.7</span>
+  <div class="src deva" lang="sa">इत्येवं पक्षत्रयोक्ता अपि भावाः स्वतो व्यतिरिक्ते मले निमित्ते सति संसारिणो भवितुमर्हन्ति, नेतरथा मुक्तात्मनोऽपि प्रसङ्गात् । उपादानाधिकारो निमित्तमिति । कोऽयमुपादानाधिकारः । पुरुषभोगादानाय प्रवृत्तिरिति । न तदपि, उपादानेन भोगं न मलं विना निर्मलः पुरुषो भोक्तुमर्हतीत्युक्तम् । पुरस्तात्कर्म तर्हि निमित्तमिति । कर्मापि किमर्थमेतान्करोति । पुरुषभोगादानायेति चेत्, समानः पूर्वेण । सर्वं चैतत्पुरुषगुणनिरोधके मले सत्यर्थवद्भवतीत्यभ्युपगन्तव्यो मल इति ।</div>
+  <div class="tr"><p>このように，三つの見解で述べられたものも，それら自体とは別のマラが［それらの存在の］原因として存在するときにのみ，輪廻する者にとって存在しうるのであり，そうでなければ［存在し］ない．［そうでなければ］解脱した者にもそれらがあることになってしまうからである．</p><p>［反論］原因は質料因の働き（adhikāra）である．［問］この質料因の働きとは何か．［答］魂に享受を与えるための働きである．［答］それも正しくない．質料因によって［与えられる］享受を，マラなしに無垢な魂が享受することはありえない，と前に述べた．［反論］それならばカルマンが原因である．［答］カルマンもまた，何のためにこれらを作るのか．魂に享受を与えるためだと言うなら，前と同じである．そしてこのすべては，魂の属性を妨げるマラがあるときに意味をもつのであるから，マラを認めなければならない．</p></div>
+</div>
+<h3 class="sub-h" id="h2-2"><span class="snum">2.2</span>マーヤー——世界の種子 <span class="sk"><i>māyātattvam</i></span></h3>
+<div class="mula" id="b103">
+  <span class="ref">Vṛtti ad 2.7</span>
+  <div class="src deva" lang="sa">एवं तावन्मलं व्याख्याय व्याकरोति मायातत्त्वम् - मायातत्त्वमित्यादि</div>
+  <div class="tr"><p>このようにまずマラを説明したので，マーヤーの原理を説明する．「マーヤーの原理は」云々——</p></div>
+</div>
+<div class="mula sutra root" id="b104">
+  <span class="ref">SvSS 2.8</span>
+  <div class="src deva" lang="sa">मायातत्त्वं जगद्बीजमविनाश्यशिवात्मकम् ।<br>विभ्वेकमकलं सूक्ष्ममनाद्यव्ययमीश्वरम् ॥ ८ ॥<span class="kno">2.8</span></div>
+  <div class="src ia vi" lang="sa-Latn">māyātattvaṃ jagadbījamavināśyaśivātmakam |<br>vibhvekamakalaṃ sūkṣmamanādyavyayamīśvaram || 8 ||</div>
+  <div class="tr"><p>マーヤーの原理は，世界の種子であり，滅びず，シヴァを本質とせず（精神をもたず），遍在し，一つであり，部分をもたず，微細で，無始で，衰えず，支配するものである．</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>マーヤーの十の規定．「マーヤー」を mā「収める」から語源解釈し，帰滅の時に全世界がそこに「収まる」もの，とする．サーンキヤの根本原質（プラクリティ）などとの違いを示すのが註の主眼．</p></div>
+</div>
+<div class="mula" id="b105">
+  <span class="ref">Vṛtti ad 2.8</span>
+  <div class="src deva" lang="sa">मात्यस्यां प्रलये सर्वं जगदिति माया । ततो नो सर्वं कार्यमिति तत्त्वम् । जगतो बीजमुपादानम् । तस्याविनाश्यादीनि पदानि स्वरूपमभिदधते । पशुप्रोक्तेभ्यश्च जगद्बीजेभ्य-स्तन्निर्धारयन्ति । तत्राविनाशि अचेतनानामनेकेषां विनाशित्वं दृष्टम्, सत्यप्यचैतन्येऽस्य स्यादेकत्वम्, ततो न विनाशित्वम् । किं चाशिवात्मकमचेतनम्, तत्कार्यमचेतनं दृष्ट्वानुमीयते । किं च विभु पुरुषानन्त्यस्य भोगाय तिर्यगूर्ध्वमधःस्थितैः स्रोतोभिः सर्वकर्माणि सर्वत्र करोतीति । किं चैकम् पक्षतुण्डादिभेदानामविभागाधिष्ठानमेकं दृष्टम्, अतः कलादिकार्यभेदानामप्यविभागाधिष्ठानमेकं तदिति । किं चाकलम् पुरुषार्थसाधनसमर्थकलादिविभागरहितम् । [अ]थान्यैर्ग्रन्थितत्वम् । पुरुषार्थसाधनं नित्यं च पुरादिसंनिवेशवदनेकरुद्रभोग्यं चायुक्तिमत्कृप्तम् । कथमयुक्तिमत्त्वम् । यतो न क्वचित्पुरादीनि नित्यानि दृश्यन्ते । नापि तत्संनिवेशादपि भोग्यमिति । यदि तन्न सकलं कथं तत्र मण्डलेशाः स्थिता इति । न ते तत्र स्थिताः, किंतु तत्समानदेशत्वात्तत्र स्थिता इत्युच्यन्ते । य एव तस्याधिकारदेशः स एव तेषामपीति । किं च सूक्ष्मम् न स्थूलमित्युक्तम् । अथान्यैर्गन्थितत्वम् । व्यक्तमनादिमत्कृप्तम् । न च तदनादिमद्बुद्धितत्त्ववत्, व्यक्तस्याव्यक्तपूर्वकत्वादिति । किं चानादि । कारणशून्यत्वाच्च यदनादि न तत्सर्वात्मना परिणमते । किं तु शक्त्यात्मनावस्थिताः सन्तो विकारास्तत उत्पद्यन्ते व्यक्तिमासादयन्ति । येषां सर्वात्मना जगद्धीजं परिणमते, तेषामनित्य एव विकारः प्राप्नोति, न पूर्व इति । किं चाव्ययम् न तस्य विकारशक्तयो व्ययं गच्छन्ति । किं चेश्वरम् सर्वाधिकरणमापूरकत्वात्, उपादानेन सुपूरितो विकारः पुरुषार्थसाधनमिति, भविनां च भोजकत्वादिति ।</div>
+  <div class="tr"><p>帰滅のときに全世界がそこに「収まる」（māti）ので「マーヤー」である．そこから我々にとってすべての所産が［生じる］ので「原理」（tattva）である．世界の「種子」，すなわち質料因である．それについての「滅びず」などの語は，その本質を述べる．そしてそれを，縛られた魂たちの説く世界の種子［サーンキヤの根本原質など］から区別する．</p><p>そのうち「滅びず」．多数の精神をもたないものには滅びる性質が見られる．［マーヤーは］精神をもたないとしても一つであるはずである．それゆえ滅びるものではない．さらに「シヴァを本質とせず」，すなわち精神をもたない．その所産が精神をもたないのを見て推理される．さらに「遍在し」．無限の魂の享受のために，横・上・下にある流れ（srotas）によって，すべての行為対象をいたるところで作り出す．さらに「一つであり」．［孔雀の卵のように］羽や嘴などの区別のあるものに対しても，分かれていない一つの拠り所が見られる．それゆえ，カラーなどの所産の区別に対しても，分かれていない一つの拠り所がそれである．さらに「部分をもたず」，すなわち人間の目的を成就させうるカラーなどの区分を欠いている．</p><p>［反論］それは他のもの［界層の都市など］と編み合わされている．［答］人間の目的を成就させる手段であり，常住であり，都市などの配置をもち，多くのルドラによって享受されるもの，というのは想像にすぎず，根拠がない．どうして根拠がないのか．常住の都市などはどこにも見られないからである．また，それ（マーヤー）は，それらを配置することによっても享受の対象とはならない．［反論］もしそれが部分をもたないなら，どうしてそこに区域の主（maṇḍaleśa）たちがいるのか．［答］彼らはそこにいるのではない．それと同じ場所にあるので，そこにいると言われるのである．その［マーヤーの］働きの場所が，彼らの［働きの場所］でもある．</p><p>さらに「微細で」，すなわち粗大ではない，と言われた．［反論］他のもの［粗大なもの］と編み合わされている．［答］顕現したもので無始のもの，というのは想像にすぎない．そしてそれは，ブッディの原理のように無始ではない．顕現したものは顕現しないものを先行させるからである．さらに「無始で」．原因を欠いているので無始であるものは，その全体が転変するのではない．そうではなく，力として存在していた変化物がそこから生じる，顕現に至るのである．世界の種子がその全体で転変するとする者たちにとっては，無常な変化物だけが［生じることに］なり，以前の［変化物は生じ］ない．さらに「衰えず」，すなわちその変化物を生む力が衰えることはない．さらに「支配するもの」．すべてのものの拠り所である．［すべてを］満たすからである．質料因によって十分に満たされた変化物が人間の目的を成就させる手段となるからである．また，生存にある者たちに享受させるからである．</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>サーンキヤの根本原質は「全体が転変する」（sarvātmanā pariṇamate）が，シッダーンタのマーヤーは力として潜在する所産を「顕現させる」（satkārya の一形態）．マーヤー自体は不変で衰えない．</p></div>
+</div>
+<div class="mula" id="b106">
+  <span class="ref">Vṛtti ad 2.8</span>
+  <div class="src deva" lang="sa">तस्मात्कालकले इत्यादि सूत्रद्वयम् ।</div>
+  <div class="tr"><p>「それから時間とカラーとを」云々の二つのスートラ——</p></div>
+</div>
+<div class="mula sutra root" id="b107">
+  <span class="ref">SvSS 2.9–10</span>
+  <div class="src deva" lang="sa">तस्मात्कालकले रागविद्याव्यक्तं गुणान्धियम् ।<br>बुद्धितत्त्वादहंकारं तन्मात्राणीन्द्रियाणि च ।<br>तन्मात्रेभ्यश्च भूतानि सर्वं च क्रमशोऽसृजत् ।<br>विद्याविद्येश्वरेशानः शिवशक्तिसमर्थितः ॥ ९–१० ॥<span class="kno">2.9–10</span></div>
+  <div class="src ia vi" lang="sa-Latn">tasmātkālakale rāgavidyāvyaktaṃ guṇāndhiyam |<br>buddhitattvādahaṃkāraṃ tanmātrāṇīndriyāṇi ca |<br>tanmātrebhyaśca bhūtāni sarvaṃ ca kramaśo’sṛjat |<br>vidyāvidyeśvareśānaḥ śivaśaktisamarthitaḥ || 9–10 ||</div>
+  <div class="tr"><p>それ（マーヤー）から，時間（kāla）と二つのカラー［ニヤティとカラー］，ラーガ，ヴィディヤー，非顕現（avyakta），グナ，ブッディを，ブッディの原理から我執を，微細元素と感官を，</p><p>微細元素から粗大元素を——そしてすべてを，順次に創り出したのは，シヴァの力に能力を与えられた，ヴィディヤーとヴィディエーシュヴァラの主である．</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>マーヤーからの原理の展開．実際に創造を行うのはシヴァではなく，シヴァの力に支えられたアナンテーシャ（ヴィディエーシュヴァラの筆頭）であることに注意．図解の「三十六原理」を参照．</p></div>
+</div>
+<div class="mula" id="b108">
+  <span class="ref">Vṛtti ad 2.9–10</span>
+  <div class="src deva" lang="sa">कला च कला चेत्येकशेषः । कालश्च कला च कालकले । तत्रैकः कलाशब्दो नियतिमभिधत्ते, द्वितीयस्तु कलामेव । कथं कलाशब्दो नियतिमभिधत्ते । यतः सापि कलयति प्रेरयतीति नियतिः कर्मफलभोजकत्वेन । उक्तं च प्रेर्यमाणे नियत्येति । रागविद्याव्यक्तं गुणानित्यत्र गुणेभ्यः पृथगव्यक्तमुक्तम्, अध्वनि तु प्राधानिकशब्देन गुणान्वक्ष्यति । सामान्यशास्त्रप्रसिद्ध्या तेभ्यो व्यतिरिक्तमव्यक्तम्, तैः शुद्धैस्तच्छुद्धमेव दृष्टमित्यभिप्रायः । न वा, तत्र स्रोतस्यव्यक्तस्य भुवनत्वेन व्यवस्थानमस्तीति । कथं प्रधानशब्देन गुणतत्त्वं विवक्षितमिति । तदनन्तरं बुद्धितत्त्वश्रवणाद्योगिनामधिष्ठानाभावाच्च । तत्राव्यक्तानन्तरे हि योगिनो गुणतत्त्वान्येव श्रूयन्ते । सर्वं चेति यदिह नोक्तम्, अध्वनि चान्तरालेऽण्डस्याभिधायके सामान्यशास्त्रे च प्रसि[द्धं] सूक्ष्मेभ्यो भूतेभ्यः स्थूलानां प्रभूताख्यानां भूतानां च पञ्चकम् । तच्चासृजदिति स[र्वं] चैतत्कालादि भूतान्तं नैकस्मात्तत्वात्, किं तु [क्रमशोऽसृ]जदिति । तस्माच्चाहंकारादिक्रम उक्त एव । अनेन तु धीपर्यन्तान्यपि क्रमेणासृजदिति ज्ञापयति । कुत एतत् । विच्छेदपाठात् । °अन्यथाविच्छिन्नमेव पठितं स्यात् । किं कुतोऽसृजत् । यद्यस्यात्र संनिहितं तत्ततः । तत्र [का]लादित्रितयमप्येकावच्छेदविशिष्टत्वान्मायातत्त्वादिति । असंदिग्धमेव रागादित्रयमप्येकावच्छेदविशिष्टत्वादतिसंनिहितायाः कलातः । एवमतिसंनिहितादव्यक्ताद् गुणान्गुणेभ्यो धियमिति ।</div>
+  <div class="tr"><p>「カラー」と「カラー」とで一語が残る（ekaśeṣa）．「時間とカラー」で「カーラ・カレー」（両数）である．そのうち一方のカラーの語はニヤティ（定め）を指し，他方はカラーそのものを指す．どうしてカラーの語がニヤティを指すのか．それもまた，カルマンの果報を享受させることによって「駆り立てる」（kalayati），すなわち促すので，ニヤティは［カラーである］．また「ニヤティによって促されるとき」と言われている．</p><p>「ラーガ，ヴィディヤー，非顕現，グナを」において，非顕現はグナとは別に述べられている．しかし道（adhvan）［の章］では「根本原質に属する」という語でグナを指すであろう．一般の教え（サーンキヤ）でよく知られているので，非顕現はそれら（グナ）とは別のものであるが，その清浄なものは清浄なグナによって見られる，というのが意図である．あるいは，そうではなく，その流れにおいて非顕現が世界として確立しているのである．［問］どうして「根本原質」の語でグナの原理が意図されているのか．［答］その直後にブッディの原理が説かれているからであり，また［そうでなければ］ヨーギンたちの拠り所がないからである．非顕現の直後に，ヨーギンたち［の住処］としてグナの原理が説かれているのである．</p><p>「そしてすべてを」とは，ここで述べられていないが，道［の章］や，宇宙卵を述べる一般の教えでよく知られているもの，すなわち微細元素から［生じる］粗大な，プラブータと呼ばれる元素の五つ組である．「創り出した」——時間に始まり粗大元素に終わるこのすべてを，一つの原理から［創り出したの］ではなく，「順次に」創り出した．それゆえ我執などの順序はすでに述べられたことになる．しかしこれによって，ブッディまでのものも順次に創り出した，と知らせているのである．なぜそう言えるのか．途切れた列挙によってである．そうでなければ途切れずに列挙されていたであろう．何を何から創り出したのか．ここで［列挙上］近くにあるものから，それを［創り出した］．そのうち，時間などの三つ組はマーヤーの原理から［生じた］．同一の限定によって特徴づけられているからである．疑いなく，ラーガなどの三つ組も，最も近くにあるカラーから［生じた］．同一の限定によって特徴づけられているからである．同様に，最も近くにある非顕現からグナを，グナからブッディを［創り出した］．</p></div>
+</div>
+<div class="mula" id="b109">
+  <span class="ref">Vṛtti ad 2.9–10</span>
+  <div class="src deva" lang="sa">कोऽसृजदिति । विद्याविद्येश्वरेशानः । किं शिवः । न, शिवशक्तिसमर्थितः । शिवशक्तेरतिसंनिकर्षादनन्तेशः ।</div>
+  <div class="tr"><p>誰が創り出したのか．「ヴィディヤーとヴィディエーシュヴァラの主」である．シヴァか．そうではない．「シヴァの力に能力を与えられた」，すなわちアナンテーシャである．シヴァの力に最も近いからである．</p></div>
+</div>
+<div class="mula" id="b110">
+  <span class="ref">Vṛtti ad 2.9–10</span>
+  <div class="src deva" lang="sa">किं तत्त्वसर्गमेव । भावानित्यादि ।</div>
+  <div class="tr"><p>原理の創造だけを［行ったの］か．「性向を」云々——</p></div>
+</div>
+<div class="mula sutra root" id="b111">
+  <span class="ref">SvSS 2.11</span>
+  <div class="src deva" lang="sa">भावान्प्रत्ययसर्गाश्च भूतानि भुवनानि च ।<br>सोऽसृजद्भगवानीशः सर्वं मायात्मकं जगत् ॥ ११ ॥<span class="kno">2.11</span></div>
+  <div class="src ia vi" lang="sa-Latn">bhāvānpratyayasargāśca bhūtāni bhuvanāni ca |<br>so’sṛjadbhagavānīśaḥ sarvaṃ māyātmakaṃ jagat || 11 ||</div>
+  <div class="tr"><p>性向（bhāva）と認識の産物（pratyayasarga），身体と世界とを，その尊き主は創り出した．世界はすべてマーヤーから成る．</p></div>
+</div>
+<div class="mula" id="b112">
+  <span class="ref">Vṛtti ad 2.11</span>
+  <div class="src deva" lang="sa">भावान्धर्मादीन्बुद्धिरूपाख्यान्, प्रत्ययसर्गाश्च सिद्ध्यादिकान् सामान्यशास्त्रप्रसिद्ध्या बुद्धितः, भूतानि शरीराणि भुवनेभ्यः, – कालादीन्येव तत्त्वानि क्रीडाभूमित्वेन संनिविष्टानि भुवनान्युच्यन्ते –, तानि च । किमन्यो भावादीनसृजदिति । स एवासृजदिति । भगवान् अनन्तेशः । सर्वं मायात्मकं जगदिति सर्वं चैतत्तत्त्वादिभुवनान्तजगत् प्राक्छक्तिरूपेणावस्थितं मायायां, तस्याः सकाशात्प्रोक्तेन क्रमेणोत्पादितमनन्तेशेनेति । अतः सर्वं मायात्मकं मोहात्मकं च मोहयति पुरुषम्, अश्रेय एव श्रेयस्तया ग्राहयतीति । उपसंहारश्चायं मायात्मकस्य तत्त्वस्येति ।</div>
+  <div class="tr"><p>「性向」とは，ブッディのかたちと呼ばれるダルマなど［八つ］である．「認識の産物」とは，一般の教え（サーンキヤ）でよく知られた，成就（siddhi）など［五十］で，ブッディから［生じる］．「身体」は世界から［生じる］．——時間などの原理そのものが，遊び場として配置されたものが「世界」と呼ばれる．——そしてそれら［世界］である．性向などは別の者が創り出したのか．彼だけが創り出した．「尊き者」とはアナンテーシャである．「世界はすべてマーヤーから成る」とは，原理などから世界に至るこのすべての世界は，前には力のかたちでマーヤーの中にあり，前述の順序で，それ（マーヤー）からアナンテーシャによって生み出された，ということである．それゆえすべてはマーヤーから成り，迷いから成るものであって，魂を迷わせ，至福でないものを至福として取らせる．これがマーヤーの原理についての結論である．</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>「性向」八つ（ダルマ・知・離欲・自在とその反対）と「認識の産物」五十（誤解5・無能力28・満足9・成就8）はサーンキヤ（『サーンキヤ・カーリカー』46–51）の体系をそのまま取り込んだもの．</p></div>
+</div>
+<h3 class="sub-h" id="h2-3"><span class="snum">2.3</span>カルマン——果報と身体の原因 <span class="sk"><i>karmabandhaḥ</i></span></h3>
+<div class="mula" id="b113">
+  <span class="ref">Vṛtti ad 2.11</span>
+  <div class="src deva" lang="sa">अथ कर्मबन्धः । प्राक्प्रोक्तम् अशुद्धितः ससाधनो भोगः पुरुषस्य भवतीति । इदानीं कारणान्तरसमुच्चयतः कर्मतश्चेति – कर्मतः परिणामोऽस्येत्यादि ।</div>
+  <div class="tr"><p>次にカルマンの束縛．前に，不浄によって魂に手段を伴った享受がある，と述べた．いまや，［その］他の原因の集まりとカルマンとによって［と述べる］．「カルマンから，この［世界］の転変が」云々——</p></div>
+</div>
+<div class="mula sutra root" id="b114">
+  <span class="ref">SvSS 2.12</span>
+  <div class="src deva" lang="sa">कर्मतः परिणामोऽस्य जगतस्त्रिगुणात्मकः ।<br>शान्तघोरविमूढात्मा नितान्तविषमस्ततः ॥ १२ ॥<span class="kno">2.12</span></div>
+  <div class="src ia vi" lang="sa-Latn">karmataḥ pariṇāmo’sya jagatastriguṇātmakaḥ |<br>śāntaghoravimūḍhātmā nitāntaviṣamastataḥ || 12 ||</div>
+  <div class="tr"><p>カルマンから，この世界の転変が，また三グナから成る［転変］が生じる．それは静穏・凶暴・迷妄を本性とし，それゆえきわめて不均等である．</p></div>
+</div>
+<div class="mula" id="b115">
+  <span class="ref">Vṛtti ad 2.12</span>
+  <div class="src deva" lang="sa">कर्मणा भोगदानाय प्रवृत्तेनापेक्षितत्वात्कर्मतः परिणाम उद्भवोऽस्य भुवनाख्यस्य जगतः । यश्चायं त्रिगुणात्मको भावप्रत्ययाख्यपरिणामः सोऽपि कर्मत उपादानात् । कुतस्त्रिगुणात्मकः । यतः शान्तघोरविमूढात्मा । सत्त्वादयो हि यथासंख्यं शान्तघोरविमूढात्मानः, अयमपि शान्तघोरविमूढात्मा त्रिगुणात्मकः । तत्र धर्मज्ञानवैराग्यैश्वर्याख्यः शान्तात्मा । अधर्मावैराग्यानैश्वर्याख्यो घोरात्मा । अज्ञानाख्यो विमूढात्मा । एवं सिद्धितुष्टशाख्यः शान्तात्मा । अशक्त्याख्यो घोरात्मा । विपर्ययाख्यो विमूढात्मा । संक्षेपतो वा सुखदुःखमोहाख्यक्रमेण शान्तघोरविमूढात्मा । कुत एतत् । कर्म[त] इति । नितान्तविषमस्ततः अनेकरूपोऽत्यर्थं विषमश्च कर्मत इति ।</div>
+  <div class="tr"><p>享受を与えるために働き出したカルマンがそれを必要とするので，カルマンから，世界と呼ばれるこの世界の転変すなわち生起が［生じる］．また，性向と認識と呼ばれる，三グナから成るこの転変も，カルマンという質料因から［生じる］．どうして三グナから成るのか．静穏・凶暴・迷妄を本性とするからである．サットヴァなどは順に静穏・凶暴・迷妄を本性とする．これも静穏・凶暴・迷妄を本性とするので，三グナから成るのである．そのうち，ダルマ・知・離欲・自在と呼ばれるものは静穏を本性とする．アダルマ・非離欲・非自在と呼ばれるものは凶暴を本性とする．無知と呼ばれるものは迷妄を本性とする．同様に，成就と満足と呼ばれるものは静穏を本性とし，無能力と呼ばれるものは凶暴を本性とし，誤解と呼ばれるものは迷妄を本性とする．あるいは簡潔に，快・苦・迷いと呼ばれる順で静穏・凶暴・迷妄を本性とする．これは何から［生じる］のか．カルマンからである．「それゆえきわめて不均等である」とは，カルマンによって多様であり，著しく不均等である，ということである．</p></div>
+</div>
+<div class="mula" id="b116">
+  <span class="ref">Vṛtti ad 2.12</span>
+  <div class="src deva" lang="sa">कर्मतश्च शरीराणीत्यादि ।</div>
+  <div class="tr"><p>「そしてカルマンから身体が」云々——</p></div>
+</div>
+<div class="mula sutra root" id="b117">
+  <span class="ref">SvSS 2.13</span>
+  <div class="src deva" lang="sa">कर्मतश्च शरीराणि विविधानि शरीरिणाम् ।<br>कर्मतः सर्वमेवेदं सुखदुःखात्मकं फलम् ॥ १३ ॥<span class="kno">2.13</span></div>
+  <div class="src ia vi" lang="sa-Latn">karmataśca śarīrāṇi vividhāni śarīriṇām |<br>karmataḥ sarvamevedaṃ sukhaduḥkhātmakaṃ phalam || 13 ||</div>
+  <div class="tr"><p>そしてカルマンから，身体をもつ者たちのさまざまな身体が［生じる］．カルマンから，快と苦とから成るこの果報のすべてが［生じる］．</p></div>
+</div>
+<div class="mula" id="b118">
+  <span class="ref">Vṛtti ad 2.13</span>
+  <div class="src deva" lang="sa">कर्मावष्टब्धेभ्य उपादानेभ्यः शरीराण्युत्पद्यन्ते, यतो विविधानि विविधं च कर्मेति । एतदुक्तं भवति । यज्जातीयानि यादृशान्येव कर्माण्युपभोक्तव्यानि, तज्जातीयानि तादृशान्येव शरीराण्युत्पद्यन्ते । अतः कर्मावष्टब्धेभ्य इति । किं च कर्मत आलम्बनात् सर्वमेवेदं सुखदुःखात्मकं सुखदुःखमोहोपरक्तं फलं वेदनाख्यमिति ।</div>
+  <div class="tr"><p>カルマンに支えられた質料因から身体が生じる．［身体は］さまざまであり，カルマンもさまざまだからである．次のことが言われている．「どのような種類，どのような性質のカルマンが享受されるべきであるか，それと同じ種類，同じ性質の身体が生じる．それゆえ，カルマンに支えられた［質料因から生じる］」と．さらに，支えであるカルマンから，快と苦とから成る，すなわち快・苦・迷いに染められた，感受と呼ばれるこの果報のすべてが［生じる］．</p></div>
+</div>
+<div class="mula" id="b119">
+  <span class="ref">Vṛtti ad 2.13</span>
+  <div class="src deva" lang="sa">तेन कर्म प्रकुर्वन्तीत्यादि ।</div>
+  <div class="tr"><p>「それゆえ行為をなす」云々——</p></div>
+</div>
+<div class="mula sutra root" id="b120">
+  <span class="ref">SvSS 2.14</span>
+  <div class="src deva" lang="sa">तेन कर्म प्रकुर्वन्ति लब्धदेहाणवोऽसकृत् ।<br>पशुत्वादन्वितात्मानो भोगविप्लुतचेतसः ॥ १४ ॥<span class="kno">2.14</span></div>
+  <div class="src ia vi" lang="sa-Latn">tena karma prakurvanti labdhadehāṇavo’sakṛt |<br>paśutvādanvitātmāno bhogaviplutacetasaḥ || 14 ||</div>
+  <div class="tr"><p>それゆえ，身体を得た微小な魂たちは，何度も行為をなす．縛られた魂であることのゆえに［マーヤーの所産と］結びつき，享受に心を溺れさせて．</p></div>
+</div>
+<div class="mula" id="b121">
+  <span class="ref">Vṛtti ad 2.14</span>
+  <div class="src deva" lang="sa">येन च कारणेन कर्मतः ससाधनं फलमिति प्रमाणतो निश्चितम्, तेन कर्म प्रकुर्वन्ति लब्धदेहाणवोऽसकृत् ।</div>
+  <div class="tr"><p>カルマンから手段を伴った果報［が生じる］と認識手段によって確定されたその理由によって，身体を得た微小な魂たちは何度も行為をなす．</p></div>
+</div>
+<div class="mula" id="b122">
+  <span class="ref">Vṛtti ad 2.14</span>
+  <div class="src deva" lang="sa">नन्विदं फलमश्रेयः । कथमस्य सिद्धये कर्म कुर्वन्ति । अश्रेयश्च दुःखमोहात्मकं तावत्स्वरूपत एव । सुखात्मकमपि प्रयाससाध्यत्वाद् दुःखमोहानुरक्तत्वात् सातिशयत्वात् क्षयत्वाच्चाश्रेयः । तत्सत्यम्, किं तु पशुत्वान्निमित्तान्नोर्ध्वं निरतिशयं श्रेयः पश्यन्तोऽधोमुखाश्च सन्तो मायाविकारैश्चान्वितात्मानो भोगे च कर्मफले विशेषतः प्लुतं परतरश्रेयस्त[या] गतं चेतो येषां ते । एतदुक्तं भवति । न ते तदश्रेयस्त[या] पश्यन्ति प्रागुक्तेन न्यायेन सुखलवा-स्वादनलुब्धाः सर्वमेव परश्रेयस्तया पश्यन्तीति । तेन तत्सिद्धयर्थं कर्म कुर्वन्तीति ।</div>
+  <div class="tr"><p>［反論］しかしこの果報は至福ではない．どうしてそれを成就するために行為をなすのか．苦と迷いから成るものは，その本性からして至福ではない．快から成るものも，努力によって得られるから，苦と迷いに染められているから，それ以上のものがあるから，尽きるものであるから，至福ではない．［答］それはその通りである．しかし，縛られた魂であることを原因として，上のそれ以上のものがない至福を見ず，下を向き，マーヤーの変化物と結びつき，享受すなわちカルマンの果報に，心がとりわけ「溺れて」，すなわちそれを最高の至福として捉えている者たちである．次のことが言われている．「彼らはそれを至福でないものとして見ない．前述の道理によって，わずかな快を味わうことに貪欲になり，すべてを最高の至福として見る」と．それゆえ，それを成就するために行為をなすのである．</p></div>
+</div>
+<div class="mula" id="b123">
+  <span class="ref">Vṛtti ad 2.14</span>
+  <div class="src deva" lang="sa">यत्तावदुक्तम्, कर्मतः फलं पशुत्वाच्चोक्तलक्षणाः सन्तः कर्म कुर्वन्तीति, अत्र केचिदाहुः - किं कर्मणा पशुत्वेन वा । अन्यदेव निमित्तमस्ति । किं तत् । भोगाभिलाषः, यतो न निरभिलाषस्य मुक्तस्य पुंसो भोगोऽस्तीति । अपर आह - किं पशुत्वेन, कर्मैव केवलमस्तु, यतो न क्षीणकर्मणो मुक्तपुंसो भोगोऽस्ति । अन्य आह - किं कर्मणा, पशुत्वमेव केवलमस्तु, यतः पशुत्वादेव केवलाद्ग्रन्थितत्वे महातेजादिमण्डलेशरद्रास्वादनं फलमासादयन्तीति ।</div>
+  <div class="tr"><p>「カルマンから果報が［生じ］，縛られた魂であることのゆえに前述の特徴をもって行為をなす」とまず述べたことについて，ある者たちは言う．「カルマンや縛られた魂であることが何の役に立つのか．別の原因がある．それは何か．享受への欲求である．欲求のない解脱した魂には享受がないからである．」別の者は言う．「縛られた魂であることが何の役に立つのか．カルマンだけで［原因と］すればよい．カルマンの尽きた解脱した魂には享受がないからである．」また別の者は言う．「カルマンが何の役に立つのか．縛られた魂であることだけで［原因と］すればよい．縛られた魂であることだけによって縛られているときに，［魂たちは］大光輝などの区域の主やルドラ［の位］を味わうという果報を得るからである．」</p></div>
+</div>
+<div class="mula" id="b124">
+  <span class="ref">Vṛtti ad 2.14</span>
+  <div class="src deva" lang="sa">यदुक्तं तावद्भोगाभिलाषो निमित्तमिति, तन्न । भोगाभिलाषो न हि भोगसाधनाच्छरीर-संबन्धात्प्रागूर्ध्वं भवेत् । यदि प्राक्, स च न भोगास्वादनं विनेति भोगास्वादनमपि प्राक्प्राप्नोतीति, ततश्च निष्प्रयोजनत्वाद्बन्धो न भवेत् । अथोर्ध्वम्, ततश्चानिमित्तो बन्धः स्यात्, अनिमित्तत्वाच्च मुक्तस्यापि प्रसज्यत इति नष्टो मोक्षः ।</div>
+  <div class="tr"><p>まず「享受への欲求が原因である」と述べたこと，それは正しくない．享受への欲求は，享受の手段である身体との結びつきより前にも後にもありえない．もし前にあるなら，享受を味わうことなしにそれ（欲求）はないので，享受を味わうことも前にあることになる．そしてそうなれば，目的がないので，束縛はないことになろう．もし後にあるなら，束縛は原因のないものとなろう．そして原因がないので，解脱した者にも［束縛が］生じることになる．こうして解脱は失われる．</p></div>
+</div>
+<div class="mula" id="b125">
+  <span class="ref">Vṛtti ad 2.14</span>
+  <div class="src deva" lang="sa">यच्चोक्तम्, कर्मैव केवलमस्त्विति, तन्न तस्यैवाभावप्रसङ्गात्, यतः पशुत्वं विना निर्निवारणः सर्वज्ञत्वादिधर्मः, न कश्चिदपि किंचित्कर्म कुर्यात् । कर्म च विना न बन्धः । बन्धाभावाच्च न मुक्तिः, कर्माभावाद्वा, यतो भवतां पक्षे केचित्कर्मण एव सुचरिता न्मुक्तिमिच्छन्ति । भवतु वा कर्म, तथापि पशुत्वं विना न निर्निवारणं कश्चिद्बन्धयितुं शक्नुयात् । बन्धाभावाच्च न मुक्तिः । न ह्यबद्धो मुच्यत इति ।</div>
+  <div class="tr"><p>また「カルマンだけで［原因と］すればよい」と述べたこと，それは正しくない．それ（カルマン）自体がないことになってしまうからである．なぜなら，縛られた魂であることなしには全知性などの性質が妨げられず，誰も何の行為もしないであろう．そして行為なしには束縛はない．束縛がないので解脱もない．あるいは行為がないので［解脱もない］．なぜなら，あなた方の立場では，ある者たちはよく行われた行為だけから解脱を認めるからである．あるいは行為があるとしよう．それでも，縛られた魂であることなしには，妨げのない［魂］を誰も縛ることはできないであろう．そして束縛がないので解脱もない．縛られていない者が解き放たれることはないからである．</p></div>
+</div>
+<div class="mula" id="b126">
+  <span class="ref">Vṛtti ad 2.14</span>
+  <div class="src deva" lang="sa">यच्चोक्तम्, पशुत्वमेव केवलमस्त्विति, तन्न, पशुत्वे सत्यपि विज्ञानकेवलस्य बन्धादर्शनात् । बन्धं च विना न मुक्तिः, यतो भवद्भिरुक्तं शिष्यसुखबोधहेतुर्जगदुत्पत्तिरिति । अस्यार्थः - शिष्याणां सुखाय मुक्तये बोधः, तदर्थं जगदुत्पत्तिरिति । एतदुक्तं भवति - न विना जगच्छब्दवाच्यानि शरीरकरणानि प्रबोधः, बोधं च विना न सुखमेव, तदर्थं जगदुत्पत्तिरिति ।</div>
+  <div class="tr"><p>また「縛られた魂であることだけで［原因と］すればよい」と述べたこと，それは正しくない．縛られた魂であることがあっても，ヴィジュニャーナ・ケーヴァラ（知によって孤立した者）には束縛が見られないからである．そして束縛なしには解脱はない．なぜなら，あなた方自身が「世界の生起は弟子たちの安楽（sukha）のための目覚めの原因である」と述べているからである．その意味は，「弟子たちの安楽すなわち解脱のための目覚め，そのために世界の生起がある」ということである．次のことが言われている．「世界という語で表される身体と器官なしには目覚めはなく，目覚めなしにはまったく安楽はない．そのために世界の生起がある」と．</p></div>
+</div>
+<div class="mula" id="b127">
+  <span class="ref">Vṛtti ad 2.14</span>
+  <div class="src deva" lang="sa">अपर आह - किमेतैः परीक्षितैः । जगद्धीजमेव यं प्रति वर्तते तस्य बन्धो भवति, यस्मान्निवर्तते तस्य मुक्तिरिति । कुतो निमित्तात्प्रवर्तते । स्वभावत एवेति । यत्रान्यनिमित्तं न संभवति, तत्र स्वभावोऽङ्गीक्रियते । अत्र पुनराम्रायेन फलसाधनाय विहितं कर्मास्ति । यतः कर्माम्रायश्च प्रमाणतया मतः, ततः कर्मतो निमित्तात्प्रवर्तते, कर्माभावाच्च निर्वतत इति गम्यते । कर्म च न पशुत्वं विनेत्युक्तम् ।</div>
+  <div class="tr"><p>別の者は言う．「これらを吟味して何になろう．世界の種子［マーヤー］が，ある者に対して働くとき，その者に束縛があり，ある者から退くとき，その者に解脱がある．」［問］どのような原因によって働くのか．［答］本性によってのみである．［答］他の原因がありえない場合に本性［による説明］が受け入れられる．しかしここでは，伝承された聖典によって果報を成就するために規定された行為がある．行為についての伝承は認識手段として認められているので，それゆえカルマンという原因によって［世界の種子は］働き，カルマンがないことによって退く，と理解される．そしてカルマンは縛られた魂であることなしにはない，と述べた．</p></div>
+</div>
+<div class="mula" id="b128">
+  <span class="ref">Vṛtti ad 2.14</span>
+  <div class="src deva" lang="sa">एवमेतेषां प्रमाणविरुद्धानां पक्षाणां निराकरणायाह - असद्भावे तयोरित्यादि ।</div>
+  <div class="tr"><p>このように，これら認識手段に反する見解を退けるために，「その二つが存在しないなら」云々と言う——</p></div>
+</div>
+<div class="mula sutra root" id="b129">
+  <span class="ref">SvSS 2.15</span>
+  <div class="src deva" lang="sa">असद्भावे तयोः पुंसां बन्धमुक्ती न जातुचित् ।<br>भवेतां भवतस्ते वै प्रमाणात्प्रतिपत्तितः ॥ १५ ॥<span class="kno">2.15</span></div>
+  <div class="src ia vi" lang="sa-Latn">asadbhāve tayoḥ puṃsāṃ bandhamuktī na jātucit |<br>bhavetāṃ bhavataste vai pramāṇātpratipattitaḥ || 15 ||</div>
+  <div class="tr"><p>その二つ（カルマンと縛られた魂であること）が存在しないなら，魂たちには束縛と解脱は決してないであろう．［しかし束縛と解脱は］存在する．それゆえ，その二つも，認識手段である理解によって，まさしく［存在する］．</p></div>
+</div>
+<div class="mula" id="b130">
+  <span class="ref">Vṛtti ad 2.15</span>
+  <div class="src deva" lang="sa">तयोः कर्मपशुत्वयोरन्यतरस्यासद्भावे पुंसां प्रोक्तन्यायेन बन्धमुक्ती न जातु चिद्भवेताम् । इष्यते च भवद्भिः । बन्धमुक्ती सर्वात्मवादिनामविवादतो भवतः । ते वै कर्मपशुत्वे बन्धमुक्त्यन्यथानुपपत्तिलक्षणात्प्रतिपत्तित इत्येवं कर्मपशुत्वे समुच्चयतो व्यवस्थापिते ।</div>
+  <div class="tr"><p>その二つ，すなわちカルマンと縛られた魂であることのいずれか一方が存在しないなら，前に述べた道理によって，魂たちには束縛と解脱は決してないであろう．しかもあなた方はそれを望んでいる．束縛と解脱は，魂［の存在］を説くすべての者に異論なく存在する．「その二つも」，すなわちカルマンと縛られた魂であることも，束縛と解脱は他のしかたでは成り立たないことを特徴とする理解（arthāpatti 的な推論）によって［存在する］．このようにして，カルマンと縛られた魂であることとが，ともに確立された．</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>カルマンとマラのどちらか一方だけでは束縛と解脱は説明できない．両者が揃って初めて束縛が成り立つ．「他のしかたでは成り立たない」（anyathānupapatti）という推論形式による論証．</p></div>
+</div>
+<h3 class="sub-h" id="h2-4"><span class="snum">2.4</span>三つの実在と三つの結果 <span class="sk"><i>trayo &#x27;rthāḥ</i></span></h3>
+<div class="mula" id="b131">
+  <span class="ref">Vṛtti ad 2.15</span>
+  <div class="src deva" lang="sa">इदानीमिदं वक्तव्यम् । कियन्ति वस्तूनि जगति वर्तन्ते । तेषु सत्स्वस्य के वा भवन्तीति - कर्माशु[द्धीत्या]दि ।</div>
+  <div class="tr"><p>いまやこれを述べなければならない．世界にはいくつの実在があるのか．そしてそれらがあるとき，この［魂］には何があるのか．「カルマン・不浄・シヴァ性」云々——</p></div>
+</div>
+<div class="mula sutra root" id="b132">
+  <span class="ref">SvSS 2.16</span>
+  <div class="src deva" lang="sa">कर्माशुद्धिशिवत्वानि तेषु सत्सु भवन्त्यमी ।<br>त्रयोऽर्थाः सर्वजगतो भोगभोक्तृत्वमुक्तयः ॥ १६ ॥<span class="kno">2.16</span></div>
+  <div class="src ia vi" lang="sa-Latn">karmāśuddhiśivatvāni teṣu satsu bhavantyamī |<br>trayo’rthāḥ sarvajagato bhogabhoktṛtvamuktayaḥ || 16 ||</div>
+  <div class="tr"><p>カルマン・不浄・シヴァ性があり，それらがあるとき，全世界にとって，享受・享受者であること・解脱というこの三つの事柄がある．</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>カルマン→享受，マラ（不浄）→享受者であること，シヴァ性→解脱．三つの実在とそれぞれ固有の結果の対応．</p></div>
+</div>
+<div class="mula" id="b133">
+  <span class="ref">Vṛtti ad 2.16</span>
+  <div class="src deva" lang="sa">कर्मादीनि जगति वर्तन्ते । तत्र कर्म कर्षत्वेन वर्तते, अशुद्धिः शिवत्वावरणकत्वेनाधोनियामकत्वेन च वर्तते, शिवत्वं दृक्क्रियात्मकं सामर्थ्यं चैतन्यमात्मगुणत्वेन वर्तते । तेषु च कर्मादिषु सत्सु भवन्त्यमी त्रयोऽर्थाः सर्वजगतः सर्वस्य जन्मवतो जन्तुचक्रस्य यथासंख्येन भोगभोक्तृत्वमुक्तय इत्यसाधारणकार्यनिर्देशः । तत्र कर्मणोऽसाधारणं कार्यं भोगः, यतो विज्ञानकेवलस्याशुद्धौ शिवत्वे च सत्यपि न भोगोऽस्तीति । अशुद्धेरसाधारणं कार्यं भोक्तृत्वम्, यतः शुद्धशिवत्वे सत्यपि विद्यमानमपि कर्म तद्भोक्तुं न प्रवर्तते । शिवत्वस्य चासाधारणं कार्यं मुक्तिः, यतो मुक्तस्य सर्वज्ञत्वं सर्वकर्तृत्वं च श्रूयते । न च तादृग्विधमचेतनत्वादशुद्धेः कर्मणो वा कार्यं भवितुमर्हति । न ह्यचेतनोपादानः चिद्गुणोऽस्ति । शिवत्वस्य वा तत्कथं कार्यं भवत्येव । वृत्तिमतो विकारस्वलक्षणवृत्तिः कार्यम् । शिवस्य वा भावः । पदार्थः शिवाख्यः शिवत्वम् । तच्च जगत्यस्योर्ध्वं प्रयोक्तृत्वेन मलस्याधोनियामकत्वेन च वर्तते । तस्य चासाधारणं कार्यं मुक्तिः, यतो न तां कुर्वन् पाशात्मकं किंचिदपेक्षते । न चाशुद्धिः कर्म वा तां करोति, यतस्तयोः तत्प्रतिबन्धनमेव, नापि जगत्ताभ्यां स्वयमात्मानं मोचयितुं शक्नोति । यदि हि तच्छक्नुयात्, न च योक्तुं भवेत् । अतोऽन्येन बलीयसा जगत्ताभ्यां [मोमु]च्यत इति । येन च तन्मुच्यते, तच्छिवत्वम् । एतदर्थं चैतत्सूत्रं द्विरूपस्यापि शिवत्वस्य समुच्चयार्थम् । इदं प्रासङ्गिकं सूत्रद्वयं व्याख्यातम् । कर्मात्र यत्तत्किंरूपमिति । कर्म तद्विविधमित्यादि ।</div>
+  <div class="tr"><p>カルマンなどが世界にある．そのうちカルマンは［魂を］引き寄せるものとして，不浄はシヴァ性を覆い［魂を］下に縛りつけるものとして，シヴァ性は見と作用とから成る能力すなわち精神性として，魂の属性としてある．そしてそれらカルマンなどがあるとき，「全世界にとって」，すなわち生をもつすべての生きものの輪にとって，順に「享受・享受者であること・解脱というこの三つの事柄がある」．これはそれぞれ固有の結果を示したものである．</p><p>そのうちカルマンの固有の結果は享受である．ヴィジュニャーナ・ケーヴァラには，不浄とシヴァ性があっても享受がないからである．不浄の固有の結果は享受者であることである．［不浄がなく］清浄なシヴァ性があるときには，［カルマンが］現にあっても，それを享受しようと働かないからである．シヴァ性の固有の結果は解脱である．解脱した者には全知性と全能性が聖典に説かれるからである．そしてそのようなもの［全知性など］は，精神をもたない不浄やカルマンの結果ではありえない．精神をもたないものを質料因とするものに精神の属性はないからである．</p><p>［反論］あるいは，どうしてそれ（解脱）がシヴァ性の結果でありうるのか．結果とは，変化をもつもの［質料因］の，変化を自らの特徴とするあり方である．［答］あるいは［シヴァ性とは］シヴァのあり方である．シヴァと呼ばれる実在がシヴァ性である．そしてそれは世界において，この［魂］を上へ促すものとして，またマラを下に統制するものとして存在する．そしてその固有の結果が解脱である．それ（解脱）をなすとき，束縛から成るものを何も必要としないからである．不浄やカルマンはそれをなさない．その二つはそれを妨げるものにほかならないからである．世界もその二つから自ら［魂］を解き放つことはできない．もしそれができるなら，［魂を］結びつけることもないであろう．それゆえ世界は，より強い別のものによってその二つから解き放たれる．それによって解き放たれるもの，それがシヴァ性である．そしてこのスートラは，二つのかたちのシヴァ性［魂のシヴァ性とシヴァそのもの］をともに含めるためのものである．</p><p>以上，付随的な二つのスートラが説明された．ここでいうカルマンとはどのようなかたちのものか．「そのカルマンは多様で」云々——</p></div>
+</div>
+<div class="mula sutra root" id="b134">
+  <span class="ref">SvSS 2.17</span>
+  <div class="src deva" lang="sa">कर्म तद्द्विविधं भोग्यं धर्माधर्मात्मकं पशोः ।<br>आभोगस्थायि तद्विद्यात्फलद्वयविरोधि च ॥ १७ ॥<span class="kno">2.17</span></div>
+  <div class="src ia vi" lang="sa-Latn">karma taddvividhaṃ bhogyaṃ dharmādharmātmakaṃ paśoḥ |<br>ābhogasthāyi tadvidyātphaladvayavirodhi ca || 17 ||</div>
+  <div class="tr"><p>そのカルマンは多様で，ダルマとアダルマとから成り，縛られた魂の享受対象である．それは享受［し尽くす］まで存続し，二つの果報によって妨げられるものと知るべきである．</p></div>
+</div>
+<div class="mula" id="b135">
+  <span class="ref">Vṛtti ad 2.17</span>
+  <div class="src deva" lang="sa">सुखदुःखमोहत्वेन परिणतं कर्म भोग्यं । फलद्वयविरोधीति विरोधोऽत्र प्रतिबन्धो न विनाशः, धर्माधर्मात्मकं तावदधर्मफलेन धर्मफलेन च बलीयसाधिकेन विरुध्यत इति ।</div>
+  <div class="tr"><p>快・苦・迷いとして転変したカルマンが「享受対象」である．「二つの果報によって妨げられる」——ここで「妨げ」とは阻止であって，消滅ではない．ダルマとアダルマとから成るものは，より強力でまさったアダルマの果報とダルマの果報とによって［それぞれ］妨げられる，ということである．</p></div>
+</div>
+<div class="mula" id="b136">
+  <span class="ref">Vṛtti ad 2.17</span>
+  <div class="src deva" lang="sa">धर्माधर्मयोर्व्याख्यातम् - धत्ते लोकानिमानित्यादि ।</div>
+  <div class="tr"><p>ダルマとアダルマの説明——「これらすべての光を保つ」云々——</p></div>
+</div>
+<div class="mula sutra root" id="b137">
+  <span class="ref">SvSS 2.18</span>
+  <div class="src deva" lang="sa">धत्ते लोकानिमान्सर्वान् प्रीतिं च पुरुषे पराम् ।<br>धर्मस्तेनोच्यते तज्ज्ञैरधर्मस्तद्विपर्ययात् ॥ १८ ॥<span class="kno">2.18</span></div>
+  <div class="src ia vi" lang="sa-Latn">dhatte lokānimānsarvān prītiṃ ca puruṣe parām |<br>dharmastenocyate tajjñairadharmastadviparyayāt || 18 ||</div>
+  <div class="tr"><p>これらすべての光（loka）と，魂における最高の喜びとを保つ（dhatte）ので，それを知る者たちによってダルマと呼ばれる．その反対であるのでアダルマである．</p></div>
+</div>
+<div class="mula" id="b138">
+  <span class="ref">Vṛtti ad 2.18</span>
+  <div class="src deva" lang="sa">लोकान् दर्शनसंप[द्यु]क्तान्प्रकाशांस्तज्जातीयेषु भोग्येषु धत्ते धरणं करोतीति धर्मः । अधर्मस्तद्विपर्ययात् तद्विपर्ययसाधनान् धर्मः । नासौ लोकान्धत्ते नापि च प्रीतिं, किंत्वलोकानसात्विकान्नाजसांश्च तज्जातीयेषु भोग्येषु धत्ते, अप्रीतिं च दुःखमोहात्मिकां धत्त इति ।</div>
+  <div class="tr"><p>見の豊かさと結びついた光を，それと同種の享受対象において「保つ」，すなわち保持をなすのでダルマである．「その反対であるのでアダルマ」とは，その反対を成就させる手段であるので，ダルマではない．それは光も喜びも保たず，光でないもの，サットヴァでないもの，ラジャスに属するものを，それと同種の享受対象において保ち，苦と迷いから成る喜びでないものを保つ．</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>dharma を dhṛ「保つ」から語源解釈する．loka は通常「世界」だが，註は「光」（prakāśa）と解する．</p></div>
+</div>
+<div class="mula" id="b139">
+  <span class="ref">Vṛtti ad 2.18</span>
+  <div class="src deva" lang="sa">धर्मसाधनसंवित्तिरित्यादि ।</div>
+  <div class="tr"><p>「ダルマの手段の知は」云々——</p></div>
+</div>
+<div class="mula sutra root" id="b140">
+  <span class="ref">SvSS 2.19</span>
+  <div class="src deva" lang="sa">धर्मसाधनसंवित्तिराम्नायादेव जायते ।<br>तन्मूलत्वात्स्मृतेः चैव ताभ्यामेव परस्य च ॥ १९ ॥<span class="kno">2.19</span></div>
+  <div class="src ia vi" lang="sa-Latn">dharmasādhanasaṃvittirāmnāyādeva jāyate |<br>tanmūlatvātsmṛteḥ caiva tābhyāmeva parasya ca || 19 ||</div>
+  <div class="tr"><p>ダルマの手段の知は伝承聖典（āmnāya，ヴェーダ）からのみ生じる．スムリティもそれを根本とするので，［スムリティからも生じる］．そしてもう一方［アダルマの手段の知］も，その二つからのみ［生じる］．</p></div>
+</div>
+<div class="mula" id="b141">
+  <span class="ref">Vṛtti ad 2.19</span>
+  <div class="src deva" lang="sa">आम्नायादेवेत्यवधारणं कथम्, यतः स्मृतेरपि जायते । स्मृतेरप्याम्नायमूलत्वादा-म्नायादेवेत्यदोषः । ताभ्यामेव श्रुतिस्मृतिभ्यां परस्याधर्मस्य साध[न]संवित्तिर्जायत इति प्रतिषेधार्थं चैतत् । शैवेऽपि कर्मोक्तं तदपि कर्मसामान्यात् संसारहेतुरिति प्रसक्तम् । तन्निषेधायेदमाह - यस्य साधनसंवित्तिराम्नायात्स्मृतेश्च जायते तत्कर्म संसारहेतुरिति । स्मृत्याम्नायग्रहणं च समस्तपशुदर्शनार्थम् ।</div>
+  <div class="tr"><p>［反論］スムリティからも生じるのに，どうして「伝承聖典からのみ」という限定がなされるのか．［答］スムリティも伝承聖典を根本とするので，「伝承聖典からのみ」とあっても欠点はない．「その二つからのみ」，すなわち天啓（śruti）とスムリティとから，「もう一方」すなわちアダルマの手段の知が生じる．そしてこれは［アダルマを］禁止するためのものである．</p><p>［反論］シヴァの聖典でも行為が説かれている．それも行為であるという共通性によって輪廻の原因となってしまう．［答］それを退けるためにこう言うのである．「その手段の知が伝承聖典とスムリティとから生じる行為が，輪廻の原因である」と．そして，スムリティと伝承聖典を挙げたのは，縛られた魂のあらゆる教えを指すためである．</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>ヴェーダとスムリティに規定された行為（ダルマ・アダルマ）だけが輪廻の原因となるカルマンであり，シヴァ聖典の規定する儀礼行為は輪廻の原因ではない．シッダーンタの儀礼主義を支える重要な区別．</p></div>
+</div>
+<div class="mula" id="b142">
+  <span class="ref">Vṛtti ad 2.19</span>
+  <div class="src deva" lang="sa">किं पूर्वस्मिन्कर्मण्यशेषप्रलीने सत्युत्तरमुत्पद्यते, इतः पूर्वस्मिन्नुपभुज्यमान एवेति । उन्नत्यवनती इत्यादि ।</div>
+  <div class="tr"><p>前のカルマンが余すところなく消滅したときに後のものが生じるのか，前のものが享受されているまさにそのときに［生じるの］か．「上がることと下がることが」云々——</p></div>
+</div>
+<div class="mula sutra root" id="b143">
+  <span class="ref">SvSS 2.20</span>
+  <div class="src deva" lang="sa">उन्नत्यवनती यद्वृत्तुलाकोट्योर्व्यवस्थिते ।<br>कर्मणोर्विलयोत्पत्ती तद्वदुत्तरपूर्वयोः ॥ २० ॥<span class="kno">2.20</span></div>
+  <div class="src ia vi" lang="sa-Latn">unnatyavanatī yadvṛttulākoṭyorvyavasthite |<br>karmaṇorvilayotpattī tadvaduttarapūrvayoḥ || 20 ||</div>
+  <div class="tr"><p>天秤の両端の上がることと下がることが［同時に］あるように，後のカルマンの生起と前のカルマンの消滅も同様である．</p></div>
+</div>
+<div class="mula" id="b144">
+  <span class="ref">Vṛtti ad 2.20</span>
+  <div class="src deva" lang="sa">पूर्वस्मिन्नुपभुज्यमान एवोत्तरमुत्पद्यत इति यावत् । यतश्चैकस्मिन्कर्मण्युपभुज्यमाने ऽन्यदुत्पद्यते, अन्यस्मिंश्चान्यत्, तेनेदं कर्म संतानत्वादावलीभूतं दृष्टमिति ।</div>
+  <div class="tr"><p>前のものが享受されているまさにそのときに後のものが生じる，という意味である．一つのカルマンが享受されているときに別のものが生じ，その別のものが［享受されているときに］また別のものが［生じる］ので，それゆえこのカルマンは連続であるから列（āvalī）となっていることが見られる．</p></div>
+</div>
+<div class="mula" id="b145">
+  <span class="ref">Vṛtti ad 2.20</span>
+  <div class="src deva" lang="sa">किमियं कर्मावली पू[र्वान्तोपे]ता, उत नेति । इयं चैतन्यस्य व्यञ्जिका, अन्याशुद्धिवदावारिका । कुतो बन्धाख्यया प्रोच्यत इति च । असंस्थेत्यादि ।</div>
+  <div class="tr"><p>このカルマンの列には始まりの端があるのか，ないのか．それは精神性を顕わにするものなのか，それとも他の不浄のように覆うものなのか．またどうして束縛という名で呼ばれるのか．「基盤がなく」云々——</p></div>
+</div>
+<div class="mula sutra root" id="b146">
+  <span class="ref">SvSS 2.21</span>
+  <div class="src deva" lang="sa">असंस्था मुक्तिपर्यन्ता द्विकर्मप्रतिरोधतः ।<br>प्रोच्यते ऽसावणोर्बन्धः सुकैवल्यनिरोधिका ॥ २१ ॥<span class="kno">2.21</span></div>
+  <div class="src ia vi" lang="sa-Latn">asaṃsthā muktiparyantā dvikarmapratirodhataḥ |<br>procyate ’sāvaṇorbandhaḥ sukaivalyanirodhikā || 21 ||</div>
+  <div class="tr"><p>それ（カルマンの列）は基盤をもたず，解脱を終わりとする．二つのカルマン［ダルマとアダルマ］による妨げのゆえに，真の独存（sukaivalya）を妨げるものであり，微小な魂の束縛と呼ばれる．</p></div>
+</div>
+<div class="mula" id="b147">
+  <span class="ref">Vṛtti ad 2.21</span>
+  <div class="src deva" lang="sa">नास्याः संस्था प्रतिष्ठा पूर्वान्ता विद्यत इति । किमेवं परान्तोद्झितापि । न, मुक्तिपर्यन्ता । सुकैवल्यं शिवसमानता, तन्निरोधिका । इयं बन्ध इति प्रोच्यते । एतदस्याः खल्वशुद्ध्या सह साधर्म्यम्, यतो यावदियं नोपभुक्ता नि[र्बी]जा वा तावत्सुकैवल्यं न भवत्येवेति । मायापि चैतन्यस्य व्यञ्जिका न, अुशद्धिवदाच्छादिका । सापि सुकैवल्यनिरोधिकैव बन्ध इति प्रोच्यते । यतो यावन्मायावदसावपि साधिकारा तावत्सुकैवल्यं न भवत्येवेति, अत उच्यते चाविशेषेण बन्धत्रयस्याप्येतदेव बन्धत्वम् । परासंस्थानिरोधकमिति परा संस्था सुकैवल्यम्, तन्निरोधकमिति । किमर्थमवधार्यते - यावदियं द्विरूपाधिकारता तावत्सुकैवल्यं न भवत्येवेति । द्विकर्मप्रतिरोधतः । यतोऽवश्यं द्विरूपनिरधिकारानन्तरमेव सुकैवल्यं भवतीति । इदानीमशुद्धेरस्य चाधिकारस्य साध[र्म्यं] वैधर्म्यं चाह - अनादिः पौरुषीत्यादि ।</div>
+  <div class="tr"><p>これには「基盤」，すなわち確立，始まりの端がない．同様に後の端も欠いているのか．そうではない．「解脱を終わりとする」．「真の独存」とはシヴァと等しいことであり，それを妨げる．これが束縛と呼ばれる．これがまさに不浄との共通点である．なぜなら，これが享受され尽くすか，種子のないものとならないかぎり，真の独存はまったくないからである．マーヤーも精神性を顕わにするものではなく，不浄のように覆うものであって，それも真の独存を妨げるものにほかならず，束縛と呼ばれる．なぜなら，マーヤーと同じくこれも働きをもっているかぎり，真の独存はまったくないからである．それゆえ，区別なく三つの束縛すべてについて，まさにこれが束縛性であると言われる．「最高の確立を妨げる」とは，最高の確立すなわち真の独存を妨げる，ということである．［問］なぜ「この二つのかたちの働きがあるかぎり真の独存はまったくない」と確定されるのか．［答］「二つのカルマンによる妨げのゆえに」．なぜなら，二つのかたちのものが働きを失った後にこそ，必ず真の独存があるからである．</p><p>いまや，不浄とこの［カルマンの］働きとの共通点と相違点を述べる．「無始で，魂にあり」云々——</p></div>
+</div>
+<div class="mula sutra root" id="b148">
+  <span class="ref">SvSS 2.22</span>
+  <div class="src deva" lang="sa">अनादिः पौरुषी कारा मुक्तयन्ताविकृता निजा ।<br>मायेया कार्मिकी नैव मुक्तयन्तापि विधर्मतः ॥ २२ ॥<span class="kno">2.22</span></div>
+  <div class="src ia vi" lang="sa-Latn">anādiḥ pauruṣī kārā muktayantāvikṛtā nijā |<br>māyeyā kārmikī naiva muktayantāpi vidharmataḥ || 22 ||</div>
+  <div class="tr"><p>［マラという］牢獄は無始で，魂にあり，解脱を終わりとし，変化せず，生得的である．マーヤーに由来するものでもカルマンに由来するものでもない．解脱を終わりとする点は［カルマンと同じ］でも，性質が異なるからである．</p></div>
+</div>
+<div class="mula" id="b149">
+  <span class="ref">Vṛtti ad 2.22</span>
+  <div class="src deva" lang="sa">नास्या आदिरुत्पत्तिर्विद्यत इत्यनादिः । पौरुषी पुरुषगुणनिरोधकत्वेन वर्तत इति । कारा बन्धनमशुद्धिः । मुक्तयन्ता नात्रान्तो विनाशः किं तु कारात्वनिवृत्तिः, अनादित्वात् । मायावत्प्रसवधर्मिणी मा भूदिति । अविकृता न कार्यात्मना विक्रियते । निजा सहजा नागन्तुका । एतदुक्तं भवति - अनादिसंबन्धत्वादामुक्तेर्न वियुज्यत इति । मायेया कार्मिकी नैव - मायातत्त्वजन्या मायेया, कर्म व्यापारः तज्जन्या कार्मिकी । नन्वियं द्विरूपा मुक्तयन्ता । सत्यम्, मुक्तयन्तापि स[ती] विधर्मतो नैवंविधा । किं मुक्तयन्तत्वातिरेकेण । अन्यतः पूर्वाद्वा मुक्तित्वं बन्धत्वं च ।</div>
+  <div class="tr"><p>これには始まり，すなわち生起がないので「無始」である．魂の属性を妨げるものとしてあるので「魂にある」．「牢獄」とは束縛，すなわち不浄である．「解脱を終わりとする」——ここで終わりとは消滅ではなく，牢獄であることの停止である．無始だからである．マーヤーのように生み出す性質のものと［取られる］ことのないように［言う］．「変化せず」，すなわち結果のかたちに変化しない．「生得的」，すなわち生まれながらのもので，外来のものではない．次のことが言われている．「無始の関係をもつので，解脱に至るまで［魂から］離れない」と．「マーヤーに由来するものでもカルマンに由来するものでもない」——マーヤーの原理から生じたものが「マーヤーに由来する」もの，カルマンとは働きであり，それから生じたものが「カルマンに由来する」ものである．［反論］しかしこの二つのかたちのもの［カルマン］も解脱を終わりとする．［答］その通りである．［マラは］解脱を終わりとするものではあっても，「性質が異なるので」そのようなもの［カルマンと同じもの］ではない．［反論］解脱を終わりとすることのほかに［区別して］何になるのか．［答そうしなければ］別の［状態］において，あるいは以前に，解脱であることと束縛であることとが［同時に成り立つことになる］．</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>三つの束縛の比較．マラ＝無始・生得・変化しない・魂にとって本質的に外のものではないが魂そのものでもない．マーヤー＝無始だが所産を生む．カルマン＝基盤（始まり）がない連続だが，個々の行為は生起する．三つとも「解脱を終わりとする」．</p></div>
+</div>
+<div class="mula" id="b150">
+  <span class="ref">Vṛtti ad 2.22</span>
+  <div class="src deva" lang="sa">प्रकरणोपसंहारायाह मायेयमित्यादि ।</div>
+  <div class="tr"><p>この主題を締めくくるために，「マーヤーに属するもの」云々と言う——</p></div>
+</div>
+<div class="mula sutra root" id="b151">
+  <span class="ref">SvSS 2.23</span>
+  <div class="src deva" lang="sa">मायेयमाणवं कार्ममेतावदणुबन्धनम् ।<br>एतच्चोक्तं मया सर्वं संक्षेपात् कनकाण्डज ॥ २३ ॥<span class="kno">2.23</span></div>
+  <div class="src ia vi" lang="sa-Latn">māyeyamāṇavaṃ kārmametāvadaṇubandhanam |<br>etaccoktaṃ mayā sarvaṃ saṃkṣepāt kanakāṇḍaja || 23 ||</div>
+  <div class="tr"><p>マーヤーに属するもの，マラ（āṇava）に属するもの，カルマンに属するもの——微小な魂の束縛はこれだけである．そしてこのすべてを，私は簡潔に述べた，おお黄金の卵から生まれた者（ブラフマー）よ．</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>マラ（āṇavamala），マーヤー（māyīyamala），カルマン（kārmamala）の三つ．後代のシッダーンタで定式化される「三つのマラ」の早い例．</p></div>
+</div>
+<h3 class="sub-h" id="h2-5"><span class="snum">2.5</span>ディークシャーだけが解き放つ <span class="sk"><i>dīkṣaiva mocayati</i></span></h3>
+<div class="mula" id="b152">
+  <span class="ref">Vṛtti ad 2.23</span>
+  <div class="src deva" lang="sa">इदानीं त्रिविधबन्धनमनूद्य तस्य च यद्बन्धत्वं तद्विमुक्तये शिवादुपायः प्रवृत्तस्तमाह तस्मात् प्रविततादित्यादि ।</div>
+  <div class="tr"><p>いまや，三種の束縛と，その束縛性とを再説したうえで，それから解き放つためにシヴァから流れ出た手段を述べる．「それゆえ，広がった［束縛］から」云々——</p></div>
+</div>
+<div class="mula sutra root" id="b153">
+  <span class="ref">SvSS 2.24</span>
+  <div class="src deva" lang="sa">तस्मात्प्रवितताद् बन्धात्परासंस्थानिरोधकात् ।<br>दीक्षैव मोचयत्यूर्ध्वं शैवं धाम नयत्यपि ॥ २४ ॥<span class="kno">2.24</span></div>
+  <div class="src ia vi" lang="sa-Latn">tasmātpravitatād bandhātparāsaṃsthānirodhakāt |<br>dīkṣaiva mocayatyūrdhvaṃ śaivaṃ dhāma nayatyapi || 24 ||</div>
+  <div class="tr"><p>それゆえ，最高の確立を妨げる，広がったこの束縛から，ディークシャーだけが解き放ち，上方のシヴァの光輝へと導きもする．</p></div>
+</div>
+<div class="mula" id="b154">
+  <span class="ref">Vṛtti ad 2.24</span>
+  <div class="src deva" lang="sa">दीक्षै वेत्यवधारणमवबोधादिनिवृत्त्यर्थम् । एतावता ये पशुमतप्रोक्ता ते पाशव्यङ्ग्यत्वात् पाशरूपत्वाच्च नास्यार्थस्य साधका इत्युक्तम् । येऽप्यत्रोक्तास्ते दीक्षाङ्गत्वप्रसिद्ध्या प्रतिपाद्यन्त इत्यवधारितदीक्षैवेति । शैवं धाम शिवधाम तत्तुल्यं धाम तेज इति शिवत्वं तत् । नयति प्रापयति तदस्य व्यनक्तीति ।</div>
+  <div class="tr"><p>「ディークシャーだけが」という限定は，知などを除くためである．これだけによって，縛られた魂の教えで説かれた［解脱の手段］は，束縛によって顕わにされ，束縛から成るので，この目的を成就させるものではない，と言われたのである．ここ（シヴァの教え）で説かれている［知など］は，ディークシャーの補助要素としてよく知られているので説かれる．それゆえ，限定されたディークシャーだけが［解脱の手段である］．「シヴァの光輝」とは，シヴァの光輝，それと等しい光輝すなわち輝きであり，それがシヴァ性である．［ディークシャーは］それへと「導く」，すなわち到達させる，その［魂の］それを顕わにする，ということである．</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>「ディークシャーだけが解き放つ」（dīkṣaiva mocayati）は，知識（jñāna）だけで解脱するとするカシミールの非二元論や他派に対して，儀礼による解脱を説くシャイヴァ・シッダーンタの標語的命題．</p></div>
+</div>
+<div class="mula" id="b155">
+  <span class="ref">Vṛtti ad 2.24</span>
+  <div class="src deva" lang="sa">शिवधामेत्यादि</div>
+  <div class="tr"><p>「シヴァの光輝を」云々——</p></div>
+</div>
+<div class="mula sutra root" id="b156">
+  <span class="ref">SvSS 2.25</span>
+  <div class="src deva" lang="sa">शिवधामार्पितस्यास्य भोगभोक्तुर्न जातुचित् ।<br>भोक्तृत्वमधिकारित्वं पतिकृत्यानुकारिता ॥ २५ ॥<span class="kno">2.25</span></div>
+  <div class="src ia vi" lang="sa-Latn">śivadhāmārpitasyāsya bhogabhokturna jātucit |<br>bhoktṛtvamadhikāritvaṃ patikṛtyānukāritā || 25 ||</div>
+  <div class="tr"><p>シヴァの光輝を与えられたこの享受者には，もはや決して，享受者であること，役割（adhikāra）をもつこと，主の働きに従って行為すること，はない．</p></div>
+</div>
+<div class="mula" id="b157">
+  <span class="ref">Vṛtti ad 2.25</span>
+  <div class="src deva" lang="sa">शिवधाम शिवत्वं तदर्पितमभिव्यञ्जितमस्येति अस्य भोगभोक्तुः पुरुषस्य शिवधामार्पितस्य सतो न जातुचिद् भोक्तुत्वादयो भवन्तीति । भोक्तुत्वं भोगक्रियाकर्तृत्वं यत्सकलस्य दृष्टं तत् । अधिकारित्वं च यत्प्रलयकेवलस्य च विज्ञानकेवलस्य च दृष्टम् । पतिकृत्यानुकारिता या सकलात्प्रभृत्यनन्तेशं यावद् दृष्टवतीकृत्यादौ पश्चात्कारित्वं कारिता । पत्येच्छामात्रेण प्रवृत्ते सतीदं कर्म कुर्वन्तीत्यनन्तरं ये प्रवर्तन्ते पतिकृत्यानुकारिणां तेषां भावः पतिकृत्यानुकारिता । स्वेच्छारहितव्यवहारित्वमिति यावत् ।</div>
+  <div class="tr"><p>「シヴァの光輝」すなわちシヴァ性が「与えられた」，すなわち顕わにされたこの享受者である魂には，もはや決して「享受者であること」などはない．「享受者であること」とは，サカラに見られる，享受の作用の行為主体であることである．「役割をもつこと」とは，プララヤ・ケーヴァラとヴィジュニャーナ・ケーヴァラに見られるものである．「主の働きに従って行為すること」とは，サカラからアナンテーシャに至るまで［の魂］を，まず知らせたのちに行為させること［という主の働き］である．あるいは，「主がただ意志によって［それを］働かせたときに，私たちはこの行為をなすのだ」と［知って］，その後に働く者たち，すなわち主の働きに従って行為する者たちのあり方が「主の働きに従って行為すること」である．自らの意志をもたずに振る舞うこと，という意味である．</p></div>
+</div>
+<div class="mula" id="b158">
+  <span class="ref">Vṛtti ad 2.25</span>
+  <div class="src deva" lang="sa">अत्र कारणमाह - भवोद्भवेत्यादि ।</div>
+  <div class="tr"><p>その理由を述べる．「生成と上昇の位を超えて」云々——</p></div>
+</div>
+<div class="mula sutra root" id="b159">
+  <span class="ref">SvSS 2.26</span>
+  <div class="src deva" lang="sa">भवोद्भवपदातीतो निष्कम्पार्चिरिव स्थितः ।<br>मुक्तो व्यक्तशिवत्वोऽसौ कृतकृत्यो यतस्ततः ॥ २६ ॥<span class="kno">2.26</span></div>
+  <div class="src ia vi" lang="sa-Latn">bhavodbhavapadātīto niṣkampārciriva sthitaḥ |<br>mukto vyaktaśivatvo’sau kṛtakṛtyo yatastataḥ || 26 ||</div>
+  <div class="tr"><p>生成（bhava）と上昇（udbhava）の位を超えて，揺らぐことのない炎のようにとどまる．なぜなら彼は解き放たれ，シヴァ性を顕わにし，なすべきことをなし終えたからである．</p></div>
+</div>
+<div class="mula" id="b160">
+  <span class="ref">Vṛtti ad 2.26</span>
+  <div class="src deva" lang="sa">भवपदं सर्वमेव कलायुक्तमणुत्वं प्रलयाकल[त्वं] मायातो भवनार्हत्वाद्भवपदम्, विज्ञानकेवलत्वमधो भवति शुद्धविद्यात इति भवपदम् । तस्माद्ध्वं यद्भवति तत्सर्वमेव मनुनाथाद्यनन्तान्तमुद्भवपदम् । तदतीतोऽयम् । तत्र च पदद्वये प्रोक्तव्यवहारित्वमस्ति [यत्] तदतीतत्वात् । अयं दीक्षितो देदीप्यमानो निष्कम्पार्चिरिव स्थितः । कुतो भवपदातीतः । यतो मुक्तः सर्वबन्धनैः । कुतश्चोद्भवपदातीतः । यतो व्यक्ता-शेषशिवत्वोऽसौ । अत एव च कृतकृत्यो निष्पादितप्रयोजनः । नैतत्संबन्धि किंचित् पुनः पत्युः कर्तव्यमस्ति । यतश्च कृतकृत्यस्ततो न जातुचित्तस्य भोक्तुत्वादयो न भवन्तीति ॥</div>
+  <div class="tr"><p>「生成の位」とは，カラーと結びついたすべてのもの，すなわち微小な魂であること［サカラ］とプララヤーカラであることである．マーヤーから生じるにふさわしいので生成の位である．ヴィジュニャーナ・ケーヴァラであることも，清浄なヴィディヤーより下にあるので生成の位である．それより上にあるもの，マントラの主からアナンタに至るまでのすべてが「上昇の位」である．これ（ディークシャーを受けた魂）はそれを超えている．そしてその二つの位に述べられた振る舞いをもつことがあるが，それを超えているからである．このディークシャーを受けた者は，光り輝いて，揺らぐことのない炎のようにとどまる．どうして生成の位を超えているのか．すべての束縛から解き放たれたからである．どうして上昇の位を超えているのか．余すところなくシヴァ性が顕わになったからである．それゆえにこそ，「なすべきことをなし終えた」，すなわち目的を成し遂げた．これに関して，主にとってなすべきことはもはや何もない．なすべきことをなし終えたので，それゆえもはや決して彼には享受者であることなどはない．</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>解脱者は，マーヤーの世界（生成の位）を超えるだけでなく，清浄な道のマントラやアナンタなど「役割」をもつ高位の存在（上昇の位）さえ超える．彼らはまだ主の働きに従って行為するからである．「揺らぐことのない炎」は完全に顕現したシヴァ性の比喩．</p></div>
+</div>
+<div class="mula quote" id="b161">
+  <span class="ref">奥書</span>
+  <div class="src deva" lang="sa">इति स्वायम्भुवसूत्रसंग्रहे पाशविचारपटलो द्वितीयः ॥</div>
+  <div class="tr"><p>以上，『スヴァーヤンブヴァ・スートラサングラハ』における「束縛の考察」の第2章．</p></div>
+</div>
+<div class="mula quote" id="b162">
+  <span class="ref">奥書</span>
+  <div class="src deva" lang="sa">इति स्वायम्भुवसूत्रसंग्रहे द्वितीयस्याध्यायस्य सद्योज्योतिष्कृता टीका समाप्ता ॥</div>
+  <div class="tr"><p>以上，『スヴァーヤンブヴァ・スートラサングラハ』第2章へのサディヨージョーティス作の註，終わる．</p></div>
+</div>
+</section>
+<section id="s3" class="wrap">
+<div class="chapter-band" id="s3-top"><div class="eyebrow">第3章</div><h2 class="ch-title">恩寵の力</h2><p class="deva-title" lang="sa">तृतीयः पटलः अनुग्रहशक्तिः</p><p class="muted ia" lang="sa-Latn">anugrahaśaktiḥ　<span class="pg">vv.1–16</span></p></div>
+<h3 class="sub-h" id="h3-1"><span class="snum">3.1</span>シヴァの力——一つにして多 <span class="sk"><i>śivaśaktiḥ</i></span></h3>
+<div class="mula" id="b163">
+  <span class="ref">Vṛtti</span>
+  <div class="src deva" lang="sa">प्राग् ज्ञानं प्रवर्तत इत्यनेन शक्तिः संसूचिता, यतो वक्ष्यति या शक्तिर्देवदेवस्य ज्ञानं सैवेति । पुरापि च शिवेच्छया पुरानन्तेत्येवमादिना शक्तिरुक्ता । अतो मलीकरणादि शिवसायुज्यान्तं पुरुषार्थकारित्वप्रधानत्वात् प्रधानं शक्तिः । ततश्चासौ सर्वात्मना परिज्ञाता, तया च ज्ञातया शक्तिमान् ज्ञात एवेति । तस्य तादृग्विधा शक्तिः का [क]स्यासौ, किंविशिष्टा शक्तिश्चेति । अथ देवादिदेवस्येत्यादि ।</div>
+  <div class="tr"><p>すでに「知識が流れ出る」（1.2）によって力は示されていた．［本書は］「神々の神の力，それがすなわち知識である」と述べるであろうから．またそれ以前にも，「シヴァの意志によって，前に，無限の」（1.16）云々によって力が述べられた．それゆえ，［魂を］マラで覆うことからシヴァとの合一に至るまで，人間の目的を果たさせることが主であるので，力は主要なものである．そしてそれゆえ，それがそのすべての本性において知られれば，それが知られることによって力をもつ者［シヴァ］も知られることになる．［問］そのような力とは何か，誰のものか，どのように特徴づけられるのか．［答］「それから神々の最初の神の」云々——</p></div>
+</div>
+<div class="mula sutra root" id="b164">
+  <span class="ref">SvSS 3.1</span>
+  <div class="src deva" lang="sa">अथ देवादिदेवस्य शिवस्यामिततेजसः ।<br>सर्वानुग्राहिका शक्तिरमोघा बलशालिनी ॥ १ ॥<span class="kno">3.1</span></div>
+  <div class="src ia vi" lang="sa-Latn">atha devādidevasya śivasyāmitatejasaḥ |<br>sarvānugrāhikā śaktiramoghā balaśālinī || 1 ||</div>
+  <div class="tr"><p>それから，神々の最初の神であり，計り知れない光輝をもつシヴァには，すべてに恩寵を与え，空しくなく，力強い力（śakti）がある．</p></div>
+</div>
+<div class="mula" id="b165">
+  <span class="ref">Vṛtti ad 3.1</span>
+  <div class="src deva" lang="sa">अथेत्यादिसूत्रोपन्यस्तात्मादिशिवत्वसन्तानार्थान् व्याख्यायानन्तरं तत्रैव ज्ञानशब्देन संसूचिता शक्तिर्व्याक्रियत इति । सर्वानुग्राहिका सर्वेषां चेतनानामचेतनानामनुग्राहिका उपोद्घलिका । तथानुगृहीतानि यानि तानि स्वकार्यनिष्पत्तौ समर्थितानि भवन्ति । ननु तिरोभाविकापि शक्तिः परिदृश्यते । सत्यम्, तिरोभावस्यानुग्रहं कुर्व [ती] पुंसस्तिरोभावेत्युच्यते । न पुनः कस्यचित् तिरोभावाय शक्तिः प्रवर्तत इति ।</div>
+  <div class="tr"><p>「それから」で始まるスートラ（1.2）で提示された魂からシヴァ性に至る連続した主題を説明した後に，同じところで「知識」という語によって示された力が説明される．「すべてに恩寵を与える」とは，すべての精神をもつもの・もたないものに恩寵を与える，すなわち力づけるものである．そのように恩寵を受けたものは，自らの結果を成就する能力を与えられる．［反論］しかし覆蔵させる力も見られる．［答］その通りである．覆蔵［という働き］に恩寵を与える［力］が，魂について「覆蔵させるもの」と言われるのである．しかし，力が誰かを覆蔵させるために働くことはない．</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>シヴァの力は本質的に「恩寵の力」（anugrahaśakti）である．覆蔵（tirobhāva）でさえ，マラが役割を果たし終えるのを助けるという意味で恩寵の一部である，という立場．</p></div>
+</div>
+<div class="mula" id="b166">
+  <span class="ref">Vṛtti ad 3.1</span>
+  <div class="src deva" lang="sa">किं चैकानेकविभागेनेत्यादि ।</div>
+  <div class="tr"><p>さらに「一と多の区分によって」云々——</p></div>
+</div>
+<div class="mula sutra root" id="b167">
+  <span class="ref">SvSS 3.2</span>
+  <div class="src deva" lang="sa">एकानेकविभागेन संस्थितासौ शिवेच्छया ।<br>विद्याविद्येश्वरेशानी भाति सादिभवे पदे ॥ २ ॥<span class="kno">3.2</span></div>
+  <div class="src ia vi" lang="sa-Latn">ekānekavibhāgena saṃsthitāsau śivecchayā |<br>vidyāvidyeśvareśānī bhāti sādibhave pade || 2 ||</div>
+  <div class="tr"><p>それは，シヴァの意志によって，一と多の区分のもとに確立している．ヴィディヤーとアヴィディヤーの主たちを支配し，生成［の位］の先にある位において輝く．</p></div>
+</div>
+<div class="mula" id="b168">
+  <span class="ref">Vṛtti ad 3.2</span>
+  <div class="src deva" lang="sa">यथा ह्येका सवितुर्दीधितिः प्रकाशविकासित्वधर्मिकाब्जमुकुलसंबन्धात् तत्प्रकाशयन्ती प्रकाशिकेत्युच्यते, यदा तत्संबन्धात्तदेव परिपाकगतं विकासयति तदा विकासिकेत्युच्यते, एवमेकैव शिवशक्तिर्ज्ञानक्रियाधर्मिकार्थेषु संबन्धात्तान् प्रज्ञापयन्ती ज्ञानमित्युच्यते, यदा तत्संबन्धात्तेषां धात्वर्थविलक्षणोत्क्षेपणादिलक्षणवत्क्रिया भवति तदा क्रियेत्युच्यते । एकापि सत्यनेकविभागेन संस्थितासौ यावच्चेतनाचेतनं वस्तुजातं तावता भेदेन संस्थिता, यावच्च सर्गस्थितिसंहारतिरोभावानुग्रहाख्यं सन्तानभेदं कृत्यजातं तावता भेदेन संस्थिता, यच्च पुमर्थसाधनं शिवस्य कायादि तावता भेदेन संस्थिता । शिवेच्छयेति पूर्व[मे]वास्येच्छाख्यायाः शक्तेर्व्यापारो भवति, अनन्तरं च शक्तिरनेकविधा विभागेन संतिष्ठत इति, अतो व्यापाराणां क्रमवत्त्वाच्छिवेच्छया प्रयुक्ता शक्तिरनेकविभागेन संस्थितेत्युच्यते ।</div>
+  <div class="tr"><p>太陽の一つの光線が，照らし開かせる性質をもつ蓮の蕾と結びついて，それを照らすときには「照らすもの」と呼ばれ，その結びつきによって熟した同じそれを開かせるときには「開かせるもの」と呼ばれるように，ちょうどそのように，一つのシヴァの力が，知と作用という性質をもつ対象と結びついてそれを知らせるときには「知」と呼ばれ，その結びつきによって，それらに，動詞語根の意味とは異なる，上へ投げることなどを特徴とするような作用が生じるときには「作用」と呼ばれる．</p><p>［それは］一つでありながら「多の区分のもとに確立している」．精神をもつもの・もたないものの事物の種類がある限りの区別によって確立し，創造・維持・帰滅・覆蔵・恩寵と呼ばれる，順序によって区別される働きの種類がある限りの区別によって確立し，シヴァの身体など，人間の目的を成就させる手段がある限りの区別によって確立している．「シヴァの意志によって」——まず，意志と呼ばれるこの［シヴァの］力の働きがあり，その後に力が多様に区分されて確立する．それゆえ，働きには順序があるので，「シヴァの意志によって促された力が多の区分のもとに確立している」と言われるのである．</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>シヴァの五つの働き（pañcakṛtya）——創造・維持・帰滅・覆蔵・恩寵——がここで列挙される．</p></div>
+</div>
+<div class="mula" id="b169">
+  <span class="ref">Vṛtti ad 3.2</span>
+  <div class="src deva" lang="sa">नन्विच्छातोऽन्या शक्तिः, अनन्तेत्यादि सूत्रविरोधः । सा च परिणामिनी । परिणामित्वे ऽचेतनत्वादिदोषदुष्टा, न चेद् अनेकधापरिणामित्वाच्च । उपचारतोऽनेकविभागेन संस्थिता न मुख्यतः । किमत्रोपचारबीजमिति विद्याविद्येश्वरेशान्यादि । विद्याः सप्तकोटिसंख्याता मन्त्राः, अविद्याः सर्व एव पाशाः, केचिच्च पशव ईश्वरास्तासामेव विद्याविद्यानाम् । ते च द्विरूपाः, शुद्धा अशुद्धाश्च । शुद्धा विद्येश्वराः, अशुद्धा अविद्येश्वराः पशव एव भुवनपतयः । तेषामीशानी तानधिष्ठाय चेष्टयति प्रवर्तयतीत्यधिष्ठा[न]भेदात् शक्तेर्भेदः । तांश्चाधिष्ठाय सर्गादीनि कृत्यानि करोतीति कृत्यभेदात् पुनर्भेदः । अधिष्ठातृत्वादेव ज्ञानपूर्वकत्वदर्शनाद्यावन्तश्चामी क्रियाशक्तेर्भेदास्तावन्तो ज्ञानशक्तेरपि द्रष्टव्याः । यावन्तश्च शक्तेर्भेदाः तावन्तस्तदवियुक्तत्वात् शिवस्यापि वेदितव्याः । कायेन्द्रियादिमतोऽधिष्ठातृत्वदर्शनात् शिवस्य कायेन्द्रियादिभेदेन पुनः शक्तिर्भिद्यते । अत एव सकलः शिवः शक्तिकलायुक्तत्वात् । परमार्थतस्तु निष्कलः पाशकलासंसर्गशून्यत्वात् ।</div>
+  <div class="tr"><p>［反論］それでは，力は意志とは別のものとなり，「無限の」云々のスートラ（1.16）と矛盾する．そしてそれは転変するものとなる．転変するものであれば，精神をもたないことなどの欠点に汚される．そうでなければ多様に転変することもないからである．［答］［力は］転用によって多の区分のもとに確立しているのであって，本来の意味においてではない．［問］ここで転用の根拠は何か．［答］「ヴィディヤーとアヴィディヤーの主たちを支配する」云々である．ヴィディヤーとは七千万を数えるマントラたちであり，アヴィディヤーとはすべての束縛である．ある魂たちが，それらヴィディヤーとアヴィディヤーとの主である．彼らには二種ある．清浄な者と不浄な者とである．清浄な者がヴィディエーシュヴァラ，不浄な者がアヴィディエーシュヴァラ，すなわち縛られた魂である世界の主（bhuvanapati）たちである．その［力は］彼らを「支配する」，すなわち彼らを拠り所として動かし，働かせる．このように拠り所の違いによって力の区別がある．そして彼らを拠り所として創造などの働きをなすので，働きの違いによってさらに区別がある．拠り所となるものであることから，［作用には］知が先行することが見られるので，作用の力の区別がある限り，知の力の区別もあると見るべきである．そして力の区別がある限り，シヴァにもそれがあると知るべきである．それ（力）から離れていないからである．身体や感官などをもつ者が拠り所となることが見られるので，シヴァの身体や感官などの区別によって，力はさらに区別される．それゆえにこそ，シヴァは力という部分（kalā）と結びついているので「部分をもつ」（sakala）のである．しかし究極的には「部分をもたない」（niṣkala）．束縛という部分との結びつきを欠いているからである．</p></div>
+</div>
+<div class="mula" id="b170">
+  <span class="ref">Vṛtti ad 3.2</span>
+  <div class="src deva" lang="sa">भवोद्भवपदार्थतो भेदितत्वात् तदन्तःपातिनी शक्तिर्मा भूदिति । भाति सादिभवे पदे । भवोद्भवपदयोरादौ भवतीति । शिवः शक्तिः शिवसायुज्यगाश्चेत्येतदादिभवपदम् । “भाति सातिभवे पदे” इत्यपरः पाठः । भवोद्भवपदे अतीत्य भवतीति । तदेव शिवाद्यतिभवमुच्यते । “भाति सैवोद्भवे पदे” इत्येकेषां पाठः । तथापि भवपदाद्ध्वं भवतीति प्रभवतीत्यनेन साधर्म्येणातिभवपदमेव विवक्षितम् । सर्वानुग्रा[हि]का सर्वेषां चेतनाचेतनानामनुग्राहिकेति किलानुग्रहशक्तिरेव विवक्षिता । सा मन्त्रमन्त्रेश्वरेशानीत्वेनोद्भवपदे संस्थितत्वादेकापि सत्यनेकविभागेन भातीति केषांचिद्व्याख्यानम् । अनेन तु लभ्यमानोऽनेकार्थः परित्यक्त इत्यपरं व्याख्यानम् । एतदेवं शक्तेः सर्वाधिष्ठातृत्वमुक्तम् । इदानीं वक्तव्यम् । किं सर्वेषु साक्षात् शिवशक्तिः संबध्यते, उत केषुचित् साक्षात् केषुचिद् द्वारतयेति । येषु च संबध्यते तेषां कमुपकारं करोतीति । तयोद्बलितसामर्थ्या इत्यादिसूत्रत्रितयम् ।</div>
+  <div class="tr"><p>［力は］生成と上昇の位という対象によって区別されるので，その中に含まれるものと［取られる］ことのないように，「生成の先にある位において輝く」．生成と上昇の位の先に（ādau）あるということである．シヴァ・力・シヴァとの合一に達した者たち，これが「先の生成の位」（ādibhava）である．「生成を超えた位において輝く」（sātibhave）という別の読みもある．生成と上昇の位を超えてある，ということで，同じシヴァなどが「超生成」と言われる．「それはまさに上昇の位において輝く」（saivodbhave）というのが一部の人々の読みである．その場合も，生成の位より上にある（udbhavati），すなわち勝っている，という共通性によって，超生成の位こそが意図されている．</p><p>ある人々は次のように説明する．「すべてに恩寵を与える」，すなわちすべての精神をもつもの・もたないものに恩寵を与えるので，恩寵の力だけが意図されている．それはマントラとマントレーシュヴァラの支配者として上昇の位に確立しているので，一つでありながら多の区分によって輝く，と．しかしこれでは，得られるはずの多くの意味が捨てられてしまうので，［前の］別の説明［が優る］．</p><p>このように，力がすべてのものの拠り所であることが述べられた．いまや［次のことを］述べなければならない．シヴァの力はすべてのものに直接結びつくのか，それともあるものには直接，あるものには媒介を通じてか．そして結びつくものにどのような助けを与えるのか．「それによって能力を強められた」云々の三つのスートラ——</p></div>
+</div>
+<h3 class="sub-h" id="h3-2"><span class="snum">3.2</span>力の降り方——アナンタから世界の主まで <span class="sk"><i>śaktinipātakramaḥ</i></span></h3>
+<div class="mula sutra root" id="b171">
+  <span class="ref">SvSS 3.3–5</span>
+  <div class="src deva" lang="sa">तयोद्बलितसामर्थ्याः सर्वस्य प्रभविष्णवः ।<br>अनन्तेशादिविद्येशा बभूवुः कारणेच्छया ॥ ३ ॥<br>तेभ्योऽमितबलाश्चान्ये तेभ्यश्चान्ये नियोगिनः ।<br>भवन्ति विमलात्मानः सितासितफलप्रदाः ॥ ४ ॥<br>तेभ्योऽपि साञ्जनाश्चान्ये पतीच्छानुविधायिनः ।<br>येभ्यो निखिलमुत्पन्नं जगत्स्थावरजङ्गमम् ॥ ५ ॥<span class="kno">3.3–5</span></div>
+  <div class="src ia vi" lang="sa-Latn">tayodbalitasāmarthyāḥ sarvasya prabhaviṣṇavaḥ |<br>ananteśādividyeśā babhūvuḥ kāraṇecchayā || 3 ||<br>tebhyo’mitabalāścānye tebhyaścānye niyoginaḥ |<br>bhavanti vimalātmānaḥ sitāsitaphalapradāḥ || 4 ||<br>tebhyo’pi sāñjanāścānye patīcchānuvidhāyinaḥ |<br>yebhyo nikhilamutpannaṃ jagatsthāvarajaṅgamam || 5 ||</div>
+  <div class="tr"><p>それ，すなわち［シヴァの］原因としての意志によって能力を強められて，すべてを支配しうる者たち，アナンテーシャなどのヴィディエーシャたちが生じた．</p><p>それらから，計り知れない力をもつ他の者たち，それらから，命に従う（niyogin）他の者たちが生じる．彼らは垢のない魂で，白と黒の果報を与える．</p><p>それらからさらに，垢を伴う他の者たちが，主の意志に従う者として［生じる］．その者たちから，動くもの動かないものから成る世界の全体が生じた．</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>力の降りる位階．①アナンテーシャなどマーヤーを超えたヴィディエーシュヴァラ → ②マーヤーの領域にいるヴィディエーシャたち → ③七千万のマントラ（命に従う者）→ ④垢を伴う世界の主たち → 全世界．シヴァの力はアナンタなどに直接，それ以外には媒介を通じて働く．図解の「力の降り方」を参照．</p></div>
+</div>
+<div class="mula" id="b172">
+  <span class="ref">Vṛtti ad 3.3–5</span>
+  <div class="src deva" lang="sa">अनन्तादिषु साक्षात्संबध्यते । इतरेषु द्वारतयेति । तया कारणेच्छयोद्बलितसामर्थ्याः समर्थितसामर्थ्या अनन्तेशादयो मायातीता विद्येशाः सर्वस्य सितासितस्यार्थराशेः प्रभविष्णवः प्रभवनशीला बभूवुरित्ययमुपकारः । तेभ्योऽनन्तादिभ्यः तद्वारेण तया कारणेच्छयोद्बलितसामर्थ्याः सन्त अमितबलाश्चान्ये मायामण्डलस्था विद्येशाः सितासितफलप्रदा भवन्ति । तेभ्याश्चानन्तेशादिभ्यो मायादिमण्डलस्थेभ्यस्तद्वारेण तया कारणेच्छयोद्बलितसामर्थ्याः सन्तोऽन्ये नियोगिनो विद्येशनियोगभाजः सप्तकोटिसंख्याता मन्त्रा विमलात्म[]नो निरञ्जनाः सितासितफलप्रदा भवन्ति । सितं शुद्धमुद्भवपदे यत्फलम् । असितमशुद्धं भवपदे यत्फलम्, तत्प्रदा भवन्तीति । विमलात्मकत्वं पूर्वेष्वपि द्रष्टव्यम् । तेभ्योऽपि त्रिभ्यो वर्गेभ्यः तद्वारेण साञ्जनाश्चान्ये भुवनपतयः पतीच्छानुविधायिनो भवन्ति । पतीच्छानुविधायिभ्यः सद्भयो येभ्यो निखिलमुत्पन्नं जगत्स्थावरजङ्गमम् । तद्वारेण जगति शक्तिर्निपततीति यावत् । इदानीं शक्तेः कार्यमुच्यते - प्रभुशक्तेरेत्यादि ।</div>
+  <div class="tr"><p>アナンタなどには直接結びつき，その他のものには媒介を通じて［結びつく］．その原因としての意志によって「能力を強められた」，すなわち能力を支えられたアナンテーシャなど，マーヤーを超えたヴィディエーシャたちが，「すべて」すなわち白と黒の対象の集まりを「支配しうる者」，すなわち支配することを常とする者となった．これが助けである．</p><p>「それらから」，すなわちアナンタなどから，それらを通じて，その原因としての意志によって能力を強められて，「計り知れない力をもつ他の者たち」，すなわちマーヤーの領域にいるヴィディエーシャたちが，白と黒の果報を与える者となる．「それらから」，すなわちマーヤーなどの領域にいるアナンテーシャなどから，それらを通じて，その原因としての意志によって能力を強められて，「命に従う他の者たち」，すなわちヴィディエーシャの命にあずかる，七千万を数えるマントラたちが，「垢のない魂」すなわち汚れのない者として，「白と黒の果報を与える者」となる．「白」とは上昇の位にある清浄な果報，「黒」とは生成の位にある不浄な果報であり，それを与える者となる，ということである．垢がないことは前の者たちについても見るべきである．</p><p>「それらからさらに」，すなわちこれら三つの部類から，それらを通じて，「垢を伴う他の者たち」，すなわち世界の主たちが，「主の意志に従う者」となる．主の意志に従う者である「その者たちから，動くもの動かないものから成る世界の全体が生じた」．それらを通じて力が世界に降りる，ということである．</p><p>いまや力の結果が述べられる．「主の力から」云々——</p></div>
+</div>
+<div class="mula sutra root" id="b173">
+  <span class="ref">SvSS 3.6</span>
+  <div class="src deva" lang="sa">प्रभुशक्तेः समुत्पन्ना मन्त्राश्चामोघशक्तयः ।<br>शिवेच्छयैव चेष्टन्ते शिवान्ते विततेऽध्वनि ॥ ६ ॥<span class="kno">3.6</span></div>
+  <div class="src ia vi" lang="sa-Latn">prabhuśakteḥ samutpannā mantrāścāmoghaśaktayaḥ |<br>śivecchayaiva ceṣṭante śivānte vitate’dhvani || 6 ||</div>
+  <div class="tr"><p>主の力から，空しくない力をもつマントラたちが生じ，シヴァの意志によってのみ，シヴァを終わりとする広がった道において働く．</p></div>
+</div>
+<div class="mula" id="b174">
+  <span class="ref">Vṛtti ad 3.6</span>
+  <div class="src deva" lang="sa">प्रभोः पत्युः प्र[भ्वी] च सर्वाधिष्ठात्री शक्तिस्तस्याः समुत्पन्ना मन्त्राः । पूर्वमणूनां सर्वज्ञत्वसर्वकर्तृत्वलक्षणं मन्त्रत्वं शिवसंज्ञितं मलेन प्रच्छादितम् । तत् प्रभुशक्तया मलं विदार्य तेषामाविर्भावितमिति । अतः प्रभुशक्तेः समुत्पन्ना मन्त्रा इत्युच्यते । चकारोऽत्र समुच्चयार्थे । परमन्त्रा मन्त्रेश्वरा वा मन्त्राश्चेति यावन्तो मननत्राणरूपा मन्त्रा मन्त्रनायकास्तावन्तः प्रभुशक्तेरेवेति । असावप्यवधारणार्थोऽयं मन्त्रशब्दः । अनन्तेशादिविद्येशेभ्यः प्रभृति यावन्नियोगिनो मन्त्रास्तावत् प्रभुशक्तित एवेति साञ्जनव्युदासः । ननु तेऽपि प्रभुशक्तित उत्पन्नाः । सत्यम्, न पुनः प्रभुशक्तित एव, यतस्ते पाशेभ्यः प्रभुशक्तितश्चोत्पन्नाः, मन्त्रमन्त्रेश्वरास्तूक्तेन न्यायेन प्रभुशक्तित एवेति । तेन चोत्पन्नाः सन्तस्तया प्रभुशक्तयाख्यया शिवेच्छयैवाधिष्ठिताः चेष्टन्ते । नन्विदमुक्तमेव “तयोद्बलितसामर्थ्याः” इत्यादिना । तत्र शिवेच्छया प्रेर्यत्वमुक्तम्, पुनर्व्यापारकालेऽपि युक्तमिति । इह त्वत्यन्तसंयोगेन परं शिवेच्छयोत्पद्यन्ते, तया च प्रयुज्यन्ते, व्यापारकालेऽपि तदधिष्ठिताः चेष्टन्त इति ।</div>
+  <div class="tr"><p>主（prabhu），すなわち支配者の，そして支配する（prabhvī），すなわちすべての拠り所である力，それから生じたのがマントラである．はじめ，ある微小な魂たちの，全知性と全能性を特徴とする，シヴァと呼ばれるマントラ性はマラに覆われていた．それが，主の力がマラを破ることによって，彼らに顕わにされた．それゆえ「主の力からマントラたちが生じた」と言われる．ここで「そして」（ca）は並列の意味である．最高のマントラすなわちマントレーシュヴァラたちと，マントラたちと，という意味である．思念（manana）と守護（trāṇa）とをかたちとするマントラとマントラの主たちがどれだけいようとも，すべて主の力からのみ［生じた］．このマントラという語は限定の意味でもある．アナンテーシャなどのヴィディエーシャから命に従うマントラに至るまで，すべて主の力からのみ［生じた］，というのであり，これによって垢を伴う者たち（sāñjana）が除かれる．［反論］彼らも主の力から生じたのではないか．［答］その通りである．しかし主の力からのみではない．彼らは束縛と主の力とから生じたのであるが，マントラとマントレーシュヴァラは，前述の道理によって主の力からのみ［生じた］のである．</p><p>このように生じて，主の力と呼ばれるシヴァの意志によってのみ支配されて働く．［反論］これはすでに「それによって能力を強められた」（3.3）云々によって述べられた．［答］そこでは，シヴァの意志によって促されることが述べられた．［それは］その後の働きの時にも当てはまる．しかしここでは，きわめて密接な結びつきによって，シヴァの意志によってのみ生じ，それによって促され，働きの時にもそれに支配されて働く，ということである．</p></div>
+</div>
+<div class="mula" id="b175">
+  <span class="ref">Vṛtti ad 3.6</span>
+  <div class="src deva" lang="sa">क्व चेष्टन्ते । शिवान्ते विततेऽध्वनि । शिवादर्वाक् चेष्टन्त इति केचित् । न किल तेषां तत्र प्राप्तिरस्तीति । वयं तु ब्रूमः, शिवेऽपि तत्सायुज्यप्रदानायाणोश्चेष्टन्त एवेति ।</div>
+  <div class="tr"><p>どこで働くのか．「シヴァを終わりとする広がった道において」である．ある人々は「シヴァの手前で働く」と言う．彼らはそこに達することがない，というのである．しかし我々は言う．シヴァにおいても，微小な魂にシヴァとの合一を与えるために働くのである，と．</p></div>
+</div>
+<h3 class="sub-h" id="h3-3"><span class="snum">3.3</span>道（アドヴァン）への問い <span class="sk"><i>adhvapraśnaḥ</i></span></h3>
+<div class="mula" id="b176">
+  <span class="ref">Vṛtti ad 3.6</span>
+  <div class="src deva" lang="sa">अध्वनिं चेष्टन्त इति श्रुत्वाध्वनोऽसंभवं मन्यमानः स्वयंभूर्निधनेशं पृच्छति - अध्वा यातव्यमार्ग इत्यादि ।</div>
+  <div class="tr"><p>「道において働く」と聞いて，道はありえないと考えたスヴァヤンブーは，ニダネーシャに問う．「道とは行くべき所への道筋である」云々——</p></div>
+</div>
+<div class="mula sutra root" id="b177">
+  <span class="ref">SvSS 3.7</span>
+  <div class="src deva" lang="sa">अध्वा यातव्यमार्गोऽत्र स च पत्युर्न विद्यते ।<br>न च यातुर्गतिः पुंसो विभुत्वमनयोर्यतः ॥ ७ ॥<span class="kno">3.7</span></div>
+  <div class="src ia vi" lang="sa-Latn">adhvā yātavyamārgo’tra sa ca patyurna vidyate |<br>na ca yāturgatiḥ puṃso vibhutvamanayoryataḥ || 7 ||</div>
+  <div class="tr"><p>道とは，ここでは，行くべき所への道筋である．しかしそれは主へ［の道］としては存在しない．また行く者である魂の移動もない．この二つは遍在するからである．</p></div>
+</div>
+<div class="mula" id="b178">
+  <span class="ref">Vṛtti ad 3.7</span>
+  <div class="src deva" lang="sa">अध्वा हि नाम यातव्यस्य ग्रामादेर्मार्गः । इह च यातव्यः पतिः तस्य चासौ न विद्यते । अथ यातुः पुंसः परा गतिः श्रूयते । तत्सिध्यर्थमध्वा भविष्यतीति । न च यातुर्गतिः पुंसः । किमर्थं पत्युर्यातव्यस्याध्वा न विद्यते, यातुश्च पुंसो गतिरिति । विभुत्वमनयोर्यतः । न हि कस्यचिद्विभोः प्राप्त्यर्थमध्वा दृष्टः । नापि कस्यचिद्विभोर्गतिर्दृष्टेति । एतदुक्तं भवति - “विभुत्वात्पतिपुंसोः परस्परं प्राप्तमेव किमर्थमनयोरध्वकल्पना” इति ।</div>
+  <div class="tr"><p>道とは，行くべき村などへの道筋である．ここでは行くべき所は主であるが，それへの［道］は存在しない．［反論］しかし行く者である魂には最高の行き先が聖典に説かれている．それを成就するために道があるであろう．［答］しかし行く者である魂の移動はない．どうして行くべき主への道がなく，行く者である魂の移動がないのか．「この二つは遍在するからである」．遍在するものに到達するための道は見られず，また遍在するものの移動も見られないからである．次のことが言われている．「遍在するので，主と魂とは互いにすでに到達している．何のためにこの二つについて道を想定するのか」と．</p></div>
+</div>
+<div class="mula" id="b179">
+  <span class="ref">Vṛtti ad 3.7</span>
+  <div class="src deva" lang="sa">अथ तयोर्विभुत्वं च भविष्यति, गतिरपि विद्यत इत्येवं गतिमत्त्वं च भविष्यति । गतिमत्त्वाच्चाध्वकल्पनेति । विभुत्वे सति च - विभुत्वे गतिमत्त्वमित्यादि ।</div>
+  <div class="tr"><p>［反論］その二つには遍在性もあり，移動もある，というしかたで，移動をもつことになろう．移動をもつので道を想定するのである．［答］遍在性があるとき——「遍在性のもとで移動をもつことは」云々——</p></div>
+</div>
+<div class="mula sutra root" id="b180">
+  <span class="ref">SvSS 3.8</span>
+  <div class="src deva" lang="sa">विभुत्वे गतिमत्त्वं तु विभुता गतिमत्त्वतः ।<br>न जातु युज्यते यस्माद्वस्तुतोऽध्वा कुतस्तयोः ॥ ८ ॥<span class="kno">3.8</span></div>
+  <div class="src ia vi" lang="sa-Latn">vibhutve gatimattvaṃ tu vibhutā gatimattvataḥ |<br>na jātu yujyate yasmādvastuto’dhvā kutastayoḥ || 8 ||</div>
+  <div class="tr"><p>遍在性のもとで移動をもつことは，また移動をもつことから遍在性は，決して成り立たない．それゆえ，この二つにとって，実際にどうして道があろうか．</p></div>
+</div>
+<div class="mula" id="b181">
+  <span class="ref">Vṛtti ad 3.8</span>
+  <div class="src deva" lang="sa">विभुत्वे सति गतिमत्त्वं गतिमत्त्वे च सति विभुता न जातु युज्यते । [य]स्मान्नैवंविधं किंचिद् दृष्टम्, अतोऽध्वाध्वत्वं वस्तुतः कुतस्तयोरिति ।</div>
+  <div class="tr"><p>遍在性があるときに移動をもつことは，また移動をもつことがあるときに遍在性は，決して成り立たない．そのようなものは何も見られない．それゆえ，この二つにとって，実際にどうして道（道であること）があろうか．</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>「道」（adhvan）は，シッダーンタでは魂が通過すべき宇宙の階層（六道：音素・語・マントラ・原理・世界・カラー）を指し，ディークシャーではこの道を「浄める」．しかし魂も主も遍在するなら，移動も道も無意味ではないか——この問いが第3章後半と第4章の主題になる．</p></div>
+</div>
+<div class="mula" id="b182">
+  <span class="ref">Vṛtti ad 3.8</span>
+  <div class="src deva" lang="sa">इदानीमेव प्रश्नं पुरा वृत्तं तस्य गुरोश्च प्रतिवचनं स्वशिष्याणां स्वयंभूः कथयति - एवं संप्रश्नितेऽर्थेऽस्मिन्नित्यादि ।</div>
+  <div class="tr"><p>いまやスヴァヤンブーは，昔起こった問いとその師の答えとを，自らの弟子たちに語る．「このようにこの事柄について問われたとき」云々——</p></div>
+</div>
+<div class="mula sutra root" id="b183">
+  <span class="ref">SvSS 3.9</span>
+  <div class="src deva" lang="sa">एवं संप्रश्नितेऽर्थेऽस्मिन्मया पूर्वं द्विजोत्तमाः ।<br>प्राह गम्भीरया वाचा प्रभुर्लोकेश्वरेश्वरः ॥ ९ ॥<span class="kno">3.9</span></div>
+  <div class="src ia vi" lang="sa-Latn">evaṃ saṃpraśnite’rthe’sminmayā pūrvaṃ dvijottamāḥ |<br>prāha gambhīrayā vācā prabhurlokeśvareśvaraḥ || 9 ||</div>
+  <div class="tr"><p>このようにこの事柄について，かつて私が問うたとき，おお最上の再生族たちよ，世界の主たちの主である主は，深い声で語った．</p></div>
+</div>
+<h3 class="sub-h" id="h3-4"><span class="snum">3.4</span>主の答え——除去の順序としての道 <span class="sk"><i>adhvasiddhiḥ</i></span></h3>
+<div class="mula" id="b184">
+  <span class="ref">Vṛtti ad 3.9</span>
+  <div class="src deva" lang="sa">किम् । प्राह - पतिपुंसोरित्यादि ।</div>
+  <div class="tr"><p>何を［語ったの］か．［スヴァヤンブーは］語る．「主と魂とは」云々——</p></div>
+</div>
+<div class="mula sutra root" id="b185">
+  <span class="ref">SvSS 3.10</span>
+  <div class="src deva" lang="sa">पतिपुंसोर्विभुत्वेऽपि द्राघिष्ठोऽध्वा तयोर्यथा ।<br>तथोच्यते शृणु ब्रह्मन्नयनं पुरुषस्य च ॥ १० ॥<span class="kno">3.10</span></div>
+  <div class="src ia vi" lang="sa-Latn">patipuṃsorvibhutve’pi drāghiṣṭho’dhvā tayoryathā |<br>tathocyate śṛṇu brahmannayanaṃ puruṣasya ca || 10 ||</div>
+  <div class="tr"><p>主と魂とは遍在するにもかかわらず，その二つにとってどのようにして最も長い道があるのか，それを語ろう．聞け，おおブラフマンよ．また魂の歩みをも［語ろう］．</p></div>
+</div>
+<div class="mula" id="b186">
+  <span class="ref">Vṛtti ad 3.10</span>
+  <div class="src deva" lang="sa">तयोः पतिपुंसोर्विभुत्वेऽपि सति द्राघिष्ठः प्रशस्ततमो युक्तियुक्तोऽध्वा यथा भवति, अयनं गमनं च पुरुषस्य विभुत्वेऽपि सति द्राघिष्ठं यथा भवति तथोच्यते शृणु ब्रह्मन्निति । शिवस्य तावदध्वोच्यते पुरा पुरुषस्य - दीक्षाकर्मेत्यादि ।</div>
+  <div class="tr"><p>主と魂という二つのものが遍在するにもかかわらず，どのようにして「最も長い」，すなわち最も優れた，道理にかなった道があるのか，また，［魂が］遍在するにもかかわらず，どのようにして魂の「歩み」すなわち移動が最も長いものとしてあるのか，それを語ろう，聞け，おおブラフマンよ，ということである．まずシヴァの道が語られ，その前に魂の［道が］……．「ディークシャーの儀礼は」云々——</p></div>
+</div>
+<div class="mula sutra root" id="b187">
+  <span class="ref">SvSS 3.11</span>
+  <div class="src deva" lang="sa">दीक्षाकर्म क्रमेणोक्तं मायापरिणतौ यतः ।<br>सोऽध्वा परिणतिस्तस्माद्देशातिशयवर्तिनी ॥ ११ ॥<span class="kno">3.11</span></div>
+  <div class="src ia vi" lang="sa-Latn">dīkṣākarma krameṇoktaṃ māyāpariṇatau yataḥ |<br>so’dhvā pariṇatistasmāddeśātiśayavartinī || 11 ||</div>
+  <div class="tr"><p>ディークシャーの儀礼は，マーヤーの転変において順序をもって説かれているので，それゆえその転変が道である．それは場所の段階性をもつ．</p></div>
+</div>
+<div class="mula" id="b188">
+  <span class="ref">Vṛtti ad 3.11</span>
+  <div class="src deva" lang="sa">यत्र पादविहरणाख्यं कर्म क्रमेण दृष्टं सोऽध्वा लोके प्रसिद्धः । इहापि दीक्षाकर्म क्रमेणोक्तं मायापरिणतौ । यत एवं तस्मान्मायापरिणतिरध्वा । कुतः । अतिशयवर्तिनी । तरतमयोगोऽतिशयः । यथैकपादावष्टब्धाद्भूप्रदेशाद्द्वितीयपादावष्टब्धः परः तस्माच्चान्यः परतर इत्यादि । एवंविधं वस्त्वध्वोच्यते । एवं मायापरिणतेरप्येकस्मात्तत्त्वाद्भुवनाद्वा परमन्यतत्त्वं भुवनं वा तस्माच्चान्यत्परतरमित्यादि । अथ साप्यध्वा । केनातिशयेनातिशयवर्तिनी । देशातिशयवर्तिनी । देशश्चात्र दिग्देशो विवक्षितः । आधस्त्यात्तत्त्वाद्भुवनाद्वोर्ध्वमन्यतत्त्वं भुवनं वा तस्माच्चोर्ध्वमन्यदित्यादि । किं मायापरिणतेर्व्यतिरिक्तोऽध्वा । नास्ति, येन तस्या एवाध्वत्वं साध्यत इति । अस्ति हि तद्व्यतिरिक्तापि वस्तुसंहतिर्मायापरिण[तेर]दाहरणम् । ननु तस्या अपि लोकप्रसिद्धोऽध्वोदाहरणम् । सत्यम्, सापि तद्व्यतिरिक्ता या वस्तुसंहतेरुदाहरणम् । यथा मायापरिणतौ दीक्षाकर्म क्रमेणोक्तमित्यतः साध्वा, एवं तद्व्यतिरिक्तायामपि वस्तुसंहतौ दीक्षाकर्म क्रमेणोक्तम् अतः साप्यध्वा । यथा च मायापरिणतिर-तिशयवर्तिनीत्यध्वा, एवं तद्व्यतिरिक्तापि वस्तुसंहतिरतिशयवर्तिनी । तस्मात् साप्यध्वा । केनातिशयेन । गुणातिशयवर्तिनी । यो हि यस्माद् गुणोत्कृष्टः स तस्माद्ध्वमिति ।</div>
+  <div class="tr"><p>足の運びと呼ばれる行為が順序をもって見られるところ，それが世間で道として知られている．ここでも，ディークシャーの儀礼はマーヤーの転変において順序をもって説かれている．そうであるから，それゆえマーヤーの転変が道である．どうしてか．「段階性をもつ」からである．段階性とは，より上・最も上という関係である．たとえば，一歩目で踏んだ地点より二歩目で踏んだ地点がより先（para）であり，それよりも別の地点がさらに先である，等々．このような事物が道と言われる．同様に，マーヤーの転変においても，一つの原理あるいは世界より別の原理あるいは世界がより上であり，それよりも別のものがさらに上である，等々．それゆえそれも道である．どのような段階性によって段階性をもつのか．「場所の段階性をもつ」．ここで場所とは方角としての場所が意図されている．下の原理あるいは世界より上に別の原理あるいは世界があり，それよりも上に別のものがある，等々．</p><p>［問］マーヤーの転変とは別の道があるのか．［答］ない．それ（マーヤーの転変）にのみ道であることが論証されるのであるから．［反論］しかし，それとは別の事物の集まり［清浄な道］もあり，マーヤーの転変はその例である．［反論］しかし世間でよく知られた道も，それ（マーヤーの転変）の例である．［答］その通りである．それ（マーヤーの転変）も，それとは別の事物の集まりの例である．マーヤーの転変においてディークシャーの儀礼が順序をもって説かれているのでそれが道であるように，それとは別の事物の集まりにおいてもディークシャーの儀礼が順序をもって説かれているので，それも道である．そしてマーヤーの転変が段階性をもつので道であるように，それとは別の事物の集まりも段階性をもつ．それゆえそれも道である．どのような段階性によってか．「属性の段階性をもつ」．属性においてあるものより優れているものは，それより上にある．</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>マーヤーの道（不浄な道）は空間的な上下，マーヤーを超えた清浄な道（シヴァ・シャクティ・サダーシヴァ・イーシュヴァラ・清浄なヴィディヤー）は属性の優劣による上下．どちらもディークシャーの儀礼で順に浄められる対象として「道」である．</p></div>
+</div>
+<div class="mula" id="b189">
+  <span class="ref">Vṛtti ad 3.11</span>
+  <div class="src deva" lang="sa">पुंबन्धभावमित्यादि ।</div>
+  <div class="tr"><p>「魂の束縛のあり方に」云々——</p></div>
+</div>
+<div class="mula sutra root" id="b190">
+  <span class="ref">SvSS 3.12</span>
+  <div class="src deva" lang="sa">पुंबन्धभावमापन्ना क्रमशः पत्युरिच्छया ।<br>व्युत्क्रमेणापनेयासौ शिवाय गमनं प्रति ॥ १२ ॥<span class="kno">3.12</span></div>
+  <div class="src ia vi" lang="sa-Latn">puṃbandhabhāvamāpannā kramaśaḥ patyuricchayā |<br>vyutkrameṇāpaneyāsau śivāya gamanaṃ prati || 12 ||</div>
+  <div class="tr"><p>それは主の意志によって，順序に従って魂の束縛のあり方に至った．［それゆえ］シヴァへと行くために，逆の順序で取り除かれるべきである．</p></div>
+</div>
+<div class="mula" id="b191">
+  <span class="ref">Vṛtti ad 3.12</span>
+  <div class="src deva" lang="sa">किमर्थं मायापरिणतौ दीक्षाकर्म क्रमेणोक्तम् । यतः सा त्वपनेया । तस्याश्चापनये दीक्षाकर्मोपायः । कस्मादपनेया । यतः क्रमशः पुंबन्धभावमापन्ना, अतोऽसौ व्युत्क्रमेणाप्यपनेयेति । किमुद्दिश्यासौ द्विरूपा वस्तुपद्धतिरपनेया । शिवाय गमनं प्रति । पुंसः शिवप्राप्त्यर्थं यद्गमनं तत्प्रति । तया व्युत्क्रमेणापनीयमानया पुं[सो ग]मनं भवति, येन शिवं प्राप्नोति । यतस्तस्या यस्य पदार्थस्तेन पुंसो बन्ध्यबन्धनलक्षणसंबन्धो दीक्षाकर्मणा पूर्वं क्रियते, ततश्चासौ पदार्थः पुंसोऽपनीयते । पुमांश्च तत उद्ध्रियते । उपरितनपदार्थाभिमुखस्तत्संबन्धयोग्यः क्रियते । ततश्चोपरितनेन पदार्थेन सह तयैव संयोज्यत इति । एवं तावच्छिवेन सह संयोज्यत इति । यैश्च सह पूर्वं संयुक्तः त ए[व] तर्हि ततस्तावद् व्युत्क्रमेणापनीयमाना अन्त्यपाशोपनीताः । ततश्चासावन्यशिवेन सह संयोज्यत इति ।</div>
+  <div class="tr"><p>なぜマーヤーの転変においてディークシャーの儀礼が順序をもって説かれているのか．それは取り除かれるべきものだからである．そしてそれを取り除く手段がディークシャーの儀礼である．どうして取り除かれるべきなのか．順序に従って魂の束縛のあり方に至ったからである．それゆえそれは逆の順序で取り除かれるべきである．何を目指して，この二種の事物の系列が取り除かれるべきなのか．「シヴァへと行くために」，すなわち魂がシヴァに到達するための歩みを目指して，である．逆の順序で取り除かれていくそれによって，魂の歩みがあり，それによってシヴァに到達する．なぜなら，その［系列に属する］ある事物と魂との間に，縛られるもの・縛るものを特徴とする関係が，まずディークシャーの儀礼によって作られ，それからその事物が魂から取り除かれ，魂はそこから引き上げられる．［そして］上の事物に向けられ，それとの関係にふさわしいものとされる．それから同じ［ディークシャー］によって上の事物と結びつけられる．このようにして［最後に］シヴァと結びつけられる．［魂が］前に結びつけられたものは，その後に逆の順序で取り除かれ，最後の束縛［の段階］に至る．そしてそれから，それ（魂）は最後のシヴァ［の原理］と結びつけられる．</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>ディークシャーの儀礼の構造の説明．師は各段階の原理（や世界）に弟子の魂を「結びつけ」，その段階の束縛を浄めて「切り離し」，次の上の段階に結びつける．これを下から上へ繰り返して最後にシヴァと結びつける．</p></div>
+</div>
+<div class="mula" id="b192">
+  <span class="ref">Vṛtti ad 3.12</span>
+  <div class="src deva" lang="sa">एवं पूर्वस्मात्पदार्थाद् वियुज्यमानत्वाद् गतिमानात्मा । यश्च पूर्वस्माद्देशाद्वियुज्य उत्तरेण च संयोज्यते स गतिमान् दृष्टः । पादविहरणाख्यां गतिमभिप्रेत्य [भवा]नचोदयत् । सा चास्माभिर्नेष्टा । न चोक्ता हि गतिर्विभुत्वेऽपि [विरुद्धयते] । अथ पुंसः सर्वैः पदार्थैः सह विशिष्ट एव संबन्ध इत्येवं चेत् सर्वेषां पुंसां सर्वेषु शरीरेषु युगपद्भोगः स्यात् । न च दृष्टः । तस्माद्विशिष्ट एव परापरफलप्रदः संबन्धोऽभ्युपगन्तव्य इति ।</div>
+  <div class="tr"><p>このように，前の事物から切り離されていくので，魂は移動をもつ．前の場所から切り離され，後の場所と結びつけられるものが，移動をもつものとして見られる．あなたは足の運びと呼ばれる移動を念頭に置いて論難した．しかしそれは我々の認めるものではない．そして［我々が］述べた移動は，遍在性のもとでも矛盾しない．［反論］魂とすべての事物との関係はまったく同じである．［答］もしそうなら，すべての魂がすべての身体において同時に享受することになるであろう．しかしそれは見られない．それゆえ，上位・下位の果報を与える，それぞれ特定の関係が認められなければならない．</p></div>
+</div>
+<div class="mula" id="b193">
+  <span class="ref">Vṛtti ad 3.12</span>
+  <div class="src deva" lang="sa">सा हि मायापरिणतिरशुद्धत्वाद् बन्धरूपत्वादपनेया । तुल्ये चाशुद्धत्वादपनेये क्रमेण व्युत्क्रमेणापनीयते क्रमेणेति । किमत्र कारणम् । अन्तरङ्गतरेत्यादि ।</div>
+  <div class="tr"><p>そのマーヤーの転変は，不浄であり束縛のかたちであるので，取り除かれるべきである．［反論］不浄であるので等しく取り除かれるべきものであるのに，［なぜ］順序をもって，逆の順序で取り除かれるのか．その理由は何か．「より内なるもの」云々——</p></div>
+</div>
+<div class="mula sutra root" id="b194">
+  <span class="ref">SvSS 3.13</span>
+  <div class="src deva" lang="sa">अन्तरङ्गतरा शोध्या बहिरङ्गतरापि च ।<br>बहिरङ्गेऽपनीते स्यादन्तरङ्गक्रियाक्रमः ॥ १३ ॥<span class="kno">3.13</span></div>
+  <div class="src ia vi" lang="sa-Latn">antaraṅgatarā śodhyā bahiraṅgatarāpi ca |<br>bahiraṅge’panīte syādantaraṅgakriyākramaḥ || 13 ||</div>
+  <div class="tr"><p>より内なるものも，より外なるものも浄められるべきである．外なるものが取り除かれたとき，内なるものに対する作用の順序がある．</p></div>
+</div>
+<div class="mula" id="b195">
+  <span class="ref">Vṛtti ad 3.13</span>
+  <div class="src deva" lang="sa">सत्यमशुद्धत्वं तुल्यम्, तथाप्येषान्तरङ्गतरा अन्तरङ्गा बहिरङ्गा बहिरङ्गतरेत्येवं क्रमेण व्यवस्थिता, व्युत्क्रमेण बहिरङ्गतरा बहिरङ्गा अन्तरङ्गा अन्तरङ्गतरेत्येवं व्यवस्थिता । बहिरङ्गापनीयते । स्यादन्तरङ्गापनयक्रियाक्रम इत्येवं क्रमन्यायतो व्युत्क्रमेणापनीयते । तद्वयतिरिक्ता वस्तुपद्धतिः प्रेरकप्रेर्यनिमित्तनैमित्तिकमित्येवंविधेनान्तरङ्गबहिरङ्गभावेन व्यवस्थिता । अतो ऽसावपि व्युत्क्रमेणापनेयेति ।</div>
+  <div class="tr"><p>不浄であることは等しい．その通りである．それでも，これ［マーヤーの転変］は，より内なるもの・内なるもの・外なるもの・より外なるもの，という順序で確立しており，逆の順序では，より外なるもの・外なるもの・内なるもの・より内なるもの，という順序で確立している．外なるものが取り除かれる．［その後に］内なるものを取り除く作用の順序がある．このように順序の道理に従って，逆の順序で取り除かれるのである．それとは別の事物の系列［清浄な道］は，促すもの・促されるもの，原因・結果，というような内・外の関係で確立している．それゆえ，それも逆の順序で取り除かれるべきである．</p></div>
+</div>
+<div class="mula" id="b196">
+  <span class="ref">Vṛtti ad 3.13</span>
+  <div class="src deva" lang="sa">असौ मायापरिणतिर्द्विरूपा - एका साधारणा सर्वपुरुषभोग्या भुवनाख्या, अन्या त्वसाधारणा प्रत्यात्मनियता तत्त्वभावभूताख्या । या तु साधारणा तस्या दीक्षाकर्म क्रमेणोक्तम् । न चासौ क्रमेण पुंबन्धभावमापन्ना । कुतः । यतः कर्मवशादनियमेनासावुपभुज्यते । न चास्या अन्तरङ्गबहिरङ्गभावोऽस्ति । एकस्य कर्तुरेकस्यां क्रियायां बहूनां साधनानामन्तरङ्गबहिरङ्गभावो दृष्टः । न चैकशिवस्य कर्तुरेकस्यां क्रियायां साधनत्वासाधनत्वं प्रपद्यते । या त्वसाधारणा सा हि क्रमेण पुंबन्धभावमापन्ना । तस्याश्चान्तरङ्गबहिरङ्गभावोऽस्ति । न चैतस्या दीक्षाकर्म क्रमेणोक्तम्, यतः क्वचित्तस्यामपि दीक्षाकर्म क्रमेणोक्तमिति उदाहरणमात्रं तु भवतीति न तर्हि दृष्टान्तः सर्वस्मिन्धर्मे नियोजयितुं शक्यत इति ।</div>
+  <div class="tr"><p>［反論］そのマーヤーの転変には二つのかたちがある．一つは共通のもので，すべての魂が享受し，世界（bhuvana）と呼ばれる．もう一つは共通でないもので，個々の魂ごとに定まっており，原理・性向・身体と呼ばれる．共通のものについては，ディークシャーの儀礼が順序をもって説かれている．しかしそれは順序に従って魂の束縛のあり方に至ったのではない．なぜか．それはカルマンの力によって，定まった規則なしに享受されるからである．またそれには内・外の関係もない．内・外の関係は，一人の行為主体の一つの行為における多くの手段について見られる．しかし［世界は］一人の行為主体シヴァの一つの行為において，手段であったり手段でなかったりすることはない．一方，共通でないものは，順序に従って魂の束縛のあり方に至った．そしてそれには内・外の関係がある．しかしそれについてはディークシャーの儀礼が順序をもって説かれていない．それについてもディークシャーの儀礼が順序をもって説かれることがときにはあるが，それは単なる例にすぎない．そして例を，すべての性質に適用することはできない．</p></div>
+</div>
+<div class="mula" id="b197">
+  <span class="ref">Vṛtti ad 3.13</span>
+  <div class="src deva" lang="sa">उच्यते - भुवनरूपापि प्रकृतिविकारलक्षणेनोर्ध्वाधोव्यवस्थानलक्षणेन च क्रमेण व्यवस्थिता सती पुंबन्धभावमापद्यते नेतरथा । एकस्य च पुंसः कर्तुभोगसामान्याख्यायामेकस्यां क्रियायां तस्यामन्तरङ्गबहिरङ्गभावोऽस्ति । या विप्रकृष्टभोगसाधना सा बहिरङ्गतरेति एकस्य च शिवस्य कर्तुः सर्वपुरुषभोगद्गानाख्यायामेकस्यां क्रियायां भोगोत्कर्षापकर्षविवक्षायां तस्यामन्तरङ्गबहिरङ्गभावो ऽस्तीत्यदोषः । एवमध्वेत्यादि ।</div>
+  <div class="tr"><p>［答］次のように言われる．世界のかたちのもの［共通の転変］も，原質と変化物という特徴による順序と，上下の配置という特徴による順序とによって確立していて，［それによって］魂の束縛のあり方に至るのであって，そうでなければ［至ら］ない．そして一人の魂という行為主体の，享受一般と呼ばれる一つの行為において，それには内・外の関係がある．離れたところにある享受の手段が，より外なるものである．また，一人の行為主体シヴァの，すべての魂に享受を与えると呼ばれる一つの行為において，享受の優劣を言おうとする場合，それには内・外の関係がある．それゆえ欠点はない．「このように道は」云々——</p></div>
+</div>
+<div class="mula sutra root" id="b198">
+  <span class="ref">SvSS 3.14</span>
+  <div class="src deva" lang="sa">एवमध्वा शिवस्योक्त उद्बन्धक्रमयुक्तितः ।<br>लोके चाध्वव्यवस्थेयं दृष्टा वस्तुनिबन्धने ॥ १४ ॥<span class="kno">3.14</span></div>
+  <div class="src ia vi" lang="sa-Latn">evamadhvā śivasyokta udbandhakramayuktitaḥ |<br>loke cādhvavyavastheyaṃ dṛṣṭā vastunibandhane || 14 ||</div>
+  <div class="tr"><p>このように，［魂を］取り巻くものの順序という道理によって，シヴァの道が語られた．そして世間でも，ものを解くときに，このような道の確立が見られる．</p></div>
+</div>
+<div class="mula" id="b199">
+  <span class="ref">Vṛtti ad 3.14</span>
+  <div class="src deva" lang="sa">उद्बन्धनमुद्वेष्टनम् । उद्बन्धस्य क्रमो बहिरङ्गतरादिकः । सैव युक्तिः । तया शिवस्य प्राप्त्युपायोऽध्वा प्रोक्तः । पुंसां बहिरङ्गतरादीनां क्रमेण बन्धनैस्तैरुद्वेष्टितैः सद्भिः शिवेन सहानुग्राह्यानुग्राहकलक्षणात् तत्सायुज्यफलप्राप्तिर्भवति । प्राप्तिमात्रमभिप्रेत्य भवानध्वानम[वोचत्] । तदसत्, प्राप्तिमात्रात् तत्सायुज्यफलाभावप्रसङ्गात् । अतो विशिष्टापि प्राप्तिरभ्युपगन्तव्या । सा चोक्तेन क्रमेण भवति । क्रमतश्चाक्रमतश्चाध्वप्रसिद्धिः । अतो न दूषणम् । दृष्टान्तमाह - लोके चेत्यादि । इयं बहिरङ्गतरादिका दृष्टा वस्तुतो निबन्धने ऽपगमे । निबन्धनं नाम विबन्धनम् । तस्मिन् क्रियमाणे । यथा हि चक्षुषः पृ[थु]ग्रन्थिभिरनेकैर्वस्त्रैः सुवेष्टितस्य बहिरङ्गतरादिना क्रमेणाशेषवस्त्रापगमतस्तस्य बाह्येन प्रकाशेन सहानुग्राह्यानुग्राहकलक्षणाद् घटाद्या[लोचन]प्राप्तिः । एवं पुंसो बहिरङ्गतरादीनां क्रमेणाशेषबन्धापगमात् ततस्तस्य शिवेन सह प्रोक्तलक्षणप्राप्तिरिति । इदानीं पुंसः परा गतिरुच्यते - दग्धसंसारेत्यादि ।</div>
+  <div class="tr"><p>「取り巻くもの」（udbandhana）とは包むものである．取り巻くものの順序とは，最も外なるものなどの［順序］である．それがまさに道理である．それによって，シヴァに到達する手段である道が語られた．最も外なるものなどの順序で，魂たちを取り巻いていたそれらの束縛が解かれると，シヴァとの間に，恩寵を受けるもの・恩寵を与えるものという特徴［の関係］が生じ，それによって合一という果報の獲得がある．あなたは単なる到達を念頭に置いて道を語った．それは正しくない．単なる到達からは合一という果報がないことになってしまうからである．それゆえ限定された到達が認められなければならない．そしてそれは前述の順序によって生じる．順序による道も順序によらない道もよく知られている．それゆえ論難は当たらない．</p><p>例を述べる．「そして世間でも」云々．この最も外なるものなどの［順序］が，ものを「解く」（nibandhana）ときに見られる．解くとは，ほどくことである．それがなされるときに［見られる］．たとえば，大きな結び目のある何枚もの布でしっかりと包まれた眼から，最も外なるものなどの順序で布をすべて取り去ると，［眼と］外の光との間に，恩寵を受けるもの・恩寵を与えるものという特徴の［関係が生じ］，それによって壺などを見ることに至る．同様に，最も外なるものなどの順序で束縛をすべて取り去ると，魂とシヴァとの間に前述の特徴の［関係］が生じ，そこから到達がある．</p><p>いまや，魂の最高の歩みが語られる．「輪廻の種子を焼かれた」云々——</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>目隠しの比喩．何重もの布を外から順に解けば，眼はもともとある光と出会う．同様に，ディークシャーは外側の束縛から順に解いていき，最後に魂はもともと遍在するシヴァと「出会う」．空間的な移動のない「道」の論証．</p></div>
+</div>
+<div class="mula sutra root" id="b200">
+  <span class="ref">SvSS 3.15</span>
+  <div class="src deva" lang="sa">दग्धसंसारबीजस्य या पुंसोऽपश्चिमा स्थितिः ।<br>सा गतिस्तस्य विज्ञेया न देशान्तरसंस्थितिः ॥ १५ ॥<span class="kno">3.15</span></div>
+  <div class="src ia vi" lang="sa-Latn">dagdhasaṃsārabījasya yā puṃso’paścimā sthitiḥ |<br>sā gatistasya vijñeyā na deśāntarasaṃsthitiḥ || 15 ||</div>
+  <div class="tr"><p>輪廻の種子を焼かれた魂の最後のとどまり方，それがその［魂の］歩みであると知るべきである．別の場所にとどまることではない．</p></div>
+</div>
+<div class="mula" id="b201">
+  <span class="ref">Vṛtti ad 3.15</span>
+  <div class="src deva" lang="sa">दीक्षाग्निना दग्धपशुत्वस्य या पुंसोऽपश्चिमा शिवसायुज्याख्यावसानिकी स्थितिर्यस्याः स्थितेर्न स्रवते सा गतिस्तस्य विज्ञेया । न देशान्तरसंस्थितिः प्रदेशान्तरप्राप्त्युपायभूता न रम्या पुरुषस्य ।</div>
+  <div class="tr"><p>ディークシャーの火によって縛られた魂であることを焼かれた魂の，「最後の」すなわちシヴァとの合一と呼ばれる最終的なとどまり方，そのとどまり方から［再び］流れ出ることのないもの，それがその［魂の］歩みであると知るべきである．「別の場所にとどまること」，すなわち別の地点に至る手段となるものではない．［それは］魂にとって喜ばしいものではない．</p></div>
+</div>
+<div class="mula" id="b202">
+  <span class="ref">Vṛtti ad 3.15</span>
+  <div class="src deva" lang="sa">एवं पादविहरणाख्यां गतिमभिप्रेत्य भवानचोदयत् । सा च नेष्टा । न चोक्ता हि गतिर्विभुत्वेऽपि विरुध्यत इति निदर्शनम् - धर्माद्धर्मान्तरेत्यादि ।</div>
+  <div class="tr"><p>このように，あなたは足の運びと呼ばれる移動を念頭に置いて論難した．しかしそれは［我々の］認めるものではない．そして述べられた移動は，遍在性のもとでも矛盾しない．その例示——「ある性質から別の性質が」云々——</p></div>
+</div>
+<div class="mula sutra root" id="b203">
+  <span class="ref">SvSS 3.16</span>
+  <div class="src deva" lang="sa">धर्माद्धर्मान्तरव्यक्तौ सत्यां लोके गतं यथा ।<br>प्रोच्यते पटपर्णादि वस्तु तद्वत्पुमानपि ॥ १६ ॥<span class="kno">3.16</span></div>
+  <div class="src ia vi" lang="sa-Latn">dharmāddharmāntaravyaktau satyāṃ loke gataṃ yathā |<br>procyate paṭaparṇādi vastu tadvatpumānapi || 16 ||</div>
+  <div class="tr"><p>ある性質から別の性質が現れるとき，世間で布や葉などの事物が「行った」と言われるように，魂もそれと同様である．</p></div>
+</div>
+<div class="mula" id="b204">
+  <span class="ref">Vṛtti ad 3.16</span>
+  <div class="src deva" lang="sa">धर्मादेकस्मादपगताद्धर्मान्तरव्यक्तौ सत्यां लोके नीलतां विहाय पीततां गतमिति यथा प्रोच्यते पट[प]र्णादि वस्तु तद्वत्पुमानपि पश्ववस्थां विहाय पत्यवस्थां गत इत्याशयः ॥</div>
+  <div class="tr"><p>一つの性質が去り，別の性質が現れるとき，世間で布や葉などの事物について「緑色を捨てて黄色に行った」と言われるように，それと同様に，魂も，縛られた魂の状態を捨てて主の状態に行った［と言われる］，という趣旨である．</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>遍在する魂の「移動」とは，状態の変化（avasthāntara）の比喩的表現にすぎない．葉が「黄色に行く」のと同じく，魂は「縛られた魂の状態」から「主の状態」へ「行く」．第1章の「変化しない」魂の議論（1.9 註）と呼応する．</p></div>
+</div>
+<div class="mula quote" id="b205">
+  <span class="ref">奥書</span>
+  <div class="src deva" lang="sa">इति स्वायम्भुवसूत्रसंग्रहे तृतीय अनुग्रहशक्तिपटलः ॥</div>
+  <div class="tr"><p>以上，『スヴァーヤンブヴァ・スートラサングラハ』における第3章「恩寵の力」．</p></div>
+</div>
+<div class="mula quote" id="b206">
+  <span class="ref">奥書</span>
+  <div class="src deva" lang="sa">इति स्वायम्भुवसूत्रसंग्रहे तृतीयस्याध्यायस्य सद्योज्योतिष्कृता टीका समाप्ता ॥</div>
+  <div class="tr"><p>以上，『スヴァーヤンブヴァ・スートラサングラハ』第3章へのサディヨージョーティス作の註，終わる．</p></div>
+</div>
+</section>
+<section id="s4" class="wrap">
+<div class="chapter-band" id="s4-top"><div class="eyebrow">第4章</div><h2 class="ch-title">道（アドヴァン）</h2><p class="deva-title" lang="sa">चतुर्थः पटलः अध्वा</p><p class="muted ia" lang="sa-Latn">adhvā　<span class="pg">vv.1–7</span></p></div>
+<h3 class="sub-h" id="h4-1"><span class="snum">4.1</span>六つの道 <span class="sk"><i>ṣaḍvidho &#x27;dhvā</i></span></h3>
+<div class="mula" id="b207">
+  <span class="ref">Vṛtti</span>
+  <div class="src deva" lang="sa">योऽध्वा च प्रसाधितस्तं वक्तुमिदानीं प्रतिजानाति - अथात्मबन्धेत्यादि ।</div>
+  <div class="tr"><p>［前章で］存在が論証された道を，いまや語ることを約束する．「それから，魂の束縛の」云々——</p></div>
+</div>
+<div class="mula sutra root" id="b208">
+  <span class="ref">SvSS 4.1</span>
+  <div class="src deva" lang="sa">अथात्मबन्धस्तानपशुत्वविनिवृत्तये ।<br>व्यक्तये च शिवत्वस्य षड्विधोऽध्वेह कीर्त्यते ॥ १ ॥<span class="kno">4.1</span></div>
+  <div class="src ia vi" lang="sa-Latn">athātmabandhastānapaśutvavinivṛttaye |<br>vyaktaye ca śivatvasya ṣaḍvidho’dhveha kīrtyate || 1 ||</div>
+  <div class="tr"><p>それから，魂の束縛を生じさせる縛られた魂であること（paśutva）を止めるために，またシヴァ性を顕現させるために，ここに六種の道が説かれる．</p></div>
+</div>
+<div class="mula" id="b209">
+  <span class="ref">Vṛtti ad 4.1</span>
+  <div class="src deva" lang="sa">अथेत्यादिसूत्रसंसूचितमात्मादिकं प्रमेयं त्रिभिरध्यायैर्लक्षणतः प्रतिपाद्य, अनन्तरं तदेवाध्वतया कीर्त्यत इति । प्रयोजनम् - आत्मनो बन्धयोः कार्ममायेययोः स्तान उद्भवे निमित्तं पशुत्वं यत्तन्निवृत्तये शिवत्वस्य च व्यक्तय इति । यत्प्रागखिलस्य शास्त्रस्य प्रयोजनमुक्तं तदेवेदानीमध्वप्रकरणस्याप्युच्य[ते] । यदि तदध्वप्रकरणादेव भवति ततः शास्त्रम[तिरिच्यते] । अध्वप्रकरणेन विना शास्त्रमिति प्रतिप्रकरणं तर्हि वक्तव्यम् । प्रतिप्रकरणप्रदर्शनार्थमित्यदोषः । यद्वाध्वप्रकरणमेव शास्त्रमिति ज्ञापयति, यतोऽध्वनि सर्वं वस्तु व्यवस्थितम् । तदेव भूतैर्भाविभिश्च प्रकरणैर्लक्ष्यते । नन्विदं फलं दीक्षाकर्मणः । सत्यम्, एतच्चाध्वनि तिष्ठतीति । अतः प्रोक्तफलाय षड्विधोऽध्वेह कीर्त्यते ।</div>
+  <div class="tr"><p>「それから」で始まるスートラ（1.2）で示された魂などの認識対象を，三つの章で定義によって提示した後に，同じものが道として説かれる，ということである．目的は，魂の二つの束縛，すなわちカルマンに属するものとマーヤーに属するものとの「生起」（stāna）の原因である縛られた魂であることを止めるため，またシヴァ性を顕現させるため，である．先に書全体の目的として述べられた（1.2）その同じものが，いま道の部分についても述べられる．</p><p>［反論］もしそれ（目的）が道の部分だけから達成されるのなら，書［の残り］は余計なものとなる．道の部分なしに書が［目的を達成する］のなら，［目的を］部分ごとに述べなければならない．［答］部分ごとに［目的が当てはまることを］示すためであるから，欠点はない．あるいは，道の部分こそが書であることを知らせている．すべての事物は道の中に確立しているからである．そしてそれが，前後の部分によって定義される．［反論］しかしこれはディークシャーの儀礼の果報である．［答］その通りである．そしてそれ（儀礼）は道の中にある．それゆえ，前述の果報のために，ここに六種の道が説かれるのである．</p></div>
+</div>
+<div class="mula" id="b210">
+  <span class="ref">Vṛtti ad 4.1</span>
+  <div class="src deva" lang="sa">के ते षड्विधाः । किं च सर्व एवैकं पदं विशन्ति, आहोस्वित्पृथक्पृथक्प्रवेशिन इति तत्त्वाध्वा चेत्यादि ।</div>
+  <div class="tr"><p>その六種とは何か．またそれらはすべて一つの位に入るのか，それとも別々に入るのか．「原理の道と」云々——</p></div>
+</div>
+<div class="mula sutra root" id="b211">
+  <span class="ref">SvSS 4.2</span>
+  <div class="src deva" lang="sa">तत्त्वाध्वा च पदाध्वा च वर्णाध्वा भुवनात्मकः ।<br>मन्त्रात्मकः कलाध्वा च विशत्येकं शिवं पदम् ॥ २ ॥<span class="kno">4.2</span></div>
+  <div class="src ia vi" lang="sa-Latn">tattvādhvā ca padādhvā ca varṇādhvā bhuvanātmakaḥ |<br>mantrātmakaḥ kalādhvā ca viśatyekaṃ śivaṃ padam || 2 ||</div>
+  <div class="tr"><p>原理の道（tattvādhvan）と語の道（padādhvan）と音素の道（varṇādhvan），世界から成る［道］（bhuvanādhvan），マントラから成る［道］（mantrādhvan），カラーの道（kalādhvan）——［これらは］一つのシヴァという位に入る．</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>いわゆる「六道」（ṣaḍadhvan）．宇宙全体を六つの観点から階層化したもので，ディークシャーではこれらを順に浄める．図解の「六つの道」を参照．</p></div>
+</div>
+<div class="mula" id="b212">
+  <span class="ref">Vṛtti ad 4.2</span>
+  <div class="src deva" lang="sa">सदाशिवप्रान्तोऽत्र तत्त्वाध्वा विवक्षितः । शिवपदमत्र प्राक् शिवाज्ज्ञानं प्रवर्तत इत्यत्र शिवतत्त्वं सूचितम् ।</div>
+  <div class="tr"><p>ここでは，サダーシヴァを終わりとする原理の道が意図されている．ここでのシヴァの位とは，前に「シヴァから知識が流れ出る」（1.2）において示されたシヴァの原理である．</p></div>
+</div>
+<h3 class="sub-h" id="h4-2"><span class="snum">4.2</span>シヴァの原理——十の規定 <span class="sk"><i>śivatattvam</i></span></h3>
+<div class="mula" id="b213">
+  <span class="ref">Vṛtti ad 4.2</span>
+  <div class="src deva" lang="sa">तस्येदानीं स्वरूपमाह - अप्रमेयमित्यादि ।</div>
+  <div class="tr"><p>いまやその本質を述べる．「計り知れず」云々——</p></div>
+</div>
+<div class="mula sutra root" id="b214">
+  <span class="ref">SvSS 4.3</span>
+  <div class="src deva" lang="sa">अप्रमेयमनिर्देश्यमनौपम्यमनामयम् ।<br>सूक्ष्मं सर्वगतं नित्यं ध्रुवमव्ययमीश्वरम् ॥ ३ ॥<span class="kno">4.3</span></div>
+  <div class="src ia vi" lang="sa-Latn">aprameyamanirdeśyamanaupamyamanāmayam |<br>sūkṣmaṃ sarvagataṃ nityaṃ dhruvamavyayamīśvaram || 3 ||</div>
+  <div class="tr"><p>［シヴァは］計り知れず，指し示しえず，比べるものがなく，病（āmaya）がなく，微細で，遍く行きわたり，常住で，不動で，衰えず，支配するもの（īśvara）である．</p></div>
+</div>
+<div class="mula" id="b215">
+  <span class="ref">Vṛtti ad 4.3</span>
+  <div class="src deva" lang="sa">अस्यैव व्याख्यानाय - अप्रमेयमनन्तत्वादित्यादि सूत्रत्रितयम् ।</div>
+  <div class="tr"><p>これを説明するために，「無限であるから計り知れず」云々の三つのスートラ——</p></div>
+</div>
+<div class="mula sutra root" id="b216">
+  <span class="ref">SvSS 4.4–6</span>
+  <div class="src deva" lang="sa">अप्रमेयमनन्तत्वादनिर्देश्यमलक्ष्यतः ।<br>अनौपम्यमसादृश्याद्विमलत्वादनामयम् ॥ ४ ॥<br>सूक्ष्मं चानुपलभ्यत्वाद्व्यापकत्वाच्च सर्वगम् ।<br>नित्यं कारणशून्यत्वादचलत्वाच्च तद्ध्रुवम् ॥ ५ ॥<br>अव्ययं परिपूर्णत्वात्स्वामिभावात् तथेश्वरम् ।<br>शिवतत्त्वमिदं प्रोक्तं सर्वाध्वोपरि संस्थितम् ॥ ६ ॥<span class="kno">4.4–6</span></div>
+  <div class="src ia vi" lang="sa-Latn">aprameyamanantatvādanirdeśyamalakṣyataḥ |<br>anaupamyamasādṛśyādvimalatvādanāmayam || 4 ||<br>sūkṣmaṃ cānupalabhyatvādvyāpakatvācca sarvagam |<br>nityaṃ kāraṇaśūnyatvādacalatvācca taddhruvam || 5 ||<br>avyayaṃ paripūrṇatvātsvāmibhāvāt tatheśvaram |<br>śivatattvamidaṃ proktaṃ sarvādhvopari saṃsthitam || 6 ||</div>
+  <div class="tr"><p>無限であるから計り知れず，特徴づけられないから指し示しえず，似たものがないから比べるものがなく，垢がないから病がない．</p><p>知覚されないから微細で，遍在するから遍く行きわたり，原因を欠くから常住で，動かないから不動である．</p><p>完全に満ちているから衰えず，主であることによって支配するものである．このシヴァの原理が語られた．それはすべての道の上に確立している．</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>第3偈の十の規定を，それぞれの理由を添えて自ら説明する三偈．</p></div>
+</div>
+<div class="mula" id="b217">
+  <span class="ref">Vṛtti ad 4.4–6</span>
+  <div class="src deva" lang="sa">अनन्तत्वात्संख्यापरिमाणमप्रमेयमसंख्यातम् । कथम् । यतः पदार्थानामानन्त्यात् प्रतिपदार्थं च तदधिष्ठातृत्वेन व्यवस्थितमनन्तं, तेषां भेदात्तदभिन्नमपि भिन्नमिव लक्ष्यते । साधकैश्चासंख्यातैः पृथक्पृथक्समानकालमप्याह्य तत्पूज्यत इत्येतस्मादुपचारबीजाद-संख्यातम् प्यनन्तत्वात् ।</div>
+  <div class="tr"><p>「無限であるから」，数と量について「計り知れない」，すなわち数えられない．どうしてか．事物は無限であり，その一つ一つの事物にその支配者として確立しているので，［シヴァは］無限である．それらの区別によって，区別されていないにもかかわらず区別されているかのように見える．また数えきれない修行者（sādhaka）たちによって，同時に別々に勧請されて崇拝される．この転用の根拠によって，無限であるから数えられない［と言われる］のである．</p></div>
+</div>
+<div class="mula" id="b218">
+  <span class="ref">Vṛtti ad 4.4–6</span>
+  <div class="src deva" lang="sa">किं चानिर्देश्यमलक्ष्यतः । न तत्प्रत्यक्षानुमानाभ्यां लक्ष्यते - एवंभूतमेतदिति । न चालक्षितं हि निर्देष्टुं शक्यते । एतदुक्तं भवति - “पशुप्रमाणानामगोचरं तत्” इति ।</div>
+  <div class="tr"><p>さらに「特徴づけられないから指し示しえない」．それは知覚や推理によって「これはこのようなものだ」と特徴づけられない．そして特徴づけられないものは指し示すことができない．次のことが言われている．「それは縛られた魂の認識手段の対象ではない」と．</p></div>
+</div>
+<div class="mula" id="b219">
+  <span class="ref">Vṛtti ad 4.4–6</span>
+  <div class="src deva" lang="sa">किं चानौपम्यमसादृश्यात् । न तत्सदृशं किंचिदस्ति । मुक्तात्मान इति चेत् । मुक्तात्मभिः सहैतच्छिवत्वं विवक्षितमित्येके । वयं तु ब्रूमः - ते हि न तत्सदृशाः, यतस्तेषां तत्प्रसादजं शिवत्वं, तस्यानादिसिद्धं शिवत्वमिति ।</div>
+  <div class="tr"><p>さらに「似たものがないから比べるものがない」．それに似たものは何もない．［反論］解脱した魂たちがそうである．［答］ある人々は「ここでは解脱した魂たちとともにこのシヴァ性が意図されている」と言う．しかし我々は言う．彼らはそれに似ていない．彼らのシヴァ性はその恩寵から生じたものであるが，それ（シヴァ）のシヴァ性は無始以来成就しているからである．</p></div>
+</div>
+<div class="mula" id="b220">
+  <span class="ref">Vṛtti ad 4.4–6</span>
+  <div class="src deva" lang="sa">किं च विमलत्वादनामयम् । आमया दोषाः पुरुषं दूषयन्ति, अशुचिं विकृतमिव कुर्वन्तीति । ते च द्विविधाः सहजाश्चागामिनश्च । सहजा अचेतनादिसूत्रपरिपठिता अज्ञत्वादयः । आगामिनो मायेयाः कार्माश्च । ते च पुंसो मलत्वे सति दृष्टाः । शिवतत्त्वं तु स्वभावविमलं सततप्रज्वलितं सर्वार्थदृक्क्रियम् । अतस्तदनामयम् । मल एव वामयम्, तच्छून्यत्वादनामयमित्युक्तम् ।</div>
+  <div class="tr"><p>さらに「垢がないから病がない」．「病」とは，魂を損なう，すなわち不浄なもの・変質したもののようにする欠点である．それには二種ある．生得のものと外来のものとである．生得のものは，「精神をもたない」云々のスートラ（1.6）で挙げられた無知などである．外来のものは，マーヤーに属するものとカルマンに属するものである．それらは魂にマラがあるときに見られる．しかしシヴァの原理は本性として垢がなく，常に燃え輝き，一切の対象についての見と作用とをもつ．それゆえそれには病がない．あるいはマラこそが病であり，それを欠くので「病がない」と言われたのである．</p></div>
+</div>
+<div class="mula" id="b221">
+  <span class="ref">Vṛtti ad 4.4–6</span>
+  <div class="src deva" lang="sa">किं च सूक्ष्मं चानुपलभ्यत्वात् । स्वसंवेद्यं स्वानुभूतिलक्षणं स्यात् पशुप्रमाणैरनुपलभ्यत्वात् । केन तर्ह्युपलभ्यते । पतिप्रमाणेन । तच्च पतिसामर्थ्यादनुगृहीतं पुंसश्चैतन्यम् । तेन हि पुमांस्तच्छक्तयधिष्ठितेन शक्तिसहितं शिवत्वं पश्यति । पतिसामर्थ्यमपि प्रमाणस्य व्यञ्जकत्वात् प्रमाणमित्युच्यते । तच्च यत्र यत्र शब्दादौ पुंसश्चित्संबन्धात् तत्समाधिष्ठाय तमभिव्यनक्तीति तस्य तस्याख्यया प्रोच्यते । लोकप्रसिद्ध्या तु तस्य व्यक्तिस्थानं शैवाख्यो ग्रन्थः शैवं प्रमाणम् । स केन कृतः । शिवेन कृतोऽवगम्यते विशिष्टप्रतिपादनतोऽविच्छिन्नात् । स किमर्थं करोति । पुद्गलानामनुग्रहाय । तस्य हि सर्वानुग्राहकत्वं स्वभावः । स च पुद्गलानामनुग्रहाय प्रवृत्तः । इदमालोचयति - अमी हि पुमांसः परश्रेयोभाजः, न चैषामेतत्परिज्ञानसाधनम् मत्परिज्ञानं च विना मत्सायुज्यमन्यानि च पशूकसाधनासाध्यानि फलानि भवन्ति, न चैषां प्रोक्तविषयपरिज्ञानं स्वतः पाशसंनिरुद्धशक्तित्वात्, नापि पाशेभ्यस्तेषां संनिरोधकत्वात्, अतोऽहमेषां स्वयमात्मानमन्यानि पशुमताप्रसिद्धानि साधनानि प्रकाशयामीत्येवमालोच्य अहमीदृश एतानि साधनान्येभिर्मत्सायुज्यमन्यानि च फलानि भवन्तीत्येवंविधमनुग्रहं करोति ।</div>
+  <div class="tr"><p>さらに「知覚されないから微細である」．縛られた魂の認識手段によっては知覚されないので，自ら知られるもの，自らの経験を特徴とするものであろう．［問］それならば何によって知覚されるのか．［答］主という認識手段によってである．そしてそれは，主の能力によって恩寵を受けた魂の精神性である．主の力に支配されたそれによって，魂は力を伴ったシヴァ性を見るのである．主の能力も，認識手段を顕わにするものであるので，認識手段と言われる．そしてそれ（主の能力）は，言葉など，魂の精神と結びつくものがあればどこででも，それを拠り所としてそれ（精神）を顕わにするので，そのそれぞれの名で呼ばれる．しかし世間でよく知られているところでは，その顕現の場所は「シャイヴァ」と呼ばれる書，すなわちシャイヴァの認識手段（聖典）である．</p><p>［問］それは誰によって作られたのか．［答］途切れることのない特別な教示によって，シヴァによって作られたと理解される．［問］彼は何のためにそれを作るのか．［答］魂たちに恩寵を与えるためである．すべてに恩寵を与えることが彼の本性だからである．そして彼は魂たちに恩寵を与えるために働き，こう考える．「これらの魂は最高の至福にあずかる者である．しかし彼らにはそれを知る手段がなく，私を知ることなしには，私との合一も，縛られた魂の手段では成就できない他の果報もない．そして彼らは，述べられた対象についての知を，自らは得られない．束縛によって力を覆われているからである．束縛から［得ることも］できない．［束縛は］それを妨げるものだからである．それゆえ私は自ら，彼らのために私自身と，縛られた魂の教えには知られていない他の手段とを明らかにしよう」と．このように考えて，「私はこのような者である．これらが手段である．これらによって私との合一と他の果報がある」というしかたで恩寵を与えるのである．</p></div>
+</div>
+<div class="mula" id="b222">
+  <span class="ref">Vṛtti ad 4.4–6</span>
+  <div class="src deva" lang="sa">कथं हि तद्वचः प्रमाणम् । यस्मादसौ विमलो निरामयः सर्वार्थविषयज्ञानोपेतानुग्राहकप्रभुः । दृष्टार्थानि च तद्वचांसि फलवन्त्युपलक्ष्याणि, अदृष्टार्थानि च तथैव फलवन्तीत्यनुमीयते । ननु च शिवेनागमः कृतः, आगमाच्च शिवो ज्ञायत इतीतरेतराश्रयता स्यात् समानत्वात् । समानयोरितरेतराश्रयता । शिवस्त्वागमस्यैव कर्ता, आगमस्तु शिववस्तुज्ञापक इत्यनयोः कारकज्ञापकभावान् समानत्वम् । असमानत्वाच्च नेतरेतराश्रयता । लोके हि यथा कश्चिदाह - देवदत्तोऽहमायात इति । इतरस्तु तद्वाक्यादेव प्रतिपद्यते - देवदत्तोऽयमायात इति न च देवदत्तस्य तद्वाक्यस्य चेतरेतराश्रयता । केचित्त्वन्येनायं शिवादिविदा पुरुषेणागमः कृत इति तन्न युक्तम्, यतः पुंसः शिवादिविज्ञानं न स्वतो नापि पाशेभ्य इत्युक्तम् । शिवप्रसादादिति चेत्, न किंचित् । अपरे तु नित्य एवायमागमः शिवादिप्रकाशकः पूर्वं दीक्षा[i] विधत्ते निर्माल्यभक्षणादीनि च प्रतिषेधयतीति । अत्र च स्वायम्भुवरौरवमित्यादि प्रकर्षाच्चैतद् द्रष्टव्यमिति । किमयं पक्षो ग्राह्यः । ग्राह्य एव यदि शब्दस्य नित्यत्वे युक्तयो भवन्ति नेतरथा । शैवं नित्यमनित्यं वा भवतु तथाप्यन्य[स्य न] प्रामाण्यम् । कुतः । इतरप्रमाणगम्येऽर्थे निःसंदिग्ध[i] बाधितां च प्रतिपत्तिं जनयतीति । अनित्यपक्षे विशेषः । दृष्टाकारजन्यं यत्तदप्रमाणम्, इदं तु शिवेनादृष्टाकारेण कृतमित्यनेन तथोक्तमित्यलमतिप्रसङ्गेन ।</div>
+  <div class="tr"><p>［問］どうしてその言葉は認識手段なのか．［答］彼は垢がなく，病がなく，一切の対象についての知をそなえた，恩寵を与える主だからである．そして，見える対象に関するその言葉が果報をもつことが観察され，見えない対象に関するものも同様に果報をもつと推理される．</p><p>［反論］しかし聖典はシヴァによって作られ，聖典からシヴァが知られるので，相互依存（itaretarāśraya）になる．同類だからである．［答］相互依存は同類のものの間で［生じる］．しかしシヴァは聖典の作者であり，聖典はシヴァという実在を知らせるものである．このように両者は作るもの・知らせるものという関係にあるので，同類ではない．そして同類でないので相互依存はない．世間でも，たとえばある者が「私デーヴァダッタが来た」と言い，他の者がその文そのものから「このデーヴァダッタが来た」と理解する．しかしデーヴァダッタとその文との間に相互依存はない．</p><p>ある人々は「この聖典は，シヴァなどを知る別の人によって作られた」と言うが，それは正しくない．魂のシヴァなどについての知は，自らからでも束縛からでもない，と述べたからである．［反論］シヴァの恩寵から［知を得た］というなら，［答］それでは何も［あなたの主張に］加わらない．また他の人々は言う．「この聖典は常住であり，シヴァなどを照らし出し，まずディークシャーを規定し，［最後に］捧げ物の残り（nirmālya）を食べることなどを禁じる．そしてこの場合，『スヴァーヤンブヴァ』『ラウラヴァ』などの［名］は，［伝えた者の］卓越によるものと見るべきである」と．この見解は受け入れるべきか．言葉の常住性について道理があるなら受け入れるべきであり，そうでなければ［受け入れるべきでは］ない．シャイヴァ［の聖典］が常住であれ無常であれ，いずれにせよ他のもの［聖典］には権威はない．なぜか．他の認識手段で知られる対象について，［他の聖典は］ときに疑いのない，ときに否定される理解を生じさせるからである．無常［の聖典］という立場では区別がある．見える姿の者から生じたものは認識手段ではないが，これは見える姿をもたないシヴァによって作られたので，それゆえそう述べられたのである．過度の議論はこれで十分である．</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>シヴァ聖典の権威論．①作者はシヴァ（ミーマーンサーの聖典非人為説を退ける），②シヴァと聖典の「相互依存」の論難への応答（「私デーヴァダッタが来た」の例），③聖典常住説への条件つき言及．『スヴァーヤンブヴァ』という書名は伝承者スヴァヤンブーの名による．</p></div>
+</div>
+<div class="mula" id="b223">
+  <span class="ref">Vṛtti ad 4.4–6</span>
+  <div class="src deva" lang="sa">किं च व्यापकत्वाच्च सर्वगम् । न पर्यायेण सर्वत्र गच्छतीति ।</div>
+  <div class="tr"><p>さらに「遍在するから遍く行きわたる」．順に［一つずつ］すべての場所に行くのではない．</p></div>
+</div>
+<div class="mula" id="b224">
+  <span class="ref">Vṛtti ad 4.4–6</span>
+  <div class="src deva" lang="sa">किं च नित्यं कारणशून्यत्वात् । कारणवद्वस्तु नित्यं चानित्यं च दृष्टम् । अकारणवन्नित्यमेवेति ।</div>
+  <div class="tr"><p>さらに「原因を欠くから常住である」．原因をもつものは，常住のものも無常のものも見られる．原因をもたないものは常住のみである．</p></div>
+</div>
+<div class="mula" id="b225">
+  <span class="ref">Vṛtti ad 4.4–6</span>
+  <div class="src deva" lang="sa">किं चाचलत्वाच्च तद् धुवम् । न तत् केनचित् संचाल्यते, नापि ततो विक्षोभ्यत इति ।</div>
+  <div class="tr"><p>さらに「動かないから不動である」．それは何ものによっても動かされず，それによって乱されることもない．</p></div>
+</div>
+<div class="mula" id="b226">
+  <span class="ref">Vṛtti ad 4.4–6</span>
+  <div class="src deva" lang="sa">किं चाव्ययं परिपूर्णत्वात् । यदि हि तद् व्योमवङ्मवेत्तदा परिच्छेद्यमप्युपलभ्यते ।</div>
+  <div class="tr"><p>さらに「完全に満ちているから衰えない」．もしそれが虚空のようであれば，区切られるものとしても知覚されるであろう．</p></div>
+</div>
+<div class="mula" id="b227">
+  <span class="ref">Vṛtti ad 4.4–6</span>
+  <div class="src deva" lang="sa">किं च स्वामिभावातथेश्वरम् । स्वामिभावं प्रभुत्वं सकलकारकस्य वशित्वं चैश्वर्यम् । तदस्याप्रतिहतं निरतिशयं विद्यत इतीश्वरम् ।</div>
+  <div class="tr"><p>さらに「主であることによって支配するもの」．主であること，すなわち統べること，すべての行為要素を支配することが自在性である．それがこの［シヴァ］には妨げられず，これ以上のもののないかたちで存在するので「支配するもの」である．</p></div>
+</div>
+<div class="mula" id="b228">
+  <span class="ref">Vṛtti ad 4.4–6</span>
+  <div class="src deva" lang="sa">शिवतत्त्वमिदं प्रोक्तमित्यनेनादिसूत्रोक्तशिवपदमुपसंहरति, न तु समानजातीयं चैतत्पदमिति ज्ञापयति । तत्त्वाध्वनोऽप्यतिरिच्यत इति । यतः सर्वाध्वोपरि संस्थितमित्यतः सदाशिवप्रान्तस्य तत्त्वाध्वन उपरि संस्थितम् । सर्व एवाध्वानस्तत्र प्रविशन्तीति । तत्रेयमा-शङ्का – किं सर्वेषामध्वनामधो व्यवस्थितं तत्, आहोस्विदुपरि । तन्निवृत्यर्थं सर्वाध्वोपरि संस्थितम् । सर्वस्य षट्प्रकारस्याध्वन अधिष्ठातृत्वेन संस्थितम् । तत्र वर्णभुवनकलाध्वनामुपरि संस्थितमेव । तत्त्वाध्वनोऽपि सदाशिवप्रान्तस्योपरि संस्थितमित्युक्तम् । पदमन्त्राध्वनोरप्युपरि [सं]स्थितम् । यतः पदमन्त्राश्चाप्यस्य व्यक्तिस्थानमधिष्ठेयमूर्तिरिति वस्तुस्थित्यैवमुक्तम् ।</div>
+  <div class="tr"><p>「このシヴァの原理が語られた」によって，最初のスートラ（1.2）で述べられたシヴァの位［の説明］を締めくくる．そしてこの位が［他の原理と］同類ではないことを知らせる．原理の道をも超えている，ということである．「すべての道の上に確立している」とあるので，サダーシヴァを終わりとする原理の道の上に確立している．すべての道がそこに入るのである．</p><p>ここで次の疑いが生じる．それはすべての道の下に位置するのか，上にか．それを除くために「すべての道の上に確立している」．六種のすべての道の支配者として確立している．そのうち，音素・世界・カラーの道の上に確立していることは言うまでもない．サダーシヴァを終わりとする原理の道の上にも確立していると述べた．語の道とマントラの道の上にも確立している．語とマントラとはこれ（シヴァ）の顕現の場所であり，支配されるべき身体であるので，事物のあり方に従ってこのように述べられたのである．</p></div>
+</div>
+<h3 class="sub-h" id="h4-3"><span class="snum">4.3</span>オームとしてのシヴァ <span class="sk"><i>oṃkārātmā śivaḥ</i></span></h3>
+<div class="mula" id="b229">
+  <span class="ref">Vṛtti ad 4.4–6</span>
+  <div class="src deva" lang="sa">तदात्मतामप्युपेत्येतद्भातीत्याह – ओंकारात्मतया भातीत्यादि ।</div>
+  <div class="tr"><p>それ（道）を本質とするものとなって輝くことを述べる．「オームを本質として輝く」云々——</p></div>
+</div>
+<div class="mula sutra root" id="b230">
+  <span class="ref">SvSS 4.7</span>
+  <div class="src deva" lang="sa">ओंकारात्मतया भाति शान्त्यतीतः परः शिवः ।<br>बीजपङ्कजमध्यस्थः समस्ताध्वमुखः प्रभुः ॥ ७ ॥<span class="kno">4.7</span></div>
+  <div class="src ia vi" lang="sa-Latn">oṃkārātmatayā bhāti śāntyatītaḥ paraḥ śivaḥ |<br>bījapaṅkajamadhyasthaḥ samastādhvamukhaḥ prabhuḥ || 7 ||</div>
+  <div class="tr"><p>最高のシヴァは，オームを本質として輝く．シャーンティを超え，種子［音］の蓮華の中央にあり，すべての道の頂にある，主である．</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>シヴァと六道の関係．語の道・マントラの道ではシヴァはオーム（またはその最上位）と区別されず，カラー・世界・音素の道ではそれらを「超えて」いる．シャーンティ（śānti）は五つのカラーの第四で，その上がシャーンティヤティーター（śāntyatītā）．</p></div>
+</div>
+<div class="mula" id="b231">
+  <span class="ref">Vṛtti ad 4.7</span>
+  <div class="src deva" lang="sa">पदाध्वन्योंका[रः] ततो न व्यतिरिच्यत इति । तत्रैव ह्योंकाररूपिणं शिवं ध्यात्वा योगः कर्तव्यः, न पुनस्ततोऽपि वियुज्यते [तदव्य]तिरिक्त इति । यतश्चोंकारात्मतया भाति, ततो मन्त्रात्मनोऽपि न व्यतिरिच्यते, यस्मात्तत्राप्योंकारोऽस्ति, नवव्यूहोऽक्षरादिक इति वचनात्, अक्षरश्चोंकारश्चेति । तत्राप्यपनयक्रमेणावसानिके व्यूहे शिवं ध्यात्वा योगः कर्तव्यः, न पुनस्ततो वियुज्यत इति ।</div>
+  <div class="tr"><p>語の道においてオームは，それ（シヴァ）と区別されない．そこでこそ，オームのかたちをしたシヴァを瞑想して［弟子の魂との］結合（yoga）がなされるべきであり，その後それから切り離されることはない．［オームは］それと区別されないからである．そしてオームを本質として輝くので，マントラから成る［道］とも区別されない．そこにもオームがあるからである．「九つの群（vyūha）はアクシャラなどである」と言われ，アクシャラとはオームのことだからである．そこでも，取り除きの順序によって最終の群においてシヴァを瞑想して結合がなされるべきであり，その後それから切り離されることはない．</p></div>
+</div>
+<div class="mula" id="b232">
+  <span class="ref">Vṛtti ad 4.7</span>
+  <div class="src deva" lang="sa">शान्त्यतीतः परः शिवः । शान्तिरिति योऽध्वा कलाभुवनाख्यस्तदतीतः । बीज-पङ्कजमध्यस्थः बीजं पङ्कजमयासनम्, वर्णाध्वनोऽप्यतीत इति यावत् । समस्ताध्वमुखः प्रभुः । एष्वपि कलाभुवनवर्णाध्वस्वसौ नास्तीति । ततः प्रभृत्यारब्धव्यः, न ते तं विना भवन्तीति । एतदुक्तम् - कलादीक्षादौ पृथक्शान्तिकलादितः पञ्चमन्त्रतनोः शिवभट्टार-[काच्चो]द्धृत्य तद्व्यतिरिक्ते शिवे योजयितव्यः शिष्यः । नैवं बुद्धिः कर्तव्या । पदाध्ववत् कलाद्यध्वानः तदावसानिकवस्तु शान्तिकलादितोऽपि न वियुज्यत इति ।</div>
+  <div class="tr"><p>「シャーンティを超えた最高のシヴァ」．シャーンティとは，カラーの道と世界の道と呼ばれる道であり，それを超えている．「種子の蓮華の中央にある」とは，種子［音］が蓮華から成る座であるということで，音素の道をも超えている，という意味である．「すべての道の頂にある主」．［問］これらカラー・世界・音素の道には彼はいないのか．［答］彼から始めて［結合は］なされるべきである．それらは彼なしにはないからである．</p><p>次のように言われている．「カラーのディークシャーなどでは，シャーンティ・カラーなどから別々に，五つのマントラを身体とするシヴァ尊から［弟子を］引き出して，それとは区別されたシヴァに弟子を結びつけるべきである」と．このように考えるべきではない．語の道と同様に，カラーなどの道でも，その最終の項はシャーンティ・カラーなどからも切り離されないのである．</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>ディークシャーにおける最終段階の扱いをめぐる議論．別の説（最後に五つのマントラから成るシヴァ像から弟子を引き出し，別のシヴァと結合させる）をサディヨージョーティスは退け，最終の項（シヴァ）はどの道でも切り離されない，とする．</p></div>
+</div>
+<div class="mula" id="b233">
+  <span class="ref">Vṛtti</span>
+  <div class="src deva" lang="sa">ततः सदाशिवं तत्त्वमित्यादि । ततः प्रभृतित [आ] समाप्तेः सूत्राणां गुरुसंप्रदायादुक्तमर्थमल्पबुद्धयोऽप्यवधारयितुं शक्नुवन्तीत्युपरम्यते ।</div>
+  <div class="tr"><p>「それから，サダーシヴァの原理を」云々．これより始めてスートラの終わりまでは，師の伝承によって，理解の乏しい者でもその意味を確定できるので，［註は］ここで止める．</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>サディヨージョーティスの註はここで終わる．本文はこの後，技術的な内容（サダーシヴァの原理以下）へ移るが，Filliozat によれば，註者は思索と道理を要する部分だけを註し，実践で師から学ぶ部分は省いたらしい．Filliozat 版も，註の付いたこの範囲（第4章第7偈まで）を刊行している．</p></div>
+</div>
+<div class="mula sutra" id="b234">
+  <span class="ref">結びの偈</span>
+  <div class="src deva" lang="sa">मन्दमतिकुमुदवृन्दबोधजनिका समासतो रचिता ।<br>एषा वृत्तिज्योत्स्ना शिवमतचन्द्रस्य निर्मला महि[ता] ॥</div>
+  <div class="src ia vi" lang="sa-Latn">mandamatikumudavṛndabodhajanikā samāsato racitā |<br>eṣā vṛttijyotsnā śivamatacandrasya nirmalā mahi[tā] ||</div>
+  <div class="tr"><p>鈍い心という睡蓮の群れを目覚めさせるために簡潔に作られた，シヴァの教えという月の，汚れなく尊いこの註釈の月光．</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>作者の結びの偈（アーリヤー律）．註の名 vṛtti と月光（jyotsnā）とを掛け，作者名サディヨージョーティス（jyotis「光」）を暗示する．睡蓮（kumuda）は月光で開く花．</p></div>
+</div>
+<div class="mula quote" id="b235">
+  <span class="ref">奥書</span>
+  <div class="src deva" lang="sa">इति स्वायम्भुवसूत्रसंग्रहे चतुर्थस्याध्यायस्य सद्योज्योतिष्कृता टीका समाप्ता ॥</div>
+  <div class="tr"><p>以上，『スヴァーヤンブヴァ・スートラサングラハ』第4章へのサディヨージョーティス作の註，終わる．</p></div>
+</div>
+</section>
+
+<footer class="wrap">
+  <p><strong>テキストについて</strong>　底本：Pierre-Sylvain Filliozat (ed. and tr.), <i>The Tantra of Svayaṃbhū, vidyāpāda, with the commentary of Sadyojyoti</i>, Kalāmūlaśāstra Series 13, New Delhi: Indira Gandhi National Centre for the Arts / Delhi: Motilal Banarsidass, 1994（仏語版 <i>Le Tantra de Svayaṃbhū, vidyāpāda, avec le commentaire de Sadyojyoti</i>, Genève: Droz, 1991）。本文は同書のデジタル化画像の OCR から起こし，異読の番号を除いた。偈のローマ字転写は機械的に付けたもの。</p>
+  <p>和訳と解説はこのページのためにサンスクリットから作成した。そのうえで同書の英訳と照合し，解釈が分かれる箇所は原則として英訳の解釈に従った。英訳の文章そのものは引用していない。</p>
+  <p>関連：<a href="svayambhuva-guide.html">図解 スヴァーヤンブヴァ・スートラサングラハ</a>／<a href="paramoksanirasa-taiyaku.html">パラモークシャニラーサ 対訳</a>／<a href="mokshakarika-taiyaku.html">モークシャ・カーリカー 対訳</a>／<a href="nareshvarapariksa-taiyaku.html">ナレーシュヴァラ・パリークシャー 対訳</a>／<a href="taiyaku-links.html">対訳リンク集</a></p>
+</footer>
+</main>
+</body>
+</html>
