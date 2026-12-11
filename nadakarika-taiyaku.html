@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nādakārikā 対訳</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Devanagari:wght@400;600&display=swap">
+<style>
+
+/* Layout: 読み物の1カラム（約44em）。図と表は同じ幅の白いパネル。節はテキストの頁順に並べ、各節の頭に原典の頁番号を置く。 */
+:root{
+  --paper:#F2F4F6; --card:#FFFFFF; --ink:#17212B; --muted:#56616E; --line:#D3D9E0;
+  --accent:#0E6673; --accent-soft:#DCEEF0;
+  --jati:#B0432B; --jati-soft:#F8E2DB;
+  --ans:#2C7A4B; --ans-soft:#DDF0E3;
+  --gold:#8F6400; --gold-soft:#F6EBCF;
+  --band:#E5EAF0; --tz:#6A4C9C;
+  --f-display:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-body:"Gentium Book Plus","Zen Kaku Gothic New","Hiragino Sans","Yu Gothic","Noto Sans JP",serif;
+  --f-ia:"Gentium Book Plus","Noto Serif","Times New Roman",serif;
+  --measure:44em;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; --tz:#B9A2EE; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; --tz:#B9A2EE; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.9;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:var(--measure);margin-inline:auto}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.35;margin:0}
+h2{font-size:clamp(1.5rem,4.2vw,2rem);font-weight:800}
+h3{font-size:1.18rem;font-weight:800;margin-top:2.2em;margin-bottom:.5em}
+p{margin:0 0 1em}
+a{color:var(--accent)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+i,.ia{font-family:var(--f-ia)}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;color:var(--accent);font-weight:700}
+.muted{color:var(--muted)}
+.cap{font-size:.86rem;color:var(--muted);line-height:1.75}
+
+/* nav */
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line);
+  margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));
+  padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:auto;white-space:nowrap}
+nav.toc ol{list-style:none;margin:0 auto;padding:0;display:flex;gap:6px;max-width:var(--measure)}
+nav.toc a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-size:.84rem;
+  padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+nav.toc a b{font-family:var(--f-ia);color:var(--accent);font-weight:700}
+
+/* hero */
+header.hero{padding-block:44px 8px}
+.hero h1{font-size:clamp(2.3rem,8vw,3.6rem);font-weight:800;letter-spacing:.01em;margin-block:.2em .15em;font-family:var(--f-ia)}
+.hero .sub{font-family:var(--f-display);font-size:1.18rem;font-weight:600;margin-bottom:1.1em}
+.sample{display:inline-block;font-size:.8rem;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:6px;padding:2px 10px;margin-bottom:1em}
+
+section{padding-block:48px 8px;border-top:1px solid var(--line);margin-top:36px}
+section.first{border-top:0;margin-top:8px}
+.sec-head{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:baseline;margin-bottom:1em}
+.sec-no{font-family:var(--f-display);font-weight:800;font-size:2.4rem;line-height:1;color:var(--accent)}
+.sec-head .sub{grid-column:1 / -1;color:var(--muted);font-size:.92rem;margin-top:6px}
+.pg{font-family:var(--f-ia);font-size:.8rem;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:1px 7px;margin-right:6px;white-space:nowrap}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:12px;margin:0}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-width:0}
+.facts dt{font-size:.76rem;letter-spacing:.12em;color:var(--accent);font-weight:700}
+.facts dd{margin:4px 0 0;line-height:1.7}
+.facts small{color:var(--muted);font-size:.84rem}
+
+/* source text */
+.mula{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px 10px 10px 4px;padding:12px 16px;margin-block:1.2em}
+.mula .src{font-family:var(--f-ia);font-size:1.08rem;line-height:1.75}
+.mula .tr{font-size:.95rem;margin-top:6px;color:var(--ink)}
+.mula .ref{font-size:.76rem;letter-spacing:.08em;color:var(--muted);font-weight:700;display:block;margin-bottom:2px}
+.mula.sutra{border-left-color:var(--gold)}
+.mula.sutra .src{font-weight:700}
+
+/* tables */
+.tbl{overflow-x:auto;margin-block:1.2em 1.6em;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.65}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+thead th{font-size:.78rem;letter-spacing:.06em;color:var(--muted);background:var(--band);font-weight:700;white-space:nowrap}
+td.k{font-weight:700}
+td.k i{white-space:nowrap}
+td .sm{display:block;font-size:.8rem;color:var(--muted);font-weight:400}
+.tbl.min table{min-width:640px}
+tr.grp td{background:var(--band);font-weight:700;font-size:.8rem;letter-spacing:.04em}
+tr.here td{background:var(--gold-soft)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--f-ia)}
+
+/* pills */
+.pill{display:inline-block;font-size:.74rem;font-weight:700;padding:0 8px;border-radius:999px;white-space:nowrap;line-height:1.8}
+.pill.j{background:var(--jati-soft);color:var(--jati)}
+.pill.a{background:var(--ans-soft);color:var(--ans)}
+.pill.g{background:var(--gold-soft);color:var(--gold)}
+.pill.c{background:var(--accent-soft);color:var(--accent)}
+
+/* dialogue */
+.talk{display:grid;gap:10px;margin-block:1.2em}
+.talk .row{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;align-items:start}
+.talk .who{font-size:.8rem;font-weight:700;padding-top:10px;text-align:right;line-height:1.4}
+.talk .who i{display:block;font-weight:400;font-size:.78rem;color:var(--muted)}
+.talk .say{border-radius:10px;padding:10px 14px;font-size:.94rem;line-height:1.7;min-width:0}
+.talk .v .say{background:var(--accent-soft)} .talk .v .who{color:var(--accent)}
+.talk .j .say{background:var(--jati-soft)} .talk .j .who{color:var(--jati)}
+.talk .u .say{background:var(--ans-soft)} .talk .u .who{color:var(--ans)}
+@media (max-width:560px){.talk .row{grid-template-columns:minmax(0,1fr)}.talk .who{text-align:left;padding-top:0}}
+
+/* chart card */
+.karte{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);margin-block:1.2em}
+.karte div{padding:10px 14px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);min-width:0}
+.karte dt{font-size:.74rem;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.karte dt i{color:var(--accent);font-weight:700;margin-left:4px}
+.karte dd{margin:2px 0 0;font-size:.94rem;line-height:1.6}
+.karte-h{background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:10px 10px 0 0;font-weight:700;font-size:.9rem;margin-top:1.4em}
+.karte-h + .karte{border-radius:0 0 10px 10px;margin-top:0}
+
+/* figures */
+figure{margin:1.6em 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+figure .scroll{overflow-x:auto}
+figcaption{font-size:.86rem;color:var(--muted);margin-top:10px;line-height:1.75}
+figcaption b{color:var(--ink)}
+svg text{font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif}
+svg text.ia{font-family:var(--f-ia)}
+.s-ink{fill:var(--ink)} .s-muted{fill:var(--muted)} .s-acc{fill:var(--accent)} .s-jati{fill:var(--jati)} .s-ans{fill:var(--ans)} .s-gold{fill:var(--gold)}
+.s-card{fill:var(--card)} .s-paper{fill:var(--paper)} .s-accsoft{fill:var(--accent-soft)} .s-jatisoft{fill:var(--jati-soft)} .s-anssoft{fill:var(--ans-soft)} .s-goldsoft{fill:var(--gold-soft)} .s-band{fill:var(--band)}
+.st-line{stroke:var(--line)} .st-ink{stroke:var(--ink)} .st-muted{stroke:var(--muted)} .st-acc{stroke:var(--accent)} .st-jati{stroke:var(--jati)} .st-ans{stroke:var(--ans)} .st-gold{stroke:var(--gold)}
+.nofill{fill:none}
+
+/* callouts */
+.point{background:var(--gold-soft);border-radius:10px;padding:14px 18px;margin-block:1.4em}
+.point .lbl{font-size:.76rem;letter-spacing:.12em;font-weight:700;color:var(--gold);display:block;margin-bottom:2px}
+.point p:last-child{margin:0}
+
+/* quiz */
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-block:10px}
+summary{cursor:pointer;font-weight:700}
+details p{margin:.6em 0 0;font-size:.94rem}
+
+dl.gloss{display:grid;grid-template-columns:minmax(9em,auto) minmax(0,1fr);gap:0;margin:0;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+dl.gloss dt,dl.gloss dd{padding:7px 12px;border-bottom:1px solid var(--line);margin:0}
+dl.gloss dt{font-family:var(--f-ia);font-style:italic;font-weight:700;color:var(--accent)}
+dl.gloss dd{font-size:.93rem}
+@media (max-width:520px){dl.gloss{grid-template-columns:minmax(0,1fr)}dl.gloss dt{border-bottom:0;padding-bottom:0}}
+
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:.84rem;color:var(--muted)}
+footer p{margin-bottom:.6em}
+.vprose{font-weight:400;font-style:normal}
+.vind{display:inline-block;padding-left:2.5em}
+
+
+html,body{margin:0}
+body{overflow-x:clip}
+.mula .src.deva{font-family:"Noto Serif Devanagari","Sanskrit Text","Mangal",serif;font-size:1.12rem;line-height:2.05;overflow-wrap:anywhere}
+.mula.sutra .src.deva{font-weight:600}
+.mula .tr{font-size:.98rem;line-height:1.95;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.mula .exp{margin-top:12px;padding:12px 14px;background:var(--band);border-radius:8px;font-size:.92rem;line-height:1.9}
+.mula .exp .lbl{display:inline-block;font-size:.74rem;letter-spacing:.12em;font-weight:700;color:var(--accent);margin-bottom:4px}
+.mula .exp p{margin:0 0 .7em}
+.mula .exp p:last-child{margin-bottom:0}
+.mula .exp .stk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .stk .lbl{color:var(--gold)}
+.mula .exp .chk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .chk .lbl{color:var(--accent)}
+.mula .nt{font-size:.82rem;color:var(--muted);margin-top:6px;line-height:1.7}
+.mula .nt::before{content:"注　";font-weight:700;color:var(--gold)}
+.mula .ref{font-family:var(--f-ia)}
+.hero .deva-title{font-family:"Noto Serif Devanagari",serif;font-size:clamp(1.4rem,5vw,2rem);color:var(--accent);margin:0}
+.tbl td a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:10px;margin-block:1em}
+.howto div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.9rem;line-height:1.7}
+.howto b{display:block;font-size:.76rem;letter-spacing:.1em;color:var(--accent)}
+
+
+.mula.sutra .src.ia.vi,.mula .src.ia.vi{font-weight:400;font-style:italic;font-size:.98rem;color:var(--muted);line-height:1.7;margin-top:4px;overflow-wrap:anywhere}
+.kno{font-family:var(--f-ia);font-size:.72rem;font-style:normal;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:4px;padding:0 6px;margin:0 4px;white-space:nowrap}
+.mula .tr p,.mula .exp p{margin:0 0 .6em}
+.mula .tr p:last-child{margin-bottom:0}
+.sub-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+h5.sub-h{font-family:var(--f-display);font-size:.95rem;font-weight:700;margin:1.5em 0 .35em;color:var(--ink-2,var(--ink))}
+.kada ol{list-style:none;margin:0;padding-left:1.1em;border-left:1px solid var(--line)}
+.kada > ol{padding-left:0;border-left:0}
+.kada li{margin:.15em 0;line-height:1.6}
+.kada a{color:var(--ink);text-decoration:none}
+.kada a:hover{color:var(--accent);text-decoration:underline}
+.kada .n{font-family:var(--f-ia);font-size:.82rem;font-weight:700;color:var(--accent);margin-right:.5em}
+.kada .s{font-family:var(--f-ia);font-size:.8rem;font-style:italic;color:var(--muted);margin-left:.5em}
+.kada li.l1{margin-top:.7em}
+.kada li.l1 > a{font-weight:700}
+.kada details > summary{cursor:pointer;color:var(--muted);font-size:.9rem;margin-bottom:.4em}
+h4.sub-h{font-family:var(--f-display);font-size:1.02rem;font-weight:800;margin:1.8em 0 .4em;color:var(--ink)}
+.sub-h .snum{font-family:var(--f-ia);font-size:.85rem;font-weight:700;color:var(--accent)}
+.sub-h .sk{font-family:var(--f-ia);font-size:.85rem;font-weight:400;color:var(--muted)}
+.chapter-band{text-align:center;padding-block:64px 24px}
+.chapter-band .ch-title{font-size:clamp(1.9rem,6vw,2.6rem);margin-top:.2em}
+.mula .exp .stk.first{margin-top:0;padding-top:0;border-top:0}
+.point.stk-pt .lbl{color:var(--accent)}
+.mula .exp .stk.pv3 .lbl{color:var(--ans)}
+.mula .exp .stk.pv3 p{margin:0}
+.mula .exp .stk.tz .lbl,.howto b.tzb{color:var(--tz)}
+.mula .exp .stk.tz p{margin:0 0 .5em}
+.mula .exp .stk.tz p:last-child{margin-bottom:0}
+.mula .exp .stk.tz b{color:var(--tz);font-weight:700}
+.tznote{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--tz);border-radius:10px;padding:12px 16px;margin-top:1.2em;font-size:.92rem;line-height:1.85}
+.tznote h3{margin-top:0;color:var(--tz);font-size:1.05rem}
+.tznote ul{margin:.3em 0 0;padding-left:1.2em}
+.tznote li{margin-bottom:.35em}
+nav.toc a.chp{background:var(--accent);color:var(--card);border-color:var(--accent);font-weight:700}
+
+
+/* additions for the Tattvasaṃgraha page */
+.mula .tr blockquote.q{margin:.5em 0 .6em 1.2em;padding:2px 0 2px 12px;border-left:2px solid var(--line);color:var(--ink)}
+.mula .tr blockquote.q p{margin:0 0 .3em}
+.mula .tr p.cl{margin-top:-.3em}
+.mula .tr ol.lab{list-style:none;margin:.4em 0;padding:0 0 0 2.6em}
+.mula .tr ol.lab li{position:relative;margin:.2em 0}
+.mula .tr ol.lab li>.n{position:absolute;left:-2.6em;width:2.4em;text-align:right;color:var(--muted)}
+.mula .tw{overflow-x:auto;max-width:100%;margin:.5em 0}
+.mula .tr,.mula .exp{min-width:0;overflow-wrap:anywhere}
+.mula table.trt{width:auto;font-size:.86rem;border-collapse:collapse}
+.mula table.trt td{padding:2px 10px;border-bottom:0}
+.mula table.trt td.br{border-right:1px solid var(--line)}
+.mula table.trt td.bt{border-top:1px solid var(--line)}
+.mula table.trt td.bl{border-left:1px solid var(--line)}
+.mula table.trt td.ac{text-align:center} .mula table.trt td.ar{text-align:right}
+.mula .exp p{margin:0 0 .4em;line-height:1.85}
+.mula .exp p:last-child{margin-bottom:0}
+.mula :target{background:var(--gold-soft);border-radius:4px}
+.mula .ref a{color:var(--muted)}
+.mula .tr blockquote.trv,.mula .tr .vn{all:unset}
+
+</style>
+<style>
+/* additions for the Paramokṣanirāsa / Nādakārikā pages */
+.mula .nt{overflow-wrap:anywhere}
+.mula.quote{border-left-color:var(--line);background:var(--card)}
+.mula.quote .src.deva{font-size:1.04rem}
+.mula.root{border-left-color:var(--tz)}
+.mula.root .ref{color:var(--tz)}
+.kada .s{font-size:.76rem}
+.sec-head .sub .ia{font-style:italic;margin-right:6px}
+.chapter-band .ia{font-style:italic;margin-top:.4em}
+</style>
+</head>
+<body>
+<nav class="toc" aria-label="目次">
+  <ol>
+    <li><a href="#intro">入口</a></li>
+    <li><a href="#map">全体の地図</a></li><li><a href="#kada">科段</a></li><li><a href="#s1"><b>1</b>序——帰敬と提題</a></li><li><a href="#s2"><b>2</b>音素・語・文は表示する…</a></li><li><a href="#s3"><b>3</b>付論——スポータ説の批判</a></li><li><a href="#s4"><b>4</b>内的な認識を表示するも…</a></li><li><a href="#s5"><b>5</b>ナーダこそが表示するも…</a></li><li><a href="#s6"><b>6</b>ナーダは統覚・意・我執…</a></li><li><a href="#s7"><b>7</b>ナーダは生じ滅するもの…</a></li><li><a href="#s8"><b>8</b>マハーマーヤーは行為能…</a></li><li><a href="#s9"><b>9</b>聖典による論証</a></li><li><a href="#s10"><b>10</b>ナーダは覆い（カンチュ…</a></li><li><a href="#s11"><b>11</b>結論——各人の言葉の能力</a></li><li><a href="#s12"><b>12</b>結び</a></li>
+  </ol>
+</nav>
+
+<header class="hero wrap">
+  <div class="eyebrow">シャイヴァ・シッダーンタを読む</div>
+  <h1>Nādakārikā</h1>
+  <p class="deva-title" lang="sa">नादकारिका</p>
+  <p class="sub">バッタ・ラーマカンタ『ナーダ頌』（Nādakārikā）とアゴーラシヴァの註を，原文・和訳でテキスト順に読む</p>
+  <span class="sample">対訳　全25偈＋奥書偈と註</span>
+  <p>言葉はどこから来て，どうして対象を表すのか。シャイヴァ・シッダーンタの二元論の立場からこの問いに答える小品です。耳に聞こえる音素も，音素の集まりとしての語や文も，対象を表すことはできない。対象を表すのは，心の中で対象を考察するときの材料となる<strong>内なる言葉</strong>，すなわち<strong>ナーダ</strong>（nāda「響き」）である——前半（第1–12偈）はこれを論証します。</p>
+  <p>後半（第13–25偈）では，ナーダが統覚・意・我執などの心の原理とも，魂やその能力とも，不浄なマーヤーとも異なることを示し，その質料因として清浄な物質<strong>マハーマーヤー</strong>（ビンドゥ，クンダリニー）を立てます。註釈者アゴーラシヴァは，ラーマカンタが触れなかった文法家のスポータ説を取り上げ，詳しく批判しています（§3）。このページでは，Filliozat 1984 の校訂テクストを底本とした本文（デーヴァナーガリー）と，サンスクリットからの和訳とを，段落ごとに対照させました。必要に応じて「解説」を付けています。</p>
+</header>
+
+<main>
+<section id="intro" class="first wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">まず30秒で</h2></div>
+  <dl class="facts">
+    <div><dt>本偈の著者</dt><dd>Bhaṭṭa Rāmakaṇṭha（バッタ・ラーマカンタ）<br><small>10世紀後半のカシュミールのシッダーンタ学匠。ナーラーヤナカンタの子。本偈はもと，彼の『サールダトリシャティカーローッタラ』註（第1章5a）の中に置かれていたものを，独立させたものと考えられる</small></dd></div>
+    <div><dt>註釈</dt><dd>Aghoraśiva（アゴーラシヴァ）<br><small>12世紀の南インド，チダンバラムのシッダーンタ学匠。1157年ごろに活動。いわゆる「八論書」（Aṣṭaprakaraṇa）の多くに註を書いた</small></dd></div>
+    <div><dt>書名</dt><dd><i>Nādakārikā</i>（ナーダについての偈）<br><small>奥書の偈では『ナーダシッディ』（Nādasiddhi，ナーダの論証）と呼ばれる。韻律はギーティ（第6・13偈のみアーリヤー）</small></dd></div>
+    <div><dt>本文</dt><dd>Pierre-Sylvain Filliozat 1984 の校訂テクスト<br><small>デーヴァコーッタイ刊『アシュタプラカラナ』（D）と，写本 A・B・C・E，『サールダトリシャティカーローッタラ』ラーマカンタ註の刊本（P）にもとづく。本文の偈の区切り方と番号は Filliozat による</small></dd></div>
+    <div><dt>和訳</dt><dd>このページのためにサンスクリットから訳したもの<br><small>［　］は訳者の補い，（　）は言い換え・原語。【問】【答】は対論の話者の区別。Filliozat の仏訳と註を参照した</small></dd></div>
+    <div><dt>この対訳</dt><dd>92のブロック<br><small>原文の段落を単位として，偈・引用・註を区別して並べた</small></dd></div>
+  </dl>
+
+  <h3>このページの読み方</h3>
+  <div class="howto">
+    <div><b>番号</b>各ブロック左上の <span class="ia">NK k.7</span> は本偈（<i>Nādakārikā</i>），<span class="ia">Vṛtti ad k.7</span> はそこまでの偈に対するアゴーラシヴァの註。節見出しの <span class="pg">kk.8–10c</span> はその節が扱う偈の範囲</div>
+    <div><b>原文</b>デーヴァナーガリー。偈は金色の線のブロックで，下にローマ字転写を付けた。<span class="kno">k.4</span> は偈の番号。灰色の線は引用</div>
+    <div><b>和訳・注</b>サンスクリットからの訳。訳の下の<span style="color:var(--gold);font-weight:700">注</span>は主な異読。とくに D（Muktabodha の電子テクストと Dvivedi 1988 の版はこれに従う）の読みを示した</div>
+    <div><b>解説</b>灰色の欄。論の流れ，術語，論敵，典拠を短く説明した。多くは Filliozat の註による</div>
+  </div>
+
+  <div class="point"><span class="lbl">D との番号の違い</span><p>D（および Dvivedi 版）は，第16・17偈を偈として数える一方，§11 冒頭の註の一文（sa mahāmāyājanyo nādaḥ …）を偈として第24偈に数える。そのため D では第24・25偈が第25・26偈に，奥書の第26偈が第27偈になる。Filliozat は，ラーマカンタ自身が「二十五の偈」と言うことなどから，この一文を註と判断した。</p></div>
+</section>
+
+<section id="map" class="wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">全体の地図</h2><span class="sub">節の分け方と見出しはこのページで付けたもの。前半（§1–5）がナーダは表示するものであることの論証，後半（§6–11）がナーダと他の原理との区別とその質料因の確立（Filliozat の二部構成による）</span></div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>節</th><th>見出し</th><th>偈</th><th>小見出し</th></tr></thead>
+      <tbody>
+<tr><td class="num">§1</td><td class="k"><a href="#s1">序——帰敬と提題</a></td><td class="num">k.1</td><td class="sm">註釈者の帰敬偈・提題——ナーダは十のものと異なる</td></tr>
+<tr><td class="num">§2</td><td class="k"><a href="#s2">音素・語・文は表示するものではない</a></td><td class="num">kk.2–7</td><td class="sm">音素は表示するものではない・語や文も音素と別には聞かれない・最後の音素だけでは対象の知は生じない・残存印象を伴う最後の音素という説</td></tr>
+<tr><td class="num">§3</td><td class="k"><a href="#s3">付論——スポータ説の批判</a></td><td class="num">Vṛtti ad k.7</td><td class="sm">文法家のスポータ説・スポータは音素と別か，別でないか・音素による顕現の否定・遍在・常住の否定</td></tr>
+<tr><td class="num">§4</td><td class="k"><a href="#s4">内的な認識を表示するものとする説</a></td><td class="num">kk.8–10c</td><td class="sm">—</td></tr>
+<tr><td class="num">§5</td><td class="k"><a href="#s5">ナーダこそが表示するものである</a></td><td class="num">kk.10d–12</td><td class="sm">内なる囁きとしてのナーダ・話し手のナーダと聞き手のナーダ・ナーダなしに認識はない・『パラーキヤ』の文言の解釈</td></tr>
+<tr><td class="num">§6</td><td class="k"><a href="#s6">ナーダは統覚・意・我執・未顕現と異なる</a></td><td class="num">kk.13–14</td><td class="sm">—</td></tr>
+<tr><td class="num">§7</td><td class="k"><a href="#s7">ナーダは生じ滅するもの——質料因の要請</a></td><td class="num">kk.15–17</td><td class="sm">—</td></tr>
+<tr><td class="num">§8</td><td class="k"><a href="#s8">マハーマーヤーは行為能力・個我・マーヤーと異なる</a></td><td class="num">kk.18–20</td><td class="sm">—</td></tr>
+<tr><td class="num">§9</td><td class="k"><a href="#s9">聖典による論証</a></td><td class="num">kk.21–23a</td><td class="sm">清浄な道の質料因・ナーダの知と解脱——ディークシャーとの関係・マントラの原因として</td></tr>
+<tr><td class="num">§10</td><td class="k"><a href="#s10">ナーダは覆い（カンチュカ）とも異なる</a></td><td class="num">k.23bcd</td><td class="sm">—</td></tr>
+<tr><td class="num">§11</td><td class="k"><a href="#s11">結論——各人の言葉の能力</a></td><td class="num">kk.24–25</td><td class="sm">—</td></tr>
+<tr><td class="num">§12</td><td class="k"><a href="#s12">結び</a></td><td class="num">k.26</td><td class="sm">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="kada" class="wrap kada">
+  <div class="sec-head"><h2 style="grid-column:1/-1">詳しい科段</h2><span class="sub">このページで付けた節と小見出しを階層順に並べた。項目をクリックすると本文のその箇所へ移る</span></div>
+  <details open><summary>科段を開く／閉じる</summary>
+  <ol><li class="l1"><a href="#s1"><span class="n">1</span>序——帰敬と提題</a><ol><li class="l2"><a href="#h1-1"><span class="n">1.1</span>註釈者の帰敬偈</a></li><li class="l2"><a href="#h1-2"><span class="n">1.2</span>提題——ナーダは十のものと異なる</a></li></ol></li><li class="l1"><a href="#s2"><span class="n">2</span>音素・語・文は表示するものではない</a><ol><li class="l2"><a href="#h2-1"><span class="n">2.1</span>音素は表示するものではない</a></li><li class="l2"><a href="#h2-2"><span class="n">2.2</span>語や文も音素と別には聞かれない</a></li><li class="l2"><a href="#h2-3"><span class="n">2.3</span>最後の音素だけでは対象の知は生じない</a></li><li class="l2"><a href="#h2-4"><span class="n">2.4</span>残存印象を伴う最後の音素という説</a></li></ol></li><li class="l1"><a href="#s3"><span class="n">3</span>付論——スポータ説の批判</a><ol><li class="l2"><a href="#h3-1"><span class="n">3.1</span>文法家のスポータ説</a></li><li class="l2"><a href="#h3-2"><span class="n">3.2</span>スポータは音素と別か，別でないか</a></li><li class="l2"><a href="#h3-3"><span class="n">3.3</span>音素による顕現の否定</a></li><li class="l2"><a href="#h3-4"><span class="n">3.4</span>遍在・常住の否定</a></li></ol></li><li class="l1"><a href="#s4"><span class="n">4</span>内的な認識を表示するものとする説</a></li><li class="l1"><a href="#s5"><span class="n">5</span>ナーダこそが表示するものである</a><ol><li class="l2"><a href="#h5-1"><span class="n">5.1</span>内なる囁きとしてのナーダ</a></li><li class="l2"><a href="#h5-2"><span class="n">5.2</span>話し手のナーダと聞き手のナーダ</a></li><li class="l2"><a href="#h5-3"><span class="n">5.3</span>ナーダなしに認識はない</a></li><li class="l2"><a href="#h5-4"><span class="n">5.4</span>『パラーキヤ』の文言の解釈</a></li></ol></li><li class="l1"><a href="#s6"><span class="n">6</span>ナーダは統覚・意・我執・未顕現と異なる</a></li><li class="l1"><a href="#s7"><span class="n">7</span>ナーダは生じ滅するもの——質料因の要請</a></li><li class="l1"><a href="#s8"><span class="n">8</span>マハーマーヤーは行為能力・個我・マーヤーと異なる</a></li><li class="l1"><a href="#s9"><span class="n">9</span>聖典による論証</a><ol><li class="l2"><a href="#h9-1"><span class="n">9.1</span>清浄な道の質料因</a></li><li class="l2"><a href="#h9-2"><span class="n">9.2</span>ナーダの知と解脱——ディークシャーとの関係</a></li><li class="l2"><a href="#h9-3"><span class="n">9.3</span>マントラの原因として</a></li></ol></li><li class="l1"><a href="#s10"><span class="n">10</span>ナーダは覆い（カンチュカ）とも異なる</a></li><li class="l1"><a href="#s11"><span class="n">11</span>結論——各人の言葉の能力</a></li><li class="l1"><a href="#s12"><span class="n">12</span>結び</a></li></ol>
+  </details>
+</section>
+
+<section id="s1" class="wrap first">
+  <div class="sec-head"><span class="sec-no">1</span><h2>序——帰敬と提題</h2><span class="sub"><span class="pg">k.1</span></span></div>
+<h3 class="sub-h" id="h1-1"><span class="snum">1.1</span>註釈者の帰敬偈</h3>
+<div class="mula" id="b1">
+  <span class="ref">Vṛtti（帰敬偈）</span>
+  <div class="src deva" lang="sa">नादातीतं शिवं नत्वा नादज्ञानप्रसिद्धये ।<br>श्रीरामकण्ठरचितां व्याख्यास्ये नादकारिकाम् ॥</div>
+  <div class="tr"><p>ナーダを超えたシヴァに敬礼して，ナーダの知を成就させるために，聖ラーマカンタの作った『ナーダ・カーリカー』を，私は註解しよう．</p></div><div class="exp"><span class="lbl">解説</span><p>アゴーラシヴァの帰敬偈。ラーマカンタの本偈には帰敬偈がない。Filliozat によれば、本偈はもともとラーマカンタの『サールダトリシャティカーローッタラ』註の一部だったからである。それでもアゴーラシヴァはこれを独立の作品として扱い、自分の註の冒頭にシヴァへの敬礼を置いた。</p><p>シヴァが「ナーダを超えた」者と呼ばれるのは、ナーダが物質（acit）であり、シヴァは純粋な精神（cit）だからである。prasiddhi は「広く知られること」とも「成就」とも読める。後者なら、解脱の要因であるナーダの知を成就させることが本書の目的となる（Filliozat）。</p></div>
+</div>
+<h3 class="sub-h" id="h1-2"><span class="snum">1.2</span>提題——ナーダは十のものと異なる</h3>
+<div class="mula sutra" id="b2">
+  <span class="ref">NK k.1</span>
+  <div class="src deva" lang="sa">बुद्ध्यस्मितामनोभ्यो विद्यातो रागतः कलायाश्च ।<br>मायापुंशक्तिभ्यो नादो ऽन्यो दृश्यते ध्वनिभ्यो ऽपि ॥ १ ॥<span class="kno">k.1</span></div><div class="src ia vi" lang="sa-Latn">buddhyasmitāmanobhyo vidyāto rāgataḥ kalāyāśca |<br>māyāpuṃśaktibhyo nādo &#x27;nyo dṛśyate dhvanibhyo &#x27;pi || 1 ||</div>
+  <div class="tr"><p>統覚（buddhi）・我想（asmitā）・意（manas）とも，ヴィディヤー（vidyā）・ラーガ（rāga）・カラー（kalā）とも，マーヤー・個我（puṃs）・［個我の］能力とも，さらに音声（dhvani）とも異なるものとして，ナーダは見出される．</p></div><div class="exp"><span class="lbl">解説</span><p>ラーマカンタは前置きなしに、論証すべき主張（pratijñā）から始める。ナーダ（nāda、字義は「響き」）は、すでに知られている諸原理のどれとも異なる、と示すことで、その存在と本質を定めていく。</p><p>挙げられたものは三つずつの組になっている（Filliozat）。①心の三器官（統覚・我執・意）、②原質より上にあって魂を知と行為に向かわせる三つの「覆い」（ヴィディヤー・ラーガ・カラー）、③三つの原理（マーヤー・個我・その能力）。最後に、耳に聞こえる粗大な音声が加わる。</p><p>Filliozat は本書を二部に分ける。第1–12偈は、ナーダが対象を「表示するもの」（vācaka）であることを論証する。第13–25偈は、ナーダを他の諸原理から区別し、その質料因マハーマーヤーを立てる。</p></div>
+</div>
+<div class="mula" id="b3">
+  <span class="ref">Vṛtti ad k.1</span>
+  <div class="src deva" lang="sa">अस्मिताहङ्कारः । ततश्च बुद्ध्यादीनां मायान्तानां तत्त्वानां स्वकार्यैरेव सिद्धेः कार्यान्तरहेतुत्वे च प्रमाणाभावात्, पुरुषस्य तच्छक्तेश्चाविकारित्वेन वाक्समवायायोगात्, ध्वनीनां च स्थूलानामुत्पत्त्यपवर्गयोगित्वेन कारणान्तरापेक्षित्वात्, अपिशब्देन तदुद्भूतानां वर्णानां च क्रमभावित्वेनाभिधायकत्वानुपपत्तेः, तत्कारणत्वेन नादो दृश्यते, प्रमाणेन निश्चीयत इत्यर्थः ॥ १ ॥</div>
+  <div class="tr"><p>「アスミター」とは我執（ahaṅkāra）である．そして，［偈に挙げた］統覚からマーヤーまでの原理（tattva）は，それぞれ自らの結果によってのみ確立されるのであって，別の結果の原因であることには認識手段がないから．個我とその能力とは変化しないものなので，言葉と内属関係（samavāya）をもちえないから．粗大な音声は生起と消滅を伴うので，［自分とは］別の原因を必要とするから．また「も」（api）という語によって［示される］，それ（音声）から生じた音素（varṇa）も，順次に現れるものなので，表示するものであることが成り立たないから．［以上の理由で，］それら（言葉）の原因として，ナーダが「見出される」，すなわち認識手段によって確定される，という意味である．</p></div><div class="nt">B は -āpekṣitvāt を -āpekṣitatvāt と読む（Filliozat）。</div><div class="exp"><span class="lbl">解説</span><p>原理の存在は、その結果からの推論によって確立される。たとえば統覚は「これは壺だ」という決定から推論される。だから、ある原理に、その原理を定義する結果以外の結果を帰すことはできない。言葉を統覚などの所産とすることはできないのである（Filliozat）。</p><p>個我とその能力は精神（cit）であり、変化しない。変化するのは物質だけ、というのがシャイヴァ・シッダーンタの二元論の前提である。したがって言葉は個我からも生じない。</p><p>dhvani は耳で聞く具体的な音、varṇa は無数の具体音をまとめた音素の型である。ラーマカンタの偈は dhvani にしか触れない。アゴーラシヴァは dhvanibhyo 'pi の api から「音素からも」を読み込み、次の偈以下の議論につなげる。</p></div>
+</div>
+</section>
+<section id="s2" class="wrap">
+  <div class="sec-head"><span class="sec-no">2</span><h2>音素・語・文は表示するものではない</h2><span class="sub"><span class="pg">kk.2–7</span></span></div>
+<h3 class="sub-h" id="h2-1"><span class="snum">2.1</span>音素は表示するものではない</h3>
+<div class="mula" id="b4">
+  <span class="ref">Vṛtti ad k.1</span>
+  <div class="src deva" lang="sa">तथा हि —</div>
+  <div class="tr"><p>実際，</p></div>
+</div>
+<div class="mula sutra" id="b5">
+  <span class="ref">NK k.2</span>
+  <div class="src deva" lang="sa">श्रोत्रग्राह्या वर्णा उच्चरितध्वंसिनः क्रमस्थितयः ।<br>अपरस्परोपकारादविशिष्टा नार्थवाचका युक्ताः ॥ २ ॥<span class="kno">k.2</span></div><div class="src ia vi" lang="sa-Latn">śrotragrāhyā varṇā uccaritadhvaṃsinaḥ kramasthitayaḥ |<br>aparasparopakārādaviśiṣṭā nārthavācakā yuktāḥ || 2 ||</div>
+  <div class="tr"><p>耳で把握される音素は，発音されるとすぐに滅び，順次にしか存続しない．互いに助け合うことがないので，［互いによって］限定されておらず，対象を表示するものとして適切ではない．（第2偈）</p></div><div class="nt">D・E は -va を欠いて evāviśiṣṭā と読む（Filliozat）。</div><div class="exp"><span class="lbl">解説</span><p>音素が意味を表すと主張したのはミーマーンサー学派である。彼らによれば、意味の理解は音素の理解に続いて起こる。だから音素だけが知覚できる原因であり、知覚できない別の原因を探す必要はない（『シュローカヴァールッティカ』スポータ論95b–96）。</p><p>ただし音素が一定の意味を表すには、一定の順序で並び、互いに限定し合っていなければならない。さもなければ、どの音素も何でも意味しうる。ラーマカンタはこの「限定」を否定する。音素は発音されるとすぐに滅び、存続する瞬間も前後に並ぶだけなので、同時に存在して一つの結果に協力することができない。Filliozat は、この考えと表現が『マハーバーシャ』に由来すると指摘する。</p><p>uccaritadhvaṃsin は「発音されて、すぐに滅びる」。kramasthiti の sthiti は音素の存続の瞬間を指す。アゴーラシヴァはこの偈には註を付けていない。</p></div>
+</div>
+<h3 class="sub-h" id="h2-2"><span class="snum">2.2</span>語や文も音素と別には聞かれない</h3>
+<div class="mula" id="b6">
+  <span class="ref">Vṛtti ad k.2</span>
+  <div class="src deva" lang="sa">ननु पदान्येव तावत्प्रकृतिप्रत्ययविभागेनार्थप्रतीतिकारणानि भवन्तु, वाक्यमेव वा विशिष्टक्रियाकारकान्वयं तद्धेतुत्वेनास्तु, अत आह —</div>
+  <div class="tr"><p>【問】まず，語（pada）こそが，語基と接辞との区分によって，対象の理解の原因であるとしよう．あるいは，特定の行為と行為要素（kāraka）との結びつきをもつ文（vākya）こそが，その原因としてあるとしよう．——それで［作者は］述べる——</p></div><div class="nt">D は viśiṣṭakriyākārākānvayaṃ (rakānvitaṃ) と校訂者の推定を括弧に入れる。</div><div class="exp"><span class="lbl">解説</span><p>語は語基と接辞に分析でき、それぞれに意味がある。その意味どうしの関係を理解させる点で、語は音素とは別の組織された単位である。文も同様で、動詞と行為要素（行為者・対象など）の特定の関係は、文からしか理解されない（Filliozat）。</p></div>
+</div>
+<div class="mula sutra" id="b7">
+  <span class="ref">NK k.3ab</span>
+  <div class="src deva" lang="sa">न च वर्णव्यतिरिक्तं पदमन्यच्छ्रूयते ऽथ वाक्यं वा ।</div><div class="src ia vi" lang="sa-Latn">na ca varṇavyatiriktaṃ padamanyacchrūyate &#x27;tha vākyaṃ vā |</div>
+  <div class="tr"><p>また，音素とは別の語は聞かれない．あるいは［語とは］別の文も［聞かれない］．</p></div><div class="nt">C は padam を apy と読む（韻律に反する）。</div><div class="exp"><span class="lbl">解説</span><p>耳が捉えるのは音素だけである。atha と vā はふつう続けて「あるいは」の意味で使うが、ここでは離れている。anyat は vākyam にかかる（Filliozat）。</p></div>
+</div>
+<div class="mula" id="b8">
+  <span class="ref">Vṛtti ad k.3ab</span>
+  <div class="src deva" lang="sa">पदवाक्यैकदेशभूतानां वर्णानां क्षणविध्वंसित्वेन परस्परोपकाराभावस्योक्तत्वात्, तद्व्यतिरिक्तयोश्च पदवाक्ययोर्भेदेनादर्शनान्न तयोरप्यभिधायकत्वमिति ।</div>
+  <div class="tr"><p>語や文の部分である音素は，刹那に滅びるので互いに助け合わない，とすでに述べたから．また，それら（音素）とは別の語や文は，別個には見られないから．それゆえ，それら（語と文）にも表示するものであることはない．</p></div><div class="nt">D は parasparopakārakatvābhāva-、B は padavākyenābhedenā- と読む。</div>
+</div>
+<div class="mula" id="b9">
+  <span class="ref">Vṛtti ad k.3ab</span>
+  <div class="src deva" lang="sa">प्रत्यक्षनिराकृतत्वेनानुमानेनापि न तयोः सद्भाव इत्याह —</div>
+  <div class="tr"><p>知覚によって否定されているので，推論によってもそれら（語と文）の存在はない，と述べる——</p></div>
+</div>
+<div class="mula sutra" id="b10">
+  <span class="ref">NK k.3cd</span>
+  <div class="src deva" lang="sa">यच्चाक्षमिति निषिद्धं तत्सदिति निषिध्यते ऽन्यतो ज्ञातुम् ॥ ३ ॥<span class="kno">k.3</span></div><div class="src ia vi" lang="sa-Latn">yaccākṣamiti niṣiddhaṃ tatsaditi niṣidhyate &#x27;nyato jñātum || 3 ||</div>
+  <div class="tr"><p>そして，知覚されるもの（akṣa）であることを否定されたものは，ほかの手段によって存在すると知られることも否定される．（第3偈）</p></div><div class="nt">C は niṣidhyate を na śakyate と読む。</div><div class="exp"><span class="lbl">解説</span><p>akṣa はふつう「感官」を意味する名詞だが、ここでは pratyakṣa（知覚されるもの）と同じ意味の形容詞として、中性の yat の述語になっている（Filliozat）。</p><p>知覚によって存在しないと確かめられたものを、推論で立てることはできない。そうした論証因はニヤーヤでいう「［他の認識手段によって］否定されたもの」（bādhita）、すなわち似非論証因である。</p></div>
+</div>
+<div class="mula" id="b11">
+  <span class="ref">Vṛtti ad k.3</span>
+  <div class="src deva" lang="sa">एतदेवाशङ्कापूर्वं प्रपञ्चयति —</div>
+  <div class="tr"><p>まさにこのことを，疑問を示したうえで詳しく述べる——</p></div><div class="nt">D は -pūrvakam と読む。</div>
+</div>
+<div class="mula sutra" id="b12">
+  <span class="ref">NK k.4</span>
+  <div class="src deva" lang="sa">गौरिति नामादिपदं श्रोत्रग्राह्यं सदस्ति चेन्नैवम् ।<br>न गकारौकारविसर्जनीयबाह्यं यतो ऽन्यदत्रास्ति ॥ ४ ॥<span class="kno">k.4</span></div><div class="src ia vi" lang="sa-Latn">gauriti nāmādipadaṃ śrotragrāhyaṃ sadasti cennaivam |<br>na gakāraukāravisarjanīyabāhyaṃ yato &#x27;nyadatrāsti || 4 ||</div>
+  <div class="tr"><p>「ガウḥ（牛）」という，名詞などの語が，耳で把握されるものとして存在する，と言うなら，そうではない．そこには，ガ（g）・アウ（au）・ヴィサルジャニーヤ（ḥ）の外にある別のものはないからである．（第4偈）</p></div><div class="nt">D は yato を yad ato と読む（韻律に反する）。</div><div class="exp"><span class="lbl">解説</span><p>一つの偈の中に、反論（cet で示す）とその否定とが収められている。yataḥ はふつう節の頭に置くが、韻律のために後ろに回っている（Filliozat）。</p><p>反論は、文法学では語を名詞・動詞などの単位として扱う、というもの。答えは、gauḥ には三つの音素しかない、である。三つの音素の「集まり」は個々の音素とは「別」と言えても、音素の「外」にあるわけではない。anyat に bāhyam を加えたのは、この「集まり」という逃げ道を断つためである。</p></div>
+</div>
+<div class="mula" id="b13">
+  <span class="ref">Vṛtti ad k.4</span>
+  <div class="src deva" lang="sa">नामादीत्यादिग्रहणाद् रक्तेत्यादिविशेषणपदं गच्छतीत्यादिक्रियापदं च गृह्यते ॥ ४ ॥</div>
+  <div class="tr"><p>「名詞など」の「など」という語によって，「赤い」などの形容語と，「行く」などの動詞が含まれる．</p></div><div class="nt">A・B は gacchatītyādi- を gacchad ityādi と読む。</div>
+</div>
+<h3 class="sub-h" id="h2-3"><span class="snum">2.3</span>最後の音素だけでは対象の知は生じない</h3>
+<div class="mula" id="b14">
+  <span class="ref">Vṛtti ad k.4</span>
+  <div class="src deva" lang="sa">ततश्च —</div>
+  <div class="tr"><p>それゆえ，</p></div>
+</div>
+<div class="mula sutra" id="b15">
+  <span class="ref">NK k.5</span>
+  <div class="src deva" lang="sa">तेषां युगपदभावात् परोपलम्भे न पूर्वयोर्भावः ।<br>प्राप्ताद्विसर्जनीयात् खुरकम्बललक्षणा न चिद्व्यक्तिः ॥ ५ ॥<span class="kno">k.5</span></div><div class="src ia vi" lang="sa-Latn">teṣāṃ yugapadabhāvāt paropalambhe na pūrvayorbhāvaḥ |<br>prāptādvisarjanīyāt khurakambalalakṣaṇā na cidvyaktiḥ || 5 ||</div>
+  <div class="tr"><p>それら［三つの音素］は同時には存在しないので，最後のものが知覚されるとき，前の二つは存在しない．［ゆえに］到達したヴィサルジャニーヤからは，蹄や喉袋を特徴とする［対象の］意識の顕現は［生じ］ない．（第5偈）</p></div><div class="nt">D は yugapadabhāvāt を yugapadbhāvāt、D・P は paropalambhe na を paropalambhena と読む。</div><div class="exp"><span class="lbl">解説</span><p>kambala は牛の喉の下に垂れる肉（sāsnā、喉袋）。牛という対象は蹄・角・喉袋などの特徴で定まる。</p></div>
+</div>
+<div class="mula" id="b16">
+  <span class="ref">Vṛtti ad k.5</span>
+  <div class="src deva" lang="sa">चिद्व्यक्तिरर्थसंविदुदयः । केवलाद् विसर्जनीयात् सास्नादिप्रतिपत्तावश्वः पुरुष इत्यादावपि स्यादिति भावः ॥ ५ ॥</div>
+  <div class="tr"><p>「意識の顕現」とは，対象の意識が生じることである．もし単独のヴィサルジャニーヤから喉袋などの理解があるなら，「アシュヴァḥ（馬）」「プルシャḥ（人）」などにおいても［同じ理解が］あることになろう，という趣旨である．</p></div><div class="exp"><span class="lbl">解説</span><p>前の音素に限定されない ḥ から牛の理解が生じるなら、aśvaḥ の末尾の ḥ も同じように限定されていないので、そこからも牛の理解が生じてしまう（Filliozat）。</p></div>
+</div>
+<h3 class="sub-h" id="h2-4"><span class="snum">2.4</span>残存印象を伴う最後の音素という説</h3>
+<div class="mula" id="b17">
+  <span class="ref">Vṛtti ad k.5</span>
+  <div class="src deva" lang="sa">नन्वस्तु केवलाद् विसर्जनीयान्नार्थबुद्धिः, पूर्ववर्णजनितसंस्कारयुक्तात्तु भवेदेव, यतो वर्णानां क्षणविध्वंसे ऽपि न तत्संस्कारनाशः, कालान्तरे स्मृतिदर्शनादित्याशङ्कते —</div>
+  <div class="tr"><p>【問】単独のヴィサルジャニーヤからは対象の知はないとしよう．しかし，前の音素によって生じた残存印象（saṃskāra）を伴う［ヴィサルジャニーヤ］からは，［対象の知が］きっとあるだろう．音素は刹那に滅びても，その残存印象は滅びないからである．後の時に想起が見られるのだから．——このように疑う——</p></div><div class="nt">A・B・E は āśaṅkate を āśaṅkyate と読む。</div>
+</div>
+<div class="mula sutra" id="b18">
+  <span class="ref">NK k.6</span>
+  <div class="src deva" lang="sa">अथ चेद् विसर्जनीयात् पूर्वाक्षरजातसंस्कृतिसहायात् ।<br>इष्टैव वाच्यबुद्धिरविशिष्टाद् या न संभवति ॥ ६ ॥<span class="kno">k.6</span></div><div class="src ia vi" lang="sa-Latn">atha ced visarjanīyāt pūrvākṣarajātasaṃskṛtisahāyāt |<br>iṣṭaiva vācyabuddhiraviśiṣṭād yā na saṃbhavati || 6 ||</div>
+  <div class="tr"><p>もし，前の音素から生じた残存印象を助けとするヴィサルジャニーヤから，望まれたとおりの表示対象の知がある，それは限定されていない［ヴィサルジャニーヤ］からは起こりえないものだ，と言うなら，（第6偈）</p></div><div class="nt">E は pūrvākṣarajāta- を pūrvākṣarājāti-、B は vācyabuddhir を vācyasiddhir、P は aviśiṣṭād yā を aviśiṣṭato yan（韻律に反する）と読む。</div><div class="exp"><span class="lbl">解説</span><p>残存印象とは、ある認識が心に残して、後に想起を生む性向である。その存在は想起から推論される。前の音素 g と au の知覚が残した印象が最後の ḥ を限定する、と考えるのである。</p><p>これはミーマーンサーの説である。シャバラ『ミーマーンサー・スートラ註』1.1.5 に「前の音素から生じた残存印象を伴う最後の音素が［意味を］理解させる、というので過失はない」とある（『スポータシッディ』に引用。Filliozat）。</p><p>本偈は、第13偈とともに、ギーティではなくアーリヤー韻律で作られている（Filliozat）。</p></div>
+</div>
+<div class="mula" id="b19">
+  <span class="ref">Vṛtti ad k.6</span>
+  <div class="src deva" lang="sa">परिहरति —</div>
+  <div class="tr"><p>退ける——</p></div>
+</div>
+<div class="mula sutra" id="b20">
+  <span class="ref">NK k.7</span>
+  <div class="src deva" lang="sa">नैतत् संस्कारा अपि यैर्बुद्धौ पूर्वमाहितास्तेषु ।<br>विज्ञानहेतवः स्युर्न ततो ऽर्थे धीः प्रकल्प्यते येन ॥ ७ ॥<span class="kno">k.7</span></div><div class="src ia vi" lang="sa-Latn">naitat saṃskārā api yairbuddhau pūrvamāhitāsteṣu |<br>vijñānahetavaḥ syurna tato &#x27;rthe dhīḥ prakalpyate yena || 7 ||</div>
+  <div class="tr"><p>そうではない．残存印象もまた，それを以前に心に置いたもの，そのものについてのみ知の原因となりうるのであって，それ（残存印象）から，対象についての知が形成されることはないからである．（第7偈）</p></div><div class="exp"><span class="lbl">解説</span><p>偈の末尾の yena は、理由を表す接続詞として節全体を導く（第4偈の yataḥ と同じく位置が珍しい）。前半「残存印象は…原因となりうる」が理由で、後半「それから対象の知は形成されない」がその帰結である（Filliozat）。</p><p>マンダナミシュラ『スポータシッディ』第6偈にきわめて近い。アゴーラシヴァはその偈を引用する。</p></div>
+</div>
+<div class="mula" id="b21">
+  <span class="ref">Vṛtti ad k.7</span>
+  <div class="src deva" lang="sa">संस्कारा हि यैरेव पूर्वानुभूतैरर्थैर्बुद्धावारोपिताः, तेष्वेव घटादिषु स्मृतिहेतवो दृष्टाः, नाननुभूतेषु घटादिषु । ततो ऽत्रापि यैर्वर्णैस्ते बुद्धावाहितास्तेष्वेव ज्ञानहेतवो युक्ताः, नार्थ इति पदस्य वाक्यस्य वा नार्थप्रतिपादकत्वं संभवति । यदाहुः —</div>
+  <div class="tr"><p>実に残存印象は，以前に経験された対象，まさにそれによって心に植え付けられた，その壺などについてのみ想起の原因となるのが見られるのであって，経験されたことのない壺などについてではない．それゆえここでも，それ（残存印象）を心に置いた音素，そのものについてのみ知の原因となるのが適切であって，対象についてではない．こうして，語や文が対象を理解させるものであることはありえない．［マンダナミシュラが］言う通りである——</p></div><div class="nt">B は padasya を pādasya と読む。</div>
+</div>
+<div class="mula quote" id="b22">
+  <span class="ref">引用（Sphoṭasiddhi k.6）</span>
+  <div class="src deva" lang="sa">संस्काराः खलु यद्वस्तुरूपप्रख्याप्रभाविताः ।<br>विज्ञानहेतवस्तत्र ततो ऽर्थे धीर्न कल्पते ॥ इति ।</div>
+  <div class="tr"><p>残存印象は，ある事物の形が現れたことによって生み出されたものであり，その［事物］について知の原因となる．それゆえ，［残存印象から］対象についての知は形成されない．</p></div><div class="nt">Filliozat は『スポータシッディ』の刊本（IFI 1958）にしたがって kalpate と読む。A・B・D は kalpyate。</div>
+</div>
+<div class="mula" id="b23">
+  <span class="ref">Vṛtti ad k.7</span>
+  <div class="src deva" lang="sa">स्मर्यमाणानुभूयमानवर्णसमूहात्मकं पदमभिधायकमिति चेत्, तन्न, स्मर्यमाणानां प्रदीपानामर्थप्रकाशकत्वादर्शनात् ।</div>
+  <div class="tr"><p>【問】想起される［前の］音素と経験されている［最後の］音素との集合からなる語が表示するものである，と言うなら，【答】そうではない．想起された灯火が対象を照らすことは見られないからである．</p></div><div class="nt">E は abhidhāyakam を abhidhāyakatvam と読む。A・B・E は -adarśanāt の後に iti を加える。</div><div class="exp"><span class="lbl">解説</span><p>ここまでで、ミーマーンサーの音素説は、文法家が退けるのと同じ仕方で退けられた。ここからアゴーラシヴァは、ラーマカンタが触れていないスポータ説を取り上げ、詳しく批判する（Filliozat）。</p></div>
+</div>
+</section>
+<section id="s3" class="wrap">
+  <div class="sec-head"><span class="sec-no">3</span><h2>付論——スポータ説の批判</h2><span class="sub"><span class="pg">Vṛtti ad k.7</span> アゴーラシヴァの註の中で唯一長い議論。ラーマカンタは触れていない</span></div>
+<h3 class="sub-h" id="h3-1"><span class="snum">3.1</span>文法家のスポータ説</h3>
+<div class="mula" id="b24">
+  <span class="ref">Vṛtti ad k.7</span>
+  <div class="src deva" lang="sa">ननूक्तवद्वर्णानामर्थप्रतिपादकत्वासंभवात् तदन्यथानुपपत्त्या तदभिव्यङ्ग्यो ऽन्य एवाविनिर्भक्तो मायूराण्डरसवदनेकवर्णावभासकः क्रम एव पदात्मा पदव्यतिरिक्तश्च वाक्यस्वभावः समस्तस्य जगतो युगपत्क्रमेण वार्थप्रतीतिहेतुत्वाद् व्यापको नित्यश्च स्फोटो ऽभ्युपगन्तव्यः, यतः स एव व्यवहर्तॄणामर्थं स्फुटयतीति वैयाकरणाः ।</div>
+  <div class="tr"><p>【文法家】上述のように，音素が対象を理解させることはありえない．そのため，その［理解］はほかの仕方では成り立たないことから，スポータ（sphoṭa）を認めるべきである．それは，それら（音素）によって顕現されるが，まったく別のものである．孔雀の卵の液のように分割されていないが，多くの音素として現れる順序をもつものである．語を本質とし，また語とは別に文を本性とする．全世界にとって，同時にも順次にも対象の理解の原因であるので，遍在し，常住である．なぜなら，それこそが言語使用者たちに対象を明らかにする（sphuṭayati）からである．——このように文法家たちは［言う］．</p></div><div class="nt">A・E は uktavad varṇānām を uktavarṇānām、E は sphuṭayati を sphoṭayati と読む。B は yataḥ を欠く。</div><div class="exp"><span class="lbl">解説</span><p>スポータの性質が、ほぼ対立する二つずつの組で述べられている（Filliozat）。①音素とは「まったく別」だが、音素によって顕現される。②分割されていないが、多くの音素として現れる「順序」をもつ。順序をもたなければ、rasaḥ と saraḥ のスポータが同じになってしまう。</p><p>孔雀の卵の液は無色だが、やがて多彩な羽の模様に展開する。分割されていないものが多様に現れることの比喩である。シュリーカンタ『ラトナトラヤ』76a でも、パシュヤンティー段階の言葉を説明するのに同じ比喩が使われる。</p><p>スポータには語のスポータと文のスポータがある。多くの人が同時に意味を理解することは遍在性の根拠であり、順次に理解することは常住性の根拠である。</p><p>語源説明の sphuṭayati は、形容詞 sphuṭa（明らかな）からの名詞起源動詞で、「明らかにする」。使役形 sphoṭayati は「破る」などの別の語根とも取れて紛らわしいので、それを避けたのだろう、と Filliozat は見る。</p></div>
+</div>
+<h3 class="sub-h" id="h3-2"><span class="snum">3.2</span>スポータは音素と別か，別でないか</h3>
+<div class="mula" id="b25">
+  <span class="ref">Vṛtti ad k.7</span>
+  <div class="src deva" lang="sa">तदेतन्नोपपद्यते । तथा हि — तत्र यत्तावदुक्तं वर्णव्यतिरिक्तः स्फोट इति, तदयुक्तम् । न वर्णव्यतिरेकेण तस्य स्फोटस्य तद्ग्राहकयोर्मध्ये स्थितिरुपपद्यते ।</div>
+  <div class="tr"><p>それは成り立たない．すなわち，まず「音素とは別のスポータ」と言われたこと，それは不適切である．音素とは別であることと，［知覚によって］把握されることとの両方を満たして，そのスポータが存立することは成り立たない．</p></div><div class="exp"><span class="lbl">解説</span><p>「その両者のあいだ」（tadgrāhakayor madhye）とは、「音素とは別であること」と「把握の手段（知覚）」との両方を指す。要するに、音素しか知覚されないのだから、スポータは音素と別で知覚されないか、知覚されるが音素と別でないか、のどちらかになる、という趣旨である（Filliozat）。</p></div>
+</div>
+<div class="mula" id="b26">
+  <span class="ref">Vṛtti ad k.7</span>
+  <div class="src deva" lang="sa">यतः स हि वर्णेभ्यो भिन्नो वा स्यादभिन्नो वा । न तावद्भिन्नः, वर्णव्यतिरेकेण तस्योपलब्धिलक्षणप्राप्तस्यानुपलब्धेः, शशविषाणादेरिव । न चानुमानतः स्थितिरुपपद्यते, तस्य प्रत्यक्षनिराकृतत्वात् ।</div>
+  <div class="tr"><p>なぜなら，それは音素と別であるか，別でないか，のどちらかであろう．まず，別ではない．音素とは別に，知覚されうる条件を満たしているのに知覚されないからである．兎の角などのように．また推論によって存立することも成り立たない．それ（推論）は知覚によって否定されるからである．</p></div><div class="nt">upalabdhilakṣaṇaprāpta-（知覚されうる条件を満たした）は D の読み。Filliozat は A・B にしたがって upalabdhilakṣyaprāpta-（知覚の対象として期待される）と読む。E は -lakṣya- を欠く。Filliozat は anumānataḥ と読む（D anumānāt、B anumāna）。</div><div class="exp"><span class="lbl">解説</span><p>推論が知覚に否定されることについては第3偈を参照。</p></div>
+</div>
+<div class="mula" id="b27">
+  <span class="ref">Vṛtti ad k.7</span>
+  <div class="src deva" lang="sa">न चोपलब्धिप्राप्तत्वं तस्यासिद्धमिति वक्तव्यम्, ज्ञापकत्वात् । कारको हीन्द्रियादिर्वस्तुशक्त्यैवाज्ञातो ऽपि कार्यं जानाति करोति, संस्कारवद्बीजादिवच्च । ज्ञापकस्य त्वक्षिनिकोचादेरिवाज्ञातत्वस्यासंभवान्नानुमानादवस्थानम् । ज्ञापकश्च स्फोटो ऽभ्युपगन्तव्यः, अक्षिनिकोचादिवदग्रतः संबन्धस्याज्ञापकत्वादिति कथमसाविन्द्रियादिवदनुपलभ्यो विकल्पयितुं शक्यते ।</div>
+  <div class="tr"><p>【問】それ（スポータ）が知覚されうるものであることは確立していない．【答】そう言うべきではない．［スポータは］知らせるもの（jñāpaka）だからである．実に，感官などの作用因（kāraka）は，事物の力によって，知られていなくても結果を知り，作り出す．残存印象のように，また種子などのように．しかし，知らせるものの場合は，目くばせなどのように，知られないままであることはありえない．だから［それが］推論によって存立することはない．そしてスポータは知らせるものと認めるべきである．目くばせなどのように，［対象との］関係［の取り決め］より前には知らせるものではないからである．——それなのに，どうしてそれを，感官などのように知覚されないものと想定できようか．</p></div><div class="nt">D は vastuśaktyaiva の vastu を欠く。B は saṃskāravad を saṃskārādivad と読む。D は ajñātatvasyāsaṃbhavān を jñāpakatvasyāsaṃbhavān、avasthānam を anavasthā、jñāpakaś ca を nājñāpakaś ca と読む。</div><div class="exp"><span class="lbl">解説</span><p>感官は、それ自体は知覚されなくても、結果（認識）から推論される。結果を自らの力で生み出す「作用因」だからである。これに対して目くばせのような合図は、知覚されてはじめて意味を伝える「知らせるもの」である。</p><p>スポータも、意味との関係（取り決め）があってはじめて意味を知らせる。目くばせと同じ種類のものである。それなら、知覚されないまま働くことはできない（Filliozat）。</p></div>
+</div>
+<div class="mula" id="b28">
+  <span class="ref">Vṛtti ad k.7</span>
+  <div class="src deva" lang="sa">नाप्यभिन्नः, तदा वर्णा एव स्फोटो न तु तेभ्यो भेदेनावस्थित इति हस्तः कर इतिवत् स्फोटो वर्ण इति समा श्रुतिरेकार्थाभिधानात् । ततो न तद्भेदादत्रार्थभेदः । तेन च नार्थबुद्धिरुपपद्यते ।</div>
+  <div class="tr"><p>また，別でないのでもない．［別でないなら，］そのときは音素こそがスポータであって，それらとは別に存立するのではない．だから「ハスタ」と「カラ」（どちらも「手」）のように，「スポータ」と「音素」とは同義の語である．同じ対象を表すからである．それゆえ，ここでは［呼び名の］違いによって対象が違うことはない．そしてそれ（音素と別でないスポータ）によって対象の知は成り立たない．</p></div><div class="nt">D は nāpy abhinnaḥ を yadābhinnaḥ、varṇā eva を varṇa eva、tena ca nārthabuddhir を tena cārthabuddhir と読む（D の読みでは「それによって対象の知は成り立つ」となる）。</div>
+</div>
+<h3 class="sub-h" id="h3-3"><span class="snum">3.3</span>音素による顕現の否定</h3>
+<div class="mula" id="b29">
+  <span class="ref">Vṛtti ad k.7</span>
+  <div class="src deva" lang="sa">यदप्युक्तं वर्णव्यङ्ग्य इति, तदप्ययुक्तम् । स्फोटो हि बहुभिर्वर्णैरभिव्यक्तो ऽर्थप्रतीतिहेतुः स्यादेकैकेन वा । यदि बहुभिरभिव्यङ्ग्यः, तदा तेषामुच्चरितध्वंसित्वेन विसर्जनीयकाले गकारौकाराभावान्न विसर्जनीयमात्रात् तदभिव्यक्तिरिति पूर्वोक्तो दोषः । अथ पूर्वसंस्कारसहितो ऽन्त्यो वर्णस्तद्व्यञ्जक इष्यते, तत्रापि स एव दोष इति केन हेतुनात्यन्ताप्रसिद्धः स्फोटः कल्प्यते । अथ द्वितीयः, गकारादिना गोगवयगगनादिस्फोटानां बहूनामभिव्यक्तितो विशेषाभावादनेकार्थप्रतिपत्तिप्रसङ्गः ।</div>
+  <div class="tr"><p>また「音素によって顕現される」と言われたこと，それも不適切である．実にスポータは，多くの音素によって顕現されて対象の理解の原因となるのか，それとも一つ一つの［音素］によってか．もし多くの［音素］によって顕現されるなら，それらは発音されるとすぐに滅びるので，ヴィサルジャニーヤの時にはガとアウとが存在しない．だからヴィサルジャニーヤだけからはその顕現はない，という先に述べた過失がある．もし前の［音素の］残存印象を伴う最後の音素がそれ（スポータ）を顕すと認めるなら，そこにも同じ過失がある．それなら，どんな理由で，まったく知られていないスポータを想定するのか．もし第二の［選択肢］なら，ガなどによって「ゴー（牛）」「ガヴァヤ（野牛）」「ガガナ（空）」などの多くのスポータが顕現することになり，区別するものがないので，多くの対象が理解されてしまう．</p></div><div class="nt">A は -aprasiddhaḥ を -aprasiddhiḥ と読む。</div><div class="exp"><span class="lbl">解説</span><p>音素説に向けられた批判（第5–7偈）が、そのままスポータの「顕現」にも当てはまる。スポータを立てても、何も解決しない、という論法である。</p></div>
+</div>
+<h3 class="sub-h" id="h3-4"><span class="snum">3.4</span>遍在・常住の否定</h3>
+<div class="mula" id="b30">
+  <span class="ref">Vṛtti ad k.7</span>
+  <div class="src deva" lang="sa">किञ्च विभुत्वे चास्यैकपुरुषोच्चारितैर्वर्णैरभिव्यक्तिमत्त्वे सति विशेषाभावाद् देशान्तरे ऽपि प्रमातृणामर्थप्रतीतिः स्यात्, तथा कालान्तरे ऽपि नित्यत्वे ऽनाधेयविशेषत्वात् । न च तथा दृश्यते । ततो न विभुर्नित्यो वा कश्चिदर्थप्रतिपादको युक्तो नितरामेव स्फोट इति ॥ ७ ॥</div>
+  <div class="tr"><p>さらに，それ（スポータ）が遍在するなら，一人の人が発音した音素によって顕現されたとき，区別するものがないので，別の場所にいる認識者たちにも対象の理解があることになろう．同様に，常住であれば，新たな違いを加えられないので，別の時にも［理解があることになろう］．しかし，そうは見られない．それゆえ，遍在するもの，あるいは常住なもので，対象を理解させるものはありえない．ましてスポータはなおさらである．</p></div><div class="nt">D は arthapratītiḥ を arthapratipattiḥ、nityatve 'nādheya- を nityatvenādheya-、tathā dṛśyate を tathāpy ucyate と読む。</div><div class="exp"><span class="lbl">解説</span><p>認識者（pramātṛ）とは認識手段を使う者で、ここでは言葉によって知を得る者。スポータが遍在するなら、一か所で発音されただけで、どこにいる人にも意味が理解されてしまう。</p><p>常住なものには新たな違いを付け加えられない。だから一度顕現したら、理解が途切れずに続いてしまう（Filliozat）。ここで註はラーマカンタの本文に戻る。</p></div>
+</div>
+</section>
+<section id="s4" class="wrap">
+  <div class="sec-head"><span class="sec-no">4</span><h2>内的な認識を表示するものとする説</h2><span class="sub"><span class="pg">kk.8–10c</span></span></div>
+<div class="mula" id="b31">
+  <span class="ref">Vṛtti ad k.7</span>
+  <div class="src deva" lang="sa">प्रकारान्तरेण पराभिप्रायमाह —</div>
+  <div class="tr"><p>別の仕方で，相手の意図を述べる——</p></div>
+</div>
+<div class="mula sutra" id="b32">
+  <span class="ref">NK k.8</span>
+  <div class="src deva" lang="sa">तद्बुद्ध्यधिरोहिपदं क्रमवृत्तस्य क्रमेण विज्ञानम् ।<br>वाचकमिष्टमदुष्टं हेतुश्चेत् स्थूलशब्दजातस्य ॥ ८ ॥<span class="kno">k.8</span></div><div class="src ia vi" lang="sa-Latn">tadbuddhyadhirohipadaṃ kramavṛttasya krameṇa vijñānam |<br>vācakamiṣṭamaduṣṭaṃ hetuścet sthūlaśabdajātasya || 8 ||</div>
+  <div class="tr"><p>【問】それなら，順に現れた［対象］の認識で，統覚に上った語をもつもの，粗大な言葉の発生の原因であるものが，［それぞれ］順に，望まれた，過失のない表示するものである，と言うなら，（第8偈）</p></div><div class="nt">D は -adhirohi- を -adhiroha- と読む。</div><div class="exp"><span class="lbl">解説</span><p>cet が偈全体にかかり、反論を述べる。答えは次の偈にある（Filliozat の構文分析による）。主語は vijñānam（認識）。kramavṛttasya は「順に現れたもの」で、認識の内容を表す目的語的な属格。buddhyadhirohipadam は「統覚に上った語がそこにある」という所有複合語。hetuḥ sthūlaśabdajātasya は vijñānam の同格で、jāta は「発生」すなわち発声。</p><p>ここで述べられるのは発話の過程である。聞き手の側については書かれていないが、聞き手は音を聞いて、その音の原因となった認識へとさかのぼる、と考えるのだろう（Filliozat）。</p></div>
+</div>
+<div class="mula" id="b33">
+  <span class="ref">Vṛtti ad k.8</span>
+  <div class="src deva" lang="sa">वक्ता हि तावत् खुरकम्बलादिलक्षणमर्थं बुद्ध्याध्यवस्य तदनुगुणं गौरित्यादिपदं चिन्तयैवानुसंधाय ततः स्थूलशब्दं प्रयुङ्क्ते । ततश्च बुद्ध्यधिरोहिपदं बुद्ध्यधिरूढगवाद्यर्थसहकृतपदं विवक्षिततत्तद्गोगवयाद्यर्थक्रमेण तत्तदर्थाकारमुत्पाद्यमानं तत्तत्स्थूलशब्दोच्चारणकारणं तत्तद्बुद्धिवृत्त्यात्मकमेव विज्ञानं क्रमेणैवास्य गवादेरर्थस्यादुष्टमभिधायकमिष्यतामिति ॥ ८ ॥</div>
+  <div class="tr"><p>実に話し手は，まず蹄や喉袋などを特徴とする対象を統覚によって確定し，それに合う「ガウḥ」などの語を思考によって結びつけ，それから粗大な言葉を用いる．それゆえ，「統覚に上った語をもつ」すなわち統覚に上った牛などの対象に伴われた語をもつ認識，話そうとするそれぞれの牛・野牛などの対象の順序にしたがって，それぞれの対象の形をとって生み出され，それぞれの粗大な言葉の発声の原因となる，それぞれの統覚のはたらきにほかならない認識——それが順次に，この牛などの対象の過失のない表示するものである，と認めよ，というのである．</p></div><div class="nt">D は vaktā hi を vyaktaṃ hi、buddhyadhirūḍhagavādyarthasahakṛtapadam を buddhyadhirohitapadabuddhyādhirūḍhagavādipadasahakṛtam、utpādyamānam を utpadyamānam、krameṇaiva を krameṇa vā と読む。</div><div class="exp"><span class="lbl">解説</span><p>アゴーラシヴァは偈の語を一つずつ言い換えている。buddhyadhirohipadam に「牛などの対象」を加えるのは、認識の中で語と対象が結びついていることを強調するためだろう。</p><p>「統覚のはたらきにほかならない」（eva）は、この認識が対象を把握するだけの単純な認識であり、後で問題になる「考察」（parāmarśa）のような知的操作を含まないことを示す（Filliozat）。</p></div>
+</div>
+<div class="mula" id="b34">
+  <span class="ref">Vṛtti ad k.8</span>
+  <div class="src deva" lang="sa">एतदपि निराकरोति —</div>
+  <div class="tr"><p>これも退ける——</p></div>
+</div>
+<div class="mula sutra" id="b35">
+  <span class="ref">NK k.9</span>
+  <div class="src deva" lang="sa">अस्त्वित्थं वाचकता वाच्येभ्यो नैव भिद्यते येन ।<br>तद्वस्तु निरवशेषमविशेषेणैव बुद्ध्युपारोहि ॥ ९ ॥<span class="kno">k.9</span></div><div class="src ia vi" lang="sa-Latn">astvitthaṃ vācakatā vācyebhyo naiva bhidyate yena |<br>tadvastu niravaśeṣamaviśeṣeṇaiva buddhyupārohi || 9 ||</div>
+  <div class="tr"><p>そのような仕方で表示するものであってもよい．［しかしその場合，それは］表示されるものからまったく異ならない．その事物がまるごと，何の違いもなく統覚に上るからである．（第9偈）</p></div><div class="exp"><span class="lbl">解説</span><p>Filliozat によれば、後半の niravaśeṣam aviśeṣeṇaiva は韻律に合わない（第3ガナで1モーラ足りない）。写本にも正しい読みがないので、彼は推定案（niravaśeṣaṃ naviśeṣeṇaiva など）を注に記すにとどめている。</p></div>
+</div>
+<div class="mula" id="b36">
+  <span class="ref">Vṛtti ad k.9</span>
+  <div class="src deva" lang="sa">इत्थमपरामर्शज्ञानस्यान्तरस्य वाचकतास्तु । एवं सति वाच्यवाचकयोरभेदः, उभयोरपि सास्नादिरूपत्वेनैकाकारत्वात्, तत्सास्नादिरूपं वस्तु निरवशेषं बाह्याकाराविशेषेण बुद्ध्युपारूढं यतः ॥ ९ ॥</div>
+  <div class="tr"><p>このように，考察（parāmarśa）でない内的な認識が表示するものであるとしよう．そうであれば，表示されるものと表示するものとに区別がなくなる．両者とも喉袋などを形とするので，同じ形をもつからである．その喉袋などを形とする事物がまるごと，外的な形と違わずに統覚に上っているのだから．</p></div><div class="nt">B・D・E は aparāmarśa- を parāmarśa- と読む。D は ekākāratvāt を ekakāraṇatvāt、A・D は bāhyākārāviśeṣeṇa を bāhyākāraviśeṣeṇa と読む。</div><div class="exp"><span class="lbl">解説</span><p>対象がそのまま心に入っただけの認識なら、それは対象の写しにすぎない。表示するもの（vācaka）と表示されるもの（vācya）の区別が立たない。</p><p>aparāmarśa（考察でない）は写本 A だけの読みだが、Filliozat はこれを採るべきだとする。考察（parāmarśa）という観念は、この単純な認識では表示を説明できないので、次の偈で導入されるからである。</p></div>
+</div>
+<div class="mula" id="b37">
+  <span class="ref">Vṛtti ad k.9</span>
+  <div class="src deva" lang="sa">अत्र भेदमाशङ्कते —</div>
+  <div class="tr"><p>ここで［両者に］違いがあると疑う——</p></div>
+</div>
+<div class="mula sutra" id="b38">
+  <span class="ref">NK k.10abc</span>
+  <div class="src deva" lang="sa">वाचकतैव विशेषो वाच्याच्चेत् तद्विमर्शरूपत्वात् ।<br>अस्य विमृश्या वाच्या भेदा भेदैः</div><div class="src ia vi" lang="sa-Latn">vācakataiva viśeṣo vācyāccet tadvimarśarūpatvāt |<br>asya vimṛśyā vācyā bhedā bhedaiḥ</div>
+  <div class="tr"><p>【問】それ（認識）が表示されるものと違う点は，まさに表示するものであることである．それ（対象）についての考察（vimarśa）を本質とするからである．考察される個々の［対象］が，個々の［考察］によって表示される，と言うなら，</p></div><div class="nt">C は cet tad を caitad と読む。D は bhedā bhedair を bhedābhedair と続けて読む。</div><div class="exp"><span class="lbl">解説</span><p>文は asya の後で切れる。viśeṣaḥ は asya（この認識の）と vācyāt（表示されるものからの）にかかり、vācakatā eva がその述語（Filliozat）。</p><p>ここでラーマカンタは vimarśa（考察）という観念を持ち込む。本書では parāmarśa と同じ意味で使われている。</p></div>
+</div>
+<div class="mula" id="b39">
+  <span class="ref">Vṛtti ad k.10</span>
+  <div class="src deva" lang="sa">अयमेवास्य बुद्ध्याकारस्य वाचकस्य वाच्याद् बाह्याकाराद् विशेषो यद् बाह्याकारपरामर्शरूपत्वाद् वाचकत्वम् । ततश्च वाचकैः परामर्शज्ञानभेदैर्गवादिलक्षणा बाह्याकारभेदा विमृश्यमाना वाच्या भवन्तीति शेषः ।</div>
+  <div class="tr"><p>統覚の形をとったこの表示するものが，外的な形である表示されるものと違う点は，まさに，外的な形についての考察を本質とするので表示するものである，ということである．それゆえ，表示するものである個々の考察の認識によって，牛などを特徴とする個々の外的な形が，考察されて，表示されるもの「となる」——［この語が］補われる．</p></div><div class="nt">D は śeṣaḥ を viśeṣaḥ と読む。</div><div class="exp"><span class="lbl">解説</span><p>Filliozat は、アゴーラシヴァ自身の他の註から parāmarśa の意味を補う。シュリーカンタ『ラトナトラヤ』46a「有分別知は、精神が言葉と結びつくことによって［生じる］」への註で、アゴーラシヴァは「『これは壺だ』という考察の形での言葉の描出によって、有分別知が生じる」と言う。</p><p>クマーリラ『シュローカヴァールッティカ』知覚章112・120の言葉も引かれる。まず子供や唖者の知のような、対象だけから生じる無分別の知覚がある。次に、普遍などの性質によって対象が限定される知がある。parāmarśa とは、言葉を材料として、生の知覚から限定された知へ移る心のはたらきである。語は個物ではなく普遍に限定された個物に対応するので、この操作にふさわしい材料となる。</p></div>
+</div>
+</section>
+<section id="s5" class="wrap">
+  <div class="sec-head"><span class="sec-no">5</span><h2>ナーダこそが表示するものである</h2><span class="sub"><span class="pg">kk.10d–12</span></span></div>
+<h3 class="sub-h" id="h5-1"><span class="snum">5.1</span>内なる囁きとしてのナーダ</h3>
+<div class="mula" id="b40">
+  <span class="ref">Vṛtti ad k.10</span>
+  <div class="src deva" lang="sa">अत्रोच्यते —</div>
+  <div class="tr"><p>これに対して言われる——</p></div><div class="nt">B は atrocyate を欠く。</div>
+</div>
+<div class="mula sutra" id="b41">
+  <span class="ref">NK kk.10d–11</span>
+  <div class="src deva" lang="sa">इदं च सत् किंतु ॥ १० ॥<span class="kno">k.10</span><br>रूपरसगन्धशब्दाद्यर्था येनावमृश्यतां नीताः ।<br>सो ऽन्तःसंजल्पात्मा नादः सिद्धो न विषयभावेन ॥ ११ ॥<span class="kno">k.11</span></div><div class="src ia vi" lang="sa-Latn">idaṃ ca sat kiṃtu || 10 ||<br>rūparasagandhaśabdādyarthā yenāvamṛśyatāṃ nītāḥ |<br>so &#x27;ntaḥsaṃjalpātmā nādaḥ siddho na viṣayabhāvena || 11 ||</div>
+  <div class="tr"><p>【答】それは確かにある．しかし，（第10偈）色・味・香・音などの対象が，それによって考察の対象とされる，そのもの，すなわち内なる囁き（antaḥsaṃjalpa）を本質とするナーダが，［表示するものとして］確立するのであって，感官の対象としての［音］ではない．（第11偈）</p></div><div class="exp"><span class="lbl">解説</span><p>ラーマカンタの結論である。考察の認識そのものが表示するものなのではない。その考察をつくる材料、すなわち内なる言葉が表示するものである。</p><p>ナーダは変化しうる物質であり、内なる言葉はその一つの段階である。ナーダが表示するものであるのはこの段階においてであって、粗大な音となった段階においてではない。viṣaya は感官の対象、ここでは耳に聞こえる音を指す（Filliozat）。</p></div>
+</div>
+<div class="mula" id="b42">
+  <span class="ref">Vṛtti ad k.11</span>
+  <div class="src deva" lang="sa">सत्यमस्त्येवेदं वाच्यार्थाद् भिन्नमान्तरं विमर्शात्मकं विज्ञानम् । तत्तु नाकारणमुत्पद्यते, कादाचित्कत्वात् । एतदुक्तं भवति — बुद्धिर्हि तावद् बाह्ये चक्षुरादिना विषयीकृत एवार्थे ऽध्यवसायिनी दृष्टा, नाविषयीकृते, अतिप्रसङ्गात् । ततश्चान्तरे ऽपि बुद्धिः केनापि विषयीकृत एवार्थे परामर्शं करोति, अन्यथा सर्वदा सर्वार्थपरामर्शप्रसङ्गात् । तस्माद् रूपरसादयो ऽर्था येन वक्तृबुद्धेः परामृश्यतां नीताः, स एवात्र नादः । अन्तःसंजल्पात्मेति । आन्तरसंजल्पो बिन्द्वाकार आत्मा कार्यत्वेन विद्यते यस्य स तादृग्विधस्तस्यापि परामर्शज्ञानस्य कारणं वाचकत्वेन सिद्धो न तु विषयाकारतया परिणतस्थूलशब्द इति ।</div>
+  <div class="tr"><p>確かに，表示される対象とは別の，考察を本質とするこの内的な認識はある．しかしそれは原因なしには生じない．時おりにしか生じないからである．言われていることはこうである．まず外的なものについては，統覚は，眼などによって対象とされた対象についてのみ確定をなすのが見られるのであって，対象とされていないものについては［確定し］ない．［さもなければ］過大適用となるからである．それゆえ，内的なものについても，統覚は，何かによって対象とされた対象についてのみ考察をなす．さもなければ，いつでもあらゆる対象を考察することになってしまうからである．それゆえ，色・味などの対象が，それによって話し手の統覚の考察の対象とされる，それこそがここでいうナーダである．「内なる囁きを本質とする」とは，［すなわち］ビンドゥの形をした本質であって，内なる囁きを結果としてもつもの，そのようなものが，その考察の認識の原因でもあり，表示するものとして確立するのであって，対象の形に変化した粗大な言葉が［確立するの］ではない，ということである．</p></div><div class="nt">D は vācyārthād を vācyād、cāntare 'pi を cāntare（api を欠く）、bindvākāra ātmā を bindvākārātmā、pariṇatasthūlaśabdaḥ を pariṇataḥ sthūlaśabdaḥ と読む。A・B は bāhye を bāhyeṣu と読む。Muktabodha の電子テクストは buddhir hi を viddhir hi と誤る。</div><div class="exp"><span class="lbl">解説</span><p>外の対象を統覚が確定するには、眼などがまずそれを対象として与えなければならない。同じように、内で統覚が考察をするにも、何かが対象を与えなければならない。それがナーダである。</p><p>ナーダは、もっとも上の形ではビンドゥ（純粋物質）であり、そこから展開して内なる言葉、さらに粗大な言葉となる。表示するものであるのは、内なる言葉の段階である（Filliozat）。</p></div>
+</div>
+<h3 class="sub-h" id="h5-2"><span class="snum">5.2</span>話し手のナーダと聞き手のナーダ</h3>
+<div class="mula" id="b43">
+  <span class="ref">Vṛtti ad k.11</span>
+  <div class="src deva" lang="sa">कथं पुनर्वक्तृगतो नादः प्रतिपत्तुर्वाच्यबुद्धिं जनयतीति चेत्, तदुच्चरितस्थूलशब्दाभिव्यक्तः प्रतिपत्तृगतो नादस्तस्यापि वाच्यबुद्धिं जनयतीति वक्ष्यति कारिकोपसंहारे ॥ ११ ॥</div>
+  <div class="tr"><p>【問】では，話し手にあるナーダが，どうして聞き手に表示対象の知を生じさせるのか，と言うなら，【答】それ（話し手）が発した粗大な言葉によって顕現された，聞き手にあるナーダが，その［聞き手］にも表示対象の知を生じさせる，と［作者は］偈の結び（第25偈）で述べるであろう．</p></div><div class="nt">E は pratipattur を prativaktur、A・B は pratipattṛgato を prativaktṛgato と読む。</div>
+</div>
+<h3 class="sub-h" id="h5-3"><span class="snum">5.3</span>ナーダなしに認識はない</h3>
+<div class="mula" id="b44">
+  <span class="ref">Vṛtti ad k.11</span>
+  <div class="src deva" lang="sa">एतदेवाह —</div>
+  <div class="tr"><p>まさにこのことを述べる——</p></div><div class="nt">D はこの導入句を欠く。</div>
+</div>
+<div class="mula sutra" id="b45">
+  <span class="ref">NK k.12</span>
+  <div class="src deva" lang="sa">विषयीकुर्वन् सर्वान् शब्दार्थानेष वाचको नान्यः ।<br>दृष्टं सदप्यसत् तद् यस्मादेतेन यदपरामृष्टम् ॥ १२ ॥<span class="kno">k.12</span></div><div class="src ia vi" lang="sa-Latn">viṣayīkurvan sarvān śabdārthāneṣa vācako nānyaḥ |<br>dṛṣṭaṃ sadapyasat tad yasmādetena yadaparāmṛṣṭam || 12 ||</div>
+  <div class="tr"><p>これ（ナーダ）こそが，言葉の対象のすべてを［考察の］対象としつつ，表示するものであって，ほかのものではない．これによって考察されていないものは，存在していても，存在しないものと見なされるからである．（第12偈）</p></div><div class="nt">D は yasmād etena yad aparāmṛṣṭam を yasmād etena sadā parāmṛṣṭam（「これによって常に考察されているから」）と読む。E は yadā parā- と読む。</div><div class="exp"><span class="lbl">解説</span><p>対象の認識は、知覚された個物をその類に結びつける考察を経てはじめて成立する。目の前の一頭が「牛」という種に結びつけられるのである。その考察は、ナーダすなわち内なる言葉によって、たとえば gauḥ という語によって行われる。だから言葉の介在しない認識はない。あらゆる認識の基本要因であるナーダは、言葉による認識ではなおさら、ただ一つの表示するものである（Filliozat）。</p></div>
+</div>
+<div class="mula" id="b46">
+  <span class="ref">Vṛtti ad k.12</span>
+  <div class="src deva" lang="sa">तदुक्तम् —</div>
+  <div class="tr"><p>それは［バルトリハリによって］言われている——</p></div>
+</div>
+<div class="mula quote" id="b47">
+  <span class="ref">引用（Vākyapadīya 1.123）</span>
+  <div class="src deva" lang="sa">न सो ऽस्ति प्रत्ययो लोके यः शब्दानुगमादृते ।<br>अनुविद्धमिह ज्ञानं सर्वं शब्देन जायते ॥ इति ।</div>
+  <div class="tr"><p>世間には，言葉の随伴なしにある認識は存在しない．ここでは，すべての知は言葉に貫かれて生じる．</p></div><div class="nt">偈番号は Filliozat による（D は 1.115 とする。版によって番号が異なる）。バルトリハリの通行のテクストでは後半は anuviddham iva jñānaṃ sarvaṃ śabdena bhāsate（すべての知は、言葉に貫かれたかのように輝く）だが、ここでは D・Filliozat ともに iha … jāyate と読む。</div><div class="exp"><span class="lbl">解説</span><p>バルトリハリ『ヴァーキヤパディーヤ』第1巻の有名な偈。言葉と認識の不可分性を説く典拠として、ここに引かれる。</p></div>
+</div>
+<h3 class="sub-h" id="h5-4"><span class="snum">5.4</span>『パラーキヤ』の文言の解釈</h3>
+<div class="mula" id="b48">
+  <span class="ref">Vṛtti ad k.12</span>
+  <div class="src deva" lang="sa">कथं पुनः श्रीमत्पराख्ये — पूर्ववर्णजसंस्कारयुक्तो ऽन्त्यो ऽर्णो ऽभिधायकः — इत्युक्तम् । नादाभिव्यञ्जकत्वेनोपचारादित्यदोषः ॥ १२ ॥</div>
+  <div class="tr"><p>【問】しかし，ではどうして聖『パラーキヤ』で，「前の音素から生じた残存印象を伴う最後の音素が表示するものである」と言われているのか．【答】［音素は］ナーダを顕現させるものなので，転用（upacāra）して［そう言われる］のであり，過失はない．</p></div><div class="nt">A・B は 'rṇo を varṇo と読む。</div><div class="exp"><span class="lbl">解説</span><p>シッダーンタの聖典『パラーキヤ・タントラ』は、ミーマーンサーと同じく音素を表示するものとしている。ラーマカンタはそれを否定したので、聖典と矛盾するように見える。アゴーラシヴァは、音素がナーダを顕現させて表示に寄与するので、表示するものという名を転用したのだ、と解して両者を調和させる（Filliozat）。</p><p>upacāra は、二つのものの間に一定の関係があるとき、一方の名を他方に移して用いることをいう。ここでナーダが表示するものであるという主張が確立し、本書の第二部に移る。</p></div>
+</div>
+</section>
+<section id="s6" class="wrap">
+  <div class="sec-head"><span class="sec-no">6</span><h2>ナーダは統覚・意・我執・未顕現と異なる</h2><span class="sub"><span class="pg">kk.13–14</span></span></div>
+<div class="mula" id="b49">
+  <span class="ref">Vṛtti ad k.12</span>
+  <div class="src deva" lang="sa">इत्थं नादस्य वाचकत्वं प्रसाध्य पूर्वप्रतिज्ञातं बुद्ध्यादीनां तदकारणत्वमाह —</div>
+  <div class="tr"><p>このようにナーダが表示するものであることを論証したうえで，先に（第1偈で）主張した，統覚などがそれ（表示するもの）の原因でないことを述べる——</p></div><div class="nt">D は tadakāraṇatvam を tatkāraṇatvam（「それの原因であること」）と読む。</div>
+</div>
+<div class="mula sutra" id="b50">
+  <span class="ref">NK k.13</span>
+  <div class="src deva" lang="sa">बुद्ध्याकारो नास्मान्न मनो ऽहङ्कारयोः कृतिर्येन ।<br>तत्कार्यशरीरेन्द्रियविकृतेः पृथगेवमव्यक्तम् ॥ १३ ॥<span class="kno">k.13</span></div><div class="src ia vi" lang="sa-Latn">buddhyākāro nāsmānna mano &#x27;haṅkārayoḥ kṛtiryena |<br>tatkāryaśarīrendriyavikṛteḥ pṛthagevamavyaktam || 13 ||</div>
+  <div class="tr"><p>この［理由］によって，［ナーダは］統覚を形とするものではなく，意と我執の所産でもない．それらのはたらきとも，身体・感官という変化物とも別だからである．同様に，未顕現（avyakta）も［表示するものではない］．（第13偈）</p></div><div class="nt">A は evam avyaktam を evam apy uktam と読む。</div><div class="exp"><span class="lbl">解説</span><p>統覚のはたらきは確定（adhyavasāya）、意のはたらきは注意（avadhāna）、我執のはたらきは企て（saṃrambha）である。ナーダはそのどれでもなく、それらの所産でもない。</p><p>我執には三つの相（タイジャサ・ヴァイカーリカ・ブーターディ）があり、感官や、タンマートラを経て身体をつくる元素に展開する。未顕現は三グナの原因で、そこから統覚などが生じる。未顕現もその役割だけで定義されるので、ナーダとは別である（Filliozat）。</p><p>本偈はアーリヤー韻律。</p></div>
+</div>
+<div class="mula" id="b51">
+  <span class="ref">Vṛtti ad k.13</span>
+  <div class="src deva" lang="sa">यदेतद्वाचकत्वं तदस्मादेवोक्तात् कारणान्न बुद्ध्याकार इत्युक्तम् । न च मनो ऽहङ्कारयोः कृतिः कार्यम्, येन कारणेनाध्यवसायावधानसंरम्भात्मकात् तत्कार्यात् कार्यकरणात्मकाच्च तद्विकारात् पृथग्भूतम् । एवमव्यक्तमपि न वाचकत्वेनेष्टमिति शेषः, तस्य गुणकारणत्वेनैव सिद्धेः कार्यान्तरहेतुत्वे च प्रमाणाभावादिति ॥ १३ ॥</div>
+  <div class="tr"><p>この表示するものは，まさに上述の理由によって，統覚を形とするものではない，と言われた．また，意と我執の「所産」（kṛti）すなわち結果でもない．というのも，［それは］それらのはたらき，すなわち確定・注意・企てを本質とするものからも，それらの変化物，すなわち結果（身体）と手段（感官）を本質とするものからも，別のものだからである．「同様に，未顕現も」［のあとに］「表示するものとして認められない」が補われる．それ（未顕現）はグナの原因としてのみ確立されていて，別の結果の原因であることには認識手段がないからである．</p></div><div class="nt">D は kṛtiḥ kāryam から tadvikārāt までを欠く。A・D は -karaṇātmakāc を -kāraṇātmakāc と読み、A・B・D は ca を欠く。</div><div class="exp"><span class="lbl">解説</span><p>アゴーラシヴァは、我執の変化物を「結果」と「手段」とに分ける。結果は身体、手段は感官を指すのだろう（Filliozat）。</p></div>
+</div>
+<div class="mula" id="b52">
+  <span class="ref">Vṛtti ad k.13</span>
+  <div class="src deva" lang="sa">अयं च —</div>
+  <div class="tr"><p>そしてこの［ナーダ］は，</p></div>
+</div>
+<div class="mula sutra" id="b53">
+  <span class="ref">NK k.14</span>
+  <div class="src deva" lang="sa">अव्यक्तत्वान्नादः सूक्ष्मः शब्दस्तु वाचकत्वेन ।<br>वाक्यपदे प्रविभिन्नः पदार्थबुद्धेरसङ्करो यस्मात् ॥ १४ ॥<span class="kno">k.14</span></div><div class="src ia vi" lang="sa-Latn">avyaktatvānnādaḥ sūkṣmaḥ śabdastu vācakatvena |<br>vākyapade pravibhinnaḥ padārthabuddherasaṅkaro yasmāt || 14 ||</div>
+  <div class="tr"><p>未顕現であるので微細なナーダであるが，表示するものとしては言葉（śabda）であり，文と語とに区分されている．語の意味の知に混同がないからである．（第14偈）</p></div><div class="exp"><span class="lbl">解説</span><p>ここでラーマカンタは、ナーダの展開の諸段階という考えを導入する。顕現していない微細な段階と、表示するものとしての言葉の段階がある。後者は内なる言葉であり、語や文に区分されている。語ごとに一つの意味が理解されることがその証拠である。区分されていなければ、どの語もあらゆる意味を表すことになる（Filliozat）。</p></div>
+</div>
+<div class="mula" id="b54">
+  <span class="ref">Vṛtti ad k.14</span>
+  <div class="src deva" lang="sa">यस्मात् प्रतिपत्तृषु पदार्थबुद्धेरसङ्करो दृश्यते, तस्मात् प्रतिपुरुषं तेषु वाक्येषु पदेषु च वाचकत्वेन भिन्नरूपो ऽयं नादो ऽव्यक्तत्वेन सूक्ष्मशब्दवाच्यो वाचकत्वेन स्थूलशब्दवाच्य इति ॥ १४ ॥</div>
+  <div class="tr"><p>聞き手たちにおいて語の意味の知に混同がないのが見られるので，それゆえ，各人ごとに，またそれぞれの文と語において，表示するものとして異なる形をもつこのナーダは，未顕現であることによっては「微細な言葉」と呼ばれ，表示するものであることによっては「粗大な言葉」と呼ばれる，ということである．</p></div><div class="nt">B は yasmāt を欠く。E は pratipattṛṣu を prativaktṛṣu、D は -vācyo vācakatvena を -vācyavācakatvena と読む。</div><div class="exp"><span class="lbl">解説</span><p>アゴーラシヴァは「各人ごとに」を加えて、次偈の主題を先取りしている。またラーマカンタの「微細なナーダ」と「言葉」の対比を、「微細」と「粗大」の対比に言い換える。すると「粗大」は表示するものの段階、すなわち内なる言葉と発声された言葉の両方を指すことになる。ふつう sthūla は耳に聞こえる言葉だけを指すので、これは独特の用法である（Filliozat）。</p></div>
+</div>
+</section>
+<section id="s7" class="wrap">
+  <div class="sec-head"><span class="sec-no">7</span><h2>ナーダは生じ滅するもの——質料因の要請</h2><span class="sub"><span class="pg">kk.15–17</span></span></div>
+<div class="mula" id="b55">
+  <span class="ref">Vṛtti ad k.14</span>
+  <div class="src deva" lang="sa">इत्थं नादस्वरूपमुक्त्वा तत्कारणभूतां महामायां प्रतिपादयितुमाह —</div>
+  <div class="tr"><p>このようにナーダの本質を述べたうえで，その原因であるマハーマーヤーを提示するために述べる——</p></div><div class="exp"><span class="lbl">解説</span><p>新しい原理マハーマーヤーを提示する前に、まずナーダが結果（生じたもの）であることを論証する（Filliozat）。</p></div>
+</div>
+<div class="mula sutra" id="b56">
+  <span class="ref">NK k.15abc</span>
+  <div class="src deva" lang="sa">संवेद्यन्ते तद्वच्चागोपालाङ्गनादिपशुवृन्दैः ।<br>बालैर्भिन्ना नादाः</div><div class="src ia vi" lang="sa-Latn">saṃvedyante tadvaccāgopālāṅganādipaśuvṛndaiḥ |<br>bālairbhinnā nādāḥ</div>
+  <div class="tr"><p>同様に，牛飼いや女性などに至るまでの縛られた魂（paśu）の群れによって，また子供たちによって，ナーダは［それぞれ］異なるものとして知られる．</p></div><div class="nt">D・P は saṃvedyante を saṃvedyate na と読む。A は tadvac を tasmāddvac（韻律に反する）、E は tasmāc と読む。</div>
+</div>
+<div class="mula" id="b57">
+  <span class="ref">Vṛtti ad k.15abc</span>
+  <div class="src deva" lang="sa">इह ह्येकपुरुषविमर्शकाले सर्वेषां तदुदयादर्शनात् परस्परभिन्नस्वभावैः पश्वात्मभिर्हेतुभूतैः प्रत्यवस्थाभिन्ना एव नादाः संवेद्यन्ते, पदार्थबुद्ध्यन्यथानुपपत्त्या शास्त्रतश्चोपलभ्यन्ते । यदुक्तम् —</div>
+  <div class="tr"><p>実にこの世では，一人の人が考察している時に，全員にその［考察が］生じるのは見られない．それゆえ，互いに異なる本性をもち，原因となる縛られた魂たちによって，状態ごとに異なるナーダが「知られる」，すなわち，語の意味の知がほかの仕方では成り立たないことから，また教典から知られる．［聖典に］言われる通りである——</p></div><div class="nt">A は tadudayādarśanāt を tadudayadarśanāt、-bhinnasvabhāvaiḥ を -bhinnāsvabhāvaiḥ、śāstrataś copalabhyante を śāstratopalabhyante と読む。</div><div class="exp"><span class="lbl">解説</span><p>ナーダには微細・粗大、内的・可聴などの状態があり、その各状態で個人ごとに異なる。縛られた魂がナーダの「原因」とされるのは、各人が話そうとする意欲などによって、その時々のナーダの変化を引き起こすからだろう。ナーダは直接には知覚されず、推論か聖典によって知られる（Filliozat）。</p></div>
+</div>
+<div class="mula quote" id="b58">
+  <span class="ref">引用（Sārdhatriśatikālottara 1.6–7）</span>
+  <div class="src deva" lang="sa">आगोपालाङ्गना बाला म्लेच्छाः प्राकृतभाषिणः ।<br>अन्तर्जलगताः सत्त्वास्ते ऽपि नित्यं ब्रुवन्ति तम् ॥ इति ।</div>
+  <div class="tr"><p>牛飼いや女性，子供，異民族，プラークリット語を話す者，水中に住む生き物に至るまで，彼らもまた常にそれ（ナーダ）を語っている．</p></div><div class="nt">Filliozat は IFI 版の聖典にしたがって bruvanti tam と読む。B・D・E は bruvanti te、A は bravanti te と読む。</div><div class="exp"><span class="lbl">解説</span><p>典拠の同定は Filliozat による。ラーマカンタはこの聖典に註を書いており、本偈ももとはその註の一部であった。</p></div>
+</div>
+<div class="mula" id="b59">
+  <span class="ref">Vṛtti ad k.15abc</span>
+  <div class="src deva" lang="sa">किमत इत्याह —</div>
+  <div class="tr"><p>それで何が［言えるのか］，というので述べる——</p></div><div class="nt">D は ity āha を ity ata āha と読む。</div>
+</div>
+<div class="mula sutra" id="b60">
+  <span class="ref">NK k.15d</span>
+  <div class="src deva" lang="sa">उत्पत्त्यपवर्गयोगिनस्तेन ॥ १५ ॥<span class="kno">k.15</span></div><div class="src ia vi" lang="sa-Latn">utpattyapavargayoginastena || 15 ||</div>
+  <div class="tr"><p>それゆえ，［ナーダは］生起と消滅を伴う．（第15偈）</p></div>
+</div>
+<div class="mula" id="b61">
+  <span class="ref">Vṛtti ad k.15</span>
+  <div class="src deva" lang="sa">तेन कारणेनोत्पत्तिविनाशधर्मित्वं कार्यत्वमेषां सिद्धमित्यर्थः ॥ १५ ॥</div>
+  <div class="tr"><p>「それゆえ」すなわちその理由によって，これら（ナーダ）には生起と消滅の性質をもつこと，すなわち結果であることが確立する，という意味である．</p></div>
+</div>
+<div class="mula sutra" id="b62">
+  <span class="ref">NK kk.16–17</span>
+  <div class="src deva" lang="sa">ततश्चैषां कार्यत्वेनोपादानकारणं वाच्यम् ।<br>सिद्धो नादः परमः सुमङ्गला मालिनी महामाया ॥ १६ ॥<span class="kno">k.16</span><br>समनानाहतबिन्दुरघोषा वाग्ब्रह्म कुण्डली तत्त्वम् ।<br>विद्याख्यं चेत्युक्तं तैस्तैः शब्दैस्तदागमेष्वित्थम् ॥ १७ ॥<span class="kno">k.17</span></div><div class="src ia vi" lang="sa-Latn">tataścaiṣāṃ kāryatvenopādānakāraṇaṃ vācyam |<br>siddho nādaḥ paramaḥ sumaṅgalā mālinī mahāmāyā || 16 ||<br>samanānāhatabinduraghoṣā vāgbrahma kuṇḍalī tattvam |<br>vidyākhyaṃ cetyuktaṃ taistaiḥ śabdaistadāgameṣvittham || 17 ||</div>
+  <div class="tr"><p>そしてそれゆえ，これらは結果であるので，［その］質料因が語られねばならない．［こうして］最高のナーダが確立する．それは聖典の中で，スマンガラー，マーリニー，マハーマーヤー，サマナー，アナーハタビンドゥ，アゴーシャー，言葉のブラフマン，クンダリー，ヴィディヤーと呼ばれる原理，とこのように様々な語で言われている．（第16・17偈）</p></div><div class="nt">第16偈前半は、どの写本・刊本の読みでも韻律に合わない。Filliozat は P の読みを採り、tasmāc caiṣām への訂正案を注に示す（A・B・D・E は tataś ca kāryatvenopādānakāraṇaṃ vācyam eṣāṃ tat）。paramaḥ は B の読み（A paraḥ、P tat siddho nādaḥ paraḥ、D［Muktabodha］tatsiddho nādaḥ paraḥ）。D は第17偈を samanā 'nāhatabindur aghoṣā vāg brahmakuṇḍalinītattvam | vidyākhyaṃ tattvam ity uktaṃ tais tais tad āgameṣv ittham と読む。P は ittham を evam と読む。A は sumaṅgaḷā と書く。</div><div class="exp"><span class="lbl">解説</span><p>生じて滅するものには質料因（upādāna）がなければならない。その質料因が「最高のナーダ」であり、聖典の伝承ごとに様々な名で呼ばれる、という。Filliozat によれば、アゴーラシヴァにとってこれはシヴァ原理、すなわちビンドゥあるいはマハーマーヤーと呼ばれる純粋物質である。</p><p>Filliozat は、ラーマカンタが第18偈以下で論じるこの原理を、偈の上でも本文の一部と見る。D はこの二偈を註の中に置き（韻文として組んでいない）、C は二偈を欠く。</p></div>
+</div>
+</section>
+<section id="s8" class="wrap">
+  <div class="sec-head"><span class="sec-no">8</span><h2>マハーマーヤーは行為能力・個我・マーヤーと異なる</h2><span class="sub"><span class="pg">kk.18–20</span></span></div>
+<div class="mula" id="b63">
+  <span class="ref">Vṛtti ad k.17</span>
+  <div class="src deva" lang="sa">पराभिप्रायमनूद्य दूषयति —</div>
+  <div class="tr"><p>相手の意図を述べたうえで論難する——</p></div><div class="nt">E は冒頭に atra を加える。</div>
+</div>
+<div class="mula sutra" id="b64">
+  <span class="ref">NK k.18</span>
+  <div class="src deva" lang="sa">सेयमवस्था कैश्चित् पदविद्भिर्वर्ण्यते क्रियाशक्तेः ।<br>इह पुनरन्यैवोक्ता पुरुषासमवायिनी च वाग् यस्मात् ॥ १८ ॥<span class="kno">k.18</span></div><div class="src ia vi" lang="sa-Latn">seyamavasthā kaiścit padavidbhirvarṇyate kriyāśakteḥ |<br>iha punaranyaivoktā puruṣāsamavāyinī ca vāg yasmāt || 18 ||</div>
+  <div class="tr"><p>これ（マハーマーヤー）を，ある語の識者たちは，行為能力（kriyāśakti）の一状態であると述べる．しかしここ（我々の教説）では，［それとは］別のものと言われる．言葉は個我に内属しないものだからである．（第18偈）</p></div><div class="nt">A・B・C・D は ca を欠く（韻律に反する）。</div><div class="exp"><span class="lbl">解説</span><p>行為能力は魂の属性であり、精神（cit）であって、物質的なものをまったく含まない。二元論の立場では、物質であるマハーマーヤーを精神と同一視することはできない。</p><p>内属（samavāya）とは、離れては存在しない二つのものの間の恒常的な関係で、魂と行為能力の関係がそれにあたる。精神と非精神の間にこの関係はありえない。魂は物質と無関係に存在しうるのである（Filliozat）。</p><p>「語の識者たち」（padavid）が誰を指すかについて、Filliozat は文法家かと問うにとどめている。</p></div>
+</div>
+<div class="mula" id="b65">
+  <span class="ref">Vṛtti ad k.18</span>
+  <div class="src deva" lang="sa">यस्मात् प्रतिपुरुषस्य वाक्समवायाभावान्नादादिक्रमेण शब्दोत्पादकत्वं न युक्तं परिणामित्वप्रसङ्गात्, तस्मादन्यैवेयमत्रोक्ता ॥ १८ ॥</div>
+  <div class="tr"><p>個々の魂には言葉との内属関係がないので，ナーダなどの順序によって［魂が］言葉を生み出すものであることは適切でない．［魂が］変化するものとなってしまうからである．それゆえ，ここではこれ（マハーマーヤー）は別のものと言われる．</p></div><div class="nt">D は tasmād anyaiveyam を tasmān naiveyam（「それゆえここではこれは説かれない」）と読む。E は prati- を欠く。</div>
+</div>
+<div class="mula" id="b66">
+  <span class="ref">Vṛtti ad k.18</span>
+  <div class="src deva" lang="sa">एतदेव प्रपञ्चयति —</div>
+  <div class="tr"><p>まさにこのことを詳しく述べる——</p></div>
+</div>
+<div class="mula sutra" id="b67">
+  <span class="ref">NK k.19</span>
+  <div class="src deva" lang="sa">अविकार्यत्रात्मोक्तस्तच्छक्तिश्चाप्यतो न योग्यौ तौ ।<br>बहुधा स्थातुं यद्वा चैतन्यविनाकृतौ विकारित्वात् ॥ १९ ॥<span class="kno">k.19</span></div><div class="src ia vi" lang="sa-Latn">avikāryatrātmoktastacchaktiścāpyato na yogyau tau |<br>bahudhā sthātuṃ yadvā caitanyavinākṛtau vikāritvāt || 19 ||</div>
+  <div class="tr"><p>ここ（我々の教説）では，自己（ātman）は変化しないものと言われ，その能力もまた［そうである］．それゆえ，それら二つは，多様な状態にとどまることに適さない．あるいは［もし多様な状態をとるなら］，変化するものとなるので，精神性を欠くものとなってしまう．（第19偈）</p></div>
+</div>
+<div class="mula sutra" id="b68">
+  <span class="ref">NK k.20ab</span>
+  <div class="src deva" lang="sa">तत्पुंशक्तेर्भिन्ना नादोपादानकारणत्वेन ।</div><div class="src ia vi" lang="sa-Latn">tatpuṃśakterbhinnā nādopādānakāraṇatvena |</div>
+  <div class="tr"><p>それゆえ，［マハーマーヤーは］個我の能力とは別である．ナーダの質料因だからである．</p></div><div class="nt">A は bhinnān nādo-、D・P は bhinno nādo-（男性。D［Muktabodha・Dvivedi 版］はこの句を第19偈に含める）と読む。B は puṃśakteḥ を paśuśakteḥ、-kāraṇatvena を -karatvena と読む。E は冒頭に tat を加える。</div><div class="exp"><span class="lbl">解説</span><p>主語は女性名詞で、アゴーラシヴァが補うクンダリニー（マハーマーヤー）である。だから Filliozat は B の bhinnā を採る。puṃśakteḥ は「個我の能力」という格限定複合語で、並列複合語なら両数になるはずである。第18偈の反論はマハーマーヤーを行為能力と同一視するものだったので、ここでは能力からの区別を言えば足りる。同じ理由（変化しないこと）は個我そのものにも当てはまるので、アゴーラシヴァは註で個我からの区別も加える（Filliozat）。</p></div>
+</div>
+<div class="mula" id="b69">
+  <span class="ref">Vṛtti ad k.20ab</span>
+  <div class="src deva" lang="sa">तस्मात् प्रतिपुरुषात्तच्छक्तेश्च भिन्ना कुण्डलिनी नादकारणं सिद्धेति ।</div>
+  <div class="tr"><p>それゆえ，個々の魂とその能力とは別のクンダリニーが，ナーダの原因として確立する．</p></div>
+</div>
+<div class="mula" id="b70">
+  <span class="ref">Vṛtti ad k.20ab</span>
+  <div class="src deva" lang="sa">यद्येवं मायैव परिणामिनी नादोपादानकारणमिष्यताम्, अत आह —</div>
+  <div class="tr"><p>【問】もしそうなら，変化するものであるマーヤーこそを，ナーダの質料因と認めよ．——それで述べる——</p></div>
+</div>
+<div class="mula sutra" id="b71">
+  <span class="ref">NK k.20cd</span>
+  <div class="src deva" lang="sa">अचिदपि शुद्धत्वान्मायातो ऽप्यन्या तदूर्ध्वगा कथिता ॥ २० ॥<span class="kno">k.20</span></div><div class="src ia vi" lang="sa-Latn">acidapi śuddhatvānmāyāto &#x27;pyanyā tadūrdhvagā kathitā || 20 ||</div>
+  <div class="tr"><p>非精神（acit）ではあっても，清浄であるので，マーヤーとも別であり，その上にあると説かれている．（第20偈）</p></div><div class="nt">P は śuddhatvān māyāto 'py anyā を śuddhātmatvān māyāto 'nyā と読む。</div><div class="exp"><span class="lbl">解説</span><p>シャイヴァ・シッダーンタでは、物質に二つの階層がある。不浄なマーヤーは下位の世界の質料因であり、清浄なマハーマーヤー（ビンドゥ）は清浄な道（śuddhādhvan）の質料因である。kathitā（説かれている）は聖典の権威に訴える語なので、アゴーラシヴァは典拠を引く（Filliozat）。</p></div>
+</div>
+<div class="mula" id="b72">
+  <span class="ref">Vṛtti ad k.20</span>
+  <div class="src deva" lang="sa">यदुक्तम् — मायोपरि महामाया — इति ॥ २० ॥</div>
+  <div class="tr"><p>［聖典に］言われる通りである——「マーヤーの上にマハーマーヤーがある」と．</p></div><div class="nt">典拠は『ラウラヴァ・アーガマ』ヴィディヤーパーダ4.28b（Filliozat）。D も rau. saṃ. 4.28 と注記する。</div>
+</div>
+</section>
+<section id="s9" class="wrap">
+  <div class="sec-head"><span class="sec-no">9</span><h2>聖典による論証</h2><span class="sub"><span class="pg">kk.21–23a</span></span></div>
+<h3 class="sub-h" id="h9-1"><span class="snum">9.1</span>清浄な道の質料因</h3>
+<div class="mula" id="b73">
+  <span class="ref">Vṛtti ad k.20</span>
+  <div class="src deva" lang="sa">आगमप्रमाणसिद्धा चेयं शुद्धाध्वोपादानभूता महामायेत्याह —</div>
+  <div class="tr"><p>そしてこのマハーマーヤーは，聖典という認識手段によって確立した，清浄な道の質料因である，と述べる——</p></div>
+</div>
+<div class="mula sutra" id="b74">
+  <span class="ref">NK k.21</span>
+  <div class="src deva" lang="sa">शुद्धं विद्यातत्त्वं विद्येशानां च भोगदं भुवनम् ।<br>अध्वन्युक्तं चान्यैः सदागमैः श्रेयसे च हेतुरिति ॥ २१ ॥<span class="kno">k.21</span></div><div class="src ia vi" lang="sa-Latn">śuddhaṃ vidyātattvaṃ vidyeśānāṃ ca bhogadaṃ bhuvanam |<br>adhvanyuktaṃ cānyaiḥ sadāgamaiḥ śreyase ca heturiti || 21 ||</div>
+  <div class="tr"><p>また，ほかの正しい聖典によって，道（adhvan）［を説く章］において，［それは］清浄なヴィディヤー原理であり，ヴィディエーシャたちに享受を与える世界であり，至福の原因である，と説かれている．（第21偈）</p></div><div class="nt">B は vidyātattvam を vidyātattvāntam、P は ca を tu と読む。C・D は hetur iti を taddhetuḥ、P は bahubhir iti と読む。</div><div class="exp"><span class="lbl">解説</span><p>adhvani は「道を説く章において」の略。聖典のヴィディヤーパーダなどには、世界を清浄・不浄の二つの領域に分けて記述する章がある（たとえば『ムリゲーンドラ』ヴィディヤーパーダの道の章）。「清浄なヴィディヤー原理」は、清浄な道の原理全体を指す慣用表現である。ヴィディエーシュヴァラたちの世界は、清浄な道のイーシュヴァラ原理にある（Filliozat）。</p><p>「ほかの」（anyaiḥ）は第18偈の「ある者たち」（kaiścit）と対になる。ある者は行為能力との誤った同一視を説き、ほかの正しい聖典は清浄な道の質料としてのマハーマーヤーを説く。「正しい聖典」はラーマカンタにとってシッダーンタのアーガマである（Filliozat）。</p></div>
+</div>
+<div class="mula sutra" id="b75">
+  <span class="ref">NK k.22ab</span>
+  <div class="src deva" lang="sa">वाग्ब्रह्मणि निष्णातश्चिद्ब्रह्माप्नोति येन कथयन्ति ।</div><div class="src ia vi" lang="sa-Latn">vāgbrahmaṇi niṣṇātaścidbrahmāpnoti yena kathayanti |</div>
+  <div class="tr"><p>言葉のブラフマンに通暁した者は，精神のブラフマンに到達する，と［それらの聖典は］語るからである．</p></div>
+</div>
+<div class="mula" id="b76">
+  <span class="ref">Vṛtti ad k.22ab</span>
+  <div class="src deva" lang="sa">यदाहुः — शब्दब्रह्मणि निष्णातः परं ब्रह्माधिगच्छति — इति ।</div>
+  <div class="tr"><p>［聖典が］言う通りである——「言葉のブラフマンに通暁した者は，最高のブラフマンに到達する」と．</p></div><div class="nt">Filliozat は典拠を『アムリタビンドゥ・ウパニシャッド』17、『トリプラターピニー・ウパニシャッド』5.17 とする。D は mai. u. 6.22（『マイトラーヤニーヤ・ウパニシャッド』6.22）と注記する。A・B・D は iti を欠く。</div><div class="exp"><span class="lbl">解説</span><p>kathayanti の主語は第21偈の「正しい聖典」なのに、アゴーラシヴァはウパニシャッドの句を引く。言葉のブラフマンを知って解脱するという考えはウパニシャッドで確立している（Filliozat）。</p></div>
+</div>
+<h3 class="sub-h" id="h9-2"><span class="snum">9.2</span>ナーダの知と解脱——ディークシャーとの関係</h3>
+<div class="mula" id="b77">
+  <span class="ref">Vṛtti ad k.22ab</span>
+  <div class="src deva" lang="sa">किञ्च —</div>
+  <div class="tr"><p>さらに，</p></div>
+</div>
+<div class="mula sutra" id="b78">
+  <span class="ref">NK k.22cd</span>
+  <div class="src deva" lang="sa">सिद्धिर्मुक्तिश्च परा नादज्ञानक्रिया च सफलेति ॥ २२ ॥<span class="kno">k.22</span></div><div class="src ia vi" lang="sa-Latn">siddhirmuktiśca parā nādajñānakriyā ca saphaleti || 22 ||</div>
+  <div class="tr"><p>また，成就（siddhi）と最高の解脱とはナーダの知のはたらきであり，［それは］実りあるものである，と［語る］．（第22偈）</p></div><div class="nt">C・E は nādajñāna- を nādajñānāt と読む。</div><div class="exp"><span class="lbl">解説</span><p>偈末の iti は、前の動詞 kathayanti（語る）につながることを示す。ナーダの知による解脱はウパニシャッドでも説かれるが、超常的な力（siddhi）の獲得は、むしろアーガマ文献でよく説かれる（『サールダトリシャティカーローッタラ』1.5 を参照。Filliozat）。</p></div>
+</div>
+<div class="mula" id="b79">
+  <span class="ref">Vṛtti ad k.22</span>
+  <div class="src deva" lang="sa">कथयन्तीति पूर्वक्रियानुषङ्गः । यद्येवं नादज्ञानादेव परमुक्तिसिद्धेः कथं दीक्षैव मोचिनीति श्रीमत्स्वायम्भुवादावुक्तम् । ज्ञानस्यापि दीक्षाङ्गत्वेनैव मोक्षसाधनत्वान्न केवलस्येति वक्ष्यामः ।</div>
+  <div class="tr"><p>「語る」（kathayanti）という先の動詞がつながる．【問】もしそうなら，ナーダの知だけから最高の解脱が成就するのに，どうして聖『スヴァーヤンブヴァ』などで，「ディークシャーこそが解脱させる」と言われているのか．【答】知もまた，ディークシャーの構成要素としてのみ解脱の手段なのであって，単独では［手段では］ない，と我々は述べるであろう．</p></div><div class="nt">A・B・E は -siddheḥ を -siddhiḥ、E は mocinīti を mokṣayatīti、A は jñānasyāpi を jñānasyaiva と読む。</div><div class="exp"><span class="lbl">解説</span><p>シャイヴァ・シッダーンタでは、解脱をもたらすのは知ではなくディークシャー（入門儀礼）である。束縛の根である垢（mala）は実体なので、行為（儀礼）によってしか除けない、というのが基本の立場である。アゴーラシヴァは、ナーダの知が解脱に役立つのは、ディークシャーの一部としてである、と解して聖典との矛盾を避ける。Filliozat は、ボージャ『タットヴァプラカーシャ』へのアゴーラシヴァ註に同じ議論があることを指摘する。</p></div>
+</div>
+<h3 class="sub-h" id="h9-3"><span class="snum">9.3</span>マントラの原因として</h3>
+<div class="mula" id="b80">
+  <span class="ref">Vṛtti ad k.22</span>
+  <div class="src deva" lang="sa">अपि च स्थूलस्य पाशरूपस्य मायीयस्य शब्दस्य शिवादिशुद्धवस्तुप्रतिपादकत्वासंभवात् शुद्धस्य मन्त्रतन्त्रात्मनः शब्दस्य कारणत्वेनाप्येषा सिद्धेत्याह —</div>
+  <div class="tr"><p>さらに，粗大で，束縛（pāśa）の形をとり，マーヤーから生じた言葉は，シヴァなどの清浄な事物を理解させることができない．それゆえ，マントラとタントラ（聖典）からなる清浄な言葉の原因であることによっても，これ（マハーマーヤー）は確立する，と述べる——</p></div><div class="nt">A は śabdasya を欠き、E は māyīyasya śabdasya を māyīyaśabdasya と読む。B は kāraṇa- を karaṇa- と読む。</div>
+</div>
+<div class="mula sutra" id="b81">
+  <span class="ref">NK k.23a</span>
+  <div class="src deva" lang="sa">मन्त्रादिकारणत्वाद्</div><div class="src ia vi" lang="sa-Latn">mantrādikāraṇatvād</div>
+  <div class="tr"><p>マントラなどの原因であるから．</p></div>
+</div>
+<div class="mula" id="b82">
+  <span class="ref">Vṛtti ad k.23a</span>
+  <div class="src deva" lang="sa">ततश्चाङ्गारस्थानीयेष्वेषु शब्देष्वभिव्यक्ता अग्निस्थानीयाः सूक्ष्ममन्त्रशब्दाः कार्यकरा भवन्तीत्युक्तं श्रीमन्मतङ्गादौ ।</div>
+  <div class="tr"><p>それゆえ，炭にあたるこれら［粗大な］言葉の中に顕現した，火にあたる微細なマントラの言葉が，効果を生む，と聖『マタンガ』などで言われている．</p></div><div class="nt">D・B は sūkṣmamantraśabdāḥ を sūkṣmā mantraśabdāḥ と読む。</div><div class="exp"><span class="lbl">解説</span><p>口で唱える粗大なマントラは炭のようなもので、その中で燃える火にあたる微細なマントラ（ナーダ）が実際の効果を生む。同じ考えは、ラーマカンタの『マタンガ・パラメーシュヴァラ』ヴィディヤーパーダ7.44 への註にも見られる（Filliozat）。</p></div>
+</div>
+</section>
+<section id="s10" class="wrap">
+  <div class="sec-head"><span class="sec-no">10</span><h2>ナーダは覆い（カンチュカ）とも異なる</h2><span class="sub"><span class="pg">k.23bcd</span></span></div>
+<div class="mula" id="b83">
+  <span class="ref">Vṛtti ad k.23a</span>
+  <div class="src deva" lang="sa">ततश्चायं तत्कार्यभूतः प्रागुक्तो नादः —</div>
+  <div class="tr"><p>それゆえ，それ（マハーマーヤー）の結果であり，先に述べたこのナーダは，</p></div><div class="nt">B は -kāryabhūtaḥ を -kāryataḥ と読む。</div>
+</div>
+<div class="mula sutra" id="b84">
+  <span class="ref">NK k.23bcd</span>
+  <div class="src deva" lang="sa">विद्यारागादिकञ्चुकाद् भिन्नः ।<br>तत्कार्यं पुमभिष्वङ्गदृक्क्रियोन्मीलनाच्च भिन्नं यत् ॥ २३ ॥<span class="kno">k.23</span></div><div class="src ia vi" lang="sa-Latn">vidyārāgādikañcukād bhinnaḥ |<br>tatkāryaṃ pumabhiṣvaṅgadṛkkriyonmīlanācca bhinnaṃ yat || 23 ||</div>
+  <div class="tr"><p>ヴィディヤー・ラーガなどの覆い（kañcuka）とは別である．その（ナーダの）はたらきは，魂の欲求（abhiṣvaṅga）とも，知と行為の開示とも別だからである．（第23偈）</p></div><div class="nt">bhinnaḥ は Filliozat の推定（アゴーラシヴァが導入句で nādaḥ を主語にしていることによる）。A は bhinna、D・P は bhinnam、B は bhinnāḥ。D・P は後半を tatkāryam abhiṣvaṅgād dṛkkriyayor mīlanāc ca bhinnaṃ yat と読み、C は abhiṣvaṅgadṛkkriyayonmīlanāc と読む。</div><div class="exp"><span class="lbl">解説</span><p>「覆い」と呼ばれる原理群は、ここでは不浄なマーヤーから生じる三つの原理を指す。カラーは魂の行為能力を部分的に開き、ヴィディヤーは知の能力を開き、ラーガは欲求を本質とする。欲求と知・行為の開示がこれら三つを定義するはたらきであり、それとは別のはたらきをもつナーダは、そのどれとも同一視できない（Filliozat）。</p></div>
+</div>
+<div class="mula" id="b85">
+  <span class="ref">Vṛtti ad k.23</span>
+  <div class="src deva" lang="sa">रागविद्याकलानां स्वकार्यैरेव सिद्धेः, कार्यान्तरहेतुत्वे प्रमाणाभावात्, अनेकतत्त्वपरिकल्पनाभावप्रसङ्गाच्च ॥ २३ ॥</div>
+  <div class="tr"><p>ラーガ・ヴィディヤー・カラーは，それぞれ自らの結果によってのみ確立されるのであって，別の結果の原因であることには認識手段がないからである．また，［そうでなければ］多くの原理を想定しないことになってしまうからである．</p></div><div class="exp"><span class="lbl">解説</span><p>三つの原理は知覚されず、知覚できる結果から推論される。たとえば対象のない欲求の経験からラーガが推論される。それらの定義はほかのはたらきを許さない。もし三つが同じナーダに関わるものとして定義されるなら、三つではなく一つの原理しか推論されなかったはずである（Filliozat）。</p></div>
+</div>
+</section>
+<section id="s11" class="wrap">
+  <div class="sec-head"><span class="sec-no">11</span><h2>結論——各人の言葉の能力</h2><span class="sub"><span class="pg">kk.24–25</span></span></div>
+<div class="mula" id="b86">
+  <span class="ref">Vṛtti ad k.23</span>
+  <div class="src deva" lang="sa">स एव महामायाजन्यो नादः परमार्थतो वाचको युक्तः, येन स्थूलशब्दमन्त्रतन्त्रात्मकं प्रवर्तितवाञ्छिवः । स्थूलस्य तु तदभिव्यञ्जकत्वाद् वाचकत्वमित्युक्तम् । एतदेवोपसंहरन्नाह —</div>
+  <div class="tr"><p>まさにこのマハーマーヤーから生じたナーダが，最高の真実として表示するものであるのが適切である．それによってシヴァは，粗大な言葉・マントラ・タントラからなるもの［の全体］を起動させた．一方，粗大な［言葉］は，それ（ナーダ）を顕現させるものなので表示するものである，と言われた．まさにこのことを結論づけて述べる——</p></div><div class="nt">D は前半を偈として sa mahāmāyājanyo nādaḥ paramārthavācako yuktaḥ | yena sthūlaṃ śabdaṃ mantraṃ tantrātmakaṃ pravartate vāpi || 24 || と読む（pravartate vāpi は韻律に反し、D は bhaved vāpi の異読を注記する）。C も同じ偈を挿入するが pravartitavān と読む。E は sthūlaśabda- を sthūlaśabdam、B は vācakatvam を vācyatvam と読む。</div><div class="exp"><span class="lbl">解説</span><p>D はこの箇所の前半を偈として組み、第24偈とする（下の注）。Filliozat は、写本 A・B・E の散文の方が文法的にも意味の上でも正しいこと、偈だけを伝える『サールダトリシャティカーローッタラ』註の写本にこの偈がないこと、偈と数えるとラーマカンタ自身が言う「二十五の偈」を超えて26偈になることから、これを註の一部と判断した。</p></div>
+</div>
+<div class="mula sutra" id="b87">
+  <span class="ref">NK k.24</span>
+  <div class="src deva" lang="sa">सा प्रतिपुरुषं भिन्ना वाक्छक्तिर्वाचिका स्थितेति ततः ।<br>वाचकजातं ह्येतन्निर्मायान्तर्व्यनक्ति बाह्ये ऽपि ॥ २४ ॥<span class="kno">k.24</span></div><div class="src ia vi" lang="sa-Latn">sā pratipuruṣaṃ bhinnā vākchaktirvācikā sthiteti tataḥ |<br>vācakajātaṃ hyetannirmāyāntarvyanakti bāhye &#x27;pi || 24 ||</div>
+  <div class="tr"><p>その言葉の能力（vākśakti）は各人ごとに異なり，表示するものとして確立している．こうして，［それは］この表示するものの集まりを内に作り出して，それから外にも顕わす．（第24偈）</p></div><div class="nt">D は vācakajātaṃ nirmāyāntaratas tad vyanakti、P は nirmāyāntareṇa tad vyanakti と読む。C は sā を yā、bhinnā を abhinnā、vācikā を mocikā と読む。</div><div class="exp"><span class="lbl">解説</span><p>本偈は言葉の発信を述べる。言葉の能力と呼ばれる物質が、様々な表示する語をつくる。話し手の心には対象の像があり、考察（parāmarśa）においてそこに、この物質が提供する心中の語の形が結びつく。発声の段階では、同じ物質が耳に聞こえる形を提供する。antar は nirmāya にかかり、心中の語の形成を指す。言葉が「能力」と呼ばれるのは、心中の語の形成と外への顕現の行為者として示されているからである（Filliozat）。</p><p>D の番号では第25偈。</p></div>
+</div>
+<div class="mula sutra" id="b88">
+  <span class="ref">NK k.25</span>
+  <div class="src deva" lang="sa">स्थूलैः शब्दैर्व्यक्ताः सूक्ष्मा नादात्मकास्ततो ध्वनयः ।<br>वाच्यविभिन्नां बुद्धिं कुर्वन्तो वर्धयन्ति जनयात्राम् ॥ २५ ॥<span class="kno">k.25</span></div><div class="src ia vi" lang="sa-Latn">sthūlaiḥ śabdairvyaktāḥ sūkṣmā nādātmakāstato dhvanayaḥ |<br>vācyavibhinnāṃ buddhiṃ kurvanto vardhayanti janayātrām || 25 ||</div>
+  <div class="tr"><p>それから，粗大な言葉によって顕現された，ナーダを本質とする微細な音声（dhvani）が，表示される対象ごとに異なる知を生じさせつつ，人々の営み（janayātrā）を栄えさせる．（第25偈）</p></div><div class="nt">P は vardhayanti を vartayanti と読む。</div><div class="exp"><span class="lbl">解説</span><p>本偈は言葉の受信を述べる。聞こえた音が、聞き手の心に微細なナーダと呼ばれる心中の語の形を顕現させ、それが対応する個別の対象の理解を生む（Filliozat）。第11偈の註で予告された「聞き手のナーダ」の説明がこれである。</p><p>D の番号では第26偈。</p></div>
+</div>
+<div class="mula" id="b89">
+  <span class="ref">Vṛtti ad k.25</span>
+  <div class="src deva" lang="sa">अनेनैव क्रमेण मन्त्रशब्दा अपि शिवादेरर्थस्याभिधायका भवन्तीत्युक्तम् ॥ २५ ॥</div>
+  <div class="tr"><p>まさにこの順序によって，マントラの言葉もまた，シヴァなどの対象を表示するものとなる，と言われた．</p></div><div class="nt">D は mantraśabdā を mantrāḥ śabdā と読む。</div>
+</div>
+</section>
+<section id="s12" class="wrap">
+  <div class="sec-head"><span class="sec-no">12</span><h2>結び</h2><span class="sub"><span class="pg">k.26</span></span></div>
+<div class="mula sutra" id="b90">
+  <span class="ref">NK k.26</span>
+  <div class="src deva" lang="sa">इति नादसिद्धिमेनामकरोच्छ्रीभट्टरामकण्ठो ऽत्र ।<br>नारायणकण्ठसुतः काश्मीरो वृत्तपञ्चविंशत्या ॥ २६ ॥<span class="kno">k.26</span></div><div class="src ia vi" lang="sa-Latn">iti nādasiddhimenāmakarocchrībhaṭṭarāmakaṇṭho &#x27;tra |<br>nārāyaṇakaṇṭhasutaḥ kāśmīro vṛttapañcaviṃśatyā || 26 ||</div>
+  <div class="tr"><p>以上，このナーダの論証（nādasiddhi）を，ここに，ナーラーヤナカンタの息子，カシュミールの聖バッタ・ラーマカンタが，二十五の偈によって作った．（第26偈）</p></div><div class="nt">P はこの偈を欠く。A は iti を iti sa、A・B・E は chrībhaṭṭa- を sa tu bhaṭṭa- と読む。D は kāśmīro を kāśmīre（「カシュミールにおいて」）と読む。</div><div class="exp"><span class="lbl">解説</span><p>ラーマカンタ自身による奥書の偈。Filliozat によれば、『サールダトリシャティカーローッタラ』註に含まれる形にはこの偈がない。ラーマカンタは、もと同註のために作った偈を抜き出して独立の作品とし、そのときにこの偈を加えたのだろう。だから本偈は「二十五の偈」と、自らを数えない。</p><p>書名はここでは『ナーダシッディ』（ナーダの論証）と呼ばれている。D の番号では第27偈。</p></div>
+</div>
+<div class="mula quote" id="b91">
+  <span class="ref">Vṛtti（結偈）</span>
+  <div class="src deva" lang="sa">श्रीमद्घोरशिवेनैव जन्यया परसंज्ञया ।<br>व्याख्याता नादसिद्धिश्च प्रार्थितेन गुरूत्तमैः ॥</div>
+  <div class="tr"><p>生まれによる別の名をもつ聖アゴーラシヴァによって，最上の師たちに請われて，この『ナーダシッディ』は註解された．</p></div><div class="nt">D・E は -ghoraśivenaiva janyayā を -ghoraśivācāryajanyayā と読む。</div><div class="exp"><span class="lbl">解説</span><p>アゴーラシヴァは入門の際に与えられた名で、生まれたときの名は別にあった。『クリヤークラマディョーティカー』の結偈に「世間ではパラメーシュヴァラの名で知られる」とあるので、それがこの「別の名」であろう。『三原理の確定』註の結偈から、師の名がサルヴァートマシヴァであることも知られる（Filliozat）。śrīmadghora- は śrīmad-aghora- の a が韻律のために脱落した形。</p></div>
+</div>
+<div class="mula" id="b92">
+  <span class="ref">Vṛtti</span>
+  <div class="src deva" lang="sa">इत्यघोरशिवाचार्यविरचिता नादकारिकावृत्तिः समाप्ता ॥</div>
+  <div class="tr"><p>以上，アゴーラシヴァ師の作った『ナーダ・カーリカー』の註，終わる．</p></div><div class="nt">この奥書は Filliozat の刊本による。D にはない。</div>
+</div>
+</section>
+
+<footer class="wrap">
+  <p><strong>テキストについて</strong>　底本：Pierre-Sylvain Filliozat, “Les Nādakārikā de Rāmakaṇṭha,” <i>Bulletin de l’École française d’Extrême-Orient</i> 73 (1984), pp. 223–255 の校訂テクスト。偈の区切り方と番号は同論文による。異読は同論文の脚注から主なものを選んで示した。</p>
+  <p>参照：Muktabodha Digital Library の電子テクスト（Kṛṣṇa Śāstrī 編，デーヴァコーッタイ刊『アシュタプラカラナ』にもとづく）；Vrajavallabha Dvivedi 編 <i>Aṣṭaprakaraṇam</i>（Varanasi: Sampurnanand Sanskrit University, 1988）, pp. 239–244。</p>
+  <p>和訳と解説はこのページのために作成したもので，Filliozat の仏訳と註を参照した。</p>
+</footer>
+</main>
+</body>
+</html>
