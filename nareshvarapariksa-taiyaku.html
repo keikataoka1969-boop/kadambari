@@ -1,0 +1,1555 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nareśvaraparīkṣā 対訳</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Devanagari:wght@400;600&display=swap">
+<style>
+
+/* Layout: 読み物の1カラム（約44em）。図と表は同じ幅の白いパネル。節はテキストの頁順に並べ、各節の頭に原典の頁番号を置く。 */
+:root{
+  --paper:#F2F4F6; --card:#FFFFFF; --ink:#17212B; --muted:#56616E; --line:#D3D9E0;
+  --accent:#0E6673; --accent-soft:#DCEEF0;
+  --jati:#B0432B; --jati-soft:#F8E2DB;
+  --ans:#2C7A4B; --ans-soft:#DDF0E3;
+  --gold:#8F6400; --gold-soft:#F6EBCF;
+  --band:#E5EAF0; --tz:#6A4C9C;
+  --f-display:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-body:"Gentium Book Plus","Zen Kaku Gothic New","Hiragino Sans","Yu Gothic","Noto Sans JP",serif;
+  --f-ia:"Gentium Book Plus","Noto Serif","Times New Roman",serif;
+  --measure:44em;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; --tz:#B9A2EE; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; --tz:#B9A2EE; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.9;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:var(--measure);margin-inline:auto}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.35;margin:0}
+h2{font-size:clamp(1.5rem,4.2vw,2rem);font-weight:800}
+h3{font-size:1.18rem;font-weight:800;margin-top:2.2em;margin-bottom:.5em}
+p{margin:0 0 1em}
+a{color:var(--accent)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+i,.ia{font-family:var(--f-ia)}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;color:var(--accent);font-weight:700}
+.muted{color:var(--muted)}
+.cap{font-size:.86rem;color:var(--muted);line-height:1.75}
+
+/* nav */
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line);
+  margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));
+  padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:auto;white-space:nowrap}
+nav.toc ol{list-style:none;margin:0 auto;padding:0;display:flex;gap:6px;max-width:var(--measure)}
+nav.toc a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-size:.84rem;
+  padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+nav.toc a b{font-family:var(--f-ia);color:var(--accent);font-weight:700}
+
+/* hero */
+header.hero{padding-block:44px 8px}
+.hero h1{font-size:clamp(2.3rem,8vw,3.6rem);font-weight:800;letter-spacing:.01em;margin-block:.2em .15em;font-family:var(--f-ia)}
+.hero .sub{font-family:var(--f-display);font-size:1.18rem;font-weight:600;margin-bottom:1.1em}
+.sample{display:inline-block;font-size:.8rem;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:6px;padding:2px 10px;margin-bottom:1em}
+
+section{padding-block:48px 8px;border-top:1px solid var(--line);margin-top:36px}
+section.first{border-top:0;margin-top:8px}
+.sec-head{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:baseline;margin-bottom:1em}
+.sec-no{font-family:var(--f-display);font-weight:800;font-size:2.4rem;line-height:1;color:var(--accent)}
+.sec-head .sub{grid-column:1 / -1;color:var(--muted);font-size:.92rem;margin-top:6px}
+.pg{font-family:var(--f-ia);font-size:.8rem;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:1px 7px;margin-right:6px;white-space:nowrap}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:12px;margin:0}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-width:0}
+.facts dt{font-size:.76rem;letter-spacing:.12em;color:var(--accent);font-weight:700}
+.facts dd{margin:4px 0 0;line-height:1.7}
+.facts small{color:var(--muted);font-size:.84rem}
+
+/* source text */
+.mula{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px 10px 10px 4px;padding:12px 16px;margin-block:1.2em}
+.mula .src{font-family:var(--f-ia);font-size:1.08rem;line-height:1.75}
+.mula .tr{font-size:.95rem;margin-top:6px;color:var(--ink)}
+.mula .ref{font-size:.76rem;letter-spacing:.08em;color:var(--muted);font-weight:700;display:block;margin-bottom:2px}
+.mula.sutra{border-left-color:var(--gold)}
+.mula.sutra .src{font-weight:700}
+
+/* tables */
+.tbl{overflow-x:auto;margin-block:1.2em 1.6em;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.65}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+thead th{font-size:.78rem;letter-spacing:.06em;color:var(--muted);background:var(--band);font-weight:700;white-space:nowrap}
+td.k{font-weight:700}
+td.k i{white-space:nowrap}
+td .sm{display:block;font-size:.8rem;color:var(--muted);font-weight:400}
+.tbl.min table{min-width:640px}
+tr.grp td{background:var(--band);font-weight:700;font-size:.8rem;letter-spacing:.04em}
+tr.here td{background:var(--gold-soft)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--f-ia)}
+
+/* pills */
+.pill{display:inline-block;font-size:.74rem;font-weight:700;padding:0 8px;border-radius:999px;white-space:nowrap;line-height:1.8}
+.pill.j{background:var(--jati-soft);color:var(--jati)}
+.pill.a{background:var(--ans-soft);color:var(--ans)}
+.pill.g{background:var(--gold-soft);color:var(--gold)}
+.pill.c{background:var(--accent-soft);color:var(--accent)}
+
+/* dialogue */
+.talk{display:grid;gap:10px;margin-block:1.2em}
+.talk .row{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;align-items:start}
+.talk .who{font-size:.8rem;font-weight:700;padding-top:10px;text-align:right;line-height:1.4}
+.talk .who i{display:block;font-weight:400;font-size:.78rem;color:var(--muted)}
+.talk .say{border-radius:10px;padding:10px 14px;font-size:.94rem;line-height:1.7;min-width:0}
+.talk .v .say{background:var(--accent-soft)} .talk .v .who{color:var(--accent)}
+.talk .j .say{background:var(--jati-soft)} .talk .j .who{color:var(--jati)}
+.talk .u .say{background:var(--ans-soft)} .talk .u .who{color:var(--ans)}
+@media (max-width:560px){.talk .row{grid-template-columns:minmax(0,1fr)}.talk .who{text-align:left;padding-top:0}}
+
+/* chart card */
+.karte{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);margin-block:1.2em}
+.karte div{padding:10px 14px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);min-width:0}
+.karte dt{font-size:.74rem;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.karte dt i{color:var(--accent);font-weight:700;margin-left:4px}
+.karte dd{margin:2px 0 0;font-size:.94rem;line-height:1.6}
+.karte-h{background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:10px 10px 0 0;font-weight:700;font-size:.9rem;margin-top:1.4em}
+.karte-h + .karte{border-radius:0 0 10px 10px;margin-top:0}
+
+/* figures */
+figure{margin:1.6em 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+figure .scroll{overflow-x:auto}
+figcaption{font-size:.86rem;color:var(--muted);margin-top:10px;line-height:1.75}
+figcaption b{color:var(--ink)}
+svg text{font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif}
+svg text.ia{font-family:var(--f-ia)}
+.s-ink{fill:var(--ink)} .s-muted{fill:var(--muted)} .s-acc{fill:var(--accent)} .s-jati{fill:var(--jati)} .s-ans{fill:var(--ans)} .s-gold{fill:var(--gold)}
+.s-card{fill:var(--card)} .s-paper{fill:var(--paper)} .s-accsoft{fill:var(--accent-soft)} .s-jatisoft{fill:var(--jati-soft)} .s-anssoft{fill:var(--ans-soft)} .s-goldsoft{fill:var(--gold-soft)} .s-band{fill:var(--band)}
+.st-line{stroke:var(--line)} .st-ink{stroke:var(--ink)} .st-muted{stroke:var(--muted)} .st-acc{stroke:var(--accent)} .st-jati{stroke:var(--jati)} .st-ans{stroke:var(--ans)} .st-gold{stroke:var(--gold)}
+.nofill{fill:none}
+
+/* callouts */
+.point{background:var(--gold-soft);border-radius:10px;padding:14px 18px;margin-block:1.4em}
+.point .lbl{font-size:.76rem;letter-spacing:.12em;font-weight:700;color:var(--gold);display:block;margin-bottom:2px}
+.point p:last-child{margin:0}
+
+/* quiz */
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-block:10px}
+summary{cursor:pointer;font-weight:700}
+details p{margin:.6em 0 0;font-size:.94rem}
+
+dl.gloss{display:grid;grid-template-columns:minmax(9em,auto) minmax(0,1fr);gap:0;margin:0;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+dl.gloss dt,dl.gloss dd{padding:7px 12px;border-bottom:1px solid var(--line);margin:0}
+dl.gloss dt{font-family:var(--f-ia);font-style:italic;font-weight:700;color:var(--accent)}
+dl.gloss dd{font-size:.93rem}
+@media (max-width:520px){dl.gloss{grid-template-columns:minmax(0,1fr)}dl.gloss dt{border-bottom:0;padding-bottom:0}}
+
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:.84rem;color:var(--muted)}
+footer p{margin-bottom:.6em}
+.vprose{font-weight:400;font-style:normal}
+.vind{display:inline-block;padding-left:2.5em}
+
+
+html,body{margin:0}
+body{overflow-x:clip}
+.mula .src.deva{font-family:"Noto Serif Devanagari","Sanskrit Text","Mangal",serif;font-size:1.12rem;line-height:2.05;overflow-wrap:anywhere}
+.mula.sutra .src.deva{font-weight:600}
+.mula .tr{font-size:.98rem;line-height:1.95;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.mula .exp{margin-top:12px;padding:12px 14px;background:var(--band);border-radius:8px;font-size:.92rem;line-height:1.9}
+.mula .exp .lbl{display:inline-block;font-size:.74rem;letter-spacing:.12em;font-weight:700;color:var(--accent);margin-bottom:4px}
+.mula .exp p{margin:0 0 .7em}
+.mula .exp p:last-child{margin-bottom:0}
+.mula .exp .stk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .stk .lbl{color:var(--gold)}
+.mula .exp .chk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .chk .lbl{color:var(--accent)}
+.mula .nt{font-size:.82rem;color:var(--muted);margin-top:6px;line-height:1.7}
+.mula .nt::before{content:"注　";font-weight:700;color:var(--gold)}
+.mula .ref{font-family:var(--f-ia)}
+.hero .deva-title{font-family:"Noto Serif Devanagari",serif;font-size:clamp(1.4rem,5vw,2rem);color:var(--accent);margin:0}
+.tbl td a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:10px;margin-block:1em}
+.howto div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.9rem;line-height:1.7}
+.howto b{display:block;font-size:.76rem;letter-spacing:.1em;color:var(--accent)}
+
+
+.mula.sutra .src.ia.vi,.mula .src.ia.vi{font-weight:400;font-style:italic;font-size:.98rem;color:var(--muted);line-height:1.7;margin-top:4px;overflow-wrap:anywhere}
+.kno{font-family:var(--f-ia);font-size:.72rem;font-style:normal;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:4px;padding:0 6px;margin:0 4px;white-space:nowrap}
+.mula .tr p,.mula .exp p{margin:0 0 .6em}
+.mula .tr p:last-child{margin-bottom:0}
+.sub-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+h5.sub-h{font-family:var(--f-display);font-size:.95rem;font-weight:700;margin:1.5em 0 .35em;color:var(--ink-2,var(--ink))}
+.kada ol{list-style:none;margin:0;padding-left:1.1em;border-left:1px solid var(--line)}
+.kada > ol{padding-left:0;border-left:0}
+.kada li{margin:.15em 0;line-height:1.6}
+.kada a{color:var(--ink);text-decoration:none}
+.kada a:hover{color:var(--accent);text-decoration:underline}
+.kada .n{font-family:var(--f-ia);font-size:.82rem;font-weight:700;color:var(--accent);margin-right:.5em}
+.kada .s{font-family:var(--f-ia);font-size:.8rem;font-style:italic;color:var(--muted);margin-left:.5em}
+.kada li.l1{margin-top:.7em}
+.kada li.l1 > a{font-weight:700}
+.kada details > summary{cursor:pointer;color:var(--muted);font-size:.9rem;margin-bottom:.4em}
+h4.sub-h{font-family:var(--f-display);font-size:1.02rem;font-weight:800;margin:1.8em 0 .4em;color:var(--ink)}
+.sub-h .snum{font-family:var(--f-ia);font-size:.85rem;font-weight:700;color:var(--accent)}
+.sub-h .sk{font-family:var(--f-ia);font-size:.85rem;font-weight:400;color:var(--muted)}
+.chapter-band{text-align:center;padding-block:64px 24px}
+.chapter-band .ch-title{font-size:clamp(1.9rem,6vw,2.6rem);margin-top:.2em}
+.mula .exp .stk.first{margin-top:0;padding-top:0;border-top:0}
+.point.stk-pt .lbl{color:var(--accent)}
+.mula .exp .stk.pv3 .lbl{color:var(--ans)}
+.mula .exp .stk.pv3 p{margin:0}
+.mula .exp .stk.tz .lbl,.howto b.tzb{color:var(--tz)}
+.mula .exp .stk.tz p{margin:0 0 .5em}
+.mula .exp .stk.tz p:last-child{margin-bottom:0}
+.mula .exp .stk.tz b{color:var(--tz);font-weight:700}
+.tznote{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--tz);border-radius:10px;padding:12px 16px;margin-top:1.2em;font-size:.92rem;line-height:1.85}
+.tznote h3{margin-top:0;color:var(--tz);font-size:1.05rem}
+.tznote ul{margin:.3em 0 0;padding-left:1.2em}
+.tznote li{margin-bottom:.35em}
+nav.toc a.chp{background:var(--accent);color:var(--card);border-color:var(--accent);font-weight:700}
+
+
+/* additions for the Tattvasaṃgraha page */
+.mula .tr blockquote.q{margin:.5em 0 .6em 1.2em;padding:2px 0 2px 12px;border-left:2px solid var(--line);color:var(--ink)}
+.mula .tr blockquote.q p{margin:0 0 .3em}
+.mula .tr p.cl{margin-top:-.3em}
+.mula .tr ol.lab{list-style:none;margin:.4em 0;padding:0 0 0 2.6em}
+.mula .tr ol.lab li{position:relative;margin:.2em 0}
+.mula .tr ol.lab li>.n{position:absolute;left:-2.6em;width:2.4em;text-align:right;color:var(--muted)}
+.mula .tw{overflow-x:auto;max-width:100%;margin:.5em 0}
+.mula .tr,.mula .exp{min-width:0;overflow-wrap:anywhere}
+.mula table.trt{width:auto;font-size:.86rem;border-collapse:collapse}
+.mula table.trt td{padding:2px 10px;border-bottom:0}
+.mula table.trt td.br{border-right:1px solid var(--line)}
+.mula table.trt td.bt{border-top:1px solid var(--line)}
+.mula table.trt td.bl{border-left:1px solid var(--line)}
+.mula table.trt td.ac{text-align:center} .mula table.trt td.ar{text-align:right}
+.mula .exp p{margin:0 0 .4em;line-height:1.85}
+.mula .exp p:last-child{margin-bottom:0}
+.mula :target{background:var(--gold-soft);border-radius:4px}
+.mula .ref a{color:var(--muted)}
+.mula .tr blockquote.trv,.mula .tr .vn{all:unset}
+
+</style>
+<style>
+.ch-band{padding-block:56px 8px;margin-top:40px;border-top:3px double var(--line)}
+.ch-band .eyebrow{display:block;margin-bottom:.3em}
+.ch-band h2{font-size:clamp(1.7rem,5.5vw,2.4rem)}
+.ch-band .sk{font-family:var(--f-ia);font-style:italic;color:var(--muted);font-size:.95rem;display:block;margin-top:.3em}
+.ch-band p{margin-top:1em}
+tr.grp td a{color:var(--ink);text-decoration:none}
+.mula.rk{border-left-color:var(--tz)}
+</style>
+
+</head>
+<body>
+<nav class="toc" aria-label="目次">
+  <ol>
+    <li><a href="#intro">入口</a></li>
+    <li><a href="#map">全体の地図</a></li><li><a href="#kada">科段</a></li><li><a class="chp" href="#ch1">第1章</a></li><li><a href="#s1-1"><b>1.1</b>序——本書の目的と人の…</a></li><li><a href="#s1-2"><b>1.2</b>人の定義</a></li><li><a href="#s1-3"><b>1.3</b>主張は知覚と矛盾しない…</a></li><li><a href="#s1-4"><b>1.4</b>一切は一つであるという…</a></li><li><a href="#s1-5"><b>1.5</b>無我説（仏教）の論駁—…</a></li><li><a href="#s1-6"><b>1.6</b>唯識説（対象の空）の論駁</a></li><li><a href="#s1-7"><b>1.7</b>「私」という認識と自己</a></li><li><a href="#s1-8"><b>1.8</b>自己の持続——生まれた…</a></li><li><a href="#s1-9"><b>1.9</b>刹那滅論の論駁（1）—…</a></li>
+  </ol>
+</nav>
+
+<header class="hero wrap">
+  <div class="eyebrow">シャイヴァ・シッダーンタを読む</div>
+  <h1>Nareśvaraparīkṣā</h1>
+  <p class="deva-title" lang="sa">नरेश्वरपरीक्षा प्रकाशटीकोपेता</p>
+  <p class="sub">サディヨージョーティス『人と主宰神の考察』（Nareśvaraparīkṣā）とバッタ・ラーマカンタの註『プラカーシャ』を，原文・和訳でテキスト順に読む</p>
+  <span class="sample">対訳　全3章と註</span>
+  <p>シャイヴァ・シッダーンタの立場から，まず<strong>人（nara）</strong>すなわち個我を，ついで<strong>主宰神（īśvara）</strong>を，認識論・存在論の議論によって論証する書です。第1章では，知る者・行為する者・果報を享受する者として持続する自己の存在を，仏教の刹那滅論・無我論，ヴェーダーンタの不二一元論，ミーマーンサーやニヤーヤの自己観，サーンキヤの非行為主体説などと対決しながら確立し，自己の知と行為の能力が常住であって，ただ垢（mala）に覆われているにすぎないことを示します。第2章では，世界が結果であることから知性ある作者としての主宰神を推論し，第3章では，他派の説く主宰神（最高我・原質・梵天・ヴィシュヌなど）や，作者のない聖典を説くミーマーンサーを退けて，シヴァこそが最高の主宰神であることを論じます。</p>
+  <p>このページでは，Muktabodha Digital Library の電子テクスト（KSTS 45 系の版にもとづく）を底本とし，Krishnanand Sagar 編の刊本（1985）を参照して本文を整えたもの（デーヴァナーガリー）と，サンスクリットからの和訳とを，段落ごとに対照させました。必要に応じて「解説」を付けています。</p>
+</header>
+
+<main>
+<section id="intro" class="first wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">まず30秒で</h2></div>
+  <dl class="facts">
+    <div><dt>本偈の著者</dt><dd>Sadyojyotis（サディヨージョーティス）<br><small>シャイヴァ・シッダーンタの最初期の理論家。675–725年頃。『ラウラヴァ・ヴリッティ』『他派解脱説批判頌』『三原理の確定』『ボーガカーリカー』『モークシャカーリカー』などの著者</small></dd></div>
+    <div><dt>註釈</dt><dd>Bhaṭṭa Rāmakaṇṭha（バッタ・ラーマカンタ）<br><small>10世紀後半のカシュミールのシッダーンタ学匠。ナーラーヤナカンタの子。註の名は『プラカーシャ』（Prakāśa「照明」）</small></dd></div>
+    <div><dt>書名</dt><dd><i>Nareśvaraparīkṣā</i><br><small>「人（nara）と主宰神（īśvara）の考察（parīkṣā）」。第1章「人の考察」，第2章「主宰神の考察」，第3章「他派で知られる主宰神の論駁」</small></dd></div>
+    <div><dt>本文</dt><dd>Muktabodha 電子テクスト M00039<br><small>Madhusudan Kaul Shastri 編 KSTS 45（Srinagar 1926）を転写したもの。明らかな誤植は Krishnanand Sagar 編（Varanasi 1985）と照合して正した。偈の番号は章ごとの通し番号</small></dd></div>
+    <div><dt>和訳</dt><dd>このページのためにサンスクリットから訳したもの<br><small>［　］は訳者の補い，（　）は言い換え・原語。【問】【答】は対論の話者の区別</small></dd></div>
+    <div><dt>この対訳</dt><dd>239のブロック<br><small>原文の段落を単位として，偈・引用・註を区別して並べた</small></dd></div>
+  </dl>
+
+  <h3>このページの読み方</h3>
+  <div class="howto">
+    <div><b>番号</b>各ブロック左上の <span class="ia">NP 1.4</span> は本偈（<i>Nareśvaraparīkṣā</i>）第1章第4偈，<span class="ia">Prakāśa ad 1.4</span> はそこまでの偈に対するラーマカンタの註。本偈は半偈ずつ註に挟まれていることが多いので，<span class="ia">1.4ab</span>（前半）・<span class="ia">1.4cd</span>（後半）のように示した</div>
+    <div><b>原文</b>デーヴァナーガリー。偈は金色の線のブロックで，下にローマ字転写を付けた。灰色の線は引用，紫の線はラーマカンタ自身の偈</div>
+    <div><b>和訳</b>サンスクリットからの訳。【問】は対論者の反論，【答】はそれへの応答</div>
+    <div><b>解説</b>灰色の欄。論の流れ，術語，論敵，典拠を短く説明した</div>
+  </div>
+</section>
+
+<section id="map" class="wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">全体の地図</h2><span class="sub">節の分け方と見出しはこのページで付けたもの。右の列はその節の小見出し</span></div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>節</th><th>見出し</th><th>偈</th><th>小見出し</th></tr></thead>
+      <tbody>
+<tr class="grp"><td colspan="4"><a href="#ch1">第1章　人の考察</a>（<i>naraparīkṣā</i>）</td></tr>
+<tr><td class="num">§1.1</td><td class="k"><a href="#s1-1">序——本書の目的と人の考察を先立てる理由</a></td><td class="num">k.1</td><td class="sm">—</td></tr>
+<tr><td class="num">§1.2</td><td class="k"><a href="#s1-2">人の定義</a></td><td class="num">k.2</td><td class="sm">—</td></tr>
+<tr><td class="num">§1.3</td><td class="k"><a href="#s1-3">主張は知覚と矛盾しない——行為と行為要素</a></td><td class="num">k.3</td><td class="sm">—</td></tr>
+<tr><td class="num">§1.4</td><td class="k"><a href="#s1-4">一切は一つであるという説（不二一元論）の論駁</a></td><td class="num">k.4</td><td class="sm">—</td></tr>
+<tr><td class="num">§1.5</td><td class="k"><a href="#s1-5">無我説（仏教）の論駁——一切の証人としての自己</a></td><td class="num">k.5</td><td class="sm">一つの自己がどうして対象ごとに異なる認識をもつのか——諸派の説</td></tr>
+<tr><td class="num">§1.6</td><td class="k"><a href="#s1-6">唯識説（対象の空）の論駁</a></td><td class="num">kk.6–14</td><td class="sm">「認識されるものは認識である」という論証の論駁・「共に知覚されるので区別がない」という論証の論駁・外界がなければ世界の多様性は説明できない・潜在印象による説明の論駁</td></tr>
+<tr><td class="num">§1.7</td><td class="k"><a href="#s1-7">「私」という認識と自己</a></td><td class="num">kk.15–17</td><td class="sm">—</td></tr>
+<tr><td class="num">§1.8</td><td class="k"><a href="#s1-8">自己の持続——生まれた直後の想起による論証（対チャールヴァーカ）</a></td><td class="num">kk.18–22</td><td class="sm">—</td></tr>
+<tr><td class="num">§1.9</td><td class="k"><a href="#s1-9">刹那滅論の論駁（1）——存在性という論証因</a></td><td class="num">k.22</td><td class="sm">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="kada" class="wrap kada">
+  <div class="sec-head"><h2 style="grid-column:1/-1">詳しい科段</h2><span class="sub">このページで立てた節と小見出しを階層順に並べた。項目をクリックすると本文のその箇所へ移る</span></div>
+  <details open><summary>科段を開く／閉じる</summary>
+  <ol><li class="l1"><a href="#ch1"><span class="n">第1章</span>人の考察</a><span class="s">naraparīkṣā</span><ol><li class="l1"><a href="#s1-1"><span class="n">1.1</span>序——本書の目的と人の考察を先立てる理由</a><span class="s">upodghātaḥ</span></li><li class="l1"><a href="#s1-2"><span class="n">1.2</span>人の定義</a><span class="s">puruṣalakṣaṇam</span></li><li class="l1"><a href="#s1-3"><span class="n">1.3</span>主張は知覚と矛盾しない——行為と行為要素</a><span class="s">kārakavādaḥ</span></li><li class="l1"><a href="#s1-4"><span class="n">1.4</span>一切は一つであるという説（不二一元論）の論駁</a><span class="s">sarvaikatvanirāsaḥ</span></li><li class="l1"><a href="#s1-5"><span class="n">1.5</span>無我説（仏教）の論駁——一切の証人としての自己</a><span class="s">nairātmyanirāsaḥ</span><ol><li class="l2"><a href="#h1-5-1"><span class="n">1.5.1</span>一つの自己がどうして対象ごとに異なる認識をもつのか——諸派の説</a><span class="s">pratyarthaṃ saṃvidbhedaḥ</span></li></ol></li><li class="l1"><a href="#s1-6"><span class="n">1.6</span>唯識説（対象の空）の論駁</a><span class="s">arthaśūnyatānirāsaḥ</span><ol><li class="l2"><a href="#h1-6-1"><span class="n">1.6.1</span>「認識されるものは認識である」という論証の論駁</a><span class="s">saṃvedyatvahetunirāsaḥ</span></li><li class="l2"><a href="#h1-6-2"><span class="n">1.6.2</span>「共に知覚されるので区別がない」という論証の論駁</a><span class="s">sahopalambhaniyamanirāsaḥ</span></li><li class="l2"><a href="#h1-6-3"><span class="n">1.6.3</span>外界がなければ世界の多様性は説明できない</a><span class="s">jagadvaicitryam</span></li><li class="l2"><a href="#h1-6-4"><span class="n">1.6.4</span>潜在印象による説明の論駁</a><span class="s">vāsanānirāsaḥ</span></li></ol></li><li class="l1"><a href="#s1-7"><span class="n">1.7</span>「私」という認識と自己</a><span class="s">ahaṃpratyayaḥ</span></li><li class="l1"><a href="#s1-8"><span class="n">1.8</span>自己の持続——生まれた直後の想起による論証（対チャールヴァーカ）</a><span class="s">sthiratvasiddhiḥ</span></li><li class="l1"><a href="#s1-9"><span class="n">1.9</span>刹那滅論の論駁（1）——存在性という論証因</a><span class="s">kṣaṇikatvanirāsaḥ</span></li></ol></li></ol>
+  </details>
+</section>
+
+<section id="ch1" class="wrap ch-band"><span class="eyebrow">第1章</span><h2>人の考察</h2><span class="sk" lang="sa-Latn">naraparīkṣā</span><p>個我（人）が，知る者・行為する者・享受する者として，刹那ごとに生滅する知とは別に持続して存在することを，仏教・ヴェーダーンタ・ミーマーンサー・ニヤーヤ・サーンキヤ・チャールヴァーカなどの諸説を退けながら論証する章。後半では，自己の知と行為の力が常住で，垢（mala）によって覆われているにすぎないことを示す。</p></section>
+<section id="s1-1" class="wrap">
+  <div class="sec-head"><span class="sec-no">1.1</span><h2>序——本書の目的と人の考察を先立てる理由</h2><span class="sub"><span class="ia" lang="sa-Latn">upodghātaḥ</span> <span class="pg">k.1</span></span></div>
+<div class="mula sutra" id="b1">
+  <span class="ref">NP 1.1</span>
+  <div class="src deva" lang="sa">अथ मेयाब्धिरत्नस्य शङ्करस्यामितद्युतेः ।<br>परीक्षां लेशतो वच्मि पुंस्परीक्षापुरस्सरम् ॥ १ ॥</div><div class="src ia vi" lang="sa-Latn">atha meyābdhiratnasya śaṅkarasyāmitadyuteḥ |<br>parīkṣāṃ leśato vacmi puṃsparīkṣāpurassaram || 1 ||</div>
+  <div class="tr"><p>さて，認識対象の大海の宝珠であり，無量の輝きをもつシャンカラの考察を，人の考察を先立てて，手短かに述べよう．</p></div><div class="exp"><span class="lbl">解説</span><p>第1偈。本書全体の主題（主宰神シャンカラ＝シヴァの考察）と，その前提として人（個我）の考察を置くという構成を予告する。サディヨージョーティスは帰敬偈を置かない。その理由をラーマカンタが以下で説明する。</p></div>
+</div>
+<div class="mula sutra rk" id="b2">
+  <span class="ref">Rāmakaṇṭha 序偈</span>
+  <div class="src deva" lang="sa">तं शक्तिशक्तिमद्रूपं नत्वा नारेश्वरं परम् ।<br>नरेश्वरपरीक्षायामक्षरार्थः प्रकाश्यते ॥</div><div class="src ia vi" lang="sa-Latn">taṃ śaktiśaktimadrūpaṃ natvā nāreśvaraṃ param |<br>nareśvaraparīkṣāyāmakṣarārthaḥ prakāśyate ||</div>
+  <div class="tr"><p>力（śakti）と力をもつもの（śaktimat）とを姿とする，かの最高のナーレーシュヴァラに礼拝して，『ナレーシュヴァラ・パリークシャー』において字義が明らかにされる．</p></div><div class="exp"><span class="lbl">解説</span><p>註釈者ラーマカンタ自身の帰敬偈。nāreśvara は「女（nārī）と主（īśvara）」すなわち半身女神の主（アルダナーリーシュヴァラ）を指し，シャクティと，シャクティをもつシヴァとを一身にそなえた神である。同時に書名の nara（人）と īśvara（主宰神）を響かせた掛詞になっている。</p></div>
+</div>
+<div class="mula" id="b3">
+  <span class="ref">Prakāśa ad 1.1</span>
+  <div class="src deva" lang="sa">प्रकरणस्य तावदस्य प्रयोजनमाह अथ इति, ईश्वरपरीक्षा वक्तव्यता अधिक्रियमाणाभिधेया तस्याः प्रयोजनं तु परमेश्वरविषयज्ञानोत्पादः परस्य श्रेयसः साधनम् — इति वक्ष्यते प्रकरणसमाप्तौ अत्र तु समस्ततत्त्वभुवनादिप्रमेयसागरसारत्वेन भगवतो रत्नरूपतया, शङ्करपदेन तदेवाह श्रेयस्करो हि सर्वैश्चिन्तामणिरिव परीक्ष्यन्ते । सम्बन्धश्चोपायोपेयलक्षणोऽर्थसिद्धिः — इत्येवं सर्वस्य प्रेक्षावतोऽत्र प्रवृत्तिसिद्धिः । अनेन दर्शनान्तरसिद्धानां हरिहरहिरण्यगर्भादीनामीश्वरत्वेऽपि अशङ्करत्वात् न प्रेक्षावन्तः परीक्षायां प्रवर्तन्त इति दर्शयति ।</div>
+  <div class="tr"><p>まず，この論考（prakaraṇa）の目的を「さて」云々によって述べる．主宰神の考察が，語られるべきものとして主題とされた内容（abhidheya）である．その目的，すなわち最高主宰神についての知が生じることが最高の善（解脱）の手段であるということは，論考の終わりで述べられるであろう．しかしここでは，あらゆる原理（tattva）・世界（bhuvana）などの認識対象の大海の精髄であることにより，世尊が宝珠の姿であることによって，また「シャンカラ」（福をなす者）という語によって，まさにそれ（目的）を述べている．福をなすものは，如意宝珠のように，すべての人によって吟味されるからである．また［本書と目的との］関係は手段と目的という関係であり，これは意味上おのずから成り立つ．このようにして，思慮ある者は誰でもここ（本書）に取り組むことが成り立つ．これによって，他の学派で確立したハリ（ヴィシュヌ）・ハラ・ヒラニヤガルバ（梵天）などは，主宰神であるとしても，シャンカラ（福をなす者）ではないので，思慮ある人々はその考察には取り組まない，ということを示している．</p></div><div class="exp"><span class="lbl">解説</span><p>インドの学術書の冒頭で論じられる「四つの前提」（anubandhacatuṣṭaya），すなわち主題（abhidheya）・目的（prayojana）・関係（sambandha）・資格者を，第1偈の語句から読み取っている。「宝珠」は求める者すべてが吟味するもの，「シャンカラ」（śam＝福を，kara＝なす者）は解脱という目的を示す，という語源解釈。</p></div>
+</div>
+<div class="mula" id="b4">
+  <span class="ref">Prakāśa ad 1.1</span>
+  <div class="src deva" lang="sa">अथ कथं तस्यैव तथाभूतत्वं यतोऽमितद्युतिः । यस्तु प्रकृतिः प्रकृतीश्वरवादिभिः, ब्रह्म ब्रह्मविद्भिः, नारायणो वा पाञ्चरात्रैः, ईश्वरो जगदुपादानकारणत्वेन कल्पितः स तत एव मृदादिवदचेतनत्वप्रसङ्गे सति मितशक्तिरेव, गुणात्मापि साङ्ख्यैः प्रकृतेः कर्तृत्वाभ्युपगमाद् ईश्वरोऽकर्ताभ्युपगत एव, विकारेश्वरवादिभिरपि ब्रह्मणो हिरण्यगर्भाख्यो महाविभूतिश्चातुरात्म्यलक्षणश्चेश्वरो योऽभ्युपगतस्तस्य सर्गप्रलययोगान्मितशक्तित्वमुपगतमेव, यैरपि पुरुषविशेषः प्रकृष्टतरबुद्ध्यादियोगात् क्लेशादिभिरपरामर्शाच्च ईश्वरो वर्ण्यते, तैरपि बुद्ध्यादीनां व्यक्तत्वेनावश्यं विनाशात् तस्य मितशक्तित्वमेष्टव्यम्, यैस्तु मनःसंयोगादीश्वरो गीयते ।</div>
+  <div class="tr"><p>【問】ではどうして彼だけがそのようなもの（福をなす者）なのか．【答】無量の輝きをもつからである．一方，原質を主宰神とする論者たちによって原質が，ブラフマンを知る者たちによってブラフマンが，あるいはパーンチャラートラ派によってナーラーヤナが，世界の質料因として主宰神と想定されているが，それはまさにそのことによって，土などのように非精神的なものであることになるので，限られた力をもつものにほかならない．サーンキヤ派によっても，グナを本質とする［主宰神］は，原質が行為主体であると認められているので，行為主体でない主宰神が認められていることになる．変化物を主宰神とする論者たちによっても，ブラフマンの［生み出した］ヒラニヤガルバと呼ばれる大いなる威力をもつ者や，四つの姿（cāturātmya）を特質とする主宰神が認められているが，それには創造と帰滅とが結びつくので，限られた力をもつことが認められているにほかならない．また，よりすぐれた知性などと結びつき，煩悩などに触れられないことによって，ある特別な人（puruṣaviśeṣa）を主宰神と記述する者たちによっても，知性などは顕現したもの（vyakta）なので必ず滅びるから，彼が限られた力をもつことは認められねばならない．また，意（manas）との結合によって主宰神を称える者たちによっても，</p></div><div class="exp"><span class="lbl">解説</span><p>他派の主宰神がすべて「限られた力」しかもたないことを手短かに示す。質料因としての主宰神（原質論者・ヴェーダーンタ・パーンチャラートラ），行為しない主宰神（サーンキヤ），生成と帰滅をこうむる主宰神（ヒラニヤガルバや，パーンチャラートラの四ヴィューハ），「特別な人」としての主宰神（『ヨーガ・スートラ』1.24 kleśakarmavipākāśayair aparāmṛṣṭaḥ puruṣaviśeṣa īśvaraḥ），意との結合によって知をもつ主宰神（ニヤーヤ・ヴァイシェーシカ）。これらの詳しい論駁は第3章で行われる。</p></div>
+</div>
+<div class="mula" id="b5">
+  <span class="ref">Prakāśa ad 1.1</span>
+  <div class="src deva" lang="sa">तैर्मनसामचैतन्ये सति अनेकत्वाद् घटादिवत् कार्यत्वेनानित्यत्वतोऽसावपि मितशक्तिरभ्युपगन्तव्यः, नित्यत्वेऽपि च मनसो मुक्तात्मवत् तत्संयोगस्यानित्यत्वात् तत्रैष प्रसङ्गोऽनिवार्य एव । व्यापकत्वाद् मुक्तात्मनामपि मनः संयोगोऽस्तीति चेत्, तर्हि तेऽपि ईश्वरा इति स्वागमविरोधः । संयोगेऽपि मनसोऽदृष्टवशात् करणत्वमिति चेत्, ईश्वरस्य तदभावादनीश्वरत्वप्रसङ्गः । ईश्वरस्य स्वशक्त्यैव सर्वदा मनोयोग इति चेत्, मनोयोगाच्छक्तत्वं शक्तेश्च मनोयोग इतीतरेतराश्रयत्वात् न किञ्चिदेतत् ।</div>
+  <div class="tr"><p>意が非精神的で多数であるなら，壺などのように結果であって無常なので，彼（主宰神）もまた限られた力をもつと認められねばならない．また意が常住であるとしても，解脱した自己の場合と同様に，それとの結合は無常なので，そこでもこの帰結は避けられない．【問】遍在するので，解脱した自己たちにも意との結合はある．【答】それなら彼らも主宰神であることになり，自らの聖典と矛盾する．【問】結合があっても，意は不可見力（adṛṣṭa）によって器官となる．【答】主宰神にはそれ（不可見力）がないので，主宰神でないことになってしまう．【問】主宰神には，自らの力によってのみ常に意との結合がある．【答】意との結合によって力があり，力によって意との結合がある，という相互依存になるので，これは取るに足らない．</p></div>
+</div>
+<div class="mula" id="b6">
+  <span class="ref">Prakāśa ad 1.1</span>
+  <div class="src deva" lang="sa">अयं तु परमेश्वरो वक्ष्यमाणनयेन सर्वत्र सर्वदा चाप्रतिहतशक्तिः, इत्यमितद्युतित्वेन शङ्कर उक्तः, अत एव नात्र प्रकरणान्तरेष्विव नमस्कारपूर्वकं प्रवृत्तिस्तत्परीक्षाभिधानेनैव सर्वविघ्ननिवृत्तेः प्रकरणकरणसामर्थ्यव्यक्तेर्वोत्पादात् । तथा च श्रुतिः —</div>
+  <div class="tr"><p>しかしこの最高主宰神は，これから述べる道理によって，あらゆる所で，あらゆる時に，妨げられない力をもつ．それゆえ「無量の輝きをもつ」ことによってシャンカラと言われた．まさにそれゆえに，ここでは，他の論考におけるように帰敬を先立てて取りかかることはしない．彼の考察を述べること自体によって，あらゆる障害が止むからであり，あるいは論考を著す能力の顕現が生じるからである．そして次のような天啓がある——</p></div><div class="exp"><span class="lbl">解説</span><p>他の論書のように冒頭に帰敬（namaskāra）がないのはなぜか，という問題への答え。主宰神そのものを主題とする書では，その考察を述べることが帰敬の働き（障害の除去）を果たす。</p></div>
+</div>
+<div class="mula quote" id="b7">
+  <span class="ref">引用</span>
+  <div class="src deva" lang="sa">यस्य तत्परमं तेजः शैवं हृदि विराजते ।<br>ब्रह्मादयोऽपि हि सुरा न तं हिंसन्ति साधकम् ॥ इति ॥</div>
+  <div class="tr"><p>その心にかの最高のシヴァの光が輝く成就者（sādhaka）を，ブラフマーをはじめとする神々でさえ害することはない．</p></div>
+</div>
+<div class="mula" id="b8">
+  <span class="ref">Prakāśa ad 1.1</span>
+  <div class="src deva" lang="sa">इयं च परीक्षा पुरुषपरीक्षापूर्विकैवोपपद्यते, यतः केचित् पुरुष एवेदंसर्वमतः किमीश्वरेण इत्याहुः । अन्ये तु प्रतिक्षणं स्वरसत एवार्थानामुत्पत्तिविनाशादधिष्ठातृशून्यत्वम् । परे तु यावज्जीवं सुखं जीवेत् इति कर्माद्याधिष्ठेयाभावो यतस्तत् किमीश्वरेण इत्याचक्षते — इति पुरुषपरीक्षां विना तत्परीक्षा नोपपद्यत एव, — इति प्रथमं सैवोपक्रमते —</div>
+  <div class="tr"><p>そしてこの［主宰神の］考察は，人の考察を先立ててこそ成り立つ．なぜなら，ある者たちは「人こそがこの一切である．それゆえ主宰神に何の用があろうか」と言い，他の者たちは，刹那ごとに諸事物がおのずから生じ滅するので［世界は］統御者（adhiṣṭhātṛ）を欠いている，と［言い］，また別の者たちは，「生きている限り楽しく生きよ」［と言って］，業など統御されるべきものが無いのだから主宰神に何の用があろうか，と言うからである．このように，人の考察なしには彼（主宰神）の考察は決して成り立たない．それゆえまずそれ（人の考察）に取りかかる——</p></div><div class="exp"><span class="lbl">解説</span><p>三種の論敵：「人こそがこの一切である」（『リグ・ヴェーダ』10.90.2 puruṣa evedaṃ sarvam）を根拠とするヴェーダーンタ，刹那滅を説く仏教，「生きている限り楽しく生きよ」（yāvaj jīvet sukhaṃ jīvet）を標語とするチャールヴァーカ（順世派）。いずれも，主宰神が働きかける対象としての持続的な個我やその業を認めないので，主宰神を論じる前に個我の存在を確立しなければならない。</p></div>
+</div>
+</section>
+<section id="s1-2" class="wrap">
+  <div class="sec-head"><span class="sec-no">1.2</span><h2>人の定義</h2><span class="sub"><span class="ia" lang="sa-Latn">puruṣalakṣaṇam</span> <span class="pg">k.2</span></span></div>
+<div class="mula sutra" id="b9">
+  <span class="ref">NP 1.2</span>
+  <div class="src deva" lang="sa">ज्ञाता कर्ता च बोधेन बुद्ध्वा बोध्यं प्रवर्तते ।<br>प्रवृत्तिफलभोक्ता च यः पुमानुच्यतेऽत्र सः ॥ २ ॥</div><div class="src ia vi" lang="sa-Latn">jñātā kartā ca bodhena buddhvā bodhyaṃ pravartate |<br>pravṛttiphalabhoktā ca yaḥ pumānucyate&#x27;tra saḥ || 2 ||</div>
+  <div class="tr"><p>知る者であり，行為する者であり，覚知によって知られるべきものを覚知して活動し，そして活動の果報を享受する者——その者が，ここで人（pumān）と言われる．</p></div><div class="exp"><span class="lbl">解説</span><p>第2偈。第1章全体の主張命題（pratijñā）。ラーマカンタは偈の一語一語に，それによって退けられる論敵を割り当てて読む（以下の註）。</p></div>
+</div>
+<div class="mula" id="b10">
+  <span class="ref">Prakāśa ad 1.2</span>
+  <div class="src deva" lang="sa">ज्ञाता ज्ञानशक्तियोक्तो न तु साङ्ख्यभेदानामिव नैयायिकवैशिषिकाणामिव वा नित्यानुमेयः सर्वदार्थप्रकाशकत्वेनास्य स्वतोऽवभासनात् स्वत एव वानुमेयत्वानुपपत्तेश्च — इति वक्ष्यामः । कर्ता क्रियाशक्तियुक्तः तच्छक्त्यैव शरीरादौ स्पन्दाद्यनुभूतेः, न तु साङ्ख्यानामिवाकर्ता स्वानुभवविरोधात्, न च शक्तियोग एव परिणामिता आत्मनश्चिच्छक्तेरपि अभावतो नैरात्म्यप्रसङ्गात्, अपि तु स्पन्दो रूपान्तरापत्तिर्वा सा चास्य तत्कर्तृत्वादेव न सम्भवतीति चिच्छक्त्येव क्रियाशक्त्यापि योगेऽस्य न विरोधः — इति वक्ष्यामः । चेति समुच्चितमेतदात्मनो रूपं न प्रत्येकम् ।</div>
+  <div class="tr"><p>「知る者」とは知の力をそなえた者である．ただし，サーンキヤの一派やニヤーヤ・ヴァイシェーシカ派におけるように，常に推論されるもの（nityānumeya）なのではない．これは常に対象を照らし出すものとしておのずから顕現しているからであり，また自分自身によって推論されることは成り立たないからである，と［後に］述べるであろう．「行為する者」とは行為の力をそなえた者である．まさにその力によって身体などにおける動き（spanda）などが経験されるからである．サーンキヤ派のように行為主体でないのではない．自らの経験と矛盾するからである．また，力と結びつくことがそのまま転変する（pariṇāmin）ということではない．［もしそうなら，自己が転変しないためには］自己の精神の力（cicchakti）までもが無いことになって，無我［説］に陥ってしまうからである．そうではなく，［転変とは］動き，あるいは別の形になることであり，それは彼（自己）がそれ（動き）の行為主体であることからしてありえない．したがって，精神の力と同様に行為の力とも結びついていても矛盾はない，と［後に］述べるであろう．「そして」（ca）とは，これ（知る者であること・行為する者であること）が合わさって自己の姿なのであって，一つずつではない［ことを示す］．</p></div><div class="exp"><span class="lbl">解説</span><p>自己は「知の力」（jñānaśakti）と「行為の力」（kriyāśakti）をあわせもつ，というのがシッダーンタの自己観である。サーンキヤは自己を純粋精神で行為しないものとし，行為の力を認めると自己が転変することになると批判する。ラーマカンタは，力をもつことと転変することとは別であると答える。</p></div>
+</div>
+<div class="mula" id="b11">
+  <span class="ref">Prakāśa ad 1.2</span>
+  <div class="src deva" lang="sa">अपि च बोधेनाध्यवसायात्मना बुद्धिरूपेण प्रत्यक्षेणैव बुद्ध्या निश्चित्य प्रवर्तते, न तु जैमिनीयादीनामिव नित्यानुमेयेनैव तथैवानुभवात् — इति वक्ष्यामः । बोध्यं च व्यतिरिक्तं वस्त्वेव बुद्ध्वा न तु शून्यवादिनामिव ज्ञानम्, वेदान्तभेदानामिव वा अवस्त्वेव, तस्य निरुपाख्यत्वेन सर्वशक्तिविरहलक्षणत्वाद् बोध्यस्वभावत्वायोगः, तद्योगे वा न तथात्वमिति । किं च बोध्यं बुद्ध्वा इति न बोध्यधर्मस्तद्बोधो जैमिनीयभेदानामिव तस्य सर्वान् प्रति अविशेषात् सर्वबोद्धृबोध्यताप्रसङ्गात्, अपि तु बोद्धृस्वभाव एव स्वप्रकाशात्मा, इति दर्शयति प्रवर्तते इति ।</div>
+  <div class="tr"><p>さらに，「覚知によって」とは，決定を本質とする知の姿をした，知覚そのものである知によって確定してから活動するのであって，ジャイミニの徒（ミーマーンサー派）などのように，常に推論されるもの［である知］によって［活動する］のではない．まさにそのように経験されるからである，と［後に］述べるであろう．また「知られるべきものを」とは，［知とは］別の実在物そのものを覚知して，である．空性論者たちのように知［そのもの］を，あるいはヴェーダーンタの一派のように非実在を［覚知して］ではない．それ（非実在）は名づけえないもの（nirupākhya）として，あらゆる力を欠くことを特質とするので，知られるべきものという本性と結びつかないし，あるいはそれと結びつくなら，そのようなもの（非実在）ではないからである．さらに，「知られるべきものを覚知して」というのは，ジャイミニの一派のように，それ（対象）の覚知が知られるべきものの属性であるということではない．［もしそうなら］それはすべての人に対して区別がないので，すべての知る者にとって知られるものとなってしまうからである．そうではなく，［覚知は］知る者の本性そのものであって，自ら照らすもの（svaprakāśa）を本質とする，ということを「活動する」によって示している．</p></div><div class="exp"><span class="lbl">解説</span><p>ミーマーンサーのクマーリラ派は，知そのものは知覚されず，対象に生じた「知られていること」（jñātatā）から推論されると考える。ラーマカンタは，知は自ら照らすものとして直接経験される（自己認識）と反論する。「空性論者」はここでは外界の対象を認めず知だけを認める唯識派を指すと思われる。</p></div>
+</div>
+<div class="mula" id="b12">
+  <span class="ref">Prakāśa ad 1.2</span>
+  <div class="src deva" lang="sa">एवं विधावगमपूर्वकार्यकारणादिक्रियां दृष्टफलामदृष्टफलां च कर्तुमारभते । तदकर्तृकपक्षे तु प्रकृतेरेव कर्तृत्वाभ्युपगमात् तत्प्रेरणया विना विवशस्योन्मादादिनेव कार्यकारणानि स्वत एवास्य यत्र तत्र प्रवर्तेरन्, इत्यनुभवसिद्धस्वात्मकर्तृकत्वविरोधः — इति सर्वमग्रे भविष्यति । अपि च प्रवृत्तिफलभोक्ता च इत्यक्षणिकः क्षणिकत्वे हि अन्य एव दानादिक्रियानुष्ठातान्यश्च तत्फलभोक्ता इति सर्वदैकरूपस्थिरग्राहकस्वसंवेदनात्मना सर्वव्यवहारहेतुभूतेनानुभवेन विरोधः, इति वक्ष्यामः ।</div>
+  <div class="tr"><p>このような理解を先立てて，［身体という］結果と器官（kāryakaraṇa）などによる行為を，見える果報をもつものも見えない果報をもつものも，行い始める．一方，それ（自己）を行為主体でないとする立場では，原質だけが行為主体と認められるので，それ（自己）に促されることなく，狂気などの場合のように，意のままにならない彼の結果（身体）と器官がおのずからあちこちで活動することになろう．したがって，経験によって確立している，自己が行為主体であることと矛盾する，ということはすべて後で論じられるであろう．さらに，「そして活動の果報を享受する者」というのは，刹那的でない［ことを示す］．刹那的であるなら，布施などの行為を行う者と，その果報を享受する者とが別人になってしまうので，常に同一の姿をした持続的な把握者の自己認識を本質とし，あらゆる言語・行動上の営み（vyavahāra）の原因である経験と矛盾する，と［後に］述べるであろう．</p></div>
+</div>
+<div class="mula" id="b13">
+  <span class="ref">Prakāśa ad 1.2</span>
+  <div class="src deva" lang="sa">एवं विशेषणविशिष्टतया प्रत्यात्मं स्वसंवेदनसिद्धो यः पुरुषः सोऽत्रास्मिन् दर्शने सर्वान्यविप्रतिपत्तिनिराकरणेन प्रतिपाद्यते, इति प्रतिज्ञार्थः ॥ २ ॥</div>
+  <div class="tr"><p>このように，［これらの］限定語によって限定されたものとして，各自において自己認識によって確立している人（puruṣa），それが，ここ，すなわちこの学説において，他のあらゆる異説を退けることによって論証される．以上が主張命題の意味である．</p></div>
+</div>
+</section>
+<section id="s1-3" class="wrap">
+  <div class="sec-head"><span class="sec-no">1.3</span><h2>主張は知覚と矛盾しない——行為と行為要素</h2><span class="sub"><span class="ia" lang="sa-Latn">kārakavādaḥ</span> <span class="pg">k.3</span></span></div>
+<div class="mula" id="b14">
+  <span class="ref">Prakāśa ad 1.2</span>
+  <div class="src deva" lang="sa">तत्रास्य तावत्प्रत्यक्षाविरोधमाह —</div>
+  <div class="tr"><p>その中で，まずこれ（主張）が知覚と矛盾しないことを述べる——</p></div>
+</div>
+<div class="mula sutra" id="b15">
+  <span class="ref">NP 1.3ab</span>
+  <div class="src deva" lang="sa">कर्त्रादिना चतुष्केण व्यवहारः समाप्यते ।</div><div class="src ia vi" lang="sa-Latn">kartrādinā catuṣkeṇa vyavahāraḥ samāpyate |</div>
+  <div class="tr"><p>行為主体などの四つ組によって，［世間の］営みは成し遂げられる．</p></div>
+</div>
+<div class="mula" id="b16">
+  <span class="ref">Prakāśa ad 1.3</span>
+  <div class="src deva" lang="sa">सर्वेण हि वादिनानुभवसिद्धत्वेनानादिप्ररूढो लोकव्यवहारोऽनुसर्तव्यः, स च सर्व एव लवनपचनाद्यात्मकः कर्त्रादिनाचतुष्केण इत्युपलक्षणं क्रियानिबन्धनेन कारकभेदेन यथासम्भवं क्वचिदेकेन द्वाभ्यां त्रिभिर्वा षट्पर्यन्तैर्निष्पाद्यमानो दृश्यते, क्रियया हि विना कर्तृकरणादयोऽर्था एव, न तु कारकवैचित्र्यमासादयन्ति सा च न तैर्विनेति ।</div>
+  <div class="tr"><p>というのも，どの論者も，経験によって確立しているので無始以来根づいている世間の営みに従わねばならない．そしてそれはすべて，刈ることや煮ることなどを本質とするもので，「行為主体などの四つ組によって」とは代表として挙げたもの（upalakṣaṇa）であり，行為にもとづく行為要素（kāraka）の区別によって，可能に応じて，ある場合には一つ，二つ，三つ，あるいは六つまでによって成し遂げられるのが見られる．というのも，行為なしには，行為主体や手段などは単なる事物にすぎず，行為要素としての多様性を得ることはない．そしてそれ（行為）も，それらなしにはない．</p></div><div class="exp"><span class="lbl">解説</span><p>行為要素（kāraka）は，文法学で行為の成立に関与する六つの要素（行為主体・行為対象・手段・受益者・起点・場所）。人が行為主体として行為要素を用いて行為するという世間の営みは，誰もが経験している事実であり，人の存在を認めることはこの事実と一致する，という論。</p></div>
+</div>
+<div class="mula" id="b17">
+  <span class="ref">Prakāśa ad 1.3</span>
+  <div class="src deva" lang="sa">अथ किमनेन क्रियाकारकविशेषवादेन सामग्रीलक्षणा हि बीजादयोऽर्थास्तत्तदवस्थायुक्ता एव विशिष्टमङ्कुरादिकार्यं प्राग्भावमात्रेण कारणतया करिष्यन्ति, इति कारणैकान्तवादिनो जैनाः तदयुक्तम्, यतः —</div>
+  <div class="tr"><p>【問】この，行為と行為要素とを区別する説に何の意味があるのか．種子などの事物は，総体（sāmagrī）を特質とし，それぞれの状態にあるものとして，ただ先に存在することによって原因として，特定の芽などの結果を作り出すであろう——と，原因について一面的な説を立てるジナの徒たちは［言う］．【答】それは正しくない．なぜなら——</p></div><div class="exp"><span class="lbl">解説</span><p>「ジナの徒」（jaina）は通常ジャイナ教徒を指すが，ジャイナ教は非一面説（anekāntavāda）で知られ，また以下の議論では「相続」（santāna）という仏教の用語が使われる。ジナ（勝者）はブッダの称号でもあるので，ここでは原因の総体（sāmagrī）が結果を生むと説く仏教徒を指すと考えられる。</p></div>
+</div>
+<div class="mula sutra" id="b18">
+  <span class="ref">NP 1.3cd</span>
+  <div class="src deva" lang="sa">व्यवस्थापयितुं शक्यो नायमेकान्तवादिभिः ॥ ३ ॥</div><div class="src ia vi" lang="sa-Latn">vyavasthāpayituṃ śakyo nāyamekāntavādibhiḥ || 3 ||</div>
+  <div class="tr"><p>一面的な説を立てる者たちは，この［営み］を確立することができない．</p></div>
+</div>
+<div class="mula" id="b19">
+  <span class="ref">Prakāśa ad 1.3</span>
+  <div class="src deva" lang="sa">एवं हि हन्तृवध्ययोर्दातृयाचकयोर्वा प्राग्भावमात्रेणैकस्मिन् वधलक्षणे दानादिके वा कार्ये कारणत्वमविशिष्टमिति समानफलत्वमनिष्टं भवतां प्रसज्येत । न स्वरूपभेदेन तस्या एव सामग्र्या आन्तरविशेषकृतत्वादिति चेत्, न, किञ्चिदेतद् उभयोरपि दुष्कृतत्वात् कारणत्वाच्च हन्तुरिव वध्यस्यापि, असौ वधः पर एव । स्वपरसन्तानभेदापेक्षतयैतदुक्तमिति चेत्, अस्तु, उपयोगभेदस्तु नास्त्येव ।</div>
+  <div class="tr"><p>というのも，そうであれば，殺す者と殺される者，あるいは与える者と乞う者とは，ただ先に存在することによって，殺害という一つの結果，あるいは布施などの［一つの］結果に対して原因であることに区別がないので，同じ果報をもつことになるという，あなた方にとって望ましくない帰結になってしまうからである．【問】その同じ総体が，形の違いによって，内的な区別によって［結果を］なすのだから，そうはならない．【答】否，これは取るに足らない．殺す者と同じく殺される者もまた原因なので，両者ともに悪をなしたことになるからである．［しかし実際には］その殺害はもっぱら他者（殺す者）のものである．【問】これは，自分の相続（santāna）と他人の相続との違いに依存して言われたのである．【答】それはそれでよい．しかし役割（upayoga）の違いはまったくない．</p></div>
+</div>
+<div class="mula" id="b20">
+  <span class="ref">Prakāśa ad 1.3</span>
+  <div class="src deva" lang="sa">स्वपरसन्तानभेदात् सोऽपि कथञ्चिदस्तीति चेत्, तर्हि अयमेव कर्तृकर्मादिभेदात्मकः क्रियाकारकविशेषवादो दृष्टादृष्टफलहेतुभूतो व्यवहारसिद्धः कारणैकान्तवादिभिर्न व्यवस्थापयितुं शक्यः इति तद्व्यवस्थापनाय कारकवादोऽभ्युपगन्तव्यः, इत्यबाधः प्रतिज्ञार्थस्य । एतच्च दानादावप्यनुसन्धेयम् ॥ ३ ॥</div>
+  <div class="tr"><p>【問】自分と他人の相続の違いから，それ（役割の違い）も何らかの仕方である．【答】それならば，まさにこの，行為主体・行為対象などの区別を本質とし，見える果報と見えない果報の原因であり，［世間の］営みにおいて確立している行為と行為要素の区別の説を，原因について一面的な説を立てる者たちは確立することができない．それゆえ，それを確立するために行為要素の説が認められねばならない．以上により，主張命題の意味は妨げられない．そしてこのことは，布施などについても考え合わされるべきである．</p></div>
+</div>
+</section>
+<section id="s1-4" class="wrap">
+  <div class="sec-head"><span class="sec-no">1.4</span><h2>一切は一つであるという説（不二一元論）の論駁</h2><span class="sub"><span class="ia" lang="sa-Latn">sarvaikatvanirāsaḥ</span> <span class="pg">k.4</span></span></div>
+<div class="mula" id="b21">
+  <span class="ref">Prakāśa ad 1.3</span>
+  <div class="src deva" lang="sa">ननु परमार्थतः सर्व एवायं भेदाश्रयो व्यवहारोऽसत्य एकैकस्यानन्दात्मनो ब्रह्मणः सत्यत्वात् । तदुक्तम् —</div>
+  <div class="tr"><p>【問】究極的には，差別にもとづくこの営みはすべて虚偽である．唯一の，歓喜を本質とするブラフマンだけが真実だからである．次のように言われている——</p></div>
+</div>
+<div class="mula quote" id="b22">
+  <span class="ref">引用</span>
+  <div class="src deva" lang="sa">नायं हन्ति न हन्यते ।  इति ।</div>
+  <div class="tr"><p>この者は殺さず，殺されもしない．</p></div><div class="exp"><span class="lbl">解説</span><p>『バガヴァッド・ギーター』2.19。自己（ブラフマン）は行為主体でも行為対象でもないので，行為要素の区別は究極的には虚偽だ，という不二一元論者の論拠。</p></div>
+</div>
+<div class="mula" id="b23">
+  <span class="ref">Prakāśa ad 1.3</span>
+  <div class="src deva" lang="sa">एतदप्ययुक्तम्, तथा हि —</div>
+  <div class="tr"><p>【答】これもまた正しくない．すなわち——</p></div>
+</div>
+<div class="mula sutra" id="b24">
+  <span class="ref">NP 1.4ab</span>
+  <div class="src deva" lang="sa">सर्वैकत्वप्रसिद्धौ तु प्रमाणं नास्ति किञ्चन ।</div><div class="src ia vi" lang="sa-Latn">sarvaikatvaprasiddhau tu pramāṇaṃ nāsti kiñcana |</div>
+  <div class="tr"><p>しかし，一切が一つであることを確立するための認識手段は何もない．</p></div>
+</div>
+<div class="mula" id="b25">
+  <span class="ref">Prakāśa ad 1.4</span>
+  <div class="src deva" lang="sa">प्रत्यक्षानुमानयोरक्षलिङ्गाश्रयत्वेन भेदविषयत्वतः प्रत्युत तद्बाधकत्वात्, सत्तामात्रविषयत्वात् तयोरत्राबाधकत्वमिति चेत्, तर्हि प्रत्यक्षादिभेदासिद्धेः प्रमाणाभावोऽस्तु परमार्थेनाद्वयस्यैव शक्यत्वादिति चेत्, न, प्रमाणाभावेन तस्यैवासिद्धेरिति वक्ष्यामः ।</div>
+  <div class="tr"><p>知覚と推論は，感官と論証因（liṅga）に依拠するので差別を対象とし，むしろそれ（一切の一体性）を否定するものだからである．【問】それら（知覚と推論）は単なる存在を対象とするので，ここでは否定するものではない．【答】それならば，知覚などの区別も成り立たなくなる．【問】認識手段が無いならそれでよい．究極的には不二なるものだけが可能なのだから．【答】否．認識手段が無いなら，まさにそれ（不二）が成り立たないからである，と［後に］述べるであろう．</p></div>
+</div>
+<div class="mula" id="b26">
+  <span class="ref">Prakāśa ad 1.4</span>
+  <div class="src deva" lang="sa">अथात्र प्रमाणम् —</div>
+  <div class="tr"><p>【問】ここにも認識手段がある——</p></div>
+</div>
+<div class="mula sutra" id="b27">
+  <span class="ref">NP 1.4c</span>
+  <div class="src deva" lang="sa">आम्नायश्चेत् ।</div><div class="src ia vi" lang="sa-Latn">āmnāyaścet |</div>
+  <div class="tr"><p>伝承聖典（āmnāya）［がそれだ］というなら，</p></div>
+</div>
+<div class="mula" id="b28">
+  <span class="ref">Prakāśa ad 1.4</span>
+  <div class="src deva" lang="sa">तथा च श्रूयते —</div>
+  <div class="tr"><p>次のように天啓される——</p></div>
+</div>
+<div class="mula quote" id="b29">
+  <span class="ref">引用</span>
+  <div class="src deva" lang="sa">एकं ब्रह्म परं सत्यं नेह नानास्ति किञ्चन ।<br>इदं फेनो न किञ्चिद्वा बुद्बुदो वा न किञ्चन ॥ इति ।</div>
+  <div class="tr"><p>唯一の最高のブラフマンが真実であり，ここに多様なものは何もない．これは泡であって何ものでもなく，あるいは水泡であって何ものでもない．</p></div><div class="exp"><span class="lbl">解説</span><p>前半の「ここに多様なものは何もない」は『ブリハッド・アーラニヤカ・ウパニシャッド』4.4.19，『カタ・ウパニシャッド』4.11 に見える句。</p></div>
+</div>
+<div class="mula" id="b30">
+  <span class="ref">Prakāśa ad 1.4</span>
+  <div class="src deva" lang="sa">कार्येऽर्थ इव च सिद्धेऽप्यर्थे वेदस्य प्रामाण्यं नोपनिषद्भागस्य कर्मकाण्डवाक्यैकवाक्यतयार्थवादत्वमपि तु प्रमाणत्वमेवात्र, इति चेत् —</div>
+  <div class="tr"><p>また，ヴェーダは，なされるべき事柄（kārya）についてと同様に，既成の事柄についても権威をもつ．ウパニシャッドの部分は，祭事部（karmakāṇḍa）の文と一つの文をなすことによって釈義（arthavāda）となるのではなく，ここでもまさに認識手段なのである——というなら，</p></div><div class="exp"><span class="lbl">解説</span><p>ミーマーンサー派は，ヴェーダの権威は「なされるべきこと」（命令）についてだけあり，ウパニシャッドの「ブラフマンは～である」という既成の事実を述べる文は祭事の命令を補助する釈義にすぎない，と考える。ヴェーダーンタ論者はこれに反対し，ウパニシャッドは既成のブラフマンについて独立した認識手段である，と主張する。</p></div>
+</div>
+<div class="mula sutra" id="b31">
+  <span class="ref">NP 1.4cd</span>
+  <div class="src deva" lang="sa">न येनासौ वासनासम्प्रकाशकः ॥ ४ ॥</div><div class="src ia vi" lang="sa-Latn">na yenāsau vāsanāsamprakāśakaḥ || 4 ||</div>
+  <div class="tr"><p>そうではない．それ（伝承聖典）は潜在印象（vāsanā）を照らし出すものだからである．</p></div>
+</div>
+<div class="mula" id="b32">
+  <span class="ref">Prakāśa ad 1.4</span>
+  <div class="src deva" lang="sa">असावाम्नायस्तावन्न सत्यभूतब्रह्माद्वैतप्रतिपादकत्वेन प्रमाणं तस्य सर्वपरिकल्पनातीतरूपत्वतस्तदविषयत्वाभ्युपगमात्, तद्विषयत्वे त्वागमस्यापि सत्यत्वाद् असतोऽतद्विषयत्वेनाप्रमाणत्वात् न सत्याद्वैतसिद्धिद्वैतनिबन्धनत्वात्प्रमाणप्रमेयभावस्य, इति । यदि परमस्याः सकलभेदरूपायाः प्रतिपत्तेरविद्यावासनात्वप्रकाशकत्वेन प्रमाणमभ्युपगन्तव्यः पारम्पर्येण त्वद्वैतात्मनि, यदाहुः नेति नेत्यात्मगतिः इति, ततश्चावस्तुविषयत्वाद् अस्य एष वन्ध्यासुतो याति इत्यादिवाक्यजातस्येव प्रामाण्याभावात् पुनरप्यद्वैतासिद्धिरेव ॥ ४ ॥</div>
+  <div class="tr"><p>その伝承聖典は，まず，真実であるブラフマンの不二を説くものとして認識手段であるのではない．それ（ブラフマン）はあらゆる想定を超えた姿をもつので，それ（聖典）の対象ではないと認められているからである．もしそれの対象であるなら，聖典もまた真実となり，また非真実のものはそれ（真実）を対象としないので認識手段ではないことになるから，真実の不二は成り立たない．認識手段と認識対象の関係は二元にもとづくからである．もし［聖典は］あらゆる差別の姿をとる最高の認識について，［それが］無明の潜在印象であることを明らかにするものとして認識手段と認められねばならず，不二なるものについては間接的に［認識手段である］——「そうではない，そうではない，というのが自己の理解である」と［彼らが］言うように——というなら，それならば，これ（聖典）は非実在を対象とするので，「この石女の息子が行く」などの文の集まりと同様に権威をもたないから，やはり不二は成り立たない．</p></div><div class="exp"><span class="lbl">解説</span><p>「そうではない，そうではない」（neti neti）は『ブリハッド・アーラニヤカ』2.3.6 などの句。聖典はブラフマンを直接示すのではなく，差別の世界が無明の産物だと否定的に示すことで間接的にブラフマンを示す，という不二一元論の考えを取り上げ，それなら聖典は非実在を対象とすることになり権威を失う，と批判する。</p></div>
+</div>
+</section>
+<section id="s1-5" class="wrap">
+  <div class="sec-head"><span class="sec-no">1.5</span><h2>無我説（仏教）の論駁——一切の証人としての自己</h2><span class="sub"><span class="ia" lang="sa-Latn">nairātmyanirāsaḥ</span> <span class="pg">k.5</span></span></div>
+<div class="mula" id="b33">
+  <span class="ref">Prakāśa ad 1.4</span>
+  <div class="src deva" lang="sa">यद्येवं भेदस्य सत्यत्वात् प्रतिशरीरमिव प्रत्यर्थं प्रतिक्षणं च बाह्यास्यार्थस्यानहङ्कारास्पदस्याहङ्कारास्पदं विज्ञानं भिन्नमेव ग्राहकमनुभवसिद्धमस्तु नान्यः कश्चिदात्मा नाम, इति वैभाषिकाः । तस्योपलब्धिलक्षणप्राप्तस्यानुपलब्धेरनुपलभ्यस्वरूपस्य च सत्ता दुःसाध्यैव, सत्यम्, अत एवेन्द्रियादिरिव कार्याद् हि कारणमात्रं सदृशमेवानुमीयते, तच्च पूर्वकं विज्ञानमेव पूर्वतरज्ञानजसंस्कारसहायमुभयवादिसिद्धं नीलपीतादिज्ञानानामिव अस्याः कारणमस्ति — इति कुतो विसदृशतरादृष्टहेत्वन्तरसिद्धिः । तदुक्तम् —</div>
+  <div class="tr"><p>【問】もしそうなら（差別が真実なら），差別が真実なので，身体ごとに［異なる］のと同様に，対象ごとに，刹那ごとに，我執の拠り所とならない外的な対象とは別の，我執の拠り所である識（vijñāna）こそが，把握者として経験によって確立している，としてよい．アートマンと呼ばれる何か別のものはない——とヴァイバーシカ派は［言う］．それ（自己）は，知覚されうる特質をそなえているなら知覚されないので，また知覚されえない本性をもつなら，その存在は論証しがたい．【自己論者】その通りである．まさにそれゆえ，感官などのように，結果から［推論される］．【仏教徒】結果からは，それと類似した原因一般だけが推論される．そしてそれは先行する識であって，より前の知から生じた潜在印象を補助とし，両論者に認められたものとして，青や黄などの知の場合と同様に，これ（欲求）の原因として存在する．それゆえ，どうしてまったく異質で目に見えない別の原因が成立しようか．次のように言われている——</p></div><div class="exp"><span class="lbl">解説</span><p>ここから仏教の無我説が前主張として長く展開される（1-0033〜1-0044）。仏教徒はまず，ニヤーヤ派などが欲求などの心的現象を「結果」として，それを生む持続的な自己を推論することを批判する。結果から推論できるのは，それと同類の原因（先行する識）だけである。</p></div>
+</div>
+<div class="mula quote" id="b34">
+  <span class="ref">引用</span>
+  <div class="src deva" lang="sa">यस्मिन् सति भवत्येव यत्ततोऽन्यस्य कल्पने ।<br>तद्धेतुत्वेन सर्वत्र हेतूनामनवस्थितिः ॥</div>
+  <div class="tr"><p>あるものがあるときに必ず［結果］が生じるのに，それとは別のものをその原因として想定するなら，どこにおいても原因が確定しないことになる．</p></div>
+</div>
+<div class="mula" id="b35">
+  <span class="ref">Prakāśa ad 1.4</span>
+  <div class="src deva" lang="sa">इति न नीलादिज्ञानानामिव अस्याः कार्यत्वासिद्धेः, इच्छा हि पूर्वानुभूतसुखसाधनत्वाद्यनुसन्धानसामर्थ्यसिद्धतत्समानकर्तृत्वज्ञानसहभाविनी — इति ज्ञात्रन्तरेभ्य इव शरीरविज्ञानान्तरादिभ्योऽपि कार्यत्वेन व्यावर्तमाना विशिष्टं ज्ञातारं स्थिरमनुमापयति — इत्यात्मसिद्धिः । न हि य एवाहं द्रष्टा स एवैष्टा इत्येतदन्यत्रोपपद्यते, यतो न असिद्धत्वात्, । न हि तत्समानकर्तृत्वज्ञानसहभावित्वमस्याः सिद्धम्, तत्सिद्धत्वे हि ज्ञानविषयत्वात् प्रत्यक्ष एवात्मोक्तः स्यात् — इति नित्यानुमेयत्वाभ्युपगमविरोधः ।</div>
+  <div class="tr"><p>【自己論者】青などの知の場合とは違い，これ（欲求）が［先行する識だけの］結果であることは成り立たないので，そうではない．というのも欲求は，以前に経験した楽の手段であることなどを結びつける（anusandhāna）能力によって確立する，同じ行為主体の知と共に生じるものなので，他の知る者たちからと同様に，身体や他の識などからも結果として区別されて，特定の持続する知る者を推論させる．以上により自己が成立する．なぜなら，「見た者である私こそが欲する者である」ということは，ほかの場合には成り立たないからである．【仏教徒】否．［論証因が］成立していないからである．これ（欲求）が同じ行為主体の知と共に生じることは成立していない．というのも，それが成立しているなら，知の対象であるので，自己は知覚されると言ったことになってしまい，［自己は］常に推論されるものだと認めていることと矛盾する．</p></div><div class="exp"><span class="lbl">解説</span><p>『ニヤーヤ・スートラ』1.1.10「欲求・嫌悪・努力・楽・苦・知が自己の標識である」にもとづく自己の推論。ニヤーヤ派は自己を知覚の対象とせず推論によって知られるもの（ラーマカンタのいう「常に推論されるもの」）とするので，仏教徒は，論証因に「同じ行為主体」が含まれるならすでに自己が知覚されていることになると突く。</p></div>
+</div>
+<div class="mula" id="b36">
+  <span class="ref">Prakāśa ad 1.4</span>
+  <div class="src deva" lang="sa">नन्वत एव तदपि सर्वात्मनां सुखसाधनत्वाद्यनुसन्धानसामर्थ्यतः साध्यते — इत्युक्तम् । किमिदं सामर्थ्यम्, येन तस्य सिद्धिः, अन्यथानुपपत्तिरेव, सा कस्य, न तावदिच्छायाः, अनुसन्धानज्ञानत एवास्या समुत्पत्तेः, अथ तस्यैवानुपपत्तिः, — इति न, तस्यापि पूर्वानुभवसंस्कारत एव भवद्भिरपि उत्पादाभ्युपगमात्, तर्हि स एव संस्कारो नित्येन धर्मिणा विना नोपपद्यते — इति ततस्तत्सिद्धिः, न अनित्यानामेवोन्मत्तबीजानां लाक्षादिसंस्कारस्तत्पुष्पारुणिमादिना सिद्धः — इति विज्ञानसन्ततावेव क्रमवत्यां स सिध्यति नान्यत्रात्यन्तासिद्धेः — इति न विद्मः, प्रयोगाडम्बरव्यतिरेकेण कस्यान्यस्य सिद्धिर्येन तदपि हेतुविशेषणभूतं ज्ञानं साध्यते ।</div>
+  <div class="tr"><p>【自己論者】まさにそれゆえ，それ（同じ行為主体であること）もまた，あらゆる自己について，楽の手段であることなどを結びつける能力から論証される，と述べた．【仏教徒】それによってそれが成立するというこの能力とは何か．ほかの仕方では成り立たないこと（anyathānupapatti）にほかならない．それは何のことか．まず欲求のことではない．それはまさに結びつけの知から生じるからである．ではそれ（結びつけの知）のことか．否．それもまた以前の経験の潜在印象から生じると，あなた方も認めているからである．【自己論者】それならば，その潜在印象そのものが，常住の属性保持者（dharmin）なしには成り立たないので，それによってそれ（自己）が成立する．【仏教徒】否．無常なものであるダトゥラの種子などにも，ラックなどの潜在印象［が付けられること］は，その花の赤さなどによって確立しているので，［潜在印象は］順次に生じる識の相続においてこそ成立し，他のもの（常住の自己）においては決して成立しないからである．それゆえ，論証式の仰々しさを除けば，ほかに何が成立して，それによって論証因の限定語となるあの知が論証されるのか，われわれにはわからない．</p></div><div class="exp"><span class="lbl">解説</span><p>種子をラックの汁に浸すと赤い花が咲く，というよく知られた例。常住の基体がなくても，刹那ごとに生滅する相続の上に潜在印象は伝わる，という仏教の論法である。</p></div>
+</div>
+<div class="mula" id="b37">
+  <span class="ref">Prakāśa ad 1.4</span>
+  <div class="src deva" lang="sa">एतेन वैशेषिकोक्तमपि प्राणापाननिमेषोन्मेषजीवनमनोगतीन्द्रियान्तरविकारैः स्मृत्यादिभिश्चात्मानुमानं प्रत्युक्तम् । तथा हि तिर्यग्गतिस्वभावस्य वायोरूर्ध्वाधःप्रेरणं नोपपद्यते भस्त्राध्मातेव कश्चित् कल्प्यः । एवं निमेषोन्मेषादीनां देहावयवाश्रितानामपि यन्त्रपुरुषवत्प्रयत्नयुक्तोऽधिष्ठाता जीवनस्यापि धर्माधर्मकार्यतया तद्गुणाश्रयभूतः, मनसोऽपि अचैतन्याद् रथादेरिव प्रयत्नवान् प्रेरको दाडिमाद्यम्ब्लतरसफलदर्शनेन दन्तोदकात्मकरसनेन्द्रिय विकारस्यानेकगवाक्षवत् सर्वेन्द्रियार्थानुसन्धाता कश्चित् कल्प्यः, तच्च विज्ञानमेव प्रवाहात्मकं संस्कारादिवशतः पूर्वोक्ताशेषार्थक्रियानिर्वर्तकमुभयवादिसिद्धमस्ति — इति कुतोऽन्यः सिध्यति ।</div>
+  <div class="tr"><p>これによって，ヴァイシェーシカ派の説く，吸気・呼気・瞬き・目を開くこと・生命・意の動き・他の感官の変化，そして想起などによる自己の推論も退けられた．すなわち，横に動くことを本性とする風が上下に動かされることは［自己なしには］成り立たないので，ふいごを吹く者のような何者かが想定されねばならない．同様に，瞬きや目を開くことなどは身体の部分に依存するものであっても，からくり人形の場合のように努力をそなえた統御者が，生命もまた功徳と罪過の結果であるからそれらの属性の基体である者が，意もまた非精神的であるから車などの場合のように努力をそなえた推進者が，ザクロなど酸っぱい果実を見ることによって唾液という味覚器官の変化が［生じる］ことから，多くの窓の［ある家にいる人の］場合のように，すべての感官の対象を結びつける者が，想定されねばならない［というのであるが］，それは，潜在印象などによって前述のあらゆる働きを成し遂げる，流れを本質とする識にほかならず，両論者に認められて存在する．それゆえ，どうして別のものが成立しようか．</p></div><div class="exp"><span class="lbl">解説</span><p>『ヴァイシェーシカ・スートラ』3.2.4 に挙げられる自己の標識（prāṇāpānanimeṣonmeṣajīvanamanogatīndriyāntaravikārāḥ sukhaduḥkhecchādveṣaprayatnāś cātmano liṅgāni）。ラーマカンタはそれぞれについてヴァイシェーシカ派の推論を要約したうえで，仏教徒の立場から，それらはすべて識の相続で説明できると退けさせている。</p></div>
+</div>
+<div class="mula" id="b38">
+  <span class="ref">Prakāśa ad 1.4</span>
+  <div class="src deva" lang="sa">यदपि इच्छादीनामचाक्षुषप्रत्यक्षत्वाद्रसादिवद्गुणत्वे सति अयावद्द्रव्यभावित्वाच्छरीरादिविशेषगुणप्रतिषेधेन पारिशेष्यादात्मनो गुणिनोऽनुमानं तदपि दृष्टान्तासिद्धेर्व्याप्त्यभावादनैकान्तिकम्, नहि रसादीनां गुणत्वमस्माकं सांख्यानामपि वा प्रसिद्धं रूपरसादिसमुदायव्यतिरेकेणान्यस्य कस्यचिदाम्रफलादेर्धर्मिणोऽनुपलम्भात्, अत एवाम्रस्य रसः, इति भेदव्यपदेशः समुदायैकदेशत्वख्यापनाय वनस्य धवः शोभनः इतिवदुपद्यत एव । कस्य तर्हि इयमिच्छा इष्यमाणस्य कर्मणो ग्रामादेरेव ।</div>
+  <div class="tr"><p>また，欲求などは，目で知覚されないので，味などのように属性であり，しかも実体が存続する限り存続するものではないので，身体などの特殊な属性であることを否定し，消去法（pāriśeṣya）によって属性をもつもの（guṇin）としての自己を推論することも，喩例が成立しないので遍充がないから，不確定である．なぜなら，味などが属性であることは，われわれにも，またサーンキヤ派にも認められていない．色や味などの集合とは別の，マンゴーの果実などという何らかの属性保持者は知覚されないからである．まさにそれゆえ，「マンゴーの味」という区別の表現は，集合の一部であることを示すためのもので，「森のダヴァ樹は美しい」というのと同様に成り立つ．【問】それならこの欲求は何のものか．【仏教徒】欲求される行為の，すなわち村など［の対象］のものにほかならない．</p></div>
+</div>
+<div class="mula" id="b39">
+  <span class="ref">Prakāśa ad 1.4</span>
+  <div class="src deva" lang="sa">अथ हेतोः कस्य इति, उच्यते यतोऽनन्तरं दृश्यते तस्य विशिष्टस्यैव ज्ञानस्य पूर्वतरज्ञानजसंस्कारपरिपाकात्मनः । कथं तर्हि देवदत्तस्येच्छा — इत्यादिकोऽत्र कर्तृत्वव्यवहारो लौकिकः, कुतर्कदर्शनाभ्यासमूलोपहत एव वितस्तायाः प्रवाहः इतिवत् वा विशिष्टज्ञानप्रवाहसम्बन्धिताप्रदर्शनार्थो युक्त एव । आत्मवादिनामपि वा देवदत्तस्य स्वात्मैवात्र प्रमाणमिति कथमसौ व्यवहारः, प्रमाणेनानुपपद्यमानः कल्पित एवेति चेत् कृतं व्यवहारेण, प्रमाणमेव हि सत्येतरत्वव्यवस्थापनायानुसरणीयं तच्चेतरत्रापि समानमिति ज्ञानमेव विशिष्टमिच्छा, न तु गुणः कस्यचित् ।</div>
+  <div class="tr"><p>【問】では，原因としては何のものか．【仏教徒】次のように言う．その直後にそれが見られるところの，より前の知から生じた潜在印象が熟したことを本質とする特定の知のものにほかならない．【問】それなら，「デーヴァダッタの欲求」などという，ここでの世間的な行為主体の表現はどうなるのか．【仏教徒】それは，誤った学説の習熟を根とするものによって損なわれたものにすぎないか，あるいは，「ヴィタスター川の流れ」というように，特定の知の流れとの関係を示すためのものとして正しい．あるいは自己論者にとっても，ここで［表現の拠り所となるのが］デーヴァダッタの自己そのものであるとすれば，どうしてその表現が［成り立つのか］．【問】認識手段によって成り立たない［表現］は想定されたものにすぎない．【仏教徒】それなら表現など無用である．真偽を確定するためには認識手段にこそ従うべきであり，それはもう一方の場合にも同じである．それゆえ，欲求は特定の知にほかならず，何かの属性ではない．</p></div>
+</div>
+<div class="mula" id="b40">
+  <span class="ref">Prakāśa ad 1.4</span>
+  <div class="src deva" lang="sa">यद्यपि सांख्यैः संहतानां पारार्थ्यं शयनादीनामिव कार्यकरणानां परसिद्धावनुमानमुपन्यस्तं तदपि उभयवादिसिद्धं विज्ञानमेव साधयतीति सिद्धसाधनम् । ननु विज्ञानस्यानित्यत्वात् क्रमेण संहतत्वमिति ततोऽपि अन्योऽसंहतः परोऽनुमेयः । सत्यम्, यदि तथाभूतेन व्याप्तिः सिद्धा भवेत्, संहतानां हि दृष्टान्ते संहतशरीरादिविषयमेव परार्थ्यं सिद्धमिति ज्ञानमेव तथाभूतं सिध्यति, अन्तेऽपि अनवस्थापरिहारार्थं कस्यचित् तथाभूतस्यैवाभ्युपगमान्नान्योऽतथाभूतः, नहि यद्दृष्टान्तापरिदृष्टमसिद्धव्याप्तिकं वस्तु तद्द्धेतुः स्वशक्त्या साधयितुं शक्नोति, ज्ञापकोऽयं न कारको यतः न च ज्ञानमस्माकमसिद्धमिति वाच्यम्, अर्थप्रकाशो ह्ययं सकललोकप्रसिद्धोऽनुभूयत एव, न चासावर्थधर्मोऽर्थवैलक्षण्येनाध्यात्ममनुभवाद् अर्थस्य सर्वान् प्रत्यविशेषात् सर्वप्रत्यक्षताप्रसङ्गाच्च नापि पुंस्वभावः तस्यासिद्धेः सिद्धौ चाप्रकाशात्मनो व्यतिरेकाभावात् तस्यापि अप्रकाशरूपत्वमित्यायातमान्ध्यमशेषस्य जगतः । तदुक्तम् —</div>
+  <div class="tr"><p>また，サーンキヤ派によって，寝台などのように集合体は他者のためにあるので，［身体という］結果と器官は他者のためにある，ということから他者（自己）を論証するために推論が提示されたが，それも両論者に認められた識だけを論証するので，すでに成立しているものの論証である．【サーンキヤ】識は無常なので順次に集合したものであるから，それとも別の，集合したものでない他者が推論されねばならない．【仏教徒】その通りである．もしそのようなものとの遍充が成立しているなら．しかし喩例において，集合体が他者のためにあることは，集合した身体などを対象とするものとしてだけ成立しているので，そのようなもの（集合したもの）である知だけが成立する．最後においても，無限遡及を避けるために，そのようなものである何かが認められるのであって，そうでない別のものではない．なぜなら，喩例において見られず遍充が成立していない事物を，論証因が自らの力によって論証することはできないからである．これは知らせるもの（jñāpaka）であって，作り出すものではないのだから．また，知はわれわれにとって成立していない，と言うべきではない．対象のこの照明は，全世界に知られたものとして経験されているからである．そしてそれは対象の属性ではない．対象とは異なるものとして内的に経験されるからであり，また対象は全員に対して区別がないので，［対象が］全員に知覚されることになってしまうからである．また人の本性でもない．それは成立していないからであり，成立したとしても，照らさないものから区別されないので，それも照らさない姿のものとなり，全世界が盲目になってしまう．次のように言われている——</p></div><div class="exp"><span class="lbl">解説</span><p>サーンキヤの「他者のため」（pārārthya）の論証（『サーンキヤ・カーリカー』17 saṃghātaparārthatvāt）を，仏教徒は「集合した身体のための識」で十分だとして無効化する。</p></div>
+</div>
+<div class="mula quote" id="b41">
+  <span class="ref">引用</span>
+  <div class="src deva" lang="sa">अप्रत्यक्षोपलम्भस्य नार्थदृष्टिः प्रसिध्यति । इति ।</div>
+  <div class="tr"><p>知覚（upalambha）が直接知覚されない者にとっては，対象を見ることは成立しない．</p></div><div class="exp"><span class="lbl">解説</span><p>ダルマキールティの句として広く引用されるもの。知が自ら知られていなければ対象も知られない，という自己認識（svasaṃvedana）の論拠。</p></div>
+</div>
+<div class="mula" id="b42">
+  <span class="ref">Prakāśa ad 1.4</span>
+  <div class="src deva" lang="sa">प्रदीपवत् स्वपरप्रकाशैकस्वभावत्वेन विशिष्टार्थप्रकाशकं विज्ञानमनुभवसिद्धं नापह्नोतुं शक्यमिति । तदिदमुक्तम् —</div>
+  <div class="tr"><p>灯火のように自他を照らすことを唯一の本性として，特定の対象を照らす識は，経験によって確立しており，否定することはできない．次のように言われている——</p></div>
+</div>
+<div class="mula quote" id="b43">
+  <span class="ref">引用</span>
+  <div class="src deva" lang="sa">ज्ञानार्थौ सह रूपदीपतुलया जातौ विभाषामते । इति ।</div>
+  <div class="tr"><p>ヴィバーシャー派の説では，知と対象とは，色形と灯火という比喩のとおり，同時に生じる．</p></div>
+</div>
+<div class="mula" id="b44">
+  <span class="ref">Prakāśa ad 1.4</span>
+  <div class="src deva" lang="sa">आत्मना भोक्त्रादिरूपेणान्येन शून्याः स्कन्धाः — इत्यात्मशून्यवादिनः ॥</div>
+  <div class="tr"><p>［以上のように，］諸蘊（skandha）は，享受者などの姿をとる別のものとしての自己を欠いている——と，自己の空を説く者たちは［言う］．</p></div>
+</div>
+<div class="mula" id="b45">
+  <span class="ref">Prakāśa ad 1.4</span>
+  <div class="src deva" lang="sa">अत्र आचार्य आह —</div>
+  <div class="tr"><p>これに対して師（サディヨージョーティス）は言う——</p></div>
+</div>
+<div class="mula sutra" id="b46">
+  <span class="ref">NP 1.5</span>
+  <div class="src deva" lang="sa">नाभावः शक्यते वक्तुं प्रत्यये सर्वसाक्षिणि ।<br>शून्यता तेन सर्वेषां भावानां बोधबाधिता ॥ ५ ॥</div><div class="src ia vi" lang="sa-Latn">nābhāvaḥ śakyate vaktuṃ pratyaye sarvasākṣiṇi |<br>śūnyatā tena sarveṣāṃ bhāvānāṃ bodhabādhitā || 5 ||</div>
+  <div class="tr"><p>一切の証人である認識（pratyaya）があるのだから，［自己の］非存在を語ることはできない．それゆえ，すべての存在の空性は覚知（bodha）によって否定される．</p></div><div class="exp"><span class="lbl">解説</span><p>第5偈。自己は推論されるものではなく，あらゆる認識の「証人」（sākṣin）として直接に輝いている。だから仏教徒のように自己の存在を否定することは，経験そのものに反する。</p></div>
+</div>
+<div class="mula" id="b47">
+  <span class="ref">Prakāśa ad 1.5</span>
+  <div class="src deva" lang="sa">यद्येवं सर्वार्थसाक्षात्करणप्रवृत्ते ज्ञानात्मनि ग्राहकस्वरूपे प्रत्यक्षसिद्धे सति अभावो नात्मनः शक्यः प्रतिपादयितुमनुभवसिद्धत्वात्, भोक्तृत्वं हि ज्ञातृत्वमुच्यते तदेव च पारमार्थिकमात्मनो रूपं तच्च भवद्भिरपि अनुभवसिद्धमित्युक्तम् । अतः किमन्यत् साध्यमिति ।</div>
+  <div class="tr"><p>このように，あらゆる対象を直証することに働く，知を本質とする把握者の本性が知覚によって確立しているのだから，自己の非存在を論証することはできない．経験によって確立しているからである．というのも，享受者であることは知る者であることだと言われ，それこそが自己の究極的な姿であり，それはあなた方にとっても経験によって確立している，と述べた．それゆえ，ほかに何を論証すべきであろうか．</p></div>
+</div>
+<div class="mula" id="b48">
+  <span class="ref">Prakāśa ad 1.5</span>
+  <div class="src deva" lang="sa">ननु प्रत्यर्थं प्रतिक्षणं च भिन्नमेवेदं ग्राहकरूपं विज्ञानमस्माभिः प्रतिपादितम् न तु आत्माभिधानः कश्चित् सर्वार्थसाक्षिभूतोऽर्थः, यदि च तदेवासौ इति उच्यते भवतु नामभेदः, परं सर्वेण तु आत्मवादिना स्थिररूपोऽसौ दर्शनीयः इति चेत्, उच्यते नात्र भवदभ्युपगमोऽङ्गत्वेनास्माभिरुक्तः, न हि प्रतिदर्शनं व्यवस्थापकानां सर्वप्रमातृणामनुभवभेदः सम्भवति, तस्य स्वभावसिद्धत्वात् । यदाहुः —</div>
+  <div class="tr"><p>【仏教徒】われわれが論証したのは，対象ごと，刹那ごとに異なる，把握者の姿をとるこの識であって，自己と呼ばれる，あらゆる対象の証人である何かではない．もしそれこそが彼（自己）だと言うなら，名前の違いにすぎないとしておこう．しかし自己を説く者は誰でも，それが持続する姿をもつことを示さねばならない．【答】次のように言う．ここでわれわれは，あなた方の承認を［論証の］支えとして述べたのではない．なぜなら，学説ごとに，［ものを］確定するすべての認識者の経験が異なるということはありえない．それ（経験）は本性によって確立しているからである．次のように言われている——</p></div>
+</div>
+<div class="mula quote" id="b49">
+  <span class="ref">引用</span>
+  <div class="src deva" lang="sa">ज्ञानं प्रत्यभिलापं च सदृशौ बालपण्डितौ । इति ।</div>
+  <div class="tr"><p>知においても，言語表現においても，愚者と賢者は等しい．</p></div>
+</div>
+<div class="mula" id="b50">
+  <span class="ref">Prakāśa ad 1.5</span>
+  <div class="src deva" lang="sa">तत् स एवायं सकललोकप्रसिद्धः स्वानुभवो निरूप्यताम् । किं प्रत्यर्थं प्रतिक्षणं चापूर्वोऽपूर्वः पूर्वोत्तराभ्यामनुभवाभ्यां भिन्नक्षणमात्ररूपावभासो ग्राहकः प्रकाशत उत तत्रायं स्थिररूपः प्रकाशः सर्वदैवाभिन्न इति । ग्राह्योपाधिभेदेऽपि अनासादितस्वात्मभेदः कालत्रयेऽपि तिरस्कृतस्वगतप्रागभावप्रध्वंसाभावो नानाविधप्रमाणाद्यनेकचित्तवृत्त्युदयव्ययसंवेदनेऽपि अकम्पिततद्ग्राहकस्थैर्यवेदनो वृत्त्यन्तरालेष्वपि अविलुप्तज्योतिः सुषुप्तादावपि अखण्डितस्वसंवित् सततमेव स्वप्रकाशत्वेन गम्यत्वाद् आत्मपदप्रतिपाद्यः प्रतिपुरुषं स्वसंवेदनसिद्धः, इति किमत्रान्येन साधनेन ।</div>
+  <div class="tr"><p>それゆえ，あらゆる世間の人に知られた，まさにこの自らの経験が検討されるべきである．対象ごと，刹那ごとに，前後の経験から区別されたただ刹那だけの姿で現れる，そのつど新たな把握者が輝くのか，それとも，そこにおいてこの持続する姿の光が，常に区別なく［輝く］のか．［後者である．すなわち］把握されるものという限定（upādhi）が異なっても自らの区別を得ることなく，三時においても自らにおける事前の非存在と消滅後の非存在とを退け，さまざまな認識手段など多くの心の働きの生起と消滅とを認識していても，それらの把握者の持続性の認識は揺らがず，［心の］働きの合間においても光が失われず，熟睡などにおいても自己認識が途切れない［把握者が］，常に自ら照らすものとして知られるので，「自己」という語によって表されるものとして，各人において自己認識によって確立している．それゆえ，ここでほかの論証手段に何の用があろうか．</p></div><div class="exp"><span class="lbl">解説</span><p>本章の中心的な論点。自己は推論によって論証されるのではなく，あらゆる認識の背後で途切れずに自らを照らしている「持続する把握者」として，各人の自己認識（svasaṃvedana）によって直接に確立している。</p></div>
+</div>
+<div class="mula" id="b51">
+  <span class="ref">Prakāśa ad 1.5</span>
+  <div class="src deva" lang="sa">तामेव चाभिन्नामनपायिनीं चात्मसंविदमाश्रित्य सर्वैः कालान्तरफलानि कर्माण्यारभ्यन्ते, क्षणिकत्वे तु तस्याः सर्वव्यवहारप्रत्यस्तमयः सर्वानुभवानां क्षणमात्रवेदनोत्तरकालं ध्वंसतां क्षणान्तरे सम्भवात् कः प्रवर्तते कुत्र किमर्थं वा, यतः नहि क्षणात्मवेदिनः क्षणान्तरे नाहं न मम इति पश्यतः प्रवृत्तिः घटते-इति निरीहं स्वरूपमात्रप्रकाशनिष्ठं हेयोपादेयबुद्धिविकलममिथ्याज्ञानं विचारबोधाद्यनेकज्ञानशून्यं जगदेतद्भवेत्-इति सर्वानुभवविरोधः स्थिरग्राहकप्रकाशपूर्वकत्वादेवमादेरिति ।</div>
+  <div class="tr"><p>そして，まさにその区別なく失われることのない自己の認識に依拠して，すべての人が，別の時に果報をもたらす行為を始めるのである．それ（認識）が刹那的であるなら，あらゆる営みが消え失せてしまう．あらゆる経験は刹那だけの認識の後に消滅するので，別の刹那にはありえないから，誰が，どこで，何のために活動しようか．なぜなら，刹那を本質とするものを知る者が，別の刹那には「私はない，私のものはない」と見ているなら，活動は成り立たないからである．したがって，この世界は，努力を欠き，自らの姿だけを照らすことにとどまり，捨てるべきもの・取るべきものの判断を欠き，誤った知もなく，思考や理解など多くの知を欠いたものになってしまうであろう．したがって，あらゆる経験と矛盾する．このような［営み］は，持続する把握者の照明を先立つものだからである．</p></div>
+</div>
+<div class="mula" id="b52">
+  <span class="ref">Prakāśa ad 1.5</span>
+  <div class="src deva" lang="sa">स्यादेतत्, अस्त्ययमेकरूपस्थिरग्राहकप्रकाशोऽनपह्नवनीय एव, स पुनर्न स्वसंवेद्योऽपि तु ग्राहकक्षणप्रवाह एवानुभूयमाने तत्सादृश्यदर्शनभ्रान्तैर्विकल्पैरध्यारोपितोऽम्भः प्रवाहस्येवैक्यमिति भ्रान्त एव, अत एवास्यात्मग्रहत्वात् सर्वानर्थमूलत्वेनोपशमाय भगवता सुगतेन नैरात्म्यविषयः प्रतिपक्षभावनाख्यो यत्नः प्रारब्धः । यदाहुः —</div>
+  <div class="tr"><p>【仏教徒】次のようであるとしよう．この同一の姿をした持続する把握者の照明は確かにあって，否定できない．しかしそれは自己認識されるのではなく，経験されているのは把握者の刹那の流れだけであって，そこにおいて，それら（刹那）の類似性を見ることによって迷乱した分別（vikalpa）によって，水の流れの同一性のように付託されたものであり，したがって錯誤にほかならない．まさにそれゆえ，これは自己への執着であってあらゆる災いの根本であるから，それを鎮めるために，世尊スガタ（ブッダ）によって，無我を対象とする，対治の修習と呼ばれる努力が始められたのである．次のように言われている——</p></div>
+</div>
+<div class="mula quote" id="b53">
+  <span class="ref">引用</span>
+  <div class="src deva" lang="sa">मिथ्याध्यारोपहानार्थं यत्नोऽसत्यपि भोक्तरि । इति ।</div>
+  <div class="tr"><p>享受者が存在しないとしても，偽りの付託を捨てるために努力がなされる．</p></div><div class="exp"><span class="lbl">解説</span><p>仏教論理学派の偈の一句（ダルマキールティ『プラマーナ・ヴァールッティカ』の「解脱する者（moktṛ）が存在しなくても」という句の異形と思われる）。</p></div>
+</div>
+<div class="mula" id="b54">
+  <span class="ref">Prakāśa ad 1.5</span>
+  <div class="src deva" lang="sa">तदयुक्तम्, विषयवैलक्षण्येन कर्मतयाध्यात्ममस्य संवेदनात्, यदि हि अयमारोपितः स्यात् तदारोपकाद् ग्राहकरूपाद् भेदेन विषयवद्भासेत देवदत्तबोधः स्थिर इतिवत्, न चैवमयमनुभवोऽपि तु विषयप्रकाशकत्वेनान्तर्ग्राहकस्वभावस्तत्समारोपकाभिमत्तद्ग्रहीतृरूपत्वेन तदापि स्थिर एव संवेद्यते, तस्यापि हि स्वतः क्षणमात्ररूपत्वेनाप्रतिभासनात् तदप्रतिभासित्वे हि आरोपानुपपत्तेः, आरोपस्य पूर्वापरपरामर्शरूपत्वेन स्थिरबोधनिवर्त्यत्वात्, न च क्षणात्मनोऽपि युगपत्पूर्वापरकालयुक्तदीर्घविषयत्वतः समारोपकत्वमयोजनात्मकत्वेनाविकल्पकत्वात् अलातचक्रादिप्रतिभासवत्, अत एव युगपच्छब्दार्थविषयत्वेऽपि योगिज्ञानमविकल्पकमित्युक्तं भवद्भिः ।</div>
+  <div class="tr"><p>【答】それは正しくない．これ（把握者）は，対象とは異なるものとして，行為対象としてではなく内的に認識されるからである．というのも，もしこれが付託されたものであるなら，付託するもの，すなわち把握者の姿とは別のものとして，「デーヴァダッタの知は持続的である」というように，対象のように現れるであろう．しかしこの経験はそうではなく，対象を照らすものとして内なる把握者を本性とし，それを付託するとされるもの（分別）の把握者の姿として，そのときにもまさに持続するものとして認識される．なぜなら，それ（付託するもの）もまた，自分では刹那だけの姿として現れないからである．というのも，それが［刹那として］現れるなら付託は成り立たない．付託は前後を関係づけること（parāmarśa）を本質とするので，持続する知によってなされるべきものだからである．また，刹那を本質とするものが，前後の時と結びついた長いものを同時に対象とすることによって付託するものとなる，ということもない．結びつけること（yojana）を本質としないので無分別だからである，火輪などの現れの場合のように．まさにそれゆえ，ヨーギンの知は，言葉と対象とを同時に対象としていても無分別である，とあなた方は言ったのである．</p></div><div class="exp"><span class="lbl">解説</span><p>持続性が分別による付託であるなら，付託するもの（分別知）自体が前後を結びつける持続的な主体でなければならない。刹那的な知は前後を結びつけられないので付託の主体になれない，という反論。</p></div>
+</div>
+<div class="mula" id="b55">
+  <span class="ref">Prakāśa ad 1.5</span>
+  <div class="src deva" lang="sa">योजितविषयं तत्-इति चेत्, सर्वेषां क्षणिकत्वेन योजनानुपपत्तेर्न किञ्चिदेतत्, अत एवानेकस्यापि क्रमभाविनो विकल्पक्षणस्यानारोपकत्वम्, इत्यारोपासम्भवादस्तंगताविकल्पः । न च ग्राहकात्मा ग्राह्यीकर्तुं शक्त्यते येन स्वात्मन्यध्यारोपेण स्थैर्यमारोपितमित्युच्यते । स्वात्मन्यविकल्पको विकल्पो यतः, अत एवास्याहंप्रत्ययविषयतापि न सम्भवति, अपि तु अहं प्रत्ययप्रकाशरूपतैव तदापि तेन रूपेण स्थिरतयैव भासनात्, नहि कालत्रयेऽपि ग्राहकात्मनो ध्वंसः संवेद्यते-इत्युक्तं ।</div>
+  <div class="tr"><p>【仏教徒】それ（ヨーギンの知）は結びつけられた対象をもつ．【答】すべてが刹那的なので結びつけることは成り立たないから，これは取るに足らない．まさにそれゆえ，順次に生じる多くの分別の刹那も，付託するものではない．このように付託はありえないので，分別［による付託という説］は消え去った．また，把握者の自己を把握される対象とすることもできない．それによって，自己自身に付託することで持続性が付託された，と言われるような［ことはできない］．分別は自己自身については無分別だからである．まさにそれゆえ，これ（把握者）は「私」という認識の対象であることもありえず，むしろ「私」という認識の照明の姿そのものである．そのときにもその姿で持続するものとして現れるからである．なぜなら，三時においても把握者の自己の消滅は認識されない，と述べたからである．</p></div>
+</div>
+<div class="mula" id="b56">
+  <span class="ref">Prakāśa ad 1.5</span>
+  <div class="src deva" lang="sa">यस्य हि प्रागभावः स उत्पन्न उच्यते, अस्य तु प्रध्वंसः स नष्टः, यस्य पुनः पूर्वोत्तरयोः कोट्योर्नास्ति अभावसंवित् स प्रतिक्षणमुत्पन्नो निरुद्धो वा — इति न शक्यते वक्तुम् । न चास्वसंवेद्यः संविद्धर्मो भवति-इति वक्ष्यामः तत् स्थूलसूक्ष्मयोरिव स्थिरक्षणिकयोः परस्परविरुद्धरूपत्वात् यथा विद्युदादौ क्षणिकत्वं प्रमाणसिद्धं सदक्षणिकत्वं व्यावर्तयति एवं ग्राहकात्मन्यपि आरोपासम्भवात् स्थैर्यमवभासमानमसंशयं क्षणिकत्वं व्यावर्तयति-इति युक्तम् ।</div>
+  <div class="tr"><p>というのも，事前の非存在をもつものが生じたものと言われ，消滅をもつものが滅したものと［言われる］．しかし，前後の両端において非存在の認識がないものは，刹那ごとに生じたとも滅したとも言うことはできない．また，認識の属性が自己認識されないということはない，と［後に］述べるであろう．それゆえ，粗大と微細のように，持続するものと刹那的なものとは互いに矛盾する姿をもつので，稲妻などにおいて認識手段によって確立している刹那性が非刹那性を排除するように，同様に把握者の自己においても，付託がありえないので，現れている持続性が疑いなく刹那性を排除する，というのが正しい．</p></div>
+</div>
+<div class="mula" id="b57">
+  <span class="ref">Prakāśa ad 1.5</span>
+  <div class="src deva" lang="sa">न च स्वसंवेदनस्य तथात्वे बाधः सम्भवति, बाधकाभिमतस्यापि तेनैव स्थिरात्मना स्वसंवेदनात्, अन्यथा बाधकत्वायोगाद् भ्रान्त्यभावाच्च, भ्रान्तमपि हि विज्ञानं सर्वमालम्बने भ्रान्तं न स्वात्मनि, इति दर्शयिष्यामः । न च प्रमाणसिद्धस्य बाधकमन्तरेण अन्यथाभ्युपगमो मतिमावर्जयति विपश्चिताम् । स्थिरस्यार्थक्रियानुत्पत्तिरेव बाधकमिति चेत्, न, तत्रैव तस्या समुत्पत्तेः-इति वक्ष्यामः । तदेवं सर्वदैकरूपस्थिरग्राहकप्रकाशात्मा नारोपित एव सर्वार्थसाक्षितया येन प्रतिपुरुषं स्वसंवेदन सिद्धः, तेन कारणेनात्मशून्याः स्कन्धाः-इति पक्षः प्रत्यक्षनिराकृत एव । तदियता प्रतिज्ञासूत्रात् ज्ञाता इति पदं व्याख्यातम् ॥ ५ ॥</div>
+  <div class="tr"><p>また，自己認識がそのようであることに否定はありえない．否定するとされるもの自体もまた，まさにその持続する自己によって自己認識されるからであり，さもなければ否定するものであることも成り立たず，迷妄も無いことになるからである．なぜなら，迷妄の識でさえ，すべて所縁（対象）については迷妄であっても，自らについては［迷妄では］ない，と示すであろう．また，認識手段によって確立したものについて，否定するものなしに別様に認めることは，賢者たちの心をとらえない．【仏教徒】持続するものには効果的作用（arthakriyā）が生じないことこそが否定するものである．【答】否．まさにそこにおいてこそそれは生じる，と述べるであろう．このように，常に同一の姿をした持続する把握者の照明を本質とするもの（自己）は，決して付託されたものではなく，あらゆる対象の証人として各人において自己認識によって確立しているのだから，それゆえ「諸蘊は自己を欠いている」という主張は知覚によって退けられている．以上によって，主張のスートラ（第2偈）から「知る者」という語が解説された．</p></div>
+</div>
+<h3 class="sub-h" id="h1-5-1"><span class="snum">1.5.1</span>一つの自己がどうして対象ごとに異なる認識をもつのか——諸派の説 <span class="sk"><i>pratyarthaṃ saṃvidbhedaḥ</i></span></h3>
+<div class="mula" id="b58">
+  <span class="ref">Prakāśa ad 1.5</span>
+  <div class="src deva" lang="sa">यद्येवं ग्राहकात्मनः सर्वार्थान् प्रत्यविशेषात् नीलस्येयं संवित् न पीतस्य इति प्रत्यर्थं संविद्भेदासिद्धिः । नहि द्वावुपलम्भौ स्त एकोऽर्थस्यापरश्चात्मनः, आत्मोपलम्भात्मके च विषयोपलम्भे सति आत्मनोऽविशेषात् तस्यापि अविशेषः, ततश्चार्थविशेषस्यापि असिद्धेरनुभवविरोधः, नन्वर्थवत्तत्प्रकाशिकाभिन्नैव संवित् संवेद्यते यद्येवमात्मान्तरासंवेदनान्नैरात्म्यमेव यदुक्तम् —</div>
+  <div class="tr"><p>【仏教徒】もしそうであるなら，把握者の自己はすべての対象に対して区別がないので，「これは青の認識であって黄の認識ではない」というような，対象ごとの認識の区別が成り立たない．というのも，二つの知覚，すなわち一つは対象の，もう一つは自己の知覚があるのではない．そして対象の知覚が自己の知覚を本質とするなら，自己には区別がないので，それ（対象の知覚）にも区別がない．それゆえ対象の区別も成り立たないので，経験と矛盾する．【自己論者】対象と同様に，それを照らすものとして区別された認識が認識されるのではないか．【仏教徒】もしそうなら，［それとは］別の自己は認識されないので，無我にほかならない．次のように言われている——</p></div><div class="exp"><span class="lbl">解説</span><p>ここからは，自己を認める諸派（プラバーカラ派・ニヤーヤ派・クマーリラ派・サーンキヤ派）が，「一つの自己」と「対象ごとに異なる認識」とをどう両立させるかを，仏教徒が順に批判する形で進む。最終的に仏教徒は，対象もまた存在しないという唯識の立場に至る（1-0068）。</p></div>
+</div>
+<div class="mula" id="b59">
+  <span class="ref">Prakāśa ad 1.5</span>
+  <div class="src deva" lang="sa">नित्यं प्रमाणं नैवास्ति वस्तुभेदव्यवस्थितेः । इति । नन्वात्मापि संवेद्यत एव, तदयुक्तम्, एकमेवेदं संविद्रूपं हर्षविषादाद्यनेकाकारविवर्तं पश्यामः, यतः तत् चेत् संवित् कोऽन्य आत्मा, अथ आत्मैवासौ कान्या संवित्तिः नहि प्रतिदर्शनं संविद्रूपमन्यथा-इति युज्यते वक्तुं येन जैमिनीयानामेतदुभयरूपमित्युच्येत, तस्य नीलपीतादिवद्वस्तुशक्त्यैव सिद्धिः प्रतिपुरुषमन्यथात्वायोगात् । सत्यम्, एकमेवेदं संविद्रूपं अस्य तु नीलमहं वेद्मि इति परामर्शबलाद् अर्थवदात्मापि संवेद्यः-इति ब्रूमः ।</div>
+  <div class="tr"><p>「常住の認識手段はまったく存在しない．事物の区別が確定しているのだから．」【プラバーカラ派】自己もまた認識されるのではないか．【仏教徒】それは正しくない．われわれは，喜びや悲しみなどの多くの形に転じる，認識を姿とするただ一つのものを見ている．なぜなら，それが認識であるなら，別の自己とは何か．あるいはそれが自己であるなら，別の認識とは何か．また，学説ごとに認識の姿が異なる，と言うことは正しくない．それによってジャイミニの徒にとってはこれが両方の姿をもつ，と言われるような．それは青や黄などのように事物の力によってこそ成立するのであって，人ごとに異なることはありえないからである．【プラバーカラ派】その通り，認識の姿はただ一つである．しかし，「私は青を知る」という反省的判断（parāmarśa）の力によって，対象と同様に自己もまた認識される，とわれわれは言うのである．</p></div>
+</div>
+<div class="mula" id="b60">
+  <span class="ref">Prakāśa ad 1.5</span>
+  <div class="src deva" lang="sa">अत एव प्रत्ययान्तर्गतत्वेनाहमंशपरामर्शात् सप्रत्यभिज्ञं प्रत्यक्षमेवात्मसिद्धौ प्रमाणमिति प्राभाकराः । यद्येवम्, पलाशानां वनं माषाणां राशिः इत्यादिप्रत्ययबलात् पलाशमाषादिव्यतिरिक्तस्यापि वनराश्यादेरर्थान्तरस्याध्यक्षसंवेद्यत्वतः सत्त्वप्रसङ्गः । न, तद्व्यतिरिक्तस्यान्यस्य तेनासंवेदनात् मिथ्यैष परामर्शः-इति चेत्, तर्हि अत्रानैकान्तिकत्वात् कृतं परामर्शनेन । संवेद्यतैव निरूप्यताम्, किमर्थवदात्मनोऽसौ, अथ वनादिवत् कल्पितैवेति ।</div>
+  <div class="tr"><p>まさにそれゆえ，「私」の部分が認識の内に含まれるものとして反省されるので，再認識をともなう知覚こそが自己の成立における認識手段である——とプラバーカラ派は［言う］．【仏教徒】もしそうなら，「パラーシャ樹の森」「豆の山」などの認識の力によって，パラーシャ樹や豆などとは別の，森や山などの別のものも，直接に認識されるので存在することになってしまう．【プラバーカラ派】否．それらとは別の他のものはそれ（認識）によって認識されないので，この反省的判断は誤りである．【仏教徒】それなら，ここ（自己の場合）にも不確定であるから，反省的判断は無用である．認識されることそのものが検討されるべきである．それは対象と同様に自己にあるのか，それとも森などのように想定されたものにすぎないのか．</p></div><div class="exp"><span class="lbl">解説</span><p>プラバーカラ派は，あらゆる認識が「知る者（私）・知られるもの・知」の三つを同時に照らす（三つの顕現，tripuṭīpratyakṣa）とし，「私は青を知る」という判断に自己の直接知覚を見る。</p></div>
+</div>
+<div class="mula" id="b61">
+  <span class="ref">Prakāśa ad 1.5</span>
+  <div class="src deva" lang="sa">न चार्थतद्ग्राहकसंविद्विशेषव्यतिरेकेणान्यः कश्चिदात्माभिधानः संवेद्यते-इति कल्पितैव सा, संवेद्यत्वं च नात्मा संविद्विषयत्वाद्धटादिवत्, प्रमातृतयैव संवेदनाददोषः, इति चेत्, न इतरेतरविरोधात्, प्रकाशकत्वं हि प्रमातृत्वं न प्रकाश्यता, प्रकाश्यत्वे च प्रकाशकतानुपपत्तिः तत्प्रकाशकस्यैवात्मत्वादस्तु परमार्थतस्तस्य संविल्लक्षणात् फलादरूपान्तरत्वम् इति चेत्, तर्हि प्रतिकर्म तस्य भेदान्नैरात्म्यमभेदे चार्थभेदासिद्धिरित्युक्तम् ।</div>
+  <div class="tr"><p>そして，対象とそれを把握する特定の認識とを除いて，自己と呼ばれる何か別のものが認識されることはない．それゆえ，それ（認識されること）は想定されたものにほかならない．また，認識されるものは自己ではない．壺などのように認識の対象だからである．【プラバーカラ派】認識者としてこそ認識されるので，過失はない．【仏教徒】否．相互に矛盾するからである．なぜなら，認識者であることは照らすものであることであって，照らされるものであることではない．照らされるものであるなら照らすものであることは成り立たない．それを照らすものこそが自己であることになるからである．【プラバーカラ派】究極的には，それ（自己）は認識を特質とする結果と別の姿ではない，としておこう．【仏教徒】それなら，それ（認識）は行為ごとに異なるので無我となり，異ならないなら対象の区別は成り立たない，と述べた．</p></div>
+</div>
+<div class="mula" id="b62">
+  <span class="ref">Prakāśa ad 1.5</span>
+  <div class="src deva" lang="sa">एतेन प्रत्यर्थमात्मनो विशेषाभावेऽपि तत्समवेतं ज्ञानं भिन्नमेव प्रकाशकमुतपद्यते ततो न विरोधः-इति नैयायिकवैशेषिकपक्षः प्रतिक्षिप्तः ॥</div>
+  <div class="tr"><p>これによって，対象ごとに自己に区別がなくても，それに内属する知は異なるものとして照らすものとして生じるので矛盾はない，というニヤーヤ・ヴァイシェーシカ派の立場も退けられた．</p></div>
+</div>
+<div class="mula" id="b63">
+  <span class="ref">Prakāśa ad 1.5</span>
+  <div class="src deva" lang="sa">ज्ञानस्य तस्मादभेदे प्रत्यर्थभेदान्नैरात्म्यमेव, भेदे तु प्रकाश्यप्रकाशकत्वात् ज्ञानमेवास्तु किमन्तर्गडुनान्येन, किं कुर्मः तथापि अनुमानात् सुध्यत्येव, न उक्तत्वात् । नन्वात्मा स्वयमपरोक्षतया ग्रहीतृत्वेनायं प्रत्यर्थमलब्धभेदः प्रस्फुरत्येव, तद्बलात्तु अर्थप्रकटताख्यो धर्मः प्रत्यर्थं भिन्न एवोत्पद्यते, ततोऽर्थभेदसिद्धेरदोषः-इति कौमारिलाः । तदपि अयुक्तम्, अर्थस्य सर्वान् प्रत्यविशेषात् सर्वात्मप्रकटता स्यात्-इति सर्वस्य सर्वज्ञताप्रसङ्गः ।</div>
+  <div class="tr"><p>それゆえ，知が［自己と］区別されないなら，対象ごとに区別されるので無我にほかならず，区別されるなら，照らされるものと照らすものであるので，知だけでよい．喉のこぶのような別のものに何の用があろうか．【ニヤーヤ派】何としよう，それでも推論によって成立するのだ．【仏教徒】否．［それは］すでに述べたからである．【クマーリラ派】自己は自ら直接的なものとして把握者として，対象ごとに区別を得ることなく輝いている．しかしその力によって，「対象の顕現性」（prakaṭatā）と呼ばれる属性が対象ごとに異なるものとして生じる．それゆえ対象の区別が成立するので過失はない——とクマーリラ派は［言う］．【仏教徒】それも正しくない．対象はすべての人に対して区別がないので，すべての自己に顕現していることになり，すべての人が全知者であることになってしまう．</p></div><div class="exp"><span class="lbl">解説</span><p>クマーリラ派は，知そのものは知覚されないが，対象に生じる「顕現性」（prakaṭatā，または jñātatā）から知が推論される，とする（1-0011の解説参照）。</p></div>
+</div>
+<div class="mula" id="b64">
+  <span class="ref">Prakāśa ad 1.5</span>
+  <div class="src deva" lang="sa">न, विशिष्टात्मजन्यत्वात् प्राप्यकर्मवदस्य इति चेत् तदयुक्तम्, तदप्रकाशे तस्याप्यसिद्धेः, प्रकाशे तु ग्रामप्राप्तिवदुभयनिष्ठता-इति संवित्पक्ष एव, स च निराकृतः, न अर्थधर्मत्वेऽपि स्वत्वसुतत्वादिवद् उलूकादिपरिहारेण आलोकजनितार्थप्रकटादिवद्वा विशिष्टात्मसम्बन्धी असौ धर्मस्तत्र भविष्यति ततो नातिप्रसङ्गः-इत्युक्तम् । अपि चासावर्थस्य प्रकाशात्मको वा स्यात् प्रकाशविषयरूपो वा, पूर्वस्मिन् कल्पेऽर्थः स्वत एव तदा प्रकाशेत्-इति आत्मनः प्राग्वदप्रकाशनादसिद्ध एव स्यात् । नन्वधुना प्रकाशमानोऽर्थः कथमसिद्धः । सत्यम्, आत्मान्तरवत् स्वत इति आत्मान्तरस्यासिद्ध एव ।</div>
+  <div class="tr"><p>【クマーリラ派】否．これ（顕現性）は，到達される対象の場合のように，特定の自己から生じるからである．【仏教徒】それは正しくない．それ（自己）が照らされないなら，それ（顕現性）もまた成立しないし，照らされるなら，村への到達のように両者にあるものとなるので，認識説にほかならない．そしてそれは退けられた．【クマーリラ派】否．［それが］対象の属性であるとしても，所有物であることや息子であることなどのように，あるいはフクロウなどを除いて［見る者に］光によって生じる対象の顕現などのように，その属性は特定の自己と結びついたものとしてそこにあるであろう．それゆえ過大適用はない，と述べた．【仏教徒】さらに，それ（顕現性）は対象の照明を本質とするものであろうか，それとも照明の対象という姿のものであろうか．前者の場合，対象はそのとき自ら照らすことになるので，自己は前と同様に照らされないから，成立しないことになろう．【クマーリラ派】いま照らされている対象がどうして成立しないのか．【仏教徒】その通り．［対象は］別の自己と同様に自ら［照らす］のであり，それゆえ別の自己と同様に［この自己にとっては］成立しないのである．</p></div>
+</div>
+<div class="mula" id="b65">
+  <span class="ref">Prakāśa ad 1.5</span>
+  <div class="src deva" lang="sa">ननु तद्बलात् प्रकाशत इति । किमतः, तस्य तु न प्रकाशते-इति सर्वदा परोक्ष एव । अथ द्वितीयः पक्षः तत्र तु अर्थस्य कः प्रकाशः-इति वाच्यम् । नन्वात्मप्रकाश एव, सत्यम्, तस्य त्वविशेषात् अर्थविशेषव्यवस्था नोपपद्यते-इत्यत्रैष दोषः स्थित एव । नन्वर्थाहिताकारविशेषसंवेदनादात्मनोऽर्थविशेषव्यवस्थापकत्वम्, अतो नैष दोषः, इति पञ्चाङ्गाधिकरणाः । यदाहुः —</div>
+  <div class="tr"><p>【クマーリラ派】それ（自己）の力によって［対象が］照らされるのである．【仏教徒】それで何になるのか．それ（自己）にとって［自己そのものは］照らされないのだから，常に間接的なものにすぎない．では後者の立場はどうか．その場合，対象の照明とは何か，が述べられねばならない．【クマーリラ派】自己の照明にほかならない．【仏教徒】その通り．しかしそれは区別がないので，特定の対象の確定は成り立たない．それゆえ，ここにこの過失はそのまま残る．【サーンキヤ派】対象によって置かれた特定の形を自己が認識するので，自己は特定の対象を確定するものである．それゆえこの過失はない——とパンチャーディカラナの徒たちは［言う］．次のように言われている——</p></div><div class="exp"><span class="lbl">解説</span><p>原文の pañcāṅgādhikaraṇāḥ は，サーンキヤの古い学匠パンチャーディカラナ（Pañcādhikaraṇa）の徒を指すと考えられる。次に引かれる「享受対象の映像の把握」は，対象が知性（buddhi）に映り，それがさらに自己に映るというサーンキヤの映像説（pratibimba）である。</p></div>
+</div>
+<div class="mula" id="b66">
+  <span class="ref">Prakāśa ad 1.5</span>
+  <div class="src deva" lang="sa">तद्भोग्यप्रतिबिम्बस्य ग्रहणं भोग आत्मनि । इति । प्रोक्तं च सौत्रान्तिकैरपि —</div>
+  <div class="tr"><p>「享受対象の映像を自己において把握することが享受である」と．また経量部の人々によっても言われている——</p></div>
+</div>
+<div class="mula quote" id="b67">
+  <span class="ref">引用</span>
+  <div class="src deva" lang="sa">अर्थेन घटयत्येनां नहि मुक्त्वार्थरूपताम् ।<br>तस्मात्प्रमेयाधिगतेः साधनं मेयरूपता ॥ इति ।</div>
+  <div class="tr"><p>対象の形をとること以外には，これ（認識）を対象と結びつけるものはない．それゆえ，認識対象の理解の手段は，認識対象の形をとることである．</p></div><div class="exp"><span class="lbl">解説</span><p>ダルマキールティ『プラマーナ・ヴァールッティカ』知覚章（3.305）。認識が対象の形（ākāra）をとることを認識手段とする経量部の有形象知識論。</p></div>
+</div>
+<div class="mula" id="b68">
+  <span class="ref">Prakāśa ad 1.5</span>
+  <div class="src deva" lang="sa">अत्रापि किमात्मप्रकाशाद् अर्थप्रतिबिम्बप्रकाशोऽन्यस्तदात्मक एव वा, अन्यत्वेऽर्थवत् प्रोक्त एव दोषोऽनन्यत्वे तु ग्राह्यग्राहकवदस्य परमार्थतोऽसम्भवेन स्वप्नादिप्रत्ययवत् कल्पितत्वात् ततोऽर्थस्याव्यवस्थितेः कादाचित्कप्रत्ययानुपपत्तेः स्वप्नादाविव वासनाद्युपपत्तेरर्थानुमितौ व्यभिचारात्, अर्थशून्यत्वेनापि क्रमेणानेकाकारप्रकाशान्यथानुपपत्त्या नैरात्म्यमेव यदुक्तम् —</div>
+  <div class="tr"><p>【仏教徒】ここでもまた，対象の映像の照明は自己の照明とは別のものか，それともそれを本質とするものにほかならないのか．別のものであるなら，対象と同様に，先に述べた過失がある．別のものでないなら，把握されるもの・把握するものと同様にこれは究極的にはありえないので，夢などの認識のように想定されたものであるから，それによって対象は確定しない．ときどき生じる認識が［対象なしには］成り立たないということから対象を推論することは，夢などの場合のように潜在印象などによって説明がつくので，不確定である．また対象がなくても，順次に多くの形が照らされることは［それなしには］成り立たないので，無我にほかならない．次のように言われている——</p></div>
+</div>
+<div class="mula quote" id="b69">
+  <span class="ref">引用</span>
+  <div class="src deva" lang="sa">अविभागोऽपि बुद्ध्यात्मा विपर्यासितदर्शनैः ।<br>ग्राह्यग्राहकसंवित्तिर्भेदवानिव लक्ष्यते ॥ इति ।</div>
+  <div class="tr"><p>知の本質は区別のないものであっても，転倒した見解をもつ者たちによって，把握されるもの・把握するもの・認識という区別をもつかのように見られる．</p></div><div class="exp"><span class="lbl">解説</span><p>ダルマキールティ『プラマーナ・ヴァールッティカ』知覚章（3.354）。唯識派の立場で，知は本来区別のない一つのもので，主観・客観の区別は迷妄だ，とする。ここで仏教徒の前主張は「自己の空」から「対象の空」にまで進んだ。</p></div>
+</div>
+</section>
+<section id="s1-6" class="wrap">
+  <div class="sec-head"><span class="sec-no">1.6</span><h2>唯識説（対象の空）の論駁</h2><span class="sub"><span class="ia" lang="sa-Latn">arthaśūnyatānirāsaḥ</span> <span class="pg">kk.6–14</span></span></div>
+<div class="mula" id="b70">
+  <span class="ref">Prakāśa ad 1.5</span>
+  <div class="src deva" lang="sa">अत्राप्याचार्य आह —</div>
+  <div class="tr"><p>これに対しても師は言う——</p></div>
+</div>
+<div class="mula sutra" id="b71">
+  <span class="ref">NP 1.6ab</span>
+  <div class="src deva" lang="sa">अर्थस्यापि न चाभावो यतोऽयमनुभूयते ।</div><div class="src ia vi" lang="sa-Latn">arthasyāpi na cābhāvo yato&#x27;yamanubhūyate |</div>
+  <div class="tr"><p>また，対象の非存在もない．これ（対象）は経験されるのだから．</p></div>
+</div>
+<div class="mula" id="b72">
+  <span class="ref">Prakāśa ad 1.6</span>
+  <div class="src deva" lang="sa">न केवलमात्मशून्यतापक्ष प्रत्यक्षनिराकृतो यावदर्थशून्यतापक्षोऽपि, इत्यपिशब्दार्थः । तदाह यतोऽयमर्थोऽनुभूयते अनुभवेन बहिर्देशसम्बन्धितया प्रकाश्यतेइति ग्राह्यग्राहकद्वयप्रकाशोऽनुभवसिद्ध इत्यर्थः । नहि प्रकाश्य एव प्रकाशकात्मा तस्य तत्प्रकाशकत्वेन प्रत्यग्रूपतया ततो भेदेनावभासनात्-इत्युक्तम्, आत्मपरभावानुपपत्तेः सर्वव्यवहाराभावाच्च ।</div>
+  <div class="tr"><p>自己の空性の立場が知覚によって退けられるだけでなく，対象の空性の立場もまた［退けられる］，というのが「もまた」（api）という語の意味である．それを「これ（対象）は経験されるのだから」と言う．経験によって外的な場所と結びついたものとして照らされる，ということである．すなわち，把握されるものと把握するものという二つの照明は経験によって確立している，という意味である．なぜなら，照らすものの本質が照らされるものそのものであることはない．それはそれを照らすものとして，内なるもの（pratyak）の姿として，それとは別に現れるからである，と述べた．［そうでなければ］自他の関係が成り立たず，あらゆる営みが無くなるからである．</p></div>
+</div>
+<div class="mula" id="b73">
+  <span class="ref">Prakāśa ad 1.6</span>
+  <div class="src deva" lang="sa">सत्यम्, परमार्थतोऽसत्य एवायं ग्राह्यग्राहकव्यवहारो वैकल्पिकः-इति चेत्, कुत एतत्, पूर्वोक्तात् बाधकात् प्रमाणात्-इति चेत् न, तस्याप्येवमसिद्धेर्द्वैतनिबन्धनत्वाद्बाध्यबाधकभावस्य, तदपि परमार्थतः स्वात्मविषयमेव, ततोऽर्थाद्भेदव्यवच्छेदकमिति चेत्, सत्यं यदि तथानुभूयेत, भिन्नविषयमेव त्वनुभूयते, अभेदे वा प्रामाण्याभावो विकल्पादिज्ञानानामपि बाह्यासम्भवेन स्वात्मविषयत्वात् ।</div>
+  <div class="tr"><p>【唯識派】その通り．しかし究極的には，把握されるもの・把握するものというこの営みは，分別によるものであって虚偽にほかならない．【答】それはどこからわかるのか．【唯識派】先に述べた，否定する認識手段から．【答】否．それもまた同様に成り立たないからである．否定されるものと否定するものの関係は二元にもとづくからである．【唯識派】それもまた究極的には自らだけを対象とするので，それによって対象との区別を排除するものである．【答】その通り，もしそのように経験されるならば．しかし［実際には］異なる対象をもつものとしてこそ経験される．あるいは区別がないなら，分別などの知もまた，外界がありえないので自らを対象とするから，権威がないことになろう．</p></div>
+</div>
+<div class="mula" id="b74">
+  <span class="ref">Prakāśa ad 1.6</span>
+  <div class="src deva" lang="sa">सत्यम्, नीलमहं वेद्मि इति द्वयप्रतिभासात्तु तेषामप्रमाणता, तर्हि प्रतिभासमानत्वाद्द्वयमद्वयवत् सत्यमेव, असत्यत्वे हि प्रतिभासानुपपत्तिः, असतो भासनायोगान्नाज्ञानात्मनोऽवभासनमुपपद्यते — इति हि भवतां कृतान्तः । सत्यम्, स्वप्रतिभासेनार्थोऽर्थाध्यवसायेन प्रवृत्तेस्तस्याप्रामाण्यमिति चे, अस्तु अर्थ एवैतत्, स्वप्रतिभासे तु अस्य ग्राह्यात्मनि ग्राहकात्मवत् प्रकाशरूपतया प्रमाणरूपतैवेत्यद्वैतानुपपत्तिः । न, तस्याप्यद्वयविषयत्वात् परमार्थत इति चेत्, तर्हि निर्विकल्पादविशेषः — इति विकल्पाभावात् संसाराभावः सर्वो विकल्पः संसारः इत्यभ्युपगमात् ।</div>
+  <div class="tr"><p>【唯識派】その通り．しかし「私は青を知る」という二元の現れによって，それらは権威をもたない．【答】それなら，現れているので，二元も不二と同様に真実である．なぜなら，非真実なら現れは成り立たないからである．「非存在のものは輝くことがありえないので，知を本質としないものが現れることは成り立たない」というのがあなた方の定説だからである．【唯識派】その通り．しかし，自らの現れによって対象を対象として確定して活動するので，それは権威をもたない．【答】それは対象についてはそうであってよい．しかし自らの現れについては，これ（知）は，把握する部分と同様に把握される部分においても照明の姿であるので，認識手段の姿にほかならない．それゆえ不二は成り立たない．【唯識派】否．それ（知）も究極的には不二を対象とするからである．【答】それなら無分別［知］と違いがない．それゆえ分別がないことになって，輪廻も無いことになる．「あらゆる分別が輪廻である」とあなた方は認めているからである．</p></div>
+</div>
+<div class="mula" id="b75">
+  <span class="ref">Prakāśa ad 1.6</span>
+  <div class="src deva" lang="sa">न स्वात्मन्यप्यद्वये द्वयाध्यवसायेन प्रवृत्तेर्विकल्पता — इति चेत्, न स्वात्मन्यस्या विकल्पत्वात् विकल्पत्वेऽपि द्वयस्याध्यवसेयत्वाज्ज्ञानरूपतैव, इति कथमसत्यता । ततोऽर्थक्रियानवाप्तेः —इति चेत्, दुःशिक्षितमेतद्बाह्यार्थवादिभ्यः । विज्ञप्तिमात्रसत्यत्वे त्ववबोधव्यतिरेकेण कान्यार्थक्रिया — इति स्वप्नद्विचन्द्रादीनामपि नासत्यता नहि प्रतिभातमप्रतिभातं भवति, इति न्यायात् । अवबोधान्तरजननमिति चेत्, तदपि तेषामस्ति इति नासत्यता ।</div>
+  <div class="tr"><p>【唯識派】否．自ら不二であるものについても，二元を確定して活動するので分別なのである．【答】否．自らについては分別ではないからであり，また分別であるとしても，二元は確定されるものであるから，知の姿にほかならない．どうして非真実であろうか．【唯識派】それによって効果的作用（arthakriyā）が得られないから．【答】これは外界実在論者から誤って学んだものである．識だけが真実であるなら，覚知のほかにどんな効果的作用があろうか．したがって，夢や二つの月なども非真実ではないことになる．「現れたものが現れなかったものになることはない」という道理によって．【唯識派】［効果的作用とは］別の覚知を生じることである．【答】それも，それら（夢など）にはあるので，非真実ではない．</p></div>
+</div>
+<div class="mula" id="b76">
+  <span class="ref">Prakāśa ad 1.6</span>
+  <div class="src deva" lang="sa">वासनास्थैर्यानुबन्धेन प्राबन्धिकी स्थितिः, इति चेत्, तर्हि अनादिवासनानुबन्धित्वाद्विकल्पज्ञानप्रतिभासात्मनः प्रबन्धप्रवृत्तस्य द्वयस्यैव सत्यता न युष्मत्परिकल्पिताद्वयस्येति न विरुद्धत्वम् । ननु पूर्वापरपरामर्शात्मकत्वेनासन्निहितार्थभेदावभासाद्विकल्पानामसत्यार्थता, इति चेत्, यदि असन्निहितोऽसत्यत्वात् कथं भासेत, भासते चेदद्वयवत् सत्य एव । बोधात्मकत्वमेव भवतां सत्वम्, यतो न बाह्यार्थवादिनामिव ततोऽन्यदर्थक्रियाक्षमत्वमित्येवंप्रकारमत्रोच्यमानमसाधनं बाह्यार्थवादिनामेवास्य साधनत्वात् ।</div>
+  <div class="tr"><p>【唯識派】潜在印象の持続との結びつきによって，相続として存続することが［真実の基準である］．【答】それなら，無始の潜在印象と結びついているので，分別知の現れを本質とし，相続として生じている二元こそが真実であって，あなた方の想定する不二が［真実なの］ではないから，矛盾はない．【唯識派】分別は前後を関係づけることを本質とするので，眼前にない対象の区別を現し出すから，非真実の対象をもつ．【答】もし眼前にないものが非真実なら，どうして現れようか．現れるなら，不二と同様に真実にほかならない．あなた方にとっては，覚知を本質とすることだけが存在性である．外界実在論者たちのように，それとは別に効果的作用の能力を［基準とする］わけではないのだから．したがって，ここで語られるこの種のことは［あなた方にとっての］論証ではない．これは外界実在論者にとってだけの論証だからである．</p></div>
+</div>
+<div class="mula" id="b77">
+  <span class="ref">Prakāśa ad 1.6</span>
+  <div class="src deva" lang="sa">ग्राह्यगाहकयोः परनिष्ठत्वात् स्वरूपानवस्थितेरसत्यत्वमिति चेत्, कार्यकारणयोर्वा कथं सत्यत्वम्, तयोरपि नेति चेत्, तर्हि भावनाभ्यासादिहेत्वभावादद्वयविज्ञप्तिसन्ततेरपि देशकालप्रकृतिनियमायोगः इति सर्वमसमञ्जसम् । अथ परापेक्षा व्यवहार्यस्य विशिष्टस्यैव रूपस्य तयोरवस्थानाददोषः-इति, तदितरत्रापि समानमिति नासत्यता, बाह्यार्थवादिभिरसत्यार्थत्वेन विकल्पस्याभ्युपगमादिति चेत्, अव्यभिचारी हेतुस्तदभ्युपगमस्य भवद्भिर्बाधितत्वात् ।</div>
+  <div class="tr"><p>【唯識派】把握されるものと把握するものとは他に依存するので，自らの姿が確定しないから，非真実である．【答】では，結果と原因とはどうして真実なのか．【唯識派】それらもまた［真実では］ない．【答】それなら，修習の反復などの原因がないことになるので，不二の識の相続にも，場所・時・本性の限定が成り立たない．したがって，すべてが支離滅裂になる．【唯識派】他に依存しても，営みの対象となる特定の姿でこそそれらは確定しているので，過失はない．【答】それは他方（把握されるもの・把握するもの）においても同じであるから，非真実ではない．【唯識派】外界実在論者たちによっても，分別は非真実の対象をもつと認められているから．【答】その論拠は確実ではありえない．その承認はあなた方によって否定されているからである．</p></div><div class="exp"><span class="lbl">解説</span><p>最後の文の原文 avyabhicārī hetuḥ（確実な論拠）は文脈上 vyabhicārī（不確定な論拠）の誤りかと思われる。訳は趣意による。</p></div>
+</div>
+<div class="mula" id="b78">
+  <span class="ref">Prakāśa ad 1.6</span>
+  <div class="src deva" lang="sa">अत्राबाधनेऽपि तत एवाद्वैतासिद्धिर्द्वयस्यैव तत्र प्रतिभासनाद्वयस्याभिधानमात्रमेवंरूपत्वाद्विकल्पस्य न तु प्रतिभासो येन सत्यताप्रसङ्गः — इत्यभिनवशाक्याः । तदयुक्तम्, मनोराज्याद्यवस्थासु ज्वलद्भासुरादेर्विक्ल्प्याकारस्याग्न्यादिविकल्पेष्वनुभवात्, न चानुभवमपह्नुत्यव्यवस्था व्यवस्थात्वमासादयति — इत्युक्तम् । ग्राह्याकारावभासोऽसौ — इति चेत्, न, तस्य विकल्प्याकाराभेदात् भेदे वागच्छतस्तृणादिज्ञानाकाराणामिव व्ज्ञानाव्यतिरेकेण स्वसंवेद्यतया व्यवसायविषयत्वाभावात् । यदाहुः —</div>
+  <div class="tr"><p>また，ここで［二元が］否定されないとしても，まさにそれによって不二は成立しない．そこには二元だけが現れているからである．【新しい仏教徒】［分別には］二元の名称があるだけである．分別はそういう姿のものだからである．しかし現れがあるのではない．それによって真実であることになるような［現れは］——と新しい仏教徒たちは［言う］．【答】それは正しくない．空想などの状態において，火などの分別において，燃えて輝いているなどの分別された形が経験されるからである．そして，経験を否定して確定することは，確定であることを得ない，と述べた．【新しい仏教徒】それは把握されるものの形の現れである．【答】否．それは分別された形と区別されないからである．あるいは区別されるとしても，歩いている者にとっての草などの知の形と同様に，識と区別されないものとして自己認識されるだけなので，確定の対象ではないからである．次のように言われている——</p></div>
+</div>
+<div class="mula quote" id="b79">
+  <span class="ref">引用</span>
+  <div class="src deva" lang="sa">यैर्यन्निश्चीयते रूपं तत्तेषां विषयः कथम् । इति ।</div>
+  <div class="tr"><p>あるものによってある形が確定されるとき，それがどうしてそれらの対象であろうか．</p></div>
+</div>
+<div class="mula" id="b80">
+  <span class="ref">Prakāśa ad 1.6</span>
+  <div class="src deva" lang="sa">ननु विकल्प्याकारस्यात्मत्वेनासत्यतया बाह्यत्वेन च व्यवस्थानुपपत्तेरसम्भवः, इति चेत् यद्येवं व्यवस्थानुपपत्तिरेवास्तु नासम्भवोऽनुभूयमानत्वात्, भवेद् वा काचिद्व्यवस्था, इति तद्रूपतैव । यदुक्तं जरत्सौगतैः —</div>
+  <div class="tr"><p>【新しい仏教徒】分別された形は，自己としては非真実であるから，また外界のものとしても確定が成り立たないので，ありえないものである．【答】もしそうなら，確定が成り立たないだけであってよい．経験されているのだから，ありえないものではない．あるいは何らかの確定があるとすれば，それはその姿（知）であるということにほかならない．古い仏教徒たちが言ったとおりである——</p></div>
+</div>
+<div class="mula quote" id="b81">
+  <span class="ref">引用</span>
+  <div class="src deva" lang="sa">न विकल्पानुविद्धस्य स्पष्टार्थप्रतिभासिता । इति ।<br>विकल्पोऽवस्तुनिर्भासाद्विसंवादादुपप्लवः ।<br>प्रत्यक्षाभः … ॥ इति च ।</div>
+  <div class="tr"><p>分別と結びついたものには，対象が明瞭に現れることはない．</p><p>分別は，非実在を現し出すので，また欺くものであるので，惑乱であり，知覚に似たもの……</p></div><div class="exp"><span class="lbl">解説</span><p>いずれもダルマキールティの知覚論からの引用（第2の偈の後半は原文で省略されている）。古い仏教徒も分別に「現れ」があることは認めていた，という論拠として引かれる。</p></div>
+</div>
+<div class="mula" id="b82">
+  <span class="ref">Prakāśa ad 1.6</span>
+  <div class="src deva" lang="sa">ततो विकल्प्यस्यापि प्रतिभासनात् प्रतिभासमानतयैव सत्त्वाद्द्वयमेव सत्यमित्यद्वैतासिद्धिः । तर्हि निर्विकल्पे तत् सेत्स्यति, न तस्यपि तथैवोपलम्भात्, इत्युक्तम् । यदाहुः शब्दकणिकादौ विततमतयः</div>
+  <div class="tr"><p>それゆえ，分別されたものもまた現れるので，現れているということによって存在するから，二元こそが真実であり，不二は成立しない．【唯識派】それなら，それ（不二）は無分別［知］において成立するであろう．【答】否．それもまた同じように知覚されるからである，と述べた．『シャブダカニカー』などにおいて広い知性をもつ人々が次のように言うとおりである——</p></div>
+</div>
+<div class="mula quote" id="b83">
+  <span class="ref">引用</span>
+  <div class="src deva" lang="sa">अन्तस्तत्त्वबहिस्तत्त्वरूपं युगलकं तु तत् ।<br>प्रतिपत्ता भवेत्किञ्चित्किञ्चित्कश्चित्तु वस्तुतः ॥ इति ।</div>
+  <div class="tr"><p>しかしそれは，内なる実在と外なる実在とを姿とする一対である．ある［一方］は認識者であり，ある［他方］は実在としての［対象］である．</p></div>
+</div>
+<div class="mula" id="b84">
+  <span class="ref">Prakāśa ad 1.6</span>
+  <div class="src deva" lang="sa">ततश्च अविभागोऽपि बुद्ध्यात्मा । इत्येतदप्ययुक्तमेव । नन्वेवमपि ग्राह्यग्राहकात्मना द्वयरूपं विज्ञानमेव सिद्ध्यति न ग्राह्यस्यार्थता । यदाह —</div>
+  <div class="tr"><p>そしてそれゆえ，「知の本質は区別のないものであっても」というのも正しくない．【唯識派】そうであっても，把握されるもの・把握するものという二つの姿をとる識だけが成立するのであって，把握されるものが対象であることは［成立し］ない．次のように彼は言う——</p></div>
+</div>
+<div class="mula quote" id="b85">
+  <span class="ref">引用</span>
+  <div class="src deva" lang="sa">नान्योऽनुभाव्यो बुद्ध्यास्ति तस्याः नानुभवोऽपरः ।<br>ग्राह्यग्राहकवैधुर्यात्स्वयं सैव प्रकाशते ॥ इति ।</div>
+  <div class="tr"><p>知によって経験される別のものはなく，それ（知）にとって別の経験はない．把握されるもの・把握するものを欠くので，それ自身だけが輝く．</p></div><div class="exp"><span class="lbl">解説</span><p>ダルマキールティ『プラマーナ・ヴァールッティカ』知覚章（3.327）。</p></div>
+</div>
+<div class="mula" id="b86">
+  <span class="ref">Prakāśa ad 1.6</span>
+  <div class="src deva" lang="sa">न ज्ञानवैलक्षण्येनार्थतया विशिष्टार्थक्रियासाधनत्वेनार्थ्यमानतया च तस्य प्रतिभासनात्, तत्प्राप्तावेव चार्थक्रियासिद्धेस्तदप्राप्तौ त्वयथार्थत्वं शुक्तिकारजतादिज्ञानानामिति कथमस्य नार्थता, तदभ्युपगमे तु दानादेर्हिंसात्मनश्च धर्माधर्मात्मनः कर्मणोऽसिद्धेर्लोकायत एवोपास्यो भवताम् । ज्ञानाकारविषयत्वादेवमादेरदोषः, इति चेत्, तर्हि मनोराज्यादौ बहुतराण्यर्थाहरणदानादीनि शुभानि शत्रुवधादीनि च हिंसात्मकानि कर्माणि सिद्धानि स्युः-इति, को हि नाम बहुतरक्लेशसाध्येषु सेवाकृष्यादिषु गजतुरगशस्त्रादिषु साधनेषु प्रवर्तेत — इत्यनुभवविरोधः ।</div>
+  <div class="tr"><p>【答】否．それ（把握されるもの）は，知とは異なるものとして，対象として，特定の効果的作用の手段として，また求められるものとして現れるからである．そして，それに到達したときにだけ効果的作用が成就し，到達しないときには，真珠貝の銀などの知は対象どおりでないものとなる．どうしてこれが対象でないことがあろうか．それを認めないなら，布施などや殺生を本質とする，功徳・罪過を本質とする行為が成り立たなくなるので，あなた方はローカーヤタ（順世派）をこそ奉じるべきことになる．【唯識派】知の形を対象とするので，このようなものに過失はない．【答】それなら，空想などにおいて，財を運び与えるなどの多くの善い行為や，敵を殺すなどの殺生を本質とする行為が成就することになろう．そうであれば，いったい誰が，多くの苦労によって成し遂げられる奉公や農耕など，象・馬・武器などの手段に取り組むであろうか．したがって経験と矛盾する．</p></div>
+</div>
+<div class="mula" id="b87">
+  <span class="ref">Prakāśa ad 1.6</span>
+  <div class="src deva" lang="sa">तान्यपि विशिष्टज्ञानप्रतिभासात्मकान्येवेति चेत्, न, अर्थाभावे तद्वैशिष्ट्यासिद्धेः न किञ्चिदेतत्, इतः परस्परोपकारश्च धर्मो जिनस्याप्येवं न सम्भवति परासंवेदनात् । सर्वज्ञत्वादस्य नैष दोषः, इति चेत्, स्वप्नादाविवास्यापि स्वाकारमात्रसंवेदनात् किञ्चिज्ज्ञतैवास्मिन् पक्षे न सम्भवति कुतः सर्वज्ञता । न अधिगतिप्रत्ययत्वेन सर्वस्य वेदनात्-इति चेत्, कोऽयमधिगतिप्रत्ययो नाम सन्निहितमात्रतैव, सन्निहितोऽत्रार्थो न वा, इति जात्यन्धेनेव कथं तेन गम्यते । न चैतदस्याभिः शक्यमवस्थापयितुम् । यदाहुः शाक्यप्रवराः भगवतां तु सर्वार्थप्रतिपत्तिः अचिन्त्या इति ।</div>
+  <div class="tr"><p>【唯識派】それらもまた特定の知の現れを本質とするものにほかならない．【答】否．対象がなければその特定性は成り立たないので，これは取るに足らない．さらに，互いに助け合うという徳も，このようにして，ジナ（ブッダ）にさえありえない．他者を認識しないからである．【唯識派】彼（ブッダ）は全知者なので，この過失はない．【答】夢などと同様に，彼もまた自らの形だけを認識するので，この立場では少しばかり知ることさえありえないのに，どうして全知であろうか．【唯識派】否．［ブッダは］理解の認識（adhigatipratyaya）によって一切を知るからである．【答】この「理解の認識」とは何か．ただ眼前にあることにほかならない．ここで対象が眼前にあるのかないのかが，生まれつきの盲人によるかのように，どうしてそれによって知られようか．そしてこれをあなた方は確立することができない．すぐれた仏教徒たちが「しかし世尊たちのあらゆる対象の理解は不可思議である」と言うとおりである．</p></div>
+</div>
+<div class="mula" id="b88">
+  <span class="ref">Prakāśa ad 1.6</span>
+  <div class="src deva" lang="sa">अत्यल्पमिदमुच्यते सर्वमचिन्त्यं ह्यविदुषां विदुष एवात्राधिकारात् । आकारद्वारेण वेत्ति, इति चेत्, कोऽयं द्वारद्वारिभावस्तस्य स्वाकारमात्रवेदनतः स्वभावविप्रकृष्टेष्विवास्मदादीनामर्थेष्वनुत्पन्नप्रतिपत्तित्वात् । वस्तुतोऽर्थजन्यत्वात् तत्प्रतिभासस्य तस्य च यथार्थवेदनादस्ति द्वारद्वारिभावः — इति चेत्, तर्हि अस्त्यर्थानुभवो न साक्षाद् अपि तु एवमर्थानुमानेनेति चेत्, न तस्यापि ज्ञानत्वात् स्वाकारमात्रवेदनेन तद्विषयत्वानुपपत्तिः ।</div>
+  <div class="tr"><p>これはあまりにも言い足りない．無知な者たちにとってはすべてが不可思議なのであって，ここではまさに知る者だけに資格があるのだから．【唯識派】形を通じて知るのである．【答】この，門と門を通るものとの関係とは何か．それ（ブッダ）は自らの形だけを認識するので，本性上遠く隔たった対象についてのわれわれの場合のように，理解が生じないからである．【唯識派】実際には，その現れは対象から生じたものであり，それが対象どおりに認識されるので，門と門を通るものとの関係はある．【答】それなら対象の経験は直接ではなく，このようにして対象を推論することによってある，ということになろう．［しかし］否．それ（推論）もまた知であるので，自らの形だけを認識するから，それ（対象）を対象とすることは成り立たない．</p></div>
+</div>
+<div class="mula" id="b89">
+  <span class="ref">Prakāśa ad 1.6</span>
+  <div class="src deva" lang="sa">तर्हि निर्मलत्वात् स्वज्ञानशक्त्यैव सर्वं बाह्यं वस्त्वसौ जानातीति चेत् यद्येवमनिर्मलत्वादन्येषामसर्वार्थविषया तद्वदेव अनिराकारा सा भविष्यतीति नार्थाभावः । अस्तु वैभाषिकमतस्यैव मुख्यत्वात्, इति चेत्, ततश्च नान्योऽनुभाव्यो बुद्ध्यास्ति इत्येतदयुक्तमिति शून्यवादनिरासः । ननु भवतामपि अर्थवेदनस्यात्मवेदनादभेदात् यस्य च प्रत्यर्थं भेदाभावादर्थानुभवो नोपपद्यते, इति प्रोक्तनयेनैष प्रसङ्ग इत्युक्तं न सन्निहितार्थप्रकाशकत्वात् सन्निहितार्थप्रकाशकत्वं हि आत्मनः स्वभावः प्रदीपादेरिव तथानुभवात् सिद्धः ।</div>
+  <div class="tr"><p>【唯識派】それならば，［ブッダは］無垢なので，自らの知の力だけによってあらゆる外的な事物を知るのである．【答】もしそうなら，他の者たちにとっては，無垢でないので，それ（知）は一切の対象をもつものではないが，［ブッダの知と］同様に形をもたないもの（nirākāra）となろう．それゆえ対象の非存在はない．【唯識派】ヴァイバーシカ派の説こそが主要なのだから，それでよい．【答】それなら「知によって経験される別のものはない」というのは正しくない．以上で空性論の論駁［を終える］．【仏教徒】しかしあなた方にとっても，対象の認識は自己の認識と区別されず，その（自己の認識の）対象ごとの区別はないので対象の経験は成り立たない，という前述の道理によってこの帰結がある，と述べた．【答】否．［自己は］眼前にある対象を照らすものだからである．なぜなら，眼前にある対象を照らすものであることは，自己の本性として，灯火などの場合のように，そのように経験されることによって確立しているからである．</p></div>
+</div>
+<div class="mula" id="b90">
+  <span class="ref">Prakāśa ad 1.6</span>
+  <div class="src deva" lang="sa">तथा हि यो यः सन्निहितोऽर्थस्तं तं स्वशक्त्यैव प्रकाशयन्नयमनुभूयते — इति कुतोऽर्थविशेषासिद्धेरेष प्रसङ्ग इति । ननु कथमेतदुपपद्यत इति तदयुक्तम्, न हि दृष्टेऽनुपपन्नं नाम, नहि अग्निर्दहति नाकाशम् इत्यत्र तथा दर्शनादन्यदुपपत्तिकारणं शक्यं वक्तुं । अथ कस्तस्य सन्निहितेनार्थेनोपकारः कृतः, न कश्चित्, कथं तर्हि तमेव प्रकाशयति, तथा स्वभावत्वादित्युक्तम्, उपकारेऽपि तदस्वभावस्य प्रकाशकत्वादृष्टेः ।</div>
+  <div class="tr"><p>すなわち，眼前にある対象をそのつど自らの力だけで照らしているものとして，これは経験される．それゆえ，どうして特定の対象が成立しないという帰結になろうか．【問】これはどうして成り立つのか．【答】それは不当な問いである．見られたものについて「成り立たない」ということはないからである．「火は焼くが虚空は焼かない」という場合にも，そのように見られること以外に，成り立つ理由を述べることはできない．【問】では眼前にある対象によってそれ（自己）にどんな助けがなされたのか．【答】何も［なされてい］ない．【問】それならどうしてまさにそれ（眼前の対象）を照らすのか．【答】そのような本性だからである，と述べた．助けがあっても，それを本性としないものが照らすものであることは見られないからである．</p></div><div class="exp"><span class="lbl">解説</span><p>自己の照明作用は，対象から何かを受け取って生じるのではなく，灯火が眼前のものを照らすように，眼前にある対象をそのまま照らす本性をもつ。これがシッダーンタ（ラーマカンタ）の認識論の基本である。</p></div>
+</div>
+<div class="mula" id="b91">
+  <span class="ref">Prakāśa ad 1.6</span>
+  <div class="src deva" lang="sa">ननु तदसन्निधौ तर्हि तदप्रकाशप्रकाशनात् स स्वभावोऽस्यास्ति इति कुत तत्स्वरूपाभेदात्, स्वरूपं हि अस्यार्थप्रकाशात्मकत्वेनाविभिन्नरूपं सर्वदा विकल्पातीतं प्रकाशक इत्युक्तम्, तर्हि कथं न प्रकाशत्यर्थम्, तस्यासन्निधानात्, सन्निहितप्रकाशको हि कथमसन्निहितं प्रकाशयेत् कस्तर्हि नीलप्रकाशात् पीतप्रकाशस्य भेदः, न कश्चित् युगपत्प्रकाश इव तत्र हि तयोर्भेदे विशेषाभावात् तदवयवभेदेनापि भेदः — इति प्रतिपरमाणुभेदतश्चित्रपटादिप्रतिभासाभावप्रसङ्गः ।</div>
+  <div class="tr"><p>【問】それ（対象）が眼前にないとき，それを照らさないのだから，それ（照らす）本性はこれ（自己）にあるのか．【答】どうして［ないことがあろうか］．その本質は区別されないからである．なぜなら，これの本質は，対象を照らすことを本質とするので区別のない姿であって，常に分別を超えて照らすものである，と述べた．【問】それならどうして対象を照らさないのか．【答】それが眼前にないからである．眼前にあるものを照らすものが，どうして眼前にないものを照らそうか．【問】それなら，青の照明と黄の照明との違いは何か．【答】何もない．同時の照明の場合のように．というのも，そこで両者に違いがあるとすれば，特別の理由がないので，それらの部分の違いによっても違いがあることになるから，極微ごとの違いによって，まだらの布などの現れが無いことになってしまう．</p></div>
+</div>
+<div class="mula" id="b92">
+  <span class="ref">Prakāśa ad 1.6</span>
+  <div class="src deva" lang="sa">न च विकल्पघटितं तदिति वाच्यम्, उद्धाटितनेत्रस्य झटित्येव युगपत् तदवभासनात् तदानीं च विकल्पासम्भवादसंवेदनाच्च । यदुक्तम् —</div>
+  <div class="tr"><p>そして，それ（まだらの現れ）は分別によって組み立てられたものだ，と言うべきではない．目を開いた者には，即座に同時にそれが現れるからであり，そのときには分別はありえないし，認識されないからである．次のように言われている——</p></div>
+</div>
+<div class="mula quote" id="b93">
+  <span class="ref">引用</span>
+  <div class="src deva" lang="sa">न चेमाः कल्पना असंविदिता एवोदयन्ते व्ययन्ते वा येन सत्योऽप्यनुलक्षिताः स्युः । इति ।</div>
+  <div class="tr"><p>そしてこれらの分別は，認識されないままに生じたり滅したりするのではない．それによって，存在していても気づかれないことになるような［ことはない］．</p></div>
+</div>
+<div class="mula" id="b94">
+  <span class="ref">Prakāśa ad 1.6</span>
+  <div class="src deva" lang="sa">विकल्पज्ञानस्याप्येकत्वात् कथमनेकात्मकश्चित्रावभासः, तद्यथा तत्र नीलपीताद्यनेकप्रकाश्यभेदेऽपि अनुभूयमानस्यैकस्य ज्ञानात्मनो न भेदः, न च तदभेदात् तस्य नीलपीतादेरर्थभेदस्यासिद्धिः, एकस्यानेकप्रकाशनशक्तिसिद्धेर्भवद्भिरपीष्तत्वात् तथा क्रमप्रकाशेऽपि अनुभवस्यैकस्यैव प्रकाशात्मनोऽनेकप्रकाशनशक्तियोगात् क्रमव्यवस्थितानेकप्रकाशत्वमनुभवसिद्धमेष्टव्यम् । न च तदभेदादर्थभेदासिद्धिदोषः, न हि दिक्क्रमावभासात् कालक्रमावभासस्य प्रकाशात्मनि कश्चित् भेदोऽनुभूयत इति ।</div>
+  <div class="tr"><p>【問】分別知もまた一つであるから，どうして多くのものを本質とするまだらの現れがあるのか．【答】次のとおりである．そこでは，青や黄など多くの照らされるものの区別があっても，経験されている一つの知の本質に区別はない．そしてそれに区別がないことから，青や黄などの対象の区別が成り立たないのでもない．一つのものに多くのものを照らす力が成立することを，あなた方も認めているからである．同様に，順次の照明においても，一つの照明を本質とする経験が多くのものを照らす力と結びつくので，順次に確定した多くのものを照らすことは，経験によって確立したものとして認められるべきである．そしてそれに区別がないことから対象の区別が成り立たないという過失もない．なぜなら，空間的な順序の現れと時間的な順序の現れとで，照明の本質に何か違いが経験されることはないからである．</p></div>
+</div>
+<div class="mula" id="b95">
+  <span class="ref">Prakāśa ad 1.6</span>
+  <div class="src deva" lang="sa">ननु दिक्क्रमप्रकाशे प्रकाशात्मनो भेदासंवेदनात् प्रदीपादेर्वर्तिदाहतैलक्षपणप्रकाशस्वज्ञानजननादिवदेकस्यानेककार्यकर्तृत्वेन विरोधाभावात् शक्तीनां समुच्चये न विरोधः । कालक्रमे तु प्रकाशशक्तीनां परस्पराभावरूपत्वेन घटपटादिशक्तीनामिव भेदाद्वस्तुभेदकत्वम् । यदाहुः —</div>
+  <div class="tr"><p>【仏教徒】空間的な順序の照明においては，照明の本質の区別は認識されないし，灯火などが芯を焼き，油を減らし，照らし，自らの知を生じるなどのように，一つのものが多くの結果を作ることに矛盾はないので，力が集まることに矛盾はない．しかし時間的な順序においては，照明の力は互いの非存在を本質とするので，壺や布などの力のように異なるから，事物を区別するものである．次のように言われている——</p></div>
+</div>
+<div class="mula" id="b96">
+  <span class="ref">Prakāśa ad 1.6</span>
+  <div class="src deva" lang="sa">शक्तिर्हि भावाभावाभ्यां भिद्यमाना वस्त्वपि भिनत्ति, न पुनः कार्यभेदेन । इति तदयुक्तमसिद्धत्वात्, नहि तत्रापि शक्तेर्भावाभावभेदोऽस्ति सर्वदैकरूपस्यैव प्रकाशात्मनोऽनारोपितरूपस्य संवेदनादित्युक्तम् । न च कार्याभावाच्छक्तेरभावः नावश्यं कारणानि तद्वन्ति भवन्ति इति न्यायात्, तदत्रापि वस्तुभेदासिद्धेः तद्वत् शक्तीनां समुच्चय एव युक्तो न विरोधः, अपि च परोक्षस्य धर्मिणः कार्यभेदादिन्द्रियादेरिव शक्तिभेदतः स्वरूपभेदो न प्रत्यक्षसिद्धाभेदादस्य, तस्य हि प्रदीपादेरिवैकस्यानेककार्यकर्तृत्वेन भवद्भिरपीष्टत्वात् प्रत्यक्षसिद्धाभेदश्चात्मा, इत्युक्तम् ।</div>
+  <div class="tr"><p>「力は，存在と非存在によって区別されるとき，事物をも区別するのであって，結果の違いによってではない」と．【答】それは正しくない．成立していないからである．そこにおいても力の存在・非存在の区別はない．常に同一の姿の，付託されたのでない姿をもつ照明の本質が認識されるからである，と述べた．また，結果がないことから力がないことにはならない．「原因は必ずしもそれ（結果）をもつものではない」という道理によって．それゆえここでも，事物の区別は成り立たないので，そこ（空間的順序）と同様に，力が集まることこそが正しく，矛盾ではない．さらに，間接的な属性保持者については，感官などのように，結果の違いから［推論される］力の違いによって本質の違いがあるのであって，知覚によって区別のなさが確立しているこれ（自己）についてはそうではない．なぜなら，それは灯火などのように一つのものが多くの結果を作るものだと，あなた方も認めているからであり，自己は知覚によって区別のなさが確立している，と述べたからである．</p></div>
+</div>
+<div class="mula" id="b97">
+  <span class="ref">Prakāśa ad 1.6</span>
+  <div class="src deva" lang="sa">अतो न तस्यापि शक्तिभेदाद् भेदः कल्पयितुं युक्त इति युगपत्प्रकाश इव न क्रमप्रकाशेऽप्यर्थभेदासिद्धिः । कथं तर्हि —</div>
+  <div class="tr"><p>それゆえ，それについても力の違いから違いを想定するのは正しくない．したがって，同時の照明の場合と同様に，順次の照明においても，対象の区別が成り立たないということはない．【問】それならどうして——</p></div>
+</div>
+<div class="mula" id="b98">
+  <span class="ref">Prakāśa ad 1.6</span>
+  <div class="src deva" lang="sa">घटज्ञानमिति ज्ञानं घटज्ञानविलक्षणम् । घट इत्यपि यज्ज्ञानं विषयोपनिपाति तत् ॥  इत्यदिलौकिकज्ञानभेदः न ग्राहकात्मभेदात् तस्य सर्वदैकरूपाभेदप्रकाशात्मतया संवेदनाद् अपि तु अध्यवसायभेदात्, अध्यवसाय एव च ज्ञानं बुद्धिगुणत्वाज्ज्ञानस्य । यदुक्तम् बुद्धिरष्टगुणा स्मृता । लक्ष्यतेऽध्यवसायेन । इति दर्शयिष्यामः । एवं बुद्ध्वा इत्यपि प्रतिपदं व्याख्यातमिति ।</div>
+  <div class="tr"><p>「『壺の知』という知は壺の知とは異なる．『壺』という知もまた，対象に向かうものである」などの世間の知の区別が［あるのか］．【答】それは把握者の自己の区別によるのではない．それは常に同一の姿をした，区別のない照明を本質とするものとして認識されるからである．そうではなく，確定（adhyavasāya）の区別による．そして確定こそが知である．知は知性（buddhi）の属性だからである．「知性は八つの属性をもつと伝えられる」「確定によって特徴づけられる」と言われるとおりであって，そのことを［後に］示すであろう．このようにして「覚知して」という［第2偈の］語も一語一語解説された．</p></div><div class="exp"><span class="lbl">解説</span><p>引用は『ヴァーキヤパディーヤ』3.1.105。世間で言う「知」の多様性は，自己の照明の多様性ではなく，知性（buddhi，認識器官）の働きである「確定」の多様性による，という区別はシッダーンタの重要な教説である。知性の八つの属性（法・知・離欲・自在力とその反対）はサーンキヤ由来の教説。</p></div>
+</div>
+<h3 class="sub-h" id="h1-6-1"><span class="snum">1.6.1</span>「認識されるものは認識である」という論証の論駁 <span class="sk"><i>saṃvedyatvahetunirāsaḥ</i></span></h3>
+<div class="mula" id="b99">
+  <span class="ref">Prakāśa ad 1.6</span>
+  <div class="src deva" lang="sa">ननु यद्यत्संवेद्यते तत्तत्संविद्रूपमेव यथा नीलादिसंवित्तिः, संवेद्यते च नीलादिः तस्मात् तदपि संविद्रूपमेवेत्यसंविदात्मनो बाह्यार्थस्यासंवेदनादर्थशून्यं सर्वमेव विज्ञानमिति प्रयोगान्तरेण शून्यवादिनः, यदाहुः</div>
+  <div class="tr"><p>【唯識派】およそ認識されるものはすべて認識を姿とするものにほかならない．青などの認識のように．そして青などは認識される．それゆえ，それもまた認識を姿とするものにほかならない．したがって，認識を本質としない外的な対象は認識されないので，あらゆる識は対象を欠いている——と，別の論証式によって空性論者たちは［言う］．次のように言われている——</p></div>
+</div>
+<div class="mula quote" id="b100">
+  <span class="ref">引用</span>
+  <div class="src deva" lang="sa">संवेदनं किं तादात्म्यात्तद्वद्भासनमेव तत् ।<br>इदमेव किमुक्तं स्यात्स बाह्योऽर्थोऽनुभूयते ॥ इति ।</div>
+  <div class="tr"><p>認識とは何か．同一性によって，それ（対象）のように現れることにほかならない．「その外的な対象が経験される」ということによって，まさにこのこと以外の何が言われようか．</p></div>
+</div>
+<div class="mula" id="b101">
+  <span class="ref">Prakāśa ad 1.6</span>
+  <div class="src deva" lang="sa">अत आह —</div>
+  <div class="tr"><p>それゆえ［師は］言う——</p></div>
+</div>
+<div class="mula sutra" id="b102">
+  <span class="ref">NP 1.6cd–7ab</span>
+  <div class="src deva" lang="sa">प्रत्यक्षा बुद्धिरेवेति निर्निबन्धनमुच्यते ॥ ६ ॥<br>बोधो बोधान्तरग्राह्यो नेष्यते भवतापि यत् ।</div><div class="src ia vi" lang="sa-Latn">pratyakṣā buddhireveti nirnibandhanamucyate || 6 ||<br>bodho bodhāntaragrāhyo neṣyate bhavatāpi yat |</div>
+  <div class="tr"><p>「知だけが知覚される」と言うのは根拠のないことである．覚知が別の覚知によって把握されるとは，あなたも認めていないのだから．</p></div>
+</div>
+<div class="mula" id="b103">
+  <span class="ref">Prakāśa ad 1.7</span>
+  <div class="src deva" lang="sa">एतदप्ययुक्तं साधनधर्मासिद्धत्वाद् दृष्टान्तस्य नहि तवपि नीलादिसंविदः संवेद्यत्वं सिद्धं क्षणिकत्वेन संविदन्तरोत्पत्तिकाले सम्भवाभावात्, न च दृष्टान्ते स्वसाध्यासिद्धसम्बन्धो हेतुः साध्यं साधयितुं शक्नोत्यतिप्रसङ्गात् ॥ ६ ॥</div>
+  <div class="tr"><p>これもまた正しくない．喩例において論証因の属性が成立していないからである．あなたにとっても，青などの認識が認識されるものであることは成立していない．刹那的であるので，別の認識が生じる時には［それは］存在しないからである．また，喩例において自らの論証されるべきものとの関係が成立していない論証因は，論証されるべきものを論証することができない．過大適用になるからである．</p></div>
+</div>
+<div class="mula" id="b104">
+  <span class="ref">Prakāśa ad 1.6</span>
+  <div class="src deva" lang="sa">अथैतद्दोषभयात् संविदः संविदन्तरजननेन वेद्यत्वमुच्यते । यदाहुः —</div>
+  <div class="tr"><p>さて，この過失を恐れて，認識が別の認識を生じることによって知られるものとなる，と言われる．次のように言われている——</p></div>
+</div>
+<div class="mula quote" id="b105">
+  <span class="ref">引用</span>
+  <div class="src deva" lang="sa">भिन्नकालं कथं ग्राह्यमिति चेत् ग्राह्यतां विदुः ।<br>हेतुत्वमेव युक्तिज्ञा ज्ञानाकारार्पणक्षमम् ॥ इति ।</div>
+  <div class="tr"><p>異なる時にあるものがどうして把握されるのか，というなら，道理を知る者たちは，知に形を与えることのできる原因であることこそが，把握されるものであることだと知っている．</p></div><div class="exp"><span class="lbl">解説</span><p>ダルマキールティ『プラマーナ・ヴァールッティカ』知覚章（3.247）。刹那滅論では，認識の時には対象はすでに滅しているので，「把握される」とは認識に自らの形を与える原因であることだ，とする。</p></div>
+</div>
+<div class="mula" id="b106">
+  <span class="ref">Prakāśa ad 1.6</span>
+  <div class="src deva" lang="sa">अत्राप्याह —</div>
+  <div class="tr"><p>これに対しても言う——</p></div>
+</div>
+<div class="mula sutra" id="b107">
+  <span class="ref">NP 1.7cd</span>
+  <div class="src deva" lang="sa">ग्राह्यत्वेऽपि न विज्ञानं सर्वमेव निरर्थकम् ॥ ७ ॥</div><div class="src ia vi" lang="sa-Latn">grāhyatve&#x27;pi na vijñānaṃ sarvameva nirarthakam || 7 ||</div>
+  <div class="tr"><p>［そのように］把握されるものであるとしても，すべての識が対象を欠いているわけではない．</p></div>
+</div>
+<div class="mula" id="b108">
+  <span class="ref">Prakāśa ad 1.7</span>
+  <div class="src deva" lang="sa">यद्येवमनैकान्तिको हेतुः संविदः स्वतोऽसंविदरूपाया अपि संवेद्यत्वात् तद्वदर्थस्यापि संवेद्यत्वं भविष्यति यतः, अथ संविद्रूपत्वे सति संवेद्यत्वादिति हेतुस्तर्हि असिद्धः, नीलस्य संविद्रूपत्वेन संवेद्यत्वासिद्धेः इति सर्वमेव विज्ञानमर्थशून्यमिति नैष प्रतिज्ञार्थो भवतः सिद्ध्यतीति ॥ ७ ॥</div>
+  <div class="tr"><p>もしそうなら，論証因は不確定である．［原因として別の認識に知られる］認識は，それ自身としては［その別の認識の］認識の姿ではないのに認識されるのだから，同様に，対象もまた認識されるものとなろうからである．あるいは「認識の姿であって認識されるから」という論証因なら，それは成立しない．青が認識の姿として認識されることは成立していないからである．したがって「すべての識は対象を欠く」というこの主張内容は，あなたにとって成立しない．</p></div>
+</div>
+<div class="mula" id="b109">
+  <span class="ref">Prakāśa ad 1.7</span>
+  <div class="src deva" lang="sa">अत्र पराभिप्रायं दर्शयति —</div>
+  <div class="tr"><p>ここで論敵の意図を示す——</p></div>
+</div>
+<div class="mula sutra" id="b110">
+  <span class="ref">NP 1.8ab</span>
+  <div class="src deva" lang="sa">अथानुभवरूपत्वाद् बोधः प्रत्यक्ष इष्यते ।</div><div class="src ia vi" lang="sa-Latn">athānubhavarūpatvād bodhaḥ pratyakṣa iṣyate |</div>
+  <div class="tr"><p>では，経験を姿とするので，覚知は知覚されると認められる［というなら］，</p></div>
+</div>
+<div class="mula" id="b111">
+  <span class="ref">Prakāśa ad 1.8</span>
+  <div class="src deva" lang="sa">नात्र संविदन्तरसंवेद्यत्वं हेतुरपि तु स्वसंवेद्यत्वमेव, ततश्च न साधनधर्मासिद्धिरनैकान्तिकत्वं वा दोष इति ॥</div>
+  <div class="tr"><p>ここでは，別の認識によって認識されることが論証因なのではなく，自己認識されることこそが［論証因である］．それゆえ，論証因の属性が成立しないとか，不確定であるという過失はない［というなら］．</p></div>
+</div>
+<div class="mula" id="b112">
+  <span class="ref">Prakāśa ad 1.8</span>
+  <div class="src deva" lang="sa">एतदपि निराकरोति —</div>
+  <div class="tr"><p>これも退ける——</p></div>
+</div>
+<div class="mula sutra" id="b113">
+  <span class="ref">NP 1.8cd</span>
+  <div class="src deva" lang="sa">नाभावः सम्मुखीनेऽर्थे ततोऽनुभवगोचरे ॥ ८ ॥</div><div class="src ia vi" lang="sa-Latn">nābhāvaḥ sammukhīne&#x27;rthe tato&#x27;nubhavagocare || 8 ||</div>
+  <div class="tr"><p>それでも，経験の領域にある眼前の対象の非存在は［成立し］ない．</p></div>
+</div>
+<div class="mula" id="b114">
+  <span class="ref">Prakāśa ad 1.8</span>
+  <div class="src deva" lang="sa">यद्येवमसिद्धो हेतुः, नहि संवित्स्वभावत्वं नीलादेः संवेद्यस्य सिद्धमपि तु संवेद्यतैवेति, ततोऽसिद्धाद्धेतोरर्थे नीलादिके संवेद्यतयेदन्तानिर्दिश्यमाने प्रत्यक्षसिद्धे धर्मिणि नाभावो न बाह्यत्वनिरासः सिध्यतीति ॥</div>
+  <div class="tr"><p>もしそうなら，論証因は成立しない．なぜなら，認識される青などが認識を本性とすることは成立しておらず，認識されることだけが［成立している］からである．それゆえ，成立しない論証因によっては，認識されるものとして「これ」と指示される青などの対象，すなわち知覚によって確立した属性保持者について，非存在は，すなわち外界性の否定は成立しない．</p></div>
+</div>
+<div class="mula" id="b115">
+  <span class="ref">Prakāśa ad 1.8</span>
+  <div class="src deva" lang="sa">एतदेव प्रत्यक्षसिद्धमित्याह —</div>
+  <div class="tr"><p>まさにこのことが知覚によって確立している，と言う——</p></div>
+</div>
+<div class="mula sutra" id="b116">
+  <span class="ref">NP 1.9</span>
+  <div class="src deva" lang="sa">अयमेव हि विज्ञेयो भेदो बोधार्थयोः स्फुटम् ।<br>पूर्वस्त्वनुभवाकार उत्तरश्चानुभूयते ॥ ९ ॥</div><div class="src ia vi" lang="sa-Latn">ayameva hi vijñeyo bhedo bodhārthayoḥ sphuṭam |<br>pūrvastvanubhavākāra uttaraścānubhūyate || 9 ||</div>
+  <div class="tr"><p>というのも，覚知と対象とのこの違いこそが明瞭に知られるべきである．前者は経験の形をとり，後者は経験されるのである．</p></div><div class="exp"><span class="lbl">解説</span><p>第9偈。知（覚知）は「経験する側」として，対象は「経験される側」として，それぞれ別の仕方で現れている。この違いが経験そのものの中に明瞭にある，というのがサディヨージョーティスの外界実在論の根拠である。</p></div>
+</div>
+<div class="mula" id="b117">
+  <span class="ref">Prakāśa ad 1.9</span>
+  <div class="src deva" lang="sa">स्वपरप्रकाशरूपतया हि बोधात्मानुभवसिद्धस्तत् संवेद्यतयार्थोऽपीति नातः शून्यवादसिद्धिः । नन्वेवमात्मनोऽर्थस्य च द्वयोरनुभूयमानत्वे क आत्मा इति न विद्मः, पशवोऽपि हि यावदात्मपरभावं प्रत्यसम्मूढाः, सोऽयं पशोरपि पशुः कुदर्शनापरस्मारगृहीतः शोच्य एव, कथं वा ज्ञानज्ञेययोः प्रकाशमानत्वे ज्ञानमेव भावानां शुद्धोऽर्थः । नन्वर्थ एवाहमर्थज्ञानयोराकारभेदानुपलम्भात् साधुः समर्थितः सुगतनयो यदमेध्याकारोऽप्येवं विनेयविनेतृतयाभ्युपगतः ।</div>
+  <div class="tr"><p>というのも，覚知の本質は自他を照らす姿として経験によって確立しており，対象もまた認識されるものとして［確立している］．それゆえ，これによって空性論は成立しない．【唯識派】このように自己と対象の両者が経験されているとき，どちらが自己なのか，われわれにはわからない．【答】獣たちでさえ，自他の区別については迷っていない．だからこの者は，誤った見解というてんかんに取りつかれた，獣にも劣る獣であって，哀れむべきものにほかならない．あるいは，知と知られるものとが照らされているのに，どうして知だけが諸存在の純粋な対象なのか．【唯識派】まさに対象こそが「私」である．対象と知との形の区別は知覚されないのだから．【答】スガタの教えは見事に支持されたものだ．不浄物の形をしたものさえも，このようにして，教化される者・教化する者として認められたのだから．</p></div>
+</div>
+<div class="mula" id="b118">
+  <span class="ref">Prakāśa ad 1.9</span>
+  <div class="src deva" lang="sa">ननूक्तम् —</div>
+  <div class="tr"><p>【唯識派】次のように言われているではないか——</p></div>
+</div>
+<div class="mula" id="b119">
+  <span class="ref">Prakāśa ad 1.9</span>
+  <div class="src deva" lang="sa">प्रभास्वरमिदं चित्तं प्रकृत्यागन्तवो मलाः इति, तर्हि अयमेवात्मपरभाव इति नार्थज्ञानयोराकारभेदानुपलम्भः सिद्धोऽपि तु भिन्न एवोपलम्भः — इति । एतेन सत्त्वद्रव्यकारकत्वादिभ्योऽचेतनानुमानमात्मनि प्रतिक्षिप्तं प्रत्यक्षनिराकृतत्वात् ॥ ९ ॥</div>
+  <div class="tr"><p>「この心は本性として光り輝くものであり，汚れは外来のものである」と．【答】それならば，まさにこれが自他の区別であるから，対象と知との形の区別が知覚されないということは成立せず，むしろ［両者は］別々に知覚されるのである．これによって，存在すること・実体であること・行為要素であることなどから，自己について非精神的であることを推論することも退けられた．知覚によって退けられているからである．</p></div><div class="exp"><span class="lbl">解説</span><p>引用はダルマキールティ『プラマーナ・ヴァールッティカ』2.208。心の本性と外来の汚れとを区別するなら，それ自体が「自」と「他」の区別を認めたことになる，という切り返し。最後の文は，自己はそれ自体としては非精神的で知は付随的な属性にすぎないとするニヤーヤ・ヴァイシェーシカ派の推論への言及。</p></div>
+</div>
+<h3 class="sub-h" id="h1-6-2"><span class="snum">1.6.2</span>「共に知覚されるので区別がない」という論証の論駁 <span class="sk"><i>sahopalambhaniyamanirāsaḥ</i></span></h3>
+<div class="mula" id="b120">
+  <span class="ref">Prakāśa ad 1.9</span>
+  <div class="src deva" lang="sa">पुनः प्रयोगान्तरेण शून्यवादिनः —</div>
+  <div class="tr"><p>再び別の論証式によって空性論者たちは［言う］——</p></div>
+</div>
+<div class="mula sutra" id="b121">
+  <span class="ref">NP 1.10abc</span>
+  <div class="src deva" lang="sa">वस्तु विज्ञानतो भिन्नं नैव विज्ञानजन्मनः ।<br>पूर्वत्रागृह्यमाणत्वात्</div><div class="src ia vi" lang="sa-Latn">vastu vijñānato bhinnaṃ naiva vijñānajanmanaḥ |<br>pūrvatrāgṛhyamāṇatvāt</div>
+  <div class="tr"><p>事物は識とは別のものではない．識が生じる前には把握されないのだから［——というなら］，</p></div>
+</div>
+<div class="mula" id="b122">
+  <span class="ref">Prakāśa ad 1.10</span>
+  <div class="src deva" lang="sa">यस्य येन सहोपलम्भो नियतस्तस्य ततो नार्थान्तरत्वं यथा द्विचन्द्रज्ञानप्रतिभासमानादेकस्माच्चन्द्रमसो द्वितीयस्य, नीलज्ञानेन सहोपलम्भनियमश्च नीलादेः, तेन विना ततः पूर्वापरयोः संवेदनाभावात्, अतस्तस्यापि ततो नार्थान्तरत्वमिति नीलादेः संविद्रूपत्वसिद्धितोऽर्थाद् बाह्यत्वनिरासः सिध्यति । यदाहुः —</div>
+  <div class="tr"><p>あるものがあるものと必ず共に知覚されるなら，それはそれとは別のものではない．二つの月の知に現れている一つの月から第二の月が［別のものでない］ように．そして青などは青の知と必ず共に知覚される．それ（知）なしには，その前後に認識されることはないからである．それゆえ，それもまたそれと別のものではない．したがって，青などが認識の姿であることが成立するので，対象の外界性の否定が成立する．次のように言われている——</p></div>
+</div>
+<div class="mula quote" id="b123">
+  <span class="ref">引用</span>
+  <div class="src deva" lang="sa">सहोपलम्भनियमादभेदो नीलतद्धियोः । इति ।</div>
+  <div class="tr"><p>必ず共に知覚されるので，青とその知とは区別されない．</p></div><div class="exp"><span class="lbl">解説</span><p>ダルマキールティ『プラマーナ・ヴィニシュチャヤ』1.54ab。唯識説の代表的な論証「共に知覚されることの決定」（sahopalambhaniyama）。</p></div>
+</div>
+<div class="mula" id="b124">
+  <span class="ref">Prakāśa ad 1.10</span>
+  <div class="src deva" lang="sa">आचार्यस्तु नीलाभावेऽपि नीलप्रकाशकसद्भावस्य प्रतिपादितत्वादसिद्धमेतत् साधनम्, अथ बौद्धाध्यवसायापेक्षयोच्यते तत्राप्यसत्येऽर्थे मनोराज्याद्यवस्थासु तस्य भावादसिद्धतयैव इति मत्वा प्रमेयभेदेन तद्भेदमभ्युपगम्याह —</div>
+  <div class="tr"><p>しかし師は，青が無くても青を照らすものが存在することは論証されたので，この論証因は成立しないし，仏教徒の確定に関して言われるのだとしても，その場合にも，非真実の対象について，空想などの状態においてそれ（共に知覚されること）があるので，やはり成立しないものにほかならない，と考えて，認識対象の違いによってそれ（知）の違いを認めたうえで言う——</p></div>
+</div>
+<div class="mula sutra" id="b125">
+  <span class="ref">NP 1.10d</span>
+  <div class="src deva" lang="sa">इत्यनैकान्तमुच्यते ॥ १० ॥</div><div class="src ia vi" lang="sa-Latn">ityanaikāntamucyate || 10 ||</div>
+  <div class="tr"><p>［それは］不確定であると言われる．</p></div>
+</div>
+<div class="mula" id="b126">
+  <span class="ref">Prakāśa ad 1.10</span>
+  <div class="src deva" lang="sa">इत्येवमभ्युपगम्य तत्साधनमनैकान्तिकमुच्यत इत्यर्थः ।</div>
+  <div class="tr"><p>このように認めたうえで，その論証因は不確定であると言われる，という意味である．</p></div>
+</div>
+<div class="mula" id="b127">
+  <span class="ref">Prakāśa ad 1.10</span>
+  <div class="src deva" lang="sa">कथमित्याह —</div>
+  <div class="tr"><p>どうしてかと言う——</p></div>
+</div>
+<div class="mula sutra" id="b128">
+  <span class="ref">NP 1.11</span>
+  <div class="src deva" lang="sa">चक्षुर्व्यापारतः पूर्वं प्रकाशाच्च न गृह्यते ।<br>रूपं लोके न तत्ताभ्यामभिन्नं सम्प्रतीयते ॥ ११ ॥</div><div class="src ia vi" lang="sa-Latn">cakṣurvyāpārataḥ pūrvaṃ prakāśācca na gṛhyate |<br>rūpaṃ loke na tattābhyāmabhinnaṃ sampratīyate || 11 ||</div>
+  <div class="tr"><p>世間では，色形は，眼の働きより前に，また光より前に把握されることはない．しかし，それがそれら二つと区別されないとは理解されない．</p></div>
+</div>
+<div class="mula" id="b129">
+  <span class="ref">Prakāśa ad 1.11</span>
+  <div class="src deva" lang="sa">चक्षुःशब्देनात्रोपलम्भप्रस्तावाद्गोलकमेवैतदुच्यते, तस्य व्यापारो विस्फारावस्था तेनालोकेन च सहोपलम्भनियमो रूपस्य, न च चक्षुर्व्यापाररूपत्वमालोकरूपत्वं वा, इत्यनैकान्तिकता, बाह्यनिराकरणाय च भवद्भिरेव प्रयोगः समुपरचितः-इति नालोकादेरपि विज्ञानरूपत्वादनैकान्तिकपरिहारो युक्तः, तस्यात एव साध्यत्वेनासिद्धत्वात् ।</div>
+  <div class="tr"><p>ここで「眼」という語によって，知覚の文脈であるから，眼球だけが言われている．その働きとは見開かれた状態である．それとも光とも，色形は必ず共に知覚される．しかし［色形は］眼の働きの姿でも光の姿でもない．したがって不確定である．また，外界を否定するためにあなた方自身が論証式を組み立てたのだから，光なども識の姿であるとして不確定性を回避するのは正しくない．それはまさにそれゆえに論証されるべきものとして，［まだ］成立していないからである．</p></div>
+</div>
+<div class="mula" id="b130">
+  <span class="ref">Prakāśa ad 1.11</span>
+  <div class="src deva" lang="sa">नन्वनालोकस्यापि रूपस्य प्राण्यन्तरैरूलूकादिभिर्ग्रहणादालोकेन सहोपलम्भो नियतो नास्ति, इति नानैकान्तिकता, कथं तर्हि तमसा वृतं पटेनेव तेऽपि रूपं पश्यन्ति, न चावस्तुत्वं तमसो भूच्छायात्मकत्वेन बाह्यार्थवादिभिरभ्युपगमादस्मदादेरपि ततो दर्शनप्रतिघातसम्भवाच्च । वस्तुत्वे च रूपावरणस्वभावं यावत् तदनिवृत्तम्, तावत् कुतो रूपोपलब्धिः, तच्चक्षुः शक्त्यैव तेषां रूपं प्रकाशत इति चेत्, तर्हि सैवालोको रूपप्रकाशकत्वात् ।</div>
+  <div class="tr"><p>【唯識派】光のない色形も，フクロウなどの他の生き物によって把握されるので，光と必ず共に知覚されるということはない．それゆえ不確定ではない．【答】それならば，布に覆われたもののように闇に覆われた色形を，どうして彼らは見るのか．また闇は非実在ではない．外界実在論者によって地の影を本質とするものと認められているし，われわれなどにとってもそれによって見ることが妨げられることがあるからである．そして実在であるなら，色形を覆う本性をもつそれが除かれない限り，どうして色形が知覚されようか．【唯識派】彼らには眼の力そのものによって色形が照らされるのである．【答】それなら，それ（眼の力）こそが光である．色形を照らすものだからである．</p></div>
+</div>
+<div class="mula" id="b131">
+  <span class="ref">Prakāśa ad 1.11</span>
+  <div class="src deva" lang="sa">अथाप्रकाशात्मिका भविष्यतीति, चेत्, तर्हि कथं प्रकाशयति, नहि अप्रकाशात्मनः प्रकाशकत्वं तमस इवोपद्यते-इति प्रकाशात्मिकैव सा शक्तिरभ्युपगन्तव्या, ततः प्रकाशेन सहोपलम्भो नियत एव रूपस्य न च प्रकाशरूपतेत्यनैकान्तिकतैवास्य हेतोरिति । ननु चक्षुर्व्यापारमालोकं च विना रूपं योगिभिरुपलभ्यतेइत्यत्र सहोपलम्भनियमाभावात् नानैकान्तिकविषयता । न लोक इत्यत्र विशेषणात्, ततश्चास्मदादिप्रत्यक्षत्वे सत्येषां सहोपलम्भनियमोऽस्त्येव न चाभेदः — इत्यनैकान्तिक एव ।</div>
+  <div class="tr"><p>【唯識派】それは照明を本質としないものであろう．【答】それならどうして照らすのか．照明を本質としないものが照らすものであることは，闇の場合のように成り立たない．それゆえその力は照明を本質とするものと認められねばならない．したがって，色形は照明と必ず共に知覚されるが，照明の姿ではないので，この論証因は不確定にほかならない．【唯識派】眼の働きと光なしに色形がヨーギンたちによって知覚されるので，ここでは必ず共に知覚されることがないから，不確定の［喩例となる］ものではない．【答】否．［偈で］「世間では」と限定しているからである．したがって，われわれなどの知覚である場合には，これらには必ず共に知覚されることがあるが，区別がないわけではない．それゆえ不確定にほかならない．</p></div>
+</div>
+<h3 class="sub-h" id="h1-6-3"><span class="snum">1.6.3</span>外界がなければ世界の多様性は説明できない <span class="sk"><i>jagadvaicitryam</i></span></h3>
+<div class="mula" id="b132">
+  <span class="ref">Prakāśa ad 1.11</span>
+  <div class="src deva" lang="sa">किं च शून्यवादिनां चिरतरप्ररूढो विहारारामचैत्यादिभेदोऽनुभवसिद्धो नोपपद्यते, इत्याह —</div>
+  <div class="tr"><p>さらに，空性論者たちにとっては，長く根づいた，経験によって確立した，僧院・園林・塔廟などの区別が成り立たない，と言う——</p></div>
+</div>
+<div class="mula sutra" id="b133">
+  <span class="ref">NP 1.12</span>
+  <div class="src deva" lang="sa">नीलविज्ञानसन्तानः पाण्डुरश्चेत्यनाकृतौ ।<br>आकारवति बोधेऽपि नियमो नाविशेषतः ॥ १२ ॥</div><div class="src ia vi" lang="sa-Latn">nīlavijñānasantānaḥ pāṇḍuraścetyanākṛtau |<br>ākāravati bodhe&#x27;pi niyamo nāviśeṣataḥ || 12 ||</div>
+  <div class="tr"><p>「青の識の相続」「白の［識の相続］」という［区別］は，［識が］形をもたないなら［成り立たない］．形をもつ覚知の場合にも，区別がないので限定は［成り立た］ない．</p></div>
+</div>
+<div class="mula" id="b134">
+  <span class="ref">Prakāśa ad 1.12</span>
+  <div class="src deva" lang="sa">नीलशुक्लादिसन्तानभेदोपलक्षितः सर्वोऽयं सरित्सागरपर्वतादिभेदो भिन्नार्थक्रियासाधनतया निश्चितो नाहेतुको देशकालप्रकृतिनियमयोगात् । यदाहुः —</div>
+  <div class="tr"><p>青・白などの相続の区別によって示される，川・海・山などのこのあらゆる区別は，異なる効果的作用の手段として確定されており，原因のないものではない．場所・時・本性の限定と結びついているからである．次のように言われている——</p></div>
+</div>
+<div class="mula quote" id="b135">
+  <span class="ref">引用</span>
+  <div class="src deva" lang="sa">नित्यं सत्त्वमसत्त्वं वा हेतोरन्यानपेक्षणात् ।<br>अपेक्षातो हि भावानां कादाचित्कत्वसम्भवः ॥ इति ।</div>
+  <div class="tr"><p>［原因がないなら，］他に依存しないので，常に存在するか常に存在しないかであろう．諸存在が時々あることは，依存することから可能となるのだから．</p></div><div class="exp"><span class="lbl">解説</span><p>ダルマキールティ『プラマーナ・ヴァールッティカ』自己のための推論章（1.35）。仏教徒自身の原理を使って，世界の多様な区別には原因が必要だと迫る。</p></div>
+</div>
+<div class="mula" id="b136">
+  <span class="ref">Prakāśa ad 1.12</span>
+  <div class="src deva" lang="sa">नापि विज्ञानहेतुकस्तस्याकारवत्त्वेनाद्ययावत् जगत्यस्मिन्नसिद्धेः, आकारवति तस्मिन्नप्यभ्युपगम्यमाने विज्ञानात्मनः सर्वत्र सर्वदा चाविशेषात् सर्वः सर्वाकारः सर्वत्र सर्वदा च स्यात्-इति प्रागुक्तस्य जगद्वैचित्र्यनियमस्यासिद्धिप्रसङ्गः ॥ १२ ॥</div>
+  <div class="tr"><p>また，それ（区別）は識を原因とするのでもない．それ（識）が形をもつものであることは，今日までこの世界において成立していないからである．またそれが形をもつと認めても，識の本質はあらゆる所あらゆる時に区別がないので，すべてのものがすべての形をとり，あらゆる所あらゆる時にあることになろう．したがって，前に述べた世界の多様性の限定が成立しなくなってしまう．</p></div>
+</div>
+<div class="mula" id="b137">
+  <span class="ref">Prakāśa ad 1.12</span>
+  <div class="src deva" lang="sa">तमेव प्रसङ्गार्थमाह —</div>
+  <div class="tr"><p>その帰結の意味を述べる——</p></div>
+</div>
+<div class="mula sutra" id="b138">
+  <span class="ref">NP 1.13ab</span>
+  <div class="src deva" lang="sa">एकाकारैव विज्ञप्तिः प्राप्ता विज्ञानवादिनः ।</div><div class="src ia vi" lang="sa-Latn">ekākāraiva vijñaptiḥ prāptā vijñānavādinaḥ |</div>
+  <div class="tr"><p>識論者にとって，表象（vijñapti）は一つの形だけのものになってしまう．</p></div>
+</div>
+<div class="mula" id="b139">
+  <span class="ref">Prakāśa ad 1.13</span>
+  <div class="src deva" lang="sa">यदाहुः —</div>
+  <div class="tr"><p>次のように言われている——</p></div>
+</div>
+<div class="mula quote" id="b140">
+  <span class="ref">引用</span>
+  <div class="src deva" lang="sa">तदतद्रूपिणो भावास्तदतद्रूपहेतुजाः । इति ।</div>
+  <div class="tr"><p>それであるもの・それでないものという姿の諸存在は，それであるもの・それでないものという姿の原因から生じる．</p></div>
+</div>
+<div class="mula" id="b141">
+  <span class="ref">Prakāśa ad 1.13</span>
+  <div class="src deva" lang="sa">ततो यद्येनाभिन्नहेतुकं तत्तेनाभिन्नस्वभावं यथैकस्मादद्वयाज्ज्ञानक्षणाद्द्वितीयं तद्रूपम्, यत्र त्वभिन्नरूपत्वं नास्ति तत्राभिन्नहेतुकत्वमपि नास्ति यथा सुगतनये ज्ञानयोः, अभिन्नहेतुकं च विज्ञानवादिनां पर्वताकाराद्विज्ञानात् सरित्समुद्रादिज्ञानमिति एकरूपमेव स्यादिति ॥</div>
+  <div class="tr"><p>それゆえ，あるものとあるものとが区別のない原因をもつなら，それはそれと区別のない本性をもつ．一つの不二の知の刹那から［生じた］第二の［刹那が］それと同じ姿であるように．他方，区別のない姿でないところには，区別のない原因をもつこともない．スガタの教えにおける［異なる］二つの知のように．そして識論者たちにとっては，山の形をした識から川や海などの知が［生じるので，それらは］区別のない原因をもつ．それゆえ［それらは］同一の姿になってしまうであろう．</p></div>
+</div>
+<div class="mula" id="b142">
+  <span class="ref">Prakāśa ad 1.13</span>
+  <div class="src deva" lang="sa">नन्वभिन्नहेतुकमपि बाह्यार्थवादिनां स्वप्ने पर्वतज्ञानात् सरित्समुद्रादि ज्ञानं न चाभिन्नरूपमित्यनेकान्तः, अत्राह —</div>
+  <div class="tr"><p>【唯識派】外界実在論者たちにとっても，夢において，山の知から［生じた］川や海などの知は区別のない原因をもつが，区別のない姿ではない．それゆえ不確定である．これに対して［師は］言う——</p></div>
+</div>
+<div class="mula sutra" id="b143">
+  <span class="ref">NP 1.13cd</span>
+  <div class="src deva" lang="sa">नीलादिभेदो बोधस्य वस्त्वभावे तु किंकृतः ॥ १३ ॥</div><div class="src ia vi" lang="sa-Latn">nīlādibhedo bodhasya vastvabhāve tu kiṃkṛtaḥ || 13 ||</div>
+  <div class="tr"><p>しかし事物が存在しないなら，覚知の青などの区別は何によってなされるのか．</p></div>
+</div>
+<div class="mula" id="b144">
+  <span class="ref">Prakāśa ad 1.13</span>
+  <div class="src deva" lang="sa">नानेकान्तो, नहि बाह्यार्थवादिभिस्तेषां विज्ञानमात्रमेव हेतुरिष्यतेऽपि तु संस्कारद्वारेण यथायथं बाह्यान्यपि वस्तूनि, भवतस्तु बाह्यानां वस्तूनामभावाद्विज्ञानमात्रस्यैव सर्वत्र हेतुत्वमित्येष प्रसङ्ग उक्तः । न, अस्माभिरपि वासनाभ्युपगमात् तत्कृतोऽयं भेदावभासो न ज्ञानमात्रहेतुक इत्यप्रसङ्गः । तदुक्तम् —</div>
+  <div class="tr"><p>不確定ではない．外界実在論者たちは，それら（夢の知）の原因を識だけとは考えず，潜在力を介して，それぞれに応じて外的な事物をも［原因と考える］からである．しかしあなたにとっては，外的な事物が存在しないので，識だけがどこにおいても原因であるから，この帰結が述べられたのである．【唯識派】否．われわれも潜在印象を認めているので，この区別の現れはそれによってなされたものであって，知だけを原因とするのではない．それゆえ帰結にはならない．次のように言われている——</p></div>
+</div>
+<div class="mula quote" id="b145">
+  <span class="ref">引用</span>
+  <div class="src deva" lang="sa">ज्ञानजो ज्ञानहेतुश्च संस्कारो वासनोच्यते । इति ॥</div>
+  <div class="tr"><p>知から生じ，知の原因となる潜在力（saṃskāra）が潜在印象（vāsanā）と言われる．</p></div>
+</div>
+<h3 class="sub-h" id="h1-6-4"><span class="snum">1.6.4</span>潜在印象による説明の論駁 <span class="sk"><i>vāsanānirāsaḥ</i></span></h3>
+<div class="mula" id="b146">
+  <span class="ref">Prakāśa ad 1.13</span>
+  <div class="src deva" lang="sa">अत्राप्याह —</div>
+  <div class="tr"><p>これに対しても言う——</p></div>
+</div>
+<div class="mula sutra" id="b147">
+  <span class="ref">NP 1.14ab</span>
+  <div class="src deva" lang="sa">वासनाकृत इत्येतत् पवनेरितभाषितम् ।</div><div class="src ia vi" lang="sa-Latn">vāsanākṛta ityetat pavaneritabhāṣitam |</div>
+  <div class="tr"><p>「潜在印象によってなされた」というのは，風に吹かれた者の言葉である．</p></div>
+</div>
+<div class="mula" id="b148">
+  <span class="ref">Prakāśa ad 1.14</span>
+  <div class="src deva" lang="sa">उन्मत्तप्रलपिततुल्यम् ॥</div>
+  <div class="tr"><p>狂人のうわごとに等しい［という意味である］．</p></div><div class="exp"><span class="lbl">解説</span><p>「風に吹かれた者」（pavanerita）は，体内の風（vāta）が乱れた者，すなわち狂人を言う。</p></div>
+</div>
+<div class="mula" id="b149">
+  <span class="ref">Prakāśa ad 1.14</span>
+  <div class="src deva" lang="sa">कुत इत्याह —</div>
+  <div class="tr"><p>どうしてかと言う——</p></div>
+</div>
+<div class="mula sutra" id="b150">
+  <span class="ref">NP 1.14cd</span>
+  <div class="src deva" lang="sa">तत्क्षणज्ञानतो नान्या वासना तव युज्यते ॥ १४ ॥</div><div class="src ia vi" lang="sa-Latn">tatkṣaṇajñānato nānyā vāsanā tava yujyate || 14 ||</div>
+  <div class="tr"><p>あなたにとって，潜在印象は，その刹那の知とは別のものとしては成り立たないからである．</p></div>
+</div>
+<div class="mula" id="b151">
+  <span class="ref">Prakāśa ad 1.14</span>
+  <div class="src deva" lang="sa">सापि हि वासना न तावद्विज्ञानादन्या विज्ञानव्यतिरेकेणाऽन्यस्य कस्यचिदिन्द्रियादेरपि भवद्भिरनभ्युपगमात्, अपि तु पूर्वस्माद्विज्ञानक्षणात् जातं ज्ञानान्तरक्षणहेतुभूतं विशिष्टं ज्ञानमेव वासना, अतश्चाविशिष्टत्वेनोक्तमेव, अतो न किञ्चिदेतत्, अस्माकं तु स्थिरत्वाद् बुद्धेर्वासनाधर्मान्तराण्यनेकान्यपि सम्भवन्ति, इति शरीरावस्थाविशेषं धातुसाम्यवैषम्यादि वा सुखदुःखफलं कर्म वा यथार्थप्रदर्शकम्, देवताप्रसादं वा विशिष्टवासनापरिपाकहेतुमर्थान्तरमपेक्ष्य विशिष्टाकारत्वमुपपद्यत एव । ननु क्षणिकस्यापि ज्वालादेस्तृणपर्णादिहेतुजनिता पाण्डुत्वलौहित्यादि वासना दृश्यत एव ।</div>
+  <div class="tr"><p>というのも，その潜在印象も，まず識とは別のものではない．識とは別の何か，感官などをさえ，あなた方は認めていないからである．そうではなく，前の識の刹那から生じ，別の知の刹那の原因となる特定の知こそが潜在印象である．それゆえ，区別がないものとして，すでに述べたとおりである．したがって，これは取るに足らない．しかしわれわれにとっては，知性（buddhi）が持続的なので，潜在印象という多くの別の属性もありうる．それゆえ，身体の特定の状態，体液（dhātu）の均衡・不均衡など，楽苦の果報をもたらす業，あるいは対象どおりに示すもの，あるいは神の恩寵など，特定の潜在印象が熟す原因となる別のものに依存して，特定の形をとることは十分に成り立つ．【唯識派】刹那的な炎などにも，草や葉などの原因によって生じた白さや赤さなどの潜在印象が見られるではないか．</p></div>
+</div>
+<div class="mula" id="b152">
+  <span class="ref">Prakāśa ad 1.14</span>
+  <div class="src deva" lang="sa">न, तत्स्वरूपत्वात्, स्वरूपं हि तत्तृणजन्यं विशिष्टमेवास्याः, विशिष्टमेव च पर्णादिजन्यं न त्वनवस्थितायाः काचित् वासनेति । यद्येवम्, नीलज्ञानक्षणस्यापि प्राक्तनस्य कस्यचित् तत्स्वरूपं विशिष्टमेवास्तु येन विसदृशं पर्वताकारं रसाद्याकारं वा ज्ञानमनन्तं जनयिष्यति — इत्यप्रसङ्गः । न, तस्य स्वसदृशक्षणजनकत्वेन धारावाहिकं ज्ञानेऽनभ्युपगमात् ।</div>
+  <div class="tr"><p>【答】否．それはそれ（炎）の本性だからである．というのも，草から生じたそれの本性は特定のものにほかならず，葉などから生じたものも特定のものにほかならないのであって，持続しないもの（炎）に何らかの潜在印象があるのではない．【唯識派】もしそうなら，以前の何らかの青の知の刹那にも，それの本性が特定のものであるとしよう．それによって，異質の山の形や味などの形の知を直後に生じるであろう．したがって帰結にはならない．【答】否．それ（青の知の刹那）は自分と類似した刹那を生じるものとして，流れ続ける知において［異質の知を生じることは］認められていないからである．</p></div>
+</div>
+<div class="mula" id="b153">
+  <span class="ref">Prakāśa ad 1.14</span>
+  <div class="src deva" lang="sa">ननु क्षणभेदादन्यदेव तन्नीलज्ञानमिति कार्यभेदः, तर्हि क्षणभेदाविशेषान्न कश्चित् सदृशं कार्यं जनयेतित्येकसन्तानात्मनोऽस्य शरीराद्याकारस्यापि विज्ञानस्याभावप्रसङ्गात् सर्वव्यवहाराभावः, सन्तानमूलत्वाद्भवतां व्यवहारस्य । ननु कश्चिन्नीलादिज्ञानक्षणः सदृशहेतुरपि भविष्यति । न, तर्हि क्षणभेदात् कार्यभेदः — इति पूर्वः प्रसङ्गः । न नीलज्ञानात्मनापि भेदात्, अन्यदेव तज्ज्ञानं सदृशस्य क्षणस्य हेतुरन्यदेव विसदृशस्य । कीदृशं कस्येति वाच्यम्, यादृशाद्यादृशं प्रतीयते तादृशं तस्येति प्रतीतिसमुत्पादवादिनः ।</div>
+  <div class="tr"><p>【唯識派】刹那が異なるので，その青の知は別のものであるから，結果も異なる．【答】それなら，刹那の違いには区別がないので，どれも類似した結果を生じないことになる．それゆえ，一つの相続をもつこの者の身体などの形をとる識も無いことになり，あらゆる営みが無くなってしまう．あなた方の営みは相続を根とするからである．【唯識派】ある青などの知の刹那は，類似したものの原因にもなるであろう．【答】否．それなら，刹那の違いから結果が違う，という前の帰結がある．【唯識派】否．青の知という点でも違いがあるからである．ある知は類似した刹那の原因であり，別の知は異質の［刹那の］原因である．【答】どのようなものがどのようなものの［原因］なのかが述べられねばならない．【唯識派】あるものからあるものが認められるなら，そのようなものがそのようなものの［原因］である——と，「認識による生起」を説く者たちは［言う］．</p></div><div class="exp"><span class="lbl">解説</span><p>「認識による生起を説く者」（pratītisamutpādavādin）は，仏教の「縁起」（pratītyasamutpāda）をもじった皮肉。原因を見たままに後から割り当てるだけで，何から何が生じるかの規則を説明できない，と批判する。</p></div>
+</div>
+<div class="mula" id="b154">
+  <span class="ref">Prakāśa ad 1.14</span>
+  <div class="src deva" lang="sa">तदिमे भृगुपतनस्थानश्वान इवोपस्थितोपस्थितस्य निमित्तं कल्पयन्तः कुतः किं भवतीति हेयोपादेयसाधनेष्वनुत्पन्नबुद्धयः प्रेक्षावद्भिर्दूरतः परिहार्याः, तेषां हिताहितप्राप्तित्यागायैव तत्साधनजिज्ञासायां प्रवृत्तेः । ननु सन्तानविषयासौ भविष्यति न, क्षणानां जननासम्भवेन तस्यासम्भवात् क्षणप्रवाहात्मकत्वात् तस्येति सर्वानियमपरिहारायानुभूयमानो बाह्योऽर्थः सत्यः प्रकाशात्मनो भिन्नः प्रकाश्यस्वभावोऽभ्युपगन्तव्यः, तन्न सहोपलम्भमात्रेणास्यास्मादभेदः, इति बोध्यम् इत्यपि प्रतिज्ञापदम्, व्याख्यातमिति ॥ १४ ॥</div>
+  <div class="tr"><p>それゆえ，この者たちは，ブリグの断崖の場所の犬のように，現れるものごとに原因を想定していて，何から何が生じるのかについて，捨てるべきもの・取るべきものの手段について理解が生じない者であるから，思慮ある人々によって遠くから避けられるべきである．彼ら（思慮ある人々）は，利益を得て不利益を捨てるためにこそ，その手段を知ろうとして活動するのだから．【唯識派】それ（限定）は相続を対象とするものであろう．【答】否．刹那が［それを］生じることはありえないので，それ（相続）はありえない．それは刹那の流れを本質とするからである．したがって，あらゆる無限定を避けるために，経験されている外的な対象が真実であり，照明を本質とするもの（知）とは別の，照らされるものを本性とするものとして認められねばならない．それゆえ，ただ共に知覚されるというだけで，これ（対象）がこれ（知）と区別されないということはない．以上によって「知られるべきものを」という主張の語も解説された．</p></div><div class="exp"><span class="lbl">解説</span><p>「ブリグの断崖」（bhṛgupatana）は，身を投げて死ぬための断崖。比喩の細部ははっきりしない。</p></div>
+</div>
+</section>
+<section id="s1-7" class="wrap">
+  <div class="sec-head"><span class="sec-no">1.7</span><h2>「私」という認識と自己</h2><span class="sub"><span class="ia" lang="sa-Latn">ahaṃpratyayaḥ</span> <span class="pg">kk.15–17</span></span></div>
+<div class="mula" id="b155">
+  <span class="ref">Prakāśa ad 1.14</span>
+  <div class="src deva" lang="sa">किञ्च सहोपलम्भनियमादभेदेऽपि नात्माभावः, इत्याह —</div>
+  <div class="tr"><p>さらに，共に知覚されることが決まっているので区別がないとしても，自己の非存在にはならない，と言う——</p></div>
+</div>
+<div class="mula sutra" id="b156">
+  <span class="ref">NP 1.15ab</span>
+  <div class="src deva" lang="sa">आत्मन्यसत्त्वं नो युक्तमहं प्रत्ययगोचरे ।</div><div class="src ia vi" lang="sa-Latn">ātmanyasattvaṃ no yuktamahaṃ pratyayagocare |</div>
+  <div class="tr"><p>「私」という認識の領域にある自己について，非存在は正しくない．</p></div>
+</div>
+<div class="mula" id="b157">
+  <span class="ref">Prakāśa ad 1.15</span>
+  <div class="src deva" lang="sa">अहं प्रत्ययस्य स्थिरग्राहकपरामर्शरूपत्वेनात्मविषयत्वादस्त्येवाध्यवसेयेनात्मना सहोपलम्भनियमः, इति द्वयोरपि संविद्रूपत्वसिद्धेः सत्यत्वमिति नैरात्म्याभावः । नन्वात्मनो विकल्पातीतत्वेनोक्तत्वात् । मोक्षकारिकास्वाचार्येण बुद्धिबोध्यत्वनिरासाच्च अहं प्रत्ययगोचरत्वं वाद्यसिद्धमेव । सत्यम्, आत्मादिप्रत्ययवत्तु कथञ्चिद् दूरविप्रकर्षेण सोऽपि व्यवहारार्थं तद्विषयोऽभ्युपगम्यते, इति नासिद्धिः । ननु चाध्यवसायस्यावस्तुविषयत्वादस्माकमध्यवसेयेन सहाभावो न सिद्धः ।</div>
+  <div class="tr"><p>「私」という認識は，持続する把握者を反省する姿のものなので自己を対象とするから，確定されるもの（自己）と必ず共に知覚されることは確かにある．それゆえ，両者がともに認識の姿であることが成立するので，［自己も］真実である．したがって無我はない．【問】しかし，自己は分別を超えたものであると言われたし，『モークシャ・カーリカー』において師は［自己が］知性によって知られるものであることを退けているので，［自己が］「私」という認識の領域にあることは，論者（あなた）にとって成立していないではないか．【答】その通り．しかし，自己などの認識の場合と同様に，何らかの仕方で，遠く隔たった関係によって，それもまた営みのためにそれ（私という認識）の対象であると認められる．それゆえ成立しないことはない．【唯識派】しかし，確定は非実在を対象とするので，われわれにとって，確定されるものと共にあることは成立しない．</p></div><div class="exp"><span class="lbl">解説</span><p>『モークシャ・カーリカー』はサディヨージョーティスの著作（ラーマカンタの註が現存）。自己そのものは分別を超えているが，「私」という認識は間接的に自己を対象とすると言える，という調整。</p></div>
+</div>
+<div class="mula" id="b158">
+  <span class="ref">Prakāśa ad 1.15</span>
+  <div class="src deva" lang="sa">युक्तमेतत् कदाचित् बाह्यार्थवादिनो वक्तुम्, भवतस्तु अबोधात्मनोऽसंवेद्यत्वादध्यवसायस्यापि संवेद्यत्वेन बोधरूपतयाध्यवसेयस्येव सत्त्वमिति नासिद्धिस्तेन सहभवस्येति, तर्हि वाद्यसिद्धोऽयमहंप्रत्ययाभावेऽपि स्वसंवेदनेनात्मोपलम्भाभ्युपगमात् । सत्यम्, अहमिति त्वध्यवसायेन सहभावोऽध्यवसेयतात्र हेतुः सा च तदानीं नास्तीति तेन सहोपलम्भनियमो नासिद्धः, अन्या हि अध्यवसायपरामृश्यतान्या च संविद्रूपतेति बुद्धिसंवित्प्रविवेकप्रसङ्गेन प्रदर्शितं स्वायम्भुवोद्योत एव । इह त्वनुपयोगान्नोच्यते, भवद्भिरप्युक्तम् —</div>
+  <div class="tr"><p>【答】これは外界実在論者なら言ってもよいかもしれない．しかしあなたにとっては，覚知を本質としないものは認識されないので，確定もまた認識されるものとして覚知の姿であるから，確定されるものと同様に存在する．それゆえ，それと共にあることは成立しないことはない．【唯識派】それなら，これは論者（あなた）にとって成立しない．［あなたは］「私」という認識がなくても，自己認識によって自己が知覚されると認めているからである．【答】その通り．しかしここでは，「私」という確定と共にあること，すなわち確定されるものであることが論証因であって，それがそのときにはないとしても，それ（自己）がそれ（私という確定）と必ず共に知覚されることが成立しないわけではない．なぜなら，確定によって反省されることと認識の姿であることとは別である，ということは，知性と認識との区別を論じる際に『スヴァーヤンブヴァ・ウッディョータ』において示した．ここでは役に立たないので述べない．あなた方も言っている——</p></div><div class="exp"><span class="lbl">解説</span><p>『スヴァーヤンブヴァ・ウッディョータ』は，ラーマカンタ自身の著作（聖典『スヴァーヤンブヴァ・スートラサングラハ』への註）と思われるが，現存しない。</p></div>
+</div>
+<div class="mula quote" id="b159">
+  <span class="ref">引用</span>
+  <div class="src deva" lang="sa">अशक्यसमयो ह्यात्मा चेतनानामनन्यभाक् ।<br>तेषामतः स्वसंवित्तिः नाभिजल्पानुषङ्गिणी ॥ इति ।</div>
+  <div class="tr"><p>自己は，諸々の精神的存在にとって，約束事（言語慣習）を定めることができず，他と共有されないものである．それゆえ彼らの自己認識は言語表現をともなわない．</p></div>
+</div>
+<div class="mula" id="b160">
+  <span class="ref">Prakāśa ad 1.15</span>
+  <div class="src deva" lang="sa">अत एवोभयभेदादस्य नात्र गृहीतग्राहित्वमपि तु तावन्मात्रेण प्रमाणत्वमिति दर्शयिष्यामः ।</div>
+  <div class="tr"><p>まさにそれゆえ，両者（確定と認識）が区別されるので，ここでは［「私」という認識は］すでに把握されたものを把握するもの（gṛhītagrāhin）ではなく，それだけで認識手段である，ということを示すであろう．</p></div>
+</div>
+<div class="mula" id="b161">
+  <span class="ref">Prakāśa ad 1.15</span>
+  <div class="src deva" lang="sa">ननु गौरोऽहं कृशोऽहम् इत्यनात्मनि शरीर एवाहं — प्रत्ययस्य दृष्टेर्विरुद्धो हेतुरित्यत आह —</div>
+  <div class="tr"><p>【問】「私は色白だ」「私は痩せている」というように，自己でない身体において「私」という認識が見られるので，論証因は矛盾している．それゆえ言う——</p></div>
+</div>
+<div class="mula sutra" id="b162">
+  <span class="ref">NP 1.15cd</span>
+  <div class="src deva" lang="sa">न चान्यस्मिन्नहं बुद्धिः क्वचिद्दृष्टा तु निर्गुणा ॥ १५ ॥</div><div class="src ia vi" lang="sa-Latn">na cānyasminnahaṃ buddhiḥ kvaciddṛṣṭā tu nirguṇā || 15 ||</div>
+  <div class="tr"><p>また，属性によって限定されていない「私」という知が，別のものにおいて見られることはどこにもない．</p></div>
+</div>
+<div class="mula" id="b163">
+  <span class="ref">Prakāśa ad 1.15</span>
+  <div class="src deva" lang="sa">न विशेषितत्वात्, गौरादिभिः पदार्थान्तरैर्विशेषितो हि अहंप्रत्ययो माणवकादौ सिंहादिप्रत्ययवद् गुणवृत्त्या शरीरे वर्तते, तैरविशेषितस्तु मुख्यतयात्मन्येव, स एव चात्र हेतुरुक्तो न सविशेषणः, इत्यविरुद्ध एव ॥ १५ ॥</div>
+  <div class="tr"><p>否．限定されているからである．というのも，色白などの別の事物によって限定された「私」という認識は，少年などについて「獅子」などという認識があるように，比喩的な用法（guṇavṛtti）によって身体に働く．しかしそれらによって限定されていないものは，本来の意味で自己にのみ［働く］．そしてここで論証因として述べられたのはそれ（限定されていないもの）であって，限定をともなうものではない．それゆえ矛盾ではない．</p></div>
+</div>
+<div class="mula" id="b164">
+  <span class="ref">Prakāśa ad 1.15</span>
+  <div class="src deva" lang="sa">यद्येवम्, प्रत्ययव्यतिरेकेणान्यस्य कस्यचिदात्मनः प्रत्येयस्यानुपलब्धेर्वनाद्येकत्वप्रत्ययवदहं प्रत्ययोऽपि निर्विषय एवेत्यसिद्धो हेतुः, अत्राप्याह —</div>
+  <div class="tr"><p>【唯識派】もしそうなら，認識とは別の，認識される何らかの自己は知覚されないので，「森」などの一体性の認識と同様に，「私」という認識も対象をもたないものにほかならない．それゆえ論証因は成立しない．これに対しても言う——</p></div>
+</div>
+<div class="mula sutra" id="b165">
+  <span class="ref">NP 1.16</span>
+  <div class="src deva" lang="sa">कर्तृकर्मावभासाच्च स्पष्टा दृष्टा क्वचिन्मतिः ।<br>अहमेतत्प्रपश्यामित्यतः सिद्धं स्फुटं द्वयम् ॥ १६ ॥</div><div class="src ia vi" lang="sa-Latn">kartṛkarmāvabhāsācca spaṣṭā dṛṣṭā kvacinmatiḥ |<br>ahametatprapaśyāmityataḥ siddhaṃ sphuṭaṃ dvayam || 16 ||</div>
+  <div class="tr"><p>また，行為主体と行為対象とが現れるので，ある場合には明瞭な知が見られる．「私はこれを見る」と．それゆえ［自己と対象の］二つが明瞭に成立する．</p></div>
+</div>
+<div class="mula" id="b166">
+  <span class="ref">Prakāśa ad 1.16</span>
+  <div class="src deva" lang="sa">सत्यम्, स्यात् निर्विषयो यद्यात्मा सर्वार्थप्रकाशकतया स्वतो नावभासेत्, स तु स्वसंवेदनेन विकल्पातीत एव सर्वदा भासत इत्युक्तम् । तद्विषयश्चायं प्रोक्तनयेनाहं प्रत्ययः क्वचित् अहमेतत् प्रपश्यामि इत्यादौ परामर्शविशेषे सुस्फुटानुभव एव दृष्टः-इति न वनाद्येकत्वप्रत्ययवन्निर्विषयः, तन्नासिद्धिः प्रागुक्तस्य सहोपलम्भस्येति । यद्येवं सहोपलम्भनियमादात्माद्वैतसिद्धिरितीष्टविघातः ।</div>
+  <div class="tr"><p>【答】その通り，もし自己があらゆる対象を照らすものとして自ら輝かないのなら，［「私」という認識は］対象をもたないことになろう．しかしそれは自己認識によって，分別を超えたものとして常に輝いている，と述べた．そして前述の道理によって，それを対象とするこの「私」という認識は，ある場合には「私はこれを見る」などの特定の反省において，きわめて明瞭な経験として見られる．それゆえ，森などの一体性の認識のように対象をもたないものではない．それゆえ前述の「共に知覚されること」は成立しないことはない．【唯識派】もしそうなら，共に知覚されることが決まっているので，自己の不二が成立することになり，あなたの望むところが損なわれる．</p></div>
+</div>
+<div class="mula" id="b167">
+  <span class="ref">Prakāśa ad 1.16</span>
+  <div class="src deva" lang="sa">न त्वत्पक्षेऽप्यप्रतिक्षेप्यमेवात्मसंवेदनमित्येवंपरत्वादस्य, परमार्थतस्तु अत इति अहमेतत् प्रपश्यामि इति परामर्शबुद्धेरप्यस्याः सकाशादात्मा सर्वार्थप्रकाशकत्वेन सर्वदा परामर्शनीयः अर्थस्तु तत्प्रकाश्यतया क्रमेण प्रतीयते, इत्यत्यन्तभिन्नमध्यवसीयमानत्वात् स्फुटमेतद्वयं सिद्धिमिति न भेदोऽप्ययुक्तः-इति नेष्टविघातः । तदुक्तम् —</div>
+  <div class="tr"><p>【答】否．これ（偈の前半）は，あなたの立場においても自己の認識は否定できない，ということを趣旨とするからである．しかし究極的には，「それゆえ」とは，「私はこれを見る」というこの反省の知にもとづいて，自己はあらゆる対象を照らすものとして常に反省されるべきものであり，対象はそれによって照らされるものとして順次に認識される，ということである．したがって，まったく別のものとして確定されるので，この二つは明瞭に成立している．それゆえ区別もまた不当ではない．したがって望むところが損なわれることはない．次のように言われている——</p></div>
+</div>
+<div class="mula quote" id="b168">
+  <span class="ref">引用</span>
+  <div class="src deva" lang="sa">अयमेव हि विज्ञेयो भेदो बोधार्थयोः स्फुटम् ।<br>पूर्वस्त्वनुभवाकार उत्तरश्चानुभूयते ॥ इति ॥</div>
+  <div class="tr"><p>というのも，覚知と対象とのこの違いこそが明瞭に知られるべきである．前者は経験の形をとり，後者は経験されるのである．</p></div><div class="exp"><span class="lbl">解説</span><p>第9偈の再引用。</p></div>
+</div>
+<div class="mula" id="b169">
+  <span class="ref">Prakāśa ad 1.16</span>
+  <div class="src deva" lang="sa">नन्वयं इत्यादेरद्वयविषयस्यापि विमर्शस्य दर्शनादत्रानैकान्तिकता, तदयुक्तमित्याह —</div>
+  <div class="tr"><p>【問】「これは～」などのような，不二を対象とする反省も見られるので，ここ（論証因）は不確定である．それは正しくない，と言う——</p></div>
+</div>
+<div class="mula sutra" id="b170">
+  <span class="ref">NP 1.17ab</span>
+  <div class="src deva" lang="sa">सर्वमेव हि विज्ञानं कर्तृकर्मावभासकम् ।</div><div class="src ia vi" lang="sa-Latn">sarvameva hi vijñānaṃ kartṛkarmāvabhāsakam |</div>
+  <div class="tr"><p>というのも，すべての識は行為主体と行為対象とを現すものである．</p></div>
+</div>
+<div class="mula" id="b171">
+  <span class="ref">Prakāśa ad 1.17</span>
+  <div class="src deva" lang="sa">अयं घट इत्याद्यपि विमर्शविज्ञानं न विमृश्यमात्रविषयमेव युक्तं स्वात्मनो विमर्शाभावेन परविमृश्यस्येव तद्रूपत्वासिद्धेः । स्वात्मनाप्यस्य तदानीमसंवेदनात् न सिद्धिरिति चेत्, न, संवेदनस्याप्यविमृष्टस्य गच्छतां तृणादिविषयस्येव सिद्धेः । यदाहुः —</div>
+  <div class="tr"><p>「これは壺だ」などの反省の識も，反省されるものだけを対象とすると考えるのは正しくない．自分自身についての反省がないので，他のものによって反省される［自己］の場合と同様に，それ（反省されるもの）の姿であることが成り立たないからである．【問】そのときには，それ（反省知）は自分自身によっても認識されないので，成立しない．【答】否．反省されていない認識も，歩いている者の草などについての［認識］のように成立しているからである．次のように言われている——</p></div>
+</div>
+<div class="mula quote" id="b172">
+  <span class="ref">引用</span>
+  <div class="src deva" lang="sa">संवित्तिरपरामर्शाद्विद्यमानापि वस्तुतः ।<br>तृणादिवित्तिवद्यातुः सिद्धैवाविद्यमानवत् ॥ इति ।</div>
+  <div class="tr"><p>認識は，反省されないので，実際には存在していても，歩む者の草などの認識のように，存在しないもののようにして成立している．</p></div>
+</div>
+<div class="mula" id="b173">
+  <span class="ref">Prakāśa ad 1.17</span>
+  <div class="src deva" lang="sa">तस्मादकर्तृक एव तेनासौ विमर्शनीयः, आत्मकर्तृके च विषये विमृष्टे स्वात्मापि तदुपसर्जनीभूतो विमृष्ट एव सामर्थ्याद्भवति-इति सर्वमेव विमर्शज्ञानं कर्तृकर्मद्वयविषयमेवेति नानैकान्तिकता ॥</div>
+  <div class="tr"><p>したがって，［対象が］行為主体なしに反省されるべきだとしても，自己を行為主体とする対象が反省されるときには，自己もまたそれに従属するものとして，必然的に反省されている．それゆえ，すべての反省知は行為主体と行為対象の両方を対象とするものにほかならないので，不確定ではない．</p></div>
+</div>
+<div class="mula" id="b174">
+  <span class="ref">Prakāśa ad 1.17</span>
+  <div class="src deva" lang="sa">अनुमानेनाप्येतत् सिद्धमित्याह —</div>
+  <div class="tr"><p>推論によってもこれは成立している，と言う——</p></div>
+</div>
+<div class="mula sutra" id="b175">
+  <span class="ref">NP 1.17cd</span>
+  <div class="src deva" lang="sa">त्रयं संस्मर्यते यस्मात् तदहं दृष्टवानिति ॥ १७ ॥</div><div class="src ia vi" lang="sa-Latn">trayaṃ saṃsmaryate yasmāt tadahaṃ dṛṣṭavāniti || 17 ||</div>
+  <div class="tr"><p>「私はそれを見た」と，三つのものが想起されるのだから．</p></div>
+</div>
+<div class="mula" id="b176">
+  <span class="ref">Prakāśa ad 1.17</span>
+  <div class="src deva" lang="sa">अयं घट इत्यादिविमर्शविषया स्मृतिर्भवन्ती कर्तृकर्मकरणविषया दृष्टेति कर्मकरणयोरिव पूर्वं कर्तुरपि अशब्दं विमर्शं गमयत्येवेति सर्वो विमर्शो द्वयविषय एवेति । अत एव नावस्तु विषयो विमर्शः प्रत्यक्षवद्वस्त्वन्वयव्यतिरेकानुविधानात् । अन्यैरप्युक्तम् —</div>
+  <div class="tr"><p>「これは壺だ」などの反省を対象とする想起が生じるとき，行為主体・行為対象・手段を対象とするものとして見られるので，行為対象と手段と同様に，以前の行為主体についての，言葉をともなわない反省をも知らせる．それゆえ，すべての反省は二つ（行為主体と対象）を対象とするものにほかならない．まさにそれゆえ，反省は非実在を対象とするのではない．知覚と同様に，実在との肯定的・否定的随伴に従うからである．他の人々によっても言われている——</p></div>
+</div>
+<div class="mula quote" id="b177">
+  <span class="ref">引用</span>
+  <div class="src deva" lang="sa">अस्तिह्यालोचनं ज्ञानं प्रथमं निर्विकल्पकम् ।<br>बालमूकादिविज्ञानसदृशं शुद्धवस्तुजम् ॥<br>ततः परं पुनर्वस्तुधर्मैर्जात्यादिभिर्यथा ।<br>बुद्ध्यावसीयते सापि प्रत्यक्षत्वेन सम्मता ॥ इति ।</div>
+  <div class="tr"><p>まず，無分別の見る知（ālocana）がある．幼児や唖者などの識に似た，純粋な事物から生じるものである．その後に，事物の属性である類などによって知性によって確定されるもの，それもまた知覚として認められる．</p></div><div class="exp"><span class="lbl">解説</span><p>クマーリラ『シュローカ・ヴァールッティカ』知覚章112・120。ミーマーンサー派も，分別をともなう知覚を正しい知覚と認める。</p></div>
+</div>
+<div class="mula" id="b178">
+  <span class="ref">Prakāśa ad 1.17</span>
+  <div class="src deva" lang="sa">नन्वसत्यपि वस्तुनि घटादिविमर्शो मनोराज्यादौ दृष्टः । सत्यम्, अत एव तयोर्वस्त्ववस्तुविषयत्वात् प्रत्यक्षतदाभासयोरिव भेदः । ननु वस्तुविषयत्वेनाभिमतस्यापि स एवायं घटः इत्येवमादेः पूर्वदृष्टतया विमर्शस्य प्रवृत्तेः, अधुना च पूर्वदर्शनाभावेन तदसम्भवादवस्तुविषयत्वं न, प्राग्दर्शनाभावासिद्धेः, आत्मप्रकाश एवार्थदर्शनं तच्च सर्वदास्ति, इत्युक्तम्, अतः प्राग्दृष्टतापि इदानीं तत्र वस्त्वेवेति नावस्तुविषयः, घटादौ क्षणिकत्वस्यासिद्धेरिति वक्ष्यामः ।</div>
+  <div class="tr"><p>【唯識派】しかし，事物が存在しなくても，空想などにおいて壺などの反省が見られる．【答】その通り．まさにそれゆえ，両者は実在と非実在とを対象とするので，知覚と擬似知覚のように違いがある．【唯識派】実在を対象とするとされるものでも，「これはまさにあの壺だ」というようなものは，以前に見られたものとして反省が働くので，いまは以前に見ることがないからそれはありえないから，非実在を対象とする．【答】否．以前に見ることがないことは成立しないからである．対象を見ることは自己の照明にほかならず，それは常にある，と述べた．それゆえ，以前に見られたことも，いまそこにおいて実在にほかならないので，非実在を対象とするのではない．壺などにおいては刹那性が成立しないからである，と［後に］述べるであろう．</p></div>
+</div>
+<div class="mula" id="b179">
+  <span class="ref">Prakāśa ad 1.17</span>
+  <div class="src deva" lang="sa">एवं तर्हि सन्तमसे स्पृशतोऽपि अयं घटः इत्यदृष्टानां रूपादीनामविमर्शादवस्तुविषयो मानस एष स्मार्तो विकल्पः-इति । न, तेषामेकसामग्रीप्रतिबद्धत्वेन विशिष्टात् स्पर्शलक्षणाल्लिङ्गादप्रत्यक्षाणामपि तदानीमनुमानात् । यदुक्तं भवद्भिरपि —</div>
+  <div class="tr"><p>【唯識派】それならば，真っ暗闇の中で触れている者にとっても，「これは壺だ」という［反省］は，見られていない色形などが反省されないので，非実在を対象とする，意による想起の分別である．【答】否．それら（色形など）は一つの総体に結びついているので，特定の触覚という標識から，知覚されないものであってもそのときに推論されるからである．あなた方も次のように言っている——</p></div>
+</div>
+<div class="mula quote" id="b180">
+  <span class="ref">引用</span>
+  <div class="src deva" lang="sa">एकसामग्र्यधीनस्य रूपादेरसतो गतिः ।<br>हेतुधर्मानुमानेन धूमेन्धनविकारवत् ॥ इति ।</div>
+  <div class="tr"><p>一つの総体に依存する，［知覚に］存在しない色形などの理解は，原因の属性の推論によってある．煙と燃料の変化の場合のように．</p></div>
+</div>
+<div class="mula" id="b181">
+  <span class="ref">Prakāśa ad 1.17</span>
+  <div class="src deva" lang="sa">न चानुमानविमर्शोऽपि अवस्तुविषयो वस्त्वन्वयव्यतिरेकानुविधानेन प्रमाणत्वात् प्रत्यक्षतद्विमर्शवत् । तदुक्तं भवद्भिरपि —</div>
+  <div class="tr"><p>また推論による反省も非実在を対象とするのではない．知覚とその反省のように，実在との肯定的・否定的随伴に従うことによって認識手段だからである．あなた方も次のように言っている——</p></div>
+</div>
+<div class="mula quote" id="b182">
+  <span class="ref">引用</span>
+  <div class="src deva" lang="sa">अर्थस्यासम्भवेऽभावात्प्रत्यक्षेऽपि प्रमाणता ।<br>प्रतिबद्धस्वभावस्य तद्धेतुत्वे समं द्वयम् ॥ इति ।</div>
+  <div class="tr"><p>対象がありえないときには［知が］存在しないので，知覚においても権威があるのである．本性が［対象に］結びついたものがその原因であることにおいて，両者（知覚と推論）は同じである．</p></div>
+</div>
+<div class="mula" id="b183">
+  <span class="ref">Prakāśa ad 1.17</span>
+  <div class="src deva" lang="sa">नापि अस्फुटावभासत्वेनास्यावस्तुविषयत्वं प्रत्यक्षस्याप्यर्थस्य दूरवर्तिनस्तत्सम्भवतोऽनैकान्तिकत्वात्, आगमोक्तोऽपि विमर्शस्तदागमप्रणेतृज्ञानद्वारेण वस्तुनि प्रतिबद्धत्वादवञ्चकपित्रादिवाक्यश्रुतिजनितविमर्शवद्यथार्थ एव । तदुक्तं भवद्भिरपि —</div>
+  <div class="tr"><p>また，明瞭に現れないことによって，これ（反省）が非実在を対象とするのでもない．知覚される遠くにある対象にもそれ（不明瞭さ）がありうるので，不確定だからである．聖典に説かれた反省も，その聖典の作者の知を介して事物に結びついているので，欺かない父などの言葉を聞いて生じる反省のように，対象どおりのものにほかならない．あなた方も次のように言っている——</p></div>
+</div>
+<div class="mula quote" id="b184">
+  <span class="ref">引用</span>
+  <div class="src deva" lang="sa">इष्टोऽयमर्थः शक्येते ज्ञातुं सातिशयो यदि । इति ।</div>
+  <div class="tr"><p>この対象は，もし［知が］卓越したものであれば知られうると認められている．</p></div>
+</div>
+<div class="mula" id="b185">
+  <span class="ref">Prakāśa ad 1.17</span>
+  <div class="src deva" lang="sa">प्रत्यक्षानुमानागमबहिष्कृतस्तु विमर्शो मनोराज्यादिविमर्शवद्वस्तुप्रतिबन्धाभावादवस्तुविषयोऽस्तु अहमेतत् प्रपश्यामि इति तु विमर्शः संविदितात्मार्थविषयत्वात् नावस्तुविषयः किन्तु प्रोक्तनयेन प्रत्यक्षविशेषत्वात् प्रमाणमेवेत्यतोऽप्यात्मसिद्धिः । ततश्च बोधेन इत्येतदपि प्रतिज्ञापदं व्याख्यातमिति ॥ १७ ॥</div>
+  <div class="tr"><p>しかし，知覚・推論・聖典から外れた反省は，空想などの反省のように，事物との結びつきがないので非実在を対象とするとしてよい．しかし「私はこれを見る」という反省は，認識された自己と対象とを対象とするので，非実在を対象とするのではなく，前述の道理によって特別な知覚であるから認識手段にほかならない．それゆえ，これによっても自己が成立する．そしてそれゆえ，「覚知によって」という主張の語も解説された．</p></div>
+</div>
+</section>
+<section id="s1-8" class="wrap">
+  <div class="sec-head"><span class="sec-no">1.8</span><h2>自己の持続——生まれた直後の想起による論証（対チャールヴァーカ）</h2><span class="sub"><span class="ia" lang="sa-Latn">sthiratvasiddhiḥ</span> <span class="pg">kk.18–22</span></span></div>
+<div class="mula" id="b186">
+  <span class="ref">Prakāśa ad 1.17</span>
+  <div class="src deva" lang="sa">तदेवमात्मनि साधकबाधकप्रमाणसदसत्ताभ्यां सद्व्यवहाराभावे निरस्तेऽपि लौकायतिकाः प्राहुः-अतस्त्वेवं शरीरादिव्यतिरिक्तः सर्वार्थसाक्षितया स्वसंवेद्योऽहंप्रत्ययप्रत्येयत्वेन चाभिन्नरूप एवात्मा, स तु प्रयाणकाले विनश्यति उत्पत्तिमत्वाद् घटादिवदस्थिर एव, न चायमसिद्धो हेतुः शुक्रशोणितादिपरिणामविशेषाभावे चैतन्यात्मनस्तस्योत्पत्तिदृष्टेस्तदभावे चादृष्टेर्वह्नाविव धूमस्य कार्यत्वं सिद्धं यतः, तदिदमुक्तम् चैतन्यपरिपूर्णो हि कायो जायते इति एतत् प्रतिक्षिपति —</div>
+  <div class="tr"><p>このように，自己について，論証する認識手段の存在と否定する認識手段の非存在とによって，それが存在するという営みがないという［説］は退けられた．しかしローカーヤタ派（順世派）の人々は言う．【順世派】それならば，このように，身体などとは別に，あらゆる対象の証人として自己認識され，また「私」という認識によって認識されるものとして同一の姿をした自己がある，としておこう．しかしそれは死ぬ時に滅びる．生起をもつので，壺などのように持続しないものにほかならない．またこの論証因は成立していないのではない．精液と経血などの特定の転変があれば，精神を本質とするそれの生起が見られ，それがなければ［生起は］見られないので，火における煙のように，結果であることが成立しているからである．それゆえ，「精神に満ちた身体が生まれる」と言われる．——これを退ける——</p></div><div class="exp"><span class="lbl">解説</span><p>ここからは，チャールヴァーカ（順世派）が，自己の存在を認めたうえで，それが身体とともに生じ，死とともに滅びると主張するのに対し，自己が生まれる前から存在し（前世），無始であることを論証する。</p></div>
+</div>
+<div class="mula sutra" id="b187">
+  <span class="ref">NP 1.18ab</span>
+  <div class="src deva" lang="sa">स्थिरत्वं चापि पुंसोऽत्र स्मरणादेव गम्यते ।</div><div class="src ia vi" lang="sa-Latn">sthiratvaṃ cāpi puṃso&#x27;tra smaraṇādeva gamyate |</div>
+  <div class="tr"><p>そしてここで，人の持続性もまた，まさに想起から知られる．</p></div>
+</div>
+<div class="mula" id="b188">
+  <span class="ref">Prakāśa ad 1.18</span>
+  <div class="src deva" lang="sa">स्थिरत्वं जन्मनः प्रागपि सत्ता, शुक्रशोणितादिपरिणामविशेषादुत्पत्त्यभावः । पुंसो जन्मसमनन्तरं स्मरणाद्धेतोः प्रतीयते ।</div>
+  <div class="tr"><p>持続性とは，生まれる前にも存在すること，すなわち，精液と経血などの特定の転変から生起するのではないことである．［それが］人の，生まれた直後の想起という論証因から理解される．</p></div>
+</div>
+<div class="mula" id="b189">
+  <span class="ref">Prakāśa ad 1.18</span>
+  <div class="src deva" lang="sa">तत्र तावद्धेतोरस्य व्याप्तिं साधयति —</div>
+  <div class="tr"><p>その中で，まずこの論証因の遍充を論証する——</p></div>
+</div>
+<div class="mula sutra" id="b190">
+  <span class="ref">NP 1.18cd</span>
+  <div class="src deva" lang="sa">यतोऽन्येनानुभूतेऽर्थे तदन्यस्य न जायते ॥ १८ ॥</div><div class="src ia vi" lang="sa-Latn">yato&#x27;nyenānubhūte&#x27;rthe tadanyasya na jāyate || 18 ||</div>
+  <div class="tr"><p>ある者によって経験された対象について，それとは別の者に［想起は］生じないのだから．</p></div>
+</div>
+<div class="mula" id="b191">
+  <span class="ref">Prakāśa ad 1.18</span>
+  <div class="src deva" lang="sa">स्मरणं हि विशिष्टैकाधिकरणानुभवपूर्वकं स्वात्मनि बाल्यावस्थात उत्तरकालं निश्चितमेव, यतः पटीयसोऽनुभवाद्देवदत्ताद्याश्रयान्तरगतादाश्रयान्तरे यज्ञदत्तादौ स्मरणं न दृश्यते, इति स्मरणस्य विशिष्टैकाधिकरणानुभवपूर्वकत्वेन व्याप्तिसिद्धिः ॥ १८ ॥</div>
+  <div class="tr"><p>というのも，想起が特定の同一の基体における経験を先立つものであることは，自分自身において，幼年期以後には確定している．なぜなら，デーヴァダッタなどの一つの基体にあるきわめて鮮明な経験から，ヤジュニャダッタなどの別の基体に想起が見られることはないからである．したがって，想起は特定の同一の基体における経験を先立つものであるということによって，遍充が成立する．</p></div>
+</div>
+<div class="mula" id="b192">
+  <span class="ref">Prakāśa ad 1.18</span>
+  <div class="src deva" lang="sa">पक्षधर्मत्वमप्याह —</div>
+  <div class="tr"><p>［論証因が］主題の属性であることも述べる——</p></div>
+</div>
+<div class="mula sutra" id="b193">
+  <span class="ref">NP 1.19</span>
+  <div class="src deva" lang="sa">हर्षादिलक्ष्यते येन तज्जाते यौवनस्थवत् ।<br>अर्थानुभवसंस्कारतद्व्यक्तिस्मृतिपूर्वकम् ॥ १९ ॥</div><div class="src ia vi" lang="sa-Latn">harṣādilakṣyate yena tajjāte yauvanasthavat |<br>arthānubhavasaṃskāratadvyaktismṛtipūrvakam || 19 ||</div>
+  <div class="tr"><p>生まれた者に，若者などにおけるように，喜びなどが見られる原因，それは，対象の経験の潜在力が顕現したものである想起を先立つものである．</p></div><div class="exp"><span class="lbl">解説</span><p>第19偈。生まれたばかりの赤子が乳を見て喜ぶのは，前世で乳を飲んで楽を得た経験の想起による，という古典的な前世の論証（『ニヤーヤ・スートラ』3.1.18 以下にも見える）。</p></div>
+</div>
+<div class="mula" id="b194">
+  <span class="ref">Prakāśa ad 1.19</span>
+  <div class="src deva" lang="sa">जाते लब्धशरीरजन्मिनि पुरुषे जन्मनोऽनन्तरं मुखविकासाद्यन्यथानुपपत्त्या येन कारणेन हर्षादितावल्लक्ष्यते, आदिग्रहणात् स्थानकरणाभिघातादि । यदाहुः —</div>
+  <div class="tr"><p>「生まれた者に」とは，身体を得て生まれた人において，生まれた直後に，顔がほころぶことなどが他の仕方では説明できないことによって，喜びなどがそのように見られる原因が［ある］．「など」という語によって，［発声の］場所と器官の接触などを［含める］．次のように言われている——</p></div>
+</div>
+<div class="mula quote" id="b195">
+  <span class="ref">引用</span>
+  <div class="src deva" lang="sa">आद्यः करणविन्यासः प्राणस्योर्ध्वं समीरणम् ।<br>स्थानानामविघातश्च न विना पूर्वचेतनाम् ॥ इति ।</div>
+  <div class="tr"><p>最初の器官の配置，気息を上へ吹き出すこと，［発声の］場所への接触は，以前の精神なしにはない．</p></div>
+</div>
+<div class="mula" id="b196">
+  <span class="ref">Prakāśa ad 1.19</span>
+  <div class="src deva" lang="sa">तच्च नोन्मत्त इव वातादिक्षोभजनितं तत्र तदनावृतेऽपि तदानीं सर्वस्मिन्ननुभवात्, अपि तु यौवनादिस्थे पुरुष इव तदर्थस्यार्थ्यमानस्य सुखादेस्तत्साधनस्य वा यो योऽनुभवस्तेनाहितो यो बुद्धौ संस्कारस्तस्य प्रबोधाद्यत् स्मरणं तत् तत्कारणकं लोके लक्ष्यते, इति यत्र हर्षादि तत्रावश्यं तथाभूतस्मरणमित्यतोऽनुमितानुमानेनास्य पक्षधर्मसिद्धिरित्युक्तं भवति ॥ १९ ॥</div>
+  <div class="tr"><p>そしてそれは，狂人の場合のように，風（体液）などの乱れから生じたものではない．そのとき，それ（乱れ）に覆われていない者すべてにおいても経験されるからである．そうではなく，若者などである人の場合のように，その対象として求められる楽など，あるいはその手段についての経験によって知性に置かれた潜在力が目覚めることから生じた想起，それはそれ（潜在力）を原因とするものとして世間で見られる．それゆえ，喜びなどがあるところには，必ずそのような想起がある．したがって，推論されたものからの推論によって，これ（論証因）が主題の属性であることが成立する，と言われたことになる．</p></div>
+</div>
+<div class="mula" id="b197">
+  <span class="ref">Prakāśa ad 1.19</span>
+  <div class="src deva" lang="sa">ननु सुखाद्यननुभवपूर्वकमपि यौवनाद्यवस्थावति पुरुषे हर्षादि दृश्यते, इति तत्स्मरणसिद्धावनैकान्तिकमित्याह —</div>
+  <div class="tr"><p>【問】楽などの経験を先立たなくても，若者などの状態にある人に喜びなどが見られるので，それ（想起）の論証において不確定である．それゆえ言う——</p></div>
+</div>
+<div class="mula sutra" id="b198">
+  <span class="ref">NP 1.20ab</span>
+  <div class="src deva" lang="sa">न चाप्यनुभवस्तस्य लक्ष्यतेऽनुभवे यतः ।</div><div class="src ia vi" lang="sa-Latn">na cāpyanubhavastasya lakṣyate&#x27;nubhave yataḥ |</div>
+  <div class="tr"><p>また，［喜びの］経験において，その者の［楽の］経験は見られないのだから．</p></div>
+</div>
+<div class="mula" id="b199">
+  <span class="ref">Prakāśa ad 1.20</span>
+  <div class="src deva" lang="sa">यस्मादनुभवविषये तस्य पुंसः सुखाद्यनुभवस्तदानीं सुखसाधनक्षीरपानाद्यभावद्वारेण न लक्ष्यते नास्तीति निश्चीयते । ततः सुखाद्यनुभवाभावे सतीति विशेषितं हर्षादिहेतुत्वेन प्रयुज्यमानमव्यभिचाराविशिष्टं सुखादिस्मरणं गमयति, इति नानैकान्तिकत्वम् ।</div>
+  <div class="tr"><p>なぜなら，経験の領域において，その人の楽などの経験は，そのときには楽の手段である乳を飲むことなどがないことによって見られず，無いと確定される．それゆえ，「楽などの経験がない場合に」と限定されて，喜びなどの原因として用いられる［論証因は］，逸脱のないものとして，楽などの想起を知らせる．それゆえ不確定ではない．</p></div>
+</div>
+<div class="mula" id="b200">
+  <span class="ref">Prakāśa ad 1.20</span>
+  <div class="src deva" lang="sa">ततः किमित्याह —</div>
+  <div class="tr"><p>それで何が［わかるのか］，と言う——</p></div>
+</div>
+<div class="mula sutra" id="b201">
+  <span class="ref">NP 1.20cd</span>
+  <div class="src deva" lang="sa">भवान्तरमतिक्रान्तमतः पुंसोऽनुमीयते ॥ २० ॥</div><div class="src ia vi" lang="sa-Latn">bhavāntaramatikrāntamataḥ puṃso&#x27;numīyate || 20 ||</div>
+  <div class="tr"><p>それゆえ，人には，過ぎ去った別の生が推論される．</p></div>
+</div>
+<div class="mula" id="b202">
+  <span class="ref">Prakāśa ad 1.20</span>
+  <div class="src deva" lang="sa">अतो हर्षादिलिङ्गविशिष्टात्स्मरणाद्विशिष्टैकादिकरणानुभवपूर्वकत्वेन सिद्धव्याप्तिकाज्जातस्य पुंसो भवान्तरमतिक्रान्तमनुमीयते । न तु शरीरेण सह जन्म इति, यावपि शुक्रशोणितकार्यत्वेऽस्य तद्भावभावतदभावाभावौ तावपि स्वतः प्रागभावप्रध्वंसाभावासंवेदनात् परचैतन्यस्य च परेण प्रत्यक्षीकर्तुमशक्यत्वान्न सम्भवत इति । यथा च स्थानकरणादीनामप्यत्र गमकत्वं तथा दर्शितमाचार्येण रौरववृत्तौ परमोक्षनिरासकारिकाभिः —</div>
+  <div class="tr"><p>それゆえ，喜びなどの標識によって限定された想起，すなわち特定の同一の基体における経験を先立つものとして遍充が成立している［想起］から，生まれた人に，過ぎ去った別の生が推論される．身体とともに生まれるのではない．また，これが精液と経血の結果であるとした場合の，それがあればあり，それがなければない，という二つ［の随伴］も，自分では［自己の］事前の非存在と消滅後の非存在とが認識されず，他人の精神は他人によって知覚されることができないので，ありえない．そして［発声の］場所と器官などもここで知らせるものであることは，師が『ラウラヴァ・ヴリッティ』の中の『他派解脱説批判頌』によって，次のように示したとおりである——</p></div>
+</div>
+<div class="mula quote" id="b203">
+  <span class="ref">引用</span>
+  <div class="src deva" lang="sa">जन्मान्तरानुभूतेऽर्थे स्मृतिर्जातेऽपि दृश्यते ।<br>अशनाय भवेत्सा च स्तन्यं प्रत्युपसर्पणात् ॥ इति ।</div>
+  <div class="tr"><p>前の生で経験された対象について，生まれたばかりの者にも想起が見られる．そしてそれは食べるためのものであろう．乳房の乳に近寄ることから［わかる］．</p></div><div class="exp"><span class="lbl">解説</span><p>サディヨージョーティス『他派解脱説批判頌』第44偈（チャールヴァーカの全面的消滅説の論駁の箇所）。同書の対訳ページを参照。</p></div>
+</div>
+<div class="mula" id="b204">
+  <span class="ref">Prakāśa ad 1.20</span>
+  <div class="src deva" lang="sa">तत एवावधार्यम् ॥ २० ॥</div>
+  <div class="tr"><p>そのことによって確定されるべきである．</p></div>
+</div>
+<div class="mula sutra" id="b205">
+  <span class="ref">NP 1.21ab</span>
+  <div class="src deva" lang="sa">एवं चानादिका तस्य योक्तव्या जन्ममालिका ।</div><div class="src ia vi" lang="sa-Latn">evaṃ cānādikā tasya yoktavyā janmamālikā |</div>
+  <div class="tr"><p>そしてこのようにして，彼（人）の無始の生の連鎖が結びつけられるべきである．</p></div>
+</div>
+<div class="mula" id="b206">
+  <span class="ref">Prakāśa ad 1.21</span>
+  <div class="src deva" lang="sa">एवमनेन क्रमेणानादिर्जन्मप्रबन्धः पुंसः साध्यः ॥</div>
+  <div class="tr"><p>このようにして，この順序によって，人の無始の生の連続が論証されるべきである．</p></div>
+</div>
+<div class="mula" id="b207">
+  <span class="ref">Prakāśa ad 1.21</span>
+  <div class="src deva" lang="sa">ततश्च —</div>
+  <div class="tr"><p>そしてそれゆえ——</p></div>
+</div>
+<div class="mula sutra" id="b208">
+  <span class="ref">NP 1.21cd</span>
+  <div class="src deva" lang="sa">अनादिधर्मयोगित्वादविनाश्यादिसम्भवः ॥ २१ ॥</div><div class="src ia vi" lang="sa-Latn">anādidharmayogitvādavināśyādisambhavaḥ || 21 ||</div>
+  <div class="tr"><p>無始という属性と結びついているので，不滅などが可能である．</p></div>
+</div>
+<div class="mula" id="b209">
+  <span class="ref">Prakāśa ad 1.21</span>
+  <div class="src deva" lang="sa">उत्पत्तिमत्वाद्धि घटादिवदनित्यत्वमस्योक्तं भवद्भिः, तच्चानादित्वान्न सम्भवति — इत्यविनश्वरोऽप्यात्मा, — इति सिद्धम् ॥ २१ ॥</div>
+  <div class="tr"><p>というのも，生起をもつので壺などのように無常である，とあなた方はこれ（自己）について言ったが，それは無始であるのでありえない．それゆえ，自己は不滅でもある，ということが成立した．</p></div>
+</div>
+<div class="mula" id="b210">
+  <span class="ref">Prakāśa ad 1.21</span>
+  <div class="src deva" lang="sa">ननु चानादेरप्यस्य मोक्षे परमात्मलयादिव प्रदीपनिर्वाणवादिनामिव वा जीवात्मवादिनां विनाशो भविष्यति, इत्याह —</div>
+  <div class="tr"><p>【問】無始であっても，解脱において，最高我への融没のように，あるいは灯火の消滅を説く者たち（仏教徒）のように，個我を説く者たちにとっても［自己の］消滅があるであろう．それゆえ言う——</p></div>
+</div>
+<div class="mula sutra" id="b211">
+  <span class="ref">NP 1.22ab</span>
+  <div class="src deva" lang="sa">शुद्धे प्रमुक्तविज्ञाने सर्वोपप्लवहानितः ।</div><div class="src ia vi" lang="sa-Latn">śuddhe pramuktavijñāne sarvopaplavahānitaḥ |</div>
+  <div class="tr"><p>［解脱とは，］あらゆる災いが除かれることによって，識が清浄で解き放たれたものとなるときである．</p></div>
+</div>
+<div class="mula" id="b212">
+  <span class="ref">Prakāśa ad 1.22</span>
+  <div class="src deva" lang="sa">नास्माकमात्मनाशे मोक्षोऽपि तु सर्वबन्धनिवृत्तिः सर्वज्ञत्वाभिव्यक्तिश्चेति वक्ष्यामः ।</div>
+  <div class="tr"><p>われわれにとって，解脱は自己の消滅ではなく，あらゆる束縛の止滅と全知性などの顕現である，と［後に］述べるであろう．</p></div><div class="exp"><span class="lbl">解説</span><p>解脱を自己の消滅とする説（ヴェーダーンタの融没説，仏教の涅槃）への言及。シッダーンタでは，解脱した魂は消滅せず，本来の全知性・全能性を顕わにしてシヴァと同等になる。サディヨージョーティス『他派解脱説批判頌』の主題でもある。</p></div>
+</div>
+</section>
+<section id="s1-9" class="wrap">
+  <div class="sec-head"><span class="sec-no">1.9</span><h2>刹那滅論の論駁（1）——存在性という論証因</h2><span class="sub"><span class="ia" lang="sa-Latn">kṣaṇikatvanirāsaḥ</span> <span class="pg">k.22</span></span></div>
+<div class="mula" id="b213">
+  <span class="ref">Prakāśa ad 1.22</span>
+  <div class="src deva" lang="sa">तदेवं प्रवृत्तिफलभोक्ता च, इति प्रतिज्ञापदमामुत्रिकफलविषयतया व्याख्यातम्, अधुनैहिकफलविषयतया दर्शयितुं क्षणिको ग्राहकात्मा इति शाक्यपक्षो न केवलं प्राक्प्रदर्शितबाधकप्रमाणसद्भावादयुक्तो, यावत् साधकप्रमाणाभावादपीत्याह —</div>
+  <div class="tr"><p>このようにして，「そして活動の果報を享受する者」という主張の語は，来世の果報を対象とするものとして解説された．いまや現世の果報を対象とするものとして示すために，「把握者の自己は刹那的である」という仏教徒の立場は，前に示した否定する認識手段があるので正しくないだけでなく，論証する認識手段がないからでもある，と言う——</p></div>
+</div>
+<div class="mula sutra" id="b214">
+  <span class="ref">NP 1.22cd</span>
+  <div class="src deva" lang="sa">क्षणिकत्वस्य नो मानं भेदादर्शनतोऽस्ति हि ॥ २२ ॥</div><div class="src ia vi" lang="sa-Latn">kṣaṇikatvasya no mānaṃ bhedādarśanato&#x27;sti hi || 22 ||</div>
+  <div class="tr"><p>刹那性には認識手段がない．［前後の自己の］区別は見られないのだから．</p></div>
+</div>
+<div class="mula" id="b215">
+  <span class="ref">Prakāśa ad 1.22</span>
+  <div class="src deva" lang="sa">तथा हि अश्रावणः शब्दः इतिवदयं पक्षः प्रत्यक्षनिराकृतो भेदादर्शनात् स्वसंवेदनप्रत्यक्षेणानारोपितस्य तदभेदस्य प्रोक्तनयेन प्रकाशनादित्यर्थः । किं च न सन्ति प्रमाणानि प्रमेयार्थानि इतिवत् स्ववचननिराकृतः प्रमाणाभाव इवैतस्य क्षणिकत्वेऽस्य प्रतिज्ञावचनस्यानुपपत्तेः, पौर्वापर्यरहितो हि कालः क्षण इति भवतामभ्युपगमः, अनेकक्षणनिर्वर्त्य चैतद्वचनं कथं क्षणो निर्वर्तयेदिति विरोधः । सत्यम्, अत एवास्माभिः पक्षप्रयोगो नेष्यते त्रिरूपादेव लिङ्गात् साध्यसिद्धेः, तदपि तर्हि अत्र लिङ्गमुच्यताम् ।</div>
+  <div class="tr"><p>すなわち，「音は聴かれない」というのと同じく，この主張は知覚によって退けられている．「区別が見られないから」とは，前述の道理によって，それ（自己）の付託されたのでない無区別が，自己認識という知覚によって照らされているから，という意味である．さらに，「認識手段は認識対象をもたない」というのと同じく，［この主張は］自らの言葉によって退けられている．認識手段の非存在［を説く主張］と同様に，これ（主張者）が刹那的であるなら，この主張の言葉が成り立たないからである．というのも，前後を欠いた時が刹那である，というのがあなた方の承認であり，この言葉は多くの刹那によって作られるものなのに，どうして［一つの］刹那が作り出せようか．したがって矛盾である．【仏教徒】その通り．まさにそれゆえ，われわれは主張命題を用いることを認めない．三つの特徴をもつ標識だけから，論証されるべきものが成立するからである．【答】それならここでも，その標識が述べられるべきである．</p></div><div class="exp"><span class="lbl">解説</span><p>「三つの特徴」（trairūpya）は，仏教論理学における正しい論証因の条件：①主題に属すること，②同類にあること，③異類にないこと。ダルマキールティ以降の仏教徒は，主張命題を論証式の必須の支分とは認めない。</p></div>
+</div>
+<div class="mula" id="b216">
+  <span class="ref">Prakāśa ad 1.22</span>
+  <div class="src deva" lang="sa">ननु यत् सत् तत् सर्वं क्षणिकम्, क्षणिकत्वाभावे सत्त्वाभावः, सन् च ग्राहकात्मा — इति सत्त्वाख्यमेव हेतुः । यद्येवं विरुद्धोऽयं हेतुः सत्त्वस्याक्षणिकत्वेन सर्वत्र घटादौ दृष्टान्ते व्याप्तिसिद्धेः । ननु विद्युज्वालादिरत्र दृष्टान्तो न, तस्याप्यस्मदादिगोचरत्वेनानेकक्षणरूपत्वात् । असर्वदृशां क्षणविषयव्यवहारस्य भवद्भिरप्यनभ्युपगमात् क्षणरूपत्वे वानैकान्तिक एव । ननु शुद्धं सत्त्वमत्र हेतुः, यद्येवमसिद्धः नहि सत्त्वमात्रमक्षणिकत्वरहितं क्वचिद्धर्म्यन्तरेऽपि सिद्धम् । ननु विजातीय व्यावृत्तिद्वारेण प्रतिनियतभागाभिनिवेशित्वाद्विकल्पानां घटादावपि लोहितो</div>
+  <div class="tr"><p>【仏教徒】およそ存在するものはすべて刹那的である．刹那性がなければ存在性もない．そして把握者の自己は存在する．したがって，存在性こそが論証因である．【答】もしそうなら，この論証因は矛盾因である．存在性は，壺などあらゆる喩例において非刹那性との遍充が成立しているからである．【仏教徒】ここでは稲妻や炎などが喩例である．【答】否．それもまた，われわれなどの［知覚の］領域にあるので，多くの刹那を姿とするものだからである．全知者でない者にとって刹那を対象とする営みは，あなた方も認めていないからである．あるいは［それが］刹那を姿とするなら，不確定にほかならない．【仏教徒】ここでは純粋な存在性が論証因である．【答】もしそうなら成立しない．非刹那性を欠いた単なる存在性は，他のどの属性保持者においても成立していないからである．【仏教徒】分別は，異類のものの排除を介して特定の部分に向かうものなので，壺などにおいても「赤い」</p></div><div class="exp"><span class="lbl">解説</span><p>ダルマキールティの刹那滅論証の一つ「存在性からの論証」（sattvānumāna）：存在するもの（効果的作用をなすもの）はすべて刹那的である。以下，ラーマカンタはこの論証因が矛盾・不成立・不確定のいずれかに陥ることを詳しく論じる。</p></div>
+</div>
+<div class="mula" id="b217">
+  <span class="ref">Prakāśa ad 1.22</span>
+  <div class="src deva" lang="sa">मृण्मयः परिवर्तुलः इत्यादि विकल्पान्तरविषयलौहित्यपरिहारेण सत्त्वविकल्पः प्रवर्तमानः सत्त्वं शुद्धमेव विषयीकरोति — इति कथमसिद्धः ।</div>
+  <div class="tr"><p>「土製の」「丸い」などの別の分別の対象である赤さなどを除いて働く存在性の分別は，まさに純粋な存在性を対象とする．どうして成立しないことがあろうか．</p></div>
+</div>
+<div class="mula" id="b218">
+  <span class="ref">Prakāśa ad 1.22</span>
+  <div class="src deva" lang="sa">यदुक्तम् —</div>
+  <div class="tr"><p>次のように言われている——</p></div>
+</div>
+<div class="mula quote" id="b219">
+  <span class="ref">引用</span>
+  <div class="src deva" lang="sa">यावन्तोऽंशसमारोपास्तन्निरासेन निश्चयाः ।<br>तावन्त एव शब्दाश्च तेन ते भिन्नगोचरा ॥ इति ।</div>
+  <div class="tr"><p>部分の付託がある数だけ，それを退けることによる確定がある．まさにそれだけの数の言葉がある．それゆえそれらは異なる対象をもつ．</p></div>
+</div>
+<div class="mula" id="b220">
+  <span class="ref">Prakāśa ad 1.22</span>
+  <div class="src deva" lang="sa">युक्तमेतद्धर्मान्तरविषयं न तु अक्षणिकविषयं तेन विना विकल्पत्वानुपपत्तेः, सर्वो हि विकल्पः प्राग्दृष्टतया स एवायम् इति प्रवर्तमानो विकल्पतामासादयति । योजना कल्पनेत्ययोजकत्वेन निर्विकल्पत्वप्रसङ्गात्, योजनयैव चार्थ इवात्मन्यप्यक्षणिकतानिश्चयः । नहि आत्मन्यपि क्षणिकत्वे सति विशिष्टशब्दवाच्यतया अयं घटः इत्यपि योजनोपपद्यते । यदुक्तम् —</div>
+  <div class="tr"><p>【答】これは他の属性を対象とする場合には正しいが，非刹那性を対象とする場合はそうではない．それ（非刹那性）なしには分別であることが成り立たないからである．なぜなら，すべての分別は，以前に見られたものとして「これはまさにあれだ」と働くことによって分別であることを得る．「結びつけることが分別である」［と定義されるので］，結びつけるものでなければ無分別であることになってしまうからであり，また結びつけることによってこそ，対象と同様に自己についても非刹那性の確定があるからである．なぜなら，自己についても刹那的であるなら，特定の言葉によって表されるものとして「これは壺だ」という結びつけも成り立たないからである．次のように言われている——</p></div>
+</div>
+<div class="mula quote" id="b221">
+  <span class="ref">引用</span>
+  <div class="src deva" lang="sa">तद्दृष्टावेव दृष्टेषु संवित्सामर्थ्यभाविनः ।<br>स्मरणादभिलाषेण व्यवहारः प्रवर्तते ॥ इति ।</div>
+  <div class="tr"><p>それを見たときにのみ，見られたものについて，認識の能力から生じる想起と願望とによって，営みが働く．</p></div>
+</div>
+<div class="mula" id="b222">
+  <span class="ref">Prakāśa ad 1.22</span>
+  <div class="src deva" lang="sa">तद् योजनात्मकत्वाद् योजयितव्यार्थवत् आत्मापि योजकत्वेन तदुपसर्जनीभूतोऽक्षणिकतया निश्चित एव सर्वेण विकल्पेन भवति, — इति न धर्मान्तरं लौहित्यादिकमिव सत्त्वविकल्पेनाक्षणिकत्वमपि परिहर्तुं शक्यमिति शुद्धः सत्त्वाख्यो हेतुरसिद्ध एवेति । यदि शुद्धोऽयं हेतुस्ततो नित्यानित्ययोरेकेनान्वितत्वाद्वस्तुधर्मत्वेनोभयबहिर्भावायोगाद् शब्दानित्यत्वादौ श्रावणत्वादिवदसाधारणानैकान्तिकः । यथादृष्टान्वितस्तु न शुद्धोऽतश्च विरुद्धः, इत्युक्तम् ।</div>
+  <div class="tr"><p>それゆえ，［分別は］結びつけることを本質とするので，結びつけられるべき対象と同様に，自己もまた結びつけるものとしてそれに従属して，あらゆる分別によって非刹那的なものとして確定されることになる．それゆえ，赤さなどの他の属性のように，存在性の分別によって非刹那性をも除くことはできない．したがって，存在性と呼ばれる純粋な論証因は成立しないものにほかならない．またもしこの論証因が純粋なものなら，［それは］常住なものと無常なものの一方と随伴するはずであり，事物の属性として両方の外にあることはありえないのに［どちらとの随伴も確かめられない］から，音の無常性などにおける「聴かれること」などのように，共通しない不確定因（asādhāraṇānaikāntika）となる．見られたとおりのものと随伴するなら純粋ではなく，それゆえ矛盾因である，と述べた．</p></div>
+</div>
+<div class="mula" id="b223">
+  <span class="ref">Prakāśa ad 1.22</span>
+  <div class="src deva" lang="sa">सर्वस्य च सतः क्षणिकत्वेन व्याप्तिप्रदर्शनतोऽक्षणिकस्य परमार्थसतो वैधर्म्यदृष्टान्तस्यानुपपत्तिः, विपक्षव्यावृत्त्यसम्भवेन केवलान्वयी, अयं हेतुः स्यादगमकः, त्रिरूपकस्यैव गमकत्वेन हेतोरुक्तत्वात् । न विपक्षाद्व्यावृत्तिर्हेतोस्तृतीयरूपम्, येनैष दोषः स्यात्, अपि तु साध्याभावे साधनाभावात्मको व्यतिरेकोऽत एव ततोऽन्यस्तद्विरुद्धस्तदभावो विपक्षोऽस्याभिरुक्तः स चास्यास्ति, इति न केवलान्वयित्वम् । तदुक्तम् —</div>
+  <div class="tr"><p>また，存在するものはすべて刹那的であるという遍充を示すことによって，非刹那的で究極的に存在するもの，すなわち異類の喩例がありえないので，異類からの排除がありえないから，この論証因は肯定的随伴だけのもの（kevalānvayin）となり，知らせるものではないであろう．三つの特徴をもつものだけが論証因として知らせるものだと言われているからである．【仏教徒】異類からの排除が論証因の第三の特徴なのではない．それによってこの過失があるような［ことはない］．そうではなく，論証されるべきものがないときには論証するものがない，ということを本質とする否定的随伴であり，まさにそれゆえ，それとは別の，それと矛盾する，その非存在が異類であるとわれわれは言ったのであり，それはこれ（論証因）にある．それゆえ肯定的随伴だけのものではない．次のように言われている——</p></div>
+</div>
+<div class="mula quote" id="b224">
+  <span class="ref">引用</span>
+  <div class="src deva" lang="sa">तस्माद्वैधर्म्यदृष्टान्तो नेष्टोऽवश्यमिहाश्रयः ।<br>तदभावेऽपि तन्नेति वचनादपि तद्गतेः ॥ इति ।</div>
+  <div class="tr"><p>それゆえ，ここでは異類の喩例が必ずしも拠り所として求められるのではない．それがなくても，「それがなければそれはない」という言明からも，それ（否定的随伴）が理解されるのだから．</p></div>
+</div>
+<div class="mula" id="b225">
+  <span class="ref">Prakāśa ad 1.22</span>
+  <div class="src deva" lang="sa">यद्येवं सन्दिग्धव्यतिरेकोऽयं हेतुर्वचनगम्यस्यार्थस्य सन्दिग्धरूपत्वात् निधिमानयं भूभागः इतिवत् । निश्चितरूपत्वे हि प्रतिज्ञामात्रादेव साध्यसिद्धेः किमनेनासद्धेतूपन्यासायासेन । ननु वैधर्म्यदृष्टान्ताभावेऽपि, अस्य विपक्षे बाधकप्रमाणबलाद्व्यतिरेकनिश्चयोऽस्ति, इति न सन्दिग्धव्यतिरेकिता । यद्येवं तदेव बाधकं प्रमाणं प्रथममुपन्यसनीयं तेन विना हेत्वभिधानस्यास्यानभिधानसमानत्वात् । नन्वक्षणिकस्य सतो विनाशहेत्वयोगादिति, नास्य विरुद्धत्वात्, विनाशहेत्वयोगो ह्यविनाशं साधयति न तु क्षणिकत्वम् ।</div>
+  <div class="tr"><p>【答】もしそうなら，この論証因は否定的随伴が疑わしい．言明によって理解されるべき事柄は疑わしい姿のものだからである．「この土地には宝がある」というのと同様に．なぜなら，確定した姿のものなら，主張だけで論証されるべきものが成立するので，この誤った論証因を提示する骨折りに何の用があろうか．【仏教徒】異類の喩例がなくても，これには，異類における否定する認識手段の力によって否定的随伴の確定がある．それゆえ否定的随伴が疑わしいことはない．【答】もしそうなら，その否定する認識手段こそがまず提示されるべきである．それなしには，この論証因を述べることは述べないことに等しいからである．【仏教徒】非刹那的な存在には消滅の原因がありえないから［というのが否定する認識手段である］．【答】否．これは矛盾因だからである．消滅の原因がありえないことは不滅を論証するのであって，刹那性を［論証するの］ではない．</p></div>
+</div>
+<div class="mula" id="b226">
+  <span class="ref">Prakāśa ad 1.22</span>
+  <div class="src deva" lang="sa">एवं तर्हि दृष्टत्वेन विशेष्यते, घटादीनां हि अविनश्वरस्वभावत्वे दृष्टस्य कृतकत्वादिनानुमितस्य वा विनाशस्य हेतुरसमर्थ एव विनश्वरस्वभावत्वे वा व्यर्थः, स्वभावादेव विनाशसिद्धेः । स्वभावस्य चाविशेषात् प्रतिक्षणं सतो विनाशः सिध्यति, इति । यद्येवमसिद्धो ग्राहकात्मनो विनाशहेत्वदर्शनस्य प्रतिपादितत्वाद् दृष्टविनाशादेव च, विपक्षादनेनास्य हेतोर्व्यतिरेकः सिध्यतीति, न अदृष्टविनाशात् परमाण्वादेः सम्भाव्यमानादिति पुनरपि सन्दिग्धविपक्षव्यावृत्तिरयमनैकान्तिक एव, न च विनाशहेतोरत्रासामर्थ्यमेव वैयर्थ्यं वा — इति वक्ष्यामः ।</div>
+  <div class="tr"><p>【仏教徒】それなら，「見られた［消滅］」によって限定される．なぜなら，壺などが不滅の本性をもつなら，見られた，あるいは作られたものであることなどによって推論された消滅の原因は無力であり，滅びる本性をもつなら無用である．本性によってこそ消滅が成立するからである．そして本性は［刹那ごとに］区別がないので，存在するものの刹那ごとの消滅が成立する．【答】もしそうなら，［論証因は］成立しない．把握者の自己については消滅の原因が見られないことが論証されたからである．また，これによってこの論証因の異類からの否定的随伴が成立するのは，見られた消滅からだけであって，見られない消滅をもつ，ありうると考えられる極微などからではないので，やはり異類からの排除が疑わしいから，これは不確定にほかならない．また，消滅の原因がここで無力であるとか無用であるということはない，と［後に］述べるであろう．</p></div><div class="exp"><span class="lbl">解説</span><p>刹那滅論のもう一つの柱「消滅は原因をもたない」（vināśahetvayoga）。消滅の原因は，滅びない本性のものには無力，滅びる本性のものには無用であるから，ものは本性上，生じた次の刹那に滅びる，という論。</p></div>
+</div>
+<div class="mula" id="b227">
+  <span class="ref">Prakāśa ad 1.22</span>
+  <div class="src deva" lang="sa">तर्हि नित्यस्य क्रमयौगपद्याभ्यामर्थक्रियाविरोधात्, इत्येतद्विपक्षे सर्वत्रास्तु बाधकं प्रमाणम्, न, आश्रयासिद्धत्वादिदमप्यप्रमाणमेव, नहि नित्यः कश्चिदर्थो भवद्भिरभ्युपगम्यते यत्रायं हेतुः सिद्धः स्यात् । प्रतिवादिनः सिद्धत्वाद्धेतुरेवेति चेत्, कथं तस्य सिद्धिः, धर्मिणः सिद्धत्वादिति चेत्, स कुतोऽस्य सिद्धः, प्रमाणेन यदि, वादिनोऽपि सिद्ध एव वस्त्वधिष्ठानत्वात् प्रमाणस्येति कथं नित्यप्रतिक्षेपः, अथाप्रमाणादभ्युपगममात्रात् तस्य सिद्ध इत्युच्यते, यद्येवमसदेवासौ कथं वस्तु साधयेत्, वस्तुनो हि वस्तुसिद्धिरित्युक्तम् ।</div>
+  <div class="tr"><p>【仏教徒】それなら，常住なものには順次にも同時にも効果的作用がありえないということ，これを異類におけるあらゆる場合の否定する認識手段としよう．【答】否．これも拠り所が成立していないので認識手段ではない．なぜなら，あなた方はどんな常住のものも認めていないので，そこにこの論証因が成立するような［拠り所はない］．【仏教徒】対論者にとって成立しているので，論証因にほかならない．【答】どうしてそれが［対論者にとって］成立しているのか．【仏教徒】属性保持者が成立しているから．【答】それは彼にとってどうして成立しているのか．もし認識手段によってなら，論者（あなた）にとっても成立している．認識手段は事物に基づくからである．それならどうして常住なものを否定するのか．もし認識手段によらず，単なる承認によってそれが成立していると言うなら，それは非存在にほかならないから，どうして事物を論証できようか．事物からこそ事物が成立する，と述べたからである．</p></div><div class="exp"><span class="lbl">解説</span><p>「順次にも同時にも効果的作用がありえない」（kramayaugapadyavirodha）は，常住のものは結果を順次に生むことも一度に生むこともできないので効果的作用をもたず，したがって存在しない，という刹那滅論の論法。</p></div>
+</div>
+<div class="mula" id="b228">
+  <span class="ref">Prakāśa ad 1.22</span>
+  <div class="src deva" lang="sa">ननु यत्र क्रमयौगपद्याभ्यामर्थक्रिया तत्र क्षणिकत्वं क्षणिकत्वाभावे तु क्रमयौगपद्याभ्यामर्थक्रियाभावः, इति धर्मयोर्व्याप्तिमात्रप्रदर्शनेन धर्मिणः कस्यचिदाश्रयात् नाश्रयासिद्धता, अत्र दोषः । यदाहालङ्कारकारः —</div>
+  <div class="tr"><p>【仏教徒】順次と同時とによって効果的作用があるところには刹那性があり，刹那性がなければ順次と同時とによる効果的作用もない，というように，二つの属性の遍充だけを示すことによって，何らかの属性保持者を拠り所とするのではないので，拠り所が成立しないことはここでは過失ではない．『アランカーラ』の作者が言うとおりである——</p></div>
+</div>
+<div class="mula quote" id="b229">
+  <span class="ref">引用</span>
+  <div class="src deva" lang="sa">प्रसङ्गसाधनमिदं नाश्रयासिद्धता ततः ।<br>यद्येवं स्यादिदमपि न चोभयमितीष्टिता ॥ इति ।</div>
+  <div class="tr"><p>これは帰謬の論証（prasaṅgasādhana）であり，それゆえ拠り所が成立しないことはない．「もしそうならこれもそうなるであろう」，しかし両者ともに［事実では］ない，ということが意図されている．</p></div><div class="exp"><span class="lbl">解説</span><p>『アランカーラ』はプラジュニャーカラグプタ『プラマーナ・ヴァールッティカ・アランカーラ』。</p></div>
+</div>
+<div class="mula" id="b230">
+  <span class="ref">Prakāśa ad 1.22</span>
+  <div class="src deva" lang="sa">यद्येवमपक्षधर्मत्वेन न्यूनत्वादयमहेतुरेव कथमस्य विपक्षव्यावृत्तिं साधयेत्, नहि अन्वयव्यतिरेकावेव हेतोर्लक्षणं त्रिरूपस्यैव हेतुत्वेनोक्तत्वात्, प्राग्वच्च व्याप्तिरपि अत्रासिद्धा — इति दर्शयिष्यामः । धर्मोत्तरास्त्वाहुः — सत्त्वं हि क्रमयौगपद्याभ्यां व्याप्तम्, अतः क्रमयौगपद्याभावेन सत्त्वाभावोऽत्र व्यापकानुपलब्ध्या साध्यस्तत् नाश्रयासिद्धत्वमभावस्य शशविषाणादाविव नित्ये धर्मिणि सिद्धत्वात् । भावात्मनो हि हेतोस्तत्रैष दोषोऽत एव प्रसङ्गविपर्ययनिष्ठः प्रसङ्गहेतुः इति । एतदयुक्तं भवद्भिरपि स्वसाध्यप्रतिबद्ध एव हेतुरुच्यते । यदुक्तम् —</div>
+  <div class="tr"><p>【答】もしそうなら，主題の属性でないので欠けているから，これは論証因ではない．どうしてこれの異類からの排除を論証しようか．肯定的・否定的随伴だけが論証因の特質なのではなく，三つの特徴をもつものだけが論証因であると言われているからである．また前と同様に，遍充もここでは成立していない，と示すであろう．他方，ダルモーッタラの徒たちは言う．「存在性は順次と同時とによって遍充されている．それゆえ，順次と同時がないことによって，ここでは遍充するものの非知覚によって存在性の非存在が論証されるべきである．したがって拠り所が成立しないことはない．非存在は，兎の角などにおけるように，常住の属性保持者においても成立するからである．なぜなら，存在を本質とする論証因の場合にこそ，そこにこの過失がある．まさにそれゆえ，帰謬の論証因は帰謬の逆［の論証］を目的とする」と．【答】これは正しくない．あなた方も，自らの論証されるべきものと結びついたものこそを論証因と言うからである．次のように言われている——</p></div>
+</div>
+<div class="mula quote" id="b231">
+  <span class="ref">引用</span>
+  <div class="src deva" lang="sa">कार्यकारणभावाद्वा स्वभावाद्वा नियामकात् ।<br>अविनाभावनियमः — ॥ इति ।</div>
+  <div class="tr"><p>結果と原因の関係によって，あるいは限定する本性によって，不可離関係（avinābhāva）の限定がある……</p></div>
+</div>
+<div class="mula" id="b232">
+  <span class="ref">Prakāśa ad 1.22</span>
+  <div class="src deva" lang="sa">न चाभावरूपहेतोरत्यन्तावस्तुनः क्वचित् प्रतिबन्धः सम्भवति — इत्यहेतुता । यदाहालङ्कारोऽपि —</div>
+  <div class="tr"><p>そして，まったくの非実在である非存在を姿とする論証因には，どこにも結びつき（pratibandha）がありえない．それゆえ論証因ではない．『アランカーラ』も次のように言う——</p></div>
+</div>
+<div class="mula quote" id="b233">
+  <span class="ref">引用</span>
+  <div class="src deva" lang="sa">अभावमात्रके हेतौ क्व किं केन प्रसाध्यताम् । इति ।</div>
+  <div class="tr"><p>単なる非存在を論証因とするなら，どこで何が何によって論証されようか．</p></div>
+</div>
+<div class="mula" id="b234">
+  <span class="ref">Prakāśa ad 1.22</span>
+  <div class="src deva" lang="sa">प्रतिबन्धो हि नाभावरूपता, इत्यसिद्धत्वमुक्तम्, शशविषाणादीनां तु विकल्पकल्पितत्वेनाभावव्यवहारादिमात्रविषयत्वं काल्पनिकमेव सिद्धम्, न तु कस्यचित् साधनतयेत्यविरोधः, अत एवानुपलब्धेः प्रतिपत्त्यवसायवशादभावसाधनत्वम्, परमार्थतस्तु वस्तुनो विशिष्टाद्विशिष्टस्य वस्तुनः सिद्धेः स्वभावहेतुतैवेत्युक्तं भवद्भिरेव —</div>
+  <div class="tr"><p>というのも，結びつきは非存在を姿とするものではない．それゆえ［論証因は］成立しないと述べた．他方，兎の角などは分別によって想定されたものとして，非存在の言語表現などだけの対象であることが想定上成立しているのであって，何かの論証手段として［成立しているの］ではない．それゆえ矛盾はない．まさにそれゆえ，非知覚は，理解の確定の力によって非存在の論証手段であるが，究極的には特定の事物から特定の事物が成立するので本性因にほかならない，とあなた方自身が言っている——</p></div>
+</div>
+<div class="mula quote" id="b235">
+  <span class="ref">引用</span>
+  <div class="src deva" lang="sa">प्रयोगः केवलं भिन्नः सर्वत्रार्थो न भिद्यते । इति ।</div>
+  <div class="tr"><p>論証式だけが異なるのであって，どこにおいても意味は異ならない．</p></div>
+</div>
+<div class="mula" id="b236">
+  <span class="ref">Prakāśa ad 1.22</span>
+  <div class="src deva" lang="sa">न किञ्चिदेतत् । अन्ये पुनराहुः — यदेव सपक्षत्वेन घटादीष्टं तदेव तावद्विपक्षत्वेनापि, तन्निष्ठं च बाधकं प्रमाणमिति कुतोऽस्या श्रयासिद्धता । यद्येवं पुरुषेच्छाकृतास्य सपक्षविपक्षादिव्यवस्था न वस्तुतः, इति पक्षसपक्षान्यतरत्वादेरिवानुमानाभासता, न च सपक्ष एव विपक्षः सम्भवति साध्यभावाभावयोरत्यन्तविरोधात् न वस्तुतोऽस्य सपक्षत्वाद्विपक्षत्वं तु घटादेरारोप्य बाधकेन प्रमाणेन निषिध्यते, यदि घटादेरक्षणिकत्वं स्यात् ततोऽक्षणिकस्य क्रमयौगपद्याभ्यामर्थक्रियाविरोधः स्यात्, करोति चार्थक्रियामतः क्षणिक इति ।</div>
+  <div class="tr"><p>［このように，ダルモーッタラの徒の説は］取るに足らない．また他の人々は言う．「同類として認められた壺などこそが，まず異類としても［立てられ］，そこに否定する認識手段がある．それゆえ，どうして拠り所が成立しないことがあろうか」と．【答】もしそうなら，これの同類・異類などの確定は人の欲求によってなされたものであって，事物によるのではないので，「主題と同類のどちらか一方であること」などと同様に，擬似推論である．また，同類そのものが異類であることはありえない．論証されるべきものの存在と非存在とはまったく矛盾するからである．【他の人々】実際には［壺は］同類であるが，異類であることが壺などに付託されて，否定する認識手段によって否定されるのである．「もし壺などに非刹那性があるなら，非刹那的なものには順次・同時による効果的作用は矛盾するであろう．そして［壺は］効果的作用をなす．それゆえ刹那的である」と．</p></div>
+</div>
+<div class="mula" id="b237">
+  <span class="ref">Prakāśa ad 1.22</span>
+  <div class="src deva" lang="sa">यथा यद्यत्र वह्निर्न भवेत् धूमोऽपि न भवेत्, अस्ति च धूमः तस्मादत्राग्निरित्यविरोधात् नाश्रयासिद्धता, इति । तदप्ययुक्तं विरोधासिद्धेः, अक्षणिकस्यैव घटादेः क्षीरघृतधारणाद्यर्थक्रिया क्रमेण, प्रदीपादेश्च वर्तिदाहतैलक्षपणादिका युगपद्दृश्यते — इति कुतस्तद्विरोधसिद्धिः । तस्यैकस्वभावत्वात् क्रमेणार्थक्रियाया अनुपपत्तेः सर्वाः कालान्तरकार्या अपि युगपत् कुर्यात्, न च ता युगपत् कुर्वन् दृश्यत इत्यतो विरोधसिद्धिः । न, अस्यापि हेतोर्व्यधिकरणसिद्धत्वात् यस्य हि युगपदनेकार्थक्रियाजनकः स्वभावः स प्रदीपादिर्युगपत्ताः कुर्वन् दृश्यत एव ।</div>
+  <div class="tr"><p>「もしここに火がなければ煙もないであろう．そして煙はある．それゆえここに火がある」というように，矛盾がないので拠り所が成立しないことはない，と．【答】それも正しくない．矛盾が成立していないからである．非刹那的な壺などにこそ，乳や酥を保つなどの効果的作用が順次に，また灯火などには芯を焼き油を減らすなどの［効果的作用が］同時に見られる．それゆえ，どうしてその矛盾が成立しようか．【仏教徒】それは一つの本性をもつので，順次の効果的作用は成り立たないから，別の時の結果をもすべて同時に作るはずである．しかしそれらを同時に作るのは見られない．それゆえ矛盾が成立する．【答】否．この論証因も基体を異にして成立しているからである．同時に多くの効果的作用を生じる本性をもつもの，すなわち灯火などは，それらを同時に作るのがまさに見られる．</p></div>
+</div>
+<div class="mula" id="b238">
+  <span class="ref">Prakāśa ad 1.22</span>
+  <div class="src deva" lang="sa">यस्तु क्रमेण कार्यं कुर्वन् दृश्यते स क्रमेणैवानेकार्थक्रियाजननैकस्वभावः सिद्धो न युगपदित्यविरोधः । अथ किमर्थं क्रमेण करोति, तथास्वभावत्वाद्युगपदिवेति वक्ष्यामः । तदेवं विपक्षे बाधकस्य प्रमाणस्यासम्भवादनैकान्तिकमेतत् न क्षणिकत्वस्य साधकं प्रमाणमिति ।</div>
+  <div class="tr"><p>しかし，順次に結果を作るのが見られるものは，順次にのみ多くの効果的作用を生じる一つの本性をもつものとして成立しているのであって，同時に［生じる本性］ではない．それゆえ矛盾はない．【問】ではなぜ順次に作るのか．【答】そういう本性だからである，同時の場合と同様に，と［後に］述べるであろう．このように，異類において否定する認識手段がありえないので，これは不確定であって，刹那性を論証する認識手段ではない．</p></div>
+</div>
+<div class="mula" id="b239">
+  <span class="ref">Prakāśa ad 1.22</span>
+  <div class="src deva" lang="sa">अभिनवशाक्यास्त्वाहुः — नास्य विपक्षे बाधकप्रमाणवशादसत्तानिश्चयोऽपि तु वस्तुप्रतिबन्धाधिष्ठानाद्विचारादेव, सत्त्वं हि विचार्यमाणं तेजोरूपं दाहकत्व इव स्वभावप्रतिबन्धादेवाक्षणिकात् निवर्तमानं क्षणिकत्वे विश्राम्यति — इति वस्तुस्वरूपपर्यालोचनासिद्धमेतत् अतो नाश्रयासिद्धतादिपूर्वोक्तदोषप्रसङ्ग इति । यद्येवमर्थापत्त्यात्मकोऽयं विचारः प्रोक्तः प्रतिभावात्मको वा । यथाहुर्वैयाकरणवृद्धाः नापूर्वं किञ्चित् इति । प्रमाणान्तरत्वादस्य प्रत्यक्षमनुमा च प्रमाणमेवेत्यभ्युपगमविरोधः, अप्रमाणत्वे तु कथं ततो विपक्षाभावनिश्चयः सदसन्निश्चयहेतोरेव प्रमाणत्वात् ।</div>
+  <div class="tr"><p>他方，新しい仏教徒たちは言う．「これの異類における非存在の確定は，否定する認識手段の力によってではなく，事物の結びつきに基づく考察（vicāra）によってこそある．というのも，存在性は，考察されるなら，火の姿が焼くことにおいてそうであるように，本性上の結びつきによってこそ非刹那的なものから退き，刹那性において落ち着く．それゆえ，これは事物の本質を検討することによって成立している．したがって，拠り所が成立しないことなど前述の過失の帰結はない」と．【答】もしそうなら，この考察は要請（arthāpatti）を本質とするものと言われたのか，それとも直観（pratibhā）を本質とするものか．古い文法家たちが「何も新しいものはない」と言うように．［いずれにしても］別の認識手段であるので，知覚と推論だけが認識手段であるという承認と矛盾する．認識手段でないなら，どうしてそれによって異類の非存在が確定されようか．存在・非存在の確定の原因だけが認識手段なのだから．</p></div>
+</div>
+</section>
+
+<footer class="wrap">
+  <p><strong>テキストについて</strong>　底本：Muktabodha Indological Research Institute, Digital Library, M00039 <i>Nareśvaraparīkṣā of Sadyojyoti with Prakāśa commentary by Rāmakaṇṭha</i>（ed. Madhusudan Kaul Shastri, Kashmir Series of Texts and Studies 45, Srinagar 1926 にもとづく電子テクスト，CC BY-NC 4.0）。参照：<i>Nareshwarapariksha of Acharya Sadyojyoti with Prakasha Commentary of Shri Ram Kanthacharya</i>, ed. Krishnanand Sagar, Varanasi 1985。段落分け・節の区分と見出しはこのページで付けたもの。</p>
+  <p>和訳と解説はこのページのために作成したものである。</p>
+</footer>
+</main>
+</body>
+</html>
