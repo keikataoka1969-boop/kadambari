@@ -120,7 +120,7 @@ for f in sorted(glob.glob(os.path.join(D, 'data', 'p*.txt'))):
 
 # numbering
 bno = 0
-nverses = 0
+VSET = set()
 last_fol = ''
 for ch in chapters:
     for sec in ch['secs']:
@@ -131,7 +131,7 @@ for ch in chapters:
                 last_fol = b['fol']
             b['folio'] = last_fol
             if b['kind'] == 'm':
-                nverses += len(mula_key(b['ref']))
+                VSET.update(mula_key(b['ref']))
 
 def render_src(b):
     if b['kind'] == 'm':
@@ -212,6 +212,9 @@ for ch in chapters:
                         % (KIND[b['kind']], b['id'], refline(b, ch), render_src(b), render_tr(b), ex))
     body.append('</section>')
 
+nverses = len(VSET)
+NCH = sum(1 for c in chapters if c['n'] != 'Y')
+NYV = sum(1 for k in VSET if k.startswith('MrgT_4.'))
 # map
 maprows = []
 for ch in chapters:
@@ -268,10 +271,12 @@ def kada():
 nav = ''.join('<li><a href="#s%s"><b>%s</b>%s</a></li>' % (ch['n'], ch['n'] if ch['n'] != 'Y' else 'Y',
               esc(ch['ja'] if len(ch['ja']) <= 12 else ch['ja'][:11] + '…')) for ch in chapters)
 
+exec(open(os.path.join(D, 'front.py'), encoding='utf-8').read())
 tmpl = open(os.path.join(D, 'page.tmpl'), encoding='utf-8').read()
 out = (open(os.path.join(D, 'head.html'), encoding='utf-8').read()
        + tmpl.replace('{{NAV}}', nav).replace('{{MAP}}', '\n'.join(maprows)).replace('{{KADA}}', kada())
-       .replace('{{BODY}}', '\n'.join(body)).replace('{{NBLOCKS}}', str(bno)).replace('{{NVERSES}}', str(nverses)))
+       .replace('{{BODY}}', '\n'.join(body)).replace('{{NBLOCKS}}', str(bno)).replace('{{NVERSES}}', str(nverses)).replace('{{HERO}}', HERO).replace('{{INTRO}}', INTRO).replace('{{FOOTER}}', FOOTER)
+       .replace('{{NB}}', str(bno)).replace('{{NV}}', str(nverses - NYV)).replace('{{NY}}', str(NYV)))
 outp = sys.argv[1] if len(sys.argv) > 1 else os.path.join(D, 'mrgendravrtti-taiyaku.html')
 open(outp, 'w', encoding='utf-8').write(out)
 print('blocks', bno, 'verses', nverses, 'chapters', len(chapters), '->', outp)

@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>図解 ムリゲーンドラ・ヴリッティ</title>
+<meta name="description" content="『ムリゲーンドラ』知識部・ヨーガ部とナーラーヤナカンタの註（ヴリッティ）の内容を、図と表で解説する。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{
+  --bg:#f6f3ec; --card:#fffdf8; --ink:#23201b; --muted:#6c655a; --line:#ddd5c6; --band:#efe9dd;
+  --accent:#1f5f6b; --accent-soft:#dbe9ea; --gold:#9a6b12; --gold-soft:#f5e7c6;
+  --pure:#f3e6c4; --pure-ink:#6d4b07; --impure:#dfe8ea; --impure-ink:#1f4f59; --soul:#eadcef; --soul-ink:#5b3a6b;
+  --red:#a0412d; --red-soft:#f4dfd8; --green:#3d6b2f; --green-soft:#e1ecd9;
+  --f-jp:"Zen Kaku Gothic New",system-ui,sans-serif; --f-head:"Shippori Mincho B1",serif; --f-ia:"Gentium Book Plus",Georgia,serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#191714; --card:#22201c; --ink:#ece6da; --muted:#a69d8e; --line:#3d3830; --band:#2b2823;
+    --accent:#7fc0cb; --accent-soft:#203a3f; --gold:#e0b45c; --gold-soft:#3d321b;
+    --pure:#3d321b; --pure-ink:#f0d08a; --impure:#20363b; --impure-ink:#a9d6de; --soul:#35283b; --soul-ink:#dcc0ea;
+    --red:#e58f7b; --red-soft:#3f2620; --green:#a6cf93; --green-soft:#263321;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#191714; --card:#22201c; --ink:#ece6da; --muted:#a69d8e; --line:#3d3830; --band:#2b2823;
+  --accent:#7fc0cb; --accent-soft:#203a3f; --gold:#e0b45c; --gold-soft:#3d321b;
+  --pure:#3d321b; --pure-ink:#f0d08a; --impure:#20363b; --impure-ink:#a9d6de; --soul:#35283b; --soul-ink:#dcc0ea;
+  --red:#e58f7b; --red-soft:#3f2620; --green:#a6cf93; --green-soft:#263321;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-jp);font-size:16.5px;line-height:1.9;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+i,.ia{font-family:var(--f-ia)}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+nav.toc{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.toc ol{list-style:none;margin:0 auto;padding:8px 16px;display:flex;gap:6px;overflow-x:auto;max-width:1100px;scrollbar-width:thin}
+nav.toc a{display:block;white-space:nowrap;font-size:.8rem;padding:3px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);text-decoration:none;color:var(--ink)}
+nav.toc a b{color:var(--accent);margin-right:4px}
+nav.toc a.out{background:var(--accent);color:var(--card);border-color:var(--accent)}
+header.hero{padding:40px 16px 18px}
+.eyebrow{font-size:.78rem;letter-spacing:.16em;color:var(--gold);font-weight:700}
+h1{font-family:var(--f-head);font-size:clamp(1.9rem,6vw,2.8rem);line-height:1.25;margin:.25em 0 .2em}
+h1 small{display:block;font-family:var(--f-ia);font-weight:400;font-size:.5em;color:var(--muted);margin-top:.3em}
+.lead{font-size:1.02rem}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.btns a{font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--accent);text-decoration:none}
+.btns a.pri{background:var(--accent);color:var(--card)}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:18px 0 6px}
+.summary div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.92rem;line-height:1.7}
+.summary b{display:block;font-family:var(--f-head);font-size:1.05rem;color:var(--accent);margin-bottom:2px}
+section{padding:26px 0 8px;border-top:1px solid var(--line);margin-top:22px}
+h2{font-family:var(--f-head);font-size:1.55rem;line-height:1.35;margin:0 0 .5em;display:flex;gap:.5em;align-items:baseline}
+h2 .no{color:var(--accent);font-size:1.2em}
+h3{font-family:var(--f-head);font-size:1.15rem;margin:1.4em 0 .4em}
+.kk{font-family:var(--f-ia);font-style:italic;color:var(--muted);font-size:.85rem;font-weight:400}
+.read{font-size:.82rem;margin:.2em 0 .8em}
+.read a{text-decoration:none;border-bottom:1px dotted var(--accent)}
+figure{margin:16px 0 20px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 12px 10px}
+figure .sc{overflow-x:auto;-webkit-overflow-scrolling:touch}
+figure svg{display:block;width:100%;height:auto;margin:0 auto}
+figure svg.wide{min-width:560px}
+figcaption{font-size:.82rem;color:var(--muted);margin-top:8px;line-height:1.6}
+figcaption b{color:var(--ink)}
+svg text{font-family:var(--f-jp);fill:var(--ink)}
+svg .ia{font-family:var(--f-ia);font-style:italic}
+svg .mut{fill:var(--muted)}
+svg .acc{fill:var(--accent)}
+svg .gold{fill:var(--gold)}
+svg .ln{stroke:var(--muted);stroke-width:1.4;fill:none}
+svg .lnA{stroke:var(--accent);stroke-width:1.6;fill:none}
+svg .bx{fill:var(--card);stroke:var(--line);stroke-width:1.2}
+svg .bxP{fill:var(--pure);stroke:var(--gold);stroke-width:1}
+svg .bxI{fill:var(--impure);stroke:var(--accent);stroke-width:1}
+svg .bxS{fill:var(--soul);stroke:var(--soul-ink);stroke-width:1;stroke-dasharray:5 3}
+svg .tP{fill:var(--pure-ink)} svg .tI{fill:var(--impure-ink)} svg .tS{fill:var(--soul-ink)}
+.tbl{overflow-x:auto;margin:12px 0 18px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.9rem;line-height:1.6;background:var(--card)}
+th,td{border:1px solid var(--line);padding:6px 9px;vertical-align:top;text-align:left}
+th{background:var(--band);font-weight:700;white-space:nowrap}
+td.c,th.c{text-align:center}
+td.yes{color:var(--green);text-align:center;font-weight:700}
+td.no{color:var(--red);text-align:center}
+.tag{display:inline-block;font-size:.72rem;padding:0 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-left:4px;white-space:nowrap;font-weight:700;vertical-align:1px}
+.tag.g{background:var(--gold-soft);color:var(--gold)}
+.tag.r{background:var(--red-soft);color:var(--red)}
+.note{background:var(--band);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:10px 14px;margin:14px 0;font-size:.93rem}
+.note b:first-child{color:var(--gold)}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin:12px 0}
+.flow>div{flex:1 1 120px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.86rem;line-height:1.55;position:relative}
+.flow>div b{display:block;color:var(--accent);font-size:.95rem}
+.flow>span{align-self:center;color:var(--muted);font-weight:700}
+@media (max-width:560px){.flow{flex-direction:column}.flow>span{transform:rotate(90deg);align-self:center;line-height:1}}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:12px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.9rem;line-height:1.7}
+.card h4{margin:0 0 4px;font-size:1rem;color:var(--accent)}
+.card.op h4{color:var(--red)}
+.pyr{display:flex;flex-direction:column;align-items:center;gap:5px;margin:14px 0}
+.pyr>div{text-align:center;border-radius:8px;padding:6px 10px;font-size:.88rem;line-height:1.5;border:1px solid var(--line)}
+.pyr .l0{width:34%;background:var(--gold);color:var(--card);font-weight:700;border-color:var(--gold)}
+.pyr .l1{width:52%;background:var(--pure)}
+.pyr .l2{width:68%;background:var(--pure)}
+.pyr .l3{width:84%;background:var(--impure)}
+.pyr .l4{width:100%;background:var(--band)}
+.pyr small{display:block;color:var(--muted);font-size:.78rem}
+@media (max-width:560px){.pyr>div{width:100%!important}}
+dl.gl{display:grid;grid-template-columns:minmax(8.5em,auto) 1fr;gap:4px 14px;font-size:.9rem;line-height:1.65}
+dl.gl dt{font-weight:700}
+dl.gl dt i{display:block;font-weight:400;color:var(--muted);font-size:.85em}
+dl.gl dd{margin:0;border-bottom:1px dashed var(--line);padding-bottom:4px}
+@media (max-width:560px){dl.gl{grid-template-columns:1fr}dl.gl dd{padding-left:1em}}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:18px 16px 40px;font-size:.82rem;color:var(--muted);line-height:1.7}
+</style>
+<body>
+<nav class="toc" aria-label="目次">
+  <ol>
+    <li><a href="#about"><b>1</b>どんな本か</a></li>
+    <li><a href="#plan"><b>2</b>全体の構成</a></li>
+    <li><a href="#three"><b>3</b>主・魂・縛</a></li>
+    <li><a href="#isvara"><b>4</b>主宰神の論証</a></li>
+    <li><a href="#pasa"><b>5</b>垢・業・マーヤー</a></li>
+    <li><a href="#tattva"><b>6</b>原理の階梯</a></li>
+    <li><a href="#bhuta"><b>7</b>感官と元素</a></li>
+    <li><a href="#cosmo"><b>8</b>梵卵の宇宙</a></li>
+    <li><a href="#kala"><b>9</b>五つのカラー</a></li>
+    <li><a href="#laya"><b>10</b>帰滅と再創造</a></li>
+    <li><a href="#laksana"><b>11</b>転用表現の六種</a></li>
+    <li><a href="#yoga"><b>12</b>八支のヨーガ</a></li>
+    <li><a href="#gloss"><b>13</b>用語集</a></li>
+    <li><a href="mrgendravrtti-taiyaku.html" class="out">対訳へ</a></li>
+  </ol>
+</nav>
+
+<header class="hero wrap">
+  <div class="eyebrow">シャイヴァ・シッダーンタを図で読む</div>
+  <h1>図解 ムリゲーンドラ・ヴリッティ<small><i>Mṛgendratantra</i> (Vidyāpāda · Yogapāda) with Nārāyaṇakaṇṭha's <i>Vṛtti</i></small></h1>
+  <p class="lead">『ムリゲーンドラ』は、シャイヴァ・シッダーンタの聖典のなかで、とりわけ哲学的にまとまった一書です。シヴァの教えがインドラを経て聖仙バラドヴァージャたちに伝えられたという枠のなかで、主（pati）・魂（paśu）・縛（pāśa）の三範疇を論証し、マーヤーから展開する原理と、地獄からシヴァに至る世界の全体を描き、最後にヨーガを説きます。10世紀カシミールの註釈者ナーラーヤナカンタは、これに『ヴリッティ』を付け、ミーマーンサー・ニヤーヤ・仏教などの他派と論争しながら、シッダーンタの立場を理詰めで説明しました。このページでは、その内容を図と表で整理します。</p>
+  <div class="summary">
+    <div><b>何を説くか</b>魂はもともと全知・全能だが、無始の垢（マラ）に覆われ、業とマーヤーに縛られている。シヴァの恩寵とディークシャーがそれを解く</div>
+    <div><b>世界はどう見えるか</b>カーラーグニの地獄から、梵卵、マーヤー、浄い道を経てシヴァに至る「世界の道」。そのすべてに職掌をもつ主たちが住む</div>
+    <div><b>ヨーガとは</b>「自己をもつこと」。調息から三昧まで七つの支分を修め、最後は形の想定を離れてシヴァの本性を開く</div>
+  </div>
+  <div class="btns">
+    <a class="pri" href="mrgendravrtti-taiyaku.html">原文と和訳の対訳を読む</a>
+    <a href="mrgendravrtti-taiyaku.html#kada">科段（詳細な目次）</a>
+    <a href="svayambhuva-guide.html">図解 スヴァーヤンブヴァ</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ===================================================== 1 -->
+<section id="about">
+<h2><span class="no">1</span>どんな本か</h2>
+<div class="tbl"><table>
+<tr><th>本文</th><td><i>Mṛgendra</i>（「獣の王＝獅子」）。シャイヴァ・シッダーンタの根本聖典『カーミカ』の補遺（ウッタラ）とされる。四部（知識・儀礼・行状・ヨーガ）のうち、このページは知識部（vidyāpāda）13章とヨーガ部を扱う</td></tr>
+<tr><th>語り手</th><td>インドラ（シャクラ）。はじめは苦行者に化けてミーマーンサー学派の立場から主宰神を否定し、聖仙たちの信の堅さを確かめてから、本来の姿を現してシヴァの知識を説く（第1章）</td></tr>
+<tr><th>註釈</th><td><i>Vṛtti</i>（『ヴリッティ』）。バッタ・ナーラーヤナカンタ（Bhaṭṭa Nārāyaṇakaṇṭha）作，10世紀後半，カシミール。父で師のヴィディヤーカンタから学んだ。子のラーマカンタ（二世）はサディヨージョーティスの諸作の註釈者</td></tr>
+<tr><th>範囲</th><td>知識部13章（第13章だけで198偈）とヨーガ部65偈。註は全体を通して付く</td></tr>
+<tr><th>このサイトの和訳</th><td>写本（ジャンムー，ラグナート寺院図書館 MS 4387，1719年書写）の電子テクストからの直接訳。対訳ページでは偈と註を並べ，要所に解説を付けた</td></tr>
+</table></div>
+
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 700 210" role="img" aria-label="教えの伝わり方：シヴァからウマーパティ、インドラ、バラドヴァージャ、ハーリータ、その弟子へ。ナーラーヤナカンタが註を付ける">
+  <defs><marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker></defs>
+  <g font-size="12.5">
+    <rect x="10" y="40" width="96" height="56" rx="10" fill="var(--gold)"/>
+    <text x="58" y="64" text-anchor="middle" font-weight="700" fill="var(--card)">シヴァ</text>
+    <text x="58" y="82" text-anchor="middle" font-size="10.5" fill="var(--card)">『カーミカ』</text>
+    <rect x="128" y="40" width="104" height="56" rx="10" class="bxP"/>
+    <text x="180" y="64" text-anchor="middle" class="tP" font-weight="700">ウマーパティ</text>
+    <text x="180" y="82" text-anchor="middle" font-size="10.5" class="tP">11000偈で</text>
+    <rect x="254" y="40" width="96" height="56" rx="10" class="bxI"/>
+    <text x="302" y="64" text-anchor="middle" class="tI" font-weight="700">インドラ</text>
+    <text x="302" y="82" text-anchor="middle" font-size="10.5" class="tI">要約して語る</text>
+    <rect x="372" y="40" width="110" height="56" rx="10" class="bx"/>
+    <text x="427" y="64" text-anchor="middle" font-weight="700">バラドヴァージャ</text>
+    <text x="427" y="82" text-anchor="middle" font-size="10.5" class="mut">ほかの聖仙たち</text>
+    <rect x="504" y="40" width="80" height="56" rx="10" class="bx"/>
+    <text x="544" y="64" text-anchor="middle" font-weight="700">ハーリータ</text>
+    <rect x="606" y="40" width="84" height="56" rx="10" class="bx"/>
+    <text x="648" y="64" text-anchor="middle" font-weight="700">その弟子</text>
+    <text x="648" y="82" text-anchor="middle" font-size="10.5" class="mut">現行本の語り手</text>
+    <path d="M106 68 L124 68" class="lnA" marker-end="url(#ar1)"/>
+    <path d="M232 68 L250 68" class="lnA" marker-end="url(#ar1)"/>
+    <path d="M350 68 L368 68" class="lnA" marker-end="url(#ar1)"/>
+    <path d="M482 68 L500 68" class="lnA" marker-end="url(#ar1)"/>
+    <path d="M584 68 L602 68" class="lnA" marker-end="url(#ar1)"/>
+    <text x="302" y="124" text-anchor="middle" font-size="11" class="mut">苦行者に化けて論争（1.4–）</text>
+    <rect x="200" y="150" width="300" height="40" rx="8" class="bxS"/>
+    <text x="350" y="175" text-anchor="middle" class="tS" font-weight="700">ナーラーヤナカンタの『ヴリッティ』（10世紀後半）</text>
+  </g>
+</svg></div>
+<figcaption><b>図1　教えの伝わり方。</b>第1章の註による。聖典の知識はシヴァから五つの流れとして現れ，マントラ・マントレーシュヴァラたちが『カーミカ』として詳しく歌い，ウマーパティ（シュリーカンタ）がそれをインドラに与えた。インドラはその精髄を短いスートラで語る。</figcaption>
+</figure>
+<p class="read">→ 対訳で読む：<a href="mrgendravrtti-taiyaku.html#h1-2">§1.2 聖典の伝承と枠物語</a></p>
+</section>
+
+<!-- ===================================================== 2 -->
+<section id="plan">
+<h2><span class="no">2</span>全体の構成</h2>
+<p>第2章冒頭の「根本スートラ」——「無始の垢を離れ，一切をなし一切を知るシヴァは，以前から違うものにされていた魂から，縛の網を取り除く」（2.1）——が全体の要約です。以下の章は，その語句を順に論証していきます。</p>
+<div class="flow">
+  <div><b>序 1–2章</b>伝承の由来，根本スートラ，他派（ヴェーダーンタ・サーンキヤ・ジャイナ・ヴァイシェーシカ・仏教）の解脱説の批判</div><span>→</span>
+  <div><b>主 3–5章</b>主宰神の存在証明，五つのマントラの身体，創造・維持・帰滅，恩寵と全知</div><span>→</span>
+  <div><b>魂 6章</b>世界は他者のためにある。身体＝自己説の批判，想起による自己の論証</div><span>→</span>
+  <div><b>縛 7–12章</b>垢（7）・業（8）・マーヤー（9）と，その結果であるカラーから元素まで（10–12）</div><span>→</span>
+  <div><b>世界 13章</b>地獄からシヴァまでの「世界の道」。198偈の大きな章</div><span>→</span>
+  <div><b>ヨーガ部</b>八支のヨーガ，ダーラナー，風の克服，拠り所なきヨーガ（65偈）</div>
+</div>
+<div class="tbl"><table>
+<tr><th class="c">章</th><th>主題</th><th class="c">偈</th></tr>
+<tr><td class="c">1</td><td>導入——伝承の由来</td><td class="c">29</td></tr>
+<tr><td class="c">2</td><td>根本スートラと他派の解脱説</td><td class="c">29</td></tr>
+<tr><td class="c">3</td><td>主宰神の存在証明と五つのマントラの身体</td><td class="c">14</td></tr>
+<tr><td class="c">4</td><td>主宰神の三つの働き——創造・維持・帰滅</td><td class="c">15</td></tr>
+<tr><td class="c">5</td><td>恩寵と主宰神の全知</td><td class="c">18</td></tr>
+<tr><td class="c">6</td><td>魂（自己）の範疇</td><td class="c">7</td></tr>
+<tr><td class="c">7</td><td>縛の検討——垢</td><td class="c">23</td></tr>
+<tr><td class="c">8</td><td>業の検討</td><td class="c">6</td></tr>
+<tr><td class="c">9</td><td>結び目の原理（マーヤー）の検討</td><td class="c">21</td></tr>
+<tr><td class="c">10</td><td>マーヤーの結果——カラーからブッディまで</td><td class="c">30</td></tr>
+<tr><td class="c">11</td><td>観念・ヴィディヤーとラーガの必要性・生気</td><td class="c">27</td></tr>
+<tr><td class="c">12</td><td>自我意識とその結果——器官・微細元素・元素</td><td class="c">34</td></tr>
+<tr><td class="c">13</td><td>世界の道——地獄からシヴァまで</td><td class="c">198</td></tr>
+<tr><td class="c">Y</td><td>ヨーガ部——八支のヨーガ</td><td class="c">65</td></tr>
+</table></div>
+<p class="read">→ 対訳で読む：<a href="mrgendravrtti-taiyaku.html#h2-1">§2.1 根本スートラ</a>／<a href="mrgendravrtti-taiyaku.html#kada">科段</a></p>
+</section>
+
+<!-- ===================================================== 3 -->
+<section id="three">
+<h2><span class="no">3</span>主・魂・縛<span class="kk">pati · paśu · pāśa</span></h2>
+<p>根本スートラの三つの語が，シッダーンタの三範疇にあたります。<b>主</b>は無始の垢を離れたシヴァ。<b>魂</b>（パシュ＝「獣」）は，知と行為をかたちとする精神性をもともとそなえながら，それが現れていない者。<b>縛</b>は，覆い（垢）・主宰神の妨げの力・業・マーヤーの所産の四つからなる網です（2.2）。</p>
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 250" role="img" aria-label="主・魂・縛の関係：シヴァが魂から縛の網を取り除く。魂の三種：ヴィジュニャーナーカラ、プララヤーカラ、サカラ">
+  <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker></defs>
+  <g font-size="12.5">
+    <rect x="20" y="30" width="150" height="70" rx="12" fill="var(--gold)"/>
+    <text x="95" y="58" text-anchor="middle" font-weight="700" fill="var(--card)">主 pati</text>
+    <text x="95" y="80" text-anchor="middle" font-size="11" fill="var(--card)">シヴァ：全知・全能</text>
+    <path d="M170 65 L240 65" class="lnA" marker-end="url(#ar2)"/>
+    <text x="205" y="55" text-anchor="middle" font-size="10.5" class="acc">取り除く</text>
+    <rect x="246" y="20" width="370" height="92" rx="12" fill="var(--band)" stroke="var(--muted)" stroke-dasharray="4 3"/>
+    <text x="431" y="40" text-anchor="middle" font-weight="700">縛 pāśa の網</text>
+    <rect x="258" y="52" width="80" height="48" rx="8" class="bxI"/><text x="298" y="74" text-anchor="middle" class="tI" font-weight="700">垢</text><text x="298" y="90" text-anchor="middle" class="tI" font-size="10">mala</text>
+    <rect x="346" y="52" width="80" height="48" rx="8" class="bxI"/><text x="386" y="74" text-anchor="middle" class="tI" font-weight="700">妨げの力</text><text x="386" y="90" text-anchor="middle" class="tI" font-size="10">rodhaśakti</text>
+    <rect x="434" y="52" width="80" height="48" rx="8" class="bxI"/><text x="474" y="74" text-anchor="middle" class="tI" font-weight="700">業</text><text x="474" y="90" text-anchor="middle" class="tI" font-size="10">karman</text>
+    <rect x="522" y="52" width="84" height="48" rx="8" class="bxI"/><text x="564" y="74" text-anchor="middle" class="tI" font-weight="700">マーヤー</text><text x="564" y="90" text-anchor="middle" class="tI" font-size="10">とその所産</text>
+    <text x="320" y="146" text-anchor="middle" font-weight="700" class="tS">魂 paśu の三種（どの縛が残っているか）</text>
+    <rect x="30" y="160" width="180" height="70" rx="10" class="bxS"/>
+    <text x="120" y="184" text-anchor="middle" class="tS" font-weight="700">ヴィジュニャーナーカラ</text>
+    <text x="120" y="204" text-anchor="middle" font-size="11" class="tS">知によってカラーを離れた</text>
+    <text x="120" y="221" text-anchor="middle" font-size="11" class="mut">垢だけ</text>
+    <rect x="230" y="160" width="180" height="70" rx="10" class="bxS"/>
+    <text x="320" y="184" text-anchor="middle" class="tS" font-weight="700">プララヤーカラ</text>
+    <text x="320" y="204" text-anchor="middle" font-size="11" class="tS">帰滅によってカラーを離れた</text>
+    <text x="320" y="221" text-anchor="middle" font-size="11" class="mut">垢＋業</text>
+    <rect x="430" y="160" width="180" height="70" rx="10" class="bxS"/>
+    <text x="520" y="184" text-anchor="middle" class="tS" font-weight="700">サカラ</text>
+    <text x="520" y="204" text-anchor="middle" font-size="11" class="tS">カラーをもつ（輪廻する者）</text>
+    <text x="520" y="221" text-anchor="middle" font-size="11" class="mut">垢＋業＋マーヤー</text>
+  </g>
+</svg></div>
+<figcaption><b>図2　三範疇と魂の三種。</b>「主」には三段階がある，と傍注は言う：本来の主であるシヴァ，解脱した魂（中位），職掌の垢がなお残るマントラなど（下位）。</figcaption>
+</figure>
+<div class="tbl"><table>
+<tr><th>働き（2.3 / 2.1 註）</th><th>内容</th></tr>
+<tr><td>生成 sṛṣṭi</td><td>魂が享受できるよう，マーヤーから身体・器官・世界を造る</td></tr>
+<tr><td>維持 sthiti</td><td>それぞれの世界の主たちを通じて，享受の場を保つ</td></tr>
+<tr><td>破壊 saṃhāra</td><td>疲れた生類とマーヤーを休ませるために，結果を因に回収する</td></tr>
+<tr><td>隠蔽 tirobhāva</td><td>魂を業の果報の享受にとどめ，真実を隠しておく</td></tr>
+<tr><td>解放 anugraha</td><td>垢が熟した魂に力を降し，縛を取り除く</td></tr>
+</table></div>
+<p class="read">→ 対訳で読む：<a href="mrgendravrtti-taiyaku.html#h2-1">§2.1</a>／<a href="mrgendravrtti-taiyaku.html#h2-2">§2.2 魂と縛の定義</a>／<a href="mrgendravrtti-taiyaku.html#h2-3">§2.3 四つの部と果報</a></p>
+</section>
+
+<!-- ===================================================== 4 -->
+<section id="isvara">
+<h2><span class="no">4</span>主宰神の論証と五つのマントラの身体<span class="kk">īśvarasiddhi</span></h2>
+<p>第1章でインドラは，ミーマーンサー学派の立場から「神格は言葉にすぎない」と挑発しました。第3章はそれに正面から答えます。世界は部分からなる結果であり，結果には作者がいる。その作者は常住・遍在で，限られた作者にはできない多様な世界を造るのだから，全知・全能でなければならない——という推論です。</p>
+<div class="flow">
+  <div><b>主張</b>身体・器官・世界には作者がある</div><span>→</span>
+  <div><b>理由</b>結果であるから（部分をもち，配置をもつ）</div><span>→</span>
+  <div><b>喩例</b>壺などのように</div><span>→</span>
+  <div><b>帰結</b>その作者は常住・遍在・全知・全能のシヴァ</div>
+</div>
+<div class="cols">
+  <div class="card"><h4>道具は「力」</h4>主宰神は斧や手のような外の道具では働かない。その手段はただ自らの力（śakti）であり，力は一つでありながら，働く対象によって多く呼ばれる（3.4）</div>
+  <div class="card"><h4>身体は「力からなる」</h4>主宰神に身体がないなら作者になれない，という反論に対し，その身体は業からでなくマントラ（力）からなると答える（3.7）</div>
+  <div class="card op"><h4>反論：関係の把握</h4>「結果→作者」の関係は，見えない主宰神については確かめられない。これに対し，註はダルマキールティ以来の議論を踏まえて再反論する（3.6）</div>
+</div>
+<div class="tbl"><table>
+<tr><th>五つのブラフマン・マントラ</th><th>身体の部位</th><th>対応する働き（一般的な配当）</th></tr>
+<tr><td><i>Īśāna</i> イーシャーナ</td><td>頭</td><td>恩寵</td></tr>
+<tr><td><i>Tatpuruṣa</i> タットプルシャ</td><td>顔</td><td>隠蔽</td></tr>
+<tr><td><i>Aghora</i> アゴーラ</td><td>心臓</td><td>破壊</td></tr>
+<tr><td><i>Vāmadeva</i> ヴァーマデーヴァ</td><td>秘部</td><td>維持</td></tr>
+<tr><td><i>Sadyojāta</i> サディョージャータ</td><td>足（全身）</td><td>生成</td></tr>
+</table></div>
+<p class="note"><b>五つの働きとマントラ。</b>五つのマントラの身体は，聖典の儀礼でシヴァを観想するときの身体でもあります。部位と働きの対応はシッダーンタ一般の伝承による整理で，本文が逐一述べているわけではありません。</p>
+<p class="read">→ 対訳で読む：<a href="mrgendravrtti-taiyaku.html#h3-2">§3.2 結果であることからの推論</a>／<a href="mrgendravrtti-taiyaku.html#h3-7">§3.7 力からなる身体</a>／<a href="mrgendravrtti-taiyaku.html#h4-1">§4.1 八人のヴィディエーシュヴァラ</a></p>
+</section>
+
+<!-- ===================================================== 5 -->
+<section id="pasa">
+<h2><span class="no">5</span>縛の三つ——垢・業・マーヤー<span class="kk">mala · karman · māyā</span></h2>
+<p>第7章から第9章は，縛を一つずつ検討します。どれも「それがなければ説明できないことがある」という論じ方をとります。</p>
+<div class="cols">
+  <div class="card"><h4>垢（7章）</h4>魂が本来もつ全知・全能が現れていないことの原因。無始で，一つで，多くの魂を覆い，その力は魂ごとに熟して尽きる。シヴァの力は，垢を働かせ続けるかぎり「妨げの力」と呼ばれ，やはり縛に数えられる。恩寵が苦をもたらすように見えても，それは熟させるためである（7.4–5）</div>
+  <div class="card"><h4>業（8章）</h4>同じ行為に違う果報が生じることから推論される，見えない原因。法と非法。<b>善業も解脱を妨げる</b>：鉄の鎖も金の鎖も縛ることに変わりはない（8.3）</div>
+  <div class="card"><h4>マーヤー（9章）</h4>身体・器官・世界の質料因。精神をもたず，常住で，一つ。ブラフマン一元論も原子論も退けて，ただ一つの質料因が論証される。帰滅の間は力のかたちで結果を保つ（因中有果論，9.5–6）</div>
+</div>
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 170" role="img" aria-label="垢が熟すにつれて恩寵の時が来る。力の降下、ディークシャー、解脱">
+  <defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker>
+  <linearGradient id="gr1" x1="0" x2="1"><stop offset="0" stop-color="var(--impure)"/><stop offset="1" stop-color="var(--pure)"/></linearGradient></defs>
+  <g font-size="12">
+    <rect x="20" y="30" width="600" height="34" rx="17" fill="url(#gr1)" stroke="var(--line)"/>
+    <text x="40" y="52" class="tI" font-weight="700">垢の力が強い</text>
+    <text x="600" y="52" text-anchor="end" class="tP" font-weight="700">垢が熟す（malapāka）</text>
+    <rect x="20" y="96" width="140" height="50" rx="10" class="bxI"/><text x="90" y="118" text-anchor="middle" class="tI" font-weight="700">妨げの力</text><text x="90" y="136" text-anchor="middle" font-size="10.5" class="tI">業の果報を享受させる</text>
+    <path d="M160 121 L214 121" class="lnA" marker-end="url(#ar3)"/>
+    <rect x="220" y="96" width="130" height="50" rx="10" class="bx"/><text x="285" y="118" text-anchor="middle" font-weight="700">力の降下</text><text x="285" y="136" text-anchor="middle" font-size="10.5" class="mut">śaktipāta（5章）</text>
+    <path d="M350 121 L404 121" class="lnA" marker-end="url(#ar3)"/>
+    <rect x="410" y="96" width="100" height="50" rx="10" class="bx"/><text x="460" y="118" text-anchor="middle" font-weight="700">師と入門</text><text x="460" y="136" text-anchor="middle" font-size="10.5" class="mut">dīkṣā</text>
+    <path d="M510 121 L554 121" class="lnA" marker-end="url(#ar3)"/>
+    <rect x="560" y="96" width="70" height="50" rx="10" fill="var(--gold)"/><text x="595" y="126" text-anchor="middle" font-weight="700" fill="var(--card)">シヴァ性</text>
+  </g>
+</svg></div>
+<figcaption><b>図3　垢の成熟と恩寵。</b>シヴァの力そのものは一つで，垢が熟していないあいだは妨げとして，熟せば恩寵として働く（2.2 傍注，5章，7章）。</figcaption>
+</figure>
+<p class="read">→ 対訳で読む：<a href="mrgendravrtti-taiyaku.html#h5-3">§5.3 力の降下のしるし</a>／<a href="mrgendravrtti-taiyaku.html#h7-2">§7.2 垢の名と性質</a>／<a href="mrgendravrtti-taiyaku.html#h8-3">§8.3 善業も解脱を妨げる</a>／<a href="mrgendravrtti-taiyaku.html#h9-1">§9.1 マーヤーの特徴</a></p>
+</section>
+
+<!-- ===================================================== 6 -->
+<section id="tattva">
+<h2><span class="no">6</span>原理の階梯——シヴァから地まで<span class="kk">tattvakrama</span></h2>
+<p>マーヤーからは，まずカラー（限られた行為の力）が生じ，そこから順に原理が展開します（10–12章）。マーヤーの上には，シヴァが直接に働く「浄い道」の原理があります（13章）。第13章は，それぞれの原理に住み，職掌をもつ主たちを数え上げます。</p>
+<div class="pyr">
+  <div class="l0">シヴァ・力（śakti）<small>ナーダ・ビンドゥ</small></div>
+  <div class="l1">サダーシヴァ・イーシュヴァラ<small>五つの個我の身体をもつサダーシヴァ</small></div>
+  <div class="l2">浄い知（śuddhavidyā）<small>七人の知の女王と主ヴィディヤーディパ（13.21）</small></div>
+  <div class="l3">マーヤー（結び目）→ カラー → ヴィディヤー・ラーガ・カーラ・ニヤティ → プルシャ<small>ガハネーシャ・アナンタなどが職掌をもつ（13.20）</small></div>
+  <div class="l4">未顕現（三グナ）→ 知性 → 自我意識 → 心・十感官・五微細元素 → 五元素<small>聖地の名をもつルドラの「八群」たちが住む（13.17–19）</small></div>
+</div>
+<div class="tbl"><table>
+<tr><th>原理</th><th>働き（10章）</th><th>13章の住人（例）</th></tr>
+<tr><td>カラー <i>kalā</i></td><td>垢を少し開き，魂の行為の力を限られたかたちで現す</td><td>アングシュタマートラなど</td></tr>
+<tr><td>ヴィディヤー <i>vidyā</i></td><td>知の力を限られたかたちで現す。知性を照らす道具</td><td>（ラーガと対で）ブヴァネーシャたち</td></tr>
+<tr><td>ラーガ <i>rāga</i></td><td>対象への愛着を起こし，享受に向かわせる</td><td>同上</td></tr>
+<tr><td>カーラ <i>kāla</i></td><td>過去・現在・未来に区切る</td><td>計る力をもつ者</td></tr>
+<tr><td>ニヤティ <i>niyati</i></td><td>果報を各自の業に限定する</td><td>統御者</td></tr>
+<tr><td>プルシャ <i>puṃs</i></td><td>上の五つ（五つの覆い）に包まれた享受者としての魂</td><td>すべての感官をもつ者</td></tr>
+<tr><td>未顕現 <i>avyakta</i></td><td>三グナの均衡。知性などの質料因</td><td>クローデーシャ，チャンダなど</td></tr>
+<tr><td>知性 <i>buddhi</i></td><td>確定。法・知・離欲・自在とその反対の八つの状態，五十の観念</td><td>ピシャーチャから梵天までの八つの神々の都</td></tr>
+</table></div>
+<p class="read">→ 対訳で読む：<a href="mrgendravrtti-taiyaku.html#h10-1">§10.1 原理の展開の順序</a>／<a href="mrgendravrtti-taiyaku.html#h10-10">§10.10 五十の観念</a>／<a href="mrgendravrtti-taiyaku.html#h13-18">§13.18–20 原理の主たち</a></p>
+</section>
+
+<!-- ===================================================== 7 -->
+<section id="bhuta">
+<h2><span class="no">7</span>自我意識の三分と五元素<span class="kk">ahaṃkāra · bhūta</span></h2>
+<p>第12章は，自我意識を三つの「塊」に分けます。感官は元素からなるのではなく，自我意識から生じる——これはニヤーヤ説への反論です。また，音は虚空だけの性質ではなく五元素すべてにある，とします。</p>
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 220" role="img" aria-label="自我意識の三分：タイジャサから心と五つの知覚感官、ヴァイクリタから五つの行為感官、ブーターディから五微細元素と五元素">
+  <defs><marker id="ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker></defs>
+  <g font-size="12">
+    <rect x="230" y="12" width="180" height="40" rx="10" fill="var(--gold)"/>
+    <text x="320" y="37" text-anchor="middle" font-weight="700" fill="var(--card)">自我意識 ahaṃkāra</text>
+    <path d="M280 52 L110 86" class="ln" marker-end="url(#ar4)"/>
+    <path d="M320 52 L320 86" class="ln" marker-end="url(#ar4)"/>
+    <path d="M360 52 L530 86" class="ln" marker-end="url(#ar4)"/>
+    <rect x="20" y="90" width="180" height="50" rx="10" class="bxP"/>
+    <text x="110" y="112" text-anchor="middle" class="tP" font-weight="700">タイジャサ</text><text x="110" y="130" text-anchor="middle" font-size="10.5" class="tP">サットヴァ優勢・照らす</text>
+    <rect x="230" y="90" width="180" height="50" rx="10" class="bxI"/>
+    <text x="320" y="112" text-anchor="middle" class="tI" font-weight="700">ヴァイクリタ</text><text x="320" y="130" text-anchor="middle" font-size="10.5" class="tI">ラジャス優勢・行為</text>
+    <rect x="440" y="90" width="180" height="50" rx="10" class="bxS"/>
+    <text x="530" y="112" text-anchor="middle" class="tS" font-weight="700">ブーターディ</text><text x="530" y="130" text-anchor="middle" font-size="10.5" class="tS">タマス優勢・照らされる</text>
+    <text x="110" y="166" text-anchor="middle">心＋耳・皮膚・眼・舌・鼻</text>
+    <text x="320" y="166" text-anchor="middle">言葉・手・性器・肛門・足</text>
+    <text x="530" y="166" text-anchor="middle">五微細元素 → 五元素</text>
+    <text x="320" y="200" text-anchor="middle" font-size="11" class="mut">微細元素は音・触・色・味・香が「区別されていない」状態（12.1）</text>
+  </g>
+</svg></div>
+<figcaption><b>図4　自我意識の三分（12.1）。</b>「サットヴァなどが優勢な三つの塊」。名はサーンキヤと共通するが，割り当ては本書のもの。</figcaption>
+</figure>
+<div class="tbl"><table>
+<tr><th>元素</th><th class="c">音</th><th class="c">触</th><th class="c">色</th><th class="c">味</th><th class="c">香</th><th>働き</th><th>身体のなかでは</th></tr>
+<tr><td>虚空</td><td class="yes">○</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td>場所を与える</td><td>空洞</td></tr>
+<tr><td>風</td><td class="yes">○</td><td class="c">冷でも熱でもない</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td>配置</td><td>息などの働き</td></tr>
+<tr><td>火</td><td class="yes">○</td><td class="c">熱</td><td class="c">輝き</td><td class="no">—</td><td class="no">—</td><td>熟すこと</td><td>心臓・消化・両眼・胆汁</td></tr>
+<tr><td>水</td><td class="yes">○</td><td class="c">冷</td><td class="c">白</td><td class="c">甘</td><td class="no">—</td><td>まとめること</td><td>尿・血・痰・汗・精液</td></tr>
+<tr><td>地</td><td class="yes">○</td><td class="c">冷でも熱でもない</td><td class="c">白など様々</td><td class="c">六種</td><td class="c">好・悪</td><td>保持</td><td>骨・肉・髪・皮膚・爪・歯</td></tr>
+</table></div>
+<p class="read">→ 対訳で読む：<a href="mrgendravrtti-taiyaku.html#h12-1">§12.1 自我意識の三分</a>／<a href="mrgendravrtti-taiyaku.html#h12-5">§12.5 音は虚空だけの性質か</a>／<a href="mrgendravrtti-taiyaku.html#h12-6">§12.6 性質の分布</a></p>
+</section>
+
+<!-- ===================================================== 8 -->
+<section id="cosmo">
+<h2><span class="no">8</span>梵卵の宇宙<span class="kk">brahmāṇḍa</span></h2>
+<p>第13章の前半は，地の原理のなかにある「梵卵」（ブラフマーの卵）を，ヨージャナの数を挙げて描きます。直径は百コーティ（10億）ヨージャナ。中心の地面から上へ50コーティ，下へ50コーティ，横へも50コーティです。</p>
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 500" role="img" aria-label="梵卵の上下の構造：下から卵殻、カーラーグニ、地獄、地下界、地上、空界、天界、マハル、ジャナ、タパス、サティヤ、ヴィシュヌ界、ルドラ界、卵殻">
+  <g font-size="12">
+    <!-- upper: 50 koti scale 4px per koti -->
+    <rect x="160" y="20" width="200" height="4" fill="var(--muted)"/>
+    <rect x="160" y="24" width="200" height="24" fill="var(--gold)"/><text x="260" y="41" text-anchor="middle" font-size="11" fill="var(--card)" font-weight="700">ルドラ（シヴァ）界 6</text>
+    <rect x="160" y="48" width="200" height="16" fill="var(--gold-soft)" stroke="var(--line)"/><text x="260" y="60" text-anchor="middle" font-size="10.5">ヴィシュヌ界 4</text>
+    <rect x="160" y="64" width="200" height="64" class="bxP"/><text x="260" y="100" text-anchor="middle" class="tP">サティヤ（梵天）界 16</text>
+    <rect x="160" y="128" width="200" height="48" class="bxP"/><text x="260" y="156" text-anchor="middle" class="tP">タパス界 12</text>
+    <rect x="160" y="176" width="200" height="32" class="bxP"/><text x="260" y="196" text-anchor="middle" class="tP">ジャナ界 8</text>
+    <rect x="160" y="208" width="200" height="8" class="bxP"/>
+    <rect x="160" y="216" width="200" height="4" class="bxI"/>
+    <text x="370" y="204" font-size="10.5" class="mut">マハル 2 ／ 天界＋空界 1</text>
+    <line x1="120" y1="220" x2="400" y2="220" stroke="var(--accent)" stroke-width="2"/>
+    <text x="372" y="240" font-weight="700" class="acc">地面（中心）</text>
+    <!-- lower -->
+    <rect x="160" y="220" width="200" height="12" class="bxI"/><text x="260" y="230" text-anchor="middle" font-size="10">七つの地下界 約3</text>
+    <rect x="160" y="232" width="200" height="120" fill="var(--red-soft)" stroke="var(--red)" stroke-width="1"/>
+    <text x="260" y="286" text-anchor="middle" fill="var(--red)" font-weight="700">33の層と32の地獄</text>
+    <text x="260" y="304" text-anchor="middle" font-size="10.5" fill="var(--red)">30コーティ2ラクシャ</text>
+    <rect x="160" y="352" width="200" height="40" fill="var(--red)"/>
+    <text x="260" y="370" text-anchor="middle" fill="var(--card)" font-weight="700">カーラーグニの炎</text>
+    <text x="260" y="385" text-anchor="middle" font-size="10.5" fill="var(--card)">10コーティ（その半分に煙）</text>
+    <rect x="160" y="392" width="200" height="60" fill="var(--band)" stroke="var(--line)"/>
+    <text x="260" y="420" text-anchor="middle" font-size="11" class="mut">カーラーグニの館など</text>
+    <rect x="160" y="452" width="200" height="4" fill="var(--muted)"/>
+    <text x="150" y="24" text-anchor="end" font-size="10.5" class="mut">卵殻 1</text>
+    <text x="150" y="458" text-anchor="end" font-size="10.5" class="mut">卵殻</text>
+    <!-- scale -->
+    <line x1="470" y1="20" x2="470" y2="220" class="ln"/><line x1="464" y1="20" x2="476" y2="20" class="ln"/><line x1="464" y1="220" x2="476" y2="220" class="ln"/>
+    <text x="482" y="124" font-size="11" class="mut">上方 50コーティ</text>
+    <line x1="470" y1="220" x2="470" y2="456" class="ln"/><line x1="464" y1="456" x2="476" y2="456" class="ln"/>
+    <text x="482" y="340" font-size="11" class="mut">下方 50コーティ</text>
+    <text x="320" y="485" text-anchor="middle" font-size="11" class="mut">単位：コーティ・ヨージャナ（1コーティ＝1000万）。上方は本文の数，下方は概形</text>
+  </g>
+</svg></div>
+<figcaption><b>図5　梵卵の上下。</b>上方は13.15の数による（空界15ラクシャ＋天界85ラクシャ＝1コーティ，マハル2，ジャナ8，タパス12，サティヤ16，ヴィシュヌ4，ルドラ6，卵殻1＝50）。下方では，カーラーグニの炎の上に厚さ90ラクシャの層が33，その間に1ラクシャずつの地獄が32ある（13.3）。</figcaption>
+</figure>
+<div class="tbl"><table>
+<tr><th>横方向（中心から外へ）</th><th>大きさ（ヨージャナ）</th><th>説明</th></tr>
+<tr><td>ジャンブー洲〜第七の海</td><td>2コーティ53.5ラクシャ</td><td>中心にメール山。七つの島と七つの海が交互に取り巻く（13.6–13）</td></tr>
+<tr><td>黄金の地</td><td>10コーティ</td><td>生き物のいない地</td></tr>
+<tr><td>ローカーローカ山</td><td>1万</td><td>光が届く世界と届かない世界の境</td></tr>
+<tr><td>闇</td><td>35コーティ19.4ラクシャ</td><td></td></tr>
+<tr><td>ガルボーダ（胎の水）</td><td>1コーティ27ラクシャ</td><td></td></tr>
+<tr><td>卵殻</td><td>1コーティ</td><td>合わせて半径50コーティ（直径100コーティ）</td></tr>
+</table></div>
+<div class="cols">
+  <div class="card"><h4>長さの単位（13.2）</h4>窓の日差しに舞う塵 ×8 ×8 ×8 ＝ 毛先 → シラミの卵 → シラミ → 大麦 → 指幅（大麦×8）→ ハスタ（24指）→ ダヌス（4ハスタ）→ … → クローシャ → ヨージャナ</div>
+  <div class="card"><h4>地獄の名（13.3）</h4>ラウラヴァ，カーラスートラ，剣，剃刀の刃，ヴァイタラニー川，アヴィーチなど32。主はクーシュマーンダ</div>
+  <div class="card"><h4>業の地バーラタ（13.12）</h4>ジャンブー洲の九区域のうち，業を積むことができるのはバーラタだけ。ほかは果報を享受する地</div>
+</div>
+<p class="read">→ 対訳で読む：<a href="mrgendravrtti-taiyaku.html#h13-2">§13.2 長さの単位と梵卵</a>／<a href="mrgendravrtti-taiyaku.html#h13-3">§13.3 カーラーグニと地獄</a>／<a href="mrgendravrtti-taiyaku.html#h13-6">§13.6 メール山</a>／<a href="mrgendravrtti-taiyaku.html#h13-14">§13.14 ローカーローカ山</a>／<a href="mrgendravrtti-taiyaku.html#h13-15">§13.15 上方の諸世界</a></p>
+</section>
+
+<!-- ===================================================== 9 -->
+<section id="kala">
+<h2><span class="no">9</span>五つのカラーと浄い道<span class="kk">pañca kalāḥ</span></h2>
+<p>世界の道は，ニヴリッティなど五つの「カラー」（部分）にまとめられます。13.23 はそれを，主が人の輝きを開かせる五つの力として，語源によって説明します。ディークシャーでは，弟子の縛をこの五つの区分ごとに浄めていきます。</p>
+<div class="tbl"><table>
+<tr><th>カラー</th><th>語源による説明（13.23）</th><th>含む原理（一般的な配当）</th></tr>
+<tr><td><i>nivṛtti</i> ニヴリッティ</td><td>生類を［下の境涯から］退かせる（nivartayati）</td><td>地</td></tr>
+<tr><td><i>pratiṣṭhā</i> プラティシュター</td><td>退いた者がふたたび落ちるのを止める（niṣidhyate）</td><td>水 〜 未顕現</td></tr>
+<tr><td><i>vidyā</i> ヴィディヤー</td><td>知を開く</td><td>プルシャ 〜 マーヤー</td></tr>
+<tr><td><i>śānti</i> シャーンティ</td><td>障りを鎮める</td><td>浄い知 〜 サダーシヴァ</td></tr>
+<tr><td><i>śāntyatītā</i> シャーンティヤティーター</td><td>鎮めをも超える</td><td>ビンドゥ・ナーダ・シャクティ</td></tr>
+</table></div>
+<div class="cols">
+  <div class="card"><h4>ビンドゥ・ナーダ・シャクティ（13.22）</h4>サーダーシヴァ原理にはサダーシヴァ，ビンドゥにはニヴリッティなどのカラーの主たち，ナーダには響きの主たち，シャクティには力たちが住む。「シヴァ以外に主はない」</div>
+  <div class="card"><h4>十の牢獄（13.25）</h4>地・根本原質・結び目（マーヤー）・ヴィディヤー・ビンドゥ・カラーなどにおいて，ナーダの頂点の下に，魂を閉じ込める十の「牢獄」がある</div>
+  <div class="card"><h4>ガハネーシャ（13.26）</h4>マーヤーの主ガハネーシャたちは，カラーの上，ヴィディヤーの下にいる</div>
+</div>
+<p class="read">→ 対訳で読む：<a href="mrgendravrtti-taiyaku.html#h13-22">§13.22 サダーシヴァ・ビンドゥ・ナーダ・シャクティ</a>／<a href="mrgendravrtti-taiyaku.html#h13-23">§13.23 五つのカラーとその主</a>／<a href="mrgendravrtti-taiyaku.html#h13-30">§13.30 浄い道における状態と認識</a></p>
+</section>
+
+<!-- ===================================================== 10 -->
+<section id="laya">
+<h2><span class="no">10</span>帰滅と再創造<span class="kk">vyasta · samasta vilaya</span></h2>
+<p>道の帰滅には二種類あります。根本原質までの<b>個別の帰滅</b>（vyasta）と，力の原理にまで及ぶ<b>全体の帰滅</b>（samasta，「大いなる眠り」）です。帰滅は，生成と逆の順序で，結果が原因に呑み込まれることとして描かれます（13.27, 13.29）。</p>
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 680 190" role="img" aria-label="全体の帰滅の順序：未顕現はカラーに、カラーはマーヤーに、ヴィディヤーはサダーシヴァに、サダーシヴァはビンドゥに、ビンドゥはナーダに、ナーダは最高の力に、そしてハラ自身へ">
+  <defs><marker id="ar5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker></defs>
+  <g font-size="12">
+    <text x="20" y="26" font-weight="700" class="tI">不浄な道</text>
+    <rect x="20" y="36" width="96" height="40" rx="8" class="bxI"/><text x="68" y="61" text-anchor="middle" class="tI">未顕現</text>
+    <path d="M116 56 L144 56" class="lnA" marker-end="url(#ar5)"/>
+    <rect x="148" y="36" width="80" height="40" rx="8" class="bxI"/><text x="188" y="61" text-anchor="middle" class="tI">カラー</text>
+    <path d="M228 56 L256 56" class="lnA" marker-end="url(#ar5)"/>
+    <rect x="260" y="36" width="90" height="40" rx="8" class="bxI"/><text x="305" y="61" text-anchor="middle" class="tI">マーヤー</text>
+    <text x="370" y="61" font-size="11" class="mut">職掌の神々も止む</text>
+    <text x="20" y="110" font-weight="700" class="tP">浄い道</text>
+    <rect x="20" y="120" width="90" height="40" rx="8" class="bxP"/><text x="65" y="145" text-anchor="middle" class="tP">ヴィディヤー</text>
+    <path d="M110 140 L132 140" class="lnA" marker-end="url(#ar5)"/>
+    <rect x="136" y="120" width="104" height="40" rx="8" class="bxP"/><text x="188" y="145" text-anchor="middle" class="tP">サダーシヴァ</text>
+    <path d="M240 140 L262 140" class="lnA" marker-end="url(#ar5)"/>
+    <rect x="266" y="120" width="80" height="40" rx="8" class="bxP"/><text x="306" y="145" text-anchor="middle" class="tP">ビンドゥ</text>
+    <path d="M346 140 L368 140" class="lnA" marker-end="url(#ar5)"/>
+    <rect x="372" y="120" width="76" height="40" rx="8" class="bxP"/><text x="410" y="145" text-anchor="middle" class="tP">ナーダ</text>
+    <path d="M448 140 L470 140" class="lnA" marker-end="url(#ar5)"/>
+    <rect x="474" y="120" width="90" height="40" rx="8" class="bxP"/><text x="519" y="145" text-anchor="middle" class="tP">最高の力</text>
+    <path d="M564 140 L586 140" class="lnA" marker-end="url(#ar5)"/>
+    <rect x="590" y="120" width="70" height="40" rx="8" fill="var(--gold)"/><text x="625" y="145" text-anchor="middle" fill="var(--card)" font-weight="700">ハラ</text>
+  </g>
+</svg></div>
+<figcaption><b>図6　全体の帰滅（13.29）。</b>矢印は「…が…に呑み込まれる」。本文は「舐める」「食べる」という語で回収を表す。休息が終わると，シヴァは自らの知の力で眠りを見定め，ふたたび創造のために働く。</figcaption>
+</figure>
+<div class="tbl"><table>
+<tr><th>時間の単位（13.27 註）</th><th>長さ</th></tr>
+<tr><td>梵天の一日</td><td>四つのユガ（クリタなど）の千倍。夜も同じ長さ</td></tr>
+<tr><td>梵天の一年</td><td>その昼夜の360倍</td></tr>
+<tr><td>最高半（parārdha）</td><td>十の位を重ねて数えた年数の半分。これが過ぎると根本原質以下が帰滅する</td></tr>
+</table></div>
+<p class="read">→ 対訳で読む：<a href="mrgendravrtti-taiyaku.html#h13-27">§13.27 道の帰滅</a>／<a href="mrgendravrtti-taiyaku.html#h13-29">§13.29 全体の帰滅とふたたびの創造</a></p>
+</section>
+
+<!-- ===================================================== 11 -->
+<section id="laksana">
+<h2><span class="no">11</span>転用表現の六種<span class="kk">lakṣaṇā</span></h2>
+<p>「業は知性の性質なのに，なぜプラクリティにあると言うのか」という問い（13.28）に，本文は「比喩的に言われる」と答え，ついでに転用表現（lakṣaṇā）の六種を挙げます。註はインドの言語論の定番の例文で一つずつ説明します。</p>
+<div class="tbl"><table>
+<tr><th>種類</th><th>例文</th><th>何を指すか</th></tr>
+<tr><td>基体 <i>ādhāra</i></td><td>「寝台たちが叫ぶ」</td><td>寝台の上にいる人々</td></tr>
+<tr><td>原因 <i>kāraṇa</i></td><td>「神（雨神）は米を降らせた」</td><td>米の原因である雨</td></tr>
+<tr><td>結果 <i>kārya</i></td><td>「羊毛を外套とし，綿を衣とする」</td><td>羊毛・綿から作られた布</td></tr>
+<tr><td>近接 <i>sāmīpya</i></td><td>「ガンガーに牧人の村がある」</td><td>ガンガーの岸</td></tr>
+<tr><td>助けるもの <i>upakāraka</i></td><td>「施食が［修行者を］住まわせる」「牛糞の火が学ばせる」</td><td>住むこと・学ぶことを助けるもの</td></tr>
+<tr><td>属性の模倣 <i>guṇānukāra</i></td><td>「少年は獅子だ」「ヴァーヒーカ人は牛だ」</td><td>勇猛さ・愚鈍さという属性</td></tr>
+</table></div>
+<p class="note"><b>本題への当てはめ。</b>業は知性にあるが，身体・感官・果報の地がプラクリティにあるので「業はプラクリティにある」と言われる。これは「基体」による転用である。</p>
+<p class="read">→ 対訳で読む：<a href="mrgendravrtti-taiyaku.html#h13-28">§13.28 業はどこにあるか——比喩表現の六種</a></p>
+</section>
+
+<!-- ===================================================== 12 -->
+<section id="yoga">
+<h2><span class="no">12</span>八支のヨーガ<span class="kk">yogapāda</span></h2>
+<p>ヨーガ部は，ヨーギンであることを「自己をもつこと」（ātmavattva）と定義します。それは感官を制した者に成り立ち，感官の制御は調息などを徐々に行うことで得られます（y2）。支分は七つで，ヨーガそれ自体が第八です（y3）。パタンジャリの八支（禁戒・勧戒・坐法…）とは違い，観察とジャパが入ります。</p>
+<div class="flow">
+  <div><b>1 調息</b><i>prāṇāyāma</i><br>風を疲弊させる</div><span>→</span>
+  <div><b>2 制感</b><i>pratyāhāra</i><br>心を対象から退かせる</div><span>→</span>
+  <div><b>3 凝念</b><i>dhāraṇā</i><br>場所にとどめる</div><span>→</span>
+  <div><b>4 静慮</b><i>dhyāna</i></div><span>→</span>
+  <div><b>5 観察</b><i>vīkṣaṇa</i></div><span>→</span>
+  <div><b>6 ジャパ</b><i>japa</i></div><span>→</span>
+  <div><b>7 三昧</b><i>samādhi</i></div><span>＝</span>
+  <div><b>8 ヨーガ自体</b>支分をもつ全体</div>
+</div>
+
+<h3>調息の三種と時間の単位</h3>
+<div class="cols">
+  <div class="card"><h4>レーチャカ（吐息）</h4>身体の風を吐き出す。修習すると，遠くの対象を「貫く」「散らす」力を得る（y20cd–21ab）</div>
+  <div class="card"><h4>プーラカ（吸息）</h4>外の風で身体を満たす。非常に重い岩も引き寄せられる（y21cd–22ab）</div>
+  <div class="card"><h4>クンバカ（保息）</h4>吐くことも吸うこともやめ，壺のように内にとどめる。妨げられない「止める力」が顕れる（y22cd–23ab）</div>
+</div>
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 170" role="img" aria-label="時間の単位：膝の周りを12回めぐらしてターラ。12ターラで小、24で中、48で大の調息。12クンバカでダーラナー、12ダーラナーでディヤーナ、12ディヤーナでサマーディ">
+  <defs><marker id="ar6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker></defs>
+  <g font-size="12">
+    <rect x="16" y="20" width="130" height="44" rx="8" class="bx"/><text x="81" y="40" text-anchor="middle" font-weight="700">ターラ</text><text x="81" y="56" text-anchor="middle" font-size="10.5" class="mut">膝を12回めぐらす時間</text>
+    <path d="M146 42 L176 42" class="lnA" marker-end="url(#ar6)"/>
+    <rect x="180" y="20" width="140" height="44" rx="8" class="bxI"/><text x="250" y="40" text-anchor="middle" class="tI" font-weight="700">小の調息 12ターラ</text><text x="250" y="56" text-anchor="middle" font-size="10.5" class="tI">中 24 ／ 大 48</text>
+    <text x="340" y="47" font-size="11" class="mut">「胎あり」＝瞑想とジャパをともなう（y28cd）</text>
+    <rect x="16" y="100" width="130" height="44" rx="8" class="bxI"/><text x="81" y="127" text-anchor="middle" class="tI" font-weight="700">クンバカ</text>
+    <path d="M146 122 L176 122" class="lnA" marker-end="url(#ar6)"/><text x="161" y="114" text-anchor="middle" font-size="10.5" class="acc">×12</text>
+    <rect x="180" y="100" width="130" height="44" rx="8" class="bxP"/><text x="245" y="127" text-anchor="middle" class="tP" font-weight="700">ダーラナー</text>
+    <path d="M310 122 L340 122" class="lnA" marker-end="url(#ar6)"/><text x="325" y="114" text-anchor="middle" font-size="10.5" class="acc">×12</text>
+    <rect x="344" y="100" width="130" height="44" rx="8" class="bxP"/><text x="409" y="120" text-anchor="middle" class="tP" font-weight="700">ディヤーナ</text><text x="409" y="136" text-anchor="middle" font-size="10" class="tP">神的な光の顕れ</text>
+    <path d="M474 122 L504 122" class="lnA" marker-end="url(#ar6)"/><text x="489" y="114" text-anchor="middle" font-size="10.5" class="acc">×12</text>
+    <rect x="508" y="100" width="120" height="44" rx="8" fill="var(--gold)"/><text x="568" y="120" text-anchor="middle" fill="var(--card)" font-weight="700">サマーディ</text><text x="568" y="136" text-anchor="middle" font-size="10" fill="var(--card)">微細化などの成就</text>
+  </g>
+</svg></div>
+<figcaption><b>図7　時間の単位（y27cd–28ab, y34cd–35ab, y49cd–50ab）。</b>12の倍数で積み上がる。左の脈＝月（イダー），右＝太陽（ピンガラー），中央＝シヴァ（スシュムナー）で，風がどの脈を流れているかによって調息の使い道が変わる（y23cd–27ab）。</figcaption>
+</figure>
+
+<h3>五元素のダーラナー</h3>
+<p>初心者がダーラナーを行う「場所」は，地などの五元素です（y35cd–36ab）。それぞれに色・形・標章・目的が定められています（y36cd–38ab）。</p>
+<div class="tbl"><table>
+<tr><th>元素</th><th>色</th><th>形</th><th>標章</th><th>目的（得るもの）</th><th>用いる場面（y40cd–）</th></tr>
+<tr><td>地</td><td>金</td><td>方形の祭壇</td><td>金剛</td><td>安定</td><td>心が散乱するとき，心臓に</td></tr>
+<tr><td>水</td><td>雪（白）</td><td>半月</td><td>蓮</td><td>充満</td><td>渇いたとき，喉に</td></tr>
+<tr><td>火</td><td>炎</td><td>三角形</td><td>炎</td><td>焼却</td><td>消化の火が弱いとき，腹に</td></tr>
+<tr><td>風</td><td>黒</td><td>円</td><td>点</td><td>駆動</td><td>生気の働きの成就に，心臓・喉などに</td></tr>
+<tr><td>虚空</td><td>透明</td><td>蓮華</td><td>空</td><td>空性</td><td></td></tr>
+</table></div>
+<figure>
+<div class="sc"><svg viewBox="0 0 360 300" role="img" aria-label="元素どうしの関係：虚空はすべての味方。水と地、火と風は味方。水と火、地と風は敵。水と風、火と地は中立" style="max-width:420px">
+  <g font-size="13">
+    <circle cx="180" cy="150" r="34" fill="var(--gold)"/><text x="180" y="155" text-anchor="middle" fill="var(--card)" font-weight="700">虚空</text>
+    <circle cx="70" cy="50" r="30" class="bxI"/><text x="70" y="55" text-anchor="middle" class="tI" font-weight="700">水</text>
+    <circle cx="290" cy="50" r="30" class="bxI"/><text x="290" y="55" text-anchor="middle" class="tI" font-weight="700">火</text>
+    <circle cx="70" cy="250" r="30" class="bxI"/><text x="70" y="255" text-anchor="middle" class="tI" font-weight="700">地</text>
+    <circle cx="290" cy="250" r="30" class="bxI"/><text x="290" y="255" text-anchor="middle" class="tI" font-weight="700">風</text>
+    <line x1="70" y1="80" x2="70" y2="220" stroke="var(--green)" stroke-width="3"/>
+    <line x1="290" y1="80" x2="290" y2="220" stroke="var(--green)" stroke-width="3"/>
+    <line x1="100" y1="50" x2="260" y2="50" stroke="var(--red)" stroke-width="3" stroke-dasharray="7 4"/>
+    <line x1="100" y1="250" x2="260" y2="250" stroke="var(--red)" stroke-width="3" stroke-dasharray="7 4"/>
+    <line x1="94" y1="68" x2="266" y2="232" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="2 4"/>
+    <line x1="266" y1="68" x2="94" y2="232" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="2 4"/>
+    <text x="50" y="155" text-anchor="end" font-size="11" fill="var(--green)">味方</text>
+    <text x="310" y="155" font-size="11" fill="var(--green)">味方</text>
+    <text x="180" y="40" text-anchor="middle" font-size="11" fill="var(--red)">敵</text>
+    <text x="180" y="272" text-anchor="middle" font-size="11" fill="var(--red)">敵</text>
+    <text x="180" y="208" text-anchor="middle" font-size="10.5" class="mut">対角＝中立</text>
+  </g>
+</svg></div>
+<figcaption><b>図8　元素の味方・敵・中立（y42cd–44ab）。</b>虚空はすべての元素の味方。水と地，火と風は味方，水と火，地と風は敵，水と風，火と地は中立。ヨーギンはこれを知って，望む成就のためにダーラナーを組み合わせる。</figcaption>
+</figure>
+
+<h3>五つの風の克服とその先</h3>
+<div class="tbl"><table>
+<tr><th>風</th><th>保持する場所</th><th>制した者に生じること（y45cd–49ab）</th></tr>
+<tr><td>プラーナ（導く）</td><td rowspan="5">心臓・臍・胸・喉・背</td><td>自らの意のままに身体を保つ</td></tr>
+<tr><td>アパーナ（下へ運ぶ）</td><td>食べても大便などを排しない</td></tr>
+<tr><td>ウダーナ（上へ運ぶ）</td><td>言葉の自在などの美点</td></tr>
+<tr><td>サマーナ（等しくする）</td><td>老いを離れた自在者となる</td></tr>
+<tr><td>ヴィヤーナ（曲げる）</td><td>身体の遊行の自在。泥・水・棘に触れず，尽きない勇力をもつ</td></tr>
+</table></div>
+<div class="flow">
+  <div><b>形ある瞑想</b>望む姿をシヴァの身体として瞑想する（y32cd–33ab）。知をもたない原理は，成就しても助けにならない</div><span>→</span>
+  <div><b>原理の遍満</b>どの原理に至っても，知はその遍満を対象とする。すべてを見定めて捨て，シヴァの原理を修習する（y51cd–53ab）</div><span>→</span>
+  <div><b>拠り所なきヨーガ</b>形の想定なしに何も思わない者に，知と行為をかたちとし歓喜からなる自らの本性が開く（y61cd–63ab）</div>
+</div>
+<p class="note"><b>秘密の教え。</b>ヨーガ部の結び（y63cd–65）は，これを「あらゆる秘密のなかの秘密」とし，短い期間しか師のもとに住んでいない者には授けてはならない，と制限します。</p>
+<p class="read">→ 対訳で読む：<a href="mrgendravrtti-taiyaku.html#hY-3">§Y.3 八つの支分</a>／<a href="mrgendravrtti-taiyaku.html#hY-6">§Y.6 坐法と三種の調息</a>／<a href="mrgendravrtti-taiyaku.html#hY-9">§Y.9 ダーラナー</a>／<a href="mrgendravrtti-taiyaku.html#hY-10">§Y.10 五つの風</a>／<a href="mrgendravrtti-taiyaku.html#hY-14">§Y.14 拠り所なきヨーガ</a></p>
+</section>
+
+<!-- ===================================================== 13 -->
+<section id="gloss">
+<h2><span class="no">13</span>用語集</h2>
+<dl class="gl">
+  <dt>主<i>pati</i></dt><dd>シヴァ。無始の垢を離れ，一切をなし一切を知る。解脱した魂やマントラも下位の意味で「主」と呼ばれる</dd>
+  <dt>魂<i>paśu</i></dt><dd>「獣」。縛られた個我。本来は知と行為の力をそなえ，遍在する</dd>
+  <dt>縛<i>pāśa</i></dt><dd>垢・妨げの力・業・マーヤーとその所産からなる網</dd>
+  <dt>垢<i>mala, āṇava</i></dt><dd>魂の知と行為の力を覆う，無始で一つの不浄。熟すと力が降りる</dd>
+  <dt>妨げの力<i>rodhaśakti</i></dt><dd>垢を働かせて魂の本性を覆い隠すシヴァの力。恩寵の力と同じ一つの力の別の面</dd>
+  <dt>マーヤー<i>māyā, granthi</i></dt><dd>身体・器官・世界の質料因。「結び目」とも呼ばれる</dd>
+  <dt>カラー<i>kalā</i></dt><dd>①マーヤーから最初に生じる原理（限られた行為の力）。②世界の道を五つに分けた区分（ニヴリッティなど）</dd>
+  <dt>原理<i>tattva</i></dt><dd>シヴァから地までの存在の階梯。マーヤーより上が浄い道，下が不浄な道</dd>
+  <dt>梵卵<i>brahmāṇḍa</i></dt><dd>地の原理のなかにある，直径100コーティ・ヨージャナの卵形の宇宙</dd>
+  <dt>カーラーグニ<i>Kālāgni</i></dt><dd>梵卵の最下部に住む，劫末の火のルドラ。帰滅のときに世界を焼く</dd>
+  <dt>ガハネーシャ<i>Gahaneśa</i></dt><dd>マーヤーに職掌をもつ主たちの長。「一切の王」</dd>
+  <dt>力の降下<i>śaktipāta</i></dt><dd>垢が熟した魂に，シヴァの力が恩寵として降りること。師を求める心などのしるしで知られる</dd>
+  <dt>ディークシャー<i>dīkṣā</i></dt><dd>入門儀礼。弟子の縛を断ち，解脱へ導く。「縛から入門儀礼だけが解き放つ」</dd>
+  <dt>転用表現<i>lakṣaṇā</i></dt><dd>語の本来の意味が文脈に合わないとき，関係する別の意味を表すこと。本書は六種を挙げる</dd>
+  <dt>胎あり<i>sagarbha</i></dt><dd>瞑想とジャパをともなう調息。心の安定に役立つ</dd>
+  <dt>ダーラナー<i>dhāraṇā</i></dt><dd>心を一つの場所にとどめること。12クンバカの時間続くと成就する</dd>
+  <dt>自己をもつこと<i>ātmavattva</i></dt><dd>ヨーギンであること。自らの本性を直接に知った状態</dd>
+</dl>
+</section>
+
+</main>
+
+<footer>
+  <p>この解説は，ナーラーヤナカンタ『ムリゲーンドラ・ヴリッティ』の写本（Raghunath Temple Library, Jammu, MS 4387；Muktabodha Indological Research Institute の電子テクスト）と，『ムリゲーンドラ』本文（KSTS 50, Śrīnagar 1930；GRETIL の電子テクスト）に基づく，このサイトの和訳から作成しました。図は内容を整理するための模式図です。「一般的な配当」と記した箇所は，本文ではなくシッダーンタ一般の伝承による補足です。</p>
+  <p><a href="mrgendravrtti-taiyaku.html">原文と和訳の対訳（解説つき）</a>　／　<a href="svayambhuva-guide.html">図解 スヴァーヤンブヴァ</a>　／　<a href="taiyaku-links.html">対訳一覧</a>　／　<a href="index.html">カーダンバリー トップ</a></p>
+</footer>
+</body>
+</html>
