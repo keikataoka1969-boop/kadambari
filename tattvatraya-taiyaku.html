@@ -1,0 +1,1055 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tattvatrayanirṇayavivṛti 対訳</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Devanagari:wght@400;600&display=swap">
+<style>
+
+/* Layout: 読み物の1カラム（約44em）。図と表は同じ幅の白いパネル。節はテキストの頁順に並べ、各節の頭に原典の頁番号を置く。 */
+:root{
+  --paper:#F2F4F6; --card:#FFFFFF; --ink:#17212B; --muted:#56616E; --line:#D3D9E0;
+  --accent:#0E6673; --accent-soft:#DCEEF0;
+  --jati:#B0432B; --jati-soft:#F8E2DB;
+  --ans:#2C7A4B; --ans-soft:#DDF0E3;
+  --gold:#8F6400; --gold-soft:#F6EBCF;
+  --band:#E5EAF0; --tz:#6A4C9C;
+  --f-display:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-body:"Gentium Book Plus","Zen Kaku Gothic New","Hiragino Sans","Yu Gothic","Noto Sans JP",serif;
+  --f-ia:"Gentium Book Plus","Noto Serif","Times New Roman",serif;
+  --measure:44em;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; --tz:#B9A2EE; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; --tz:#B9A2EE; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.9;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:var(--measure);margin-inline:auto}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.35;margin:0}
+h2{font-size:clamp(1.5rem,4.2vw,2rem);font-weight:800}
+h3{font-size:1.18rem;font-weight:800;margin-top:2.2em;margin-bottom:.5em}
+p{margin:0 0 1em}
+a{color:var(--accent)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+i,.ia{font-family:var(--f-ia)}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;color:var(--accent);font-weight:700}
+.muted{color:var(--muted)}
+.cap{font-size:.86rem;color:var(--muted);line-height:1.75}
+
+/* nav */
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line);
+  margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));
+  padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:auto;white-space:nowrap}
+nav.toc ol{list-style:none;margin:0 auto;padding:0;display:flex;gap:6px;max-width:var(--measure)}
+nav.toc a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-size:.84rem;
+  padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+nav.toc a b{font-family:var(--f-ia);color:var(--accent);font-weight:700}
+
+/* hero */
+header.hero{padding-block:44px 8px}
+.hero h1{font-size:clamp(2.3rem,8vw,3.6rem);font-weight:800;letter-spacing:.01em;margin-block:.2em .15em;font-family:var(--f-ia)}
+.hero .sub{font-family:var(--f-display);font-size:1.18rem;font-weight:600;margin-bottom:1.1em}
+.sample{display:inline-block;font-size:.8rem;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:6px;padding:2px 10px;margin-bottom:1em}
+
+section{padding-block:48px 8px;border-top:1px solid var(--line);margin-top:36px}
+section.first{border-top:0;margin-top:8px}
+.sec-head{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:baseline;margin-bottom:1em}
+.sec-no{font-family:var(--f-display);font-weight:800;font-size:2.4rem;line-height:1;color:var(--accent)}
+.sec-head .sub{grid-column:1 / -1;color:var(--muted);font-size:.92rem;margin-top:6px}
+.pg{font-family:var(--f-ia);font-size:.8rem;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:1px 7px;margin-right:6px;white-space:nowrap}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:12px;margin:0}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-width:0}
+.facts dt{font-size:.76rem;letter-spacing:.12em;color:var(--accent);font-weight:700}
+.facts dd{margin:4px 0 0;line-height:1.7}
+.facts small{color:var(--muted);font-size:.84rem}
+
+/* source text */
+.mula{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px 10px 10px 4px;padding:12px 16px;margin-block:1.2em}
+.mula .src{font-family:var(--f-ia);font-size:1.08rem;line-height:1.75}
+.mula .tr{font-size:.95rem;margin-top:6px;color:var(--ink)}
+.mula .ref{font-size:.76rem;letter-spacing:.08em;color:var(--muted);font-weight:700;display:block;margin-bottom:2px}
+.mula.sutra{border-left-color:var(--gold)}
+.mula.sutra .src{font-weight:700}
+
+/* tables */
+.tbl{overflow-x:auto;margin-block:1.2em 1.6em;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.65}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+thead th{font-size:.78rem;letter-spacing:.06em;color:var(--muted);background:var(--band);font-weight:700;white-space:nowrap}
+td.k{font-weight:700}
+td.k i{white-space:nowrap}
+td .sm{display:block;font-size:.8rem;color:var(--muted);font-weight:400}
+.tbl.min table{min-width:640px}
+tr.grp td{background:var(--band);font-weight:700;font-size:.8rem;letter-spacing:.04em}
+tr.here td{background:var(--gold-soft)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--f-ia)}
+
+/* pills */
+.pill{display:inline-block;font-size:.74rem;font-weight:700;padding:0 8px;border-radius:999px;white-space:nowrap;line-height:1.8}
+.pill.j{background:var(--jati-soft);color:var(--jati)}
+.pill.a{background:var(--ans-soft);color:var(--ans)}
+.pill.g{background:var(--gold-soft);color:var(--gold)}
+.pill.c{background:var(--accent-soft);color:var(--accent)}
+
+/* dialogue */
+.talk{display:grid;gap:10px;margin-block:1.2em}
+.talk .row{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;align-items:start}
+.talk .who{font-size:.8rem;font-weight:700;padding-top:10px;text-align:right;line-height:1.4}
+.talk .who i{display:block;font-weight:400;font-size:.78rem;color:var(--muted)}
+.talk .say{border-radius:10px;padding:10px 14px;font-size:.94rem;line-height:1.7;min-width:0}
+.talk .v .say{background:var(--accent-soft)} .talk .v .who{color:var(--accent)}
+.talk .j .say{background:var(--jati-soft)} .talk .j .who{color:var(--jati)}
+.talk .u .say{background:var(--ans-soft)} .talk .u .who{color:var(--ans)}
+@media (max-width:560px){.talk .row{grid-template-columns:minmax(0,1fr)}.talk .who{text-align:left;padding-top:0}}
+
+/* chart card */
+.karte{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);margin-block:1.2em}
+.karte div{padding:10px 14px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);min-width:0}
+.karte dt{font-size:.74rem;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.karte dt i{color:var(--accent);font-weight:700;margin-left:4px}
+.karte dd{margin:2px 0 0;font-size:.94rem;line-height:1.6}
+.karte-h{background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:10px 10px 0 0;font-weight:700;font-size:.9rem;margin-top:1.4em}
+.karte-h + .karte{border-radius:0 0 10px 10px;margin-top:0}
+
+/* figures */
+figure{margin:1.6em 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+figure .scroll{overflow-x:auto}
+figcaption{font-size:.86rem;color:var(--muted);margin-top:10px;line-height:1.75}
+figcaption b{color:var(--ink)}
+svg text{font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif}
+svg text.ia{font-family:var(--f-ia)}
+.s-ink{fill:var(--ink)} .s-muted{fill:var(--muted)} .s-acc{fill:var(--accent)} .s-jati{fill:var(--jati)} .s-ans{fill:var(--ans)} .s-gold{fill:var(--gold)}
+.s-card{fill:var(--card)} .s-paper{fill:var(--paper)} .s-accsoft{fill:var(--accent-soft)} .s-jatisoft{fill:var(--jati-soft)} .s-anssoft{fill:var(--ans-soft)} .s-goldsoft{fill:var(--gold-soft)} .s-band{fill:var(--band)}
+.st-line{stroke:var(--line)} .st-ink{stroke:var(--ink)} .st-muted{stroke:var(--muted)} .st-acc{stroke:var(--accent)} .st-jati{stroke:var(--jati)} .st-ans{stroke:var(--ans)} .st-gold{stroke:var(--gold)}
+.nofill{fill:none}
+
+/* callouts */
+.point{background:var(--gold-soft);border-radius:10px;padding:14px 18px;margin-block:1.4em}
+.point .lbl{font-size:.76rem;letter-spacing:.12em;font-weight:700;color:var(--gold);display:block;margin-bottom:2px}
+.point p:last-child{margin:0}
+
+/* quiz */
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-block:10px}
+summary{cursor:pointer;font-weight:700}
+details p{margin:.6em 0 0;font-size:.94rem}
+
+dl.gloss{display:grid;grid-template-columns:minmax(9em,auto) minmax(0,1fr);gap:0;margin:0;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+dl.gloss dt,dl.gloss dd{padding:7px 12px;border-bottom:1px solid var(--line);margin:0}
+dl.gloss dt{font-family:var(--f-ia);font-style:italic;font-weight:700;color:var(--accent)}
+dl.gloss dd{font-size:.93rem}
+@media (max-width:520px){dl.gloss{grid-template-columns:minmax(0,1fr)}dl.gloss dt{border-bottom:0;padding-bottom:0}}
+
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:.84rem;color:var(--muted)}
+footer p{margin-bottom:.6em}
+.vprose{font-weight:400;font-style:normal}
+.vind{display:inline-block;padding-left:2.5em}
+
+
+html,body{margin:0}
+body{overflow-x:clip}
+.mula .src.deva{font-family:"Noto Serif Devanagari","Sanskrit Text","Mangal",serif;font-size:1.12rem;line-height:2.05;overflow-wrap:anywhere}
+.mula.sutra .src.deva{font-weight:600}
+.mula .tr{font-size:.98rem;line-height:1.95;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.mula .exp{margin-top:12px;padding:12px 14px;background:var(--band);border-radius:8px;font-size:.92rem;line-height:1.9}
+.mula .exp .lbl{display:inline-block;font-size:.74rem;letter-spacing:.12em;font-weight:700;color:var(--accent);margin-bottom:4px}
+.mula .exp p{margin:0 0 .7em}
+.mula .exp p:last-child{margin-bottom:0}
+.mula .exp .stk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .stk .lbl{color:var(--gold)}
+.mula .exp .chk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .chk .lbl{color:var(--accent)}
+.mula .nt{font-size:.82rem;color:var(--muted);margin-top:6px;line-height:1.7}
+.mula .nt::before{content:"注　";font-weight:700;color:var(--gold)}
+.mula .ref{font-family:var(--f-ia)}
+.hero .deva-title{font-family:"Noto Serif Devanagari",serif;font-size:clamp(1.4rem,5vw,2rem);color:var(--accent);margin:0}
+.tbl td a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:10px;margin-block:1em}
+.howto div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.9rem;line-height:1.7}
+.howto b{display:block;font-size:.76rem;letter-spacing:.1em;color:var(--accent)}
+
+
+.mula.sutra .src.ia.vi,.mula .src.ia.vi{font-weight:400;font-style:italic;font-size:.98rem;color:var(--muted);line-height:1.7;margin-top:4px;overflow-wrap:anywhere}
+.kno{font-family:var(--f-ia);font-size:.72rem;font-style:normal;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:4px;padding:0 6px;margin:0 4px;white-space:nowrap}
+.mula .tr p,.mula .exp p{margin:0 0 .6em}
+.mula .tr p:last-child{margin-bottom:0}
+.sub-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+h5.sub-h{font-family:var(--f-display);font-size:.95rem;font-weight:700;margin:1.5em 0 .35em;color:var(--ink-2,var(--ink))}
+.kada ol{list-style:none;margin:0;padding-left:1.1em;border-left:1px solid var(--line)}
+.kada > ol{padding-left:0;border-left:0}
+.kada li{margin:.15em 0;line-height:1.6}
+.kada a{color:var(--ink);text-decoration:none}
+.kada a:hover{color:var(--accent);text-decoration:underline}
+.kada .n{font-family:var(--f-ia);font-size:.82rem;font-weight:700;color:var(--accent);margin-right:.5em}
+.kada .s{font-family:var(--f-ia);font-size:.8rem;font-style:italic;color:var(--muted);margin-left:.5em}
+.kada li.l1{margin-top:.7em}
+.kada li.l1 > a{font-weight:700}
+.kada details > summary{cursor:pointer;color:var(--muted);font-size:.9rem;margin-bottom:.4em}
+h4.sub-h{font-family:var(--f-display);font-size:1.02rem;font-weight:800;margin:1.8em 0 .4em;color:var(--ink)}
+.sub-h .snum{font-family:var(--f-ia);font-size:.85rem;font-weight:700;color:var(--accent)}
+.sub-h .sk{font-family:var(--f-ia);font-size:.85rem;font-weight:400;color:var(--muted)}
+.chapter-band{text-align:center;padding-block:64px 24px}
+.chapter-band .ch-title{font-size:clamp(1.9rem,6vw,2.6rem);margin-top:.2em}
+.mula .exp .stk.first{margin-top:0;padding-top:0;border-top:0}
+.point.stk-pt .lbl{color:var(--accent)}
+.mula .exp .stk.pv3 .lbl{color:var(--ans)}
+.mula .exp .stk.pv3 p{margin:0}
+.mula .exp .stk.tz .lbl,.howto b.tzb{color:var(--tz)}
+.mula .exp .stk.tz p{margin:0 0 .5em}
+.mula .exp .stk.tz p:last-child{margin-bottom:0}
+.mula .exp .stk.tz b{color:var(--tz);font-weight:700}
+.tznote{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--tz);border-radius:10px;padding:12px 16px;margin-top:1.2em;font-size:.92rem;line-height:1.85}
+.tznote h3{margin-top:0;color:var(--tz);font-size:1.05rem}
+.tznote ul{margin:.3em 0 0;padding-left:1.2em}
+.tznote li{margin-bottom:.35em}
+nav.toc a.chp{background:var(--accent);color:var(--card);border-color:var(--accent);font-weight:700}
+
+
+/* additions for the Tattvasaṃgraha page */
+.mula .tr blockquote.q{margin:.5em 0 .6em 1.2em;padding:2px 0 2px 12px;border-left:2px solid var(--line);color:var(--ink)}
+.mula .tr blockquote.q p{margin:0 0 .3em}
+.mula .tr p.cl{margin-top:-.3em}
+.mula .tr ol.lab{list-style:none;margin:.4em 0;padding:0 0 0 2.6em}
+.mula .tr ol.lab li{position:relative;margin:.2em 0}
+.mula .tr ol.lab li>.n{position:absolute;left:-2.6em;width:2.4em;text-align:right;color:var(--muted)}
+.mula .tw{overflow-x:auto;max-width:100%;margin:.5em 0}
+.mula .tr,.mula .exp{min-width:0;overflow-wrap:anywhere}
+.mula table.trt{width:auto;font-size:.86rem;border-collapse:collapse}
+.mula table.trt td{padding:2px 10px;border-bottom:0}
+.mula table.trt td.br{border-right:1px solid var(--line)}
+.mula table.trt td.bt{border-top:1px solid var(--line)}
+.mula table.trt td.bl{border-left:1px solid var(--line)}
+.mula table.trt td.ac{text-align:center} .mula table.trt td.ar{text-align:right}
+.mula .exp p{margin:0 0 .4em;line-height:1.85}
+.mula .exp p:last-child{margin-bottom:0}
+.mula :target{background:var(--gold-soft);border-radius:4px}
+.mula .ref a{color:var(--muted)}
+.mula .tr blockquote.trv,.mula .tr .vn{all:unset}
+
+
+/* additions for the Tattvatrayanirṇayavivṛti page */
+.mula.quote{border-left-color:var(--line);background:var(--card)}
+.mula.quote .src.deva{font-size:1.04rem}
+.kada .s{font-size:.76rem}
+.mula .exp .stk{margin-top:.6em;padding-top:.5em;border-top:1px dashed var(--line)}
+.mula .exp .stk .lbl{color:var(--muted)}
+.mula .exp a{color:var(--accent)}
+.hero h1{font-size:clamp(1.6rem,7vw,3.2rem);overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<nav class="toc" aria-label="目次">
+  <ol>
+    <li><a href="#intro">入口</a></li>
+    <li><a href="#map">全体の地図</a></li><li><a href="#kada">科段</a></li><li><a href="tattvatraya-guide.html" class="chp">図解へ</a></li><li><a href="#s1"><b>1</b>序</a></li><li><a href="#s2"><b>2</b>シヴァ</a></li><li><a href="#s3"><b>3</b>個我</a></li><li><a href="#s4"><b>4</b>垢</a></li><li><a href="#s5"><b>5</b>結</a></li>
+  </ol>
+</nav>
+
+<header class="hero wrap">
+  <div class="eyebrow">シャイヴァ・シッダーンタを読む</div>
+  <h1>Tattvatrayanirṇayavivṛti</h1>
+  <p class="deva-title" lang="sa">तत्त्वत्रयनिर्णयविवृतिः</p>
+  <p class="sub">Sadyojyotis『三原理の確定』（<i>Tattvatrayanirṇaya</i>）と Bhaṭṭa Rāmakaṇṭha の註（<i>Vivṛti</i>）を、原文・和訳でテキスト順に読む</p>
+  <span class="sample">対訳　全32偈と註</span>
+  <p>シヴァ・個我・マーヤーという、大帰滅のあとにも残る<strong>三つの原理</strong>について、互いの共通性と違いを確定する小論と、10世紀カシミールのラーマカンタによる註です。シヴァと個我を分けるものとして<strong>垢（mala）</strong>が登場し、議論の後半は、一つしかない垢がなぜ個我ごとに時を違えて「熟して」解脱をもたらすのか、という問題に集中します。恩寵（シャクティの降下）は主宰神の恣意だけで決まると説く論敵との論争が読みどころです。</p>
+  <p>このページでは、Goodall et al. 2008 の校訂テクスト（デーヴァナーガリー）と、片岡 2008b の和訳とを、ひとまとまりずつ対照させました。各ブロックの「解説」は、和訳の訳注と、Goodall et al. の英訳に付された注・序論から重要な情報を日本語でまとめ直したものです。英訳そのものは引用していません。参照箇所は「英訳注32」のように英訳の注番号で示しました。全体の見取り図は<a href="tattvatraya-guide.html">図解のページ</a>にまとめました。</p>
+</header>
+
+<main>
+<section id="intro" class="first wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">まず30秒で</h2></div>
+  <dl class="facts">
+    <div><dt>本偈</dt><dd>Sadyojyotis（サディヨージョーティス）<i>Tattvatrayanirṇaya</i>「三原理の確定」<br><small>別名 Kheṭapāla。シャイヴァ・シッダーンタ最初期の理論家（Sanderson 2006 は675–725年頃に置く）。全32偈（アーリヤー調）。<a href="tattvasangraha-taiyaku.html">『タットヴァ・サングラハ』</a>と同じ著者</small></dd></div>
+    <div><dt>註釈</dt><dd>Bhaṭṭa Rāmakaṇṭha（ラーマカンタ）<i>Vivṛti</i><br><small>ナーラーヤナカンタの子。10世紀後半のカシミールの学匠で、『モークシャ・カーリカー』『他派解脱説批判頌』『個我・主宰神の考察』などサディヨージョーティスの諸著作や『キラナ』『マタンガ』に註を書いた。本註はダールヴァービサーラ（ジェーラム川とチェナーブ川の間の丘陵地帯）で書かれた</small></dd></div>
+    <div><dt>主題</dt><dd>シヴァ・個我・マーヤーの共通性と違い、そして垢<br><small>前半（kk.1–9）で三原理を比べ、後半（kk.10–31）は垢の単一性と能力の多数性、垢の熟成、自立的シャクティ降下説の批判にあてる</small></dd></div>
+    <div><dt>本文</dt><dd>Goodall, Kataoka, Acharya, Yokochi 2008 の校訂テクスト<br><small>“A First Edition and Translation of Bhaṭṭa Rāmakaṇṭha’s <i>Tattvatrayanirṇayavivṛti</i>, a Treatise on Śiva, Souls and Māyā, with Detailed Treatment of Mala,” 『南アジア古典学』（<i>South Asian Classical Studies</i>）3, 311–384。<a href="http://www2.lit.kyushu-u.ac.jp/~kkataoka/Kataoka/Dominic2008.pdf">論文PDF</a>。唯一の写本 L（Lucknow, Akhila Bhāratīya Sanskrit Pariṣad, Acc. No. 2390。シャーラダー文字、ff. 106r–118r）に基づく初版。本偈のみはアゴーラシヴァ註とともに刊行されており（Ed, Filliozat 1991 = EF）、その読みとの違いを各偈の「異読」欄に示した</small></dd></div>
+    <div><dt>和訳</dt><dd>片岡啓 2008b「<i>Tattvatrayanirṇayavivṛti</i> 和訳」<br><small>『南アジア古典学』3, 275–310。<a href="http://www2.lit.kyushu-u.ac.jp/~kkataoka/Kataoka/Kataoka2008b.pdf">論文PDF</a>・<a href="http://www2.lit.kyushu-u.ac.jp/~kkataoka/Kataoka/Kataoka_Kei2008b.pdf">テクスト</a>。和訳の章立て（序・シヴァ・個我・垢・結）と科文をそのまま用いた。訳注の内容は「解説」に取り込み、訳注の表も載せている</small></dd></div>
+    <div><dt>英訳</dt><dd>Goodall et al. 2008 の英訳と注（136注）<br><small>著作権に配慮し、英訳は引用せず、注と序論の重要な情報だけを日本語で要約して「英訳注n」と出典を添えた</small></dd></div>
+    <div><dt>この対訳</dt><dd>36の偈ブロックと105の註ブロック<br><small>原文と和訳の対応は和訳の段落を単位として取った。段落の切れ目が一致しない箇所では、前後とまとめて一つのブロックにした</small></dd></div>
+  </dl>
+
+  <h3>このページの読み方</h3>
+  <div class="howto">
+    <div><b>番号</b>各ブロック左上の <span class="ia">TTN k.12</span> は本偈（<i>Tattvatrayanirṇaya</i>）、<span class="ia">TTNV ad k.12</span> はその偈への註（<i>Vivṛti</i>）、<span class="ia">TTNV</span> だけのものは次の偈への導入</div>
+    <div><b>原文</b>デーヴァナーガリー。偈は金色の線のブロック。⟪ ⟫ は写本の欠損を校訂者が補った箇所、† † は本文に疑いの残る箇所、… は欠落</div>
+    <div><b>和訳</b>片岡訳。［　］（　）は訳者の補い。【問】【答】は議論の話者の区別。引用文は字下げで示した</div>
+    <div><b>解説</b>灰色の欄。論の流れ、術語、論敵、典拠を短く説明した。「英訳注n」は Goodall et al. の英訳の注番号。偈ブロックの「異読」は校訂本の異読注から主なものを抜いた（L＝写本、Ed＝刊本、EF＝Filliozat 本）</div>
+  </div>
+</section>
+
+<section id="map" class="wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">全体の地図</h2><span class="sub">和訳の章立てにしたがって5節に分けた</span></div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>節</th><th>見出し</th><th>偈</th><th>内容</th></tr></thead>
+      <tbody>
+<tr><td class="num">§1</td><td class="k"><a href="#s1">序</a></td><td class="num">kk.1–4</td><td class="sm">帰敬・著作の目的・三原理の共通性と相違</td></tr>
+<tr><td class="num">§2</td><td class="k"><a href="#s2">シヴァ</a></td><td class="num">kk.5–6</td><td class="sm">最高主宰神と解脱した主宰神・シヴァ／サダーシヴァ／イーシュヴァラ</td></tr>
+<tr><td class="num">§3</td><td class="k"><a href="#s3">個我</a></td><td class="num">kk.7–9</td><td class="sm">垢による閉じ込め・非全知非全能・シヴァによる支配</td></tr>
+<tr><td class="num">§4</td><td class="k"><a href="#s4">垢</a></td><td class="num">kk.10–31</td><td class="sm">垢の存在・単一性と能力の多数性・熟成・自立的シャクティ降下説批判</td></tr>
+<tr><td class="num">§5</td><td class="k"><a href="#s5">結</a></td><td class="num">k.32</td><td class="sm">著作のまとめと奥書</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:.9rem;color:var(--muted);margin-top:.8em">偈へ直接：<a href="#v1">k.1</a>・<a href="#v2">k.2</a>・<a href="#v3">k.3</a>・<a href="#v4ab">k.4ab</a>・<a href="#v4cd">k.4cd</a>・<a href="#v5">k.5</a>・<a href="#v6">k.6</a>・<a href="#v7">k.7</a>・<a href="#v8ab">k.8ab</a>・<a href="#v8cd">k.8cd</a>・<a href="#v9">k.9</a>・<a href="#v10ab">k.10ab</a>・<a href="#v10cd">k.10cd</a>・<a href="#v11ab">k.11ab</a>・<a href="#v11cd">k.11cd</a>・<a href="#v12">k.12</a>・<a href="#v13">k.13</a>・<a href="#v14">k.14</a>・<a href="#v15">k.15</a>・<a href="#v16">k.16</a>・<a href="#v17a">k.17a</a>・<a href="#v17">kk.17bcd–19</a>・<a href="#v20ab">k.20ab</a>・<a href="#v20cd">kk.20cd–21ab</a>・<a href="#v21cd">k.21cd</a>・<a href="#v22">k.22</a>・<a href="#v23ab">k.23ab</a>・<a href="#v23bcd">k.23bcd</a>・<a href="#v24">kk.24–25</a>・<a href="#v26abc">k.26abc</a>・<a href="#v26d">k.26d</a>・<a href="#v27">k.27</a>・<a href="#v28">k.28</a>・<a href="#v29">kk.29–30ab</a>・<a href="#v30cd">kk.30cd–31</a>・<a href="#v32">k.32</a></p>
+</section>
+
+<section id="kada" class="wrap kada">
+  <div class="sec-head"><h2 style="grid-column:1/-1">詳しい科段</h2><span class="sub">和訳の科文（偈の区分）による。項目をクリックすると本文のその箇所へ移る</span></div>
+  <details open><summary>科段を開く／閉じる</summary>
+  <ol><li class="l1"><a href="#s1"><span class="n">1</span>序</a><span class="s">kk.1–4</span><ol><li class="l2"><a href="#s1-1"><span class="n">1.1</span>帰敬偈</a><span class="s">k.1</span></li><li class="l2"><a href="#s1-2"><span class="n">1.2</span>関係・内容・目的</a><span class="s">k.2</span></li><li class="l2"><a href="#s1-3"><span class="n">1.3</span>三原理：シヴァ・個我・マーヤー</a><span class="s">kk.3–4</span></li></ol></li><li class="l1"><a href="#s2"><span class="n">2</span>シヴァ</a><span class="s">kk.5–6</span><ol><li class="l2"><a href="#v5"><span class="n">2.1</span>主宰神たちの共通性と、最高主宰神・解脱した主宰神の違い</a><span class="s">k.5</span></li><li class="l2"><a href="#v6"><span class="n">2.2</span>シヴァ・サダーシヴァ・イーシュヴァラ</a><span class="s">k.6</span></li></ol></li><li class="l1"><a href="#s3"><span class="n">3</span>個我</a><span class="s">kk.7–9</span><ol><li class="l2"><a href="#v7"><span class="n">3.1</span>垢による閉じ込め</a><span class="s">k.7</span></li><li class="l2"><a href="#v8ab"><span class="n">3.2</span>非全知・非全能と、ディークシャーによる解放</a><span class="s">k.8</span></li><li class="l2"><a href="#v9"><span class="n">3.3</span>シヴァによる支配</a><span class="s">k.9</span></li></ol></li><li class="l1"><a href="#s4"><span class="n">4</span>垢</a><span class="s">kk.10–31</span><ol><li class="l2"><a href="#s4-1"><span class="n">4.1</span>人々の解脱の多様性</a><span class="s">kk.10–16</span></li><li class="l2"><a href="#s4-2"><span class="n">4.2</span>垢の変容</a><span class="s">kk.17–21</span><ol><li class="l3"><a href="#s4-2-1"><span class="n">4.2.1</span>創造・存続時</a><span class="s">kk.17–21ab</span></li><li class="l3"><a href="#s4-2-2"><span class="n">4.2.2</span>帰滅・睡眠時</a><span class="s">k.21cd</span></ol></li><li class="l2"><a href="#s4-3"><span class="n">4.3</span>主宰神の自立性・恣意性をめぐる問題</a><span class="s">kk.22–30ab</span><ol><li class="l3"><a href="#s4-3-1"><span class="n">4.3.1</span>存続時</a><span class="s">kk.22–27</span></li><li class="l3"><a href="#s4-3-2"><span class="n">4.3.2</span>帰滅・睡眠時</a><span class="s">k.28</span></li><li class="l3"><a href="#s4-3-3"><span class="n">4.3.3</span>創造開始時</a><span class="s">kk.29–30ab</span></ol></li><li class="l2"><a href="#s4-4"><span class="n">4.4</span>垢のまとめ</a><span class="s">kk.30cd–31</span></li></ol></li><li class="l1"><a href="#s5"><span class="n">5</span>結</a><span class="s">k.32</span></li></ol>
+  </details>
+</section>
+
+<section id="s1" class="wrap">
+  <div class="sec-head"><span class="sec-no">1</span><h2>序</h2><span class="sub"><span class="pg">kk.1–4</span>帰敬・著作の目的・三原理の共通性と相違</span></div>
+<h3 class="sub-h" id="s1-1"><span class="snum">1.1</span>帰敬偈</h3>
+<div class="mula quote" id="b1">
+  <span class="ref">TTNV 帰敬偈</span>
+  <div class="src deva" lang="sa">शम्भो यदा भवदनुग्रहशक्तिपातप्रोत्तेजितामलधियो विमलं भवन्तम्।<br>पश्यन्त्यखण्डविभवं ननु वादभाजां भेदाविभेदघटना विफला तदानीम्॥</div>
+  <div class="tr"><blockquote class="q"><p>シャンブよ，もし貴方の恩寵である〈シャクティの降下〉に鼓舞された〈智慧無垢なる者達〉が，部分に分かれることのない威力を持つ無垢な貴方を見るなら，論争者達の別・非別の苦労も無駄になろう．</p></blockquote></div><div class="exp"><span class="lbl">解説</span><p>ラーマカンタ自身の帰敬偈（ヴァサンタティラカー調）。シヴァの恩寵である〈シャクティの降下〉（śaktipāta）によって智慧が無垢になった者は、分割されない威力をもつシヴァを直接に見る。そうなれば、シヴァと世界・個我が「別か非別か」（bheda/abheda）をめぐる哲学者たちの議論は無用になる、という。</p><p>英訳注は、束縛された個我が限定的な能力ではシヴァを把握できないこと（『モークシャ・カーリカー』106）に対し、ここで言われているのは、聖別（ディークシャー）によって力を与えられた個我が本来の知の力でシヴァを「見る」ことだと指摘し、『モークシャ・カーリカー』109–110 とラーマカンタ自身の註を参照させる（英訳注12）。</p></div>
+</div>
+<div class="mula" id="b2">
+  <span class="ref">TTNV 序</span>
+  <div class="src deva" lang="sa">इह हि तत्त्वसंग्रहादावुक्ते ऽपि षट्त्रिंशत्तत्त्वनिर्णये प्रधानस्य भोक्तृभोग्यभोगदात्रात्मनस्तत्त्वत्रयस्यान्योन्यं तत्त्वान्तरैश्च साधर्म्यवैधर्म्यलक्षणार्थसद्भावनिर्णयायात्र प्रकरणान्तरं वक्तुमविघ्नाय तावत्परमेश्वरप्रणामः॥</div>
+  <div class="tr"><p>ここ（シャイヴァ・シッダーンタの体系）では確かに『原理綱要』等で36原理の確定が既に述べられたが，主要素である享受主体（個我）・享受対象（マーヤー）・享受付与者（シヴァ）という三原理について，その相互の，および，他の諸原理との，共通性・異質性に特徴づけられた〈対象の本質〉を確定するために，ここで新たに一書を説くのに妨げなきよう，先ず，最高主宰神に［サディヨージョーティスは］敬礼する．</p></div><div class="exp"><span class="lbl">解説</span><p>本書の位置づけ。36原理（tattva）の確定は『原理綱要』（<i>Tattvasaṃgraha</i>）などですでに説かれた。本書は、享受主体（個我）・享受対象（マーヤー）・享受付与者（シヴァ）という三つの主要な原理について、互いの、また他の原理との共通性（sādharmya）と異質性（vaidharmya）を確定するための別の一書である。</p><p>和訳は māyā を「幻力」とせず「マーヤー」とする。シャイヴァ・シッダーンタのマーヤーは、神・個我とは別の実在で、実在する多様な世界を生み出す原因であり、シャンカラの説くような幻の世界を生み出すものではないからである（和訳注）。英訳注は、ここの tattva が36原理の意味ではなく一般的な「存在者」の意味に移っていること（「シヴァ」の項にはサダーシヴァ・イーシュヴァラなど複数の原理が含まれる）、また arthasadbhāva（対象の本質）が第2偈の語の反響であることを指摘する（英訳注13–14）。「享受付与者」（bhogadātṛ）は写本の bhogadāna を改めた推定読み。</p></div>
+</div>
+<div class="mula sutra" id="v1">
+  <span class="ref">TTN k.1</span>
+  <div class="src deva" lang="sa">पुंभ्यः फलं विचित्रं ददाति संवीक्ष्य बन्धवैचित्र्यम्।<br>स्वमहिम्नानाद्युदयो यो ऽनायत्तो नमस्तस्मै॥ १॥<span class="kno">k.1</span></div>
+  <div class="tr"><p>束縛の多様性を観察してから自らの力で人々に様々な果報を与える，かの無始に上昇する，［他に］依拠することのない方に敬礼．</p></div><div class="exp"><span class="lbl">解説</span><p>サディヨージョーティスの帰敬偈。シヴァは束縛の多様さを見て、自らの力によって個我たちにさまざまな果報を与える。「無始に上昇する」（anādyudaya）は全知・全能が始まりなく現れていること、「依拠することのない」（anāyatta）は他に依存しない独立者であることをいう。</p><div class="stk"><span class="lbl">異読</span><p>d句 yo ’nāyatto namas tasmai は写本 L の読み。アゴーラシヴァ註に伴う諸刊本は namo namas tasmai などとし、韻律に問題が残る（校訂本の異読注）。</p></div></div>
+</div>
+<div class="mula" id="b4">
+  <span class="ref">TTNV ad k.1</span>
+  <div class="src deva" lang="sa">यो बन्धस्य कार्ममायीयाणवस्य वैचित्र्यं ज्ञात्वा भुक्तिमुक्तितत्साधनसम्बन्धलक्षणं फलं विचित्रमेव पुरुषेभ्यो ददाति तस्मै नमः। तत्र कार्मस्य भोगदानक्षमत्ववैचित्र्यं ज्ञात्वा तत्साधनैर्मायीयैः कलादिक्षित्यन्तैस्तत्त्वैस्तदधिकरणैश्च कालाग्न्याद्यङ्गुष्ठमात्रान्तैस्तद्भुवनैस्तत्तद्भुवनजैश्चानन्तजातिभाग्भिः शरीरैर्भावप्रत्ययात्मकैश्च भोग्यैः सम्बन्धि विचित्रं भोगं तत्संवित्त्यात्मकं ददाति। तदा तस्यैव विज्ञानयोगसन्न्यासैर्भोगाद्वा क्षयलक्षणं वैचित्र्यं ज्ञात्वा सर्गेण प्रलयेन च सम्बद्धं प्रलयकेवलत्वादि फलमिति।</div>
+  <div class="tr"><p>束縛──カルマからなるもの・マーヤーからなるもの・個我に付着するもの──の多様性を理解してから，〈享受〉あるいは〈解脱〉および〈それぞれ（享受・解脱）を成就する諸手段に関係したもの〉という同じく多様な果報を人々に与える方に敬礼．</p><p>その［三つの束縛の］うち，カルマからなる［束縛］の持つ〈享受付与能力〉の多様性を理解してから，その［享受のための］マーヤーからなる諸手段──〈限定的行為能力〉から〈地［元素］〉に至るまでの諸原理，および，それら（諸原理）を場所とする［マーヤーからなる不浄界で一番下の〈地〉という原理を場所とする］〈劫末の火［のルドラ］〉から［不浄界で一番上の〈限定的行為能力〉という原理を場所とする］〈親指サイズ［のルドラ］〉に至るまでの諸地平，および，それぞれの地平に生じた無数の種類の諸身体，および，［ブッディの状態である］諸バーヴァ（八性向）と諸プラティヤヤを内容とする経験内容──と結び付いた多様な享受――それ（享受）を鼓舞する［マーヤー］からなるもの――を彼は与える．</p><p>その時，同じそれ（カルマからなる束縛）の，智慧・ヨーガ・放棄あるいは享受による消費を特徴とする多様性を理解してから，創造と帰滅と結び付いた〈帰滅による独存〉などの果報を［彼は与える］と．</p></div><div class="exp"><span class="lbl">解説</span><p>束縛は三種：カルマからなるもの（kārma）、マーヤーからなるもの（māyīya）、個我に付着するもの（āṇava ＝垢）。シヴァはカルマの束縛の多様さに応じて、マーヤー由来の諸手段——限定的行為能力（kalā）から地までの原理、それらを場とする世界（劫末の火のルドラから親指大のルドラまで）、各世界に生まれる身体、ブッディの状態であるバーヴァとプラティヤヤ——と結びついた享受を与える。</p><p>英訳注によれば、親指大のルドラ（Aṅguṣṭhamātra）の世界をどこに置くかは聖典によって異なる。『サルヴァジュニャーノーッタラ』『キラナ』『マタンガ』は欲望（rāga）原理に、『スヴァッチャンダ』はブッディ原理に置くが、ラーマカンタはここで『スヴァーヤンブヴァ』（4:25）や『マーリニーヴィジャヨーッタラ』の伝統にしたがい、不浄界の最上部であるマーヤー原理に置いている。サディヨージョーティスの『他派解脱説批判頌』55の「親指大［ルドラ］の世界で獣（個我）の独存が可能となる」という句を踏まえたものだろう（英訳注18）。</p><p>バーヴァはブッディの八つの性向（法・知・離欲・自在とその反対）で、カルマの果報である。それがさらに熟すと、具体的に経験される心の状態であるプラティヤヤとなる。サーンキヤでは50、アゴーラシヴァによればシヴァ教では300を数える（英訳注19）。智慧・ヨーガ・放棄・享受によってカルマが尽きると、〈帰滅による独存者〉（pralayakevalin）や〈智慧による独存者〉（vijñānakevalin）という果報が与えられる。この句も『他派解脱説批判頌』55cd の反響である（英訳注20）。</p></div>
+</div>
+<div class="mula" id="b5">
+  <span class="ref">TTNV ad k.1</span>
+  <div class="src deva" lang="sa">आणवस्य तु परिपाकात्मकं वैचित्र्यं ज्ञात्वासद्योनिर्वाणादिदीक्षावैचित्र्येण मुक्तिवैचित्र्यमिति। तच्च स्वमहिम्नैव स्वशक्तिलक्षणेन ददाति। न तु व्यतिरिक्तेन करणान्तरेण, तदुपादाने ऽपि शक्तेरेव करणत्वात्। स च, अनादिरुदयः सर्वज्ञत्वसर्वकर्तृत्वात्मको यस्य, तथाभूतः। अनादिमुक्त इत्यर्थः॥ १॥</div>
+  <div class="tr"><p>いっぽう個我に付着する［束縛］については，その熟成［度］という多様性を理解してから，〈非即座の涅槃〉等のディークシャーの多様性により，解脱の多様性を［彼は与える］と．</p><p>そして以上を，自らの力である自らの偉大さのみによって彼は与えるのであって，［自分とは］別個にある他の手段によってではない．というのも，それ（別箇の手段）を用いるにしても，［彼の］力だけが主原因だからである．また彼は，無始なる上昇──全知・全能からなる──を持つ，そのようなものである．常に解脱した者という意味である．</p></div><div class="exp"><span class="lbl">解説</span><p>個我に付着する垢（āṇava）については、その熟成の度合いの多様さに応じて、ディークシャーの種類の違いによって解脱の違いが与えられる。〈非即座の涅槃〉（asadyonirvāṇa）は、聖別の効果が死後に現れる最も一般的な解脱のためのディークシャー。シヴァはこれらを自分の力（śakti）だけで与え、別の手段を用いるとしても主たる原因は力である。最後の「常に解脱した者」（anādimukta）は写本の anādirukta を改めた推定読み。</p></div>
+</div>
+<h3 class="sub-h" id="s1-2"><span class="snum">1.2</span>関係・内容・目的</h3>
+<div class="mula" id="b6">
+  <span class="ref">TTNV</span>
+  <div class="src deva" lang="sa">अधुना नमस्कारादनन्तरं विशिष्टपुरुषाधिकारपूर्वमस्य प्रकरणस्य सम्बन्धाभिधेयप्रयोजनानि।</div>
+  <div class="tr"><p>次に，帰敬に引き続いて，特定の人の資格［の記述］を先として，この著作の関係・内容・目的が［述べられる］．</p></div><div class="exp"><span class="lbl">解説</span><p>インドの論書が冒頭で示す三点セット、すなわち著作の〈関係〉（sambandha）・〈内容〉（abhidheya）・〈目的〉（prayojana）を述べる導入。あわせて、誰が読む資格をもつか（adhikārin）も示される。</p></div>
+</div>
+<div class="mula sutra" id="v2">
+  <span class="ref">TTN k.2</span>
+  <div class="src deva" lang="sa">अथ नतिभाजस्तन्त्रे संक्षेपात्कंचिदर्थसद्भावम्।<br>वक्ष्ये ज्ञातं गुरुतो हितकृतये मन्दबुद्धीनाम्॥ २॥<span class="kno">k.2</span></div>
+  <div class="tr"><p>さて，敬礼に値する者達よ，タントラに関して智慧鈍き者達のために，師（シヴァ）から［師資相承を経て］学んだ或る［特別な］〈対象の本質〉（要義）を簡潔に私は述べよう．</p></div><div class="exp"><span class="lbl">解説</span><p>第2偈。「師から学んだ」（jñātaṃ gurutaḥ）が教えの伝承、「タントラにおける智慧鈍き者のため」が読者と目的を示す。</p><p>冒頭の natibhājaḥ（敬礼を持つ者たちよ）の解釈について英訳注は複数の可能性を挙げる。ラーマカンタは師たちへの呼格と取る。ほかに gurutaḥ にかかる奪格（「敬礼を受けるべき師から」）、アゴーラシヴァのようにシヴァを指す属格、さらには第6偈の nati（変容）の意味で「［垢の］熟成を必要とする者たちよ」と取る読みも考えられる（英訳注22）。</p><div class="stk"><span class="lbl">異読</span><p>b句 kaṃcid arthasadbhāvam は写本 L の読み。アゴーラシヴァ系の刊本は kiṃcid とし、Filliozat はこれを「いくつかの」の意味に取る。ラーマカンタは arthasadbhāva を一語の術語として扱っている（英訳注23）。</p></div></div>
+</div>
+<div class="mula" id="b8">
+  <span class="ref">TTNV ad k.2</span>
+  <div class="src deva" lang="sa">हे नतिभाजो नमस्कारार्हा गुरवः, अर्थसद्भावं कंचिद्वक्ष्यमाणं तत्त्वत्रयसाधर्म्यवैधर्म्यनिर्णयात्मकं कथयिष्ये इत्येतदभिधेयमस्येत्यर्थः। तच्च ‘ज्ञातं गुरुतः’ इति परमेश्वराच्छास्त्रोपदेष्टृपारम्पर्येण प्राप्तमिति सम्बन्धकथनम्। तन्त्रे ऽस्मिन्मन्दबुद्धीनां दीक्षितानामेव हितायेति विशिष्टाधिकारिगतत्वेनास्य प्रयोजनकथनम्॥ २॥</div>
+  <div class="tr"><p>敬礼を持つ者達よ，すなわち，敬礼に値する師達よ，対象の本質という或る［特別の］もので，今から述べようとするところの［内容］，すなわち，三原理の共通性・異質性の確定からなるものを，これから私は述べよう――というのは，これが本書の内容であるという意味である．そしてそれ（内容）は師から学んだ──というのは，最高主宰神から，教典の教示者達の［師資］相承によって得られたものであるという［相伝の］〈関係〉を述べている．このタントラへのディークシャーを必ず受けた「智慧鈍き者達」のためであるというのは，特定の有資格者に向けたものとしての本書の目的を述べている．</p></div><div class="exp"><span class="lbl">解説</span><p>内容＝三原理の共通性・異質性の確定、関係＝最高主宰神から教典の師たちの系譜を経て伝わったこと、目的＝このタントラで聖別を受けた「智慧鈍き者」の利益。英訳の序論によれば、アゴーラシヴァは第2偈への註で、『原理綱要』が『ラウラヴァ』の教義を、本書が『スヴァーヤンブヴァ』の教義を明らかにすると述べている。</p></div>
+</div>
+<h3 class="sub-h" id="s1-3"><span class="snum">1.3</span>三原理：シヴァ・個我・マーヤー</h3>
+<div class="mula" id="b9">
+  <span class="ref">TTNV</span>
+  <div class="src deva" lang="sa">अयमसौ अर्थसद्भाव उच्यते—</div>
+  <div class="tr"><p>次のものが，その「対象の本質」と呼ばれるものである．</p></div>
+</div>
+<div class="mula sutra" id="v3">
+  <span class="ref">TTN k.3</span>
+  <div class="src deva" lang="sa">शम्भुः पुरुषो माया नित्यं विभु कर्तृशक्तियुक्तं च।<br>सुप्ते ऽपि विकृतिजाते त्रितयं जागर्ति तत्त्वानाम्॥ ३॥<span class="kno">k.3</span></div>
+  <div class="tr"><p>シャンブ，個我，マーヤー．［以上は］常住で，遍在し，行為主体としての能力と結び付いたものである．派生物群が寝ていても，諸原理のうち三つは目覚めている．</p></div><div class="exp"><span class="lbl">解説</span><p>第3偈。シヴァ（シャンブ）・個我（プルシャ）・マーヤーの三つは、常住・遍在・行為主体としての能力をもつ点で共通し、他の原理と異なる。世界が大帰滅で「眠って」いても、この三つだけは「目覚めて」いる。</p><p>d句の tattvānām をラーマカンタは「諸原理のうちで」と取るが、英訳注は「この三つの原理は目覚めている」と読むほうが自然だとする（英訳注25）。</p><div class="stk"><span class="lbl">異読</span><p>d句 tritayaṃ は刊本の読み。写本 L は tritaye。</p></div></div>
+</div>
+<div class="mula" id="b11">
+  <span class="ref">TTNV ad k.3</span>
+  <div class="src deva" lang="sa">शम्भुः—परमशिवः सह मुक्तशिवैः सदाशिवेश्वरतत्त्वद्वयेन च—शिवतत्त्वम्। यद्वक्ष्यति—<br>नतिपूर्वः कृतिवर्गस्तेन स्वामिन्यनादिसंसिद्धः।<br>सकलाकलप्रभेदो गीतो यश्च क्रियाविषयः॥ इति।</div>
+  <div class="tr"><p>シャンブとは──最高のシヴァ，および，解脱したシヴァ達と，サダーシヴァと主宰神という二原理──〈シヴァ〉という原理である．後述されるように，</p><blockquote class="q"><p>それゆえ，変容を前提とする［五つの］仕業は，主の上に無始に成立している．また仕業に関わる〈カラーを伴ったもの〉〈カラーを伴ったもの・カラーを伴わないもの〉〈カラーを伴わないもの〉の区別と［して聖典で］説かれるものも［主の上に無始に成立している］．（第六詩節）</p></blockquote></div><div class="exp"><span class="lbl">解説</span><p>「シャンブ」の項には、最高シヴァだけでなく、解脱したシヴァたち（解脱した個我）と、サダーシヴァ・イーシュヴァラの二原理が含まれる。その根拠として第6偈を先取りして引く。解脱した個我は全知・全能を得てシヴァと等しくなるが、本来のシヴァ性を開顕するには束縛からの解放を要する。最高シヴァは始めから束縛を離れている点が違う（英訳注26）。</p></div>
+</div>
+<div class="mula" id="b12">
+  <span class="ref">TTNV ad k.3</span>
+  <div class="src deva" lang="sa">पुरुषस्तु पूर् वपुस्तत्र शयनार्हः, यथासम्भवमेकद्वित्रिबन्धनबद्धः—पशुतत्त्वम्।</div>
+  <div class="tr"><p>いっぽう個我（プルシャ）というのは――都城（プル）なる身体，そこに横たわるに値する者で，適宜一つか二つか三つの束縛に縛られた〈獣〉という原理である．</p></div><div class="exp"><span class="lbl">解説</span><p>「プルシャ」の語源解釈。pur（都城＝身体）に śī（横たわる）者。この語源解釈は『シャタパタ・ブラーフマナ』13.6.2 や『マハーバーラタ』12.203.35 にも見える広く知られたもの（英訳注27）。</p><p>個我は束縛の数によって三つに分かれる（和訳注）。</p><div class="tw"><table class="trt"><tr><td class="br">束縛</td><td>個我的 āṇava</td><td>業的 kārma</td><td>マーヤー的 māyīya</td></tr><tr><td class="br bt">解脱者 mukta</td><td class="bt ac"></td><td class="bt ac"></td><td class="bt ac"></td></tr><tr><td class="br">智慧独存者 vijñānākala</td><td class="ac">○</td><td></td><td></td></tr><tr><td class="br">帰滅独存者 pralayākala</td><td class="ac">○</td><td class="ac">○</td><td></td></tr><tr><td class="br">カラーを伴う者 sakala</td><td class="ac">○</td><td class="ac">○</td><td class="ac">○</td></tr></table></div></div>
+</div>
+<div class="mula" id="b13">
+  <span class="ref">TTNV ad k.3</span>
+  <div class="src deva" lang="sa">मायापि परापरा। परा मन्त्रमन्त्रेश्वरनिवासो विद्यातत्त्वम्। †…† यदुक्तं श्रीमत्स्वायम्भुवे—<br>तस्मात्कालकले रागविद्याव्यक्तं गुणान्वितम्।<br>बुद्धितत्त्वादहङ्कारस्तन्मात्राणीन्द्रियाणि च॥<br>तन्मात्रेभ्यश्च भूतानि सर्वं च क्रमशो ऽसृजत्॥ इति।</div>
+  <div class="tr"><p>またマーヤーには上下がある．上位のものとは，［七千万の］マントラ・［八］マントレーシュヴァラの住処たる〈純粋知〉という原理である．［……いっぽう下位のものとは〈マーヤー〉という原理である．］聖なる『スヴァーヤンブヴァ』に説かれている通りである．</p><blockquote class="q"><p>それ（下位のマーヤー）から，時・限定的行為能力・制限，欲望・［限定的］知，未開顕の［原質］および［三］徳性．覚原理から自我意識．［自我意識から］諸タンマートラと諸器官．諸タンマートラから諸元素．そしてすべてを彼は順番に創造した．</p></blockquote></div><div class="exp"><span class="lbl">解説</span><p>マーヤーには上下がある。上位のマーヤーは〈純粋知〉（vidyā）原理で、マントラたちと八人のマントレーシュヴァラ（＝ヴィディイェーシュヴァラ：Ananta, Sūkṣma, Śivottama, Ekanetra, Ekarudra, Trimūrti, Śrīkaṇṭha, Śikhaṇḍin）の住処。純粋知（大マーヤーとも呼ばれる）は「清浄界」の、マーヤーは私たちの住む「不浄界」の素材となる（和訳注・英訳注28）。</p><p>校訂本は直後に欠落（† … †）を認める。下位のマーヤー＝マーヤー原理が不浄界の全派生物の源であることを述べる文が、似た語尾のために目移りで落ちたのだろう。続く『スヴァーヤンブヴァ』（2:9–10b）の引用は、その主張の典拠である（英訳注29）。サディヨージョーティス自身はこの句を「時・制限・限定的行為能力」がマーヤーから直接生じると解した（英訳注30・122）。</p></div>
+</div>
+<div class="mula" id="b14">
+  <span class="ref">TTNV ad k.3</span>
+  <div class="src deva" lang="sa">तदेतत्तत्त्वानां मध्यात्त्रितयमेव नित्यम्; अन्यत्तत्त्वमनित्यम्।</div>
+  <div class="tr"><p>諸原理のうち，以上のこの三つだけが常住である．他の原理は無常である．</p></div>
+</div>
+<div class="mula" id="b15">
+  <span class="ref">TTNV ad k.3</span>
+  <div class="src deva" lang="sa">किं च विभ्विति। व्यापकमप्येतदेव त्रितयम्। मायाया अपि स्वकार्यव्यापकत्वात्। न च सदाशिवेश्वरतत्त्वयोरपि विभुत्वादव्याप्तिरत्रेति वाच्यम्, तयोरप्यत्रैवान्तर्भावादित्युक्तम्।</div>
+  <div class="tr"><p>さらに遍在する，と．また同じこの三つは遍在者でもある．というのもマーヤーも自らの結果を覆い尽くすからである．</p><p>また「サダーシヴァと主宰神という二原理も遍在するから，これ（定義）は不十分である」と言ってはならない．両者も，同じこの［三原理］の［シヴァの］うちに含まれるからである．このことは既に［私が上で］述べた．</p></div><div class="exp"><span class="lbl">解説</span><p>サダーシヴァとイーシュヴァラの二原理も遍在するので、「遍在」という特徴づけは三原理以外にも当てはまり不十分ではないか、という疑問。これらは「シャンブ」の項に含まれるので問題はない、と答える。</p></div>
+</div>
+<div class="mula" id="b16">
+  <span class="ref">TTNV ad k.3</span>
+  <div class="src deva" lang="sa">किं च कर्तृशक्तियुक्तमिति। कार्यकर्तृस्वभावमप्येतदेव त्रितयम्। मायाया अपि वक्ष्यमाणेनाचेतनत्वेन कर्तृत्वासम्भवात्कारणत्वमेव कर्तृत्वमुक्तम्। यदाहुः—<br>प्रवृत्तौ वा निवृत्तौ वा कारकाणां य ईश्वरः।<br>अप्रवृत्तः प्रवृत्तो वा स कर्ता नाम कारकः॥ इति।</div>
+  <div class="tr"><p>さらに，行為主体としての能力を伴っている，と．同じこの三つは，仕事をする主体としての本性を持つものでもある．マーヤーも，後述する非精神性によって行為主体たりえないので，原因に過ぎないものとして「行為主体」と述べられている．言われている通りである．</p><blockquote class="q"><p>諸行為参与者が発動しているにせよ停止しているにせよ，［それら諸行為参与者を］主宰する者，彼［こそ］が，発動しているにせよ停止しているにせよ，「行為主体」と呼ばれる行為参与者である．</p></blockquote></div><div class="exp"><span class="lbl">解説</span><p>マーヤーは非精神的なので本来の意味での行為主体にはなれず、原因であることが「行為主体性」と言われている。引用偈（出典不明。『個我・主宰神の考察』1:56 への註、『マタンガ』知識部 6:31 への註、『享受頌』72c–73b への註にも引かれる）は、行為参与者（kāraka）を統率する者こそが「行為主体」（kartṛ）であると定義する。英訳注は、この偈を引く狙いがマーヤーが第一義的な行為主体ではありえないことを示す点にあると見る。他の箇所では pravṛttau ca nivṛttau ca と読まれる（英訳注31）。</p></div>
+</div>
+<div class="mula" id="b17">
+  <span class="ref">TTNV ad k.3</span>
+  <div class="src deva" lang="sa">मन्त्रमन्त्रेश्वरादीनां कर्तृत्वे ऽपि तेषां पुरुषविशेषात्मकत्वान्नात्राव्याप्तिः। एवं कलादीनां कारणत्वे ऽपि तद्द्वारेण शक्तिरूपाया मायाया एव कारणत्वान्नात्राव्याप्तिरित्यदोषः, शक्त्यात्मकत्वमेव मायायाः स्वरूपं यतः।</div>
+  <div class="tr"><p>マントラ・マントレーシュヴァラなどは行為主体であるが，彼らは〈個我〉の一種なので，これ（定義）は不十分ではない．</p><p>同様に［マーヤーの派生物である］限定的行為能力などは「原因」ではあるが，それらを通して，可能力という形を取ったマーヤーのみが［真の］原因であるので，これ（定義）は不十分ではない．したがって問題はない．というのも，〈可能力としてあること〉のみがマーヤーの本質だからである．</p></div><div class="exp"><span class="lbl">解説</span><p>マントラやマントレーシュヴァラも行為主体だが、彼らは個我の一種なので「シヴァ」の項に入れなくてよい。限定的行為能力（kalā）なども原因だが、それらを通して真に原因として働くのは可能力（śakti）としてのマーヤーである。</p></div>
+</div>
+<div class="mula" id="b18">
+  <span class="ref">TTNV ad k.3</span>
+  <div class="src deva" lang="sa">किं च सुप्ते ऽपि विकृतिजाते त्रितयं जागर्तीति। महाप्रलये सर्वान्यतत्त्वोपसंहारे ऽप्येतदेव तत्त्वत्रयमवशिष्यत इत्यर्थः।</div>
+  <div class="tr"><p>さらに，派生物群が寝ていても，三つは起きている，と．［劫末の火のルドラがマーヤー原理までを焼き尽くす］大帰滅の時，全ての他の［低次の］諸原理は撤収されるが，これら三原理だけは残るという意味である．</p></div><div class="exp"><span class="lbl">解説</span><p>大帰滅（mahāpralaya）では、劫末の火のルドラがマーヤー原理までを焼き尽くし、他の原理はすべて撤収されるが、三原理だけは残る。</p></div>
+</div>
+<div class="mula" id="b19">
+  <span class="ref">TTNV ad k.3</span>
+  <div class="src deva" lang="sa">नन्वेतन्नित्यत्वाभिधानादेव गतम्। सत्यम्। विप्रतिपत्तिनिवृत्त्यर्थं तु पुनरुक्तम्। यतः कैश्चिद्रौरववार्त्तिककारादिभिर्महाप्रलये ऽनन्तोपसंहारे विद्येश्वरान्तराणामनुपसंहार इष्यते। तत् त्वयुक्तम्। युगपन्मुक्तिश्रुतेरिति दर्शितं रौरववृत्तौ गुरुणा। प्रोक्तं हि रौरवे—<br>अनन्तोपरमे तेषां महतां चक्रवर्तिनाम्।<br>विहितं सर्वकर्तृत्वकारणं परमं पदम्॥ इति।</div>
+  <div class="tr"><p>【問】このことは［三原理の］常住性を述べるだけで既に分かっていることではないか．</p><p>【答】たしかに．しかし異見を排すために再度述べたのである．というのも，『ラウラヴァ評釈』の作者（ブリハスパティパーダ）など或る者達は，大帰滅において，すなわち，アナンタ［の位］が撤収されるとき，［アナンタ以外の］ヴィディイェーシュヴァラ（＝マントレーシュヴァラ）達［の位］が撤収されることはない（＝残りのヴィディイェーシュヴァラ達が一人ずつ上のポストに繰り上がる）と主張している．しかしそれは正しくない．「同時に解脱するのが説かれているので」と『ラウラヴァ註』において師（サディヨージョーティス）が示した．なぜなら『ラウラヴァ』において説かれているからである．</p><blockquote class="q"><p>［八人のマントレーシュヴァラ達の第一である］アナンタが休むとき，彼ら偉大な転輪成王達に，全能者性の原因である最高の位（解脱）が与えられる．</p></blockquote></div><div class="exp"><span class="lbl">解説</span><p>なぜ常住性に加えて「目覚めている」と重ねて言うのか。異説を退けるためである。『ラウラヴァ評釈』（<i>Rauravavārttika</i>）の作者ブリハスパティパーダらは、大帰滅でアナンタの位が撤収されても他のヴィディイェーシュヴァラの位は撤収されず、一人ずつ上の位へ繰り上がると説いた。サディヨージョーティスは『ラウラヴァ註』（『モークシャ・カーリカー』93）で、彼らは同時に解脱すると説いた。</p><p>英訳注の要点：引用された偈は『ラウラヴァ・スートラサングラハ』の刊本では4:21と4:22の間に挿入されているが、実は写本 B776 の読む2:13である。ブリハスパティパーダの失われた評釈の断片はラーマカンタの『モークシャ・カーリカー註』93に引かれ、同様の繰り上がり説は『マタンガ』知識部5:10–15にも見える。ラーマカンタは『マタンガ』に基づいて段階的な繰り上がり自体は認めるが、それが大帰滅のときに起こるというブリハスパティパーダの説は退ける。もし繰り上がり説をとれば、大帰滅でも純粋知原理からなる彼らの身体や世界が残ることになり、三原理だけが残るという本偈の主張と衝突するからである。なお英訳注は、大帰滅を生き延びるものには三原理のほかに垢とカルマもあるのに、ラーマカンタがそれに触れていないことも指摘する（英訳注32）。</p></div>
+</div>
+<div class="mula" id="b20">
+  <span class="ref">TTNV ad k.3</span>
+  <div class="src deva" lang="sa">श्रीमतङ्गे ऽपि<br>शुद्धाध्वपतयो देवा मन्त्राश्चामोघशक्तयः।<br>समाप्य स्वाधिकारान्ते प्रयान्ति परमं पदम्॥<br>इत्यविरोधः॥ ३॥</div>
+  <div class="tr"><p>聖なる『マタンガ』においても，</p><blockquote class="q"><p>［マーヤーより上の］〈清浄なる道〉の主である神々（ヴィディイェーシュヴァラ達）と，その能力が必ず有効なマントラ達──彼らは各自の職務を成し遂げてから最高の位（解脱）に至る．</p></blockquote><p>というわけで矛盾はない．</p></div><div class="exp"><span class="lbl">解説</span><p>『マタンガ』知識部25:62cd・63cd の引用。清浄界の主である神々（ヴィディイェーシュヴァラ）とマントラたちは、職務を終えると最高の位に至る。刊本は padam uttamam と読む（校訂本の典拠注）。</p></div>
+</div>
+<div class="mula" id="b21">
+  <span class="ref">TTNV</span>
+  <div class="src deva" lang="sa">एवमनेन धर्मजातेनास्य तत्त्वत्रयस्य साधर्म्यं तत्त्वान्तरैश्च वैधर्म्यमुक्तम्। अधुना परस्परतो ऽपि तदुभयमुच्यते—</div>
+  <div class="tr"><p>以上，上の性質群をもって，この三原理の共通性と，他の諸原理との異質性とが述べられた．次に［三原理］相互についても，その二つ（共通性と異質性）が述べられる．</p></div>
+</div>
+<div class="mula sutra" id="v4ab">
+  <span class="ref">TTN k.4ab</span>
+  <div class="src deva" lang="sa">शिवपुरुषावतिसङ्ख्यौ प्रसवविहीनौ चिता समेतौ च।<span class="kno">k.4ab</span></div>
+  <div class="tr"><p>シヴァと個我とは無数であり，生み出すことなく，また，精神性（全知全能）を伴っている．</p></div><div class="exp"><span class="lbl">解説</span><p>第4偈前半。シヴァと個我の共通性：数が無限であること、何も生み出さない（変容しない）こと、精神性（cit）を伴うこと。この三点で両者はマーヤーと異なる。</p></div>
+</div>
+<div class="mula" id="b23">
+  <span class="ref">TTNV ad k.4ab</span>
+  <div class="src deva" lang="sa">शिवस्तावन्मुक्तशिवापेक्षयासङ्ख्यातो ऽनन्तः। शिवसमत्वमेवेह मोक्षो न तु तल्लयः।<br>पुरुषो ऽपि सङ्ख्ययानन्तः, पुरुषबहुत्वस्येहाभ्युपगमात्, तस्यैवं स्वसंवेदनेन पुरुषान्तरवेदकतया च सिद्धेः, न त्वात्मैक्यस्येत्युक्तमन्यत्र।</div>
+  <div class="tr"><p>まずシヴァは，〈解脱したシヴァ達〉［がそこに含まれるの］を考慮することで，無数すなわち無限である．〈シヴァのようであること〉だけが，ここ（シャイヴァ・シッダーンタの体系）においては解脱であり，〈シヴァに融没すること〉［が解脱なの］ではない．</p><p>個我も数に関して無限である．個我が多数であることを，ここでは認めているからである．というのも，個我は，自己を認識し，また，他者を認識する以上，そのように［複数のものとして］成り立っているのであって，一人だけが［成り立つわけでは］ないからである．このことは別の所で既に述べた．</p></div><div class="exp"><span class="lbl">解説</span><p>シヴァが無数であるのは、解脱したシヴァたちを含めるから。この体系では解脱は「シヴァと等しくなること」（śivasamatva）であって、シヴァに融没すること（tallaya）ではない。個我の多数性は、自己認識（svasaṃvedana）と他の個我の認識によって論証される。「別の所で述べた」は、ラーマカンタ自身の初期の著作、とくに『他派解脱説批判頌註』43（仏教説の批判）・48（パーンチャラートラの解脱説批判）を指すと考えられる（英訳注33–34）。</p></div>
+</div>
+<div class="mula" id="b24">
+  <span class="ref">TTNV ad k.4ab</span>
+  <div class="src deva" lang="sa">ननु कलादिरपि प्रतिपुरुषं भिन्नत्वादसङ्ख्य एव। यदुक्तं भोगमोक्षे—<br>… कलाप्रान्ता भोगसाधनसंहतिः।<br>नियता प्रतिभोक्तारम्। इति।</div>
+  <div class="tr"><p>【問】限定的行為能力なども，個我毎に異なるので，同じく無数ではないのか．『享受・解脱』に言われている通りである．</p><blockquote class="q"><p>［地に始まり］限定的行為能力に至る享受手段群は，各享受主体毎に限定されている．</p></blockquote></div><div class="exp"><span class="lbl">解説</span><p>『享受・解脱』（<i>Bhogamokṣa</i>）とは、サディヨージョーティスの『享受頌』（<i>Bhogakārikā</i>）と『モークシャ・カーリカー』をひとまとめにした呼び名。いずれも彼の『ラウラヴァ註』の一部をなす（英訳注35）。引用は『享受頌』105c–106ab。</p></div>
+</div>
+<div class="mula" id="b25">
+  <span class="ref">TTNV ad k.4ab</span>
+  <div class="src deva" lang="sa">सत्यम्, अत ⟪एव तद⟫पि वक्ष्यति। इह तु मायात एव वैधर्म्यं प्रतिपाद्यम्, न तत्त्वान्तरेभ्य इत्यदोषः।</div>
+  <div class="tr"><p>【答】たしかに．だからこそ［後から11cdで］そのことも［サディヨージョーティスは］述べるのである．しかしここでは，別の原理とではなく，マーヤーと異質であることだけを説明すべきなので問題はない．</p></div><div class="exp"><span class="lbl">解説</span><p>限定的行為能力なども個我ごとに別々である点は、後に11cd で述べる（英訳注36）。ここではマーヤーとの違いだけが問題である。⟪ ⟫ は写本の欠損部を校訂者が補った箇所（以下同じ）。</p></div>
+</div>
+<div class="mula" id="b26">
+  <span class="ref">TTNV ad k.4ab</span>
+  <div class="src deva" lang="sa">⟪किं च प्रसवविहीना⟫विति द्वावप्येतावपरिणामिनौ, तथात्वे हि ⟪मृदादिवदचेतनौ⟫,<br>यदुक्तं श्रीकिरणे—<br>परिणामो ऽचेतनस्य चेतनस्य न युज्यते। इति।</div>
+  <div class="tr"><p>さらに「生み出すことない」というのは，これら［シヴァと個我の］両者がともに変容しないということである．なぜなら，もしそうならば粘土などのように無情物になってしまうからである．聖なる『キラナ』に述べられている通りである．</p><blockquote class="q"><p>変容は無情物にあり有情物にはありえない．</p></blockquote></div><div class="exp"><span class="lbl">解説</span><p>「生み出さない」とは変容しないこと。変容するものは粘土のように無情物である。典拠は『キラナ』2:26ab。</p></div>
+</div>
+<div class="mula" id="b27">
+  <span class="ref">TTNV ad k.4ab</span>
+  <div class="src deva" lang="sa">चिता समेतौ च। चिद्रूपावेवोच्येते। न तु मनःसंयोगादिना चेतनौ, यदुक्तं श्रीमतङ्गे—<br>चितेश्चित्सहजो धर्मः। इति।</div>
+  <div class="tr"><p>また両者は精神性を伴っている．精神性を本質として有するものに他ならないと言われているのであって，意官との結合などによって精神的なものとなるのではない．聖なる『マタンガ』において述べられている通りである．</p><blockquote class="q"><p>精神（個我）にとり精神性は生まれながらの属性である．</p></blockquote></div><div class="exp"><span class="lbl">解説</span><p>シヴァと個我は精神性そのものを本質とする。ニヤーヤ＝ヴァイシェーシカのように、アートマンが意官との結合などによってはじめて精神的になるのではない。典拠は『マタンガ』知識部6:81a。英訳注は「など」が何を指すのか不明とし、意官と感官の結合の連鎖や、不可見力（adṛṣṭa）の可能性を挙げる（英訳注37）。</p></div>
+</div>
+<div class="mula" id="b28">
+  <span class="ref">TTNV</span>
+  <div class="src deva" lang="sa">अथ मायाया एताभ्यां वैधर्म्यमुच्यते—</div>
+  <div class="tr"><p>次にマーヤーについて両者と異質であることが述べられる．</p></div>
+</div>
+<div class="mula sutra" id="v4cd">
+  <span class="ref">TTN k.4cd</span>
+  <div class="src deva" lang="sa">एकं प्रसवित्वयुतं मायातत्त्वं चिता विहीनं च॥ ४॥<span class="kno">k.4cd</span></div>
+  <div class="tr"><p>マーヤーという原理は一つであり，生み出すものであり，精神性を欠いている．</p></div><div class="exp"><span class="lbl">解説</span><p>第4偈後半。マーヤーは単一で、生み出すもの（変容するもの）で、精神性を欠く。シヴァ・個我の三つの特徴とちょうど反対になっている。</p></div>
+</div>
+<div class="mula" id="b30">
+  <span class="ref">TTNV ad k.4cd</span>
+  <div class="src deva" lang="sa">एकमेव मायातत्त्वम्, पुरुषतत्त्वस्येवानेकत्वे प्रमाणाभावात्, मोहनैकान्वयाच्चैतदेकमेव कारणं सिद्धं यतः। प्रसवित्वयुक्तं परिणामयुक्तम्, कलाद्युपादानकारणत्वेनैव सिद्धेः। अत एव चाचेतनं मृदादिवत्। एतच्च परस्या अपि मायाया बोद्धव्यम्॥ ४॥</div>
+  <div class="tr"><p>マーヤーという原理は，ただ一つである．というのも，個我という原理のように多数だと分かる根拠がないからである．また〈魅惑すること〉のみが［すべての結果に共通して］随伴しているので，これはただ単数の原因として成立しているからである．生み出すものであるとは，変容するということ．というのも［マーヤーは］限定的行為能力などの質料因としてのみ成り立っているからである．また，だからこそ粘土のように無情である．また，このことは上位のマーヤーについても［同じと］理解すべきである．</p></div><div class="exp"><span class="lbl">解説</span><p>マーヤーが単一である理由は二つ。個我のように多数であることを示す根拠がない。また「魅惑すること」（mohana）だけが一貫して随伴している。英訳注によれば、この anvaya は通常の論理学の「肯定的随伴」ではなく、質料因とそのすべての派生物に共通して続いていく性質を指す、ラーマカンタ独自の用法である（『他派解脱説批判頌註』48参照、英訳注39）。pramāṇābhāvāt は Isaacson による推定読み（英訳注38）。</p></div>
+</div>
+</section>
+<section id="s2" class="wrap">
+  <div class="sec-head"><span class="sec-no">2</span><h2>シヴァ</h2><span class="sub"><span class="pg">kk.5–6</span>最高主宰神と解脱した主宰神・シヴァ／サダーシヴァ／イーシュヴァラ</span></div>
+<div class="mula" id="b31">
+  <span class="ref">TTNV</span>
+  <div class="src deva" lang="sa">अथेह शिवपुरुषावतिसङ्ख्यावित्यनेन शिवशब्दवाच्या ईश्वरा बहवः प्रोक्तास्तेषामपि साधर्म्यवैधर्म्यमुच्यते—</div>
+  <div class="tr"><p>次に，ここで「シヴァと個我は無数である」と言うことで，「シヴァ」という語で指される主宰神が多数であると説かれたが，彼ら（複数の主宰神達）についても，共通性・異質性が述べられる．</p></div>
+</div>
+<div class="mula sutra" id="v5">
+  <span class="ref">TTN k.5</span>
+  <div class="src deva" lang="sa">ईशाः प्रवृत्तवीर्यास्तत्रैको ऽनादिसिद्धगुणविभवः।<br>मुक्तेश्वरवैमल्यं सर्वार्थे दृक्क्रिये च ततः॥ ५॥<span class="kno">k.5</span></div>
+  <div class="tr"><p>主宰神達は［すべて，現実に］発動した力を有する．それらのうち一者［だけ］が，無始に実現した諸属性に富んでいる．〈解脱した主宰神達〉が無垢になるのは，また，［彼らの］全知・全能は，彼に基づく．</p></div><div class="exp"><span class="lbl">解説</span><p>第5偈。主宰神たちはみな現実に力を発動している（共通性）。しかし最高主宰神だけが始まりなく属性を備え、解脱した主宰神たちの無垢と全知全能は彼に由来する（異質性）。和訳の科文では、5a＝諸自在者の共通性、5b＝最高主宰神、5cd＝解脱した主宰神。</p><div class="stk"><span class="lbl">異読</span><p>b句 °vibhavaḥ は写本 L と Ed の読み。Filliozat 本の °vibhāvaḥ は韻律に合わない。</p></div></div>
+</div>
+<div class="mula" id="b33">
+  <span class="ref">TTNV ad k.5</span>
+  <div class="src deva" lang="sa">तत्र प्रवृत्तवीर्यत्वं सर्वविषयप्रवृत्तज्ञानक्रियात्मकत्वं तस्यामवस्थायां सर्वेषामीश्वराणां समानम्। प्रागवस्थाकृतस्तु विशेषः। परमेश्वरस्यानादिसिद्धं गुणेषु वैभवं प्रभुत्वम्। मुक्तेश्वराणां तु बन्धनिवृत्तिः शिवत्वाभिव्यक्तिश्च ततः परमशिवादिति॥ ५॥</div>
+  <div class="tr"><p>それら（共通性・異質性）のうち，〈発動した力を有すること〉──全ての対象に向かって発動した認識・行為を有するものであること──は，その［解脱した］状態においては，全ての主宰神達に共通する．しかし，前の状態による違いがある．最高主宰神には，無始に成立した〈諸属性の豊富さ〉がある，すなわち，全能者性（全知全能）がある．いっぽう〈解脱した主宰神達〉にとり，〈束縛の停止〉および〈シヴァ性の開顕〉は，かの最高主宰神に基づく，と．</p></div><div class="exp"><span class="lbl">解説</span><p>違いは「以前の状態」による。最高主宰神の全能は無始に成立しているが、解脱した主宰神たちの場合、束縛の停止（偈の「無垢」）とシヴァ性の開顕（偈の「全知・全能」）は最高シヴァのおかげで生じる。</p></div>
+</div>
+<div class="mula" id="b34">
+  <span class="ref">TTNV</span>
+  <div class="src deva" lang="sa">यत एवं—</div>
+  <div class="tr"><p>このようなわけで</p></div>
+</div>
+<div class="mula sutra" id="v6">
+  <span class="ref">TTN k.6</span>
+  <div class="src deva" lang="sa">नतिपूर्वः कृतिवर्गस्तेन स्वामिन्यनादिसंसिद्धः।<br>सकलाकलप्रभेदो गीतो यश्च क्रियाविषयः॥ ६॥<span class="kno">k.6</span></div>
+  <div class="tr"><p>それゆえ，変容を始めに有する諸々の仕業は，主の上に無始に成立している．また仕業に関してある〈カラーを伴ったもの〉〈カラーを伴ったもの・カラーを伴わないもの〉〈カラーを伴わないもの〉の区別と［聖典で］説かれたものも［主の上に無始に成立している］．</p></div><div class="exp"><span class="lbl">解説</span><p>第6偈。宇宙的な仕業（創造など）と、それに関わる〈カラーを伴う／伴いかつ伴わない／伴わない〉の区別は、最高主宰神において無始に成立している。</p><p>アゴーラシヴァは kṛtavarga と読み、まったく別の解釈をとる。英訳注によればその場合、前半はマーヤーの結果群が変容に依存することを述べたものとなり、後半の区別も主宰神自身の三状態ではなく別の事柄に配される。そこでは sakala/akala の区別が個我（帰滅独存者・智慧独存者）にも適用され、行為に関わる区別はサダーシヴァの五つの顔に配される五つの仕業と解される（英訳注40）。校訂者たちは、この偈ではアゴーラシヴァの伝える本文のほうが原形に近いのではないかと見ている（英訳序論）。</p><div class="stk"><span class="lbl">異読</span><p>a句 kṛti は写本 L の読み、刊本は kṛta。b句 °saṃsiddhaḥ は L、刊本は °saṃsiddhe。</p></div></div>
+</div>
+<div class="mula" id="b36">
+  <span class="ref">TTNV ad k.6</span>
+  <div class="src deva" lang="sa">तेन कारणेन नतिः परिणतिः पूर्वमादौ यस्य कार्यवर्गस्य स्थितिसंरक्षणादानभवानुग्रहात्मनः स कार्यवर्गस्तस्मिन्स्वामिनि परमेश्वरे ऽनादिसिद्धः। न तु मुक्तशिवेषु, आदिसिद्धत्वात्।</div>
+  <div class="tr"><p>それゆえに，諸々の仕業──創造・存続・帰滅・閉じ込め・恩寵を本質とするもの──の始めに，変化すなわち変容があるが，その諸々の仕業は，かの主である最高主宰神の上に無始に成立しているのであって，〈解脱したシヴァ達〉の上にではない．というのも［彼らの場合，諸々の仕業（のための能力）は］始めがあって成立しているからである．</p></div><div class="exp"><span class="lbl">解説</span><p>五つの仕業——創造・存続・帰滅・閉じ込め・恩寵——の列挙は、『ラウラヴァ・スートラサングラハ』1:15ab の定式（sthitisaṃrakṣaṇādānabhavānugraha）を意図的に踏まえている（英訳注42）。偈の natipūrva を、ラーマカンタは「変容（nati＝pariṇati）を始めにもつ」と分析する。素材因であるマーヤーの変容が必ず先行する、という意味であろう（英訳注43）。解脱したシヴァたちには、この仕業の能力が「始まりをもって」成立する。ただし彼らが実際に宇宙の仕業を行うわけではなく、解脱した個我は行為を止めて満足しているとされる（『パラーキヤ』15:68–70、英訳注44）。</p></div>
+</div>
+<div class="mula" id="b37">
+  <span class="ref">TTNV ad k.6</span>
+  <div class="src deva" lang="sa">यश्च सकलादिभेदः कार्यविषयः सो ऽप्यनादिसिद्धः परमेश्वरे। मुक्तशिवेषु त्वादिसिद्ध इति।<br>अत्र तदन्तर्भावेनैव गीतो न भेदेनेति।</div>
+  <div class="tr"><p>また〈カラーを伴ったもの〉などの区別が結果に関してあるが，それも最高主宰神の上に無始に成立している．いっぽう〈解脱したシヴァ達〉の上には，始まりをもって成立している，と．</p><p>ここで，それ（最高主宰神）の内に含まれるものとして［〈カラーを伴ったもの〉などの区別が］説かれているのであって，［最高主宰神と］別箇［のものとして］ではない，と．</p></div>
+</div>
+<div class="mula" id="b38">
+  <span class="ref">TTNV ad k.6</span>
+  <div class="src deva" lang="sa">अत्र कार्यं प्रति यच्छक्तत्वं सा निष्कलावस्था शिवः कथ्यते। यत्तु तत्रोद्युक्तत्वं सा सकलनिष्कलावस्था सदाशिवः। यत्पुनः प्रवृत्तक्रियत्वं सा सकलावस्थेश्वर इत्येकत्वे ऽप्ययमत्र तत्त्वत्रयभेदः। यदाहुः—<br>शक्तोद्युक्तः प्रवृत्तश्च कर्ता त्रिविध इष्यते।</div>
+  <div class="tr"><p>ここで，結果にたいする可能態である〈カラーを伴わないもの〉の状態が「シヴァ」と言われている．いっぽう，それ（仕業）に取り掛かった状態が，〈カラーを伴ったもの・カラーを伴わないもの〉の状態である「サダーシヴァ」である．いっぽう，行為を既に開始した状態が，〈カラーを伴ったもの〉の状態である「主宰神」である．というように，一つではあるが，このように，これには三原理の区別がある．次のように［彼等は］言っている．</p><blockquote class="q"><p>可能力を持つ者，取り掛かった者，行為開始した者．行為主体は三種が認められる．</p></blockquote></div><div class="exp"><span class="lbl">解説</span><p>一者であるシヴァの三つの状態が、三つの原理として区別される（和訳注）。</p><div class="tw"><table class="trt"><tr><td class="br">原理 tattva</td><td class="br">状態 avasthā</td><td>行為との関係</td></tr><tr><td class="br bt">シヴァ śiva</td><td class="br bt">カラーを伴わない niṣkala</td><td class="bt">可能力をもつ śaktatva</td></tr><tr><td class="br">サダーシヴァ sadāśiva</td><td class="br">伴いかつ伴わない sakalaniṣkala</td><td>取り掛かった udyuktatva</td></tr><tr><td class="br">イーシュヴァラ īśvara</td><td class="br">カラーを伴う sakala</td><td>行為を開始した pravṛttakriyatva</td></tr></table></div><p>引用偈「可能力を持つ者，取り掛かった者，行為開始した者」は出典不明。『キラナ註』3:13、『マタンガ註』知識部3:20 にも引かれ、『三宝の考察』（<i>Ratnatrayaparīkṣā</i>）265 がこれを踏まえ、266–282 で詳説する（校訂本の典拠注、英訳注45）。</p></div>
+</div>
+<div class="mula" id="b39">
+  <span class="ref">TTNV ad k.6</span>
+  <div class="src deva" lang="sa">श्रीकिरणे ऽपि—<br>ईशः सदाशिवः शान्तः कृत्यभेदाद्विभिद्यते। इति।</div>
+  <div class="tr"><p>聖なる『キラナ』においても，</p><blockquote class="q"><p>主宰神，サダーシヴァ，寂静者（シヴァ）は，仕業の違いによって分かれる．</p></blockquote></div><div class="exp"><span class="lbl">解説</span><p>『キラナ』3:13cd。シヴァ（寂静者）・サダーシヴァ・イーシュヴァラは仕業の違いによって分かれる。</p></div>
+</div>
+<div class="mula" id="b40">
+  <span class="ref">TTNV ad k.6</span>
+  <div class="src deva" lang="sa">दीक्षादिना तु यस्तत्पदप्राप्तो ऽणुस्तदपेक्षयास्य तत्त्वत्रयस्य वस्तुभेद एव, क्रियाशक्तेः स्थूलसूक्ष्मपरभेदेन व्यक्तत्वादित्युक्तमन्यत्र॥ ६॥</div>
+  <div class="tr"><p>いっぽうディークシャーなどによって，それ（三原理）の［それぞれの］位に個我は到達するが，その［個我］にとっては，この三原理には本当の区別のみがある．というのも，行為能力は，粗大・微細・最上の区別によって開顕するからである．このことは別の所（マタンガ注）で既に述べた．</p></div><div class="exp"><span class="lbl">解説</span><p>最高主宰神の側から見れば三原理の区別は一者の状態の違いにすぎない。しかし聖別などによってそれぞれの位に到達する個我にとっては、行為能力の粗大・微細・最上の違いに応じて実際の区別がある。「別の所」はラーマカンタの『マタンガ註』知識部3:20 を指す（英訳注46）。</p></div>
+</div>
+</section>
+<section id="s3" class="wrap">
+  <div class="sec-head"><span class="sec-no">3</span><h2>個我</h2><span class="sub"><span class="pg">kk.7–9</span>垢による閉じ込め・非全知非全能・シヴァによる支配</span></div>
+<div class="mula" id="b41">
+  <span class="ref">TTNV</span>
+  <div class="src deva" lang="sa">पूर्वं ‘शिवपुरुषावतिसङ्ख्यौ प्रसवविहीनौ चिता समेतौ च’ इति शिवपुरुषयोः साधर्म्यमुक्तम्। अथ वैधर्म्यमुच्यते—</div>
+  <div class="tr"><p>先に「シヴァと個我とは，無数であり，生み出すことなく，また，精神性を伴っている」と，シヴァと個我との共通性を述べた．次に異質性が述べられる．</p></div>
+</div>
+<div class="mula sutra" id="v7">
+  <span class="ref">TTN k.7</span>
+  <div class="src deva" lang="sa">शिवगुणवद्गुणजातं पुंसामपि सर्वसंगतं किन्तु।<br>एकेनैव हि तेषां मलेन तदनादिसंरुद्धम्॥ ७॥<span class="kno">k.7</span></div>
+  <div class="tr"><p>シヴァの属性と同様，〈個我〉達の属性群（全知・全能）も全てに行き渡るが，彼らの場合，それは単一の垢に無始に閉じ込められている．</p></div><div class="exp"><span class="lbl">解説</span><p>第7偈。シヴァと個我の異質性。個我の属性（全知・全能）もシヴァのように全てに行き渡るが、単一の垢（mala）によって無始に閉じ込められている。ここで本書の中心主題である垢が登場する。hi は理由ではなく強調と見られる（英訳注47）。</p><div class="stk"><span class="lbl">異読</span><p>写本 L はb句に7音節ほどの欠損がある（写本の親本の角が傷んでいたらしい）。補いは Filliozat 本による。c句 ekenaiva hi teṣāṃ は L、刊本は ekena hi sarveṣāṃ。</p></div></div>
+</div>
+<div class="mula" id="b43">
+  <span class="ref">TTNV ad k.7</span>
+  <div class="src deva" lang="sa">पुरुषाणामपि ⟪शिवगुणवद्⟫गुणजातं सर्वार्थसम्बन्धयोग्यम्, ज्ञत्वकर्तृत्वस्वभावत्वात्।</div>
+  <div class="tr"><p>〈個我〉達の場合もシヴァの属性と同様，その属性群は全ての対象と結び付きうる．というのも［個我達は］認識者性・行為者性を本性としているからである．</p></div>
+</div>
+<div class="mula" id="b44">
+  <span class="ref">TTNV ad k.7</span>
+  <div class="src deva" lang="sa">ईश्वरस्येव यद्ये⟪षामप्येतत्, सर्व⟫स्यैव सर्वज्ञत्वादिप्रसङ्गः। सत्यम्, किन्तु तद्गुणजातं पुंसां यस्मान्मलेना⟪नादिसंरुद्धं त⟫स्मान्नैष प्रसङ्ग इति।</div>
+  <div class="tr"><p>【問】主宰神のようにもし彼らにもこのような［属性が］あるならば，残らず全ての［個我達］が全知者等となってしまうという問題が生じるだろう．</p><p>【答】たしかに．しかしその属性群は，〈個我〉達の場合には，垢に無始に閉じ込められているので，そのような過誤はない，と．</p></div><div class="exp"><span class="lbl">解説</span><p>個我もシヴァと同じ属性をもつのなら、誰もが全知者になってしまうのではないか。垢に閉じ込められているので、そうはならない。</p></div>
+</div>
+<div class="mula" id="b45">
+  <span class="ref">TTNV ad k.7</span>
+  <div class="src deva" lang="sa">अत्र च मलेनानादिसंरुद्धत्वाभिधानादेव मलस्याप्यनादित्वं सिद्धम्।<br>एकत्वं तु मलस्यानादिबन्धकत्वान्यथानुपपत्त्यैव, अनेकत्वे हि तस्याचैतन्यात्कारणपूर्वकत्वेन कलादेरिवादिमत्त्वादनादिबन्धानुपपत्तिः। न हि निवृत्तमलस्य शिवस्येव बन्धः सम्भवतीति॥ ७॥</div>
+  <div class="tr"><p>またここで「垢に無始に閉じ込められている」と言うだけで，垢もまた無始であることが成立したことになる．</p><p>いっぽう垢が単一であることは，無始に束縛するものであることが〈別様ではありえないこと〉のみから［成立する］．というのも，それが複数であれば，無情物であるがゆえに原因を前提とすることになる以上，［マーヤーを前提とする］限定的行為能力などと同じく始まりを持つことになるので，「無始に束縛すること」の説明がつかなくなるからである．なぜなら垢がなくなった者にたいしては，シヴァの場合と同様，束縛はありえないからである，と．</p></div><div class="exp"><span class="lbl">解説</span><p>垢の無始性と単一性の論証。垢がもし複数なら、非精神的で多数のものは原因を前提とする（つまり結果である）ので、限定的行為能力などと同じく始まりをもち、「無始に束縛する」ことの説明がつかない。</p><p>英訳注によれば、これはサーンキヤが根本原質を論証するのに用いた「非精神的でありかつ多数であるから結果である」という推論型と同じである。ラーマカンタは『個我・主宰神の考察』1:70 への註で、サディヨージョーティスがサーンキヤのこの論理を聖典に支持されたものとして採用したと述べている（英訳注52）。</p></div>
+</div>
+<div class="mula" id="b46">
+  <span class="ref">TTNV</span>
+  <div class="src deva" lang="sa">ततः प्रकृते किम्? उच्यते—</div>
+  <div class="tr"><p>【問】そのことから現在の主題［である個我］に関して何が言えるのか．</p><p>【答】答える．</p></div>
+</div>
+<div class="mula sutra" id="v8ab">
+  <span class="ref">TTN k.8ab</span>
+  <div class="src deva" lang="sa">ते ऽतो ऽनीशा ह्यज्ञा निर्व्यापारा विना बलव्यक्तिम्।<span class="kno">k.8ab</span></div>
+  <div class="tr"><p>それゆえ彼らは力の開顕なしでは非自在者に他ならず，非認識者・無活動者である．</p></div><div class="exp"><span class="lbl">解説</span><p>第8偈前半。垢に縛られているので、力が開顕するまで個我は自在でなく、知も行為もない。</p><div class="stk"><span class="lbl">異読</span><p>a句 te ’to ’nīśā は L、刊本は tenānīśā。hi はここでも強調と見られる（英訳注53）。</p></div></div>
+</div>
+<div class="mula" id="b48">
+  <span class="ref">TTNV ad k.8ab</span>
+  <div class="src deva" lang="sa">अतो ऽनादिमलबन्धात्कारणात्ते पुमांसो ऽनीश्वराः, अनभिव्यक्तज्ञत्वकर्तृत्वबलाः, मलनिवृत्तावेव तदभिव्यक्तेः। अत एव—</div>
+  <div class="tr"><p>このように，無始なる垢に束縛されているがゆえに，彼ら〈個我〉達は，非自在者であり，認識者・行為者としての力が未開顕の者なのである．というのも，垢がなくなったときにのみ，それ（力）は開顕するからである．だからこそ，</p></div>
+</div>
+<div class="mula sutra" id="v8cd">
+  <span class="ref">TTN k.8cd</span>
+  <div class="src deva" lang="sa">न च शक्तास्ते स्वं स्वं<br>बलममलं सर्वगं स्वतः कर्तुम्॥ ८॥<span class="kno">k.8cd</span></div>
+  <div class="tr"><p>また彼らは，各自の力を自分自身で無垢で全てに行き渡るものにすることはできない．</p></div><div class="exp"><span class="lbl">解説</span><p>第8偈後半。個我は自分の力で、自らの能力を無垢で全てに行き渡るものにすることはできない。</p><div class="stk"><span class="lbl">異読</span><p>cd句 svaṃ svaṃ balam amalaṃ sarvagaṃ は L、刊本は svabalaṃ vimalaṃ sarvārthagaṃ。</p></div></div>
+</div>
+<div class="mula" id="b50">
+  <span class="ref">TTNV ad k.8cd</span>
+  <div class="src deva" lang="sa">द्रव्यत्वात्तस्याज्ञानहेतोश्चक्षुर्मलस्येव पटलादेर्न ज्ञानान्निवृत्तिः सम्भवति, येनानात्मादावात्माद्यध्यवसायात्मनो बौद्धस्याज्ञानस्य निवृत्ताविव पुरुषाणां सामर्थ्यं स्यादिति चक्षुर्वैद्यव्यापारेणेव पटलादेरीश्वरव्यापारेणैव दीक्षालक्षणेन तस्य निवृत्तिरित्युक्तं श्रीमत्पौष्करे—<br>न मोक्षं याति पुरुषः स्वसामर्थ्यात्कदाचन। इति।</div>
+  <div class="tr"><p>その無知の原因［である垢］は，眼の汚れである膜などと同じく実在するので，智慧（それの本質を知ること）により［個我から］なくなることはありえない──もし可能ならば，アートマンならざるもの等にアートマン等を附託することを内容とする精神上の無知の除去にたいして［個我が能力を持つの］と同様，個我にその能力があることになろうが──ので，眼科医の手術によって膜などが［なくなるの］と同様に，ディークシャーという主宰神の働きによってのみ，それ（垢）は［個我から］なくなる．このことは聖なる『パウシュカラ』に述べられている．</p><blockquote class="q"><p>人が自らの能力によって解脱に赴くことは決してない．</p></blockquote></div><div class="exp"><span class="lbl">解説</span><p>垢は実体（dravya）である。だから、白内障の膜が眼科医の施術でしか除けないように、知識によっては除かれず、主宰神の働きであるディークシャーによってのみ取り除かれる。非我を我とみなすような心の上の無知（仏教やヴェーダーンタのいう無明）なら、正しい知によって除けるのとは違う、という対比である。</p><p>引用は『パウシュカラ』。南インド伝本の1:90ab に見え、『ムリゲーンドラ註』知識部2:28 や『個我・主宰神の考察註』3:150cd にも『パウシュカラ』の句として引かれる（校訂本の典拠注）。</p></div>
+</div>
+<div class="mula" id="b51">
+  <span class="ref">TTNV ad k.8cd</span>
+  <div class="src deva" lang="sa">श्रीस्वायम्भुवे ऽपि—<br>दीक्षैव मोचयत्यूर्ध्वं शैवं धाम नयत्यपि।<br>इत्यदोषः॥ ८॥</div>
+  <div class="tr"><p>聖なる『スヴァーヤンブヴァ』においても，</p><blockquote class="q"><p>ディークシャーだけが［人を］解脱させる．そして，上に，シヴァの栄光に連れて行く．</p></blockquote><p>というわけで問題はない．</p></div><div class="exp"><span class="lbl">解説</span><p>『スヴァーヤンブヴァ』2:24cd。解脱させるのはディークシャーだけである。シャイヴァ・シッダーンタの「儀礼による解脱」の典拠としてよく引かれる。</p></div>
+</div>
+<div class="mula" id="b52">
+  <span class="ref">TTNV</span>
+  <div class="src deva" lang="sa">एवं च—</div>
+  <div class="tr"><p>また同様に，</p></div>
+</div>
+<div class="mula sutra" id="v9">
+  <span class="ref">TTN k.9</span>
+  <div class="src deva" lang="sa">मलसंरोधात्तद्वत्तेषामकृतो हि शिववशीकारः।<br>पत्युस्ते ऽतो रोध्या बध्याः शोध्याः प्रबोध्याश्च॥ ९॥<span class="kno">k.9</span></div>
+  <div class="tr"><p>垢に閉じ込められているので，それ（非自在者性等）と同様に，彼らには，無始なる〈シヴァによる支配〉がある．それゆえ彼らは，主にとっては，閉じ込められるもの，束縛されるもの，浄化されるもの，目覚めさせられるものである．</p></div><div class="exp"><span class="lbl">解説</span><p>第9偈。垢に閉じ込められているので、個我は無始にシヴァの支配下にある。主にとって個我は「閉じ込められ、縛られ、浄められ、目覚めさせられる」べき者である。</p><div class="stk"><span class="lbl">異読</span><p>a句 malasaṃrodhāt は校訂者の推定読み。写本 L は malasaṃsargāt（垢との結合によって）。11ab への導入で註釈者がこの偈を malasaṃrodhāt と引いているのが根拠（英訳注56）。刊本は malasaṃrodhād yad atas teṣāṃ。</p></div></div>
+</div>
+<div class="mula" id="b54">
+  <span class="ref">TTNV ad k.9</span>
+  <div class="src deva" lang="sa">यथैव तेषामनादि मलकृतमनीश्वरत्वादि, तद्वदेवाकृतो ऽनादिरेव शिवस्य सम्बन्धी वशीकारो ऽधिष्ठेयत्वम्। अत एव मलसंसर्गाद्धेतोस्ते भगवतो रोध्या वामाया मलाधिष्ठानेन, बध्याश्च मायीयैर्बन्धनैः, शोध्याश्च दीक्षया, प्रबोध्याश्च ज्ञानादिभिः॥ ९॥</div>
+  <div class="tr"><p>ちょうど彼らの〈非自在者性〉等が無始なる垢によってもたらされているのと全く同様に，作られていない，すなわち，同じく無始なのが，シヴァの，すなわち，［シヴァ］に関わる支配，すなわち［シヴァに］〈監督されること〉である．このように垢と結び付いているがゆえに，彼らは，主にとっては，ヴァーマー［シャクティ］が垢を監督することで閉じ込められるもの，マーヤーからなる束縛によって束縛されるもの，ディークシャーによって浄化されるもの，知識［篇］など［からなる聖典］によって目覚めさせられるものである．</p></div><div class="exp"><span class="lbl">解説</span><p>四つの動詞にそれぞれ働き手を配する。閉じ込めるのはヴァーマー（シヴァの力の一つ）が垢を統べることによって、縛るのはマーヤー由来の束縛、浄めるのはディークシャー、目覚めさせるのは知識などである。英訳注は、ヴァーマーがマーヤーではなく垢を統べるとされるのは奇妙で本文に問題があるかもしれないと述べ、『モークシャ・カーリカー』32c–33b を参照させる。「知識など」は聖典の四部（知識・ヨーガ・儀礼・行）を指すのかもしれない（英訳注59–61）。</p></div>
+</div>
+</section>
+<section id="s4" class="wrap">
+  <div class="sec-head"><span class="sec-no">4</span><h2>垢</h2><span class="sub"><span class="pg">kk.10–31</span>垢の存在・単一性と能力の多数性・熟成・自立的シャクティ降下説批判</span></div>
+<h3 class="sub-h" id="s4-1"><span class="snum">4.1</span>人々の解脱の多様性</h3>
+<div class="mula" id="b55">
+  <span class="ref">TTNV</span>
+  <div class="src deva" lang="sa">अत्र व्यतिरिक्तमलप्रतिक्षेपेण पूर्वः पक्षः—</div>
+  <div class="tr"><p>これについて［個我とは］別箇の垢を否定するものとして［次のような］前主張が［ある］．</p></div>
+</div>
+<div class="mula sutra" id="v10ab">
+  <span class="ref">TTN k.10ab</span>
+  <div class="src deva" lang="sa">नित्ये ज्ञानादिबले मलादिपरिकल्पनं ननु ज्यायः।<span class="kno">k.10ab</span></div>
+  <div class="tr"><p>【問】認識などの力が常住であれば，垢などの想定はましだろうが．</p></div><div class="exp"><span class="lbl">解説</span><p>第10偈前半（前主張）。認識・行為の力が個我に常住ならば、それを覆う垢を想定するのももっともだが、という反論者の留保つきの言い方。</p></div>
+</div>
+<div class="mula" id="b57">
+  <span class="ref">TTNV ad k.10ab</span>
+  <div class="src deva" lang="sa">ननु ज्ञत्वकर्तृत्वात्मके बले नित्ये पुंसः स्वभावतया सिद्धे सति तस्य तदवस्थायां सर्वज्ञत्वादिप्रसङ्गपरिहाराय मलपरिकल्पना युक्तिमती वक्तुम्,<br>न तु तस्मिन्ननित्ये, पुंसामेवाज्ञस्वभावत्वे तदानीं सिद्धे व्यतिरिक्तमलपरिकल्पनायोगात्।</div>
+  <div class="tr"><p>【問】認識者性・行為者性からなる力が常住であるならば，個我の本性として成り立っているのだから，彼が，その状態において全知などになってしまうのを回避するために，垢を想定すると主張するのは正しい．［しかし我々の言うように］それが無常である場合には［垢をわざわざ想定する必要は］ない．というのも，その場合には，〈個我〉達そのものが無知を本性とすることが成立するので，［彼らと］別箇のものとしての垢を立てるのは理に適っていないからである ．</p></div><div class="exp"><span class="lbl">解説</span><p>和訳注は前主張の論理を図で示す。定説のように認識者性・行為者性を個我の常住の本性とみなすなら、輪廻状態で全知になっていないことを説明するために、それを覆う垢を想定せざるをえない。</p><div class="tw"><table class="trt"><tr><td class="ac">解脱前</td><td></td><td class="ac">解脱後</td></tr><tr><td class="ac bt">［垢］</td><td class="bt"></td><td class="ac bt">（なし）</td></tr><tr><td class="ac">全知・全能の個我</td><td class="ac">→</td><td class="ac">全知・全能の個我</td></tr></table></div><p>逆に、その力を無常すなわち後から得られるものとみなすなら、無知・無能は個我の本性そのものとなり、別に垢を想定する必要はない（和訳注）。</p><div class="tw"><table class="trt"><tr><td class="ac">解脱前</td><td></td><td class="ac">解脱後</td></tr><tr><td class="ac bt">（なし）</td><td class="bt"></td><td class="ac bt">［全知・全能］</td></tr><tr><td class="ac">ただの個我</td><td class="ac">→</td><td class="ac">ただの個我</td></tr></table></div></div>
+</div>
+<div class="mula" id="b58">
+  <span class="ref">TTNV ad k.10ab</span>
+  <div class="src deva" lang="sa">अनित्ये च, तत्कार्यकरणभाव एवोपलम्भात् तदभावे चानुपलम्भात्, उज्झिता व्यतिरिक्तमलसिद्धिरिति नैयायिकादयः।<br>आदिग्रहणात्तन्निमित्तत्वेन प्रागुक्तानीश्वरत्वरोध्यत्वादिपरिकल्पनम्।</div>
+  <div class="tr"><p>また［認識者・行為者としての力が］無常である場合には，彼に結果・器官（微細・粗大な身体）が存在する場合にのみ見られ，それ（原因）が存在しない場合には見られないので，別箇の垢の存在論証は捨てられることになる．以上のようにニヤーヤ学者などは［主張している］．</p><p>［「垢など」の］「など」を用いることで，その［垢の］原因として，上に述べた〈非自在者性〉・〈閉じ込められるものであること〉などを想定する．</p></div><div class="exp"><span class="lbl">解説</span><p>ニヤーヤ学者などの主張。知は身体と器官（kāryakaraṇa）があるときにだけ見られ、ないときには見られない。だから知は後から作られたもので、アートマンの本性は無知であり、別に垢を立てる必要はない。英訳注は、ラーマカンタの『キラナ註』2:22c–23b がニヤーヤ・ヴァイシェーシカ説として同じ議論（灯火によって作られる光は闇の中にもともとはない）を紹介していること、kāryakaraṇa が身体をもつことを指す古い言い回しであることを指摘する（英訳注64）。</p></div>
+</div>
+<div class="mula" id="b59">
+  <span class="ref">TTNV</span>
+  <div class="src deva" lang="sa">अत्र सिद्धान्तः—</div>
+  <div class="tr"><p>【答】以上に対して定説は，</p></div>
+</div>
+<div class="mula sutra" id="v10cd">
+  <span class="ref">TTN k.10cd</span>
+  <div class="src deva" lang="sa">सत्यं नान्यादृक्तत्तादृग्यस्मात्सदेश्वरे दृष्टम्॥ १०॥<span class="kno">k.10cd</span></div>
+  <div class="tr"><p>【答】たしかに，それは他［の無常物］と同様ではない．［常住である．］というのも，そのような［常住な］ものとして［これは］，主宰神の上に常に見られているからである．</p></div><div class="exp"><span class="lbl">解説</span><p>第10偈後半（定説）。個我の力は無常ではない。同じ力が主宰神に常に見られるように、常住である。</p><div class="stk"><span class="lbl">異読</span><p>d句 sadeśvare は L（と Filliozat 本が伝える写本 M）の読み。刊本は tadīśvare。</p></div></div>
+</div>
+<div class="mula" id="b61">
+  <span class="ref">TTNV ad k.10cd</span>
+  <div class="src deva" lang="sa">सत्यमेतत्। नान्यदिवानित्यवद्दृश्यते तद्बलम्। नित्यमेवेत्यर्थः। कुतः। यस्मात्तादृङ्नित्यमेतदीश्वरे सदा दृष्टम्। अयमर्थः—पुंबलमपि तन्नित्यं चिद्बलत्वादीश्वरबलवदिति पूर्वोक्तयुक्त्या व्यतिरिक्तमलसिद्धिः।</div>
+  <div class="tr"><p>【答】確かにそうである．［しかし実際には］他のように，すなわち，無常物と同様には，その力は見えない．常住にほかならないという意味である．なぜか．なぜなら，そのようなものとして，すなわち，常住なものとしてこれは主宰神の上に常に見られているからである．次のような意味である．「個我の力であるそれも常住である．有情物の力なので．主宰神の力と同様に．」という前に述べた理屈によって，別箇のものとしての垢が成立する．</p></div><div class="exp"><span class="lbl">解説</span><p>推論式：個我の力は常住である。精神の力（cidbala）だから。主宰神の力のように。cit・caitanya はしばしば知と行為の両方を指す（英訳注65）。</p></div>
+</div>
+<div class="mula" id="b62">
+  <span class="ref">TTNV ad k.10cd</span>
+  <div class="src deva" lang="sa">कथं तर्हि कार्यकरणाभावे न दृश्यते। व्यञ्जकाभावादित्युक्तं तत्त्वसङ्ग्रहे—<br>पूर्वं कलादियोगादग्रहणाद्दृक्क्रिये न विद्येते।<br>इति चोदयित्वा—<br>व्यञ्जकरहिते तत्र हि नो गृह्येते न खल्वसद्भावात्॥ इत्यादिना॥ १०॥</div>
+  <div class="tr"><p>【問】ではどうして因果関係をもって［力は］示されるのか．</p><p>【答】開顕者がないことによると『原理綱要』において述べられている．</p><blockquote class="q"><p>限定的行為能力などと結び付く以前には［認識・行為能力は］把握されないので，認識・行為［能力］は存在しない．</p></blockquote><p>と論難がなされた後に，</p><blockquote class="q"><p>［両者が］開顕者を欠いているからこそ，そこ（個我）に両者が把握されないのであって，周知のように［両者が］存在しないからではない．</p></blockquote><p>に始まる［章句］によって．</p></div><div class="exp"><span class="lbl">解説</span><p>では、なぜ身体・器官がないときに力は見えないのか。開顕者（vyañjaka）がないからであって、力が存在しないからではない。典拠はサディヨージョーティス『原理綱要』（<i>Tattvasaṃgraha</i>）第20偈で、前半に反論、後半に答えが置かれている。同書の対訳は<a href="tattvasangraha-taiyaku.html">『タットヴァ・サングラハ』対訳</a>を参照。「では…示されないのか」の本文は Isaacson の推定読みによる（英訳注66）。</p></div>
+</div>
+<div class="mula" id="b63">
+  <span class="ref">TTNV</span>
+  <div class="src deva" lang="sa">अतो मलसंरोधात्पत्युस्ते बध्या इत्युक्तम्। तत्र कारणान्तरसमुच्चयः—</div>
+  <div class="tr"><p>それゆえ垢に閉じ込められているので，主にとって彼らは束縛されるものと述べられたのである． それについて，もう一つの理由が追加される．</p></div>
+</div>
+<div class="mula sutra" id="v11ab">
+  <span class="ref">TTN k.11ab</span>
+  <div class="src deva" lang="sa">मायाविकारयोगे कर्मयुतः कारणं मलो भविनाम्।<span class="kno">k.11ab</span></div>
+  <div class="tr"><p>カルマと結び付いた時に垢は，輪廻するものがマーヤーの変化と結び付く原因となる．</p></div><div class="exp"><span class="lbl">解説</span><p>第11偈前半。個我がマーヤーの変化物（身体・器官など）と結びつく原因は、カルマと結びついた垢である。垢だけでは原因にならない。</p></div>
+</div>
+<div class="mula" id="b65">
+  <span class="ref">TTNV ad k.11ab</span>
+  <div class="src deva" lang="sa">मायीयबन्धयोगे पुंसां न केवल एव मलः कारणम्, अपि तु कर्मयुक्त एव।<br>विज्ञानयोगसन्न्यासैर्भोगाद्वा कर्मणः क्षयात्।<br>विज्ञानकेवलास्तत्र प्रोक्ताः सम्भविनस्ततः॥ इति।</div>
+  <div class="tr"><p>〈個我〉達がマーヤーからなる束縛と結合する原因は，単なる無限定の垢ではなく，カルマと結合した［垢］に限られる．</p><blockquote class="q"><p>智慧・ヨーガ・放棄により，あるいは，享受により，カルマを消費することで，［彼等は］〈智慧による独存者〉に［いずれ］なると，そこで説かれた．</p></blockquote></div><div class="exp"><span class="lbl">解説</span><p>引用偈の前半は『他派解脱説批判頌』55cd と同じ句（第1偈註参照）だが、後半は出典不明。英訳注によれば、この半偈は他の箇所でも〈智慧による独存者〉になることの説明に用いられ、もとは別の失われた著作（聖典の可能性もある）に由来するかもしれない。ラーマカンタは『個我・主宰神の考察』3:91cd への註で、カルマが尽きても垢と主宰神による駆動は残るので、その者は解脱ではなく智慧独存者の状態にとどまると説明している（英訳注67）。</p></div>
+</div>
+<div class="mula" id="b66">
+  <span class="ref">TTNV</span>
+  <div class="src deva" lang="sa">प्रागस्य मलस्य सर्वपुरुषावारकस्यैकत्वे प्रतिपादिते विशेषाभावात्सर्वपुरुषाणां युगपद्बन्धो मोक्षो वा प्रसक्त इति। तदर्थमेतत्</div>
+  <div class="tr"><p>先に［7cdで］この垢は，全ての個我を覆うものとして単一であると説明されたが，その場合，違いがないので，全ての個我が同時に束縛され，あるいは，解脱することになってしまう，と．そのために，次のことが［説かれる］．</p></div><div class="exp"><span class="lbl">解説</span><p>ここで本書の中心問題が立てられる。垢が全個我に対して一つなら、区別がないので、全員が同時に束縛され、あるいは同時に解脱することになってしまう（7cd 参照、英訳注68）。</p></div>
+</div>
+<div class="mula sutra" id="v11cd">
+  <span class="ref">TTN k.11cd</span>
+  <div class="src deva" lang="sa">मलशक्तयो विभिन्नाः<br>प्रत्यात्मानं च तद्गुणावरिकाः॥ ११॥<span class="kno">k.11cd</span></div>
+  <div class="tr"><p>またアートマン毎に，その属性を覆い隠す〈垢の能力〉も別々である．</p></div><div class="exp"><span class="lbl">解説</span><p>第11偈後半。垢は一つだが、その能力（śakti）は個我ごとに別々であり、それぞれの個我の属性を覆う。垢そのものの単一性と、その能力の多数性を両立させる、本書の鍵となる主張。ラーマカンタは ca を「マーヤーの変化物も個我ごとに別々である」ことの示唆と読むが、自然には同じ半偈の二つの部分をつなぐ語と取れる（英訳注69）。</p></div>
+</div>
+<div class="mula" id="b68">
+  <span class="ref">TTNV ad k.11cd</span>
+  <div class="src deva" lang="sa">अत एवैकत्वे ऽप्यस्य मलस्य शक्तयो विभिन्नाः प्रतिपुरुषं गम्यन्ते यास्तेषां पुरुषाणां गुणावरिकाः। इति न भवत्येष प्रसङ्गः। चशब्दात्प्रागुक्तो मायाविकारः प्रत्यात्मानं भिन्न एव। कार्यकरणस्याभेदे हि सर्वस्य सर्वभोगप्रसङ्गः। यदुक्तं भोगमोक्षे—<br>अन्यथा हि सुखादीनां दृष्टो भेदो न युज्यते।<br>योक्ष्यते कर्मणो भेदात्तद्भेदो यदि योक्ष्यते। इत्यादि॥ ११॥</div>
+  <div class="tr"><p>同じ理由により，単一であるが，この垢の諸能力──彼ら〈個我〉達の属性を覆い隠すもの──は個我毎に別々と理解される．というわけで，上のような過誤が生じることはない．「また」という語により，上記の「マーヤーの変化物」が，アートマン毎に同じく別々である［ことが示唆されている］．というのも，結果と器官［からなる微細な身体］が同一の場合には，全ての個我が全てを享受することになってしまうからである．『享受・解脱』において述べられた通りである．</p><blockquote class="q"><p>さもないと，楽などの区別が現に見られるのは理に合わないからである．カルマに区別があることで理に適うようになるだろう．ただし，その［カルマの］区別が理に適うならばだが．</p></blockquote><p>に始まる［章句］によって．</p></div><div class="exp"><span class="lbl">解説</span><p>結果と器官からなる微細な身体が個我ごとに別々でなければ、全員が全員の経験を享受してしまう。典拠は『享受頌』106c–107b。</p></div>
+</div>
+<div class="mula" id="b69">
+  <span class="ref">TTNV</span>
+  <div class="src deva" lang="sa">यद्येवं प्रतिपुरुषं मलशक्तेरप्येकत्वेनाविशेषात्सर्वदा बन्धस्य मोक्षस्य वा प्रसङ्गः। तत्रोच्यते—</div>
+  <div class="tr"><p>【問】もしそうだとすると（＝個我毎に垢の能力が別々だとしても），各自の［単数の］〈垢の能力〉も一者である以上，［時間的に］変化しないので，［各個我は］常に束縛されるか解脱しているかになってしまう．</p><p>【答】それに答えて曰く，</p></div><div class="exp"><span class="lbl">解説</span><p>次の反論。個我ごとの垢の能力も、それぞれは一つで時間的に変化しないなら、各個我は常に束縛されているか、常に解脱しているかのどちらかになるのではないか。答えが「熟成」（paripāka）の理論である。</p></div>
+</div>
+<div class="mula sutra" id="v12">
+  <span class="ref">TTN k.12</span>
+  <div class="src deva" lang="sa">विनिवर्तते निरोधात्पुंबलतः परिणमन्मलः कालात्।<br>परिणतिविशेषयोगात्<br>स कदाचित्कस्यचित्कथञ्चिच्च॥ १२॥<span class="kno">k.12</span></div>
+  <div class="tr"><p>閉じ込めることでその垢は変化しながら，特定の変容（熟成）と結び付くことで，時が原因で［変化して］，［特定の］或る時，或る個我に，或る仕方で，個我の力から引き下がる．</p></div><div class="exp"><span class="lbl">解説</span><p>第12偈。垢は変容（熟成）し、特定の熟成に達すると、ある時、ある個我に、ある仕方で、個我の力を閉じ込めることをやめる。</p><p>英訳注は、ラーマカンタの註が要求する読み方はこの偈の本来の意図とは考えにくく、アゴーラシヴァの解釈のほうが自然だとする。アゴーラシヴァの読み方では、垢が時とともに変容して個我の力の妨げをやめるという主文に、熟成の度合いの違いが時・個我・仕方の違いの理由として添えられる形になる（英訳注72）。</p></div>
+</div>
+<div class="mula" id="b71">
+  <span class="ref">TTNV ad k.12</span>
+  <div class="src deva" lang="sa">पुम्बलात्प्रागुक्ताज्ज्ञत्वकर्तृत्वात्मकादवधेर्निरोधकत्वेन शक्त्यात्मनावारकेण<br>परिणमन्परिपाकविशेषं प्राप्य निवर्तते। यदुक्तं श्रीस्वायम्भुवे—<br>क्षीणे तस्मिन्यियासा स्यात्परं नैःश्रेयसं प्रति। इति।</div>
+  <div class="tr"><p>［垢は］個我の力から，すなわち，上記の認識者性・行為者性を本質とするものから――閉じ込めるものとして，すなわち，能力を本質とする〈覆い〉によって変容しつつ，特定の熟成に達してから――引き下がる．聖なる『スヴァーヤンブヴァ』に述べられている通りである．</p><blockquote class="q"><p>それが滅すると，最高の至福へ行こうとする欲求が生じるだろう．</p></blockquote></div><div class="exp"><span class="lbl">解説</span><p>典拠『スヴァーヤンブヴァ』1:17cd「それ（垢）が衰えると、最高の至福へ行こうとする欲求が生じる」。英訳序論によれば、垢の熟成という教義の、初期聖典におけるおそらく唯一の（間接的な）手がかりがこの句であり、本書で何度も引かれる。</p></div>
+</div>
+<div class="mula" id="b72">
+  <span class="ref">TTNV ad k.12</span>
+  <div class="src deva" lang="sa">अतश्च तत्परिपाकविशेषवशात्स मलः कदाचिन्निवर्तते, न सर्वदा। तत्परिपाकाभावात्कस्यचिच्च पुंसः, न सर्वस्य। कथञ्चिच्च तीव्रमन्दादिभेदेनेत्युक्तं श्रीकिरणे। तस्मान्नैष प्रसङ्गः।<br>स च कालात्परिणतेः। परिणतिस्वभावत्वमेवास्य कालः कथ्यते, प्रसिद्धकालाभावे ऽपि महाप्रलये प्रलयकेवलादेः परिणामादिति॥ १२॥</div>
+  <div class="tr"><p>またそれゆえに，それ（垢）の特定の熟成により，その垢は，或る時に停止するのであって，いつもではない．というのも，それの熟成がないからである．また或る個我にであって全ての個我にではない．また，或る仕方でもって，すなわち，鋭い・鈍いなどの区別をもってである──このことは聖なる『キラナ』において説かれた．それゆえ［常に解脱しているか常に束縛されているかいずれかであるという］上のような過誤はない．</p><p>またそれが［停止するのは］「時」に基づく，すなわち，変容に基づく．これ（垢）が持つ〈変容を本性とするものとしての側面〉のみが［詩節で］「時」と言われている．というのも大帰滅時には通常の［意味での］時がないにもかかわらず，〈帰滅による独存者〉などは変容を有するからである．</p></div><div class="exp"><span class="lbl">解説</span><p>「或る仕方で」とは、鋭い・鈍いなどの違い。『キラナ』（5:30ab とその註）の典拠指示について英訳注は、ラーマカンタがこの半偈を独特に解し、シヴァの力（シャクティ降下）の強弱を垢の熟成の度合いに釣り合うものと読んでいることを紹介する。弱い降下を受けた者は過ちに陥りうるが、強い降下を受けた者にはありえない、という。半偈の自然な読みは、同時に熟した二つのカルマが互いを妨げ合う〈カルマの均衡〉（karmasāmya）に達する速さを言うものだろう、と英訳注は見る（英訳注74）。</p><p>偈の「時に基づいて」の「時」とは、垢が変容を本性とすることそのものを指す。大帰滅のときには通常の時（マーヤーの派生物である時の原理）は存在しないのに、帰滅独存者など（智慧独存者も含むと見られる）の垢は変容するからである（英訳注75–76）。英訳注は、この「時」を垢の変容そのものと取る読みも示し、変容と時を結びつけるサーンキヤの出典不明の偈（『マタンガ註』知識部12:3に引用）を参照させる（英訳注75）。</p></div>
+</div>
+<div class="mula" id="b73">
+  <span class="ref">TTNV</span>
+  <div class="src deva" lang="sa">अथास्य प्रसङ्गस्य परिहारायेश्वर एव निमित्तमिति स्वतन्त्रशक्तिपातवादिनः, तत्किं मलस्य परिणतिस्वभावकल्पनया परिपाकगुणकल्पनया वेति। तत्रोच्यते—</div>
+  <div class="tr"><p>次に，この過誤を排除するために，主宰神だけが原因であるとする［他に依存しない］自立した〈シャクティの降下〉を唱える者達は［言う］──「ならば垢について変容という本性を想定して何になろう，あるいは熟成という性質を想定して何になろう」と．それに答える．</p></div><div class="exp"><span class="lbl">解説</span><p>ここで論敵として「自立した〈シャクティの降下〉を説く者」（svatantraśaktipātavādin）が登場する。恩寵の降下は主宰神の意志だけに依存し、垢の熟成のような他の要因には左右されない、とする立場である。全員同時解脱の難点を避けるには主宰神を唯一の原因とすればよく、垢の変容や熟成を想定する必要はない、と主張する。以下、第31偈まで、この立場との論争が続く。</p></div>
+</div>
+<div class="mula sutra" id="v13">
+  <span class="ref">TTN k.13</span>
+  <div class="src deva" lang="sa">अत एव पुद्गलानां परिदृष्टः साधनादुदयभेदः।<br>कालाद्गुणतश्च तथा घटते ऽसौ नान्यथा जातु॥ १३॥<span class="kno">k.13</span></div>
+  <div class="tr"><p>だからこそ〈個我〉達には，手段に基づく個々の上昇が見られるのである．これは，そのように，時に基づいて，また，性質に基づいて［のみ］可能なのであって別様ではありえない．</p></div><div class="exp"><span class="lbl">解説</span><p>第13偈。個我たちの解脱の度合いの違い（いつ、どのように解脱するか）は、垢の「時」（変容の本性）と「性質」（熟成の度合い）によってのみ説明がつく。英訳注によれば、paridṛṣṭa をサディヨージョーティスは単に「見られる」の意味で用いたのかもしれず、英訳はラーマカンタの「上で示された」という解釈に従う（英訳注77）。</p><div class="stk"><span class="lbl">異読</span><p>a句 pudgalānāṃ は刊本の読み（写本 L は mudgalānāṃ）。b句 °dṛṣṭaḥ sādhanād udayabhedaḥ は Filliozat 本の読み（L と Filliozat の写本 M は ubhayabhedaḥ）。d句 nānyathā jātu は L、刊本は nānyatheśato jātu。</p></div></div>
+</div>
+<div class="mula" id="b75">
+  <span class="ref">TTNV ad k.13</span>
+  <div class="src deva" lang="sa">यो ऽयं पुरुषाणां साधनाद्दीक्षाख्यादुदयस्य मोक्षात्मनो विशेषः कदाचित्कथंचिच्चेति प्राक्परिदृष्टः प्रतिपादितो ऽसौ कालादिति प्रागुक्तान्मलस्य परिणतिस्वभावात्मकाद्गुणतश्च परिपाकविशेषाद् घटते, नान्यथेश्वरादेव। तस्यापि स्वातन्त्र्येणाविशेषाद्रागद्वेषाद्यसम्भवाच्च स एव तदवस्थः प्रसङ्गः।</div>
+  <div class="tr"><p>このように〈個我〉達には，ディークシャーという手段によって，解脱を本質とする上昇の特定［度］のものが，或る時に或る仕方であるということが上で見られた，すなわち，理解させられた．それは，〈時〉──すなわち上記の，垢の変容を本性とするものに基づいて，また，性質──すなわち特定の熟成に基づいて，可能なのであって，別様では，すなわち，主宰神のみに基づいてはありえない．彼もまた［他に依存せず］独立したものとして［個々の人にたいして］違い（えこひいき）がないので，また，欲望や憎悪などがありえないので，上の過誤（全人同時解脱・束縛）は依然としてそのままである．</p></div><div class="exp"><span class="lbl">解説</span><p>主宰神だけが原因なら、主宰神は独立していて個我の間に差別をせず、愛憎もないので、全員同時解脱という難点はそのまま残る。</p></div>
+</div>
+<div class="mula" id="b76">
+  <span class="ref">TTNV ad k.13</span>
+  <div class="src deva" lang="sa">यद्येवम्, मलपरिपाकादिसापेक्षत्वात्तस्यात्रास्वातन्त्र्यादिदोषः। न निमित्तापेक्षित्वमस्वातन्त्र्यहेतुः, कर्मापेक्षित्वमिव भोगे, अपि त्वीश्वरायत्तता। सा च तस्य सर्वेश्वरत्वान्न सम्भवतीत्युक्तं नरेश्वरपरीक्षायाम्—<br>स्वातन्त्र्यान्याप्रयोज्यत्वं करणादिप्रयोक्तृता।<br>कर्तुः स्वातन्त्र्यमेतद्धि न कर्माद्यनपेक्षिता॥<br>इत्यदोषः॥ १३॥</div>
+  <div class="tr"><p>【問】そうすると垢の熟成などに依存するので彼（主宰神）は，これに関して非独立者（他依存者）であるなどの過失がある．</p><p>【答】機因に依存することは，［主宰神に］非独立性をもたらす原因ではない．享受に関してカルマに依存すること［が非独立性を主宰神にもたらす原因ではないの］と同様である．そうではなく［別の］主宰神に依拠していることが［非独立性の原因なのである］．そしてそのようなことは，一切を主宰する者である以上，彼（主宰神）にはありえない．このことは『個我・主宰神の考察』において述べられた．</p><blockquote class="q"><p>好き勝手に他者に使役されないこと，行為手段などを使役する主体であること――行為主体の独立性とはこのことであって，カルマなどに依存しないことではない．</p></blockquote><p>というわけで問題はない．</p></div><div class="exp"><span class="lbl">解説</span><p>主宰神が垢の熟成に依存するなら、独立性を失うのではないか。答え：機因（nimitta）に依存することは非独立性の原因ではない。享受についてカルマに依存しても主宰神の独立性が損なわれないのと同じである。非独立とは別の主宰神に依存することであり、一切の主である彼にそれはありえない。</p><p>引用偈の後半は『個我・主宰神の考察』（<i>Nareśvaraparīkṣā</i>）2:30ab。前半は同書2:29と同じ内容を別の言葉で述べたもので、ナーラーヤナカンタの『ムリゲーンドラ註』3:5c–6 にはシッダグルの作として同じ短い形で引かれる。ラーマカンタはこの父の著作から引いたのかもしれない（英訳注78）。</p></div>
+</div>
+<div class="mula" id="b77">
+  <span class="ref">TTNV</span>
+  <div class="src deva" lang="sa">ततश्चात्र न पूर्वोक्तः प्रसङ्ग इत्युच्यते—</div>
+  <div class="tr"><p>またそれゆえに，ここで上記の過誤（全人同時解脱・束縛）はない──ということが説かれる．</p></div>
+</div>
+<div class="mula sutra" id="v14">
+  <span class="ref">TTN k.14</span>
+  <div class="src deva" lang="sa">इत्थं गणनाहीनं निमित्तमभिवीक्ष्य चेश्वरेणोक्तम्।<br>सद्युक्तिमद्विमुक्तेर्नेतरथा साधनानन्त्यम्॥ १४॥<span class="kno">k.14</span></div>
+  <div class="tr"><p>また解脱の機因――以上のように無数であり，［それを論証する］正しい論理が存在する――を見てとってから主宰神は手段の無数を述べたのである．別様にはならない．</p></div><div class="exp"><span class="lbl">解説</span><p>第14偈。主宰神は、個我ごとに異なる無数の解脱の機因（垢の熟成）を見たうえで、無数の手段（ディークシャー）を説いた。英訳注は、itthaṃ を「このように［数えきれない事情を見て］」と取り、netarathā を「それ以外ではありえない」と独立に取る、より素直な読み方も示す（英訳注79）。ラーマカンタは itthaṃ…netarathā を、関係詞と相関詞（yathā…tathā）のように扱っているようだ（英訳注80）。</p><div class="stk"><span class="lbl">異読</span><p>c句 °mukter は L、刊本は °muktau。</p></div></div>
+</div>
+<div class="mula" id="b79">
+  <span class="ref">TTNV ad k.14</span>
+  <div class="src deva" lang="sa">अनेन प्रकारेणानन्तपुरुषसम्बन्धितयानन्तं प्रतिपुरुषं भिन्नमेव मुक्तेर्निमित्तं मलपरिपाकात्मकं सद्युक्तिः प्रोक्तानुमानलक्षणा साधनाय विद्यते यस्य तथाभूतं चाभिवीक्ष्य भगवता तत्साधनस्य दीक्षाख्यस्यानन्त्यं संहिताभेदेनोक्तम्, न प्रकारान्तरेणेति नात्रैकमुक्तौ सर्वमोक्षदोषप्रसङ्ग इत्यर्थः॥ १४॥</div>
+  <div class="tr"><p>このように無数の個我に関わるので無数であり，個我毎に全く異なる〈解脱の機因〉である〈垢の熟成を本質とするもの〉で，かつ，正しい論理，すなわち，上記の推論を論証のために持つものを見てとってから，主は，それ（解脱）を実現するディークシャーという手段の無数を個々の聖典で説いたのである．別様にはならない――というのは，ここで，一人が解脱したからといって，全ての人が解脱するという過失に陥ることはない，という意味である．</p></div><div class="exp"><span class="lbl">解説</span><p>一人が解脱したら全員が解脱する、という難点はこれで解消される。手段の無数性は「聖典（サンヒター）ごとの違い」として説かれている。</p></div>
+</div>
+<div class="mula" id="b80">
+  <span class="ref">TTNV</span>
+  <div class="src deva" lang="sa">एवं च—</div>
+  <div class="tr"><p>また同様に，</p></div>
+</div>
+<div class="mula sutra" id="v15">
+  <span class="ref">TTN k.15</span>
+  <div class="src deva" lang="sa">यस्य यदा यावद्भिः सच्छ्रेयोरोधकृन्मलः पाशैः।<br>तस्य तदा तावद्भिर्विहतैर्विजहाति बन्धत्वम्॥ १५॥<span class="kno">k.15</span></div>
+  <div class="tr"><p>特定時に特定量の索縄とともに特定の個我にとり，垢は，真の至福（解脱）を邪魔するが，それら索縄が全て滅ぼされると，その個我にとり，その時［垢は］束縛［原因］であることを止める．</p></div><div class="exp"><span class="lbl">解説</span><p>第15偈。垢は、ある時に、ある量の索縄（マーヤー由来の束縛）とともに個我の解脱を妨げるが、それらの索縄が滅ぼされると、その個我について束縛であることをやめる。</p><p>英訳注は、サディヨージョーティス自身は、垢がその時に存在するだけの索縄を通じて解脱を妨げ、それらが滅ぼされたときに束縛の働きをやめる、という時間的な対応を言おうとしたのかもしれないと見る（英訳注81）。</p><div class="stk"><span class="lbl">異読</span><p>ab句 yadā yāvadbhiḥ sacchreyorodhakṛn malaḥ は校訂者による訂正読み。刊本は yathā yāvadbhiḥ sa śreyorodhakṛn malaḥ。cd句 °vihataiḥ は L、刊本は °nihataiḥ。</p></div></div>
+</div>
+<div class="mula" id="b82">
+  <span class="ref">TTNV ad k.15</span>
+  <div class="src deva" lang="sa">यथा मायाविकारयोगे कर्मयुतः कारणं मल इत्युक्तम्, तथापि मायीयैर्यैः पाशैः सह यस्य पुंसो यदेति तत्तत्कर्मपरिपाककाले यत्र च स्थाने मलः सच्छ्रेयोरोधकृदित्यधोनियामकः, तस्य पुंसस्तस्मिन्काले स्थाने भोगेन तैः क्षपितैः सो ऽपि बन्धत्वं विजहाति। नामिश्रं परिणमत इति न्यायेन मलस्य परिपाके मायीया अपि पाशाः सहकारिकारणं प्रवर्तमाना निवर्तमाना वा। †सर्वस्य गुणोदय इव विज्ञानकेवलेष्वित्यर्थः†॥ १५॥</div>
+  <div class="tr"><p>マーヤーの変化と結び付くことの原因は，カルマと結び付いた垢であると言われたが，マーヤーからなる索縄とともに，或る個我に，或る時に，すなわち，それぞれのカルマの熟成時に，或る場所で，垢が「真の至福を邪魔するものとなる」というのは，下に抑え込むものとなるが，その個我にとって，その時・場所で，享受によりそれら（索縄）が滅ぼされると，それ（垢）も，束縛［原因］であることを捨て去る．「混じってないものは変容しない」という原則により，垢が熟成する際には，［カルマからなるものと同様に］マーヤーからなる諸索縄も，補助因として働いているか停止しているか，いずれかである．ちょうどシヴァの属性の上昇がある時に，〈智慧による独存者〉達において［マーヤーからなる諸索縄も停止している］ようにという意味である．</p></div><div class="exp"><span class="lbl">解説</span><p>ラーマカンタの理解では、特定のカルマが熟したときに、そのカルマの束縛とともに個我を縛っていた垢が、享受によって滅ぼされた索縄とともに束縛の働きをやめる（英訳注83）。</p><p>「混じっていないものは変容しない」（nāmiśraṃ pariṇamate）という原則はラーマカンタの他の著作にもしばしば引かれる（『キラナ註』2:8・4:29ab、『マタンガ註』知識部2:19、『個我・主宰神の考察註』3:2、英訳注84）。最後の文は校訂本でも疑わしい箇所（†）とされ、英訳注は「智慧独存者において（マーヤーの索縄の停止が）シャルヴァ（シヴァ）の属性の［部分的な］顕現の補助因となるように」などの解釈を試みつつ、平行例が見つからないとする（英訳注85）。</p></div>
+</div>
+<div class="mula" id="b83">
+  <span class="ref">TTNV</span>
+  <div class="src deva" lang="sa">इतश्चैतत्—</div>
+  <div class="tr"><p>また次の理由からも，このことがある．</p></div>
+</div>
+<div class="mula sutra" id="v16">
+  <span class="ref">TTN k.16</span>
+  <div class="src deva" lang="sa">इत्थंरूपाणि यतः सन्मुक्तेः साधनानि दृश्यन्ते।<br>शार्वे शास्त्रे तानि च नेतरथा युक्तिमन्ति जायन्ते॥ १६॥<span class="kno">k.16</span></div>
+  <div class="tr"><p>シヴァの教典において以上のようなものが〈真の解脱〉の諸手段として見られるからである．さもなくば，それらも理に合わなくなる．</p></div><div class="exp"><span class="lbl">解説</span><p>第16偈。シヴァの教典に説かれる解脱の手段がこのような性格のものである以上、そう考えなければ、それらの手段は理に合わなくなる。</p></div>
+</div>
+<div class="mula" id="b85">
+  <span class="ref">TTNV ad k.16</span>
+  <div class="src deva" lang="sa">यतः पारमेश्वरे शास्त्रे ऽस्मिन्नित्थंरूपाण्येव प्रतिस्थानं भोगद्वारेणैव मायीयपाशविघातकर्तृणि मुक्तेः साधनानि दृश्यन्ते, ततो ऽपि तैर्मायीयैर्विहतैस्तत्र तत्र मलस्य तत्तद्बन्धकत्वं निवर्तते इति प्रतीयते। अन्यथा तान्यपि साधनान्ययुक्तानि प्रसज्यन्ते, निष्कारणं बन्धान्तरक्षपणादिति॥ १६॥</div>
+  <div class="tr"><p>最高主宰神のこの教典においては，まさに以上のような，各場所での享受を通じてのみマーヤー製の索縄を打ち壊す〈解脱の手段〉が見られるが，マーヤーからなるそれら（索縄）が打ち壊されると，それぞれの場所で垢は，それぞれを束縛することをやめると理解される．さもないと，それら諸手段も理に合わなくなってしまうからである．というのも原因なくして個々の束縛を滅ぼす［ことができることになってしまう］からである．</p></div><div class="exp"><span class="lbl">解説</span><p>英訳注の重要な指摘：ここでいう手段もディークシャーである。ディークシャーは、カルマの果報を経験せずにカルマを消すものではない。個我が本来経験すべきだったあらゆる世界・身体でのカルマの果報を、マントラによって呪術的に早回しで経験させ、それによってすべてのカルマを消し去る儀礼である（英訳注86）。それによってカルマとマーヤーの束縛を除いても、垢の除去につながらなければ意味がない。だから、マーヤーの索縄が除かれるとき垢の束縛もやむと考えなければならない（英訳注87）。</p></div>
+</div>
+<h3 class="sub-h" id="s4-2"><span class="snum">4.2</span>垢の変容</h3>
+<h4 class="sub-h" id="s4-2-1"><span class="snum">4.2.1</span>創造・存続時</h4>
+<div class="mula" id="b86">
+  <span class="ref">TTNV</span>
+  <div class="src deva" lang="sa">तदियता शिवगुणवद्गुणजातं पुंसामित्यादिना शिवपुरुषयोर्वैधर्म्यहेतुभूतं मलस्वरूपं निर्णीतम्। अथ तस्यैव रूपान्तरनिर्णयायात्रार्धार्धभागेन प्रश्नः—</div>
+  <div class="tr"><p>さて「〈個我〉達にも，シヴァの属性と同様，［遍在する］属性群がある」に始まる以上［の詩句］により，シヴァと個我の異質性の原因である垢の正体が確定された．次に，同じその［垢］の変容を確定するために，ここで［詩節の］四分の一（17a）でもって問が［立てられる］．</p></div><div class="exp"><span class="lbl">解説</span><p>ここまで（第7偈以下）で、シヴァと個我の違いの原因である垢の本質が確定された。次に垢の変容について、まず四分の一偈で問いを立てる。</p></div>
+</div>
+<div class="mula sutra" id="v17a">
+  <span class="ref">TTN k.17a</span>
+  <div class="src deva" lang="sa">परिणमयति हि मलं कः<span class="kno">k.17a</span></div>
+  <div class="tr"><p>【問】いったい誰が垢を変容させようか？</p></div><div class="exp"><span class="lbl">解説</span><p>第17偈第1句（問い）。垢が自らの本性で変容するなら、誰がそれを変容させるのか。</p><div class="stk"><span class="lbl">異読</span><p>parimayati hi は推定読み（第19偈註の parimayatīti に支持される）。写本 L の pariṇamati hi は韻律に合わない。刊本は pariṇāmayati。</p></div></div>
+</div>
+<div class="mula" id="b88">
+  <span class="ref">TTNV ad k.17a</span>
+  <div class="src deva" lang="sa">किल मलपरिणामकल्पनापक्षे मलस्वभावादेव मलः परिणमते इति कस्तस्य परिणामकः, न कश्चिदिति मलस्वभावसिद्ध एव मोक्षः प्रसक्तः, नेश्वरकर्तृक इति तत्सिद्ध्यर्थं स्वतन्त्रशक्तिपातपक्ष एवाभ्युपगन्तव्य इति प्रश्नार्थः।</div>
+  <div class="tr"><p>【問】垢の変容を想定する立場では，ただ垢の本性上からして，垢は［それ自体で勝手に］変容するので，それを変容させる誰がいるだろうか．誰もいやしない．というわけで，解脱は垢の本性上成立したものに他ならず，主宰神を作者とするものではなくなってしまう．というわけで，それ（主宰神を作者とする解脱）が成立するために，自立した［恣意的な］〈シャクティの降下〉の立場のみを認めるべきである──以上が問の趣意である．</p></div><div class="exp"><span class="lbl">解説</span><p>反論者の狙い。垢が自然に変容して解脱が起こるなら、解脱は主宰神の仕業ではなくなる。主宰神が解脱の作者であるためには、自立したシャクティ降下の立場をとるしかない、という。</p></div>
+</div>
+<div class="mula" id="b89">
+  <span class="ref">TTNV</span>
+  <div class="src deva" lang="sa">सिद्धान्तस्तु—</div>
+  <div class="tr"><p>【答】いっぽう定説は，</p></div>
+</div>
+<div class="mula sutra" id="v17">
+  <span class="ref">TTN kk.17bcd–19</span>
+  <div class="src deva" lang="sa">यः कर्मावेक्ष्य चित्रकमणुभ्यः।<br>बीजाद्ददाति चित्रं निष्कृष्य ससाधनं भोगम्॥ १७॥<br>यश्च स्वापे बीजं कुर्वन्नास्ते प्रसूतये योग्यम्।<br>विश्वं च तत्र निहितं प्रलये येनैव विश्रान्त्यै॥ १८॥<br>कर्म च भुक्त्यै पुंसां जाग्रति विश्वे करोति चेशानः।<br>स मलं मलहा बलदः कारुण्यात्सर्वदैव विनिवृत्त्यै॥ १९॥<span class="kno">kk.17bcd–19</span></div>
+  <div class="tr"><p>【答】様々なカルマを見てとってから，種子から引き出して，手段とともに様々な享受を各個我に与える方．</p><p>また寝ている時に，種子を［享受を］生み出し得るようにし続ける方．</p><p>また帰滅時に［種子の］休息のために，その［種子の］中に全てを置く同じ方．</p><p>そして全てが覚醒する時に，人々のカルマを享受に［相応しく］する方．</p><p>かの主宰神，垢を破壊してくれる方，力を付与してくれる方は，慈悲から常に，垢が停止するようにする．</p></div><div class="exp"><span class="lbl">解説</span><p>第17偈後半から第19偈（定説）。カルマに応じて種子（マーヤー）から享受を与え、帰滅時には種子を休ませて再び生み出せるようにし、創造時にはカルマを享受可能にする主宰神こそが、慈悲から常に垢を停止へと向かわせる。マーヤーやカルマが変容を本性としながらも主宰神がその変容の作者であるのと同様、垢の変容についても主宰神が作者である、という論法。</p><p>英訳注によれば、アゴーラシヴァの伝える本文はここで大きく異なり、それに従うと、第18–19偈は帰滅を「宇宙の休息」として、また主宰神の慈悲を「垢とともにカルマを除かれうるものにする」働きとして述べる、かなり違った内容になる（英訳注88）。校訂者たちは、第19偈ではラーマカンタの本文のほうが優れていると見る（英訳序論）。</p><div class="stk"><span class="lbl">異読</span><p>17b yaḥ karmāvekṣya、17cd citraṃ niṣkṛṣya は L と Filliozat 本（写本 M に従う）、Ed は karmāpekṣyaiva、citryaṃ niṣkṛṣya ca yaḥ。18d pralaye yenaiva は推定読み、刊本は pralaye tenaiva。19b viśve karoti ceśānaḥ は L、刊本は viśve ’pi kiñcid īśānaḥ。19c sa malaṃ malahā baladaḥ は L、刊本は samalaṃ sa mahābaladaḥ。</p></div></div>
+</div>
+<div class="mula" id="b91">
+  <span class="ref">TTNV ad kk.17–19</span>
+  <div class="src deva" lang="sa">य ईशानो विचित्रकर्मापेक्षया पुरुषेभ्यो बीजान्मायात्मकादुपादानादुत्पाद्य विचित्रं भोगं सह तत्साधनैस्तत्त्वभावभुवनात्मकैर्ददाति;<br>यश्चानवरतानन्तपुरुष⟪भोगप्रदाने तदक्षमं⟫ बुद्ध्वा महाप्रलये तद्विश्रान्त्या तत्क्षमं कुर्वन्नास्ते;<br>येन च तत्र तस्मिन्नेव बीजे ⟪विश्वं तत्त्वभाव⟫ भुवनादि तदानीं सर्वमेव पुनरुत्पत्त्यर्थं निहितम्;<br>यश्च सृष्टिकाले ऽपि कर्म भोगयो⟪ग्यं करोति पुरुषाणाम्⟫,<br>स ईशानः, मलं हन्तीति मलहा, पुरुषेभ्यश्च बलं ज्ञत्वादिकं ददातीति बलदः, सर्वदा प्रतिक्षणं मलं विनिवृत्त्यै करोति परिणमयतीति।</div>
+  <div class="tr"><p>その方，すなわち，主宰神は，多様なカルマを考慮して，人々に，種子から，すなわち，マーヤー製の質料因から，多様な享受を，その手段である諸々の原理・バーヴァ・地平を本質とするものとともに生じさせてから与える．</p><p>また彼は，途切れなく無数の人々に享受を与えるのがそれ（種子）には無理なのを悟って，大帰滅時に，それ（種子）の休息により，［種子を］それ（享受を与える）に値するようにし続ける．</p><p>また彼により，その中に，すなわち，同じその種子の中に，全ての原理・バーヴァ・地平などが，その［大帰滅］時に，残らず全て，再び生じるように置かれる．</p><p>また彼は，創造時にも，カルマを人々が享受できるようにする．</p><p>そのような主宰神――垢を打ち壊す者として「垢の破壊者」であり，また人々に認識者性などの力を与えるので「力の付与者」である――は，常に，すなわち，毎瞬間，垢が停止するようにしている，すなわち，変容させている，と．</p></div><div class="exp"><span class="lbl">解説</span><p>四つの関係節（ya…）で主宰神の働きを言い換え、最後に「その主宰神が」（sa īśānaḥ）で受ける。「原理・バーヴァ・世界」（tattvabhāvabhuvana）の組み合わせは「原理・器官・世界」ほど一般的ではないが、『個我・主宰神の考察註』2:2–3 などに例がある（英訳注89）。偈では「生み出すため」（prasūtaye）と「休息のため」（viśrāntyai）が18の前半・後半にあるが、註ではこの二つを入れ替えて言い換えている。帰滅は宇宙を休ませて再び結果を生み出せるようにするためのものなので、両者はほとんど同じ観念である（英訳注91）。⟪ ⟫ 内は写本の欠損部の補い。</p></div>
+</div>
+<div class="mula" id="b92">
+  <span class="ref">TTNV ad kk.17–19</span>
+  <div class="src deva" lang="sa">अयमर्थः। यथा परिणतिस्वभावत्वे ऽपि मायायाः कलादेः कर्मणश्चेश्वरः सृष्टिसंहारयोः कर्ता—न तु मायादिस्वभावसिद्धावेव सृष्टिसंहारौ—भवद्भिरिष्यते, तद्वन्मलपरिणतिपक्षे ऽपि ईश्वर एव मोक्षकर्तोपपद्यत इति कुतः स्वतन्त्रशक्तिपातसिद्धिः॥ १९॥</div>
+  <div class="tr"><p>次のような意味である．ちょうど──マーヤーが変容を本性とするとしても，［あくまでも］主宰神が限定的行為能力等とカルマとの創造・帰滅を作り出す主体なのであって，マーヤーなどの本性に基づいて創造・帰滅が成立しているわけではない──とあなたが認めているのと同様に，垢が変容するとする立場でも，主宰神のみが解脱させる主体であるのが当てはまる．したがって，どうして自立した〈シャクティの降下〉が成立しようか．</p></div><div class="exp"><span class="lbl">解説</span><p>反論者自身も、マーヤー・限定的行為能力・カルマが変容を本性とするにもかかわらず、創造と帰滅の作者は主宰神だと認めている。それなら垢が変容するという立場でも、解脱の作者は主宰神であると言える。したがって、自立したシャクティ降下説を持ち出す必要はない。</p></div>
+</div>
+<div class="mula" id="b93">
+  <span class="ref">TTNV</span>
+  <div class="src deva" lang="sa">अत एव—</div>
+  <div class="tr"><p>だからこそ，</p></div>
+</div>
+<div class="mula sutra" id="v20ab">
+  <span class="ref">TTN k.20ab</span>
+  <div class="src deva" lang="sa">तद्विनिवृत्तेः प्राक्च हि तत्सामर्थ्यस्य सफलता क्रियते।<span class="kno">k.20ab</span></div>
+  <div class="tr"><p>またそれ（垢）が停止するまでは，［主宰神は］それの能力が発揮されるようにする．</p></div><div class="exp"><span class="lbl">解説</span><p>第20偈前半。垢が停止するまで、主宰神はむしろ垢の能力（個我の力を妨げる働き）を有効にする。</p><p>英訳注によれば、Filliozat は第20偈をかなり異なる形に校訂し、アゴーラシヴァの註はさらに別の読み（tatsāmarthyopodbalanadānakṛtaye）を前提とするらしい。その読みでも、垢が除かれる前に主宰神が索縄の力を強め個我の力を妨げる、という趣旨は大きく変わらない（英訳注94）。</p><div class="stk"><span class="lbl">異読</span><p>ab句 prāk ca hi tatsāmarthyasya saphalatā kriyate は L。Ed は韻律に合わない prāg api tatsāmarthyād balanadānakṛte、Filliozat 本は prāg api tatsāmarthyasya sabalatākṛtaye。</p></div></div>
+</div>
+<div class="mula" id="b95">
+  <span class="ref">TTNV ad k.20ab</span>
+  <div class="src deva" lang="sa">यावद्धि मलः संसारकारणत्वादपरिणतस्तावत्तत्परिणतेः प्रागीश्वरेण प्रत्युत मलसामर्थ्यमेव पुंबलरोधात्मकं सफलं क्रियते। न त्वपरिपक्व एव निवर्तत इत्यर्थः। तथा हि—</div>
+  <div class="tr"><p>垢が輪廻の原因として変容（熟成）しない限りにおいて，すなわち，それ（垢）の変容（熟成）より前には，主宰神によって，むしろ垢の能力そのものが人々の力を妨げるものとして有効なものとされる．そうであって，熟成することのないまま［垢が］停止することはない，という意味である．すなわち，</p></div><div class="exp"><span class="lbl">解説</span><p>垢は熟さないまま消えることはない。熟すまでは、主宰神によってその働きが「実を結ぶ」ようにされる。</p></div>
+</div>
+<div class="mula sutra" id="v20cd">
+  <span class="ref">TTN kk.20cd–21ab</span>
+  <div class="src deva" lang="sa">पुंबलरोधं कुर्वन्पश्यति हि स पाशशक्तिसाफल्यम्॥ २०॥<br>दृष्ट्वा च तन्निवृत्त्यै योग्यं युङ्क्ते नृमुक्तये करणम्।<span class="kno">kk.20cd–21ab</span></div>
+  <div class="tr"><p>個我の力を閉じ込めつつ彼は，索縄の力の有効性を見る．そして，そこ（索縄）から退くのに役だつのを見てから，人々の解脱に相応しい手段を適用する．</p></div><div class="exp"><span class="lbl">解説</span><p>第20偈後半–第21偈前半。主宰神は個我の力を閉じ込めながら、索縄（垢）の力が実を結ぶ（＝熟成する）のを見、見たうえで解脱に適した手段（ディークシャー）を用いる。</p><p>英訳注は、tan nivṛttyai と分けて読み、垢が停止に向かうのを見てから手段を用いる、と取るほうが自然かもしれないと指摘する（英訳注95）。</p><div class="stk"><span class="lbl">異読</span><p>20d pasyati hi sa pāśaśaktisāphalyam は L、刊本は dṛṣṭaḥ sa ca pāśaśaktisāhāyyam。</p></div></div>
+</div>
+<div class="mula" id="b97">
+  <span class="ref">TTNV ad kk.20cd–21ab</span>
+  <div class="src deva" lang="sa">एवं स मलशक्त्यनुग्रहद्वारेण पुंबलरोधं कुर्वन्परमेश्वरस्तस्य मलाख्यस्य पाशस्य यासौ शक्तिस्तस्या यत्साफल्यं समाप्ताधिकारता परिपाकविशेषस्तं पश्यति। फलपर्यन्तो हि सर्वस्याधिकारो यतः। तच्च दृष्ट्वा तस्मात्पाशान्निवृत्त्यर्थं पुंसां मुक्तिफलं करणं दीक्षाख्यमुपयुङ्क्ते।</div>
+  <div class="tr"><p>このように彼は，垢の能力を後押しすることで個我の力を閉じ込めつつ，最高主宰神としてその「垢」と呼ばれる索縄が持つ可能力の有効性，すなわち，〈仕事を成し終えたこと〉という特定の熟成を見る．というのも，あらゆるものにとって，その仕事は果報に終わるからである．そして［最高主宰神は］，その索縄から退くのに役立つのを見てから，人々に，解脱を果報とするディークシャーという手段を適用する．</p></div><div class="exp"><span class="lbl">解説</span><p>垢の力の「有効性」（sāphalya）とは、その職務を終えたこと（samāptādhikāratā）、すなわち特定の熟成である。あらゆるものの職務は果報に至って終わるからである。</p></div>
+</div>
+<h4 class="sub-h" id="s4-2-2"><span class="snum">4.2.2</span>帰滅・睡眠時</h4>
+<div class="mula" id="b98">
+  <span class="ref">TTNV</span>
+  <div class="src deva" lang="sa">ननु परिणामः कार्यमुच्यते, मायाया इव कलादि। मलस्य त्वप्रकृतित्वात्कार्यासम्भवेन परिणामानुपपत्तिरिति। अत्रोच्यते—</div>
+  <div class="tr"><p>【問】変容は結果であると言われている．マーヤーにとっての限定的行為能力などである．しかし垢は原質ではないので，［それが］結果を持つことはありえないので，変容することは説明が付かない．</p><p>【答】これに答える．</p></div><div class="exp"><span class="lbl">解説</span><p>変容とは結果を生むことのはずだが、垢は素材因（prakṛti）ではないので結果をもたない。それなら垢の変容とは何か、という反論。</p></div>
+</div>
+<div class="mula sutra" id="v21cd">
+  <span class="ref">TTN k.21cd</span>
+  <div class="src deva" lang="sa">बीजस्येव स्वापे<br>परिणतिरिष्टा मलस्य चितिहानौ॥ २१॥<span class="kno">k.21cd</span></div>
+  <div class="tr"><p>種子（マーヤー）に睡眠時の変容が認められるように，垢には［個我の］精神性を捨てるようにする［変容が認められる］．</p></div><div class="exp"><span class="lbl">解説</span><p>第21偈後半。大帰滅のとき種子（マーヤー）が、結果を生まずに自分自身のうちで変容するのと同様に、垢も、個我の精神性を失わせる方向での変容を認められる。</p><div class="stk"><span class="lbl">異読</span><p>d句 citihānau は L。刊本の citihāneḥ をアゴーラシヴァは「［垢には］精神性がないから」と解する（英訳注97）。</p></div></div>
+</div>
+<div class="mula" id="b100">
+  <span class="ref">TTNV ad k.21cd</span>
+  <div class="src deva" lang="sa">यथा बीजस्य जगतो मायायाः स्वापे महाप्रलयकाले परिणतिः पुनःसर्गोत्पादानुगुणः शक्त्यतिशयप्रतिलम्भः स्वरूपपरिणामादेव भवति—न कार्यात्मनो विजातीयपरिणामात्, तदानीं तस्यासम्भवात्—तद्वन्मलस्य कार्यान्तराप्रकृतित्वे ऽपि स्वरूपपरिणतिस्वभावत्वादेव चितिहानिविषये ऽपि परिणतिरसौ भविष्यतीत्यदोषः॥ २१॥</div>
+  <div class="tr"><p>ちょうど世界の種子であるマーヤーに，睡眠時すなわち大帰滅時に，変容，すなわち，再創造を生み出すことになる〈付加的能力の獲得〉が，［マーヤー］それ自体の変容のみから生じるのであって，結果としての〈異種のものの変容〉から生じるのではない──というのもその時には［原因としてのマーヤーしかなく］それ（結果としての異種のものの変容）はありえないからである――それと同様に，垢は，別の結果の［素材となる］原質ではないが，それ自体で変容することを本性として有するというだけの理由で，精神性を捨てることに関しても，そのような変容が生じるとすればよい．というわけで問題はない．</p></div><div class="exp"><span class="lbl">解説</span><p>大帰滅時のマーヤーの変容は、再創造に向けて力を蓄えること（śaktyatiśayapratilambha）であり、自分とは異種の結果を生む変容ではない。垢の変容も同じく、自己の本性のうちでの変容である。</p></div>
+</div>
+<h3 class="sub-h" id="s4-3"><span class="snum">4.3</span>主宰神の自立性・恣意性をめぐる問題</h3>
+<h4 class="sub-h" id="s4-3-1"><span class="snum">4.3.1</span>存続時</h4>
+<div class="mula" id="b101">
+  <span class="ref">TTNV</span>
+  <div class="src deva" lang="sa">अत्र स्वतन्त्रशक्तिपातवादिन आशङ्कापूर्वं प्रतिक्षेपः—</div>
+  <div class="tr"><p>これについて，自立した〈シャクティの降下〉を唱える者の疑問の後に［それを］排する．</p></div>
+</div>
+<div class="mula sutra" id="v22">
+  <span class="ref">TTN k.22</span>
+  <div class="src deva" lang="sa">यदि च विनिवृत्तियोग्यं कुरुते शम्भुर्मलं ततः किमिति।<br>सर्वात्मसु नो कुर्याद्युगपदिति च चोदयन्वाच्यः॥ २२॥<span class="kno">k.22</span></div>
+  <div class="tr"><p>【問】またもしシャンブが垢を停止するようにするならば，いったいどうして全員に対して一斉にしないのか．【答】このように論難する者にも［次のように］答えるべきである．</p></div><div class="exp"><span class="lbl">解説</span><p>第22偈。反論：シャンブが垢を停止可能にするなら、なぜ全員に一斉にそうしないのか。答え：そう論難する者には次のように言うべきである。</p><div class="stk"><span class="lbl">異読</span><p>cd句 kuryād yugapad iti ca は L、刊本は yugapat kuryād iti。</p></div></div>
+</div>
+<div class="mula" id="b103">
+  <span class="ref">TTNV ad k.22</span>
+  <div class="src deva" lang="sa">कल्पयित्वा मलस्य परिणतिस्वभावत्वं भवद्भिरीश्वर एव तस्य परिपाकहेतुरुक्तः। स च विशेषाभावात्सर्वस्य परिणमयेदिति पूर्वः प्रसङ्गः। तदवश्यं तत्परिहारार्थमत्र स्वातन्त्र्यं भगवतो ऽभ्युपगन्तव्यम्। तत्तदेवास्तु किमन्तर्गडुना मलस्य परिणतिकल्पनेनेति यश्चोदयेत्स एवं वक्तव्यः॥ २२॥</div>
+  <div class="tr"><p>【問】垢が変容を本性とするとあなたは［わざわざ］想定した後に，主宰神のみが，その［垢の］熟成原因だと言ったが，［主宰神に］違い（えこひいき）はないのだから，すべての個我の［垢を一斉に］彼は変容させることになってしまう．これが上（11cd）の過誤である．それゆえ否応なく，その［過誤を］回避するために，これ（垢の熟成）に関して主が自立的（恣意的）であると，あなたは認めねばならない．それならば，それ（主の自立性）のみがあるとすればよい．垢の変容想定という余計な瘤が何になろう．</p><p>【答】このように論難する者に次のように答えるべきである．</p></div><div class="exp"><span class="lbl">解説</span><p>「余計な瘤」（antargaḍu）は、無用な付け足しを言う慣用表現。反論者は、主宰神の自立性を認めれば足り、垢の変容を想定する必要はないと言う。</p></div>
+</div>
+<div class="mula" id="b104">
+  <span class="ref">TTNV</span>
+  <div class="src deva" lang="sa">कथमित्यार्याभागेनोच्यते—</div>
+  <div class="tr"><p>「どうしてか」と詩節の一部でもって応える．</p></div>
+</div>
+<div class="mula sutra" id="v23ab">
+  <span class="ref">TTN k.23ab</span>
+  <div class="src deva" lang="sa">किमिति न सर्वं युगपत्कुरुते भोग्यं स कर्म<span class="kno">k.23ab</span></div>
+  <div class="tr"><p>どうして彼は全てのカルマを［人々が］同時に享受できるようにしないのか．</p></div><div class="exp"><span class="lbl">解説</span><p>第23偈前半。カルマの場合も、主宰神はなぜ全カルマを同時に享受させないのか。反論者の論拠をカルマに当てはめて切り返す。</p><div class="stk"><span class="lbl">異読</span><p>b句 sa karma は L、Filliozat 本は svakarma。</p></div></div>
+</div>
+<div class="mula" id="b106">
+  <span class="ref">TTNV ad k.23ab</span>
+  <div class="src deva" lang="sa">भवत्पक्षे ऽपि कर्मणानैकान्तिको ऽयं हेतुः, यतः कर्मेश्वरः परिणमय्य भोग्यं पुंसः करोतीति विशेषाभावात्किमिति न सर्वमेव युगपद्भोग्यं करोतीति।</div>
+  <div class="tr"><p>あなた（「自立したシャクティの降下」論者）の立場でも，カルマによりこの理由（違いはないので）は不定となる．というのも――カルマを主宰神は変容させてから，それを個我が享受できるようにする．それゆえ違いはないのだから，どうして，残らず全て［のカルマ］を同時に［全ての個我が］享受できるようにしないのか――以上の理由からである．</p></div><div class="exp"><span class="lbl">解説</span><p>和訳注・英訳注による論証式の整理。反論者は「［主宰神によって］垢は全個我について同時に熟成するはずだ（主張）、［個我の間に］違いがないから（理由 viśeṣābhāvāt）」と論じる。定説側は、この理由がカルマの場合に「不定」（anaikāntika）になると指摘する。カルマについても違いがないのに、全員のカルマが同時に熟成するわけではないからである。つまり「無差異ならば同時変容」という遍充は成り立たない（和訳注・英訳注98）。</p></div>
+</div>
+<div class="mula" id="b107">
+  <span class="ref">TTNV ad k.23ab</span>
+  <div class="src deva" lang="sa">न तु यथा त्वया कर्मण्येतदभ्युपगतं तथा मले मम भविष्यतीति व्याख्येयम्। एवं हि प्रतिवादिनो वाद्युक्तसाधनदोषानुद्भावनं निग्रह एव। यदाहुः—<br>असाधनाङ्गवचनमदोषोद्भावनं द्वयोः।<br>निग्रहस्थानमन्यत्तु न युक्तमिति नेष्यते॥<br>इत्यभ्युपगम्य, एतत् कर्मणानैकान्तिकदोषोद्भावकत्वेनोक्तम्।</div>
+  <div class="tr"><p>しかし──ちょうど君（反論側）がカルマについてこのこと（過誤が不可避的に生じること）を了承しているのと同じように，私（定説側）にとって垢について［過誤が不可避的に生じることが承認可能なものとして］あるとすればよい（＝おあいこなので定説側の過誤については黙って見逃そう）──と［反論者である君は］釈明してはならない．なぜならそのように［釈明するなら］その反論者には，「立論者が述べた論証の過失を明らかにしない」という〈敗北の立場〉のみがあるからである．［仏教徒が］言うところの──</p><blockquote class="q"><p>［論争する］両者にとり，非論証要素を述べること，過失を指摘しないことは，敗北の立場であるが，それ以外は［敗北の立場としては］不適なので認められない．</p></blockquote><p>──という［敗北の立場の定義を］認めたうえで［サディヨージョーティスは］これ（23ab）を［反論者が定説側にたいして用いた「違いがないので」という理由が］「カルマによって不定となる」という過失を指摘するものとして述べたのである．</p></div><div class="exp"><span class="lbl">解説</span><p>「君もカルマについて同じ難点を認めているのだから、私の垢についても認めよう」という「おあいこ」の言い逃れは許されない、という。論争で相手の論証の誤りを指摘しないのは「敗北の立場」（nigrahasthāna）になるからである。</p><p>引用偈はダルマキールティ『論争の理論』（<i>Vādanyāya</i>）冒頭の偈で、ジャヤンタ『ニヤーヤマンジャリー』にも引かれて説明されている（校訂本の典拠注）。adoṣodbhāvana は通常「［実際にある］過失を指摘しないこと」と解され、和訳もこれに従う。英訳注は、ラーマカンタ自身はここで「過失でないものを過失として指摘すること」の意味に取っているようだとする（英訳注99–100）。</p></div>
+</div>
+<div class="mula" id="b108">
+  <span class="ref">TTNV</span>
+  <div class="src deva" lang="sa">अत्रानैकान्तिकपरिहारहेतुनिरासः—</div>
+  <div class="tr"><p>これ（カルマ）について，［「違いがないので」という理由の］不定を回避する［のに反論者が用いるだろう］理由を［サディヨージョーティスは］排斥する．</p></div>
+</div>
+<div class="mula sutra" id="v23bcd">
+  <span class="ref">TTN k.23bcd</span>
+  <div class="src deva" lang="sa">तदहानात्।<br>न समाधिरनेकत्वं<br>कालान्तरभोग्यता बलीयस्त्वम्॥ २३॥<span class="kno">k.23bcd</span></div>
+  <div class="tr"><p>そこ（垢）で［も依然として存在し］捨てられてないので，多数であること・別の時に享受されること・強力であることは，解決策になっていない．</p></div><div class="exp"><span class="lbl">解説</span><p>第23偈後半。カルマには「多数であること」「別の時に享受されること」「より強力であること」という違いがある、という反論者の弁明は解決にならない。同じ違いが垢にもあるからである。</p><div class="stk"><span class="lbl">異読</span><p>b句 tadahānāt は L、Filliozat 本は tadahar vā。c句 °nekatvaṃ は L、刊本は °nekatvāt。</p></div></div>
+</div>
+<div class="mula" id="b110">
+  <span class="ref">TTNV ad k.23bcd</span>
+  <div class="src deva" lang="sa">न कर्मणि विशेषाभावादित्ययं हेतुः सिद्धः, यतस्तत्र पुरुषभेदेनानेकत्वम्, एकस्मिन्नपि पुरुषे जन्मान्तरभोग्यता, तीव्रवेगत्वेन बलीयस्त्वं च कर्मान्तरापेक्षया विशेषो विद्यते।</div>
+  <div class="tr"><p>【問】カルマについて「違いがないから」というこの理由は不成立である．というのも，それ（カルマ）には──個我の違いにより多数であること，同一個我においてすら異なる生で享受されること，鋭い勢いを持つものとして別のカルマに比べて強力であることという──違いが存在するからである</p></div><div class="exp"><span class="lbl">解説</span><p>反論者の弁明。カルマについては「違いがないから」という理由は成り立たない（不成立 asiddha）。カルマには違いがあるからだ、という。和訳注は、定説側がカルマについて立てた論証式を「［主宰神により］カルマは全個我に同時に変容することになってしまう（主張）、［個々のカルマに］違いはないから（理由）」と整理し、反論者はその理由がカルマには当てはまらないと応じている、と説明する。</p></div>
+</div>
+<div class="mula" id="b111">
+  <span class="ref">TTNV ad k.23bcd</span>
+  <div class="src deva" lang="sa">इत्येवमत्रानैकान्तिकत्वमस्य हेतोर्यः समादध्यात्, अस्य न समाधिरनेकत्वम्, कालान्तरभोग्यता, बलीयस्त्वं वा। कुतः? तस्य समाधेः साध्यधर्मिण्यप्यहानाद्विद्यमानत्वादिति। मले ऽप्ययं हेतुरसिद्धत्वादपगमक इत्यर्थः, यतस्तत्रापि प्रतिपुरुषं शक्तिभेदेनानेकत्वं कालान्तरपरिणतिस्वभावत्वं च तीव्रतरसत्कर्माद्यनुष्ठानादिसहकारिसान्निध्यसिद्धपरिणतिस्वभावत्वं च क्वचित्पुरुषे ऽस्ति, न सर्वस्मिन्नित्यदोषः॥ २३॥</div>
+  <div class="tr"><p>【答】以上のようにこれ（カルマ）に関して，この理由（「違いがないから」）が不定であることについて［反論者が］答えるならば，その人にとり，多数性・別の生で享受されること・強力であることは，解決策になっていない．</p><p>【問】どうしてか．</p><p>【答】その［三つの］解決策は，論証される基体［である垢］においても捨てられてないので，すなわち，存在するからである──というのは，垢についてもこの理由（「違いがないので」）は［やはり］不成立なので，正しい論証因ではないという意味である．というのも，それ（垢）の場合も，個我毎に能力が異なるので複数であること，別時変容を本性として有すること，力鋭い〈正しい行為〉等の実行等という補助因があることで成立した変容を本性とすること──以上が或る個我には存在するが，全ての個我にあるわけではないからである．というわけで過失はない．</p></div><div class="exp"><span class="lbl">解説</span><p>カルマで成り立つ区別は、論証の基体である垢にもそのまま見いだされる。垢の能力も個我ごとに異なり（多数性）、時を異にして熟成し、正しい行為などの補助因によって強く熟成させられる場合もある。したがって「違いがない」という理由は垢についても成り立たず、反論者の論証は失敗する。英訳注は、ここの ādi（など）がそれぞれ悪い行為と不実行を指すのかもしれないと注記する（英訳注105）。</p></div>
+</div>
+<div class="mula" id="b112">
+  <span class="ref">TTNV</span>
+  <div class="src deva" lang="sa">अपि च—</div>
+  <div class="tr"><p>しかも，</p></div>
+</div>
+<div class="mula sutra" id="v24">
+  <span class="ref">TTN kk.24–25</span>
+  <div class="src deva" lang="sa">सर्वविकारोत्पत्तौ शक्ता शक्तिः सदैव सन्निहिता।<br>ईशे बीजे च यतो भविनि विभुत्वं च भोक्तृभावश्च॥ २४॥<br>तेनानेकानीशः कृत्वा वृन्दानि कार्यकरणादेः।<br>बीजाद्युगपत्पुरुषं भोजयतु स सर्वकर्माणि॥ २५॥<span class="kno">kk.24–25</span></div>
+  <div class="tr"><p>全てに変容を生じさせうる能力は，主宰神と種子（マーヤー）とに常に臨在するので，また，輪廻者は遍在者であり，享受者であるので，かの主宰神は，結果・器官（微細・粗大な身体）などの多数の集合を種子から作った後に，同時に個我に全てのカルマを享受させるとすればよい．</p></div><div class="exp"><span class="lbl">解説</span><p>第24–25偈。もう一つの切り返し。あらゆる変化を生み出す力は主宰神と種子（マーヤー）に常に臨在し、個我は遍在する享受者である。それなら主宰神は、身体・器官の集まりを一度に作って、全カルマを同時に享受させればよいはずだ。</p><p>英訳注によれば、24d の「輪廻者には遍在性と享受者性がある」をラーマカンタは言い換えて註釈している。享受者性は垢を原因とする無始のものなので、言わずもがなと見たのだろう。『キラナ』3:2ab とラーマカンタの註も、享受者性を「垢を原因とし、無始であり、帰滅独存者にはあるが智慧独存者にはない」ものと説明する（英訳注107）。</p><div class="stk"><span class="lbl">異読</span><p>24d vibhutvaṃ は刊本の読み（L は bahutvaṃ）。25d bhojayatu sa は訂正読み（L は bhojayantu sa）。</p></div></div>
+</div>
+<div class="mula" id="b114">
+  <span class="ref">TTNV ad kk.24–25</span>
+  <div class="src deva" lang="sa">ईश्वरशक्त्या मायाशक्त्या चानैकान्तिको ऽयं हेतुः, भवत्पक्षे हि तस्याः सर्वत्र सर्वार्थकारित्वेन सन्निधानाविशेषात्, भोक्तुश्च व्यापकत्वेन सर्वत्र भावात्, युगपदेव सर्वैः कार्यकरणवृन्दैः पुरुषान्संयोज्य किमिति न सर्वकर्माणि परिपाच्य भोजयति स भगवान्यतः।</div>
+  <div class="tr"><p>主宰神の能力により，また，マーヤーの能力により，この理由（「違いがないので」）は不定である．なぜならあなたの立場において，それ（能力）は，あらゆる所で全てのものを作るものとして臨在することに違いはないので，また，享受主体は遍満者としてあらゆる所に存在するので，かの主は，ただ同時に，結果・器官の集合全てと〈個我〉達を結び付けてから，全てのカルマを熟成させて享受させないことがどうしてあろうか．以上の理由による．</p></div><div class="exp"><span class="lbl">解説</span><p>和訳注によれば、ここで定説側が念頭に置くのは、反論者が前に用いた「違いがないから同時に熟成するはずだ」という遍充である。主宰神やマーヤーの力は、違いがないにもかかわらず同時に変化を生むことはない。だからこの遍充は不定となる。</p></div>
+</div>
+<div class="mula" id="b115">
+  <span class="ref">TTNV</span>
+  <div class="src deva" lang="sa">अत्र पराभिप्रायः—</div>
+  <div class="tr"><p>これにたいして反論者の意図は，</p></div>
+</div>
+<div class="mula sutra" id="v26abc">
+  <span class="ref">TTN k.26abc</span>
+  <div class="src deva" lang="sa">नन्वनुमिनुमः क्रमतो दृष्ट्वा कर्माणि भुज्यमानानि।<br>विपचति तथैव शम्भुस्तानीति<span class="kno">k.26abc</span></div>
+  <div class="tr"><p>【問】諸々のカルマが順に享受されるのを見てから，「まさにその通りにシャンブはそれらを熟成させている」と我々は推論する．</p></div><div class="exp"><span class="lbl">解説</span><p>第26偈前半（反論）。カルマが順に享受されるのを見て、シャンブもそのとおりに熟成させているのだと我々は推論する。英訳がここで「必然的に」という含みを補うのはラーマカンタの理解に従ったもので、サディヨージョーティスの意図だったかどうかは明らかでない（英訳注108）。</p><div class="stk"><span class="lbl">異読</span><p>a句 kramato は L、刊本は kramaśo。c句 vipacati tathaiva は Filliozat 本、L の tathaivaṃ は韻律に合わない。</p></div></div>
+</div>
+<div class="mula" id="b117">
+  <span class="ref">TTNV ad k.26abc</span>
+  <div class="src deva" lang="sa">पाचकस्याविशेषे ऽपि पाचनीयं कर्म बालाद्यवस्थाक्रमेण भुज्यमानं दृष्ट्वा भगवानपि तद्योग्यतापेक्षयैव पाचकस्तेषां क्रमेणावसीयते। ततो नात्रानैकान्तिको ऽयं हेतुरसिद्धत्वादिति। अत्रोत्तरम्—</div>
+  <div class="tr"><p>【問】熟成させる行為主体［である主宰神］に違いがないにしても，熟成させられるカルマが，幼児に始まる状態の順をもって享受されるのを［我々は］現に見るので，主も，それら（カルマ）の適性を必ず考慮した上で，それらを順に熟成させると［我々は］決定する．それゆえ，これ（カルマ）に関してこの理由（「違いがないので」）は不定ではない．というのも（カルマに関して「違いがないので」という理由は）不成立だからである．</p><p>【答】これに答える．</p></div><div class="exp"><span class="lbl">解説</span><p>カルマは幼年期などの人生の段階を順に追って享受される。それを見て、主宰神もカルマの適性に応じて順に熟成させていると推論される。</p></div>
+</div>
+<div class="mula sutra" id="v26d">
+  <span class="ref">TTN k.26d</span>
+  <div class="src deva" lang="sa">समानमुभयत्र॥ २६॥<span class="kno">k.26d</span></div>
+  <div class="tr"><p>【答】［カルマと垢の］いずれについても等しい．</p></div><div class="exp"><span class="lbl">解説</span><p>第26偈第4句（答え）。「いずれについても等しい」——カルマについて言えることは、垢についても同じく言える。</p></div>
+</div>
+<div class="mula" id="b119">
+  <span class="ref">TTNV ad k.26d</span>
+  <div class="src deva" lang="sa">यद्येवं, कर्मणामिव मले ऽप्येतद् असिद्धत्वमस्य समानमित्यत्राप्यदोषः।<br>कथमित्युच्यते—</div>
+  <div class="tr"><p>もしそうだとすると，カルマについてと同様，垢についてもこれ（「違いがないので」という理由）が不成立であることは等しい．というわけで，ここでも問題はない．</p><p>【問】どういうわけでか．</p><p>【答】というのに答える．</p></div>
+</div>
+<div class="mula sutra" id="v27">
+  <span class="ref">TTN k.27</span>
+  <div class="src deva" lang="sa">यस्मात्कार्यं प्रोक्तं विनिवृत्त्यै गम्यते मले ऽप्यत्र।<br>शक्नोति हि योग्यत्वं तथैव कर्तुं महेश्वरो ऽपीति॥ २७॥<span class="kno">k.27</span></div>
+  <div class="tr"><p>［カルマに関して］結果（熟成）が説かれたが，それは停止に導くものとして垢に関しても，ここ（教典）で理解されるからである．［また］大主宰神も，その通りに［垢の］適性を作ることができると［いう理由からである］．</p></div><div class="exp"><span class="lbl">解説</span><p>第27偈。カルマについて説かれた結果（熟成）は、停止に向かうものとして垢についても教典で理解される。大主宰神は同じように垢の適性を作ることができる。</p><p>英訳注は、この偈は疑問点が多く、ラーマカンタの解釈がサディヨージョーティスの意図を伝えているとは限らないとする。アゴーラシヴァの伝える matvā（〜と知って）が yasmāt（〜から）に崩れたのが原形で、第26–27偈は一続きの単位としてカルマ（知覚で知られる）と垢（聖典で知られる）を対比していたのではないか。つまり、カルマの熟成は順に経験されることから推論され、垢の熟成は聖典に説かれていることから推論される、という並行関係である（英訳注110）。校訂者たちは第27偈をアゴーラシヴァの本文のほうが優れる箇所の一つに数える（英訳序論）。</p><div class="stk"><span class="lbl">異読</span><p>a句 yasmāt は L、刊本は matvā。b句 vinivṛttyai gamyate male ’py atra は L、刊本は vinivṛttir gamyate malasyātra。</p></div></div>
+</div>
+<div class="mula" id="b121">
+  <span class="ref">TTNV ad k.27</span>
+  <div class="src deva" lang="sa">यस्माद्यथैव कर्मणि स्वयोग्यतयैव क्रमेण परिपाकविशेषात्मकं कार्यमुक्तम्, तथैव मले ऽपि क्रमेण—तथैव मुमुक्ष्वादिदर्शनान्यथानुपपत्तिसिद्धं क्रमेणैव परिपाकविशेषं कार्यमत्र शास्त्रे गम्यत एव। यदुक्तं श्रीमत्स्वायम्भुवे—<br>क्षीणे तस्मिन्यियासा स्यात्परं नैःश्रेयसं प्रति। इति।</div>
+  <div class="tr"><p>というのも──カルマに関して，それが持つ適性のみにより順をもって特定の熟成という結果があると［君が］説いたのと全く同じ様に，垢に関しても順をもって，同じ仕方で，解脱欲求などが現に見られることが別の仕方では説明がつかないことから証明されるところの〈順を必ず伴った特定の変容〉という結果が，これなる教典においてやはり理解されている──からである．聖なる『スヴァーヤンブヴァ』に説かれている通りである．</p><blockquote class="q"><p>それが滅すると，最高の至福へ行こうとする欲求が生じるだろう．</p></blockquote></div><div class="exp"><span class="lbl">解説</span><p>垢の熟成は、解脱を求める者（mumukṣu）などが現に見られることから、ほかには説明がつかないことによって証明される。英訳注によれば、ラーマカンタの理解では、垢が十分に熟すとまず救済的なシャクティ降下が起こり、個我は世の出来事に平静となって、そこで解脱への欲求が生じる（『キラナ』1:20c–22b とラーマカンタ註、英訳注111–112）。</p></div>
+</div>
+<div class="mula" id="b122">
+  <span class="ref">TTNV ad k.27</span>
+  <div class="src deva" lang="sa">यथैव च भोगाय कर्मणो योग्यताक्रमेणैव ⟪परिपाकहेतुर्महेश्वरः, तथैव मलस्यापि स एव⟫\ परिपाकहेतुरित्यविशेषादित्यस्य हेतोरत्राप्यसिद्धतेत्यदोषः॥</div>
+  <div class="tr"><p>またちょうど［主が］享受のためにカルマが適性順をもって熟成する原因である［のと同じように，主は，垢が熟成する原因である］ので，「違いがないので」というこの理由は，［カルマに関してと同様］これ（垢）に関しても不成立である．というわけで問題はない．</p></div><div class="exp"><span class="lbl">解説</span><p>写本では「熟成の原因」（paripākahetuḥ）で終わる二つの句が目移りで一つに縮まったと見て、校訂者が欠落部を補った（⟪ ⟫）。補いの細部の語句は正確でないかもしれないが、もとの趣旨は伝えていると校訂者は考えている（英訳注113）。</p></div>
+</div>
+<h4 class="sub-h" id="s4-3-2"><span class="snum">4.3.2</span>帰滅・睡眠時</h4>
+<div class="mula" id="b123">
+  <span class="ref">TTNV</span>
+  <div class="src deva" lang="sa">न केवलमत्रैव यावत् —</div>
+  <div class="tr"><p>ここ（世界創造・存続時）のみならず更には</p></div>
+</div>
+<div class="mula sutra" id="v28">
+  <span class="ref">TTN k.28</span>
+  <div class="src deva" lang="sa">स्वापे ऽप्येवं योनेर्योग्यत्वं कर्मणश्च पृष्टेन।<br>भवतोत्तरमभिधेयं स्थितिसमयसमानकालीनम्॥ २८॥<span class="kno">k.28</span></div>
+  <div class="tr"><p>睡眠時も原質とカルマとが存続時と同じ長さを有する適性を持つことについて問われたならば，あなた（反論者）は同じ様に答えざるを得ない．</p></div><div class="exp"><span class="lbl">解説</span><p>第28偈。宇宙の睡眠時（大帰滅）に、原質（マーヤー）とカルマがふたたび働けるようになるまでの期間が存続期と同じ長さであることについて問われたら、反論者も同じ答え方をせざるをえない。</p><p>英訳注は、サディヨージョーティス自身は、帰滅中に原質とカルマが再び働けるようになるには創造が続いたのと同じ長さがかかる、と答えざるをえないことを言おうとしたのだろうと見る（英訳注115）。</p><div class="stk"><span class="lbl">異読</span><p>a句 ’py evaṃ は L、刊本は caivaṃ。d句 °kālīnam は L、刊本は °kālīne。</p></div></div>
+</div>
+<div class="mula" id="b125">
+  <span class="ref">TTNV ad k.28</span>
+  <div class="src deva" lang="sa">प्रकृतेर्ह्यनवरतानन्तपुरुषभोगप्रदत्वेनापचिततरशक्तित्वात् कर्मणश्च तदानीमपचिततरशक्तिशरीर्यनुष्ठितत्वेनापचिततरशक्तित्वाद् भोगदानायायोग्यत्वमिति तद्योग्यतोत्पादनाय महाप्रलयस्तद्विश्रामको भवद्भिरभ्युपगन्तव्यः। यदुक्तं श्रीमन्मृगेन्द्रे—<br>स्वापे ऽप्यास्ते बोधयन्बोधयोग्यान्रोध्यान्रुन्धन्पाचयन्कर्मिकर्म।<br>मायाशक्तीर्व्यक्तियोग्याः प्रकुर्वन्सर्वं पश्येद्यद्यथा वस्तुजातम्॥ इति।</div>
+  <div class="tr"><p>すなわち，原質は休みなく無数の人々に享受を与えるものとしてはその能力がやつれすぎているので，またカルマはその時，能力がやつれすぎた個我に実行されたことでその能力がやつれすぎているので，享受を与えるには適さない．それゆえ，その適性を生み出すために，大帰滅が，それ（原質・カルマ）を休息させるものとしてあると，あなたは認めなければならない．聖なる『ムリゲーンドラ』に述べられている通りである．</p><blockquote class="q"><p>睡眠時にも彼は，目覚めさせるに適したもの達を目覚めさせ続け，閉じ込めるに相応しいもの達を閉じ込め続け，カルマを持つ［個我］のカルマを熟成させ続ける．マーヤーの諸能力を開顕に適するようにしながら，彼は全てをありのままに見ているはずである．</p></blockquote></div><div class="exp"><span class="lbl">解説</span><p>原質は休みなく無数の個我に享受を与えて疲弊し、カルマも疲弊した身体をもつ者が行ったので力が衰えている。そこで休息のための大帰滅が必要になる。典拠は『ムリゲーンドラ』知識部4:15。『個我・主宰神の考察註』2:31 や『キラナ註』4:17 にもよく引かれる（英訳注117）。</p></div>
+</div>
+<div class="mula" id="b126">
+  <span class="ref">TTNV ad k.28</span>
+  <div class="src deva" lang="sa">ततश्च विशेषाभावात्क्षणमात्रमेव तामुपसंहृत्य कर्माणि च विश्राम्य भगवान् कस्मात्पुनःसर्गं न विधत्ते? किमर्थं सर्गसमकालं तत्रापेक्षते? इत्यत्रापि भवता प्रकृतेस्तथास्वभावत्वानुसारेण तदेवात्राविशेषासिद्धिलक्षणमुत्तरं वाच्यम्। तच्च मले ऽपि प्रोक्तनयेनाविशिष्टमित्यविरोधः॥ २८॥</div>
+  <div class="tr"><p>だとすると違いがないのだから，主は，一瞬だけそれ（原質）を撤収し諸カルマを休息させ，再創造を行なうように，どうしてしないのか．何のために創造と同じ時間を，そこで必要とするのか．というわけで，ここでもあなたは，原質がそのような本性を持つのに従って，これ（原質・カルマ）について「違いのないことが不成立である」という同じ答えを述べざるを得ない．そしてそれは，垢に関しても上記の論理で［同じく当てはまり］違いがない．というわけで矛盾はない．</p></div><div class="exp"><span class="lbl">解説</span><p>違いがないというなら、主宰神はなぜ一瞬だけ休ませてすぐ再創造しないのか。反論者も「原質の本性がそうだから」と答えるほかなく、それは「違いがない」という理由が成り立たないことを認めるに等しい。英訳注によれば、「違いのないことが不成立」（aviśeṣāsiddhi）は第23偈註の冒頭の言い方にならった推定読みである（英訳注118）。</p></div>
+</div>
+<h4 class="sub-h" id="s4-3-3"><span class="snum">4.3.3</span>創造開始時</h4>
+<div class="mula" id="b127">
+  <span class="ref">TTNV</span>
+  <div class="src deva" lang="sa">तथा—</div>
+  <div class="tr"><p>同様に，</p></div>
+</div>
+<div class="mula sutra" id="v29">
+  <span class="ref">TTN kk.29–30ab</span>
+  <div class="src deva" lang="sa">स्रोतःसु च सर्गादौ नियमविहीने यथा च यद्वस्तु।<br>यावत्काले भवति च तद्धि तथा तावदीशेन॥ २९॥<br>कर्तुं शक्यमितीदं तुल्यं मोक्षे ऽपि तन्निमित्तेन।<span class="kno">kk.29–30ab</span></div>
+  <div class="tr"><p>また無限の〈創造開始〉時に，［マーヤーの］流れの上に或る仕方で或るものが或る時間をかけて生じるが，それをその仕方でその時間をかけて主宰神は作ることができるというのは，解脱についても，その［解脱の］機因［である垢の熟成］により等しく当てはまる．</p></div><div class="exp"><span class="lbl">解説</span><p>第29–30偈前半。無数に繰り返されてきた創造の開始時に、マーヤーの流れの上で、あるものがある仕方である時間をかけて生じる。主宰神がそれをそのとおりに作ることしかできないのなら、同じことが解脱とその機因（垢の熟成）についても言える。</p><p>英訳注：niyamavihīna をラーマカンタは「［数に］制限のない」と解するが、サディヨージョーティスはむしろ「［主の選択肢に］制限のない」、あるいは流れに係って「［どの流れが生じるかに］制限のない」の意味で用いたと思われる（英訳注119）。アゴーラシヴァの伝える本文は tulyaṃ mokṣe ca tannimitte ca（解脱においても、その機因においても同じ）と、より単純で、おそらく二次的である（英訳注121）。</p><div class="stk"><span class="lbl">異読</span><p>29c yāvatkāle bhavati ca は L、刊本は yāvati kāle bhavati (hi)。29d tāvad īśena は L と Ed、Filliozat 本は tāvatīśena。30a iti idaṃ は刊本の読み（L は itītthaṃ。註に ittham の反映が見えないため採らない、英訳注120）。30b mokṣe ’pi tannimittena は L、刊本は mokṣe ca tannimitte ca。</p></div></div>
+</div>
+<div class="mula" id="b129">
+  <span class="ref">TTNV ad kk.29–30ab</span>
+  <div class="src deva" lang="sa">सर्गप्रारम्भकाले पूर्वपूर्वतरादिभेदेनानन्तसंख्ये कस्माद्भगवान् मायास्रोतोलक्षणेभ्यो निमित्तेभ्यः कलादिवद्विशेषाभावाद् गुणादिपृथिव्यन्तमपि तत्त्वजातं नोत्पादयति? किमर्थमवान्तरप्रकृतिसम्बन्धं तस्यापेक्षते? यदुक्तं श्रीरौरवे—<br>कलातत्त्वाद्रागविद्ये द्वे तत्त्वे सम्बभूवतुः।<br>अव्यक्तं च तथा भूयो गुणांश्चासृजत प्रभुः॥<br>गुणेभ्यो धिषणा जज्ञे अष्टरूपा गुणान्विता।<br>बुद्धेश्चाप्यथ संक्षोभादहंकारो ऽप्यजायत॥<br>अहङ्कारात्तु सूक्ष्माणि तन्मात्राणीन्द्रियाणि च।<br>तन्मात्रेभ्यश्च भूतानि सर्वं च क्रमशो ऽसृजत्॥ इति॥</div>
+  <div class="tr"><p>前々へ遡って区別することで無数にある〈創造開始時〉に，主は，〈マーヤーの流れ〉という諸機因から，限定的行為能力などと同様に，違いがないのだから，［三］徳性に始まり地に終わるものである原理群をも，どうして生じさせないのか．何のために下位の原質との関係を，それ（原理群）について必要とするのか．聖なる『ラウラヴァ』に述べられている通りである．</p><blockquote class="q"><p>限定的行為能力という原理から欲望と限定的認識能力という二つの原理が生じてくる．そして未開顕のものを更に，また［三］徳性を主は創造した．</p><p>［三］徳性から［三］徳性をもった八つの形を持つ覚が生まれる．そして覚が次に振動することで更に自我意識が生じた．</p><p>いっぽう自我意識から微細なタンマートラ群と諸器官とが．そしてタンマートラ群から諸元素が．また全てを順をもって彼は創造した．</p></blockquote></div><div class="exp"><span class="lbl">解説</span><p>なぜ主宰神は、限定的行為能力などと同じく、三徳から地までの原理をもマーヤーの流れから直接生じさせないのか。なぜ中間の原質（未開顕 avyakta）を経由させるのか。英訳注によれば、サディヨージョーティスの『スヴァーヤンブヴァ』2:9 の解釈では、マーヤーから直接生じるのは限定的行為能力・時・制限の三原理で、残りはすべて限定的行為能力から直接・間接に生じる。引用はそれを示す『ラウラヴァ・スートラサングラハ』2:15–17（英訳注122–123）。</p><p>覚（buddhi）の「八つの形」とは、次の八つの性向（和訳注・英訳注124）。</p><div class="tw"><table class="trt"><tr><td class="bt">dharma 法</td><td class="bt">jñāna 知</td><td class="bt">vairāgya 離欲</td><td class="bt">aiśvarya 自在</td></tr><tr><td class="bt">adharma 非法</td><td class="bt">ajñāna 無知</td><td class="bt">avairāgya 貪着</td><td class="bt">anaiśvarya 不自在</td></tr></table></div></div>
+</div>
+<div class="mula" id="b130">
+  <span class="ref">TTNV ad kk.29–30ab</span>
+  <div class="src deva" lang="sa">तत्रापि भवता तेषां कार्यवस्तूनां यद्वस्तु यथा वा प्रकृतिनियमलक्षणप्रकारेण यावति काले भवनयोग्यं तत्तथा तावति काले भगवान्कर्तुं शक्नोति, नान्यथेत्यविशेषासिद्धिलक्षणमत्रोत्तरं वाच्यम्। तदिदं मोक्षनिमित्तेन मलपरिपाकात्मना तुल्यमिति नोक्तदोषप्रसङ्ग इति कुतस्तत्प्रसङ्ग⟪निरास⟫निराकृतस्य स्वतन्त्रशक्तिपातस्य सिद्धिरिति।</div>
+  <div class="tr"><p>それについても，あなたは，それら結果としての実在群のうち，或る実在が，また或る仕方で，すなわち，原質による制限を特徴とする様態をもって，或る時間をかけて，生じうるようになる場合，それを，それだけの時間をかけて，そうなるように主がしうるのであって，それ以外ではないと，これ（原質）について「違いのないことが不成立である」という答えを述べざるを得ない．するとこれ（違いのないことが不成立であること）は，垢の熟成という〈解脱の機因〉により［解脱についても］等しく当てはまるので，［全人同時解脱・束縛という］上記（11と22）の過失に陥ることはない．それゆえ，どうして，その過失の回避によって排斥された〈自立的なシャクティの降下〉が成立しようか，と．</p></div><div class="exp"><span class="lbl">解説</span><p>ここでも反論者は「違いのないことが不成立」と答えざるをえない。同じことが垢の熟成という解脱の機因にも当てはまるので、全員同時解脱（11cd・22 で挙げた難点）は生じない。その難点を避けるために持ち出された自立的シャクティ降下説は、成り立つ根拠を失う。</p></div>
+</div>
+<h3 class="sub-h" id="s4-4"><span class="snum">4.4</span>垢のまとめ</h3>
+<div class="mula" id="b131">
+  <span class="ref">TTNV</span>
+  <div class="src deva" lang="sa">तदेवं—</div>
+  <div class="tr"><p>それゆえ以上のように，</p></div>
+</div>
+<div class="mula sutra" id="v30cd">
+  <span class="ref">TTN kk.30cd–31</span>
+  <div class="src deva" lang="sa">अलमुद्दिष्टमशुद्धेः सद्रूपं निरवशेषेण॥ ३०॥<br>शास्त्रादेकत्वाद्यं शक्त्यानन्त्यं विना निवृत्त्यर्थम्।<br>शक्त्यानन्त्यप्रमुखं सद्युक्तेः कारणोत्थायाः॥ ३१॥<span class="kno">kk.30cd–31</span></div>
+  <div class="tr"><p>十分に不浄物（垢）の本質を余すところなく示した．教典に基づく単数性などは，能力の多数性がなければ［ありえ］なくなってしまう．［単数性などが］能力の多数性を主とするのは，原因（シヴァ）から生じた正しい論理に基づく．</p></div><div class="exp"><span class="lbl">解説</span><p>第30偈後半–第31偈。垢の本質を説き終えたまとめ。教典に説かれる垢の単一性などは、能力の多数性を認めなければ成り立たない。能力の多数性を中心とする垢の性格は、原因（シヴァ）から生じた正しい論理によって確立される。</p><p>英訳注は、ラーマカンタに伝わった本文のままでは滑らかな解釈はおそらく不可能であり、第31偈第1行の末尾はアゴーラシヴァの本文のほうが原形に近いと見る。アゴーラシヴァの本文に従えば、垢の単一性などは聖典が説き、能力の無数性などはこの書が聖典に基づく論理によって説いた、という分担がはっきりする（英訳注129）。kāraṇotthāyāḥ（原因から生じた）も原形ではなく、刊本の śāsanotthāyāḥ（教えから生じた）を採るべきかもしれない。ただし『ラウラヴァ』10:103 や『マタンガ』儀礼部6:67 には「原因［シヴァ］の蓮華の口から出た」という表現がある（英訳注130）。</p><div class="stk"><span class="lbl">異読</span><p>31a śāstrād ekatvādyaṃ は Filliozat が伝える写本 A・M の読み（L は śāstrād ekatvākhyaṃ、刊本は śāstreṣv ekatvādyaṃ）。31b śaktyānantyaṃ vinā nivṛttyartham は訂正読み（L は śaktyānantaṃ）。刊本は句末を異にする。31d kāraṇotthāyāḥ は L、刊本は śāsanotthāyāḥ。</p></div></div>
+</div>
+<div class="mula" id="b133">
+  <span class="ref">TTNV ad kk.30cd–31</span>
+  <div class="src deva" lang="sa">शम्भुपुरुषतत्त्वयोर्वैधर्म्यहेतुभूतमशुद्धेर्मलस्य यत्पारमार्थिकं रूपं तत्पर्याप्तं कृत्वा निःशेषेण प्रोक्तम्।</div>
+  <div class="tr"><p>シャンブと個我という二原理の異質性の原因である〈不浄物である垢の真実の姿〉を，十分に余すところなく説いた．</p></div>
+</div>
+<div class="mula" id="b134">
+  <span class="ref">TTNV ad kk.30cd–31</span>
+  <div class="src deva" lang="sa">यच्चास्य मलस्य शास्त्रादेकत्वाद्यमिति—यदुक्तं श्रीस्वायम्भुवे—<br>अथानादिर्मलः पुंसां पशुत्वं परिकीर्तितम्। इति।</div>
+  <div class="tr"><p>また，この垢が「教典に基づいて単数であることなどは」とあるが――</p><p>聖なる『スヴァーヤンブヴァ』に説かれている通りである．</p><blockquote class="q"><p>さて無始なる［単数の］垢は［複数の］個我の獣性であると説かれた．</p></blockquote></div><div class="exp"><span class="lbl">解説</span><p>『スヴァーヤンブヴァ』2:1ab。サディヨージョーティスの本文は athānādimalaḥ と読み、その場合、個我の無始の垢が獣性（paśutva）と呼ばれる、という意味になる。paśutva は垢の同義語としても用いられる（『キラナ』2:19c–20、英訳注132）。</p></div>
+</div>
+<div class="mula" id="b135">
+  <span class="ref">TTNV ad kk.30cd–31</span>
+  <div class="src deva" lang="sa">तत्र हि मलस्यैकवचनेन पुंसां बहुवचनेन निर्देशात्सर्वपुरुषाणामेक एव मल इति प्रतिपादितम्। आदिग्रहणात्परिणामित्वम्। यदुक्तं तत्रैव—<br>क्षीणे तस्मिन्यियासा स्यादिति।</div>
+  <div class="tr"><p>なぜなら，そこでは，垢が単数形で，個我が複数形で示されているので，すべての個我に唯一の垢があると理解させられている．［「単数性など」と］「など」を用いることで［垢が］〈変容すること〉が［理解させられている］．同じそこ（スヴァーヤンブヴァ）で説かれている通りである．</p><blockquote class="q"><p>それが滅すると，［最高の至福へ］行こうとする欲求が生じるだろう．</p></blockquote></div><div class="exp"><span class="lbl">解説</span><p>典拠で垢が単数、個我が複数で示されていることが、全個我に一つの垢という教義の根拠とされる。「など」は垢が変容することを指し、その典拠として再び『スヴァーヤンブヴァ』1:17c が引かれる。</p></div>
+</div>
+<div class="mula" id="b136">
+  <span class="ref">TTNV ad kk.30cd–31</span>
+  <div class="src deva" lang="sa">—तच्छक्त्यानन्त्यं विना निवृत्त्यर्थमभावायैव मलस्य भवेत्। विना शक्त्यानन्त्यम् अभवच्छक्त्यानन्त्यं मलस्य निवृत्त्यर्थं मलनिवृत्तये भवतीत्यर्थः। †चौरकृतः क्षेपश्चौराभावकृत इतिवत्†। नाप्येकस्यानेकावारकत्वमनेकशक्तिकल्पनं विनोपपद्यते यतः। अत एव शक्त्यानन्त्यप्रधानं तदागमोत्थायाः सद्युक्तेः सकाशात्सिद्धमिति प्रदर्शितं प्राक् ‘मलशक्तयो विभिन्नाः प्रत्यात्मानम्’ इति॥ ३१॥</div>
+  <div class="tr"><p>──それ（教典に説かれた垢の単数性等）は，能力の多数性がなければ，垢の［ありえ］ないことを導く，すなわち，垢の非存在へと導くものとなってしまう．能力の多数性がなければ，すなわち，存在しないならば垢の能力の多数性は，存在否定のためにある，垢の存在否定を導くことになる，という意味である．泥棒が為した［と想定される目の前の］被害を「泥棒の非存在によって為された」とする［ことでは説明がつかない］のと同じ［ように，能力の多様性を想定しなければ，単数である垢の説明がつかないの］である．単数のものが複数のものを覆うことも，多数の能力を想定することなくしてはありえないからである．だからこそ，能力の多数性を主とする［単数性等］は，彼の聖典から生じた正しい論理から成立したと前に示したのである──「垢の能力はアートマン毎に別々である」と．</p></div><div class="exp"><span class="lbl">解説</span><p>ラーマカンタは31abを、「単一性などは、能力の無数性がなければ、かえって垢の非存在を導いてしまう」と解する。直後の「泥棒の比喩」は校訂本でも疑わしい箇所（†）とされる。和訳注はこれを次のように整理する。目の前に被害があれば泥棒の存在を想定するのであって、「泥棒がいないせいだ」とはしない。同様に、聖典に説かれた単一の垢という説明されるべき現実があれば、能力の多様性が想定されるのであって、「能力の多様性はない」とはしない。</p><div class="tw"><table class="trt"><tr><td class="br">説明されるべき現実</td><td>被害</td><td>――</td><td>単数の垢</td></tr><tr><td class="br bt">想定されるべき対象</td><td class="bt">泥棒</td><td class="bt">――</td><td class="bt">能力の多様性</td></tr><tr><td class="br bt">想定すべきでない対象</td><td class="bt">泥棒の非存在</td><td class="bt">――</td><td class="bt">能力の多様性の非存在</td></tr></table></div><p>英訳注によれば、校訂者たちもこの文の解釈では合意に至らず、caura を「盗み」（caurya）の意味に取る案なども検討したという（英訳注133）。</p></div>
+</div>
+</section>
+<section id="s5" class="wrap">
+  <div class="sec-head"><span class="sec-no">5</span><h2>結</h2><span class="sub"><span class="pg">k.32</span>著作のまとめと奥書</span></div>
+<div class="mula" id="b137">
+  <span class="ref">TTNV</span>
+  <div class="src deva" lang="sa">अथ प्रकरणोपसंहारः—</div>
+  <div class="tr"><p>次に本著のまとめ．</p></div>
+</div>
+<div class="mula sutra" id="v32">
+  <span class="ref">TTN k.32</span>
+  <div class="src deva" lang="sa">उक्तः समासतो ऽयं तत्त्वत्रयनिर्णयः स वृत्तिकृता।<br>स्वायम्भुवस्य जडतामपनेतुमनादिकां पुंभ्यः॥ ३२॥<span class="kno">k.32</span></div>
+  <div class="tr"><p>人々から無始なる愚鈍を取り除くために『スヴァーヤンブヴァ』の註作者は簡潔に以上のこの〈三原理の確定〉を述べた．</p></div><div class="exp"><span class="lbl">解説</span><p>結偈。『スヴァーヤンブヴァ』の註作者（サディヨージョーティス）が、個我から無始の愚鈍を取り除くために、この〈三原理の確定〉を簡潔に説いた。英訳注によれば、「無始の愚鈍」は個我の垢を指す。『スヴァーヤンブヴァ』を正しく理解すれば正しい生き方に導かれ、それが垢の熟成を促すので、間接的に垢が除かれる（英訳注135、『キラナ』2:19c–20 参照）。</p><p>英訳序論によれば、サディヨージョーティスが確実に知っていたシッダーンタ聖典は『スヴァーヤンブヴァ・スートラサングラハ』と『ラウラヴァ・スートラサングラハ』の二つだけで、垢に言及するのは前者だけである。本書の主題である垢の熟成の手がかりも前者の1:17に求められる。結偈で前者の註作者と名乗るのは、本書がその教義を展開したものであることを示唆するのかもしれない。</p><div class="stk"><span class="lbl">異読</span><p>b句 °nirṇayaḥ sa vṛttikṛtā は L、刊本は °nirṇayaś ca vṛttikṛtā。c句 jaḍatām は刊本の読み（L の jaḍam は韻律に合わない）。</p></div></div>
+</div>
+<div class="mula" id="b139">
+  <span class="ref">TTNV ad k.32</span>
+  <div class="src deva" lang="sa">सो ऽयं तत्त्वत्रयनिर्णयः स्वायम्भुवस्य वृत्तिकृता खेटपालेन पुरुषेभ्यो जडतानिवृत्तये सङ्क्षेपेणोक्त इति॥ ३२॥</div>
+  <div class="tr"><p>以上のこの〈三原理の確定〉を，『スヴァーヤンブヴァ』の註作者であるケータパーラが，人々から愚鈍がなくなるよう簡潔に述べたのである，と．</p></div><div class="exp"><span class="lbl">解説</span><p>ケータパーラ（Kheṭapāla）はサディヨージョーティスの別名。</p></div>
+</div>
+<div class="mula quote" id="b140">
+  <span class="ref">TTNV 奥書</span>
+  <div class="src deva" lang="sa">इति तत्त्वत्रयनिर्णयविवृतिर्दार्वाभिसारसंस्थेन।<br>परतत्त्वाप्त्यै रचिता काश्मीरिकभट्टरामकण्ठेन॥</div>
+  <div class="tr"><blockquote class="q"><p>以上，ダールヴァアビサーラに住するカシミールのバッタ・ラーマカンタが，最高原理に到達するよう『三原理の確定の注解』を著した．</p></blockquote></div><div class="exp"><span class="lbl">解説</span><p>ラーマカンタの結びの偈。英訳序論によれば、ダールヴァービサーラ（Dārvābhisāra）は、スタインの比定でヴィタスター（ジェーラム）川とチャンドラバーガー（チェナーブ）川の間の丘陵地帯を指す。ラーマカンタの『キラナ註』も、ヴィタスター河畔のヴィジャヤプラで書き始められ、チャンドラバーガー河畔で書き終えられた。この地方がラーマカンタのふだんの活動の場だった可能性もある。「最高原理に到達するよう」（paratattvāptyai）は、同時に「［この主題についての］最高の真実を得るために」の意味も込められているのだろう（英訳注136）。</p></div>
+</div>
+<div class="mula" id="b141">
+  <span class="ref">TTNV 奥書</span>
+  <div class="src deva" lang="sa">इति भट्टश्रीनारायणकण्ठात्मजभट्टश्रीरामकण्ठेन विरचिता तत्त्वत्रयनिर्णयस्य विवृतिस्सम्पूर्णा समाप्तेति शिवम्।</div>
+  <div class="tr"><p>以上，バッタ・シュリー・ナーラーヤナカンタの息子であるバッタ・シュリー・ラーマカンタが著した〈三原理の確定の注解〉が完全に終わった．吉祥．</p></div><div class="exp"><span class="lbl">解説</span><p>写本の奥書。ナーラーヤナカンタの息子ラーマカンタの著作であることを明記する。英訳序論によれば、写本は奥書のあとに、別人の詩句と、マドゥスーダナの著作を引くヴェーダーンタ的な熟睡論の断片を続けている。</p></div>
+</div>
+</section>
+
+<footer class="wrap">
+  <p><strong>テキストについて</strong>　原文：Dominic Goodall, Kei Kataoka, Diwakar Acharya, Yuko Yokochi, “A First Edition and Translation of Bhaṭṭa Rāmakaṇṭha’s <i>Tattvatrayanirṇayavivṛti</i>, a Treatise on Śiva, Souls and Māyā, with Detailed Treatment of Mala,” 『南アジア古典学』（<i>South Asian Classical Studies</i>）3 (2008), 311–384 の校訂テクスト（<a href="http://www2.lit.kyushu-u.ac.jp/~kkataoka/Kataoka/Dominic2008.pdf">PDF</a>）。和訳：片岡啓「<i>Tattvatrayanirṇayavivṛti</i> 和訳」『南アジア古典学』3 (2008), 275–310（<a href="http://www2.lit.kyushu-u.ac.jp/~kkataoka/Kataoka/Kataoka2008b.pdf">PDF</a>）。解説中の「英訳注n」は同論文の英訳の注番号を指す。英訳の文章は転載せず、内容を日本語で要約した。原文と和訳の対応づけ（ブロックの区切り）はこのページのために行ったもの。</p>
+  <p>記号：L = Lucknow, Akhila Bhāratīya Sanskrit Pariṣad, Acc. No. 2390；Ed = アゴーラシヴァ註を伴う刊本；EF = Filliozat 1991。関連ページ：<a href="tattvasangraha-taiyaku.html">『タットヴァ・サングラハ』対訳</a>・<a href="paramoksanirasa-taiyaku.html">『他派解脱説批判頌』対訳</a>。</p>
+</footer>
+</main>
+</body>
+</html>
