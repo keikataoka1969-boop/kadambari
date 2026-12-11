@@ -4,6 +4,12 @@ import json, re, glob, html, sys
 from indic_transliteration import sanscript as S
 
 U = {u['id']: u for u in json.load(open('/home/user/np/units.json'))}
+# Readings of Watson (2006) critical edition for the passages it covers
+import os
+_W = '/home/user/np/watson/wmap.json'
+if os.path.exists(_W):
+    for _k, _v in json.load(open(_W)).items():
+        U[_k] = dict(U[_k], t=_v)
 ORDER = list(U)
 MODEL = open('/home/user/kadambari/paramoksanirasa-taiyaku.html').read()
 CSS = MODEL[MODEL.find('<style>'):MODEL.find('</style>') + 8]
