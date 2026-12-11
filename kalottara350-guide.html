@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>図解 カーローッタラ</title>
+<meta name="description" content="サディヨージョーティス『他派解脱説批判頌』とバッタ・ラーマカンタの註の内容を、図と表で解説する。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{
+  --bg:#f6f3ec; --card:#fffdf8; --ink:#23201b; --muted:#6c655a; --line:#ddd5c6; --band:#efe9dd;
+  --accent:#1f5f6b; --accent-soft:#dbe9ea; --gold:#9a6b12; --gold-soft:#f5e7c6;
+  --pure:#f3e6c4; --pure-ink:#6d4b07; --impure:#dfe8ea; --impure-ink:#1f4f59; --soul:#eadcef; --soul-ink:#5b3a6b;
+  --red:#a0412d; --red-soft:#f4dfd8; --green:#3d6b2f; --green-soft:#e1ecd9;
+  --f-jp:"Zen Kaku Gothic New",system-ui,sans-serif; --f-head:"Shippori Mincho B1",serif; --f-ia:"Gentium Book Plus",Georgia,serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#191714; --card:#22201c; --ink:#ece6da; --muted:#a69d8e; --line:#3d3830; --band:#2b2823;
+    --accent:#7fc0cb; --accent-soft:#203a3f; --gold:#e0b45c; --gold-soft:#3d321b;
+    --pure:#3d321b; --pure-ink:#f0d08a; --impure:#20363b; --impure-ink:#a9d6de; --soul:#35283b; --soul-ink:#dcc0ea;
+    --red:#e58f7b; --red-soft:#3f2620; --green:#a6cf93; --green-soft:#263321;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#191714; --card:#22201c; --ink:#ece6da; --muted:#a69d8e; --line:#3d3830; --band:#2b2823;
+  --accent:#7fc0cb; --accent-soft:#203a3f; --gold:#e0b45c; --gold-soft:#3d321b;
+  --pure:#3d321b; --pure-ink:#f0d08a; --impure:#20363b; --impure-ink:#a9d6de; --soul:#35283b; --soul-ink:#dcc0ea;
+  --red:#e58f7b; --red-soft:#3f2620; --green:#a6cf93; --green-soft:#263321;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-jp);font-size:16.5px;line-height:1.9;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+i,.ia{font-family:var(--f-ia)}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+nav.toc{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.toc ol{list-style:none;margin:0 auto;padding:8px 16px;display:flex;gap:6px;overflow-x:auto;max-width:1100px;scrollbar-width:thin}
+nav.toc a{display:block;white-space:nowrap;font-size:.8rem;padding:3px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);text-decoration:none;color:var(--ink)}
+nav.toc a b{color:var(--accent);margin-right:4px}
+nav.toc a.out{background:var(--accent);color:var(--card);border-color:var(--accent)}
+header.hero{padding:40px 16px 18px}
+.eyebrow{font-size:.78rem;letter-spacing:.16em;color:var(--gold);font-weight:700}
+h1{font-family:var(--f-head);font-size:clamp(1.9rem,6vw,2.8rem);line-height:1.25;margin:.25em 0 .2em}
+h1 small{display:block;font-family:var(--f-ia);font-weight:400;font-size:.5em;color:var(--muted);margin-top:.3em}
+.lead{font-size:1.02rem}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.btns a{font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--accent);text-decoration:none}
+.btns a.pri{background:var(--accent);color:var(--card)}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:18px 0 6px}
+.summary div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.92rem;line-height:1.7}
+.summary b{display:block;font-family:var(--f-head);font-size:1.05rem;color:var(--accent);margin-bottom:2px}
+section{padding:26px 0 8px;border-top:1px solid var(--line);margin-top:22px}
+h2{font-family:var(--f-head);font-size:1.55rem;line-height:1.35;margin:0 0 .5em;display:flex;gap:.5em;align-items:baseline}
+h2 .no{color:var(--accent);font-size:1.2em}
+h3{font-family:var(--f-head);font-size:1.15rem;margin:1.4em 0 .4em}
+.kk{font-family:var(--f-ia);font-style:italic;color:var(--muted);font-size:.85rem;font-weight:400}
+.read{font-size:.82rem;margin:.2em 0 .8em}
+.read a{text-decoration:none;border-bottom:1px dotted var(--accent)}
+figure{margin:16px 0 20px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 12px 10px}
+figure .sc{overflow-x:auto;-webkit-overflow-scrolling:touch}
+figure svg{display:block;width:100%;height:auto;margin:0 auto}
+figure svg.wide{min-width:560px}
+figcaption{font-size:.82rem;color:var(--muted);margin-top:8px;line-height:1.6}
+figcaption b{color:var(--ink)}
+svg text{font-family:var(--f-jp);fill:var(--ink)}
+svg .ia{font-family:var(--f-ia);font-style:italic}
+svg .mut{fill:var(--muted)}
+svg .acc{fill:var(--accent)}
+svg .gold{fill:var(--gold)}
+svg .ln{stroke:var(--muted);stroke-width:1.4;fill:none}
+svg .lnA{stroke:var(--accent);stroke-width:1.6;fill:none}
+svg .bx{fill:var(--card);stroke:var(--line);stroke-width:1.2}
+svg .bxP{fill:var(--pure);stroke:var(--gold);stroke-width:1}
+svg .bxI{fill:var(--impure);stroke:var(--accent);stroke-width:1}
+svg .bxS{fill:var(--soul);stroke:var(--soul-ink);stroke-width:1;stroke-dasharray:5 3}
+svg .tP{fill:var(--pure-ink)} svg .tI{fill:var(--impure-ink)} svg .tS{fill:var(--soul-ink)}
+.tbl{overflow-x:auto;margin:12px 0 18px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.9rem;line-height:1.6;background:var(--card)}
+th,td{border:1px solid var(--line);padding:6px 9px;vertical-align:top;text-align:left}
+th{background:var(--band);font-weight:700;white-space:nowrap}
+td.c,th.c{text-align:center}
+td.yes{color:var(--green);text-align:center;font-weight:700}
+td.no{color:var(--red);text-align:center}
+.tag{display:inline-block;font-size:.72rem;padding:0 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-left:4px;white-space:nowrap;font-weight:700;vertical-align:1px}
+.tag.g{background:var(--gold-soft);color:var(--gold)}
+.tag.r{background:var(--red-soft);color:var(--red)}
+.note{background:var(--band);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:10px 14px;margin:14px 0;font-size:.93rem}
+.note b:first-child{color:var(--gold)}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin:12px 0}
+.flow>div{flex:1 1 120px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.86rem;line-height:1.55;position:relative}
+.flow>div b{display:block;color:var(--accent);font-size:.95rem}
+.flow>span{align-self:center;color:var(--muted);font-weight:700}
+@media (max-width:560px){.flow{flex-direction:column}.flow>span{transform:rotate(90deg);align-self:center;line-height:1}}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:12px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.9rem;line-height:1.7}
+.card h4{margin:0 0 4px;font-size:1rem;color:var(--accent)}
+.card.op h4{color:var(--red)}
+.pyr{display:flex;flex-direction:column;align-items:center;gap:5px;margin:14px 0}
+.pyr>div{text-align:center;border-radius:8px;padding:6px 10px;font-size:.88rem;line-height:1.5;border:1px solid var(--line)}
+.pyr .l0{width:34%;background:var(--gold);color:var(--card);font-weight:700;border-color:var(--gold)}
+.pyr .l1{width:52%;background:var(--pure)}
+.pyr .l2{width:68%;background:var(--pure)}
+.pyr .l3{width:84%;background:var(--impure)}
+.pyr .l4{width:100%;background:var(--band)}
+.pyr small{display:block;color:var(--muted);font-size:.78rem}
+@media (max-width:560px){.pyr>div{width:100%!important}}
+dl.gl{display:grid;grid-template-columns:minmax(8.5em,auto) 1fr;gap:4px 14px;font-size:.9rem;line-height:1.65}
+dl.gl dt{font-weight:700}
+dl.gl dt i{display:block;font-weight:400;color:var(--muted);font-size:.85em}
+dl.gl dd{margin:0;border-bottom:1px dashed var(--line);padding-bottom:4px}
+@media (max-width:560px){dl.gl{grid-template-columns:1fr}dl.gl dd{padding-left:1em}}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:18px 16px 40px;font-size:.82rem;color:var(--muted);line-height:1.7}
+
+.lotus text{font-size:12px}
+.chipK{display:inline-block;font-size:.75rem;padding:0 8px;border-radius:999px;margin-right:4px;color:#fff}
+dl.gl dt{word-break:keep-all}
+</style>
+</head>
+<body>
+<nav class="toc" aria-label="目次">
+  <ol>
+    <li><a href="#about"><b>1</b>どんな本か</a></li>
+    <li><a href="#plan"><b>2</b>全体の構成</a></li>
+    <li><a href="#prasada"><b>3</b>プラサーダと五ブラフマ</a></li>
+    <li><a href="#rite"><b>4</b>日々の儀礼</a></li>
+    <li><a href="#kala"><b>5</b>五つのカラー</a></li>
+    <li><a href="#nadi"><b>6</b>ナーディーと気息</a></li>
+    <li><a href="#lotus"><b>7</b>心臓の蓮華</a></li>
+    <li><a href="#time"><b>8</b>息と時</a></li>
+    <li><a href="#ascent"><b>9</b>上昇の道</a></li>
+    <li><a href="#death"><b>10</b>死期の徴</a></li>
+    <li><a href="#gods"><b>11</b>身体の中の五神</a></li>
+    <li><a href="#sakala"><b>12</b>有分と無分</a></li>
+    <li><a href="#magic"><b>13</b>マントラの力</a></li>
+    <li><a href="#bliss"><b>14</b>解脱の楽</a></li>
+    <li><a href="#gloss"><b>15</b>用語集</a></li>
+    <li><a href="kalottara350-taiyaku.html" class="out">対訳へ</a></li>
+  </ol>
+</nav>
+
+<header class="hero wrap">
+  <div class="eyebrow">シャイヴァ・シッダーンタを図で読む</div>
+  <h1>図解 カーローッタラ<small><i>Kālottara</i>, 350-verse recension (<i>adhyuṣṭaśata</i>)</small></h1>
+  <p class="lead">『カーローッタラ』350偈本は，シヴァが息子スカンダに，「寿命が短く力の乏しい人々のために」要点だけを説いた短い聖典です。前半では沐浴・礼拝・火の儀礼・入門儀礼などの日々の儀礼を短くまとめ，後半ではナーディーと息，時の輪，プラサーダ・マントラ，身体の中での礼拝など，ヨーガと音の教えに重心を移します。このページでは，その内容を図と表で整理します。</p>
+  <div class="summary">
+    <div><b>何を説くか</b>儀礼の要点（第1–9章）と，ヨーガ・マントラ・知（第10–29章）</div>
+    <div><b>中心にあるもの</b>誰もが息とともに唱えている音「ナーダ」「ハンサ」と，それを形にしたプラサーダ・マントラ HAUṂ</div>
+    <div><b>何のためか</b>シヴァとの同一を知り，息とともに個我を頭頂から上昇させて解脱すること</div>
+  </div>
+  <div class="btns">
+    <a class="pri" href="kalottara350-taiyaku.html">原文と和訳の対訳を読む</a>
+    <a href="kalottara350-text.html">整形テキスト</a>
+    <a href="paramoksanirasa-guide.html">図解 パラモークシャニラーサ</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="about">
+<h2><span class="no">1</span>どんな本か</h2>
+<div class="tbl"><table>
+<tr><th>書名</th><td><i>Kālottara</i>（章末では <i>Kālajñāna</i> とも）。350偈本（<i>adhyuṣṭaśata</i>「三百と半百」）。Sārdhatriśatikālottara の名でも知られる</td></tr>
+<tr><th>位置づけ</th><td>シヴァ教の聖典（アーガマ）。ルドラ系聖典『ヴァートゥラ』に属する教えとされる（1.4，章末の題）</td></tr>
+<tr><th>話者</th><td>シヴァ（イーシュヴァラ）が語り，スカンダ（カールッティケーヤ，グハ，マハーセーナ，六面の者）が問う</td></tr>
+<tr><th>写本</th><td>ネパール写本 NGMPP B 118/7（5-4632）。Muktabodha 電子テキスト E00011</td></tr>
+<tr><th>このサイトの本文</th><td>電子テキストを章・偈に分けて整形したもの（読みは改めていない）。全29章・424偈（写本の章番号は28まで）</td></tr>
+</table></div>
+
+<h3>一つの写本に七つの版</h3>
+<p>『カーローッタラ』には長さの違う版がいくつも伝わります。この写本には，50偈本から1300偈本まで七つの版が続けて書写されています。名前の数字は目安で，実際の偈の数とは一致しません。350偈本は，200偈本の内容をほぼ含み，さらに700偈本にその大部分が引き継がれています。</p>
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 290" role="img" aria-label="写本に含まれる七つの版と，それぞれの半偈の数">
+<g font-size="12.5">
+<text x="205" y="40" text-anchor="end">50偈本（Jñānapañcāśikā）</text><rect x="214" y="28" width="29" height="16" rx="2" fill="var(--line)"/><text x="249" y="41" class="mut" font-size="11">183</text>
+<text x="205" y="72" text-anchor="end">100偈本（Śatika）</text><rect x="214" y="60" width="37" height="16" rx="2" fill="var(--line)"/><text x="257" y="73" class="mut" font-size="11">232</text>
+<text x="205" y="104" text-anchor="end">150偈本（Sārdhaśatika）</text><rect x="214" y="92" width="48" height="16" rx="2" fill="var(--line)"/><text x="268" y="105" class="mut" font-size="11">301</text>
+<text x="205" y="136" text-anchor="end">200偈本（Dviśatika）</text><rect x="214" y="124" width="68" height="16" rx="2" fill="var(--impure-ink)"/><text x="288" y="137" class="mut" font-size="11">424</text>
+<text x="205" y="168" text-anchor="end" font-weight="700">350偈本（Adhyuṣṭaśata）</text><rect x="214" y="156" width="137" height="16" rx="2" fill="var(--gold)"/><text x="357" y="169" class="mut" font-size="11">854</text>
+<text x="205" y="200" text-anchor="end">700偈本（Saptaśatika）</text><rect x="214" y="188" width="175" height="16" rx="2" fill="var(--impure-ink)"/><text x="395" y="201" class="mut" font-size="11">1093</text>
+<text x="205" y="232" text-anchor="end">1300偈本（Trayodaśaśatika）</text><rect x="214" y="220" width="387" height="16" rx="2" fill="var(--line)"/><text x="607" y="233" class="mut" font-size="11">2419</text>
+<text x="160" y="16" class="mut" font-size="11">電子テキストの半偈の数</text>
+<text x="20" y="270" class="mut" font-size="11.5">350偈本の半偈の約4割が200偈本に，約6割が700偈本に，ほぼ同じ形で見つかる（文字列の自動照合による）。</text>
+</g></svg></div>
+<figcaption><b>図1　写本 NGMPP B 118/7 に含まれる七つの版。</b>濃い色の三つ（200・350・700偈本）が互いによく重なる一群をなす。50・100・150偈本と1300偈本は，350偈本とはほとんど重ならない別の内容である。</figcaption>
+</figure>
+<div class="note"><b>他の『カーローッタラ』</b>　同じ名で伝わる『ブリハット・カーローッタラ』（約5300偈）や，南インドの『カーローッタラ・アーガマ』（約3700偈）も，ナーディー輪・時の輪などの章で350偈本と同じ偈を含むが，全体としては別の版である。このサイトでは比較していない。</div>
+</section>
+
+<section id="plan">
+<h2><span class="no">2</span>全体の構成</h2>
+<p>全29章のうち，前の9章が日々の儀礼，第10章からはヨーガ・音・知の話題が中心になります。分量が多いのは，第8章（入門儀礼）と第10章（ナーディー輪）の二つです。終わりの4章（26–29）は再び儀礼に戻ります。</p>
+<div class="flow">
+  <div><b>1 マントラ</b>教えの由来とマントラの抽出</div><span>→</span>
+  <div><b>2–9 儀礼</b>内なる礼拝・沐浴・礼拝・火・マンダラ・入門・灌頂</div><span>→</span>
+  <div><b>10–17 ヨーガと音</b>ナーディー・息・創出・プラサーダ・時の輪</div><span>→</span>
+  <div><b>18–25 知と解脱</b>解脱の楽・死期の徴・有分と無分・身体の中の礼拝</div><span>→</span>
+  <div><b>26–29 儀礼</b>火の五つの口・リンガの除去・葬送・武器の祭式</div>
+</div>
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 562" role="img" aria-label="章ごとの偈数。第8章（入門儀礼）52偈と第10章（ナーディー輪）51偈が突出する"><g font-size="12"><rect x="230" y="8" width="12" height="12" rx="2" fill="var(--accent)"/><text x="246" y="19" font-size="12">儀礼</text><rect x="300" y="8" width="12" height="12" rx="2" fill="var(--gold)"/><text x="316" y="19" font-size="12">ヨーガ・身体</text><rect x="420" y="8" width="12" height="12" rx="2" fill="var(--soul-ink)"/><text x="436" y="19" font-size="12">マントラ・音</text><rect x="540" y="8" width="12" height="12" rx="2" fill="var(--green)"/><text x="556" y="19" font-size="12">知・解脱</text><text x="210" y="41" text-anchor="end">1 マントラの抽出と手への配置</text><rect x="218" y="30" width="147" height="13" rx="2" fill="var(--accent)"/><text x="369" y="41" class="mut" font-size="11">21</text><text x="210" y="59" text-anchor="end">2 内なる配置</text><rect x="218" y="48" width="112" height="13" rx="2" fill="var(--accent)"/><text x="334" y="59" class="mut" font-size="11">16</text><text x="210" y="77" text-anchor="end">3 沐浴</text><rect x="218" y="66" width="63" height="13" rx="2" fill="var(--accent)"/><text x="285" y="77" class="mut" font-size="11">9</text><text x="210" y="95" text-anchor="end">4 灰による沐浴</text><rect x="218" y="84" width="28" height="13" rx="2" fill="var(--accent)"/><text x="250" y="95" class="mut" font-size="11">4</text><text x="210" y="113" text-anchor="end">5 礼拝</text><rect x="218" y="102" width="42" height="13" rx="2" fill="var(--accent)"/><text x="264" y="113" class="mut" font-size="11">6</text><text x="210" y="131" text-anchor="end">6 火の儀礼</text><rect x="218" y="120" width="28" height="13" rx="2" fill="var(--accent)"/><text x="250" y="131" class="mut" font-size="11">4</text><text x="210" y="149" text-anchor="end">7 マンダラ</text><rect x="218" y="138" width="70" height="13" rx="2" fill="var(--accent)"/><text x="292" y="149" class="mut" font-size="11">10</text><text x="210" y="167" text-anchor="end">8 入門儀礼（ディークシャー）</text><rect x="218" y="156" width="364" height="13" rx="2" fill="var(--accent)"/><text x="586" y="167" class="mut" font-size="11">52</text><text x="210" y="185" text-anchor="end">9 灌頂</text><rect x="218" y="174" width="42" height="13" rx="2" fill="var(--accent)"/><text x="264" y="185" class="mut" font-size="11">6</text><text x="210" y="203" text-anchor="end">10 ナーディー輪と気息</text><rect x="218" y="192" width="357" height="13" rx="2" fill="var(--gold)"/><text x="579" y="203" class="mut" font-size="11">51</text><text x="210" y="221" text-anchor="end">11 火と月の瞑想・創出の配置</text><rect x="218" y="210" width="84" height="13" rx="2" fill="var(--gold)"/><text x="306" y="221" class="mut" font-size="11">12</text><text x="210" y="239" text-anchor="end">12 創出——オームの分析</text><rect x="218" y="228" width="168" height="13" rx="2" fill="var(--soul-ink)"/><text x="390" y="239" class="mut" font-size="11">24</text><text x="210" y="257" text-anchor="end">13 帰滅</text><rect x="218" y="246" width="49" height="13" rx="2" fill="var(--soul-ink)"/><text x="271" y="257" class="mut" font-size="11">7</text><text x="210" y="275" text-anchor="end">14 プラサーダ・マントラの念誦</text><rect x="218" y="264" width="28" height="13" rx="2" fill="var(--soul-ink)"/><text x="250" y="275" class="mut" font-size="11">4</text><text x="210" y="293" text-anchor="end">15 プラサーダの相と念誦の果報</text><rect x="218" y="282" width="112" height="13" rx="2" fill="var(--soul-ink)"/><text x="334" y="293" class="mut" font-size="11">16</text><text x="210" y="311" text-anchor="end">16 支えと支えられるもの</text><rect x="218" y="300" width="49" height="13" rx="2" fill="var(--green)"/><text x="271" y="311" class="mut" font-size="11">7</text><text x="210" y="329" text-anchor="end">17 時の輪</text><rect x="218" y="318" width="35" height="13" rx="2" fill="var(--gold)"/><text x="257" y="329" class="mut" font-size="11">5</text><text x="210" y="347" text-anchor="end">18 解脱者の楽</text><rect x="218" y="336" width="63" height="13" rx="2" fill="var(--green)"/><text x="285" y="347" class="mut" font-size="11">9</text><text x="210" y="365" text-anchor="end">19 死期の徴と遍在</text><rect x="218" y="354" width="140" height="13" rx="2" fill="var(--gold)"/><text x="362" y="365" class="mut" font-size="11">20</text><text x="210" y="383" text-anchor="end">20 八種の験</text><rect x="218" y="372" width="161" height="13" rx="2" fill="var(--soul-ink)"/><text x="383" y="383" class="mut" font-size="11">23</text><text x="210" y="401" text-anchor="end">21 八種のマントラ</text><rect x="218" y="390" width="77" height="13" rx="2" fill="var(--soul-ink)"/><text x="299" y="401" class="mut" font-size="11">11</text><text x="210" y="419" text-anchor="end">22 プラサーダの身体</text><rect x="218" y="408" width="133" height="13" rx="2" fill="var(--soul-ink)"/><text x="355" y="419" class="mut" font-size="11">19</text><text x="210" y="437" text-anchor="end">23 有分と無分</text><rect x="218" y="426" width="77" height="13" rx="2" fill="var(--green)"/><text x="299" y="437" class="mut" font-size="11">11</text><text x="210" y="455" text-anchor="end">24 最高の音節と伝授</text><rect x="218" y="444" width="112" height="13" rx="2" fill="var(--green)"/><text x="334" y="455" class="mut" font-size="11">16</text><text x="210" y="473" text-anchor="end">25 直接の礼拝</text><rect x="218" y="462" width="112" height="13" rx="2" fill="var(--gold)"/><text x="334" y="473" class="mut" font-size="11">16</text><text x="210" y="491" text-anchor="end">26 シヴァの火の五つの口</text><rect x="218" y="480" width="49" height="13" rx="2" fill="var(--accent)"/><text x="271" y="491" class="mut" font-size="11">7</text><text x="210" y="509" text-anchor="end">27 リンガの除去</text><rect x="218" y="498" width="42" height="13" rx="2" fill="var(--accent)"/><text x="264" y="509" class="mut" font-size="11">6</text><text x="210" y="527" text-anchor="end">28 葬送の祭式と浄化</text><rect x="218" y="516" width="63" height="13" rx="2" fill="var(--accent)"/><text x="285" y="527" class="mut" font-size="11">9</text><text x="210" y="545" text-anchor="end">29 武器の祭式</text><rect x="218" y="534" width="161" height="13" rx="2" fill="var(--accent)"/><text x="383" y="545" class="mut" font-size="11">23</text></g></svg></div>
+<figcaption><b>図2　章ごとの偈数。</b>このサイトの整形テキストで数えた。章題はこのサイトで内容から付けたもの。→ 対訳：<a href="kalottara350-taiyaku.html#map">全体の地図</a></figcaption>
+</figure>
+</section>
+
+<section id="prasada">
+<h2><span class="no">3</span>プラサーダ・マントラと五つのブラフマ</h2>
+<p>この聖典の中心にあるマントラが「プラサーダ」です。字母の位置で示されるその姿は <b class="ia">HAUṂ</b>（ha に第13の母音 au と点）。第1章はここから，五つのブラフマ・マントラと六つの支分マントラを「抽出」します（1.10–16）。第22章によれば，プラサーダの a・u・m・点・頂の五つの部分から，五つのブラフマ・マントラが生まれます（22.9–10）。</p>
+<div class="tbl"><table>
+<thead><tr><th>ブラフマ・マントラ</th><th>プラサーダの部分</th><th>元素</th><th>ヴェーダ</th><th>神格</th><th>灰を塗る所</th></tr></thead>
+<tr><td><b>サディヨージャータ</b><br><i>Sadyojāta</i></td><td>a</td><td>地</td><td>リグ</td><td>ブラフマー</td><td>全身</td></tr>
+<tr><td><b>ヴァーマデーヴァ</b><br><i>Vāmadeva</i></td><td>u</td><td>水</td><td>ヤジュス</td><td>ヴィシュヌ</td><td>秘所</td></tr>
+<tr><td><b>アゴーラ</b><br><i>Aghora</i></td><td>m</td><td>火</td><td>サーマ</td><td>ルドラ</td><td>胸</td></tr>
+<tr><td><b>タットプルシャ</b><br><i>Tatpuruṣa</i></td><td>点（ビンドゥ）</td><td>風</td><td>アタルヴァ</td><td>イーシュヴァラ</td><td>顔</td></tr>
+<tr><td><b>イーシャーナ</b><br><i>Īśāna</i></td><td>頂（シカー）</td><td>虚空</td><td>—</td><td>神々の神（サダーシヴァ）</td><td>頭</td></tr>
+<tr><td colspan="6" style="background:var(--gold-soft)"><b>第六：プラサーダそのもの</b>——比べるもののない最高原理。原質から生じた属性では語れない（22.17–18）</td></tr>
+</table></div>
+<p class="read">典拠：22.9–17，4.3–4。→ 対訳：<a href="kalottara350-taiyaku.html#v22-9">22.9</a>　<a href="kalottara350-taiyaku.html#v4-3">4.3</a></p>
+<h3>支分マントラ</h3>
+<p>ha に十二の母音をつけて並べ，一つおきに取ると，短い母音のものが五つのブラフマ，長い母音のものが六つの支分になる，と読めます（1.10–12）。</p>
+<div class="tbl"><table>
+<thead><tr><th>支分</th><th>心臓</th><th>頭</th><th>頂髪</th><th>鎧</th><th>眼</th><th>武器</th></tr></thead>
+<tr><td>マントラ</td><td class="ia">hāṃ</td><td class="ia">hīṃ</td><td class="ia">hūṃ</td><td class="ia">haiṃ</td><td class="ia">hauṃ</td><td class="ia">haḥ</td></tr>
+<tr><td>保持する元素（2.2–3）</td><td>地</td><td>水</td><td>火</td><td>風</td><td>—</td><td>虚空</td></tr>
+<tr><td>マンダラでの位置（7.7–8）</td><td>南東</td><td>北東</td><td>南西</td><td>北西</td><td>—</td><td>四方</td></tr>
+</table></div>
+<div class="note"><b>すべてを心臓マントラ一つで</b>　この短い版では，礼拝（第5章）も火の儀礼（第6章）も，ほとんどの行為を心臓マントラ一つで行う。「説かれたことも説かれなかったことも，すべて心臓［のマントラ］で」（5.5）。</div>
+</section>
+
+<section id="rite">
+<h2><span class="no">4</span>日々の儀礼の流れ</h2>
+<p>第2章から第9章は，シッダーンタの儀礼をごく短くまとめています。内なる礼拝を先に行い，外の礼拝はそれと同じ形で行う，という原則が何度も述べられます（2.14–16）。</p>
+<div class="flow">
+  <div><b>沐浴</b>第3章。土を三つに分けてマントラで聖別</div><span>→</span>
+  <div><b>灰の沐浴</b>第4章。五ブラフマで灰を塗る</div><span>→</span>
+  <div><b>内なる礼拝</b>第2章。元素の浄化・身体へのマントラの配置</div><span>→</span>
+  <div><b>礼拝</b>第5章。座を設け，心臓マントラで供養</div><span>→</span>
+  <div><b>火の儀礼</b>第6章。火に受胎などの儀礼を施す</div>
+</div>
+<div class="flow">
+  <div><b>マンダラ</b>第7章。八弁の蓮華と三重の囲み</div><span>→</span>
+  <div style="border-color:var(--gold);background:var(--gold-soft)"><b>入門儀礼</b>第8章。五つのカラーの浄化</div><span>→</span>
+  <div><b>灌頂</b>第9章。師となる</div>
+</div>
+<h3>入門儀礼の十七の手順（8.16–20）</h3>
+<p>各原理ごとに，弟子の魂をその原理の「子宮」に置いて，生まれ・享受・融没を経させ，縄を断って引き上げます。</p>
+<div class="flow" style="font-size:.95em">
+  <div><b>1</b>子宮への配置</div><div><b>2</b>供養</div><div><b>3</b>灑水</div><div><b>4</b>打つ</div><div><b>5</b>引き抜き</div><div><b>6</b>結合</div><div><b>7</b>投入</div><div><b>8</b>再び供養</div><div><b>9</b>懐胎</div><div><b>10</b>誕生</div><div><b>11</b>権能</div><div><b>12</b>享受</div><div><b>13</b>融没</div><div><b>14</b>百回の献供</div><div><b>15</b>縄の切断</div><div><b>16</b>満願の献供</div><div><b>17</b>引き上げ</div>
+</div>
+<p class="read">本文は手順を列挙するだけで，番号はこのページで補った。数え方には別の可能性もある。→ 対訳：<a href="kalottara350-taiyaku.html#v8-16">8.16–20</a></p>
+</section>
+
+<section id="kala">
+<h2><span class="no">5</span>五つのカラー：入門儀礼の骨組み</h2>
+<p>入門儀礼では，世界全体を五つの「カラー」に分け，下から順に浄めていきます。五つのカラーはそれぞれ五元素に対応し，支分マントラで献供されます（8.1–11）。</p>
+<div class="pyr">
+  <div class="l0">シャーンティアティータ<small>虚空・プラサーダで献供・シヴァ</small></div>
+  <div class="l1">シャーンティ<small>風・鎧のマントラ・その上の道</small></div>
+  <div class="l2">ヴィディヤー<small>火・頂髪のマントラ・ヴィディエーシュヴァラの際まで</small></div>
+  <div class="l3">プラティシュター<small>水・頭のマントラ・未顕現（プラクリティ）まで</small></div>
+  <div class="l4">ニヴリッティ<small>地・心臓のマントラ・ブラフマー卵まで，百のルドラがいる</small></div>
+</div>
+<p>一つのカラーに百回，合わせて五百回の献供をし，プラサーダで満願の献供，武器の種子で八回ずつの贖罪の献供をして，入門儀礼が終わります（8.10–12）。第12章では，同じ五つのカラーをオームの字の部分（線・点・ナーダ）に当てています（12.3–10）。</p>
+<p class="read">→ 対訳：<a href="kalottara350-taiyaku.html#v8-3">8.3–11</a>　<a href="kalottara350-taiyaku.html#v12-3">12.3–10</a></p>
+</section>
+
+<section id="nadi">
+<h2><span class="no">6</span>ナーディーと十の気息</h2>
+<p>臍の下の球根から七万二千のナーディー（脈管）が出ており，そのうち主要な十本が十の気息を運びます（10.1–5）。</p>
+<div class="cols">
+<div class="card"><h4>十の主要なナーディー（10.3–4）</h4>イダー，ピンガラー，スシュムナー，ガーンダーリー，ハスティジフヴァー，プーシャー，ヤシャスヴィニー，アランブシャー，クフー，シャンキニー<br><span class="ia" style="font-size:.85em;color:var(--muted)">左＝イダー，中央＝スシュムナー，右＝アマー（10.37）</span></div>
+<div class="card"><h4>七万二千の中の王</h4>臍と性器のあいだの ukāra（オーム）がすべてのナーディーの支え。その中の「王なるナーディー」に，下を向いた五つの蓮華がある（25.2–4）</div>
+</div>
+<div class="tbl"><table>
+<thead><tr><th>気息</th><th>働き（本文の語源解釈を含む）</th></tr></thead>
+<tr><td><b>プラーナ</b></td><td>胸にとどまり，常に身体を満たす。進み出る（<i>prayāṇa</i>）から prāṇa。九つの気息の主（10.6–8）</td></tr>
+<tr><td><b>アパーナ</b></td><td>食物を下へ運び去る（<i>apanayati</i>）。精液と尿を運ぶ（10.9）</td></tr>
+<tr><td><b>サマーナ</b></td><td>飲食したもの，血・胆汁・粘液・風を四肢に等しく（<i>samam</i>）運ぶ（10.10）</td></tr>
+<tr><td><b>ウダーナ</b></td><td>唇と口を震わせ，目と四肢をかき乱し，急所を揺り動かす（10.11）</td></tr>
+<tr><td><b>ヴィヤーナ</b></td><td>肢体を損ない病を起こす。老いがヴィヤーナ（10.12）</td></tr>
+<tr><td>ナーガ／クールマ／クリカラ／デーヴァダッタ／ダナンジャヤ</td><td>げっぷ／まばたき／くしゃみ／あくび／音。ダナンジャヤは死者をも離れない（10.13–14）</td></tr>
+</table></div>
+</section>
+
+<section id="lotus">
+<h2><span class="no">7</span>心臓の八弁の蓮華：個我の「輪」</h2>
+<p>心臓の空の中ほどに八弁の蓮華があり，花托にプルシャ（個我）がひそんでいます。個我は風に運ばれる枯れ葉のように，打たれた毬のように，蓮華の中を回り，どの弁の方位へ行くかによって異なる状態を帯びます（10.18–29）。個我が十の場所を回るので「輪」と呼ばれます（10.16–17）。</p>
+<figure>
+<div class="sc"><svg class="wide lotus" viewBox="0 0 640 470" role="img" aria-label="心臓の八弁の蓮華。弁の方位ごとに個我が帯びる状態"><ellipse cx="320" cy="135" rx="34" ry="62" transform="rotate(0 320 135)" class="bxP"/><text x="320" y="58" text-anchor="middle" font-weight="700">東</text><text x="320" y="74" text-anchor="middle" class="mut" font-size="11.5">王者の状態</text><ellipse cx="387" cy="163" rx="34" ry="62" transform="rotate(45 387 163)" class="bxP"/><text x="446" y="108" text-anchor="start" font-weight="700">南東</text><text x="446" y="124" text-anchor="start" class="mut" font-size="11.5">光輝・飢えと渇き</text><ellipse cx="415" cy="230" rx="34" ry="62" transform="rotate(90 415 230)" class="bxP"/><text x="498" y="230" text-anchor="start" font-weight="700">南</text><text x="498" y="246" text-anchor="start" class="mut" font-size="11.5">ヤマ（死神）の部分</text><ellipse cx="387" cy="297" rx="34" ry="62" transform="rotate(135 387 297)" class="bxP"/><text x="446" y="352" text-anchor="start" font-weight="700">南西</text><text x="446" y="368" text-anchor="start" class="mut" font-size="11.5">羅刹の状態</text><ellipse cx="320" cy="325" rx="34" ry="62" transform="rotate(180 320 325)" class="bxP"/><text x="320" y="402" text-anchor="middle" font-weight="700">西</text><text x="320" y="418" text-anchor="middle" class="mut" font-size="11.5">ヴァルナの状態</text><ellipse cx="253" cy="297" rx="34" ry="62" transform="rotate(225 253 297)" class="bxP"/><text x="194" y="352" text-anchor="end" font-weight="700">北西</text><text x="194" y="368" text-anchor="end" class="mut" font-size="11.5">風の状態</text><ellipse cx="225" cy="230" rx="34" ry="62" transform="rotate(270 225 230)" class="bxP"/><text x="142" y="230" text-anchor="end" font-weight="700">北</text><text x="142" y="246" text-anchor="end" class="mut" font-size="11.5">夜叉の状態</text><ellipse cx="253" cy="163" rx="34" ry="62" transform="rotate(315 253 163)" class="bxP"/><text x="194" y="108" text-anchor="end" font-weight="700">北東</text><text x="194" y="124" text-anchor="end" class="mut" font-size="11.5">主（イーシャ）の状態</text>
+<circle cx="320" cy="230" r="44" class="bxI"/><text x="320" y="226" text-anchor="middle" font-weight="700" class="tI">花托</text><text x="320" y="242" text-anchor="middle" font-size="10" class="tI">プルシャが</text><text x="320" y="255" text-anchor="middle" font-size="10" class="tI">ひそむ</text>
+<text x="20" y="440" class="mut" font-size="11.5">東を上にして描いた。弁と弁のあいだに来ると，自己は「空」として輝く（10.29）。</text><text x="20" y="458" class="mut" font-size="11.5">蓮華の下には蛇王の状態がある（10.28）。</text></svg></div>
+<figcaption><b>図3　心臓の八弁の蓮華と方位ごとの状態。</b>10.25–29 による。この部分のアーリヤー詩節は誤写が多く，状態の名は大筋をたどったもの。</figcaption>
+</figure>
+</section>
+
+<section id="time">
+<h2><span class="no">8</span>息と時：暦を身体に読み替える</h2>
+<p>第10章後半は，天文・暦の用語を身体の中の息の現象に読み替えます。左右の鼻孔の息の移り変わりが太陽の「行」であり，左右の息がそろう瞬間が「ヴィシュヴァ」（昼夜平分）です（10.22–24，10.32–39）。</p>
+<div class="tbl"><table>
+<thead><tr><th>暦・天文の語</th><th>身体での意味</th></tr></thead>
+<tr><td>北行・南行（ウッタラーヤナ／ダクシナーヤナ）</td><td>左の鼻孔・右の鼻孔の息</td></tr>
+<tr><td>ヴィシュヴァ（昼夜平分）</td><td>二つの鼻孔から等しく出る中央の息。ヨーギンには一日に四回（正午・真夜中・日の出・日の入り）</td></tr>
+<tr><td>サンクラーンティ（移り）</td><td>息が一方の鼻孔から他方へ移ること。イダー（左）・スシュムナー（中央）・アマー（右）</td></tr>
+<tr><td>昼／夜</td><td>上へ向かう息（プラーナ）／アパーナ</td></tr>
+<tr><td>欠日／閏月</td><td>しゃっくり／あくび</td></tr>
+<tr><td>負債／財産</td><td>咳／吐く息</td></tr>
+<tr><td>月食／日食</td><td>身体の中での息の停止／身体を超えたところ（鼻先十二指）での停止</td></tr>
+</table></div>
+<div class="note"><b>21,600回の「おのずからの念誦」</b>　身体にとどまるシヴァが自ら唱えるので，一昼夜の呼吸の数，二万一千六百回（10.41）が，原理を知る者にとっての念誦である。第1章で「牛飼いも女も子どもも水の生き物も常に唱えている」と言われたナーダ（1.7–8），第23章の「ハンサ，ハンサ」（23.3）と同じ考え。</div>
+</section>
+
+<section id="ascent">
+<h2><span class="no">9</span>上昇の道：制息と頭頂の門</h2>
+<p>三つの制息で心臓の蓮華を開き，上へ向けて，吐く息とともに個我を頭頂から出させる——これがこの聖典の説く「ヨーガによる解脱」です（10.43–50，25.4–6）。入門儀礼の「即座の上昇」（8.38–52）も同じ道を用います。</p>
+<div class="flow">
+  <div><b>プーラカ（満たす）</b>腹を息で満たす。下を向いた心臓の蓮華が開く</div><span>→</span>
+  <div><b>クンバカ（壺）</b>すべての門を閉じて止める。蓮華は上向きの流れとなる</div><span>→</span>
+  <div><b>レーチャカ（吐き出す）</b>放たれた個我は心臓の蓮華を離れ，結節を破る</div><span>→</span>
+  <div style="border-color:var(--gold);background:var(--gold-soft)"><b>頭蓋の門を破る</b>サダーシヴァの位に達し，再び生まれない</div>
+</div>
+<p>第25章の「直接の礼拝」では，王なるナーディーの中の下向きの五つの蓮華を上向きにし，シヴァの三叉戟で貫いて，吐く息とともに個我をシヴァへ送ります（25.4–6）。そして「私は神であり，シヴァである」と観じて，頭頂で一切の原理を礼拝します（25.13）。</p>
+</section>
+
+<section id="death">
+<h2><span class="no">10</span>死期の徴：時の輪と歯</h2>
+<div class="cols">
+<div class="card"><h4>時の輪（17.2–4）</h4>息がイダー（左）だけを流れ続けると：<br>一昼夜 → 残り三年<br>二昼夜 → 二年<br>三昼夜 → 一年<br>（さらに続けば）→ 六か月で死</div>
+<div class="card"><h4>歯の乾き（19.3–9）</h4>歯が一本乾く → 三年<br>二本 → 二年／三本 → 一年<br>それ以上 → 六か月／五本 → 五か月<br>六本 → 二か月か<br>歯並び全体 → 一か月／二列 → その半分<br>下唇も → 十日，さらに五日<br>歯・唇・口蓋・舌・口すべて → ただちに死</div>
+</div>
+<p>死期を知ることは，恐れるためではなく，「解脱の道における浄め」として説かれます（19.10）。死期を知ったヨーギンは，上昇の道によって自ら身体を離れることができる，という前提がある。</p>
+</section>
+
+<section id="gods">
+<h2><span class="no">11</span>身体の中の五神と，捨てていく微細身</h2>
+<p>心臓から鼻先まで，五つの原因神が順に並びます（23.10–11）。上昇する個我は，それぞれの神のところで，微細身（プルヤシュタカ）の要素を一つずつ捨てていき，すべて捨てたときシヴァとなります（16.5–7）。オームの音の長さも，同じ五神に当てられます（23.8–9）。</p>
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 380" role="img" aria-label="身体の中の五神の位置と，そこで捨てるもの">
+<g font-size="13">
+<text x="120" y="24" text-anchor="middle" class="mut" font-size="11.5">場所</text><text x="320" y="24" text-anchor="middle" class="mut" font-size="11.5">神</text><text x="520" y="24" text-anchor="middle" class="mut" font-size="11.5">そこで捨てるもの（16.6–7）</text>
+<rect x="230" y="36" width="180" height="40" rx="8" fill="var(--gold)"/><text x="320" y="61" text-anchor="middle" font-weight="700" fill="var(--card)">最高と最低を超えたもの</text><text x="120" y="61" text-anchor="middle">その先</text><text x="520" y="61" text-anchor="middle" class="mut">—</text>
+<rect x="230" y="92" width="180" height="40" rx="8" class="bxP"/><text x="320" y="117" text-anchor="middle" font-weight="700" class="tP">シヴァ</text><text x="120" y="117" text-anchor="middle">鼻先</text><text x="520" y="117" text-anchor="middle">意（マナス）と点</text>
+<rect x="230" y="148" width="180" height="40" rx="8" class="bxP"/><text x="320" y="173" text-anchor="middle" font-weight="700" class="tP">イーシュヴァラ</text><text x="120" y="173" text-anchor="middle">額</text><text x="520" y="173" text-anchor="middle">覚（ブッディ）と我執</text>
+<rect x="230" y="204" width="180" height="40" rx="8" class="bxI"/><text x="320" y="229" text-anchor="middle" font-weight="700" class="tI">ルドラ</text><text x="120" y="229" text-anchor="middle">口蓋の中ほど</text><text x="520" y="229" text-anchor="middle">色と香</text>
+<rect x="230" y="260" width="180" height="40" rx="8" class="bxI"/><text x="320" y="285" text-anchor="middle" font-weight="700" class="tI">ヴィシュヌ</text><text x="120" y="285" text-anchor="middle">喉</text><text x="520" y="285" text-anchor="middle">味</text>
+<rect x="230" y="316" width="180" height="40" rx="8" class="bxI"/><text x="320" y="341" text-anchor="middle" font-weight="700" class="tI">ブラフマー</text><text x="120" y="341" text-anchor="middle">心臓</text><text x="520" y="341" text-anchor="middle">声と触</text>
+<path d="M200 350 L200 50" class="lnA" marker-end="url(#ah)" stroke="var(--accent)" stroke-width="2" fill="none"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker></defs>
+</g></svg></div>
+<figcaption><b>図4　身体の中の五神と，上昇しながら捨てる微細身の要素。</b>場所は 23.10–11，捨てるものは 16.6–7 による。二つの章を組み合わせたのはこのページの整理である。</figcaption>
+</figure>
+<div class="tbl"><table>
+<thead><tr><th>オームの音の長さ（23.8）</th><td>3モーラ</td><td>2モーラ</td><td>1モーラ</td><td>半モーラ</td><td>その半分</td></tr></thead>
+<tr><th>五神（23.9）</th><td>ブラフマー</td><td>ヴィシュヌ</td><td>ルドラ</td><td>イーシュヴァラ</td><td>シヴァ</td></tr>
+</table></div>
+<p class="read">音の長さと神の対応は，列挙の順に並べたもの。→ 対訳：<a href="kalottara350-taiyaku.html#v16-5">16.5–7</a>　<a href="kalottara350-taiyaku.html#v23-8">23.8–11</a></p>
+</section>
+
+<section id="sakala">
+<h2><span class="no">12</span>有分と無分</h2>
+<p>シヴァは「有分」（サカラ，部分をもつ）と「無分」（ニシュカラ，部分をもたない）の二つのあり方であらゆるところにとどまる，と第23章は説きます。身体にあるのが有分，身体を離れたのが無分です（23.2）。</p>
+<div class="cols">
+<div class="card"><h4>有分 <i>sakala</i></h4>花／木／身体の中の神／胡麻（の中の油を含むもの）</div>
+<div class="card"><h4>無分 <i>niṣkala</i></h4>花の香り／木の影／身体を離れた神／胡麻の中の油</div>
+</div>
+<div class="note"><b>松明のたとえ（23.5）</b>　松明を手にした者が物を見てから松明を捨てるように，知によって知られるべきものを見たら，知そのものを捨てよ。第24章でも，意や視線がどこに向いていてもヨーギンのヨーガは途切れない，という（24.4）。</div>
+</section>
+
+<section id="magic">
+<h2><span class="no">13</span>マントラの力：長さ・回数・験</h2>
+<p>プラサーダ・マントラの母音の長さによって，働きが分かれます（15.1–5）。</p>
+<div class="tbl"><table>
+<thead><tr><th>母音の長さ</th><th>微細な働き</th><th>粗大な用法（呪術）</th></tr></thead>
+<tr><td><b>短</b></td><td>罪を焼く</td><td>始めと終わりに phaṭ → 殺害</td></tr>
+<tr><td><b>長</b></td><td>解脱を与える</td><td>phaṭ を伴って → 追放</td></tr>
+<tr><td><b>延長</b>（頭頂に点）</td><td>増益する</td><td>服従させる</td></tr>
+<tr><td colspan="3">始めと終わりに心臓マントラ → 百ヨージャナ先からでも引き寄せる</td></tr>
+</table></div>
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 260" role="img" aria-label="念誦の回数と得られる支配の範囲">
+<g font-size="12.5">
+<text x="150" y="30" text-anchor="end">100万回</text><rect x="160" y="18" width="30" height="16" rx="2" fill="var(--accent)"/><text x="196" y="31">自分の土地の者たちが服従</text>
+<text x="150" y="58" text-anchor="end">150万回</text><rect x="160" y="46" width="45" height="16" rx="2" fill="var(--accent)"/><text x="211" y="59">十の村の住人が服従</text>
+<text x="150" y="86" text-anchor="end">250万回</text><rect x="160" y="74" width="75" height="16" rx="2" fill="var(--accent)"/><text x="241" y="87">地方を服従させる</text>
+<text x="150" y="114" text-anchor="end">300万回</text><rect x="160" y="102" width="90" height="16" rx="2" fill="var(--accent)"/><text x="256" y="115">領主が服従</text>
+<text x="150" y="142" text-anchor="end">350万回</text><rect x="160" y="130" width="105" height="16" rx="2" fill="var(--accent)"/><text x="271" y="143">大地を服従させる</text>
+<text x="150" y="170" text-anchor="end">400万回</text><rect x="160" y="158" width="120" height="16" rx="2" fill="var(--gold)"/><text x="286" y="171">大主宰神を見る</text>
+<text x="150" y="198" text-anchor="end">500万回</text><rect x="160" y="186" width="150" height="16" rx="2" fill="var(--gold)"/><text x="316" y="199">ヴィディヤーダラと等しくなる</text>
+<text x="150" y="226" text-anchor="end">1000万回</text><rect x="160" y="214" width="300" height="16" rx="2" fill="var(--gold)"/><text x="466" y="227">シャンカラを見る</text>
+</g></svg></div>
+<figcaption><b>図5　念誦の回数と果報（15.11–16）。</b>その前提として，五十万回の念誦と一万回のギーの護摩でマントラを「養う」（15.9–10）。</figcaption>
+</figure>
+<h3>八種の験（第20章）</h3>
+<p>マントラの力を示す「験」（プラティヤヤ）が八つ挙げられ，それぞれマントラの組み立てと，息を打ち上げる「上昇の息」（ウドガータ）の回数が定められます。</p>
+<div class="tbl"><table>
+<thead><tr><th>験</th><th>上昇の息の回数など</th></tr></thead>
+<tr><td>火なしに燃やす</td><td>五字の用法で火の円輪の中に</td></tr>
+<tr><td>木を倒す（また生き返らせる）</td><td>五回。ヴァルナの道で養えば木は再び生きる</td></tr>
+<tr><td>縄を硬直させる（また起こす）</td><td>ヴィシュヴァの時に，七百回</td></tr>
+<tr><td>壺を重く・軽くする</td><td>軽くするのは一万回</td></tr>
+<tr><td>領域を越える</td><td>八百回</td></tr>
+<tr><td>種子をなくす</td><td>五百回</td></tr>
+<tr><td>惑星による捕捉・熱病を滅ぼす</td><td>ヴァルナの道で耳に，八百回</td></tr>
+</table></div>
+<p class="read">20.1–3 の列挙（大罪を滅ぼす，を含む）と，その後の用法の説明とは，順序も数も完全には対応しない。誤写も多い。</p>
+</section>
+
+<section id="bliss">
+<h2><span class="no">14</span>解脱の楽：二人の娘のたとえ</h2>
+<p>解脱してシヴァと等しくなった者の楽とはどのようなものか，というスカンダの問いに，シヴァはたとえ話で答えます（第18章）。</p>
+<div class="flow">
+  <div><b>仲のよい二人の娘</b>一人が先に嫁ぎ，もう一人は寂しがる</div><span>→</span>
+  <div><b>「話して」</b>戻ってきた娘に，夫婦の楽を話してとせがむ</div><span>→</span>
+  <div><b>「話せない」</b>たとえでしか言えない，経験しなければ分からない</div><span>→</span>
+  <div><b>怒り</b>「どうして話してくれないの」</div><span>→</span>
+  <div style="border-color:var(--gold);background:var(--gold-soft)"><b>やがて自分も</b>嫁いで本当だったと知り，詫びる</div>
+</div>
+<p>解脱の楽は言葉で解き明かせない（<i>avyutpanna</i>）——経験した者にしか分からない，というのがこのたとえの要点です（18.7）。</p>
+</section>
+
+<section id="gloss">
+<h2><span class="no">15</span>用語集</h2>
+<dl class="gl">
+<dt>プラサーダ<i>prāsāda</i></dt><dd>この聖典の中心のマントラ HAUṂ。五つのブラフマ・マントラはその部分から生じる</dd>
+<dt>ナーダ<i>nāda</i></dt><dd>音。ここでは生き物が息とともにおのずから発している音で，最高の種子とされる</dd>
+<dt>ハンサ<i>haṃsa</i></dt><dd>白鳥。息の出入りの音（ham・sa）にかけて，身体の中の神サダーシヴァを指す</dd>
+<dt>ブラフマ・マントラ<i>brahmamantra</i></dt><dd>イーシャーナ・タットプルシャ・アゴーラ・ヴァーマデーヴァ・サディヨージャータの五つ</dd>
+<dt>支分マントラ<i>aṅgamantra</i></dt><dd>心臓・頭・頂髪・鎧・眼・武器の六つ</dd>
+<dt>カラー<i>kalā</i></dt><dd>入門儀礼で浄める世界の五つの区分（ニヴリッティ・プラティシュター・ヴィディヤー・シャーンティ・シャーンティアティータ）</dd>
+<dt>ディークシャー<i>dīkṣā</i></dt><dd>入門儀礼。諸原理に結ばれた縄を断ち，弟子をシヴァに結びつける</dd>
+<dt>即座の上昇<i>sadyotkrānti</i></dt><dd>入門儀礼やヨーガによって，魂をただちに身体から上昇させること</dd>
+<dt>ヴィシュヴァ<i>viṣuva</i></dt><dd>昼夜平分。身体では左右の鼻孔の息がそろう瞬間</dd>
+<dt>サンクラーンティ<i>saṃkrānti</i></dt><dd>移り。息が左右の脈のあいだを移ること</dd>
+<dt>ナーディー<i>nāḍī</i></dt><dd>脈管。七万二千あり，主要な十本が十の気息を運ぶ</dd>
+<dt>プルヤシュタカ<i>puryaṣṭaka</i></dt><dd>「城の八つ」。声・触・色・味・香・覚・意・我執からなる微細身</dd>
+<dt>有分／無分<i>sakala / niṣkala</i></dt><dd>部分をもつ（身体にある）シヴァ／部分をもたない（身体を離れた）シヴァ</dd>
+<dt>上昇の息<i>udghāta</i></dt><dd>息を下から上へ打ち上げる操作。マントラの用法の回数の単位</dd>
+<dt>十二指の終わり<i>dvādaśānta</i></dt><dd>鼻先から十二指の所。身体を超えた息の終点で，主がとどまる（24.3）</dd>
+<dt>ナイシュティカ<i>naiṣṭhika</i></dt><dd>生涯独身で修行する入門者</dd>
+</dl>
+</section>
+
+</main>
+<footer>
+  <p>この解説は，Muktabodha 電子テキスト E00011（NGMPP B 118/7）の350偈本の部分を整形した本文と，このサイトの和訳をもとに作成しました。章題・図の整理・手順の番号はこのページで補ったものです。図1の半偈の数と重なりの割合は，電子テキストの文字列を機械的に照合して数えた目安です。</p>
+  <p><a href="kalottara350-taiyaku.html">原文と和訳の対訳（解説つき）</a>　／　<a href="kalottara350-text.html">整形テキスト</a>　／　<a href="paramoksanirasa-guide.html">図解 パラモークシャニラーサ</a>　／　<a href="index.html">カーダンバリー トップ</a></p>
+</footer>
+</body>
+</html>
