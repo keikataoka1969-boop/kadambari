@@ -148,8 +148,6 @@ def main():
             src = deva(t)
             out = [f'<div class="{cls}" id="b{bno}">', f'  <span class="ref">{ref}</span>',
                    f'  <div class="src deva" lang="sa">{src}</div>']
-            if typ in ('k', 'r'):
-                out[-1] += f'<div class="src ia vi" lang="sa-Latn">{iast_disp(t)}</div>'
             trh = ''.join(f'<p>{p}</p>' for p in it['tr'])
             line = f'  <div class="tr">{trh}</div>'
             if it['exp']:
