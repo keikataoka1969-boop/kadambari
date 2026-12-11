@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>図解 ナーダ・カーリカー</title>
+<meta name="description" content="バッタ・ラーマカンタ『ナーダ・カーリカー』とアゴーラシヴァの註の内容を、図と表で解説する。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{
+  --bg:#f6f3ec; --card:#fffdf8; --ink:#23201b; --muted:#6c655a; --line:#ddd5c6; --band:#efe9dd;
+  --accent:#1f5f6b; --accent-soft:#dbe9ea; --gold:#9a6b12; --gold-soft:#f5e7c6;
+  --pure:#f3e6c4; --pure-ink:#6d4b07; --impure:#dfe8ea; --impure-ink:#1f4f59; --soul:#eadcef; --soul-ink:#5b3a6b;
+  --red:#a0412d; --red-soft:#f4dfd8; --green:#3d6b2f; --green-soft:#e1ecd9;
+  --f-jp:"Zen Kaku Gothic New",system-ui,sans-serif; --f-head:"Shippori Mincho B1",serif; --f-ia:"Gentium Book Plus",Georgia,serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#191714; --card:#22201c; --ink:#ece6da; --muted:#a69d8e; --line:#3d3830; --band:#2b2823;
+    --accent:#7fc0cb; --accent-soft:#203a3f; --gold:#e0b45c; --gold-soft:#3d321b;
+    --pure:#3d321b; --pure-ink:#f0d08a; --impure:#20363b; --impure-ink:#a9d6de; --soul:#35283b; --soul-ink:#dcc0ea;
+    --red:#e58f7b; --red-soft:#3f2620; --green:#a6cf93; --green-soft:#263321;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#191714; --card:#22201c; --ink:#ece6da; --muted:#a69d8e; --line:#3d3830; --band:#2b2823;
+  --accent:#7fc0cb; --accent-soft:#203a3f; --gold:#e0b45c; --gold-soft:#3d321b;
+  --pure:#3d321b; --pure-ink:#f0d08a; --impure:#20363b; --impure-ink:#a9d6de; --soul:#35283b; --soul-ink:#dcc0ea;
+  --red:#e58f7b; --red-soft:#3f2620; --green:#a6cf93; --green-soft:#263321;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-jp);font-size:16.5px;line-height:1.9;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+i,.ia{font-family:var(--f-ia)}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+nav.toc{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.toc ol{list-style:none;margin:0 auto;padding:8px 16px;display:flex;gap:6px;overflow-x:auto;max-width:1100px;scrollbar-width:thin}
+nav.toc a{display:block;white-space:nowrap;font-size:.8rem;padding:3px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);text-decoration:none;color:var(--ink)}
+nav.toc a b{color:var(--accent);margin-right:4px}
+nav.toc a.out{background:var(--accent);color:var(--card);border-color:var(--accent)}
+header.hero{padding:40px 16px 18px}
+.eyebrow{font-size:.78rem;letter-spacing:.16em;color:var(--gold);font-weight:700}
+h1{font-family:var(--f-head);font-size:clamp(1.9rem,6vw,2.8rem);line-height:1.25;margin:.25em 0 .2em}
+h1 small{display:block;font-family:var(--f-ia);font-weight:400;font-size:.5em;color:var(--muted);margin-top:.3em}
+.lead{font-size:1.02rem}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.btns a{font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--accent);text-decoration:none}
+.btns a.pri{background:var(--accent);color:var(--card)}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:18px 0 6px}
+.summary div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.92rem;line-height:1.7}
+.summary b{display:block;font-family:var(--f-head);font-size:1.05rem;color:var(--accent);margin-bottom:2px}
+section{padding:26px 0 8px;border-top:1px solid var(--line);margin-top:22px}
+h2{font-family:var(--f-head);font-size:1.55rem;line-height:1.35;margin:0 0 .5em;display:flex;gap:.5em;align-items:baseline}
+h2 .no{color:var(--accent);font-size:1.2em}
+h3{font-family:var(--f-head);font-size:1.15rem;margin:1.4em 0 .4em}
+.kk{font-family:var(--f-ia);font-style:italic;color:var(--muted);font-size:.85rem;font-weight:400}
+.read{font-size:.82rem;margin:.2em 0 .8em}
+.read a{text-decoration:none;border-bottom:1px dotted var(--accent)}
+figure{margin:16px 0 20px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 12px 10px}
+figure .sc{overflow-x:auto;-webkit-overflow-scrolling:touch}
+figure svg{display:block;width:100%;height:auto;margin:0 auto}
+figure svg.wide{min-width:560px}
+figcaption{font-size:.82rem;color:var(--muted);margin-top:8px;line-height:1.6}
+figcaption b{color:var(--ink)}
+svg text{font-family:var(--f-jp);fill:var(--ink)}
+svg .ia{font-family:var(--f-ia);font-style:italic}
+svg .mut{fill:var(--muted)}
+svg .acc{fill:var(--accent)}
+svg .gold{fill:var(--gold)}
+svg .ln{stroke:var(--muted);stroke-width:1.4;fill:none}
+svg .lnA{stroke:var(--accent);stroke-width:1.6;fill:none}
+svg .bx{fill:var(--card);stroke:var(--line);stroke-width:1.2}
+svg .bxP{fill:var(--pure);stroke:var(--gold);stroke-width:1}
+svg .bxI{fill:var(--impure);stroke:var(--accent);stroke-width:1}
+svg .bxS{fill:var(--soul);stroke:var(--soul-ink);stroke-width:1;stroke-dasharray:5 3}
+svg .tP{fill:var(--pure-ink)} svg .tI{fill:var(--impure-ink)} svg .tS{fill:var(--soul-ink)}
+.tbl{overflow-x:auto;margin:12px 0 18px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.9rem;line-height:1.6;background:var(--card)}
+th,td{border:1px solid var(--line);padding:6px 9px;vertical-align:top;text-align:left}
+th{background:var(--band);font-weight:700;white-space:nowrap}
+td.c,th.c{text-align:center}
+td.yes{color:var(--green);text-align:center;font-weight:700}
+td.no{color:var(--red);text-align:center}
+.tag{display:inline-block;font-size:.72rem;padding:0 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-left:4px;white-space:nowrap;font-weight:700;vertical-align:1px}
+.tag.g{background:var(--gold-soft);color:var(--gold)}
+.tag.r{background:var(--red-soft);color:var(--red)}
+.note{background:var(--band);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:10px 14px;margin:14px 0;font-size:.93rem}
+.note b:first-child{color:var(--gold)}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin:12px 0}
+.flow>div{flex:1 1 120px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.86rem;line-height:1.55;position:relative}
+.flow>div b{display:block;color:var(--accent);font-size:.95rem}
+.flow>span{align-self:center;color:var(--muted);font-weight:700}
+@media (max-width:560px){.flow{flex-direction:column}.flow>span{transform:rotate(90deg);align-self:center;line-height:1}}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:12px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.9rem;line-height:1.7}
+.card h4{margin:0 0 4px;font-size:1rem;color:var(--accent)}
+.card.op h4{color:var(--red)}
+.pyr{display:flex;flex-direction:column;align-items:center;gap:5px;margin:14px 0}
+.pyr>div{text-align:center;border-radius:8px;padding:6px 10px;font-size:.88rem;line-height:1.5;border:1px solid var(--line)}
+.pyr .l0{width:34%;background:var(--gold);color:var(--card);font-weight:700;border-color:var(--gold)}
+.pyr .l1{width:52%;background:var(--pure)}
+.pyr .l2{width:68%;background:var(--pure)}
+.pyr .l3{width:84%;background:var(--impure)}
+.pyr .l4{width:100%;background:var(--band)}
+.pyr small{display:block;color:var(--muted);font-size:.78rem}
+@media (max-width:560px){.pyr>div{width:100%!important}}
+dl.gl{display:grid;grid-template-columns:minmax(8.5em,auto) 1fr;gap:4px 14px;font-size:.9rem;line-height:1.65}
+dl.gl dt{font-weight:700}
+dl.gl dt i{display:block;font-weight:400;color:var(--muted);font-size:.85em}
+dl.gl dd{margin:0;border-bottom:1px dashed var(--line);padding-bottom:4px}
+@media (max-width:560px){dl.gl{grid-template-columns:1fr}dl.gl dd{padding-left:1em}}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:18px 16px 40px;font-size:.82rem;color:var(--muted);line-height:1.7}
+</style>
+</head>
+<body>
+<nav class="toc" aria-label="目次">
+  <ol>
+    <li><a href="#about"><b>1</b>どんな本か</a></li>
+    <li><a href="#plan"><b>2</b>全体の構成</a></li>
+    <li><a href="#notten"><b>3</b>ナーダは何でないか</a></li>
+    <li><a href="#varna"><b>4</b>音素では表せない</a></li>
+    <li><a href="#sphota"><b>5</b>スポータ批判</a></li>
+    <li><a href="#paramarsa"><b>6</b>考察とナーダ</a></li>
+    <li><a href="#comm"><b>7</b>話し手から聞き手へ</a></li>
+    <li><a href="#stages"><b>8</b>言葉の段階</a></li>
+    <li><a href="#cause"><b>9</b>質料因</a></li>
+    <li><a href="#matrix"><b>10</b>魂でもマーヤーでもない</a></li>
+    <li><a href="#agama"><b>11</b>聖典と儀礼</a></li>
+    <li><a href="#kancuka"><b>12</b>覆いとの区別</a></li>
+    <li><a href="#versions"><b>13</b>二つの本文</a></li>
+    <li><a href="#gloss"><b>14</b>用語集</a></li>
+    <li><a href="nadakarika-taiyaku.html" class="out">対訳へ</a></li>
+  </ol>
+</nav>
+
+<header class="hero wrap">
+  <div class="eyebrow">シャイヴァ・シッダーンタを図で読む</div>
+  <h1>図解 ナーダ・カーリカー<small>Bhaṭṭa Rāmakaṇṭha, <i>Nādakārikā</i> with Aghoraśiva's <i>Vṛtti</i></small></h1>
+  <p class="lead">バッタ・ラーマカンタの『ナーダ・カーリカー』（<i>Nādakārikā</i>）は、言葉がどうして対象を表すのかを論じる、25偈の小品です。耳に聞こえる音でも、音素の並びでもなく、心の中で対象を考察するときの材料となる「内なる言葉」——ナーダ——こそが対象を表す、と論証し、そのナーダの質料因として清浄な物質マハーマーヤーを立てます。南インドのアゴーラシヴァが註を付け、文法家のスポータ説への批判を書き加えました。このページでは、その議論を図と表で整理します。</p>
+  <div class="summary">
+    <div><b>何を論じるか</b>言葉の「表示するもの」（<i>vācaka</i>）は何か。音素・語・文・スポータ・心の認識を順に退け、ナーダに行き着く</div>
+    <div><b>ナーダとは何か</b>物質（非精神）でありながら、36原理のどれとも違うもの。各人ごとに異なり、微細な段階から内なる言葉、さらに粗大な音へと展開する</div>
+    <div><b>何が根にあるか</b>精神は変化しない、変化するのは物質だけ、という二元論。だから言葉は魂の働きではなく、清浄な物質マハーマーヤーから生じる</div>
+  </div>
+  <div class="btns">
+    <a class="pri" href="nadakarika-taiyaku.html">原文と和訳の対訳を読む</a>
+    <a href="nadakarika-taiyaku.html#kada">科段（詳細な目次）</a>
+    <a href="paramoksanirasa-guide.html">図解 パラモークシャニラーサ</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ===================================================== 1 -->
+<section id="about">
+<h2><span class="no">1</span>どんな本か</h2>
+<div class="tbl"><table>
+<tr><th>本文</th><td><i>Nādakārikā</i>「ナーダについての頌」全25偈と奥書の偈1つ。奥書では『ナーダシッディ』（<i>Nādasiddhi</i>、ナーダの論証）と呼ばれる。韻律はギーティ（第6・13偈のみアーリヤー）</td></tr>
+<tr><th>著者</th><td>バッタ・ラーマカンタ（Bhaṭṭa Rāmakaṇṭha）。父はナーラーヤナカンタ。カシミールのシッダーンタ学匠。c. 950–1000</td></tr>
+<tr><th>註釈</th><td>アゴーラシヴァ（Aghoraśiva）。南インド、チダンバラムの学匠。1157年ごろに活動。いわゆる「八論書」（<i>Aṣṭaprakaraṇa</i>）の多くに註を書いた</td></tr>
+<tr><th>底本</th><td>Pierre-Sylvain Filliozat, “Les Nādakārikā de Rāmakaṇṭha,” <i>BEFEO</i> 73 (1984), pp. 223–255 の校訂テクスト</td></tr>
+<tr><th>このサイトの和訳</th><td>サンスクリットからの直接訳。Filliozat の仏訳と註を参照した。デーヴァコーッタイ版（D）との主な違いは対訳ページの「注」に記した</td></tr>
+</table></div>
+
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 170" role="img" aria-label="年表：ラーマカンタ950–1000年頃、アゴーラシヴァ1157年頃">
+  <line x1="40" y1="110" x2="610" y2="110" class="ln"/>
+  <g class="mut" font-size="12">
+    <text x="60" y="130" text-anchor="middle">900</text><text x="160" y="130" text-anchor="middle">1000</text><text x="260" y="130" text-anchor="middle">1100</text>
+    <text x="360" y="130" text-anchor="middle">1200</text><text x="460" y="130" text-anchor="middle">1300</text>
+  </g>
+  <g stroke="var(--line)"><line x1="60" y1="105" x2="60" y2="115"/><line x1="160" y1="105" x2="160" y2="115"/><line x1="260" y1="105" x2="260" y2="115"/><line x1="360" y1="105" x2="360" y2="115"/><line x1="460" y1="105" x2="460" y2="115"/></g>
+  <rect x="110" y="88" width="50" height="16" rx="4" fill="var(--gold)"/>
+  <text x="135" y="52" text-anchor="middle" font-size="14" font-weight="700">バッタ・ラーマカンタ（偈）</text>
+  <text x="135" y="70" text-anchor="middle" font-size="12" class="mut">カシミール　c. 950–1000</text>
+  <rect x="305" y="88" width="20" height="16" rx="4" fill="var(--accent)"/>
+  <text x="335" y="52" text-anchor="middle" font-size="14" font-weight="700">アゴーラシヴァ（註）</text>
+  <text x="335" y="70" text-anchor="middle" font-size="12" class="mut">チダンバラム　1157年ごろ</text>
+  <path d="M175 96 Q 240 70 300 96" class="ln" stroke-dasharray="4 3"/>
+  <text x="40" y="158" font-size="12" class="mut">カシミールで書かれた偈が、約150年後、南インドで註釈された。</text>
+</svg></div>
+<figcaption><b>図1　著者と註釈者の年代。</b>シッダーンタの学問の中心は、この間にカシミールから南インドへ移った。アゴーラシヴァはラーマカンタの著作を読み、自分の註で補い、ときに聖典と調和させている。</figcaption>
+</figure>
+
+<h3>もとは註の一部だった</h3>
+<p>本書には帰敬偈がありません。Filliozat によれば、これらの偈はもともと、ラーマカンタが聖典『サールダトリシャティカーローッタラ』（<i>Sārdhatriśatikālottara</i>）に書いた註の中に、第1章5a（マントラの形成を説く前にナーダを示す箇所）への説明として置かれていました。ラーマカンタは同じ註の第12章で「第1章5a の註を見よ」と自分で参照しているので、偈を自分の註の一部として扱っていたことがわかります。</p>
+<div class="flow">
+  <div><b>『サールダトリシャティカーローッタラ』註</b>第1章5a の説明の中の25偈。帰敬偈なし</div><span>→</span>
+  <div style="border-color:var(--gold);background:var(--gold-soft)"><b>独立の作品</b>抜き出して奥書の第26偈を加える。帰敬偈はないまま</div><span>→</span>
+  <div><b>アゴーラシヴァの註</b>独立の作品として註釈し、自分の帰敬偈を冒頭に置く</div><span>→</span>
+  <div><b>刊本</b>デーヴァコーッタイ『アシュタプラカラナ』（D）、Filliozat 1984 ほか</div>
+</div>
+<p class="read">→ 対訳で読む：<a href="nadakarika-taiyaku.html#b1">註釈者の帰敬偈</a>／<a href="nadakarika-taiyaku.html#b90">奥書の第26偈</a></p>
+</section>
+
+<!-- ===================================================== 2 -->
+<section id="plan">
+<h2><span class="no">2</span>全体の構成</h2>
+<p>Filliozat は本書を二部に分けます。前半（第1–12偈）は「対象を表示するのはナーダである」ことの論証、後半（第13–25偈）は「ナーダは他の原理のどれとも違い、マハーマーヤーを質料因とする」ことの論証です。全体は、第1偈の提題を順に証明していく形になっています。</p>
+<div class="flow">
+  <div><b>§1 提題</b>第1偈。ナーダは十のものと異なる</div><span>→</span>
+  <div><b>§2–5 表示するもの</b>第2–12偈。音素・語・文・心の認識を退け、ナーダを立てる</div><span>→</span>
+  <div><b>§6–10 原理との区別</b>第13–23偈。心の器官・魂・マーヤー・覆いと区別し、質料因を立てる</div><span>→</span>
+  <div><b>§11 結論</b>第24–25偈。言葉の発信と受信</div>
+</div>
+
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 348" role="img" aria-label="節ごとの音節数。偈と註に分けた横棒グラフ">
+<rect x="232" y="8" width="12" height="10" fill="var(--gold)"/><text x="248" y="17" font-size="11" class="mut">偈</text><rect x="276" y="8" width="12" height="10" fill="var(--accent)"/><text x="292" y="17" font-size="11" class="mut">註</text>
+<text x="224" y="44" text-anchor="end" font-size="11.5"><tspan class="acc" font-weight="700">§1</tspan> 序——帰敬と提題</text>
+<rect x="232" y="33" width="16.0" height="15" fill="var(--gold)"/>
+<rect x="248.0" y="33" width="81.3" height="15" fill="var(--accent)" opacity=".55"/>
+<text x="335.3" y="45" font-size="11" class="mut">201</text>
+<text x="224" y="68" text-anchor="end" font-size="11.5"><tspan class="acc" font-weight="700">§2</tspan> 音素・語・文は表示するもので…</text>
+<rect x="232" y="57" width="107.9" height="15" fill="var(--gold)"/>
+<rect x="339.9" y="57" width="228.4" height="15" fill="var(--accent)" opacity=".55"/>
+<text x="574.3" y="69" font-size="11" class="mut">695</text>
+<text x="224" y="92" text-anchor="end" font-size="11.5"><tspan class="acc" font-weight="700">§3</tspan> 付論——スポータ説の批判</text>
+<rect x="232.0" y="81" width="360.0" height="15" fill="var(--accent)"/>
+<text x="598.0" y="93" font-size="11" class="mut">744</text>
+<text x="224" y="116" text-anchor="end" font-size="11.5"><tspan class="acc" font-weight="700">§4</tspan> 内的な認識を表示するものとす…</text>
+<rect x="232" y="105" width="49.4" height="15" fill="var(--gold)"/>
+<rect x="281.4" y="105" width="160.2" height="15" fill="var(--accent)" opacity=".55"/>
+<text x="447.5" y="117" font-size="11" class="mut">433</text>
+<text x="224" y="140" text-anchor="end" font-size="11.5"><tspan class="acc" font-weight="700">§5</tspan> ナーダこそが表示するものである</text>
+<rect x="232" y="129" width="36.8" height="15" fill="var(--gold)"/>
+<rect x="268.8" y="129" width="183.4" height="15" fill="var(--accent)" opacity=".55"/>
+<text x="458.2" y="141" font-size="11" class="mut">455</text>
+<text x="224" y="164" text-anchor="end" font-size="11.5"><tspan class="acc" font-weight="700">§6</tspan> ナーダは統覚・意・我執・未顕…</text>
+<rect x="232" y="153" width="33.9" height="15" fill="var(--gold)"/>
+<rect x="265.9" y="153" width="106.9" height="15" fill="var(--accent)" opacity=".55"/>
+<text x="378.8" y="165" font-size="11" class="mut">291</text>
+<text x="224" y="188" text-anchor="end" font-size="11.5"><tspan class="acc" font-weight="700">§7</tspan> ナーダは生じ滅するもの——質…</text>
+<rect x="232" y="177" width="49.8" height="15" fill="var(--gold)"/>
+<rect x="281.8" y="177" width="80.3" height="15" fill="var(--accent)" opacity=".55"/>
+<text x="368.2" y="189" font-size="11" class="mut">269</text>
+<text x="224" y="212" text-anchor="end" font-size="11.5"><tspan class="acc" font-weight="700">§8</tspan> マハーマーヤーは行為能力・個…</text>
+<rect x="232" y="201" width="52.3" height="15" fill="var(--gold)"/>
+<rect x="284.3" y="201" width="63.9" height="15" fill="var(--accent)" opacity=".55"/>
+<text x="354.1" y="213" font-size="11" class="mut">240</text>
+<text x="224" y="236" text-anchor="end" font-size="11.5"><tspan class="acc" font-weight="700">§9</tspan> 聖典による論証</text>
+<rect x="232" y="225" width="37.7" height="15" fill="var(--gold)"/>
+<rect x="269.7" y="225" width="104.5" height="15" fill="var(--accent)" opacity=".55"/>
+<text x="380.3" y="237" font-size="11" class="mut">294</text>
+<text x="224" y="260" text-anchor="end" font-size="11.5"><tspan class="acc" font-weight="700">§10</tspan> ナーダは覆い（カンチュカ）と…</text>
+<rect x="232" y="249" width="13.5" height="15" fill="var(--gold)"/>
+<rect x="245.5" y="249" width="27.1" height="15" fill="var(--accent)" opacity=".55"/>
+<text x="278.6" y="261" font-size="11" class="mut">84</text>
+<text x="224" y="284" text-anchor="end" font-size="11.5"><tspan class="acc" font-weight="700">§11</tspan> 結論——各人の言葉の能力</text>
+<rect x="232" y="273" width="34.4" height="15" fill="var(--gold)"/>
+<rect x="266.4" y="273" width="46.5" height="15" fill="var(--accent)" opacity=".55"/>
+<text x="318.8" y="285" font-size="11" class="mut">167</text>
+<text x="224" y="308" text-anchor="end" font-size="11.5"><tspan class="acc" font-weight="700">§12</tspan> 結び</text>
+<rect x="232" y="297" width="17.9" height="15" fill="var(--gold)"/>
+<rect x="249.9" y="297" width="26.1" height="15" fill="var(--accent)" opacity=".55"/>
+<text x="282.0" y="309" font-size="11" class="mut">91</text>
+<line x1="232" y1="26" x2="232" y2="318" stroke="var(--line)"/>
+<text x="232" y="340" font-size="11" class="mut">数字は音節数（偈＋註）</text></svg></div>
+<figcaption><b>図2　節ごとの分量（音節数）。</b>金は偈、青は註。このサイトの対訳の本文を音節（母音）の数で数えた。註の中で最も長いのは §3 のスポータ批判で、ラーマカンタの偈には対応する箇所がない。アゴーラシヴァが付け加えた議論である。</figcaption>
+</figure>
+<p class="read">→ 対訳で読む：<a href="nadakarika-taiyaku.html#map">全体の地図</a>／<a href="nadakarika-taiyaku.html#kada">科段</a></p>
+</section>
+
+<!-- ===================================================== 3 -->
+<section id="notten">
+<h2><span class="no">3</span>ナーダは何でないか：消去法の論証</h2>
+<p>第1偈は「ナーダは、統覚・我想・意とも、ヴィディヤー・ラーガ・カラーとも、マーヤー・個我・その能力とも、音声とも異なるものとして見出される」と言います。挙げられたものは三つずつの組になっていて、そのあとに耳に聞こえる音声が加わります。本書の残りは、この一つ一つについて「ナーダではない」理由を示すことに当てられます。</p>
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 430" role="img" aria-label="原理の階層とナーダの位置。ナーダはマハーマーヤーから展開し、ほかの原理はすべて退けられる">
+  <defs><marker id="arA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs>
+  <text x="20" y="20" font-size="12" font-weight="700" class="mut">物質の階層（上ほど微細）</text>
+  <text x="400" y="20" font-size="12" font-weight="700" class="acc">ナーダの展開</text>
+  <!-- left stack -->
+  <rect x="20" y="32" width="320" height="38" rx="8" class="bxP"/>
+  <text x="34" y="50" font-size="13" font-weight="700" class="tP">清浄な道</text><text x="34" y="64" font-size="11" class="tP">マハーマーヤー（ビンドゥ）から展開</text>
+  <text x="326" y="56" font-size="13" text-anchor="end" class="acc" font-weight="700">質料因 ✓</text>
+  <g font-size="13">
+    <rect x="20" y="80" width="320" height="34" rx="8" class="bxI"/><text x="34" y="102" class="tI" font-weight="700">マーヤー</text><text x="326" y="102" text-anchor="end" fill="var(--red)">✗ k.20</text>
+    <rect x="20" y="122" width="320" height="34" rx="8" class="bxI"/><text x="34" y="144" class="tI" font-weight="700">カラー・ヴィディヤー・ラーガ<tspan font-weight="400" font-size="11">（覆い）</tspan></text><text x="326" y="144" text-anchor="end" fill="var(--red)">✗ k.23</text>
+    <rect x="20" y="164" width="320" height="34" rx="8" class="bxI"/><text x="34" y="186" class="tI" font-weight="700">未顕現<tspan font-weight="400" font-size="11">（原質・グナの原因）</tspan></text><text x="326" y="186" text-anchor="end" fill="var(--red)">✗ k.13</text>
+    <rect x="20" y="206" width="320" height="34" rx="8" class="bxI"/><text x="34" y="228" class="tI" font-weight="700">統覚・我執・意</text><text x="326" y="228" text-anchor="end" fill="var(--red)">✗ kk.1, 13</text>
+    <rect x="20" y="248" width="320" height="34" rx="8" class="bxI"/><text x="34" y="270" class="tI" font-weight="700">身体・感官<tspan font-weight="400" font-size="11">（我執の変化物）</tspan></text><text x="326" y="270" text-anchor="end" fill="var(--red)">✗ k.13</text>
+    <rect x="20" y="290" width="320" height="34" rx="8" class="bx"/><text x="34" y="312" font-weight="700">音声・音素・語・文</text><text x="326" y="312" text-anchor="end" fill="var(--red)">✗ kk.2–7</text>
+  </g>
+  <rect x="20" y="352" width="320" height="50" rx="8" class="bxS"/>
+  <text x="34" y="373" font-size="13" font-weight="700" class="tS">個我とその能力（精神 <tspan class="ia">cit</tspan>）</text>
+  <text x="34" y="391" font-size="11" class="tS">物質の階層の外。変化しない</text>
+  <text x="326" y="382" font-size="13" text-anchor="end" fill="var(--red)">✗ kk.18–20</text>
+  <!-- right chain -->
+  <g font-size="12">
+    <rect x="390" y="32" width="230" height="44" rx="8" class="bxP"/>
+    <text x="505" y="51" text-anchor="middle" font-weight="700" class="tP">最高のナーダ</text>
+    <text x="505" y="67" text-anchor="middle" font-size="11" class="tP">マハーマーヤー・クンダリニー</text>
+    <rect x="390" y="118" width="230" height="44" rx="8" class="bx"/>
+    <text x="505" y="137" text-anchor="middle" font-weight="700">微細なナーダ</text>
+    <text x="505" y="153" text-anchor="middle" font-size="11" class="mut">未顕現の段階（k.14）</text>
+    <rect x="390" y="204" width="230" height="44" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+    <text x="505" y="223" text-anchor="middle" font-weight="700" class="acc">内なる囁き</text>
+    <text x="505" y="239" text-anchor="middle" font-size="11" class="acc">表示するもの（k.11）・各人ごと</text>
+    <rect x="390" y="290" width="230" height="44" rx="8" class="bx"/>
+    <text x="505" y="309" text-anchor="middle" font-weight="700">粗大な音として顕われる</text>
+    <text x="505" y="325" text-anchor="middle" font-size="11" class="mut">音はナーダを顕わすだけ（k.12 註）</text>
+  </g>
+  <path d="M505 78 L505 114" class="lnA" marker-end="url(#arA)"/>
+  <path d="M505 164 L505 200" class="lnA" marker-end="url(#arA)"/>
+  <path d="M505 250 L505 286" class="lnA" marker-end="url(#arA)"/>
+  <path d="M388 52 L342 52" class="lnA" stroke-dasharray="4 3"/>
+  <path d="M388 312 L342 312" class="ln" stroke-dasharray="4 3"/>
+  <text x="390" y="372" font-size="11.5" class="mut">左の階層のどれも、ナーダの原因でも</text>
+  <text x="390" y="390" font-size="11.5" class="mut">ナーダそのものでもない。ナーダは</text>
+  <text x="390" y="408" font-size="11.5" class="mut">清浄な物質の側から下りてくる。</text>
+</svg></div>
+<figcaption><b>図3　原理の階層とナーダの位置。</b>左は第1偈などで「ナーダではない」とされるもの（✗の横は退ける偈）。右はナーダの展開。ナーダは物質だが、不浄なマーヤーから生じる原理ではなく、その上にある清浄な物質マハーマーヤーから生じる。</figcaption>
+</figure>
+
+<div class="tbl"><table>
+<tr><th>候補</th><th>ナーダでない理由</th><th class="c">偈</th><th class="c">対訳</th></tr>
+<tr><td>統覚・我執・意</td><td>原理はそれぞれ自分の結果（確定・企て・注意）から推論されて確立する。別の結果の原因とする根拠はない</td><td class="c">1, 13</td><td class="c"><a href="nadakarika-taiyaku.html#s6">§6</a></td></tr>
+<tr><td>身体・感官</td><td>我執の変化物。言葉とははたらきが違う</td><td class="c">13</td><td class="c"><a href="nadakarika-taiyaku.html#s6">§6</a></td></tr>
+<tr><td>未顕現</td><td>三グナの原因としてのみ確立している</td><td class="c">13</td><td class="c"><a href="nadakarika-taiyaku.html#s6">§6</a></td></tr>
+<tr><td>カラー・ヴィディヤー・ラーガ</td><td>はたらきは魂の行為・知の開示と欲求。ナーダのはたらきは別</td><td class="c">23</td><td class="c"><a href="nadakarika-taiyaku.html#s10">§10</a></td></tr>
+<tr><td>マーヤー</td><td>ナーダの質料因は非精神だが清浄で、マーヤーの上にある</td><td class="c">20</td><td class="c"><a href="nadakarika-taiyaku.html#s8">§8</a></td></tr>
+<tr><td>個我・その能力</td><td>精神は変化しない。言葉と内属関係をもたない</td><td class="c">18–20</td><td class="c"><a href="nadakarika-taiyaku.html#s8">§8</a></td></tr>
+<tr><td>音声・音素</td><td>音声は生じて滅びるので別の原因を要する。音素は順にしか存在せず、意味を表せない</td><td class="c">2–7</td><td class="c"><a href="nadakarika-taiyaku.html#s2">§2</a></td></tr>
+</table></div>
+<div class="note"><b>原理は結果から知られる</b>　アゴーラシヴァの論法の土台は、「どの原理も、それを定義する結果から推論されて確立する」という考えです。統覚は「これは壺だ」という確定から知られる。だから統覚に、確定以外の結果（たとえば言葉）を帰すことはできません。同じ論法が、第1偈・第13偈・第23偈の註で繰り返されます。</div>
+</section>
+
+<!-- ===================================================== 4 -->
+<section id="varna">
+<h2><span class="no">4</span>音素では意味を表せない</h2>
+<p>ミーマーンサー学派は、意味を表すのは音素（<i>varṇa</i>）だと考えました。意味の理解は音素を聞いたすぐ後に起こるからです。ラーマカンタはこれを、「牛」を意味する <i>gauḥ</i> という語を例に退けます。</p>
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 230" role="img" aria-label="音素は順に生じて滅びる。最後の ḥ の瞬間には g と au は存在しない">
+  <text x="20" y="22" font-size="12" class="mut">時間 →</text>
+  <line x1="90" y1="34" x2="560" y2="34" class="ln"/>
+  <text x="20" y="72" font-size="15" class="ia" font-weight="700">gauḥ</text>
+  <text x="20" y="88" font-size="11" class="mut">牛</text>
+  <rect x="100" y="56" width="90" height="28" rx="5" fill="var(--band)" stroke="var(--line)"/><text x="145" y="75" text-anchor="middle" class="ia" font-size="15">g</text>
+  <rect x="200" y="56" width="90" height="28" rx="5" fill="var(--band)" stroke="var(--line)"/><text x="245" y="75" text-anchor="middle" class="ia" font-size="15">au</text>
+  <rect x="400" y="56" width="90" height="28" rx="5" fill="var(--gold-soft)" stroke="var(--gold)"/><text x="445" y="75" text-anchor="middle" class="ia" font-size="15">ḥ</text>
+  <text x="20" y="142" font-size="15" class="ia" font-weight="700">aśvaḥ</text>
+  <text x="20" y="158" font-size="11" class="mut">馬</text>
+  <rect x="100" y="126" width="60" height="28" rx="5" fill="var(--band)" stroke="var(--line)"/><text x="130" y="145" text-anchor="middle" class="ia" font-size="15">a</text>
+  <rect x="170" y="126" width="70" height="28" rx="5" fill="var(--band)" stroke="var(--line)"/><text x="205" y="145" text-anchor="middle" class="ia" font-size="15">śv</text>
+  <rect x="250" y="126" width="60" height="28" rx="5" fill="var(--band)" stroke="var(--line)"/><text x="280" y="145" text-anchor="middle" class="ia" font-size="15">a</text>
+  <rect x="400" y="126" width="90" height="28" rx="5" fill="var(--gold-soft)" stroke="var(--gold)"/><text x="445" y="145" text-anchor="middle" class="ia" font-size="15">ḥ</text>
+  <line x1="445" y1="40" x2="445" y2="176" stroke="var(--red)" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <text x="445" y="194" text-anchor="middle" font-size="12" fill="var(--red)">この瞬間にあるのは ḥ だけ</text>
+  <text x="505" y="74" font-size="13">→ 牛？</text>
+  <text x="505" y="144" font-size="13">→ 馬？</text>
+  <text x="20" y="220" font-size="12" class="mut">前の音素は発音されるとすぐ滅びる（第2偈）。最後の ḥ だけでは、どちらの語か区別できない（第5偈）。</text>
+</svg></div>
+<figcaption><b>図4　音素は順にしか存在しない。</b>音素が意味を表すには、一定の順序で互いに限定し合っていなければならない。しかし音素は同時に存在しないので、互いに助け合えない。最後の ḥ が牛を表すなら、aśvaḥ の ḥ も牛を表してしまう。</figcaption>
+</figure>
+<div class="tbl"><table>
+<tr><th>相手の主張</th><th>反論の要点</th><th class="c">偈</th><th class="c">対訳</th></tr>
+<tr><td>音素が表示する（ミーマーンサー）</td><td>発音されるとすぐ滅び、順にしか存在しない。互いに限定されないので、意味を表すのに適さない</td><td class="c">2</td><td class="c"><a href="nadakarika-taiyaku.html#h2-1">2.1</a></td></tr>
+<tr><td>語（語基＋接辞）や文（行為と行為要素）が表示する</td><td>音素と別の語や文は聞かれない。知覚に否定されたものは、推論でも立てられない</td><td class="c">3–4</td><td class="c"><a href="nadakarika-taiyaku.html#h2-2">2.2</a></td></tr>
+<tr><td>最後の音素 ḥ が表示する</td><td>そのとき g と au はもうない。限定されない ḥ なら、aśvaḥ や puruṣaḥ でも牛が理解されてしまう</td><td class="c">5</td><td class="c"><a href="nadakarika-taiyaku.html#h2-3">2.3</a></td></tr>
+<tr><td>前の音素の残存印象を伴う最後の音素が表示する（シャバラ）</td><td>残存印象は、それを残したもの（音素）の想起を生むだけで、対象の知は生まない</td><td class="c">6–7</td><td class="c"><a href="nadakarika-taiyaku.html#h2-4">2.4</a></td></tr>
+<tr><td>想起された音素と知覚された音素の集合が語である</td><td>想起された灯火が対象を照らすことはない</td><td class="c">7 註</td><td class="c"><a href="nadakarika-taiyaku.html#b23">2.4</a></td></tr>
+</table></div>
+<div class="note"><b>典拠</b>　第7偈は、マンダナミシュラ『スポータシッディ』第6偈にきわめて近く、アゴーラシヴァはその偈を引用しています。Filliozat によれば、本書で他の学派の作品からそのまま借りた唯一の例です。音素説に対するここまでの批判は、文法家がミーマーンサーを批判するのと同じ筋道です。</div>
+</section>
+
+<!-- ===================================================== 5 -->
+<section id="sphota">
+<h2><span class="no">5</span>スポータ批判：どの道も行き止まり</h2>
+<p>音素が意味を表せないなら、文法家は「音素とは別の、分割されない言葉の本体」を立てます。それがスポータ（<i>sphoṭa</i>）です。音素によって顕現され、孔雀の卵の液のように分割されないが、多くの音素として現れる。語のスポータと文のスポータがあり、遍在し常住である——。ラーマカンタはスポータに触れていませんが、アゴーラシヴァはここで長い批判を加えます。</p>
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 330" role="img" aria-label="スポータ批判の分岐図。別か同じか、どう顕現するか、遍在常住か、どれも成り立たない">
+  <rect x="245" y="10" width="150" height="34" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+  <text x="320" y="32" text-anchor="middle" font-size="14" font-weight="700" class="acc">スポータ</text>
+  <g class="ln"><path d="M320 44 L320 58 L110 58 L110 72"/><path d="M320 58 L320 72"/><path d="M320 58 L530 58 L530 72"/></g>
+  <g font-size="12.5" font-weight="700" text-anchor="middle">
+    <rect x="20" y="72" width="180" height="30" rx="6" class="bx"/><text x="110" y="92">① 音素と別か</text>
+    <rect x="230" y="72" width="180" height="30" rx="6" class="bx"/><text x="320" y="92">② どう顕現されるか</text>
+    <rect x="440" y="72" width="180" height="30" rx="6" class="bx"/><text x="530" y="92">③ 遍在・常住か</text>
+  </g>
+  <g class="ln"><path d="M110 102 L110 114 L60 114 L60 124"/><path d="M110 114 L160 114 L160 124"/><path d="M320 102 L320 114 L270 114 L270 124"/><path d="M320 114 L370 114 L370 124"/><path d="M530 102 L530 114 L480 114 L480 124"/><path d="M530 114 L580 114 L580 124"/></g>
+  <g font-size="11.5" text-anchor="middle">
+    <rect x="18" y="124" width="86" height="26" rx="5" class="bx"/><text x="61" y="141">別である</text>
+    <rect x="116" y="124" width="88" height="26" rx="5" class="bx"/><text x="160" y="141">別でない</text>
+    <rect x="226" y="124" width="88" height="26" rx="5" class="bx"/><text x="270" y="141">多くの音素で</text>
+    <rect x="326" y="124" width="88" height="26" rx="5" class="bx"/><text x="370" y="141">一つの音素で</text>
+    <rect x="436" y="124" width="88" height="26" rx="5" class="bx"/><text x="480" y="141">遍在なら</text>
+    <rect x="536" y="124" width="88" height="26" rx="5" class="bx"/><text x="580" y="141">常住なら</text>
+  </g>
+  <g class="ln"><path d="M61 150 L61 166"/><path d="M160 150 L160 166"/><path d="M270 150 L270 166"/><path d="M370 150 L370 166"/><path d="M480 150 L480 166"/><path d="M580 150 L580 166"/></g>
+  <g font-size="11" fill="var(--red)">
+    <rect x="12" y="166" width="98" height="118" rx="6" fill="var(--red-soft)" stroke="none"/>
+    <text x="20" y="184">知覚されうるのに</text><text x="20" y="200">知覚されない</text><text x="20" y="216">（兎の角）</text><text x="20" y="236">合図のように</text><text x="20" y="252">知らせるものなら</text><text x="20" y="268">知覚が必要</text>
+    <rect x="114" y="166" width="94" height="118" rx="6" fill="var(--red-soft)" stroke="none"/>
+    <text x="122" y="184">音素そのもの。</text><text x="122" y="200">hasta と kara</text><text x="122" y="216">のような同義語</text><text x="122" y="236">→ 音素説の</text><text x="122" y="252">難点がそのまま</text>
+    <rect x="222" y="166" width="96" height="118" rx="6" fill="var(--red-soft)" stroke="none"/>
+    <text x="230" y="184">ḥ の時に g, au</text><text x="230" y="200">はもうない。</text><text x="230" y="216">残存印象を</text><text x="230" y="232">加えても同じ</text><text x="230" y="252">（第5–7偈の</text><text x="230" y="268">難点）</text>
+    <rect x="322" y="166" width="96" height="118" rx="6" fill="var(--red-soft)" stroke="none"/>
+    <text x="330" y="184">g だけで</text><text x="330" y="200">go（牛）・</text><text x="330" y="216">gavaya（野牛）・</text><text x="330" y="232">gagana（空）…</text><text x="330" y="252">すべてが顕れ</text><text x="330" y="268">区別できない</text>
+    <rect x="432" y="166" width="96" height="118" rx="6" fill="var(--red-soft)" stroke="none"/>
+    <text x="440" y="184">一人が発音</text><text x="440" y="200">すれば、別の</text><text x="440" y="216">場所の人にも</text><text x="440" y="232">意味がわかる</text><text x="440" y="252">ことになる</text>
+    <rect x="532" y="166" width="96" height="118" rx="6" fill="var(--red-soft)" stroke="none"/>
+    <text x="540" y="184">一度顕れたら</text><text x="540" y="200">違いを加え</text><text x="540" y="216">られず、別の</text><text x="540" y="232">時にも理解が</text><text x="540" y="252">続いてしまう</text>
+  </g>
+  <text x="320" y="314" text-anchor="middle" font-size="12.5" font-weight="700">どの分岐でも成り立たない → 「まったく知られていないスポータを想定する理由はない」</text>
+</svg></div>
+<figcaption><b>図5　アゴーラシヴァのスポータ批判の分岐。</b>①スポータと音素の関係、②音素による顕現の仕方、③遍在・常住という性質、の三つを順に問い、どの選択肢も行き止まりになることを示す。</figcaption>
+</figure>
+<div class="cols">
+  <div class="card"><h4>作用因と「知らせるもの」</h4>感官は、それ自体は知覚されなくても、結果を生み出す「作用因」（<i>kāraka</i>）なので、結果から推論できる。これに対し、目くばせのような合図は、知覚されてはじめて意味を伝える「知らせるもの」（<i>jñāpaka</i>）。スポータも意味との取り決めによって意味を知らせるのだから後者であり、知覚されないまま働くことはできない。</div>
+  <div class="card"><h4>孔雀の卵の液</h4>無色の液が、やがて多彩な羽の模様に展開する。分割されないものが多様に現れることの比喩。Filliozat によれば、シュリーカンタ『ラトナトラヤ』では、同じ比喩が言葉のパシュヤンティー段階の説明に使われている。</div>
+</div>
+<p class="read">→ 対訳で読む：<a href="nadakarika-taiyaku.html#s3">§3 付論——スポータ説の批判</a></p>
+</section>
+
+<!-- ===================================================== 6 -->
+<section id="paramarsa">
+<h2><span class="no">6</span>「考察」とナーダ</h2>
+<p>音素も語もスポータもだめなら、話し手の心にある認識そのものが表示するのではないか——第8偈の相手はそう考えます。話し手はまず対象を統覚で確定し、それに合う語を思い浮かべ、それから声に出す。この認識こそが表示するものだ、というのです。ラーマカンタは、この考えを二段階で退け、ナーダに行き着きます。</p>
+<div class="flow">
+  <div><b>第8偈の主張</b>語が統覚に上った認識が、表示するもの</div><span>→</span>
+  <div><b>第9偈の反論</b>対象がそのまま心に入っただけなら、表すもの＝表されるもの。区別がない</div><span>→</span>
+  <div><b>第10偈の修正</b>認識は対象についての「考察」（<i>vimarśa / parāmarśa</i>）なので区別がある</div><span>→</span>
+  <div style="border-color:var(--accent);background:var(--accent-soft)"><b>第11偈の答え</b>考察は認める。しかし考察を生む原因、その材料である内なる言葉＝ナーダこそが表示するもの</div>
+</div>
+<div class="cols">
+  <div class="card"><h4>考察とは何か</h4>Filliozat は、アゴーラシヴァ自身の『ラトナトラヤ』註から意味を補う。目の前の個物を、ただ見るだけの無分別の知覚から、「これは赤くて丸い壺だ」という、類や性質で限定された有分別の知へ移る心のはたらき。その材料が言葉である。語は個物ではなく、類に限定された個物に対応するので、この操作にふさわしい。</div>
+  <div class="card"><h4>なぜ原因が要るのか</h4>外の対象は、眼などがそれを対象として与えたときにだけ、統覚によって確定される。同じように、内で統覚が考察するにも、何かが対象を与えなければならない。さもなければ、いつでもあらゆるものを考察してしまう。その「与えるもの」がナーダである（第11偈の註）。</div>
+</div>
+<div class="note"><b>言葉なしの認識はない</b>　第12偈は「ナーダによって考察されていないものは、存在していても存在しないものと見なされる」と言い、アゴーラシヴァはバルトリハリ『ヴァーキヤパディーヤ』の有名な偈を引きます——「世間には、言葉の随伴なしにある認識は存在しない」。ナーダはあらゆる認識の基本要因であり、言葉による認識ではなおさら、ただ一つの表示するものだ、という主張です。</div>
+<p class="read">→ 対訳で読む：<a href="nadakarika-taiyaku.html#s4">§4 内的な認識を表示するものとする説</a>／<a href="nadakarika-taiyaku.html#s5">§5 ナーダこそが表示するものである</a></p>
+</section>
+
+<!-- ===================================================== 7 -->
+<section id="comm">
+<h2><span class="no">7</span>話し手から聞き手へ</h2>
+<p>ナーダは各人ごとに別々です。では、話し手のナーダがどうして聞き手に意味を伝えるのか。答えは結論の二偈にあります。第24偈が話し手の側（発信）、第25偈が聞き手の側（受信）を述べます（Filliozat）。</p>
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 300" role="img" aria-label="話し手のナーダが粗大な音を生み、その音が聞き手のナーダを顕現させて、聞き手に対象の知が生じる">
+  <defs><marker id="arB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs>
+  <rect x="8" y="8" width="230" height="250" rx="12" class="bxS"/>
+  <rect x="402" y="8" width="230" height="250" rx="12" class="bxS"/>
+  <text x="123" y="32" text-anchor="middle" font-size="14" font-weight="700" class="tS">話し手</text>
+  <text x="517" y="32" text-anchor="middle" font-size="14" font-weight="700" class="tS">聞き手</text>
+  <g font-size="12" text-anchor="middle">
+    <rect x="28" y="46" width="190" height="40" rx="7" class="bx"/><text x="123" y="63">対象を統覚で確定する</text><text x="123" y="78" font-size="11" class="mut">蹄・喉袋をもつもの</text>
+    <rect x="28" y="110" width="190" height="48" rx="7" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="123" y="129" class="acc" font-weight="700">ナーダが内なる語をつくる</text><text x="123" y="148" font-size="11" class="acc">「gauḥ」による考察</text>
+    <rect x="28" y="182" width="190" height="40" rx="7" class="bx"/><text x="123" y="199">外に顕わす</text><text x="123" y="214" font-size="11" class="mut">第24偈</text>
+    <rect x="422" y="182" width="190" height="40" rx="7" class="bx"/><text x="517" y="199">音が聞き手のナーダを顕現</text><text x="517" y="214" font-size="11" class="mut">第25偈前半</text>
+    <rect x="422" y="110" width="190" height="48" rx="7" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="517" y="129" class="acc" font-weight="700">聞き手のナーダが考察</text><text x="517" y="148" font-size="11" class="acc">内なる語「gauḥ」</text>
+    <rect x="422" y="46" width="190" height="40" rx="7" class="bx"/><text x="517" y="63">対象の知が生じる</text><text x="517" y="78" font-size="11" class="mut">第25偈後半</text>
+  </g>
+  <path d="M123 88 L123 106" class="lnA" marker-end="url(#arB)"/>
+  <path d="M123 160 L123 178" class="lnA" marker-end="url(#arB)"/>
+  <path d="M517 180 L517 162" class="lnA" marker-end="url(#arB)"/>
+  <path d="M517 108 L517 90" class="lnA" marker-end="url(#arB)"/>
+  <path d="M220 202 L418 202" class="lnA" marker-end="url(#arB)"/>
+  <rect x="262" y="176" width="116" height="52" rx="8" fill="var(--band)" stroke="var(--line)"/>
+  <text x="320" y="196" text-anchor="middle" font-size="12" font-weight="700">粗大な音</text>
+  <text x="320" y="216" text-anchor="middle" font-size="14" class="ia">g · au · ḥ</text>
+  <text x="320" y="282" text-anchor="middle" font-size="12" class="mut">音そのものは意味を運ばない。聞き手自身のナーダを呼び覚ますだけ。</text>
+</svg></div>
+<figcaption><b>図6　言葉の発信と受信。</b>話し手のナーダが内に語をつくり（考察）、それを粗大な音として外に顕わす。その音が聞き手の中のナーダを顕現させ、聞き手のナーダが聞き手自身に対象の知を生む。ナーダは各人ごとに別々で、両者をつなぐのは音だけである。</figcaption>
+</figure>
+<div class="note"><b>聖典の文言との調和</b>　聖典『パラーキヤ』は「前の音素から生じた残存印象を伴う最後の音素が表示するもの」と、ミーマーンサーと同じ言い方をしています。アゴーラシヴァは、音素はナーダを顕現させて表示に役立つので、「表示するもの」という名を転用（<i>upacāra</i>）したのだ、と解して、聖典とラーマカンタの説を調和させます（第12偈の註）。音素の地位は、図6の「粗大な音」の位置にあたります。</div>
+<p class="read">→ 対訳で読む：<a href="nadakarika-taiyaku.html#h5-2">5.2 話し手のナーダと聞き手のナーダ</a>／<a href="nadakarika-taiyaku.html#s11">§11 結論</a></p>
+</section>
+
+<!-- ===================================================== 8 -->
+<section id="stages">
+<h2><span class="no">8</span>言葉の段階</h2>
+<p>シャイヴァ・シッダーンタの二元論では、言葉は純粋な物質で、いくつかの段階を経て展開します。Filliozat の序論によれば、耳に聞こえる粗大な言葉ヴァイカリー、思考の材料となる心の言葉マディヤマー、ヨーギンや超人的存在だけが接するパシュヤンティーとパラーの二つの微細な状態があります。ナーダは、この四つの状態すべてを通じた物質を指す語です。本書が使うのは、次のような区別です。</p>
+<div class="pyr">
+  <div class="l0">最高のナーダ＝マハーマーヤー<small style="color:inherit">清浄な物質。ビンドゥ、クンダリニーなど（第16–17偈）</small></div>
+  <div class="l1">微細なナーダ<small>未顕現であるので「微細」（第14偈）</small></div>
+  <div class="l2">内なる囁き（<i>antaḥsaṃjalpa</i>）<small>表示するもの。語と文に区分され、各人ごとに異なる（第11・14偈）</small></div>
+  <div class="l3">粗大な音声（<i>dhvani</i>）・音素（<i>varṇa</i>）<small>耳に聞こえる。ナーダを顕わすだけ（第25偈）</small></div>
+  <div class="l4">人々の営み<small>表示される対象ごとに異なる知が、世間の言語活動を成り立たせる（第25偈）</small></div>
+</div>
+<div class="note"><b>「粗大」の範囲</b>　ラーマカンタは第14偈で「微細なナーダ」と、表示するものとしての「言葉」を対比させます。アゴーラシヴァはこれを「微細」と「粗大」の対比に言い換えるので、彼の用法では「粗大」は内なる言葉と発声された言葉の両方を含みます。ふつう「粗大」は耳に聞こえる言葉だけを指すので、Filliozat はこれを独特の用法だと指摘しています。</div>
+<p class="read">→ 対訳で読む：<a href="nadakarika-taiyaku.html#b53">第14偈</a>／<a href="nadakarika-taiyaku.html#b54">第14偈の註</a></p>
+</section>
+
+<!-- ===================================================== 9 -->
+<section id="cause">
+<h2><span class="no">9</span>質料因の要請：ナーダは生じ滅する</h2>
+<p>後半の論証は、ナーダが「結果」であることから始まります。結果であれば、それを作る材料、すなわち質料因（<i>upādāna</i>）がなければならない。その質料因が「最高のナーダ」マハーマーヤーです。</p>
+<div class="flow">
+  <div><b>各人ごとに違う</b>一人が考察しても、全員にその考察は生じない（第15偈）</div><span>→</span>
+  <div><b>生じて滅びる</b>状態ごとに異なるナーダは、生起と消滅を伴う</div><span>→</span>
+  <div><b>結果である</b>生じて滅びるものは結果</div><span>→</span>
+  <div style="border-color:var(--gold);background:var(--gold-soft)"><b>質料因がある</b>最高のナーダ＝マハーマーヤー（第16偈）</div>
+</div>
+<h3>聖典での呼び名</h3>
+<p>第16・17偈は、この質料因が聖典の中で様々な名で呼ばれると言います。字義は語の形から言える範囲で示しました。</p>
+<div class="tbl"><table>
+<tr><th>名称</th><th>原語</th><th>字義</th></tr>
+<tr><td>スマンガラー</td><td><i>sumaṅgalā</i></td><td>とても吉祥な［女神］</td></tr>
+<tr><td>マーリニー</td><td><i>mālinī</i></td><td>花環をもつ［女神］</td></tr>
+<tr><td>マハーマーヤー</td><td><i>mahāmāyā</i></td><td>大いなるマーヤー。不浄なマーヤーの上にある清浄な物質</td></tr>
+<tr><td>サマナー</td><td><i>samanā</i></td><td>—</td></tr>
+<tr><td>アナーハタビンドゥ</td><td><i>anāhatabindu</i></td><td>打たれない（発声されない）点</td></tr>
+<tr><td>アゴーシャー</td><td><i>aghoṣā</i></td><td>音のない［もの］</td></tr>
+<tr><td>言葉のブラフマン</td><td><i>vāgbrahman</i></td><td>言葉としてのブラフマン</td></tr>
+<tr><td>クンダリー</td><td><i>kuṇḍalī</i></td><td>とぐろを巻くもの。註ではクンダリニーと呼ばれる</td></tr>
+<tr><td>ヴィディヤー原理</td><td><i>vidyākhyaṃ tattvam</i></td><td>ヴィディヤーと呼ばれる原理。第21偈の「清浄なヴィディヤー原理」</td></tr>
+</table></div>
+<p class="read">Filliozat によれば、アゴーラシヴァにとってこれはシヴァ原理、すなわちビンドゥあるいはマハーマーヤーと呼ばれる純粋物質である。→ 対訳で読む：<a href="nadakarika-taiyaku.html#s7">§7 ナーダは生じ滅するもの</a></p>
+</section>
+
+<!-- ===================================================== 10 -->
+<section id="matrix">
+<h2><span class="no">10</span>なぜ魂の能力でもマーヤーでもないのか</h2>
+<p>ナーダの質料因の候補は三つあります。「語の識者」たちは、言葉を魂の行為能力（<i>kriyāśakti</i>）の一状態と見ました（第18偈）。また、変化する物質としては、ふつうマーヤーが考えられます（第20偈）。ラーマカンタは、精神と物質の性質の違いから、どちらも退けます。</p>
+<div class="tbl"><table>
+<tr><th>候補</th><th class="c">精神（<i>cit</i>）</th><th class="c">変化する</th><th class="c">清浄</th><th>判定</th></tr>
+<tr><td>個我とその能力（行為能力など）</td><td class="yes">○</td><td class="no">×</td><td class="yes">○</td><td>変化しないので、多様な状態をとれない。もし変化するなら精神でなくなる（第19偈）<span class="tag r">退ける</span></td></tr>
+<tr><td>マーヤー</td><td class="no">×</td><td class="yes">○</td><td class="no">×</td><td>不浄な世界の質料因。清浄な言葉（マントラ）を生めない（第20偈）<span class="tag r">退ける</span></td></tr>
+<tr style="background:var(--gold-soft)"><td>マハーマーヤー（クンダリニー）</td><td class="no">×</td><td class="yes">○</td><td class="yes">○</td><td>非精神だが清浄で、マーヤーの上にある。「マーヤーの上にマハーマーヤーがある」（『ラウラヴァ』）<span class="tag g">ナーダの質料因</span></td></tr>
+</table></div>
+<div class="cols">
+  <div class="card op"><h4>精神は変化しない</h4>シッダーンタの二元論では、精神（魂とシヴァ）は不変で、変化は物質だけの性質。言葉が魂から展開するなら、魂が変化するものになってしまう。だから魂は言葉と内属関係（<i>samavāya</i>）をもたない（第18偈）。</div>
+  <div class="card op"><h4>マーヤーでは清浄にならない</h4>マーヤーから生じる言葉は粗大で、束縛（<i>pāśa</i>）の一部である。それではシヴァのような清浄なものを表せない。清浄なマントラや聖典の言葉には、清浄な質料因が必要である（第23偈の導入）。</div>
+</div>
+<p class="read">Filliozat は「語の識者たち」が誰を指すかについて、文法家かと問うにとどめている。→ 対訳で読む：<a href="nadakarika-taiyaku.html#s8">§8 マハーマーヤーは行為能力・個我・マーヤーと異なる</a></p>
+</section>
+
+<!-- ===================================================== 11 -->
+<section id="agama">
+<h2><span class="no">11</span>聖典の根拠、ディークシャー、マントラ</h2>
+<p>第21–23偈は、マハーマーヤーの存在を聖典によって裏づけます。正しい聖典は、それが清浄な道（<i>śuddhādhvan</i>）の原理であり、ヴィディエーシュヴァラたちの世界であり、至福の原因だと説く、というのです。</p>
+<div class="cols">
+  <div class="card"><h4>言葉のブラフマンと解脱</h4>「言葉のブラフマンに通暁した者は、最高のブラフマンに到達する」。ナーダの知は、成就（<i>siddhi</i>）と最高の解脱をもたらす、と聖典は語る（第22偈）。アゴーラシヴァはこの句をウパニシャッドから引く。</div>
+  <div class="card"><h4>それでも解脱はディークシャーから</h4>では「ディークシャー（入門儀礼）こそが解脱させる」という聖典の言葉と矛盾しないか。アゴーラシヴァの答え：知はディークシャーの構成要素としてのみ解脱の手段で、知だけでは解脱しない。束縛の根である垢は実体なので、儀礼という行為で除かれる。</div>
+</div>
+<h3>炭と火：マントラはなぜ効くのか</h3>
+<div class="flow">
+  <div><b>粗大な言葉</b>口で唱えるマントラ。マーヤーから生じ、それ自体は束縛の一部</div><span>→</span>
+  <div style="border-color:var(--gold);background:var(--gold-soft)"><b>炭</b>粗大な言葉は炭にあたる</div><span>→</span>
+  <div style="border-color:var(--red);background:var(--red-soft)"><b>火</b>その中に顕現した微細なマントラの言葉（ナーダ）が火にあたる</div><span>→</span>
+  <div><b>効果</b>実際に効果を生むのは火のほう（『マタンガ』など）</div>
+</div>
+<p class="read">同じ考えは、ラーマカンタの『マタンガ・パラメーシュヴァラ』註にも見られる（Filliozat）。→ 対訳で読む：<a href="nadakarika-taiyaku.html#s9">§9 聖典による論証</a></p>
+</section>
+
+<!-- ===================================================== 12 -->
+<section id="kancuka">
+<h2><span class="no">12</span>覆い（カンチュカ）との区別</h2>
+<p>最後に、ナーダは不浄なマーヤーから生じる「覆い」の原理とも区別されます。覆いは魂の知と行為を部分的に開いて、世界での経験を可能にする原理です。はたらきが違うので、ナーダはそのどれとも同じではありません（第23偈）。</p>
+<div class="tbl"><table>
+<tr><th>原理</th><th>はたらき</th><th class="c">ナーダとの関係</th></tr>
+<tr><td>カラー（<i>kalā</i>）</td><td>魂の行為能力を部分的に開く</td><td class="c">別</td></tr>
+<tr><td>ヴィディヤー（<i>vidyā</i>）</td><td>魂の知の能力を開く</td><td class="c">別</td></tr>
+<tr><td>ラーガ（<i>rāga</i>）</td><td>欲求（<i>abhiṣvaṅga</i>）</td><td class="c">別</td></tr>
+<tr style="background:var(--accent-soft)"><td>ナーダ</td><td>対象を考察させ、表示する</td><td class="c">—</td></tr>
+</table></div>
+<div class="note"><b>三つではなく一つになってしまう</b>　三つの原理は知覚されず、それぞれの結果から推論されます（たとえば対象のない欲求の経験からラーガが）。もし三つが同じナーダに関わるものとして定義されるなら、三つではなく一つの原理しか推論されなかったはずだ、とアゴーラシヴァは論じます。</div>
+<p class="read">→ 対訳で読む：<a href="nadakarika-taiyaku.html#s10">§10 ナーダは覆いとも異なる</a></p>
+</section>
+
+<!-- ===================================================== 13 -->
+<section id="versions">
+<h2><span class="no">13</span>二つの本文：デーヴァコーッタイ版と Filliozat 校訂本</h2>
+<p>広く読まれてきたのはデーヴァコーッタイ刊『アシュタプラカラナ』の本文（D）で、Muktabodha の電子テクストや Dvivedi 1988 の版もこれに従います。Filliozat は写本 A・B・C・E と、ラーマカンタの『サールダトリシャティカーローッタラ』註の刊本（P）を用いて、D をいくつかの点で正しました。このサイトの対訳は Filliozat の本文を底本にしています。意味に関わる主な違いは次の通りです。</p>
+<div class="tbl"><table>
+<tr><th>箇所</th><th>Filliozat（底本）</th><th>D</th><th class="c">対訳</th></tr>
+<tr><td>第9偈の註</td><td><i>aparāmarśa-</i>「考察でない［内的な認識］」</td><td><i>parāmarśa-</i>「考察である」。次の偈で考察が導入される流れと合わない</td><td class="c"><a href="nadakarika-taiyaku.html#b36">§4</a></td></tr>
+<tr><td>第12偈</td><td><i>yad aparāmṛṣṭam</i>「考察されていないものは［存在しないと見なされる］」</td><td><i>sadā parāmṛṣṭam</i>「常に考察されているから」</td><td class="c"><a href="nadakarika-taiyaku.html#b45">§5</a></td></tr>
+<tr><td>スポータ批判</td><td><i>nāpy abhinnaḥ … tena ca nārthabuddhiḥ</i>「別でないのでもない……それによって対象の知は成り立たない」</td><td><i>yadābhinnaḥ … tena cārthabuddhiḥ</i>「別でないなら……それによって対象の知は成り立つ」</td><td class="c"><a href="nadakarika-taiyaku.html#b28">§3</a></td></tr>
+<tr><td>第13偈の導入</td><td><i>tadakāraṇatvam</i>「それの原因でないこと」</td><td><i>tatkāraṇatvam</i>「それの原因であること」</td><td class="c"><a href="nadakarika-taiyaku.html#s6">§6</a></td></tr>
+<tr><td>第18偈の註</td><td><i>anyaiveyam</i>「これは別のものと言われる」</td><td><i>naiveyam</i>「これはここでは説かれない」</td><td class="c"><a href="nadakarika-taiyaku.html#b65">§8</a></td></tr>
+<tr><td>第23偈</td><td><i>pumabhiṣvaṅgadṛkkriyonmīlana-</i>「魂の欲求、知と行為の開示」</td><td><i>abhiṣvaṅgād dṛkkriyayor mīlanāc</i></td><td class="c"><a href="nadakarika-taiyaku.html#b84">§10</a></td></tr>
+<tr style="background:var(--gold-soft)"><td>§11 冒頭</td><td>散文の註（<i>sa eva mahāmāyājanyo nādaḥ …</i>）</td><td>偈として第24偈に数える。そのため以後の番号が一つずれ、奥書が第27偈になる</td><td class="c"><a href="nadakarika-taiyaku.html#s11">§11</a></td></tr>
+<tr><td>第26偈</td><td><i>kāśmīraḥ</i>「カシュミール人の」</td><td><i>kāśmīre</i>「カシュミールにおいて」</td><td class="c"><a href="nadakarika-taiyaku.html#s12">§12</a></td></tr>
+</table></div>
+<div class="note"><b>なぜ25偈なのか</b>　ラーマカンタ自身が奥書の偈で「二十五の偈によって作った」と言います。Filliozat は、§11 冒頭の一文が写本 A・B・E では散文であり、文法的にも意味の上でも正しいこと、偈だけを伝える『サールダトリシャティカーローッタラ』註の写本にこの文がないこと、偈と数えると26偈になってしまうことから、これを註の一部と判断しました。逆に D が註の中に置く第16・17偈を、Filliozat は本偈として数えます。</div>
+</section>
+
+<!-- ===================================================== 14 -->
+<section id="gloss">
+<h2><span class="no">14</span>用語集</h2>
+<dl class="gl">
+<dt>ナーダ<i>nāda</i></dt><dd>字義は「響き」。言葉の物質。微細な段階から内なる言葉、粗大な音へと展開する。本書では、対象を表示するもの</dd>
+<dt>表示するもの<i>vācaka</i></dt><dd>対象（<i>vācya</i>、表示されるもの）を表すもの。本書の問いは、何がこれにあたるか</dd>
+<dt>内なる囁き<i>antaḥsaṃjalpa</i></dt><dd>心の中の言葉。考察の材料となるナーダの段階</dd>
+<dt>考察<i>parāmarśa / vimarśa</i></dt><dd>知覚された対象を、類や性質で限定して「これは壺だ」と捉える心のはたらき。言葉を材料とする</dd>
+<dt>音声<i>dhvani</i></dt><dd>耳に聞こえる具体的な音</dd>
+<dt>音素<i>varṇa</i></dt><dd>具体的な音をまとめた音の型（g, au など）。ミーマーンサーはこれを表示するものとした</dd>
+<dt>スポータ<i>sphoṭa</i></dt><dd>文法家が立てる、音素とは別の分割されない言葉の本体。アゴーラシヴァが詳しく批判する</dd>
+<dt>残存印象<i>saṃskāra</i></dt><dd>認識が心に残し、後に想起を生む性向</dd>
+<dt>マハーマーヤー<i>mahāmāyā</i></dt><dd>清浄な物質。不浄なマーヤーの上にあり、清浄な道とナーダの質料因。ビンドゥ、クンダリニーとも呼ばれる</dd>
+<dt>ビンドゥ<i>bindu</i></dt><dd>字義は「点」。マハーマーヤーの別名で、ナーダの最も上の形</dd>
+<dt>質料因<i>upādāna</i></dt><dd>結果をつくる材料となる原因（粘土が壺の質料因であるように）</dd>
+<dt>内属<i>samavāya</i></dt><dd>離れては存在しない二つのものの恒常的な関係。魂と行為能力の関係など</dd>
+<dt>行為能力<i>kriyāśakti</i></dt><dd>魂の能力の一つ。精神なので、言葉の質料因にはなれない</dd>
+<dt>覆い<i>kañcuka</i></dt><dd>カラー・ヴィディヤー・ラーガなど、魂の知と行為を部分的に開いて経験を可能にする原理</dd>
+<dt>転用<i>upacāra</i></dt><dd>関係のある別のものの名を移して用いること。聖典が音素を「表示するもの」と言うのはこれ</dd>
+<dt>ディークシャー<i>dīkṣā</i></dt><dd>入門儀礼。シッダーンタでは解脱の原因。知はその構成要素として役立つ</dd>
+</dl>
+</section>
+
+</main>
+<footer>
+  <p>この解説は、Pierre-Sylvain Filliozat, “Les Nādakārikā de Rāmakaṇṭha,” <i>Bulletin de l’École française d’Extrême-Orient</i> 73 (1984), pp. 223–255 の校訂本文に基づく、このサイトの和訳と解説をもとに作成しました。著作の成立事情、言葉の四つの状態、考察（<i>parāmarśa</i>）の説明、異読の評価などは、同論文の序論と註の内容を日本語で要約したものです。仏訳の文言は引用していません。図2の分量は、このサイトの対訳の本文を音節数で数えたものです。</p>
+  <p><a href="nadakarika-taiyaku.html">原文と和訳の対訳（解説つき）</a>　／　<a href="paramoksanirasa-guide.html">図解 パラモークシャニラーサ</a>　／　<a href="index.html">カーダンバリー トップ</a></p>
+</footer>
+</body>
+</html>
