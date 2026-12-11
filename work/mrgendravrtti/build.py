@@ -47,18 +47,34 @@ def inline(s):
     s = re.sub(r'\*\*', '', s)
     return s
 
-def mula_key(r):
+def _parse(tok):
+    m = re.fullmatch(r'(\d+)([a-f]*)', tok)
+    return int(m.group(1)), m.group(2)
+
+def verse_parts(r):
+    """'2.5' '2.5-6' '2.16-17ab' '2.17cd-18ab' 'y5' -> [(key, halfspec)]"""
     r = r.strip()
     if r.startswith('y'):
-        return ['MrgT_4.%s' % n for n in rng(r[1:])]
-    p, v = r.split('.', 1)
-    return ['MrgT_1,%s.%s' % (p, n) for n in rng(v)]
-
-def rng(v):
+        pre, v = 'MrgT_4.', r[1:]
+    else:
+        p, v = r.split('.', 1)
+        pre = 'MrgT_1,%s.' % p
     if '-' in v:
         a, b = v.split('-')
-        return [str(i) for i in range(int(a), int(b) + 1)]
-    return [v]
+        (na, ha), (nb, hb) = _parse(a), _parse(b)
+    else:
+        na, ha = _parse(v); nb, hb = na, ha
+    out = []
+    for n in range(na, nb + 1):
+        h = ''
+        if n == na and ha: h = ha
+        if n == nb and hb and n != na: h = hb
+        if na == nb: h = ha
+        out.append((pre + str(n), h))
+    return out
+
+def mula_key(r):
+    return [k for k, h in verse_parts(r)]
 
 def mlabel(r):
     if r.startswith('y'):
@@ -124,17 +140,23 @@ def render_src(b):
             nums = rng(b['ref'][1:] if b['ref'].startswith('y') else b['ref'].split('.', 1)[1])
             return '<br>'.join(esc(deva(l)) for l in lines) + ' ॥<span class="kno">%s</span>' % mlabel(b['ref'])
         out = []
-        for k in mula_key(b['ref']):
+        for k, half in verse_parts(b['ref']):
             ls = MULA.get(k)
             if not ls:
                 print('missing verse', k, file=sys.stderr)
                 continue
             ls = [l for l in ls if not l.startswith('#')]
             num = k.split('.')[-1]
+            if half:
+                idx = {'ab': [0], 'cd': [1], 'ef': [2], 'abcd': [0, 1], 'cdef': [1, 2]}.get(half, [0])
+                ls = [ls[i] for i in idx if i < len(ls)]
             dl = [esc(deva(l)) for l in ls]
             for i in range(len(dl) - 1):
                 dl[i] += ' ।'
-            dl[-1] += ' ॥ %s ॥' % deva(num)
+            if half and not (half.endswith('d') and len(MULA[k]) == 2) and not half.endswith('f'):
+                dl[-1] += ' ।'
+            else:
+                dl[-1] += ' ॥ %s ॥' % deva(num)
             out.append('<br>'.join(dl))
         return '<br>'.join(out) + '<span class="kno">%s</span>' % mlabel(b['ref'])
     txt = ' '.join(b['src'])
