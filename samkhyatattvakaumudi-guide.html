@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>図解 タットヴァ・カウムディー</title>
+<meta name="description" content="ヴァーチャスパティミシュラ『タットヴァ・カウムディー』（サーンキヤ・カーリカー註）の内容を、図と表で解説する。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{
+  --bg:#f6f3ec; --card:#fffdf8; --ink:#23201b; --muted:#6c655a; --line:#ddd5c6; --band:#efe9dd;
+  --accent:#1f5f6b; --accent-soft:#dbe9ea; --gold:#9a6b12; --gold-soft:#f5e7c6;
+  --pure:#f3e6c4; --pure-ink:#6d4b07; --impure:#dfe8ea; --impure-ink:#1f4f59; --soul:#eadcef; --soul-ink:#5b3a6b;
+  --red:#a0412d; --red-soft:#f4dfd8; --green:#3d6b2f; --green-soft:#e1ecd9;
+  --f-jp:"Zen Kaku Gothic New",system-ui,sans-serif; --f-head:"Shippori Mincho B1",serif; --f-ia:"Gentium Book Plus",Georgia,serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#191714; --card:#22201c; --ink:#ece6da; --muted:#a69d8e; --line:#3d3830; --band:#2b2823;
+    --accent:#7fc0cb; --accent-soft:#203a3f; --gold:#e0b45c; --gold-soft:#3d321b;
+    --pure:#3d321b; --pure-ink:#f0d08a; --impure:#20363b; --impure-ink:#a9d6de; --soul:#35283b; --soul-ink:#dcc0ea;
+    --red:#e58f7b; --red-soft:#3f2620; --green:#a6cf93; --green-soft:#263321;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#191714; --card:#22201c; --ink:#ece6da; --muted:#a69d8e; --line:#3d3830; --band:#2b2823;
+  --accent:#7fc0cb; --accent-soft:#203a3f; --gold:#e0b45c; --gold-soft:#3d321b;
+  --pure:#3d321b; --pure-ink:#f0d08a; --impure:#20363b; --impure-ink:#a9d6de; --soul:#35283b; --soul-ink:#dcc0ea;
+  --red:#e58f7b; --red-soft:#3f2620; --green:#a6cf93; --green-soft:#263321;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-jp);font-size:16.5px;line-height:1.9;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+i,.ia{font-family:var(--f-ia)}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+nav.toc{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.toc ol{list-style:none;margin:0 auto;padding:8px 16px;display:flex;gap:6px;overflow-x:auto;max-width:1100px;scrollbar-width:thin}
+nav.toc a{display:block;white-space:nowrap;font-size:.8rem;padding:3px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);text-decoration:none;color:var(--ink)}
+nav.toc a b{color:var(--accent);margin-right:4px}
+nav.toc a.out{background:var(--accent);color:var(--card);border-color:var(--accent)}
+header.hero{padding:40px 16px 18px}
+.eyebrow{font-size:.78rem;letter-spacing:.16em;color:var(--gold);font-weight:700}
+h1{font-family:var(--f-head);font-size:clamp(1.9rem,6vw,2.8rem);line-height:1.25;margin:.25em 0 .2em}
+h1 small{display:block;font-family:var(--f-ia);font-weight:400;font-size:.5em;color:var(--muted);margin-top:.3em}
+.lead{font-size:1.02rem}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.btns a{font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--accent);text-decoration:none}
+.btns a.pri{background:var(--accent);color:var(--card)}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:18px 0 6px}
+.summary div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.92rem;line-height:1.7}
+.summary b{display:block;font-family:var(--f-head);font-size:1.05rem;color:var(--accent);margin-bottom:2px}
+section{padding:26px 0 8px;border-top:1px solid var(--line);margin-top:22px}
+h2{font-family:var(--f-head);font-size:1.55rem;line-height:1.35;margin:0 0 .5em;display:flex;gap:.5em;align-items:baseline}
+h2 .no{color:var(--accent);font-size:1.2em}
+h3{font-family:var(--f-head);font-size:1.15rem;margin:1.4em 0 .4em}
+.kk{font-family:var(--f-ia);font-style:italic;color:var(--muted);font-size:.85rem;font-weight:400}
+.read{font-size:.82rem;margin:.2em 0 .8em}
+.read a{text-decoration:none;border-bottom:1px dotted var(--accent)}
+figure{margin:16px 0 20px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 12px 10px}
+figure .sc{overflow-x:auto;-webkit-overflow-scrolling:touch}
+figure svg{display:block;width:100%;height:auto;margin:0 auto}
+figure svg.wide{min-width:560px}
+figcaption{font-size:.82rem;color:var(--muted);margin-top:8px;line-height:1.6}
+figcaption b{color:var(--ink)}
+svg text{font-family:var(--f-jp);fill:var(--ink)}
+svg .ia{font-family:var(--f-ia);font-style:italic}
+svg .mut{fill:var(--muted)}
+svg .acc{fill:var(--accent)}
+svg .gold{fill:var(--gold)}
+svg .ln{stroke:var(--muted);stroke-width:1.4;fill:none}
+svg .lnA{stroke:var(--accent);stroke-width:1.6;fill:none}
+svg .bx{fill:var(--card);stroke:var(--line);stroke-width:1.2}
+svg .bxP{fill:var(--pure);stroke:var(--gold);stroke-width:1}
+svg .bxI{fill:var(--impure);stroke:var(--accent);stroke-width:1}
+svg .bxS{fill:var(--soul);stroke:var(--soul-ink);stroke-width:1;stroke-dasharray:5 3}
+svg .tP{fill:var(--pure-ink)} svg .tI{fill:var(--impure-ink)} svg .tS{fill:var(--soul-ink)}
+.tbl{overflow-x:auto;margin:12px 0 18px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.9rem;line-height:1.6;background:var(--card)}
+th,td{border:1px solid var(--line);padding:6px 9px;vertical-align:top;text-align:left}
+th{background:var(--band);font-weight:700;white-space:nowrap}
+td.c,th.c{text-align:center}
+td.yes{color:var(--green);text-align:center;font-weight:700}
+td.no{color:var(--red);text-align:center}
+.tag{display:inline-block;font-size:.72rem;padding:0 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-left:4px;white-space:nowrap;font-weight:700;vertical-align:1px}
+.tag.g{background:var(--gold-soft);color:var(--gold)}
+.tag.r{background:var(--red-soft);color:var(--red)}
+.note{background:var(--band);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:10px 14px;margin:14px 0;font-size:.93rem}
+.note b:first-child{color:var(--gold)}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin:12px 0}
+.flow>div{flex:1 1 120px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.86rem;line-height:1.55;position:relative}
+.flow>div b{display:block;color:var(--accent);font-size:.95rem}
+.flow>span{align-self:center;color:var(--muted);font-weight:700}
+@media (max-width:560px){.flow{flex-direction:column}.flow>span{transform:rotate(90deg);align-self:center;line-height:1}}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:12px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.9rem;line-height:1.7}
+.card h4{margin:0 0 4px;font-size:1rem;color:var(--accent)}
+.card.op h4{color:var(--red)}
+.pyr{display:flex;flex-direction:column;align-items:center;gap:5px;margin:14px 0}
+.pyr>div{text-align:center;border-radius:8px;padding:6px 10px;font-size:.88rem;line-height:1.5;border:1px solid var(--line)}
+.pyr .l0{width:34%;background:var(--gold);color:var(--card);font-weight:700;border-color:var(--gold)}
+.pyr .l1{width:52%;background:var(--pure)}
+.pyr .l2{width:68%;background:var(--pure)}
+.pyr .l3{width:84%;background:var(--impure)}
+.pyr .l4{width:100%;background:var(--band)}
+.pyr small{display:block;color:var(--muted);font-size:.78rem}
+@media (max-width:560px){.pyr>div{width:100%!important}}
+dl.gl{display:grid;grid-template-columns:minmax(8.5em,auto) 1fr;gap:4px 14px;font-size:.9rem;line-height:1.65}
+dl.gl dt{font-weight:700}
+dl.gl dt i{display:block;font-weight:400;color:var(--muted);font-size:.85em}
+dl.gl dd{margin:0;border-bottom:1px dashed var(--line);padding-bottom:4px}
+@media (max-width:560px){dl.gl{grid-template-columns:1fr}dl.gl dd{padding-left:1em}}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:18px 16px 40px;font-size:.82rem;color:var(--muted);line-height:1.7}
+</style>
+</head>
+<body>
+<nav class="toc" aria-label="目次">
+  <ol>
+    <li><a href="#about"><b>1</b>どんな本か</a></li>
+    <li><a href="#plan"><b>2</b>全体の構成</a></li>
+    <li><a href="#why"><b>3</b>なぜ学ぶのか</a></li>
+    <li><a href="#tattva"><b>4</b>二十五原理</a></li>
+    <li><a href="#pramana"><b>5</b>認識手段</a></li>
+    <li><a href="#satkarya"><b>6</b>因中有果論</a></li>
+    <li><a href="#guna"><b>7</b>三つのグナ</a></li>
+    <li><a href="#purusa"><b>8</b>プルシャ</a></li>
+    <li><a href="#mind"><b>9</b>心のしくみ</a></li>
+    <li><a href="#pratyaya"><b>10</b>知の創造</a></li>
+    <li><a href="#isvara"><b>11</b>神は要らない</a></li>
+    <li><a href="#moksa"><b>12</b>解脱</a></li>
+    <li><a href="#sixty"><b>13</b>六十の主題</a></li>
+    <li><a href="#gauda"><b>14</b>Gauḍapāda との違い</a></li>
+    <li><a href="#gloss"><b>15</b>用語集</a></li>
+    <li><a href="samkhyatattvakaumudi-taiyaku.html" class="out">対訳へ</a></li>
+  </ol>
+</nav>
+
+<header class="hero wrap">
+  <div class="eyebrow">サーンキヤを図で読む</div>
+  <h1>図解 タットヴァ・カウムディー<small>Vācaspatimiśra, <i>Sāṃkhyatattvakaumudī</i> on Īśvarakṛṣṇa's <i>Sāṃkhyakārikā</i></small></h1>
+  <p class="lead">ヴァーチャスパティミシュラの『タットヴァ・カウムディー』（<i>Sāṃkhyatattvakaumudī</i>，「サーンキヤの真理の月光」）は，イーシュヴァラクリシュナ『サーンキヤ・カーリカー』全72偈への注釈です。ニヤーヤ・ミーマーンサー・ヨーガ・ヴェーダーンタのすべてに注釈を書いた著者が，他学派の論理を自在に使いながらサーンキヤの体系を整理し直したもので，後世もっとも広く読まれた注釈になりました。このページでは，その要点を図と表で示します。</p>
+  <div class="summary">
+    <div><b>何を論じるか</b>苦からの解放のために，二十五の原理（根本原質・その産物・プルシャ）を正しく知ること。その知を支える認識手段と論証</div>
+    <div><b>どこが新しいか</b>認識手段の厳密な定義，推理の vīta／avīta の分類，プルシャがブッディに映る「映像説」，ニヤーヤ学派との因果論争，神の創造説の論駁</div>
+    <div><b>何が結論か</b>プラクリティとプルシャを識別する知が，業の種子を焼き，身体の終わりとともに「確実で永続的な」独存をもたらす</div>
+  </div>
+  <div class="btns">
+    <a class="pri" href="samkhyatattvakaumudi-taiyaku.html">原文と和訳の対訳を読む</a>
+    <a href="samkhyatattvakaumudi-taiyaku.html#map">全体の地図</a>
+    <a href="https://keikataoka1969-boop.github.io/vidhiviveka/samkhyakarika-nyumon.html">サーンキヤ・カーリカー入門</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ===================================================== 1 -->
+<section id="about">
+<h2><span class="no">1</span>どんな本か</h2>
+<div class="tbl"><table>
+<tr><th>本偈</th><td>イーシュヴァラクリシュナ（Īśvarakṛṣṇa）『サーンキヤ・カーリカー』（<i>Sāṃkhyakārikā</i>）全72偈。4–5世紀頃。現存最古のサーンキヤの体系書</td></tr>
+<tr><th>註釈</th><td><i>Sāṃkhyatattvakaumudī</i>（略して『タットヴァ・カウムディー』，TK）。ヴァーチャスパティミシュラ（Vācaspatimiśra）作。ミティラー地方の学匠。年代は9世紀説と10世紀説がある</td></tr>
+<tr><th>底本</th><td>Srinivasa Ayya Srinivasan, <i>Vācaspatimiśras Tattvakaumudī. Ein Beitrag zur Textkritik bei kontaminierter Überlieferung</i>, Hamburg 1967 (Alt- und Neu-Indische Studien 12)</td></tr>
+<tr><th>このサイトの和訳</th><td>サンスクリットからの直接訳。Gaṅgānātha Jhā の英訳（1896年）を参照した</td></tr>
+</table></div>
+
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 180" role="img" aria-label="年表：イーシュヴァラクリシュナ4–5世紀頃，Gauḍapāda 6–8世紀頃，ヴァーチャスパティミシュラ9–10世紀頃">
+  <line x1="40" y1="110" x2="610" y2="110" class="ln"/>
+  <g class="mut" font-size="12">
+    <text x="60" y="130" text-anchor="middle">300</text><text x="155" y="130" text-anchor="middle">500</text><text x="250" y="130" text-anchor="middle">700</text>
+    <text x="345" y="130" text-anchor="middle">900</text><text x="440" y="130" text-anchor="middle">1100</text><text x="535" y="130" text-anchor="middle">1300</text>
+  </g>
+  <g stroke="var(--line)"><line x1="60" y1="105" x2="60" y2="115"/><line x1="155" y1="105" x2="155" y2="115"/><line x1="250" y1="105" x2="250" y2="115"/><line x1="345" y1="105" x2="345" y2="115"/><line x1="440" y1="105" x2="440" y2="115"/><line x1="535" y1="105" x2="535" y2="115"/></g>
+  <rect x="84" y="88" width="48" height="16" rx="4" fill="var(--gold)"/>
+  <text x="108" y="52" text-anchor="middle" font-size="14" font-weight="700">イーシュヴァラクリシュナ</text>
+  <text x="108" y="70" text-anchor="middle" font-size="12" class="mut">4–5世紀頃　本偈72偈</text>
+  <rect x="179" y="88" width="95" height="16" rx="4" fill="var(--band)" stroke="var(--line)"/>
+  <text x="226" y="155" text-anchor="middle" font-size="12.5">Gauḍapāda の注など</text>
+  <text x="226" y="171" text-anchor="middle" font-size="11" class="mut">6–8世紀頃（諸説）</text>
+  <rect x="321" y="88" width="48" height="16" rx="4" fill="var(--accent)"/>
+  <text x="345" y="52" text-anchor="middle" font-size="14" font-weight="700">ヴァーチャスパティミシュラ</text>
+  <text x="345" y="70" text-anchor="middle" font-size="12" class="mut">9–10世紀　TK</text>
+</svg></div>
+<figcaption><b>図1　本偈と注釈の年代（目安）。</b>ヴァーチャスパティの年代は，自著に記された年をどの紀年法で読むかによって，9世紀半ばとも10世紀後半ともされる。</figcaption>
+</figure>
+
+<h3>六つの学派にまたがる注釈者</h3>
+<p>ヴァーチャスパティは，自分の学派をもたない「注釈の名人」として知られます。TK の中でも自著『ニヤーヤ・ヴァールッティカ・タートパリヤ・ティーカー』をくり返し参照し，ヨーガ学派の用語をそのまま使います。</p>
+<div class="flow">
+  <div><b>ニヤーヤ</b>『タートパリヤ・ティーカー』<br>（TK でくり返し参照）</div>
+  <div><b>ミーマーンサー</b>『ニヤーヤ・カニカー』『タットヴァ・ビンドゥ』</div>
+  <div style="border-color:var(--gold);background:var(--gold-soft)"><b>サーンキヤ</b>『タットヴァ・カウムディー』（本書）</div>
+  <div><b>ヨーガ</b>『タットヴァ・ヴァイシャーラディー』</div>
+  <div><b>ヴェーダーンタ</b>『バーマティー』</div>
+</div>
+<p class="read">どの書でも，その学派の立場に立って注釈するのが特徴。TK でも，ニヤーヤの注釈では自ら論証した「神の存在」を，サーンキヤの立場から否定してみせる（→ <a href="#isvara">11</a>）。</p>
+
+<div class="note"><b>なぜ「月光」なのか</b>　結びの偈で，この書は「睡蓮を開かせる月の光のように，善き人々の心を常に目覚めさせる」と詠まれます。<i>kaumudī</i>（月光）は，夜に開く睡蓮（<i>kumuda</i>）にちなむ語です。→ 対訳で読む：<a href="samkhyatattvakaumudi-taiyaku.html#s72">§72</a></div>
+</section>
+
+<!-- ===================================================== 2 -->
+<section id="plan">
+<h2><span class="no">2</span>全体の構成</h2>
+<p>TK は偈の順に注を付けます。ただし分量は均等ではありません。他学派との論争を含む箇所が長く，認識手段（第4–8偈），グナと根本原質の論証（第10–16偈），心と器官（第22–37偈），知の創造（第46–53偈）に多くの紙数が割かれています。</p>
+<div class="flow">
+  <div><b>序と第1–2偈</b>なぜ学ぶのか</div><span>→</span>
+  <div><b>第3–9偈</b>二十五原理と，それを知る手段・論証の前提</div><span>→</span>
+  <div><b>第10–21偈</b>根本原質とプルシャの存在論証</div><span>→</span>
+  <div><b>第22–56偈</b>展開・器官・輪廻・知の創造</div><span>→</span>
+  <div><b>第57–72偈</b>目的論・解脱・学統</div>
+</div>
+
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 360" role="img" aria-label="注の分量の割合。展開と器官が15.9％で最大">
+  <g font-size="11" class="mut"><text x="220" y="20" text-anchor="end">偈のまとまり</text><text x="232" y="20">注の分量（本文の文字数の割合）</text></g>
+  <g font-size="12.5">
+    <text x="220" y="44" text-anchor="end">序・第1–2偈 学ぶ理由</text><rect x="232" y="33" width="179" height="15" rx="2" fill="var(--accent)" opacity=".55"/><text x="417" y="45" class="mut">7.9%</text>
+    <text x="220" y="68" text-anchor="end">第3偈 二十五原理</text><rect x="232" y="57" width="38" height="15" rx="2" fill="var(--accent)" opacity=".55"/><text x="276" y="69" class="mut">1.7%</text>
+    <text x="220" y="92" text-anchor="end">第4–8偈 認識手段</text><rect x="232" y="81" width="307" height="15" rx="2" fill="var(--gold)"/><text x="545" y="93" class="mut">13.6%</text>
+    <text x="220" y="116" text-anchor="end">第9偈 因中有果論</text><rect x="232" y="105" width="156" height="15" rx="2" fill="var(--gold)"/><text x="394" y="117" class="mut">6.9%</text>
+    <text x="220" y="140" text-anchor="end">第10–16偈 顕現・未顕現・三グナ</text><rect x="232" y="129" width="307" height="15" rx="2" fill="var(--accent)" opacity=".55"/><text x="545" y="141" class="mut">13.6%</text>
+    <text x="220" y="164" text-anchor="end">第17–21偈 プルシャ</text><rect x="232" y="153" width="176" height="15" rx="2" fill="var(--accent)" opacity=".55"/><text x="414" y="165" class="mut">7.8%</text>
+    <text x="220" y="188" text-anchor="end" font-weight="700">第22–37偈 展開と器官</text><rect x="232" y="177" width="360" height="15" rx="2" fill="var(--accent)" opacity=".55"/><text x="586" y="189" text-anchor="end" font-weight="700">15.9%</text>
+    <text x="220" y="212" text-anchor="end">第38–45偈 微細身と性向</text><rect x="232" y="201" width="151" height="15" rx="2" fill="var(--accent)" opacity=".55"/><text x="389" y="213" class="mut">6.7%</text>
+    <text x="220" y="236" text-anchor="end">第46–53偈 知の創造</text><rect x="232" y="225" width="244" height="15" rx="2" fill="var(--accent)" opacity=".55"/><text x="482" y="237" class="mut">10.8%</text>
+    <text x="220" y="260" text-anchor="end">第54–61偈 世界と目的論</text><rect x="232" y="249" width="129" height="15" rx="2" fill="var(--gold)"/><text x="367" y="261" class="mut">5.7%</text>
+    <text x="220" y="284" text-anchor="end">第62–68偈 解脱</text><rect x="232" y="273" width="167" height="15" rx="2" fill="var(--accent)" opacity=".55"/><text x="405" y="285" class="mut">7.4%</text>
+    <text x="220" y="308" text-anchor="end">第69–72偈 学統</text><rect x="232" y="297" width="45" height="15" rx="2" fill="var(--accent)" opacity=".55"/><text x="283" y="309" class="mut">2.0%</text>
+  </g>
+  <g font-size="11.5"><rect x="232" y="330" width="12" height="10" fill="var(--gold)"/><text x="250" y="339">他学派との論争が中心の部分</text><rect x="430" y="330" width="12" height="10" fill="var(--accent)" opacity=".55"/><text x="448" y="339">その他</text></g>
+</svg></div>
+<figcaption><b>図2　注の分量。</b>底本の本文の文字数で数えた。単独の偈では第5偈（認識手段の定義と他学派の認識手段の還元）が最も長く，第9偈（因中有果論）がそれに次ぐ。</figcaption>
+</figure>
+<p class="read">→ 対訳で読む：<a href="samkhyatattvakaumudi-taiyaku.html#map">全体の地図</a>／<a href="samkhyatattvakaumudi-taiyaku.html#s5">§5 三つの認識手段</a>／<a href="samkhyatattvakaumudi-taiyaku.html#s9">§9 因中有果論</a></p>
+</section>
+
+<!-- ===================================================== 3 -->
+<section id="why">
+<h2><span class="no">3</span>なぜ学ぶのか：論書が求められる四つの条件</h2>
+<p>TK は冒頭で，論書の主題（二十五原理の知）を人が「知りたい」と思うのは，四つの条件がそろうときだけだ，と整理します。第1偈の語句は，この四つを一つずつ満たすものとして読まれます。</p>
+<div class="flow">
+  <div><b>① 苦がある</b>「三種の苦に打たれるので」</div><span>→</span>
+  <div><b>② 捨てたいと望む</b>苦は「好ましくないもの」として感受される</div><span>→</span>
+  <div><b>③ 根絶できる</b>苦は止められなくても，圧倒できる</div><span>→</span>
+  <div style="border-color:var(--gold);background:var(--gold-soft)"><b>④ 他に容易な手段がない</b>見られる手段も祭式も，確実・永続的でない</div>
+</div>
+<div class="tbl"><table>
+<tr><th>苦の種類</th><th>TK の説明</th><th>治す手段</th></tr>
+<tr><td>内的（<i>ādhyātmika</i>）</td><td>身体的：風・胆汁・粘液の不均衡／精神的：欲望・怒り・貪り・迷妄・恐れ・嫉妬など</td><td>内的な手段</td></tr>
+<tr><td>生きものに由来（<i>ādhibhautika</i>）</td><td>人間・家畜・獣・鳥・蛇・植物による</td><td rowspan="2">外的な手段</td></tr>
+<tr><td>神霊に由来（<i>ādhidaivika</i>）</td><td>夜叉・羅刹・ヴィナーヤカ・惑星などの憑依</td></tr>
+</table></div>
+<div class="note"><b>二つの物差し</b>　TK は第1偈の <i>ekānta</i> を「苦の止滅が必ず起こること」，<i>atyanta</i> を「止んだ苦が再び生じないこと」と定義します。この二語は最後の第68偈で，独存の性質として回収されます。→ 対訳で読む：<a href="samkhyatattvakaumudi-taiyaku.html#s1">§1</a>・<a href="samkhyatattvakaumudi-taiyaku.html#s68">§68</a></div>
+
+<h3>祭式は殺生の罪を免れるか：ミーマーンサー学派との論争</h3>
+<div class="cols">
+  <div class="card op"><h4>ミーマーンサー学派</h4>「生きものを害してはならない」という一般規定は，「アグニとソーマに動物を捧げよ」という特別規定によって退けられる。だから祭式での殺生は罪にならない</div>
+  <div class="card"><h4>TK（サーンキヤ）</h4>二つの規定は矛盾しない。前者は殺生が「罪の原因」であることを，後者は殺生が「祭式を助ける」ことを教える。殺生は祭式を助けつつ，人に罪をもたらす。だから祭式は「不浄」</div>
+</div>
+<p>祭式の功徳には殺生の罪が「わずかに混じる」が，それは贖罪で除け，耐え忍べる程度のもの――というパンチャシカの句も引かれます。天界は存在しても「作られたもの」なので尽き，果報に優劣があるので劣る者を苦しめます。→ 対訳で読む：<a href="samkhyatattvakaumudi-taiyaku.html#s2">§2</a></p>
+</section>
+
+<!-- ===================================================== 4 -->
+<section id="tattva">
+<h2><span class="no">4</span>二十五原理と展開</h2>
+<p>第3偈は二十五原理を「生み出すか」「生み出されたか」で四つに分け，第22偈はその展開の順序を述べます。TK は「原質であること」を「<b>別の原理</b>の質料因であること」と定義し直します。地から木が生じても，木は新しい原理ではないので，地は「原質」に数えません。</p>
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 400" role="img" aria-label="二十五原理の展開図。根本原質からマハット，アハンカーラ，十一の器官と五つの微細要素，五つの粗大要素">
+  <rect x="20" y="20" width="160" height="60" rx="10" class="bxS"/>
+  <text x="100" y="45" text-anchor="middle" font-size="14" font-weight="700" class="tS">プルシャ</text>
+  <text x="100" y="66" text-anchor="middle" font-size="11.5" class="mut">原質でも変異物でもない</text>
+  <rect x="240" y="20" width="160" height="56" rx="10" class="bxP"/>
+  <text x="320" y="44" text-anchor="middle" font-size="14" font-weight="700" class="tP">根本原質</text>
+  <text x="320" y="64" text-anchor="middle" font-size="11.5" class="ia mut">mūlaprakṛti</text>
+  <line x1="320" y1="76" x2="320" y2="98" class="ln"/>
+  <rect x="240" y="100" width="160" height="50" rx="10" class="bxI"/>
+  <text x="320" y="130" text-anchor="middle" font-size="14" font-weight="700" class="tI">マハット（ブッディ）</text>
+  <line x1="320" y1="150" x2="320" y2="172" class="ln"/>
+  <rect x="240" y="174" width="160" height="50" rx="10" class="bxI"/>
+  <text x="320" y="204" text-anchor="middle" font-size="14" font-weight="700" class="tI">アハンカーラ</text>
+  <path d="M290 224 L160 262" class="ln"/><path d="M350 224 L480 262" class="ln"/>
+  <rect x="40" y="264" width="240" height="56" rx="10" class="bx"/>
+  <text x="160" y="288" text-anchor="middle" font-size="13.5" font-weight="700">十一の器官</text>
+  <text x="160" y="308" text-anchor="middle" font-size="11.5" class="mut">サットヴァ的アハンカーラから</text>
+  <rect x="360" y="264" width="240" height="56" rx="10" class="bxI"/>
+  <text x="480" y="288" text-anchor="middle" font-size="13.5" font-weight="700" class="tI">五つの微細要素</text>
+  <text x="480" y="308" text-anchor="middle" font-size="11.5" class="mut">タマス的アハンカーラから</text>
+  <line x1="480" y1="320" x2="480" y2="342" class="ln"/>
+  <rect x="360" y="344" width="240" height="44" rx="10" class="bx"/>
+  <text x="480" y="371" text-anchor="middle" font-size="13.5" font-weight="700">五つの粗大要素</text>
+  <g font-size="11.5">
+    <rect x="40" y="346" width="13" height="13" rx="3" class="bxP"/><text x="58" y="357">原質のみ（1）</text>
+    <rect x="160" y="346" width="13" height="13" rx="3" class="bxI"/><text x="178" y="357">原質かつ変異物（7）</text>
+    <rect x="40" y="368" width="13" height="13" rx="3" class="bx"/><text x="58" y="379">変異物のみ（16）</text>
+    <rect x="160" y="368" width="13" height="13" rx="3" class="bxS"/><text x="178" y="379">どちらでもない（1）</text>
+  </g>
+</svg></div>
+<figcaption><b>図3　二十五原理（第3偈・第22偈）。</b>アハンカーラから器官と微細要素が分かれるとき，ラジャス的なアハンカーラ（タイジャサ）は独自の産物をもたず，動かないサットヴァとタマスを動かして両方の原因となる（第25偈）。</figcaption>
+</figure>
+<h3>粗大要素は「累加的」に生じる</h3>
+<div class="tbl"><table>
+<tr><th>粗大要素</th><th>生じるもと（TK 第22偈注）</th><th class="c">性質の数</th></tr>
+<tr><td>虚空</td><td>音の微細要素</td><td class="c">1</td></tr>
+<tr><td>風</td><td>音の微細要素をともなう触の微細要素</td><td class="c">2</td></tr>
+<tr><td>火</td><td>音・触をともなう色の微細要素</td><td class="c">3</td></tr>
+<tr><td>水</td><td>音・触・色をともなう味の微細要素</td><td class="c">4</td></tr>
+<tr><td>地</td><td>音・触・色・味をともなう香の微細要素</td><td class="c">5</td></tr>
+</table></div>
+<p class="read">Gauḍapāda は一対一（音→虚空，触→風…）で説明する。→ 対訳で読む：<a href="samkhyatattvakaumudi-taiyaku.html#s3">§3</a>・<a href="samkhyatattvakaumudi-taiyaku.html#s22">§22</a>・<a href="samkhyatattvakaumudi-taiyaku.html#s25">§25</a></p>
+</section>
+
+<!-- ===================================================== 5 -->
+<section id="pramana">
+<h2><span class="no">5</span>認識手段：知るとはどういうことか</h2>
+<p>TK は認識手段（<i>pramāṇa</i>）を，「疑いがなく，誤りがなく，未だ知られていない対象をもつ心のはたらき」と定義します。その<b>手段</b>はブッディのはたらき（<i>vṛtti</i>）であり，<b>結果</b>はプルシャの覚知（<i>bodha</i>）です。精神をもたないブッディと，はたらかないプルシャとが，互いに映り合うことで「知る」が成り立ちます。</p>
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 250" role="img" aria-label="映像説：対象，器官，ブッディ，プルシャ。ブッディの確定がプルシャに映り，プルシャの精神がブッディに影を落とす">
+  <rect x="10" y="80" width="100" height="56" rx="10" class="bx"/><text x="60" y="113" text-anchor="middle" font-size="13.5" font-weight="700">対象</text>
+  <line x1="110" y1="108" x2="140" y2="108" class="lnA"/><polygon points="136,103 146,108 136,113" fill="var(--accent)"/>
+  <rect x="146" y="80" width="110" height="56" rx="10" class="bx"/><text x="201" y="104" text-anchor="middle" font-size="13.5" font-weight="700">器官</text><text x="201" y="124" text-anchor="middle" font-size="11" class="mut">対象に接触</text>
+  <line x1="256" y1="108" x2="286" y2="108" class="lnA"/><polygon points="282,103 292,108 282,113" fill="var(--accent)"/>
+  <rect x="292" y="60" width="150" height="96" rx="10" class="bxI"/>
+  <text x="367" y="86" text-anchor="middle" font-size="14" font-weight="700" class="tI">ブッディ</text>
+  <text x="367" y="108" text-anchor="middle" font-size="11.5">タマスが圧倒され</text>
+  <text x="367" y="125" text-anchor="middle" font-size="11.5">サットヴァが高まる＝確定</text>
+  <text x="367" y="145" text-anchor="middle" font-size="11" class="gold" font-weight="700">認識手段（pramāṇa）</text>
+  <rect x="500" y="60" width="130" height="96" rx="10" class="bxS"/>
+  <text x="565" y="86" text-anchor="middle" font-size="14" font-weight="700" class="tS">プルシャ</text>
+  <text x="565" y="108" text-anchor="middle" font-size="11.5">知や楽をもつ</text>
+  <text x="565" y="125" text-anchor="middle" font-size="11.5">「かのように」なる</text>
+  <text x="565" y="145" text-anchor="middle" font-size="11" class="gold" font-weight="700">結果（pramā＝覚知）</text>
+  <path d="M442 92 C470 80 480 80 498 92" class="lnA"/><polygon points="493,86 502,94 491,95" fill="var(--accent)"/>
+  <text x="470" y="72" text-anchor="middle" font-size="11" class="acc">映り込む</text>
+  <path d="M498 128 C480 140 470 140 444 128" class="ln" stroke-dasharray="4 3"/><polygon points="449,123 440,128 450,133" fill="var(--muted)"/>
+  <text x="470" y="156" text-anchor="middle" font-size="11" class="mut">精神の影</text>
+  <text x="320" y="200" text-anchor="middle" font-size="12">ブッディは精神の影を受けて「精神をもつかのように」，プルシャはブッディの状態を映して「知るかのように」なる</text>
+  <text x="320" y="222" text-anchor="middle" font-size="11.5" class="mut">（第5偈注。第20偈「精神をもたない微細身が精神をもつかのようになる」を引いて裏づける）</text>
+</svg></div>
+<figcaption><b>図4　知覚の成り立ち（映像説）。</b>TK の特徴的な理論。「疑い」は確定でないので，「誤り」は対象がないので，推理や想起は器官と対象の接触がないので，知覚の定義から除かれる。</figcaption>
+</figure>
+
+<h3>推理の分類：肯定的推理と否定的推理</h3>
+<p>Gauḍapāda が伝統的な三分類（雲から雨，海水の一口から全体の塩味など）で済ませたのに対し，TK は推理をまず <i>vīta</i>（肯定的）と <i>avīta</i>（否定的）に分け，伝統の三種をそこに当てはめます。</p>
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 240" role="img" aria-label="推理の分類：肯定的推理は以前のものをもつものと共通性によって見られるものに，否定的推理は残りをもつもの">
+  <rect x="250" y="12" width="140" height="40" rx="8" class="bx"/><text x="320" y="38" text-anchor="middle" font-size="14" font-weight="700">推理</text>
+  <path d="M290 52 L160 82" class="ln"/><path d="M350 52 L500 82" class="ln"/>
+  <rect x="80" y="84" width="160" height="44" rx="8" class="bxI"/><text x="160" y="104" text-anchor="middle" font-size="13" font-weight="700" class="tI">肯定的推理 vīta</text><text x="160" y="121" text-anchor="middle" font-size="11" class="mut">肯定的随伴によって肯定する</text>
+  <rect x="420" y="84" width="160" height="44" rx="8" class="bxP"/><text x="500" y="104" text-anchor="middle" font-size="13" font-weight="700" class="tP">否定的推理 avīta</text><text x="500" y="121" text-anchor="middle" font-size="11" class="mut">否定的随伴によって否定する</text>
+  <path d="M130 128 L80 156" class="ln"/><path d="M190 128 L250 156" class="ln"/><line x1="500" y1="128" x2="500" y2="156" class="ln"/>
+  <rect x="10" y="158" width="150" height="70" rx="8" class="bx"/><text x="85" y="178" text-anchor="middle" font-size="12.5" font-weight="700">以前のものをもつ</text><text x="85" y="196" text-anchor="middle" font-size="11" class="mut">個物が見られた普遍</text><text x="85" y="214" text-anchor="middle" font-size="11">煙→山の火</text>
+  <rect x="175" y="158" width="160" height="70" rx="8" class="bx" stroke="var(--gold)" stroke-width="2"/><text x="255" y="178" text-anchor="middle" font-size="12.5" font-weight="700">共通性によって見られる</text><text x="255" y="196" text-anchor="middle" font-size="11" class="mut">個物が見られていない普遍</text><text x="255" y="214" text-anchor="middle" font-size="11">見る行為→器官／根本原質</text>
+  <rect x="420" y="158" width="160" height="70" rx="8" class="bx"/><text x="500" y="178" text-anchor="middle" font-size="12.5" font-weight="700">残りをもつ</text><text x="500" y="196" text-anchor="middle" font-size="11" class="mut">他を否定して残ったもの</text><text x="500" y="214" text-anchor="middle" font-size="11">布は糸と別でない（第9偈）</text>
+</svg></div>
+<figcaption><b>図5　推理の分類（第5偈注）。</b>根本原質やプルシャのように，一度も知覚されたことのない対象は「共通性によって見られる」推理で知られる（第6偈）。それでも届かない展開の順序や天界などは聖典で知られる。</figcaption>
+</figure>
+
+<h3>他学派の認識手段は三つに還元される</h3>
+<div class="tbl"><table>
+<tr><th>他学派の認識手段</th><th>例</th><th>TK の還元先</th></tr>
+<tr><td>類比 <i>upamāna</i></td><td>「牛のようにガヴァヤがいる」</td><td>文の知は言葉，「ガヴァヤという語は牛に似たものを表す」は推理，眼前のガヴァヤが牛に似ている知は知覚</td></tr>
+<tr><td>要請 <i>arthāpatti</i></td><td>生きているチャイトラが家にいない→外にいる</td><td>推理。「生きている」と「家にいない」は矛盾しないので，矛盾を解く特別な手段は要らない</td></tr>
+<tr><td>非存在 <i>abhāva</i></td><td>床に壺がない</td><td>知覚。壺のない床という床の状態を見ているだけ</td></tr>
+<tr><td>包含 <i>saṃbhava</i></td><td>1カーリーに1ドローナが含まれる</td><td>推理</td></tr>
+<tr><td>伝承 <i>aitihya</i></td><td>「この榕樹に夜叉が住む」</td><td>語り手不明なら認識手段でない。信頼できる語り手なら言葉</td></tr>
+</table></div>
+<p class="read">→ 対訳で読む：<a href="samkhyatattvakaumudi-taiyaku.html#s4">§4</a>・<a href="samkhyatattvakaumudi-taiyaku.html#s5">§5</a>・<a href="samkhyatattvakaumudi-taiyaku.html#s6">§6</a></p>
+</section>
+
+<!-- ===================================================== 6 -->
+<section id="satkarya">
+<h2><span class="no">6</span>見えないものと因中有果論</h2>
+<p>根本原質は「見えないから無い」のではなく，微細なので見えない（第7–8偈）。TK は八つの理由に「未顕現（<i>anudbhava</i>）」を加え，乳の中のヨーグルトのように，あるのに顕れていないものも見えない，とします。そして結果から原因を推すために，まず因果論を確定します。</p>
+<div class="tbl"><table>
+<tr><th>因果説</th><th>学派</th><th>根本原質は論証できるか</th></tr>
+<tr><td>無から有が生じる</td><td>仏教</td><td class="no" style="text-align:left">×　無は楽・苦・迷妄を本質とできない</td></tr>
+<tr><td>一つの有の仮現（<i>vivarta</i>）</td><td>ヴェーダーンタ（不二一元論）</td><td class="no" style="text-align:left">×　多様な現れは錯誤にすぎない</td></tr>
+<tr><td>有なる原因から，無であった結果</td><td>ニヤーヤ・ヴァイシェーシカ</td><td class="no" style="text-align:left">×　原因と結果の本質が別になる</td></tr>
+<tr><td>有から有（因中有果論）</td><td>サーンキヤ</td><td class="yes">○</td></tr>
+</table></div>
+<h3>布は糸と別のものではない：四つの否定的推理</h3>
+<div class="tbl"><table>
+<tr><th>理由</th><th>「別のもの」なら…</th><th>布と糸では</th></tr>
+<tr><td>① 属性であるから</td><td>牛は馬の属性ではない</td><td>布は糸の属性である</td></tr>
+<tr><td>② 質料の関係にあるから</td><td>壺と布には質料の関係がない</td><td>糸は布の質料である</td></tr>
+<tr><td>③ 結合も非接触もないから</td><td>鉢となつめは結合し，ヒマーラヤとヴィンディヤは離れている</td><td>どちらでもない</td></tr>
+<tr><td>④ 別の重さがないから</td><td>1パラの首飾りと2パラの装身具は秤の傾きが違う</td><td>布の重さは糸の重さと同じ</td></tr>
+</table></div>
+<div class="cols">
+  <div class="card op"><h4>反論</h4>布の「顕現」は，原因のはたらきの前に有るのか無いのか。無いなら無からの生起，有るなら原因は無用。顕現の顕現…と無限遡及になる</div>
+  <div class="card"><h4>TK の切り返し</h4>ではあなた方の「生起」は有るのか無いのか。同じ難点がそちらにもある。生起そのものは生じなくても原因ははたらく，とあなた方が認めるなら，顕現も同じこと</div>
+</div>
+<p class="read">亀が手足を出し入れするように，土や金から壺や腕輪が「出てくる」のが生起，「入っていく」のが消滅（第9偈注）。→ 対訳で読む：<a href="samkhyatattvakaumudi-taiyaku.html#s7">§7</a>・<a href="samkhyatattvakaumudi-taiyaku.html#s8">§8</a>・<a href="samkhyatattvakaumudi-taiyaku.html#s9">§9</a></p>
+</section>
+
+<!-- ===================================================== 7 -->
+<section id="guna">
+<h2><span class="no">7</span>三つのグナ：なぜちょうど三つなのか</h2>
+<div class="tbl"><table>
+<tr><th></th><th>サットヴァ</th><th>ラジャス</th><th>タマス</th></tr>
+<tr><th>本質（第12偈）</th><td>喜＝楽</td><td>不喜＝苦</td><td>沈鬱＝迷妄</td></tr>
+<tr><th>目的</th><td>照明</td><td>活動</td><td>抑止</td></tr>
+<tr><th>性質（第13偈）</th><td>軽い・照らす</td><td>刺激する・動く</td><td>重い・覆う</td></tr>
+<tr><th>TK の例</th><td>火が上に燃え，器官が鋭くはたらく</td><td>動かないサットヴァとタマスを動かす</td><td>ラジャスの活動をそこかしこで止める</td></tr>
+</table></div>
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 210" role="img" aria-label="互いに対立する楽・苦・迷妄は別々の原因を要するが，両立する楽・照明・軽さは一つの原因で足りるので，原因はちょうど三つ">
+  <g font-size="12.5" text-anchor="middle">
+    <rect x="30" y="20" width="160" height="110" rx="10" class="bxP"/><text x="110" y="44" font-weight="700" class="tP">サットヴァ</text><text x="110" y="70">楽</text><text x="110" y="90">照明</text><text x="110" y="110">軽さ</text>
+    <rect x="240" y="20" width="160" height="110" rx="10" class="bxI"/><text x="320" y="44" font-weight="700" class="tI">ラジャス</text><text x="320" y="70">苦</text><text x="320" y="90">刺激</text><text x="320" y="110">活動させること</text>
+    <rect x="450" y="20" width="160" height="110" rx="10" class="bx"/><text x="530" y="44" font-weight="700">タマス</text><text x="530" y="70">迷妄</text><text x="530" y="90">重さ</text><text x="530" y="110">覆うこと</text>
+  </g>
+  <g class="ln" stroke="var(--red)"><line x1="190" y1="70" x2="240" y2="70"/><line x1="400" y1="70" x2="450" y2="70"/></g>
+  <text x="215" y="62" text-anchor="middle" font-size="11" fill="var(--red)">対立</text><text x="425" y="62" text-anchor="middle" font-size="11" fill="var(--red)">対立</text>
+  <text x="320" y="160" text-anchor="middle" font-size="12">横（楽・苦・迷妄）は対立するので別々の原因が要る　→　原因は三つ以上</text>
+  <text x="320" y="182" text-anchor="middle" font-size="12">縦（楽・照明・軽さ）は同時に現れても矛盾しないので一つの原因で足りる　→　三つ以下</text>
+</svg></div>
+<figcaption><b>図6　三グナであることの論証（第13偈注）。</b>容色・若さ・家柄・徳をそなえた一人の女性が，夫を楽しませ，他の妻たちを苦しめ，彼女を得られない男を迷わせる。一つのものに楽・苦・迷妄の三つの姿があるので，あらゆる存在が三グナから成ることがわかる。</figcaption>
+</figure>
+<h3>休まず転変するグナ</h3>
+<div class="cols">
+  <div class="card"><h4>同形の転変（第16偈）</h4>世界が帰滅している間も，サットヴァはサットヴァの姿で，ラジャスはラジャスの姿で，タマスはタマスの姿で転変し続ける。グナは一瞬も転変をやめない</div>
+  <div class="card"><h4>異形の転変（第16偈）</h4>グナの一つが他を圧倒して主従関係が生じると，マハット以下の展開が始まる。同じ雨水が椰子・ビルヴァ・カピッタの実の汁となって味を変えるように，多様な結果が生じる</div>
+</div>
+<p class="read">グナが互いを「生む」と言っても同形の転変なので，グナは原因をもつものにも無常なものにもならない（第12偈注）。→ 対訳で読む：<a href="samkhyatattvakaumudi-taiyaku.html#s12">§12</a>・<a href="samkhyatattvakaumudi-taiyaku.html#s13">§13</a>・<a href="samkhyatattvakaumudi-taiyaku.html#s16">§16</a></p>
+</section>
+
+<!-- ===================================================== 8 -->
+<section id="purusa">
+<h2><span class="no">8</span>プルシャの存在と多数性</h2>
+<div class="tbl"><table>
+<tr><th>理由（第17偈）</th><th>TK の論証</th></tr>
+<tr><td>集合体は他者のため</td><td>寝台や座席の部分のように，楽・苦・迷妄から成る集合体は他者のためにある。その他者がまた集合体なら無限遡及になるので，結合していない他者が要る</td></tr>
+<tr><td>三グナなどの反対</td><td>「結合していること」が退けば，それに遍充される「三グナから成る」なども退く。婆羅門でない者はカタ派の婆羅門でもないように</td></tr>
+<tr><td>統御者</td><td>車が御者に統御されるように，三グナから成るものは他者に統御される</td></tr>
+<tr><td>経験する者</td><td>楽・苦は「好ましい・好ましくない」と感じられる。楽を本質とするブッディ自身がそう感じることはできない（別解：見られるものには見る者が要る）</td></tr>
+<tr><td>独存を目指す活動</td><td>解脱を説く聖典と聖仙たちの営み。苦を本質とするブッディが苦から離れることはできない</td></tr>
+</table></div>
+<div class="cols">
+  <div class="card"><h4>多数である（第18偈）</h4>生・死・器官がそれぞれ別。「生」はプルシャの変化ではなく，新しい身体・器官との結びつき。手が切られても若い女性が死なないように，身体の付帯条件で一つの自己が区分されるとは言えない</div>
+  <div class="card"><h4>行為しない観照者（第19偈）</h4>法廷で当事者が証人（<i>sākṣin</i>）に争点を示すように，プラクリティは自らの営みをプルシャに示す。楽にも苦にも動かされないので中立</div>
+</div>
+<div class="note"><b>第21偈の読み方</b>　TK は「プラダーナの」を目的語の属格と読み，「プラダーナがプルシャに<b>見られる</b>ため，プルシャが<b>独存する</b>ため」に両者は結合する，とします。Gauḍapāda の「プルシャが見るため，プラダーナが独存させるため」とは語の掛かり方が逆です。→ 対訳で読む：<a href="samkhyatattvakaumudi-taiyaku.html#s17">§17</a>–<a href="samkhyatattvakaumudi-taiyaku.html#s21">§21</a></div>
+</section>
+
+<!-- ===================================================== 9 -->
+<section id="mind">
+<h2><span class="no">9</span>心のしくみ</h2>
+<p>TK は，器官（見る）→意（思考する）→アハンカーラ（思い込む）→ブッディ（確定する）という順序を，暗闇の虎と薄明かりの盗賊という二つの例で説明します（第30偈）。</p>
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 250" role="img" aria-label="順次の認識：器官が見て，意が盗賊だと思考し，アハンカーラが私に向かって来ると思い込み，ブッディが逃げようと確定する。虎を見たときは同時に起こる">
+  <g text-anchor="middle">
+    <rect x="10" y="30" width="140" height="84" rx="10" class="bx"/><text x="80" y="54" font-size="13" font-weight="700">① 器官</text><text x="80" y="76" font-size="11.5">ぼんやりと</text><text x="80" y="94" font-size="11.5">何かを見る</text>
+    <rect x="168" y="30" width="140" height="84" rx="10" class="bxI"/><text x="238" y="54" font-size="13" font-weight="700" class="tI">② 意</text><text x="238" y="76" font-size="11.5">「弓を引き絞った</text><text x="238" y="94" font-size="11.5">盗賊だ」</text>
+    <rect x="326" y="30" width="140" height="84" rx="10" class="bxI"/><text x="396" y="54" font-size="13" font-weight="700" class="tI">③ アハンカーラ</text><text x="396" y="76" font-size="11.5">「私に向かって</text><text x="396" y="94" font-size="11.5">来る」</text>
+    <rect x="484" y="30" width="146" height="84" rx="10" class="bxP"/><text x="557" y="54" font-size="13" font-weight="700" class="tP">④ ブッディ</text><text x="557" y="76" font-size="11.5">「ここから</text><text x="557" y="94" font-size="11.5">逃げよう」</text>
+  </g>
+  <g class="lnA"><line x1="150" y1="72" x2="166" y2="72"/><line x1="308" y1="72" x2="324" y2="72"/><line x1="466" y1="72" x2="482" y2="72"/></g>
+  <text x="320" y="20" text-anchor="middle" font-size="12" class="mut">薄明かりの中で盗賊を見る：順次に起こる</text>
+  <rect x="60" y="150" width="520" height="70" rx="10" fill="var(--red-soft)" stroke="var(--red)"/>
+  <text x="320" y="176" text-anchor="middle" font-size="13" font-weight="700" fill="var(--red)">暗闇で稲妻が光った瞬間，目の前に虎を見る：同時に起こる</text>
+  <text x="320" y="200" text-anchor="middle" font-size="12">見る・思考・思い込み・確定が一度に現れ，その場から一歩で飛びのく</text>
+</svg></div>
+<figcaption><b>図7　器官のはたらきの順次と同時（第30偈注）。</b>Gauḍapāda の「杭か人か」の例では，意→ブッディ→アハンカーラの順で説明されていた。TK の順序が後世の標準になる。過去や未来の対象については，外的器官を除く三つがはたらく。</figcaption>
+</figure>
+<h3>税を納めるように：ブッディの優位</h3>
+<div class="flow">
+  <div><b>家長たち</b>税を出す</div><span>→</span>
+  <div><b>村長</b>＝外的器官：見て差し出す</div><span>→</span>
+  <div><b>地方長官</b>＝意：思考して差し出す</div><span>→</span>
+  <div><b>アハンカーラ</b>思い込んで差し出す</div><span>→</span>
+  <div style="border-color:var(--gold);background:var(--gold-soft)"><b>全体の長官</b>＝ブッディ</div><span>→</span>
+  <div><b>国王</b>＝プルシャ</div>
+</div>
+<p class="read">第36偈注の譬え。村長→地方長官→全体の長官→国王と税が納められるように，外的器官→意→アハンカーラ→ブッディと順に差し出され，全体の長官であるブッディが王（プルシャ）に届ける。経験も解脱もブッディがもたらすので，ブッディが主である（第37偈）。</p>
+<div class="cols">
+  <div class="card"><h4>離欲の四段階（第23偈）</h4>努力（汚れを熟させ始める）→区別（熟したものと未熟のものを見分ける）→一器官（欲求が意だけにとどまる）→制御（欲求さえ止む）。『ヨーガ・スートラ』1.15 の「制御の意識」が離欲である</div>
+  <div class="card"><h4>「時」は原理ではない（第33偈）</h4>ヴァイシェーシカ学派の実体としての時は，過去・未来の区別を説明できない。区別は出来事そのものでつく。時は「首の瘤」のように無用</div>
+</div>
+<p class="read">→ 対訳で読む：<a href="samkhyatattvakaumudi-taiyaku.html#s23">§23</a>・<a href="samkhyatattvakaumudi-taiyaku.html#s27">§27</a>・<a href="samkhyatattvakaumudi-taiyaku.html#s30">§30</a>・<a href="samkhyatattvakaumudi-taiyaku.html#s33">§33</a>・<a href="samkhyatattvakaumudi-taiyaku.html#s36">§36</a>・<a href="samkhyatattvakaumudi-taiyaku.html#s37">§37</a></p>
+</section>
+
+<!-- ===================================================== 10 -->
+<section id="pratyaya">
+<h2><span class="no">10</span>知の創造：五十の分類</h2>
+<p>第46–51偈は，ブッディの状態を錯誤・無能力・満足・成就の四つ，あわせて五十に分けます。TK はこれを『ヨーガ・スートラ』の五つの煩悩と結びつけ，満足と成就の一つ一つに古い呼び名を添えて説明します。</p>
+<div class="tbl"><table>
+<tr><th>錯誤（第48偈）</th><th>煩悩</th><th>対象</th><th>数</th></tr>
+<tr><td>闇 <i>tamas</i></td><td>無明</td><td>未顕現・マハット・アハンカーラ・五微細要素を自己と思う</td><td class="c">8</td></tr>
+<tr><td>迷妄 <i>moha</i></td><td>我想</td><td>神々が八つの自在力を永遠の自分のものと思い込む</td><td class="c">8</td></tr>
+<tr><td>大迷妄 <i>mahāmoha</i></td><td>貪り</td><td>神的・非神的な音など五つの対象</td><td class="c">10</td></tr>
+<tr><td>暗黒 <i>tāmisra</i></td><td>憎しみ</td><td>十の対象＋その手段である八つの自在力</td><td class="c">18</td></tr>
+<tr><td>盲暗黒 <i>andhatāmisra</i></td><td>執着（恐れ）</td><td>同じ十八がアスラなどに損なわれはしないかと恐れる</td><td class="c">18</td></tr>
+<tr><th colspan="3">錯誤の細分の合計</th><th class="c">62</th></tr>
+</table></div>
+<div class="cols">
+  <div class="card op"><h4>満足（第50偈）：知の手前で止まること</h4>
+  <b>内的な四つ</b>　師の誤った教えに満足して修習をやめる<br>
+  ① プラクリティ「識別知はプラクリティが生む」＝水（<i>ambhas</i>）<br>
+  ② 手段「出家すれば生じる」＝湖水（<i>salila</i>）<br>
+  ③ 時「時が来れば解脱する」＝洪水（<i>ogha</i>）<br>
+  ④ 幸運「幸運だけが原因」＝雨（<i>vṛṣṭi</i>）<br>
+  <b>外的な五つ</b>　財の獲得・保護・消耗・享受・加害の欠陥を見て対象から離れる<br>
+  彼岸・よき彼岸・彼岸の彼岸・無上の水・最上の水</div>
+  <div class="card"><h4>成就（第51偈）：知へ進むこと</h4>
+  <b>副次的な五つ</b>（原因と結果の連鎖）<br>
+  ① 学習＝ターラ（渡し）<br>
+  ② 言葉＝意味の理解＝スターラ<br>
+  ③ 推考＝聖典に沿った吟味＝ターラターラ<br>
+  ④ 友を得ること＝師・弟子・同学との対話＝ラムヤカ<br>
+  ⑤ ダーナ＝識別知の<b>浄化</b>（語根 dai「浄める」）＝サダームディタ<br>
+  <b>主たる三つ</b>　三種の苦の除去<br>
+  プラモーダ・ムディタ・モーダマーナ</div>
+</div>
+<div class="note"><b>合計五十</b>　錯誤5（細分すると62）＋無能力28（器官の損傷11＋ブッディの損傷17＝満足9と成就8の反対）＋満足9＋成就8＝50。錯誤・無能力・満足は，成就を引きとめる「鉤」として捨てるべきもの。</div>
+
+<h3>知らずに離れても解脱ではない：三種の束縛（第44偈）</h3>
+<div class="tbl"><table>
+<tr><th>束縛</th><th>誰に</th><th>プラーナに言うとどまる期間</th></tr>
+<tr><td>プラクリティによる束縛</td><td>未顕現を自己として念想する者</td><td>まる十万［劫］</td></tr>
+<tr><td>変異物による束縛</td><td>器官・元素・アハンカーラ・ブッディを念想する者</td><td>器官は十，元素は百，アハンカーラは千，ブッディは一万のマヌ期間</td></tr>
+<tr><td>布施（祭祀の謝礼）による束縛</td><td>プルシャを知らずに祭祀と社会奉仕を行う者</td><td>—</td></tr>
+</table></div>
+<p class="read">→ 対訳で読む：<a href="samkhyatattvakaumudi-taiyaku.html#s44">§44</a>・<a href="samkhyatattvakaumudi-taiyaku.html#s47">§47</a>・<a href="samkhyatattvakaumudi-taiyaku.html#s48">§48</a>・<a href="samkhyatattvakaumudi-taiyaku.html#s49">§49</a>・<a href="samkhyatattvakaumudi-taiyaku.html#s50">§50</a>・<a href="samkhyatattvakaumudi-taiyaku.html#s51">§51</a></p>
+</section>
+
+<!-- ===================================================== 11 -->
+<section id="isvara">
+<h2><span class="no">11</span>神は世界を創らない</h2>
+<p>第56偈は創造の原因について三つの異説を退けます。<b>原因なし</b>なら創造は常にあるか常にないかになり，<b>ブラフマンが質料因</b>なら転変しない精神が転変することになり，<b>神が統御する</b>なら，はたらかない大工が斧を使うことになる。第57偈の注では，さらに「全知の神」を立てる説を両刀論法で論駁します。</p>
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 250" role="img" aria-label="神が世界を創るなら，自分のためか慈悲のためか。自分のためなら，望むものをすべて得ている神には望みがない。慈悲のためなら，創造前に苦しむ生き物はいない。また慈悲なら幸福な者だけを創るはず">
+  <rect x="200" y="12" width="240" height="46" rx="10" class="bxI"/>
+  <text x="320" y="32" text-anchor="middle" font-size="13.5" font-weight="700" class="tI">思慮ある者（神）が世界を創る</text>
+  <text x="320" y="49" text-anchor="middle" font-size="11" class="mut">思慮ある者のはたらきは「自分の利益」か「慈悲」か</text>
+  <path d="M260 58 L150 92" class="ln"/><path d="M380 58 L490 92" class="ln"/>
+  <rect x="30" y="94" width="250" height="104" rx="10" class="bx"/>
+  <text x="155" y="116" text-anchor="middle" font-size="13" font-weight="700">自分の利益のため？</text>
+  <text x="155" y="140" text-anchor="middle" font-size="11.5">望むものをすべて得ている神に</text>
+  <text x="155" y="158" text-anchor="middle" font-size="11.5">世界を創って得るものはない</text>
+  <text x="155" y="184" text-anchor="middle" font-size="12.5" fill="var(--red)" font-weight="700">×</text>
+  <rect x="360" y="94" width="250" height="104" rx="10" class="bx"/>
+  <text x="485" y="116" text-anchor="middle" font-size="13" font-weight="700">慈悲のため？</text>
+  <text x="485" y="140" text-anchor="middle" font-size="11.5">創造の前に身体も器官もない生き物には</text>
+  <text x="485" y="158" text-anchor="middle" font-size="11.5">取り除くべき苦がない。慈悲なら幸福な者だけを創るはず</text>
+  <text x="485" y="184" text-anchor="middle" font-size="12.5" fill="var(--red)" font-weight="700">×</text>
+  <text x="320" y="232" text-anchor="middle" font-size="12">精神をもたない乳が子牛のためにはたらき出るように，プラダーナはプルシャの解脱のためにはたらく（第57偈）</text>
+</svg></div>
+<figcaption><b>図8　神の創造説への両刀論法（第57偈注）。</b>「乳のはたらきも神の統御によるのだから例にならない」という反論には，思慮ある者のはたらきなら自分の利益か慈悲を動機とするはずだが，世界の創造にはそのどちらもない，と答える。創造の後に苦しむ者を見て慈悲を起こすのなら，慈悲と創造が互いに依存してしまう。プラクリティは，飯ができれば炊くのをやめる人のように，一人のプルシャを解脱させるとそのプルシャに対してははたらかない（第56偈注）。</figcaption>
+</figure>
+<p class="read">→ 対訳で読む：<a href="samkhyatattvakaumudi-taiyaku.html#s56">§56</a>・<a href="samkhyatattvakaumudi-taiyaku.html#s57">§57</a>・<a href="samkhyatattvakaumudi-taiyaku.html#s58">§58</a></p>
+</section>
+
+<!-- ===================================================== 12 -->
+<section id="moksa">
+<h2><span class="no">12</span>解脱：縛られるのはプラクリティ</h2>
+<div class="note"><b>兵士と王（第62偈）</b>　いかなるプルシャも縛られず，解き放たれず，輪廻しない。縛られ，輪廻し，解き放たれるのはプラクリティである。兵士の勝敗が王のものとされるように，それらはプルシャに比喩的に帰せられる。</div>
+<h3>「私はない，私のものはない，私ではない」（第64偈）</h3>
+<div class="flow">
+  <div><b>私はない <i>nāsmi</i></b>行為の否定。as（ある）も kṛ・bhū と同じく行為一般を表す語根</div><span>→</span>
+  <div><b>私ではない <i>nāham</i></b>行為者の否定。「私は知る」「私は与える」の「私」は行為者</div><span>→</span>
+  <div><b>私のものはない <i>na me</i></b>所有の否定。行為者でなければ所有者でもない</div>
+</div>
+<p>無始の誤った知の潜在印象も，修習から生じた真実の知の潜在印象によって根絶できる。「知性は真実に偏る」からです（仏教論理学者の詩句を引用）。</p>
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 220" role="img" aria-label="知を得た後：過去の業は焼かれた種子になって芽を出さないが，すでに実を結び始めた業の潜在印象によって，轆轤が回り続けるように身体はしばらく続く">
+  <rect x="20" y="20" width="180" height="80" rx="10" class="bxS"/>
+  <text x="110" y="46" text-anchor="middle" font-size="13" font-weight="700" class="tS">原理の直証</text>
+  <text x="110" y="68" text-anchor="middle" font-size="11.5">夏の日照りのように</text>
+  <text x="110" y="86" text-anchor="middle" font-size="11.5">煩悩の水を干し上げる</text>
+  <line x1="200" y1="60" x2="240" y2="60" class="lnA"/><polygon points="236,55 246,60 236,65" fill="var(--accent)"/>
+  <rect x="246" y="20" width="180" height="80" rx="10" class="bx"/>
+  <text x="336" y="46" text-anchor="middle" font-size="13" font-weight="700">未熟の業</text>
+  <text x="336" y="68" text-anchor="middle" font-size="11.5">焼かれた種子となり</text>
+  <text x="336" y="86" text-anchor="middle" font-size="11.5">生まれ・寿命・享受を生まない</text>
+  <rect x="246" y="120" width="180" height="80" rx="10" class="bxI"/>
+  <text x="336" y="146" text-anchor="middle" font-size="13" font-weight="700" class="tI">実を結び始めた業</text>
+  <text x="336" y="168" text-anchor="middle" font-size="11.5">潜在印象が身体を保つ</text>
+  <text x="336" y="186" text-anchor="middle" font-size="11.5">享受によって尽きる</text>
+  <circle cx="540" cy="110" r="52" fill="none" class="ln"/><circle cx="540" cy="110" r="8" fill="var(--muted)"/>
+  <path d="M540 52 A58 58 0 0 1 598 110" fill="none" class="lnA"/><polygon points="594,104 598,116 604,104" fill="var(--accent)"/>
+  <text x="540" y="186" text-anchor="middle" font-size="12" font-weight="700">轆轤の回転</text>
+  <text x="540" y="204" text-anchor="middle" font-size="11" class="mut">手を離してもしばらく回る</text>
+  <line x1="426" y1="160" x2="482" y2="130" class="ln" stroke-dasharray="4 3"/>
+</svg></div>
+<figcaption><b>図9　生前解脱と身体の存続（第67偈注）。</b>身体が倒れると，なすべきことを果たしたプラクリティは退き，究極的で決定的な独存がある（第68偈）。</figcaption>
+</figure>
+<div class="cols">
+  <div class="card"><h4>観客のように見る（第65偈）</h4>TK は偈の最後を「澄んだ（<i>svaccha</i>）」と読む。ラジャス・タマスに濁ったブッディとは交わらないが，サットヴァ的なブッディとはそのときもわずかに交わる。そうでなければプラクリティを「見る」ことができない</div>
+  <div class="card"><h4>二度と踊らない（第61偈）</h4>踊り子は観客の好奇心でまた踊り出すが，プラクリティは一度見られると再び姿を見せない。見知らぬ男に見られた慎み深い女性が二度と姿を見せないように</div>
+</div>
+<p class="read">→ 対訳で読む：<a href="samkhyatattvakaumudi-taiyaku.html#s61">§61</a>・<a href="samkhyatattvakaumudi-taiyaku.html#s62">§62</a>・<a href="samkhyatattvakaumudi-taiyaku.html#s64">§64</a>・<a href="samkhyatattvakaumudi-taiyaku.html#s65">§65</a>・<a href="samkhyatattvakaumudi-taiyaku.html#s67">§67</a>・<a href="samkhyatattvakaumudi-taiyaku.html#s68">§68</a></p>
+</section>
+
+<!-- ===================================================== 13 -->
+<section id="sixty">
+<h2><span class="no">13</span>六十の主題：小品ではなく論書</h2>
+<p>第72偈は，七十の詩節が『六十科論』（<i>Ṣaṣṭitantra</i>）の主題をすべて含むと言います。TK は『ラージャヴァールッティカ』の詩句を引いて六十の主題を数え上げ，本書が論書の一部を扱う「小品」ではなく「論書」そのものであると結論します。</p>
+<div class="tbl"><table>
+<tr><th>根本の十の主題</th><th>何についてか（TK）</th></tr>
+<tr><td>一つであること・目的をもつこと・他者のためであること</td><td>プラダーナ</td></tr>
+<tr><td>別異性・行為者でないこと・多数であること</td><td>プルシャ</td></tr>
+<tr><td>存在・結合・分離</td><td>両方</td></tr>
+<tr><td>存続（残りによる存続）</td><td>粗大な身体と微細な身体</td></tr>
+<tr><th>＋ 五十の主題</th><td>錯誤5・満足9・無能力28・成就8（第47偈）</td></tr>
+</table></div>
+<p class="read">結びの偈は書名の「月光（<i>kaumudī</i>）」にかけて，月の光が夜に咲く睡蓮を開かせるように，善き人々の心を目覚めさせよ，と詠む。→ 対訳で読む：<a href="samkhyatattvakaumudi-taiyaku.html#s72">§72</a></p>
+</section>
+
+<!-- ===================================================== 14 -->
+<section id="gauda">
+<h2><span class="no">14</span>Gauḍapāda 注との読みの違い</h2>
+<p>『サーンキヤ・カーリカー』のもう一つの代表的な注釈，Gauḍapāda の注（<i>Bhāṣya</i>）と比べると，TK が多くの語を独自に読み直していることがわかります。後世のサーンキヤ理解の多くは TK の読みに従っています。</p>
+<div class="tbl"><table>
+<tr><th>箇所</th><th>Gauḍapāda</th><th>TK（Vācaspati）</th></tr>
+<tr><td>第1偈 神霊に由来する苦</td><td>寒さ・暑さ・風・雨・落雷など</td><td>夜叉や惑星などの憑依</td></tr>
+<tr><td>第5偈 推理の分類</td><td>伝統的な三分類（雲から雨など）</td><td>肯定的／否定的に分け，三種をそこに配当</td></tr>
+<tr><td>第5偈 <i>āptaśruti</i></td><td>信頼できる人と聖典</td><td>妥当な聖典の知（一語）</td></tr>
+<tr><td>第9偈 <i>upādānagrahaṇa</i></td><td>ヨーグルトが欲しい人は牛乳を取る</td><td>質料因と結果の結びつき</td></tr>
+<tr><td>第10偈 <i>liṅga</i></td><td>帰滅するもの</td><td>プラダーナを推理させるしるし</td></tr>
+<tr><td>第10偈 <i>sāvayava</i></td><td>部分をもつ</td><td>結合をもつ</td></tr>
+<tr><td>第11偈 「また同様に」</td><td>未顕現との共通性（プルシャも一つ）</td><td>プルシャにも顕現・未顕現との共通点がある</td></tr>
+<tr><td>第21偈 見る・独存</td><td>プルシャが見る，プラダーナが独存させる</td><td>プラダーナが見られる，プルシャが独存する</td></tr>
+<tr><td>第22偈 粗大要素の生成</td><td>一対一（音→虚空，触→風…）</td><td>累加的（後のものほど性質が多い）</td></tr>
+<tr><td>第30偈 器官のはたらきの順序</td><td>「杭か人か」：意→ブッディ→アハンカーラ</td><td>虎と盗賊：器官→意→アハンカーラ→ブッディ</td></tr>
+<tr><td>第43偈 性向の分類</td><td>三つに分ける</td><td>「プラクリティに由来する」は「生得的」の言い換え</td></tr>
+<tr><td>第51偈 成就</td><td>前世の修習による推考，ダーナは布施</td><td>段階的な修行，ダーナは識別知の浄化</td></tr>
+<tr><td>第55偈 本文</td><td><i>samāsena</i>（要するに）</td><td><i>svabhāvena</i>（本性として）</td></tr>
+<tr><td>第61偈 <i>sukumāratara</i></td><td>原因論の文脈で読む</td><td>慎み深い女性の譬え</td></tr>
+<tr><td>第65偈 本文</td><td><i>svastha</i>（自らにとどまる）</td><td><i>svaccha</i>（澄んだ）</td></tr>
+</table></div>
+<p class="read">TK は第51偈で Gauḍapāda に近い解釈を「他の人々の説明」として紹介し，「妥当かどうかは学識ある人々が判断すべきこと」と批判を控えている。</p>
+</section>
+
+<!-- ===================================================== 15 -->
+<section id="gloss">
+<h2><span class="no">15</span>用語集</h2>
+<dl class="gl">
+<dt>プラクリティ／プラダーナ <span class="ia">prakṛti / pradhāna</span></dt><dd>根本原質。三グナの均衡状態で，未顕現（<i>avyakta</i>）とも呼ばれる。精神をもたない。</dd>
+<dt>プルシャ <span class="ia">puruṣa</span></dt><dd>精神。見る者・観照者で，行為せず，多数。</dd>
+<dt>グナ <span class="ia">guṇa</span></dt><dd>サットヴァ（楽・照明・軽さ）・ラジャス（苦・活動）・タマス（迷妄・重さ・抑止）。</dd>
+<dt>マハット／ブッディ <span class="ia">mahat / buddhi</span></dt><dd>最初の展開物。確定（<i>adhyavasāya</i>）をはたらきとし，法・知・離欲・自在力とその反対の八つの性向をもつ。</dd>
+<dt>アハンカーラ <span class="ia">ahaṃkāra</span></dt><dd>自己への思い込み（<i>abhimāna</i>）。十一の器官と五つの微細要素を生む。</dd>
+<dt>微細要素 <span class="ia">tanmātra</span></dt><dd>音・触・色・味・香の「それだけのもの」。特殊でないもの（<i>aviśeṣa</i>）。</dd>
+<dt>微細身 <span class="ia">liṅga / sūkṣmaśarīra</span></dt><dd>ブッディから微細要素までの十八から成り，性向に薫じられて輪廻する身体。</dd>
+<dt>因中有果論 <span class="ia">satkāryavāda</span></dt><dd>結果は生じる前から原因のうちに有る，とする説。</dd>
+<dt>肯定的推理／否定的推理 <span class="ia">vīta / avīta</span></dt><dd>肯定的随伴によって肯定する推理と，否定的随伴によって他を否定する推理。</dd>
+<dt>知の創造 <span class="ia">pratyayasarga</span></dt><dd>錯誤・無能力・満足・成就の五十に分けられるブッディの状態。</dd>
+<dt>独存 <span class="ia">kaivalya</span></dt><dd>プラクリティが退き，プルシャが単独であること。サーンキヤの解脱。</dd>
+<dt>カウムディー <span class="ia">kaumudī</span></dt><dd>月光。睡蓮（<i>kumuda</i>）を開かせるもの。書名の由来。</dd>
+</dl>
+</section>
+
+</main>
+
+<footer>
+  <p>この解説は，Srinivasan, Srinivasa Ayya. <i>Vācaspatimiśras Tattvakaumudī: Ein Beitrag zur Textkritik bei kontaminierter Überlieferung</i> (Hamburg: Cram, de Gruyter, 1967) の校訂本文に基づく，このサイトの和訳と解説をもとに作成しました。Ganganatha Jha の英訳（1896）を参照しました。図2の分量は，このサイトの対訳の注釈の分量で数えたものです。</p>
+  <p><a href="samkhyatattvakaumudi-taiyaku.html">原文と和訳の対訳（解説つき）</a>　／　<a href="index.html">カーダンバリー トップ</a></p>
+</footer>
+</body>
+</html>
