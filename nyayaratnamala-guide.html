@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>図解 自律的真の確定（Nyāyaratnamālā）</title>
+<meta name="description" content="パールタサーラティ『ニヤーヤ・ラトナ・マーラー』第2章「自律的真の確定」の議論を、図と表で解説する。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&display=swap">
+
+<style>
+:root{
+  --bg:#f6f3ec; --card:#fffdf8; --ink:#23201b; --muted:#6c655a; --line:#ddd5c6; --band:#efe9dd;
+  --accent:#1f5f6b; --accent-soft:#dbe9ea; --gold:#9a6b12; --gold-soft:#f5e7c6;
+  --pure:#f3e6c4; --pure-ink:#6d4b07; --impure:#dfe8ea; --impure-ink:#1f4f59; --soul:#eadcef; --soul-ink:#5b3a6b;
+  --red:#a0412d; --red-soft:#f4dfd8; --green:#3d6b2f; --green-soft:#e1ecd9;
+  --f-jp:"Zen Kaku Gothic New",system-ui,sans-serif; --f-head:"Shippori Mincho B1",serif; --f-ia:"Gentium Book Plus",Georgia,serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#191714; --card:#22201c; --ink:#ece6da; --muted:#a69d8e; --line:#3d3830; --band:#2b2823;
+    --accent:#7fc0cb; --accent-soft:#203a3f; --gold:#e0b45c; --gold-soft:#3d321b;
+    --pure:#3d321b; --pure-ink:#f0d08a; --impure:#20363b; --impure-ink:#a9d6de; --soul:#35283b; --soul-ink:#dcc0ea;
+    --red:#e58f7b; --red-soft:#3f2620; --green:#a6cf93; --green-soft:#263321;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#191714; --card:#22201c; --ink:#ece6da; --muted:#a69d8e; --line:#3d3830; --band:#2b2823;
+  --accent:#7fc0cb; --accent-soft:#203a3f; --gold:#e0b45c; --gold-soft:#3d321b;
+  --pure:#3d321b; --pure-ink:#f0d08a; --impure:#20363b; --impure-ink:#a9d6de; --soul:#35283b; --soul-ink:#dcc0ea;
+  --red:#e58f7b; --red-soft:#3f2620; --green:#a6cf93; --green-soft:#263321;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-jp);font-size:16.5px;line-height:1.9;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+i,.ia{font-family:var(--f-ia)}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+nav.toc{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.toc ol{list-style:none;margin:0 auto;padding:8px 16px;display:flex;gap:6px;overflow-x:auto;max-width:1100px;scrollbar-width:thin}
+nav.toc a{display:block;white-space:nowrap;font-size:.8rem;padding:3px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);text-decoration:none;color:var(--ink)}
+nav.toc a b{color:var(--accent);margin-right:4px}
+nav.toc a.out{background:var(--accent);color:var(--card);border-color:var(--accent)}
+header.hero{padding:40px 16px 18px}
+.eyebrow{font-size:.78rem;letter-spacing:.16em;color:var(--gold);font-weight:700}
+h1{font-family:var(--f-head);font-size:clamp(1.9rem,6vw,2.8rem);line-height:1.25;margin:.25em 0 .2em}
+h1 small{display:block;font-family:var(--f-ia);font-weight:400;font-size:.5em;color:var(--muted);margin-top:.3em}
+.lead{font-size:1.02rem}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.btns a{font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--accent);text-decoration:none}
+.btns a.pri{background:var(--accent);color:var(--card)}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:18px 0 6px}
+.summary div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.92rem;line-height:1.7}
+.summary b{display:block;font-family:var(--f-head);font-size:1.05rem;color:var(--accent);margin-bottom:2px}
+section{padding:26px 0 8px;border-top:1px solid var(--line);margin-top:22px}
+h2{font-family:var(--f-head);font-size:1.55rem;line-height:1.35;margin:0 0 .5em;display:flex;gap:.5em;align-items:baseline}
+h2 .no{color:var(--accent);font-size:1.2em}
+h3{font-family:var(--f-head);font-size:1.15rem;margin:1.4em 0 .4em}
+.kk{font-family:var(--f-ia);font-style:italic;color:var(--muted);font-size:.85rem;font-weight:400}
+.read{font-size:.82rem;margin:.2em 0 .8em}
+.read a{text-decoration:none;border-bottom:1px dotted var(--accent)}
+figure{margin:16px 0 20px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 12px 10px}
+figure .sc{overflow-x:auto;-webkit-overflow-scrolling:touch}
+figure svg{display:block;width:100%;height:auto;margin:0 auto}
+figure svg.wide{min-width:560px}
+figcaption{font-size:.82rem;color:var(--muted);margin-top:8px;line-height:1.6}
+figcaption b{color:var(--ink)}
+svg text{font-family:var(--f-jp);fill:var(--ink)}
+svg .ia{font-family:var(--f-ia);font-style:italic}
+svg .mut{fill:var(--muted)}
+svg .acc{fill:var(--accent)}
+svg .gold{fill:var(--gold)}
+svg .ln{stroke:var(--muted);stroke-width:1.4;fill:none}
+svg .lnA{stroke:var(--accent);stroke-width:1.6;fill:none}
+svg .bx{fill:var(--card);stroke:var(--line);stroke-width:1.2}
+svg .bxP{fill:var(--pure);stroke:var(--gold);stroke-width:1}
+svg .bxI{fill:var(--impure);stroke:var(--accent);stroke-width:1}
+svg .bxS{fill:var(--soul);stroke:var(--soul-ink);stroke-width:1;stroke-dasharray:5 3}
+svg .tP{fill:var(--pure-ink)} svg .tI{fill:var(--impure-ink)} svg .tS{fill:var(--soul-ink)}
+.tbl{overflow-x:auto;margin:12px 0 18px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.9rem;line-height:1.6;background:var(--card)}
+th,td{border:1px solid var(--line);padding:6px 9px;vertical-align:top;text-align:left}
+th{background:var(--band);font-weight:700;white-space:nowrap}
+td.c,th.c{text-align:center}
+td.yes{color:var(--green);text-align:center;font-weight:700}
+td.no{color:var(--red);text-align:center}
+.tag{display:inline-block;font-size:.72rem;padding:0 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-left:4px;white-space:nowrap;font-weight:700;vertical-align:1px}
+.tag.g{background:var(--gold-soft);color:var(--gold)}
+.tag.r{background:var(--red-soft);color:var(--red)}
+.note{background:var(--band);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:10px 14px;margin:14px 0;font-size:.93rem}
+.note b:first-child{color:var(--gold)}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin:12px 0}
+.flow>div{flex:1 1 120px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.86rem;line-height:1.55;position:relative}
+.flow>div b{display:block;color:var(--accent);font-size:.95rem}
+.flow>span{align-self:center;color:var(--muted);font-weight:700}
+@media (max-width:560px){.flow{flex-direction:column}.flow>span{transform:rotate(90deg);align-self:center;line-height:1}}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:12px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.9rem;line-height:1.7}
+.card h4{margin:0 0 4px;font-size:1rem;color:var(--accent)}
+.card.op h4{color:var(--red)}
+.pyr{display:flex;flex-direction:column;align-items:center;gap:5px;margin:14px 0}
+.pyr>div{text-align:center;border-radius:8px;padding:6px 10px;font-size:.88rem;line-height:1.5;border:1px solid var(--line)}
+.pyr .l0{width:34%;background:var(--gold);color:var(--card);font-weight:700;border-color:var(--gold)}
+.pyr .l1{width:52%;background:var(--pure)}
+.pyr .l2{width:68%;background:var(--pure)}
+.pyr .l3{width:84%;background:var(--impure)}
+.pyr .l4{width:100%;background:var(--band)}
+.pyr small{display:block;color:var(--muted);font-size:.78rem}
+@media (max-width:560px){.pyr>div{width:100%!important}}
+dl.gl{display:grid;grid-template-columns:minmax(8.5em,auto) 1fr;gap:4px 14px;font-size:.9rem;line-height:1.65}
+dl.gl dt{font-weight:700}
+dl.gl dt i{display:block;font-weight:400;color:var(--muted);font-size:.85em}
+dl.gl dd{margin:0;border-bottom:1px dashed var(--line);padding-bottom:4px}
+@media (max-width:560px){dl.gl{grid-template-columns:1fr}dl.gl dd{padding-left:1em}}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:18px 16px 40px;font-size:.82rem;color:var(--muted);line-height:1.7}
+</style>
+</head>
+<body>
+<nav class="toc" aria-label="目次">
+  <ol>
+    <li><a href="#about"><b>1</b>どんな章か</a></li>
+    <li><a href="#plan"><b>2</b>全体の構成</a></li>
+    <li><a href="#q3"><b>3</b>三つの問い</a></li>
+    <li><a href="#terms"><b>4</b>真と偽の呼び方</a></li>
+    <li><a href="#umbeka"><b>5</b>ウンベーカ説</a></li>
+    <li><a href="#sucarita"><b>6</b>スチャリタ説</a></li>
+    <li><a href="#partha"><b>7</b>対象の其様性</a></li>
+    <li><a href="#parisesa"><b>8</b>消去法の反論</a></li>
+    <li><a href="#scope"><b>9</b>何を考察するか</a></li>
+    <li><a href="#bauddha"><b>10</b>仏教との論争</a></li>
+    <li><a href="#cause"><b>11</b>誤りの原因</a></li>
+    <li><a href="#shell"><b>12</b>貝殻と銀</a></li>
+    <li><a href="#gloss"><b>13</b>用語集</a></li>
+    <li><a href="nyayaratnamala-taiyaku.html" class="out">対訳へ</a></li>
+  </ol>
+</nav>
+
+<header class="hero wrap">
+  <div class="eyebrow">ミーマーンサーの真理論を図で読む</div>
+  <h1>図解 自律的真の確定<small>Pārthasārathi Miśra, <i>Nyāyaratnamālā</i>, Chapter 2: <i>Svataḥprāmāṇyanirṇaya</i></small></h1>
+  <p class="lead">認識が正しいかどうかは，どうやって分かるのでしょうか。ミーマーンサー学派のクマーリラは「真は自ら，偽は他から」と答えました。パールタサーラティ・ミシュラの『ニヤーヤ・ラトナ・マーラー』第2章は，この短い定式の意味をめぐる註釈者たちの論争に決着をつけようとする章です。このページでは，その議論を図と表で整理します。</p>
+  <div class="summary">
+    <div><b>何を論じるか</b>「真は自ら，偽は他から」の「自」「真」「自ら～する」がそれぞれ何を意味するか</div>
+    <div><b>誰と論じるか</b>同じクマーリラ派の註釈者ウンベーカとスチャリタ。後半では仏教の他律的真説</div>
+    <div><b>結論</b>真とは<b style="display:inline;font-size:1em">対象がその通りにあること</b>。それは認識と同時に自ら知られ，誤りは後から他の認識によって知られる</div>
+  </div>
+  <div class="btns">
+    <a class="pri" href="nyayaratnamala-taiyaku.html">原文と和訳の対訳を読む</a>
+    <a href="nyayaratnamala-taiyaku.html#kada">科段（詳細な目次）</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ===================================================== 1 -->
+<section id="about">
+<h2><span class="no">1</span>どんな章か</h2>
+<div class="tbl"><table>
+<tr><th>本文</th><td><i>Nyāyaratnamālā</i>「理証の宝石の首飾り」第2章 <i>Svataḥprāmāṇyanirṇaya</i>「自律的真の確定」。4偈と散文からなる短い章</td></tr>
+<tr><th>著者</th><td>パールタサーラティ・ミシュラ（Pārthasārathi Miśra）。クマーリラ派ミーマーンサーの学匠。11世紀頃。クマーリラ『シュローカ・ヴァールッティカ』の註『ニヤーヤ・ラトナーカラ』も書いた</td></tr>
+<tr><th>相手</th><td>ウンベーカ（Umbeka）とスチャリタ（Sucarita）。どちらも『シュローカ・ヴァールッティカ』の先行註釈者。後半は仏教の他律的真説</td></tr>
+<tr><th>底本</th><td>ed. K.S. Rāmasvāmī Śāstrī, Baroda 1937, pp. 48–61。参照：ed. A. Subrahmaṇya Śāstrī, Varanasi 1982</td></tr>
+<tr><th>和訳</th><td>片岡啓「パールタサーラティの真理論――<i>Nyāyaratnamālā</i> 和訳――」『南アジア古典学』15 (2020), 1–34。節の見出しも同論文による</td></tr>
+</table></div>
+
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 170" role="img" aria-label="年表：クマーリラ、ウンベーカ、スチャリタ、パールタサーラティ">
+  <line x1="40" y1="110" x2="610" y2="110" class="ln"/>
+  <g class="mut" font-size="12">
+    <text x="60" y="130" text-anchor="middle">600</text><text x="170" y="130" text-anchor="middle">700</text><text x="280" y="130" text-anchor="middle">800</text>
+    <text x="390" y="130" text-anchor="middle">900</text><text x="500" y="130" text-anchor="middle">1000</text><text x="610" y="130" text-anchor="middle">1100</text>
+  </g>
+  <g stroke="var(--line)"><line x1="60" y1="105" x2="60" y2="115"/><line x1="170" y1="105" x2="170" y2="115"/><line x1="280" y1="105" x2="280" y2="115"/><line x1="390" y1="105" x2="390" y2="115"/><line x1="500" y1="105" x2="500" y2="115"/><line x1="610" y1="105" x2="610" y2="115"/></g>
+  <rect x="120" y="92" width="40" height="12" rx="4" fill="var(--gold)"/>
+  <text x="140" y="56" text-anchor="middle" font-size="13.5" font-weight="700">クマーリラ</text>
+  <text x="140" y="74" text-anchor="middle" font-size="11.5" class="mut">ŚV「真は自ら」</text>
+  <rect x="250" y="92" width="40" height="12" rx="4" fill="var(--muted)"/>
+  <text x="270" y="40" text-anchor="middle" font-size="13.5" font-weight="700">ウンベーカ</text>
+  <text x="270" y="58" text-anchor="middle" font-size="11.5" class="mut">註 ŚVTṬ</text>
+  <rect x="420" y="92" width="50" height="12" rx="4" fill="var(--muted)"/>
+  <text x="445" y="56" text-anchor="middle" font-size="13.5" font-weight="700">スチャリタ</text>
+  <text x="445" y="74" text-anchor="middle" font-size="11.5" class="mut">註 ŚVK</text>
+  <rect x="540" y="92" width="50" height="12" rx="4" fill="var(--accent)"/>
+  <text x="565" y="40" text-anchor="middle" font-size="13.5" font-weight="700" class="acc">パールタサーラティ</text>
+  <text x="565" y="58" text-anchor="middle" font-size="11.5" class="mut">NRĀ・NRM</text>
+  <text x="40" y="158" font-size="12" class="mut">年代はおおよその目安。三人ともクマーリラの同じ詩節群に註を書き，その読み方が分かれた。</text>
+</svg></div>
+<figcaption><b>図1　登場する学者たち。</b>パールタサーラティは，二人の先行註釈者の解釈を退けることで，クマーリラの真意を示そうとする。</figcaption>
+</figure>
+
+<h3>なぜ「真は自ら」が大事なのか</h3>
+<div class="flow">
+  <div><b>ふつうの言葉</b>話し手が信頼できる人なら正しい。誤りは話し手の欠点（損傷要因）から来る</div><span>→</span>
+  <div><b>ヴェーダ</b>作者がいない。だから話し手の欠点もない</div><span>→</span>
+  <div style="border-color:var(--gold);background:var(--gold-soft)"><b>真は自ら</b>認識はもともと正しく，誤りは欠点などの「他」から来る</div><span>→</span>
+  <div><b>結論</b>欠点のありえないヴェーダの真は，除外されずに留まる</div>
+</div>
+<p class="read">ミーマーンサーにとって，自律的真の理論はヴェーダの権威を支える要である。→ 対訳で読む：<a href="nyayaratnamala-taiyaku.html#h2-1-7">2.1.7 ヴェーダが対象通りであること</a>／<a href="nyayaratnamala-taiyaku.html#h3-6-5">3.6.5 考察の目的</a></p>
+</section>
+
+<!-- ===================================================== 2 -->
+<section id="plan">
+<h2><span class="no">2</span>全体の構成</h2>
+<p>章は五つの部分からなります（節の区分は片岡 2020f による）。前半でウンベーカとスチャリタの解釈を順に検討し，後半でクマーリラの議論全体（仏教の前主張とミーマーンサーの定説）をパールタサーラティ流に要約し直します。</p>
+<div class="flow">
+  <div><b>§1 序</b>第1–2偈。主題，三つの問い，自説</div><span>→</span>
+  <div><b>§2 ウンベーカ説</b>真は原因から「生じる」。クマーリラの文言に合わない</div><span>→</span>
+  <div><b>§3 スチャリタ説</b>真は確定として「生じる」。非対称になる。第3偈で自説</div><span>→</span>
+  <div><b>§4 総説</b>仏教の他律的真説と定説。誤りの原因は損傷要因</div><span>→</span>
+  <div><b>§5 まとめ</b>第4偈</div>
+</div>
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 250" role="img" aria-label="各節の分量の棒グラフ">
+  <g font-size="12">
+    <text x="150" y="34" text-anchor="end">§1 序</text>
+    <text x="150" y="74" text-anchor="end">§2 ウンベーカ説</text>
+    <text x="150" y="114" text-anchor="end">§3 スチャリタ説</text>
+    <text x="150" y="154" text-anchor="end">§4 前後主張の総説</text>
+    <text x="150" y="194" text-anchor="end">§5 まとめ</text>
+  </g>
+  <rect x="160" y="22" width="40" height="18" rx="3" fill="var(--muted)"/>
+  <rect x="160" y="62" width="130" height="18" rx="3" fill="var(--muted)"/>
+  <rect x="160" y="102" width="450" height="18" rx="3" fill="var(--accent)"/>
+  <rect x="160" y="142" width="240" height="18" rx="3" fill="var(--gold)"/>
+  <rect x="160" y="182" width="10" height="18" rx="3" fill="var(--muted)"/>
+  <g font-size="11.5" class="mut">
+    <text x="206" y="35">4</text><text x="296" y="75">13</text><text x="604" y="115" text-anchor="end" fill="var(--card)" style="fill:var(--card)">45</text><text x="406" y="155">24</text><text x="176" y="195">1</text>
+  </g>
+  <text x="160" y="232" font-size="11.5" class="mut">数字は対訳ページのブロック（段落）の数</text>
+</svg></div>
+<figcaption><b>図2　各節の分量。</b>スチャリタ説との対決（§3）が章のほぼ半分を占める。そこでパールタサーラティ自身の立場（第3偈）が示され，想定される反論に次々と答えていく。</figcaption>
+</figure>
+<p class="read">→ 対訳で読む：<a href="nyayaratnamala-taiyaku.html#map">全体の地図</a>／<a href="nyayaratnamala-taiyaku.html#kada">科段</a></p>
+</section>
+
+<!-- ===================================================== 3 -->
+<section id="q3">
+<h2><span class="no">3</span>三つの問いと三人の答え</h2>
+<p>クマーリラの「真は自ら」をめぐって，註釈者たちは三つの点で意見が分かれていました（§1.2）。第2偈はパールタサーラティの答えを先に示します。</p>
+<div class="tbl"><table>
+<tr><th>問い</th><th>ウンベーカ</th><th>スチャリタ</th><th>パールタサーラティ</th></tr>
+<tr><td>(1)「自」は何を指すか</td><td>認識<b>自身の原因</b>（視覚器官など）</td><td>認識<b>それ自体</b></td><td>認識<b>それ自体</b></td></tr>
+<tr><td>(2) 真は自ら何をするか</td><td><b>生じる</b></td><td><b>生じる</b></td><td><b>顕現する</b>（知られる）</td></tr>
+<tr><td>(3) 真とは何か</td><td>認識が対象から逸脱しないこと<span class="tag">認識の性質</span></td><td>未知の対象を確定させること<span class="tag">認識の性質</span></td><td><b>対象がその通りにあること</b><span class="tag g">対象の性質</span></td></tr>
+</table></div>
+<div class="note"><b>ポイント</b>　三人の違いは，「生じる」（存在の話）か「知られる」（認識の話）か，そして真を認識の側に置くか対象の側に置くか，に集約されます。パールタサーラティは，真を<b>対象の側</b>に置き，<b>知られる</b>ことの問題として一貫させます。</div>
+<p class="read">→ 対訳で読む：<a href="nyayaratnamala-taiyaku.html#h1-2">1.2 疑惑</a>／<a href="nyayaratnamala-taiyaku.html#h1-3">1.3 自説（第2偈）</a></p>
+</section>
+
+<!-- ===================================================== 4 -->
+<section id="terms">
+<h2><span class="no">4</span>真と偽の呼び方</h2>
+<p>パールタサーラティは，論じる相手に応じて，真と偽を少しずつ違う言葉で呼んでいます。片岡 2020f の冒頭の整理を表にしました。</p>
+<div class="tbl"><table>
+<tr><th></th><th>真（<i>prāmāṇya</i>）</th><th>偽（<i>aprāmāṇya</i>）</th><th>傾向</th></tr>
+<tr><td>ウンベーカ</td><td><i>tathābhūtārthaviṣayatva</i>「その通りにある対象を扱うこと」，<i>arthāvyabhicāritva</i>「対象から逸脱しないこと」，<i>yathārthatva</i>「対象通りであること」など</td><td><i>ayathārthatva</i>「対象通りでないこと」，<i>asatyaviṣayatā</i>「非真実を扱うこと」など</td><td>認識と対象が客観的に対応しているか</td></tr>
+<tr><td>スチャリタ</td><td><i>tathābhūtārthaniścāyakatva</i>「その通りにある対象を確定させること」，<i>niścāyakatvamātra</i>「確定させることのみ」</td><td><i>arthānyathātvaniścaya</i>「対象が別様であることの確定」，<i>niścāyakatvamātrābhāva</i>「確定させることの無」</td><td>「確定」を好む</td></tr>
+<tr><td>クマーリラ</td><td><i>niścaya</i>「確定」</td><td><i>mithyātva</i>「誤っていること」</td><td></td></tr>
+<tr style="background:var(--gold-soft)"><td>パールタサーラティ</td><td><i>tathātva / tathābhāva / tathābhūtatva</i>「その通りにあること」（対象の性質）→ <i>tathābhūtārthaniścāyakatva</i></td><td><i>anyathātva / anyathābhāva</i>「別様であること」（対象の性質）→ 「そのようにないものを，そのようだと確定させること」</td><td>実質は対象の性質</td></tr>
+</table></div>
+<p class="read">出典：片岡 2020f 冒頭の表と説明（日本語で要約）。</p>
+</section>
+
+<!-- ===================================================== 5 -->
+<section id="umbeka">
+<h2><span class="no">5</span>ウンベーカ説：真は原因から「生じる」</h2>
+<p>ウンベーカは，真偽を<b>発生</b>の観点から説明します。認識の正しさは，視覚器官などの認識原因そのものから認識と同時に生じる。原因の「美質」（<i>guṇa</i>）は要らない。誤りだけが，原因にある「損傷要因」（<i>doṣa</i>，たとえば黄疸）という「他」から生じる。</p>
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 230" role="img" aria-label="ウンベーカ説の図式：原因から認識と真が生じ、損傷要因から偽が生じる">
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker>
+  <marker id="ahA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker>
+  <marker id="ahR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--red)"/></marker></defs>
+  <rect x="20" y="140" width="150" height="56" rx="10" class="bxI"/>
+  <text x="95" y="164" text-anchor="middle" font-size="14" font-weight="700" class="tI">認識の原因</text>
+  <text x="95" y="184" text-anchor="middle" font-size="11.5" class="tI">視覚器官など＝「自らの」</text>
+  <rect x="245" y="140" width="130" height="56" rx="10" class="bx"/>
+  <text x="310" y="173" text-anchor="middle" font-size="14" font-weight="700">認識</text>
+  <rect x="460" y="140" width="160" height="56" rx="10" class="bx"/>
+  <text x="540" y="164" text-anchor="middle" font-size="14" font-weight="700">対象</text>
+  <text x="540" y="184" text-anchor="middle" font-size="11.5" class="mut">白いほら貝</text>
+  <line x1="172" y1="168" x2="242" y2="168" class="lnA" marker-end="url(#ahA)"/>
+  <line x1="377" y1="168" x2="457" y2="168" class="ln" marker-end="url(#ah)"/>
+  <rect x="245" y="30" width="60" height="34" rx="8" fill="var(--green-soft)" stroke="var(--green)"/>
+  <text x="275" y="52" text-anchor="middle" font-size="13" font-weight="700" fill="var(--green)">真</text>
+  <rect x="315" y="30" width="60" height="34" rx="8" fill="var(--red-soft)" stroke="var(--red)"/>
+  <text x="345" y="52" text-anchor="middle" font-size="13" font-weight="700" fill="var(--red)">偽</text>
+  <line x1="275" y1="66" x2="275" y2="138" stroke="var(--line)" stroke-dasharray="3 3"/>
+  <line x1="345" y1="66" x2="345" y2="138" stroke="var(--line)" stroke-dasharray="3 3"/>
+  <path d="M120,138 C150,90 200,60 242,50" class="lnA" marker-end="url(#ahA)"/>
+  <text x="130" y="80" font-size="11.5" class="acc">原因から生じる</text>
+  <rect x="20" y="20" width="110" height="34" rx="8" fill="var(--red-soft)" stroke="var(--red)"/>
+  <text x="75" y="42" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--red)">損傷要因（黄疸）</text>
+  <path d="M132,30 C200,8 280,10 313,40" fill="none" stroke="var(--red)" stroke-width="1.5" marker-end="url(#ahR)"/>
+  <text x="472" y="40" font-size="12.5" class="mut">〈黄色〉は誤り</text>
+  <text x="472" y="60" font-size="12.5" class="mut">〈ほら貝〉は正しい</text>
+  <text x="20" y="222" font-size="11.5" class="mut">美質がなくても「ほら貝」の部分は正しく見えている。だから真は美質からではなく原因そのものから生じる。</text>
+</svg></div>
+<figcaption><b>図3　ウンベーカ説の図式。</b>「黄色いほら貝」の認識は，ほら貝の部分は正しく，黄色の部分は誤っている。真を原因そのものに，偽を損傷要因に割り当てれば，この混在が説明できる（§2.1.3–4）。</figcaption>
+</figure>
+<h3>パールタサーラティの批判：クマーリラの言葉と合わない</h3>
+<div class="cols">
+  <div class="card op"><h4>無限後退が成り立たなくなる</h4>クマーリラは他律的真を「無限後退に陥る」と批判した。しかし美質がそれ自体で（知られずに）真を生むなら，感官と同じで無限後退は起こらない。無限後退が起こるのは，真が美質を<b>知ること</b>に依存する場合だけである（§2.2.1）。</div>
+  <div class="card"><h4>クマーリラは「知られる」の話をしている</h4>「美質は知られることで働くのではない」（ŚV 67ab），「偽は損傷要因の<b>認識</b>によって除外される」（ŚV 53）。クマーリラの詩節は，真偽が<b>どう知られるか</b>を論じている（§2.2.2–3）。</div>
+</div>
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 150" role="img" aria-label="無限後退の図：認識1の真を知るために美質の認識2が要り、その真のために認識3が要る">
+  <g font-size="12.5">
+    <rect x="20" y="60" width="110" height="40" rx="8" class="bx"/><text x="75" y="85" text-anchor="middle">認識₁の真</text>
+    <rect x="190" y="60" width="130" height="40" rx="8" class="bx"/><text x="255" y="78" text-anchor="middle">美質の認識₂</text><text x="255" y="94" text-anchor="middle" font-size="11" class="mut">その真は？</text>
+    <rect x="380" y="60" width="130" height="40" rx="8" class="bx"/><text x="445" y="78" text-anchor="middle">美質の認識₃</text><text x="445" y="94" text-anchor="middle" font-size="11" class="mut">その真は？</text>
+    <text x="565" y="86" font-size="18" class="mut">…</text>
+  </g>
+  <line x1="188" y1="80" x2="134" y2="80" class="ln" marker-end="url(#ah)"/>
+  <line x1="378" y1="80" x2="324" y2="80" class="ln" marker-end="url(#ah)"/>
+  <line x1="555" y1="80" x2="514" y2="80" class="ln" marker-end="url(#ah)"/>
+  <text x="20" y="36" font-size="12.5" font-weight="700" class="acc">「真は他から知られる」とすると……</text>
+  <text x="20" y="132" font-size="11.5" class="mut">確かめる認識の真をまた確かめる必要があり，終わらない。これがクマーリラの批判の前提である。</text>
+</svg></div>
+<figcaption><b>図4　無限後退。</b>この批判は，真が「知られる」ことを問題にしてはじめて成り立つ。だから「生じる」で説明するウンベーカ説は，クマーリラの意図ではない（§2.2.5）。</figcaption>
+</figure>
+<p class="read">→ 対訳で読む：<a href="nyayaratnamala-taiyaku.html#h2-1">2.1 ウンベーカ説の紹介</a>／<a href="nyayaratnamala-taiyaku.html#h2-2">2.2 ウンベーカ説の排斥</a></p>
+</section>
+
+<!-- ===================================================== 6 -->
+<section id="sucarita">
+<h2><span class="no">6</span>スチャリタ説：確定は自ら「生じる」</h2>
+<p>スチャリタは，真を「その通りにある未知の対象を<b>確定させる</b>こと」とし，この確定は認識それ自体から生じる，と考えます。美質の認識・合致認識・目的実現の認識から生じるのではない（無限後退になるから）。偽，すなわち「対象が別様であることの確定」は，損傷要因の認識や打ち消す認識から生じる。</p>
+<h3>パールタサーラティの批判：偽は後から「生じ」はしない</h3>
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 210" role="img" aria-label="時間軸の図：貝殻を銀と見る認識は生じたときから偽であり、打ち消す認識は後からそれを明らかにするだけ">
+  <line x1="30" y1="120" x2="610" y2="120" class="ln" marker-end="url(#ah)"/>
+  <text x="612" y="140" font-size="11.5" class="mut" text-anchor="end">時間</text>
+  <circle cx="140" cy="120" r="7" fill="var(--accent)"/>
+  <text x="140" y="96" text-anchor="middle" font-size="13" font-weight="700">「これは銀だ」</text>
+  <text x="140" y="78" text-anchor="middle" font-size="11.5" class="mut">認識が生じる（実は貝殻）</text>
+  <rect x="140" y="146" width="320" height="18" fill="var(--red-soft)"/>
+  <text x="300" y="160" text-anchor="middle" font-size="11.5" fill="var(--red)">この間もずっと偽（対象は実際に別様）</text>
+  <circle cx="460" cy="120" r="7" fill="var(--red)"/>
+  <text x="460" y="96" text-anchor="middle" font-size="13" font-weight="700">「これは銀ではない」</text>
+  <text x="460" y="78" text-anchor="middle" font-size="11.5" class="mut">打ち消す認識</text>
+  <text x="460" y="186" text-anchor="middle" font-size="12" class="acc">偽を「作る」のではなく「明らかにする」</text>
+  <text x="140" y="186" text-anchor="middle" font-size="12" class="mut">発生の時点ですでに偽知</text>
+</svg></div>
+<figcaption><b>図5　偽はいつからあるか。</b>貝殻を銀と見る認識は，生じたときから偽知である。後から打ち消す認識が偽を生み出すのではなく，すでにあった偽を明らかにするだけ（§3.2.1–2）。また，確定という作用は放っておいても刹那に滅びるので，打ち消す認識が「確定を消す」必要もない（§3.2.4）。</figcaption>
+</figure>
+<p>そうするとスチャリタは，「真は自ら<b>生じる</b>」が「偽は他から<b>知られる</b>」という，ちぐはぐな立場を取ることになります。パールタサーラティは，真と偽を同じ観点で語るべきだと考えます。</p>
+<div class="tbl"><table>
+<tr><th></th><th>自から真が</th><th>他から偽が</th><th>評価</th></tr>
+<tr><td>存在論的（ウンベーカ）</td><td class="c">生じる</td><td class="c">生じる</td><td>偽は後から生じない。クマーリラの文言に合わない</td></tr>
+<tr><td>混合形式（スチャリタ）</td><td class="c">生じる</td><td class="c">知られる</td><td>非対称で，対抗主張にならない</td></tr>
+<tr style="background:var(--gold-soft)"><td>認識論的（パールタサーラティ）</td><td class="c"><b>知られる</b></td><td class="c"><b>知られる</b></td><td>第3偈。理証とも教証とも合う</td></tr>
+</table></div>
+<div class="note"><b>第3偈</b>　「認識自身の真は，認識それ自体のみから認識される。偽は他から，すなわち損傷要因の認識・打ち消す認識から［認識される］。」（<i>buddheḥ svīyaṃ pramāṇatvaṃ svata evāvagamyate / parataś cāpramāṇatvaṃ doṣabādhakabodhataḥ</i>）</div>
+<p class="read">→ 対訳で読む：<a href="nyayaratnamala-taiyaku.html#h3-2">3.2 スチャリタ説の排斥</a>／<a href="nyayaratnamala-taiyaku.html#h3-2-5">3.2.5 第3偈</a>／<a href="nyayaratnamala-taiyaku.html#h3-8-3">3.8.3 さもないとちぐはぐになる</a></p>
+</section>
+
+<!-- ===================================================== 7 -->
+<section id="partha">
+<h2><span class="no">7</span>パールタサーラティ：真は対象の「その通り性」</h2>
+<p>スチャリタ側は反論します。「認識は対象を照らすだけで手一杯で，自分自身も，自分の真も把握しない。だから真が自ら知られるはずはない」（§3.3）。パールタサーラティの答えはこうです。</p>
+<div class="cols">
+  <div class="card op"><h4>こう言っているのではない</h4>認識が自分を振り返って「私は真知だ」「私には真がある」と把握する——そう主張しているのなら，批判は当たる（§3.4.1.2）。</div>
+  <div class="card"><h4>こう言っている</h4>認識の真の中身は，<b>対象がその通りにあること</b>（其様性 <i>arthatathātva</i>）である。「これは壺だ」と見るとき，壺はその通りの壺として現れている。それがそのまま真であり，認識と同時に知られている（§3.4.1.3–4）。</div>
+</div>
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 220" role="img" aria-label="真の位置の比較：スチャリタは認識の性質、パールタサーラティは対象の性質">
+  <text x="160" y="26" text-anchor="middle" font-size="13" font-weight="700" class="mut">スチャリタの見方</text>
+  <text x="480" y="26" text-anchor="middle" font-size="13" font-weight="700" class="acc">パールタサーラティの見方</text>
+  <line x1="320" y1="14" x2="320" y2="206" stroke="var(--line)"/>
+  <!-- left -->
+  <rect x="30" y="130" width="100" height="44" rx="8" class="bx"/><text x="80" y="157" text-anchor="middle" font-size="13">認識</text>
+  <rect x="190" y="130" width="100" height="44" rx="8" class="bx"/><text x="240" y="157" text-anchor="middle" font-size="13">対象</text>
+  <line x1="132" y1="152" x2="186" y2="152" class="ln" marker-end="url(#ah)"/>
+  <rect x="30" y="58" width="100" height="40" rx="8" fill="var(--green-soft)" stroke="var(--green)" stroke-dasharray="4 3"/>
+  <text x="80" y="76" text-anchor="middle" font-size="12" fill="var(--green)">真（確定）</text><text x="80" y="91" text-anchor="middle" font-size="10.5" class="mut">認識の性質</text>
+  <line x1="80" y1="100" x2="80" y2="128" stroke="var(--line)" stroke-dasharray="3 3"/>
+  <text x="30" y="198" font-size="11" class="mut">認識は自分を把握しないので，</text>
+  <text x="30" y="212" font-size="11" class="mut">真は「知られず」に生じるだけ</text>
+  <!-- right -->
+  <rect x="350" y="130" width="100" height="44" rx="8" class="bx"/><text x="400" y="157" text-anchor="middle" font-size="13">認識</text>
+  <rect x="510" y="130" width="100" height="44" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="560" y="157" text-anchor="middle" font-size="13" class="acc" font-weight="700">対象</text>
+  <line x1="452" y1="152" x2="506" y2="152" class="lnA" marker-end="url(#ahA)"/>
+  <rect x="480" y="58" width="160" height="40" rx="8" fill="var(--gold-soft)" stroke="var(--gold)"/>
+  <text x="560" y="76" text-anchor="middle" font-size="12" font-weight="700" class="gold">其様性＝真</text><text x="560" y="91" text-anchor="middle" font-size="10.5" class="mut">対象がその通りにあること</text>
+  <line x1="560" y1="100" x2="560" y2="128" stroke="var(--gold)"/>
+  <text x="350" y="198" font-size="11" class="mut">対象を捉えれば，その通り性も</text>
+  <text x="350" y="212" font-size="11" class="mut">同時に捉えられている＝自ら知られる</text>
+</svg></div>
+<figcaption><b>図6　真はどこにあるか。</b>パールタサーラティにとって，認識の真の実質は対象の性質である。偽も同じく，<b>対象が別様であること</b>（<i>arthānyathātva</i>）である（§3.4.1.5）。片岡 2020f は，「これはＸだ」＝「これはＸだというのは真だ」とする真理の余剰説に通じる見解だと指摘する。</figcaption>
+</figure>
+<p class="read">→ 対訳で読む：<a href="nyayaratnamala-taiyaku.html#h3-3">3.3 想定反論</a>／<a href="nyayaratnamala-taiyaku.html#h3-4-1-4">3.4.1.4 対象がその通りにあることが真である</a></p>
+</section>
+
+<!-- ===================================================== 8 -->
+<section id="parisesa">
+<h2><span class="no">8</span>消去法の反論と「自」の意味</h2>
+<p>次の反論はシャーンタラクシタ（TS 2950–53）に見られる仏教の論法を，パールタサーラティがスチャリタ側の想定反論として用いたものです（§3.5）。</p>
+<div class="flow">
+  <div><b>反論</b>真が認識の発生時に知られるなら……</div><span>→</span>
+  <div><b>消去法</b>発生時に「真知」として現れない認識は偽知だと分かる</div><span>→</span>
+  <div><b>帰結</b>打ち消す認識がなくても偽が分かる。偽も自律的になる</div>
+</div>
+<div class="cols">
+  <div class="card op"><h4>「自」が「真」を指すなら</h4>「真のみから真が顕現する」。この意味ではない。</div>
+  <div class="card op"><h4>「自」が「真知」を指すなら</h4>真知にだけ真が現れ，偽知には現れない。それなら消去法で偽が分かってしまう。</div>
+  <div class="card"><h4>「自」は「認識」を指す</h4><b>どの認識にも</b>，偽知にも，真（その通り性）が現れる。貝殻を銀と見る認識も，「これは銀だ（その通りだ）」と現れる。だから消去法は働かない（§3.6.1）。</div>
+</div>
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 170" role="img" aria-label="原則と例外の図：すべての認識に真が現れ、後から一部が打ち消される">
+  <g font-size="12">
+    <rect x="20" y="40" width="250" height="90" rx="10" fill="var(--green-soft)" stroke="var(--green)"/>
+    <text x="145" y="62" text-anchor="middle" font-weight="700" fill="var(--green)">原則（utsarga）</text>
+    <text x="145" y="84" text-anchor="middle">あらゆる認識に</text>
+    <text x="145" y="102" text-anchor="middle">「その通りだ」が現れる</text>
+    <text x="145" y="120" text-anchor="middle" font-size="11" class="mut">真知も偽知も</text>
+    <rect x="370" y="40" width="250" height="90" rx="10" fill="var(--red-soft)" stroke="var(--red)"/>
+    <text x="495" y="62" text-anchor="middle" font-weight="700" fill="var(--red)">例外（apavāda）</text>
+    <text x="495" y="84" text-anchor="middle">打ち消す認識・損傷要因の認識が</text>
+    <text x="495" y="102" text-anchor="middle">あれば，その真が除外される</text>
+    <text x="495" y="120" text-anchor="middle" font-size="11" class="mut">そのとき初めて偽が知られる</text>
+  </g>
+  <line x1="272" y1="85" x2="366" y2="85" stroke="var(--red)" stroke-width="1.6" marker-end="url(#ahR)"/>
+  <text x="319" y="76" text-anchor="middle" font-size="11" class="mut">後から</text>
+  <text x="20" y="158" font-size="11.5" class="mut">ヴェーダには除外する要因（損傷要因の認識など）がないので，真は除外されずに留まる。</text>
+</svg></div>
+<figcaption><b>図7　原則と例外。</b>「すべてにおいて原則的に定まっている自律的真は，打ち消しの認識と原因の損傷の認識によって例外的に除外される」（BṬ = TS 2861，§3.6.2.2）。</figcaption>
+</figure>
+<p class="read">→ 対訳で読む：<a href="nyayaratnamala-taiyaku.html#h3-5">3.5 想定反論</a>／<a href="nyayaratnamala-taiyaku.html#h3-6-1">3.6.1「自」は認識それ自体を指す</a>／<a href="nyayaratnamala-taiyaku.html#h3-6-2">3.6.2 偽は後から知らしめられる</a></p>
+</section>
+
+<!-- ===================================================== 9 -->
+<section id="scope">
+<h2><span class="no">9</span>何を考察するのか：認識一般と真の三要素</h2>
+<h3>考察の対象は「真知」ではなく「認識一般」</h3>
+<div class="cols">
+  <div class="card op"><h4>真知だけを考察するなら</h4>論者双方が真知と認めるものの真が自律的だ，と言えるだけ。仏教徒はヴェーダを真知と認めないので，ヴェーダの真は論証されない。ヴェーダに役立たない考察は「カラスの歯の考察」と同じで無用（§3.6.5.1）。</div>
+  <div class="card"><h4>認識一般を考察するから</h4>疑惑（「杭か人か」）と想起を除く，「これは壺だ」という形の認識すべてが対象（§3.6.4）。そうすればヴェーダの認識にも，その通り性という真が自ら認められ，損傷要因の認識がないので除外されない（§3.6.5.2）。</div>
+</div>
+<h3>「真知」の真は三つの要素からなる</h3>
+<p>スチャリタ側は「その通り性だけが真なら，想起も真知になってしまう」と反論します。パールタサーラティはそれを認め，真知の真は次の三つの組み合わせだと言います（§3.7.1）。そのうち自律か他律かが問われるのは②だけです。</p>
+<div class="tbl"><table>
+<tr><th class="c">#</th><th>要素</th><th>どう知られるか</th><th class="c">本章の考察</th></tr>
+<tr><td class="c">①</td><td>未知性：他の真知によって既に知られたものとして重ね合わせられていないこと</td><td>「把捉可能なものの無把捉」という別の手段で知られる。壺の認識は，壺が他から知られていないことを教えない</td><td class="no">対象外</td></tr>
+<tr style="background:var(--gold-soft)"><td class="c">②</td><td><b>対象がその通りにあること</b>（其様性）</td><td>認識それ自体から知られる</td><td class="yes">ここだけ</td></tr>
+<tr><td class="c">③</td><td>認識がその確定を生じさせること</td><td>—</td><td class="no">対象外</td></tr>
+</table></div>
+<p>シャバラが「教令は<b>その通りにない</b>対象をも語るかもしれない」と懸念を示したのに答えるため，その通り性としての真だけが自律的だと論証される，というのがこの章の位置づけです（§3.7.3）。</p>
+<p class="read">→ 対訳で読む：<a href="nyayaratnamala-taiyaku.html#h3-6-4">3.6.4 全ての認識についての考察</a>／<a href="nyayaratnamala-taiyaku.html#h3-7-1">3.7.1 真は三つからなる</a>／<a href="nyayaratnamala-taiyaku.html#h3-7-3">3.7.3 対象の正しさについての考察</a></p>
+</section>
+
+<!-- ===================================================== 10 -->
+<section id="bauddha">
+<h2><span class="no">10</span>仏教との論争：真は後から確かめられるか</h2>
+<p>§4でパールタサーラティは，クマーリラの議論の大枠を自分の理解で要約します。前主張（仏教）は，真は<b>他から</b>確定されると言います。「壺の認識は壺がなくても見られる（錯覚）から，それだけでは壺を確定できない」からです。</p>
+<div class="tbl"><table>
+<tr><th>仏教側：他から確定する手段</th><th>定説の反論</th><th class="c">対訳</th></tr>
+<tr><td><b>目的実現の認識</b>（壺で水を運べた）。目的実現の認識は逸脱しないので，それ自体で真知</td><td>目的実現の認識も夢の中では目的実現なしに生じる。快感の認識だとしても，夢で栴檀を塗っても快感は生じる。しかも「目的実現から壺」は推論なので，関係を最初に把握する時点で，壺の認識が自ら壺を確定していなければならない</td><td class="c"><a href="nyayaratnamala-taiyaku.html#h4-2-2">4.2.2</a></td></tr>
+<tr><td><b>他の認識との合致</b>。別の対象から生じたなら合致しないはず</td><td>合致とは同じ対象についての別の認識にすぎない。最初の認識と何が違って，最初の認識で確定できなかったことが確定できるのか</td><td class="c"><a href="nyayaratnamala-taiyaku.html#h4-2-3-2">4.2.3.2</a></td></tr>
+<tr><td><b>原因の美質の確定</b>。美質ある原因から生じた認識は正しい</td><td>美質の認識によっては美質さえ確定できない。まして先行認識の真は確定できない</td><td class="c"><a href="nyayaratnamala-taiyaku.html#h4-2-3-1">4.2.3.1</a></td></tr>
+</table></div>
+<div class="note"><b>全世界が盲目になる</b>　自ら確定できない対象を，他から確定することはできない。他の認識も同じ条件にあるからだ。もし認識が自ら対象を確定できないなら，確定は一切なくなり，「あらゆる人々が盲目となってしまう」（§4.2.1）。</div>
+<p class="read">→ 対訳で読む：<a href="nyayaratnamala-taiyaku.html#h4-1">4.1 前主張（仏教説）</a>／<a href="nyayaratnamala-taiyaku.html#h4-2">4.2 定説</a></p>
+</section>
+
+<!-- ===================================================== 11 -->
+<section id="cause">
+<h2><span class="no">11</span>誤りの原因：損傷要因か，美質の無か</h2>
+<p>最も危険な反論はこれです。「誤った認識には，いつも損傷要因があり，同時に美質もない。誤りの原因が<b>美質の無</b>だとしたら，信頼できる作者という美質のないヴェーダは誤りになる」（§4.4.1）。</p>
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 240" role="img" aria-label="知覚とヴェーダの対比：どちらも美質がなくても真がある">
+  <g font-size="12.5">
+    <text x="160" y="26" text-anchor="middle" font-weight="700">知覚など</text>
+    <text x="480" y="26" text-anchor="middle" font-weight="700">ヴェーダ</text>
+    <line x1="320" y1="14" x2="320" y2="200" stroke="var(--line)"/>
+    <rect x="40" y="130" width="100" height="40" rx="8" class="bxI"/><text x="90" y="155" text-anchor="middle" class="tI">原因</text>
+    <rect x="190" y="130" width="100" height="40" rx="8" class="bx"/><text x="240" y="155" text-anchor="middle">知覚</text>
+    <line x1="142" y1="150" x2="186" y2="150" class="ln" marker-end="url(#ah)"/>
+    <text x="90" y="80" text-anchor="middle" class="mut" text-decoration="line-through">美質</text>
+    <rect x="200" y="66" width="80" height="30" rx="8" fill="var(--green-soft)" stroke="var(--green)"/><text x="240" y="86" text-anchor="middle" fill="var(--green)" font-weight="700">真</text>
+    <line x1="90" y1="88" x2="90" y2="128" stroke="var(--line)" stroke-dasharray="3 3"/>
+    <line x1="240" y1="98" x2="240" y2="128" stroke="var(--line)" stroke-dasharray="3 3"/>
+    <rect x="360" y="130" width="100" height="40" rx="8" class="bxI" stroke-dasharray="4 3"/><text x="410" y="155" text-anchor="middle" class="tI" text-decoration="line-through">話者</text>
+    <rect x="510" y="130" width="100" height="40" rx="8" class="bx"/><text x="560" y="155" text-anchor="middle">ヴェーダ</text>
+    <line x1="462" y1="150" x2="506" y2="150" class="ln" marker-end="url(#ah)"/>
+    <text x="410" y="80" text-anchor="middle" class="mut" text-decoration="line-through">美質</text>
+    <rect x="520" y="66" width="80" height="30" rx="8" fill="var(--green-soft)" stroke="var(--green)"/><text x="560" y="86" text-anchor="middle" fill="var(--green)" font-weight="700">真</text>
+    <line x1="410" y1="88" x2="410" y2="128" stroke="var(--line)" stroke-dasharray="3 3"/>
+    <line x1="560" y1="98" x2="560" y2="128" stroke="var(--line)" stroke-dasharray="3 3"/>
+  </g>
+  <text x="20" y="222" font-size="11.5" class="mut">「認識であること」は誤った認識にも正しい知覚にもある → 誤りの原因ではない。</text>
+  <text x="20" y="238" font-size="11.5" class="mut">「美質がないこと」も誤った認識にも正しいヴェーダにもある → 同じく誤りの原因ではない。</text>
+</svg></div>
+<figcaption><b>図8　美質の無は誤りの原因ではない。</b>想定は経験に沿ってなされるべきで，ヴェーダに現に見られる真を打ち消すような想定をしてはならない。だから誤りの原因は損傷要因だと想定される（§4.4.2）。「ヴェーダの真は成立していない」という反論には，「では知覚の真はどうして成立しているのか。自らだと言うなら，ヴェーダも同じだ——無信心の執着さえなければ」と答える（§4.4.3）。</figcaption>
+</figure>
+<p class="read">→ 対訳で読む：<a href="nyayaratnamala-taiyaku.html#h4-3">4.3 偽は他から確定される</a>／<a href="nyayaratnamala-taiyaku.html#h4-4">4.4 偽は損傷要因に起因する</a></p>
+</section>
+
+<!-- ===================================================== 12 -->
+<section id="shell">
+<h2><span class="no">12</span>貝殻と銀：一つの認識の中の正しさと誤り</h2>
+<p>章の最後（§4.5）は，ウンベーカ説の紹介（§2.1.3–4）で使われた「正誤の混在」の論を，定説の側から用いて結びます。</p>
+<figure>
+<div class="sc"><svg class="wide" viewBox="0 0 640 210" role="img" aria-label="貝殻を銀と見る認識：白さときらめきは正しく、銀性は誤り">
+  <rect x="220" y="80" width="200" height="56" rx="12" class="bx"/>
+  <text x="320" y="104" text-anchor="middle" font-size="14" font-weight="700">「これは銀だ」</text>
+  <text x="320" y="124" text-anchor="middle" font-size="11.5" class="mut">実は真珠母貝</text>
+  <rect x="20" y="20" width="170" height="70" rx="10" fill="var(--green-soft)" stroke="var(--green)"/>
+  <text x="105" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="var(--green)">白さ・きらめき</text>
+  <text x="105" y="64" text-anchor="middle" font-size="11.5">その通りにある</text>
+  <text x="105" y="80" text-anchor="middle" font-size="11" class="mut">← 自らの原因のおかげ</text>
+  <rect x="450" y="20" width="170" height="70" rx="10" fill="var(--red-soft)" stroke="var(--red)"/>
+  <text x="535" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="var(--red)">銀であること</text>
+  <text x="535" y="64" text-anchor="middle" font-size="11.5">その通りにない</text>
+  <text x="535" y="80" text-anchor="middle" font-size="11" class="mut">← 損傷要因のせい</text>
+  <line x1="192" y1="60" x2="226" y2="84" class="ln"/>
+  <line x1="448" y1="60" x2="414" y2="84" class="ln"/>
+  <text x="320" y="170" text-anchor="middle" font-size="12.5">美質はない。それでも白さ・きらめきは正しく見えている。</text>
+  <text x="320" y="192" text-anchor="middle" font-size="12.5" class="acc" font-weight="700">→ 正しさは美質ではなく，認識の原因そのもの（自ら）に由来する</text>
+</svg></div>
+<figcaption><b>図9　正誤の混在。</b>「それゆえ，全ての認識について自律的に真が成立している。そして，それは，ヴェーダについては，除外されていない」（§4.5）。こうして第1偈の主題が論証される。</figcaption>
+</figure>
+<p class="read">→ 対訳で読む：<a href="nyayaratnamala-taiyaku.html#h4-5">4.5 自律的真</a>／<a href="nyayaratnamala-taiyaku.html#s5">§5 まとめ（第4偈）</a></p>
+</section>
+
+<!-- ===================================================== 13 -->
+<section id="gloss">
+<h2><span class="no">13</span>用語集</h2>
+<dl class="gl">
+<dt>真<i>prāmāṇya</i></dt><dd>認識が正しいこと。パールタサーラティでは，実質は対象がその通りにあること（其様性）</dd>
+<dt>偽<i>aprāmāṇya</i></dt><dd>認識が誤っていること。パールタサーラティでは，実質は対象が別様であること（別様性）</dd>
+<dt>自ら／他から<i>svataḥ / parataḥ</i></dt><dd>真偽が認識それ自体から決まるか，他の要因（美質・損傷要因・他の認識）から決まるか</dd>
+<dt>真知<i>pramāṇa</i></dt><dd>正しい認識。ここでは認識手段ではなく，正しい認識そのものを指す（片岡訳）</dd>
+<dt>其様性<i>arthatathātva</i></dt><dd>対象が認識された通りにあること</dd>
+<dt>別様性<i>arthānyathātva</i></dt><dd>対象が認識されたのとは別様であること</dd>
+<dt>美質<i>guṇa</i></dt><dd>認識原因にあるプラス要因。言葉では話者の信頼性</dd>
+<dt>損傷要因<i>doṣa</i></dt><dd>認識原因にあるマイナス要因（黄疸，遠さなど）。単なる美質の欠如とは区別される</dd>
+<dt>打ち消す認識<i>bādhaka</i></dt><dd>「これはそうではない」と先行認識を打ち消す認識</dd>
+<dt>合致認識<i>saṃvāda</i></dt><dd>同じ対象についての別の認識が一致すること</dd>
+<dt>目的実現<i>arthakriyā</i></dt><dd>対象が実際に役立つこと（壺で水を運ぶなど）。仏教では真の確認手段とされる</dd>
+<dt>確定<i>niścaya</i></dt><dd>「これはＸだ」と決めること。スチャリタは真を「確定させること」とする</dd>
+<dt>原則／例外<i>utsarga / apavāda</i></dt><dd>真はすべての認識に原則として認められ，打ち消す認識などがあるときに例外的に除外される</dd>
+<dt>消去法<i>pariśeṣa</i></dt><dd>真が現れないものは偽だ，と残りから決める論法。シャーンタラクシタに見られる</dd>
+<dt>無限後退<i>anavasthā</i></dt><dd>確かめる認識をまた確かめる必要があり，終わらないこと</dd>
+</dl>
+</section>
+
+</main>
+<footer>
+  <p>この図解は，パールタサーラティ『ニヤーヤ・ラトナ・マーラー』第2章（ed. Baroda 1937, pp. 48–61）と，片岡啓「パールタサーラティの真理論――<i>Nyāyaratnamālā</i> 和訳――」『南アジア古典学』15 (2020), 1–34（<a href="https://www2.lit.kyushu-u.ac.jp/~kkataoka/Kataoka/Kataoka_Kei_2020f.pdf">PDF</a>）の和訳・訳注・図式をもとに作成しました。節番号（§）は同論文による。年表の年代はおおよその目安です。図2の分量は，このサイトの対訳のブロック数で数えたものです。</p>
+  <p><a href="nyayaratnamala-taiyaku.html">原文と和訳の対訳（訳注つき）</a></p>
+</footer>
+</body>
+</html>
