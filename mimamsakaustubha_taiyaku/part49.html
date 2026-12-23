@@ -1,0 +1,764 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mīmāṃsākaustubha 対訳（四十九）改変の主張と、挟まれた論題（一〜四）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Devanagari:wght@400;600&display=swap">
+<style>
+
+/* Layout: 読み物の1カラム（約44em）。図と表は同じ幅の白いパネル。節はテキストの頁順に並べ、各節の頭に原典の頁番号を置く。 */
+:root{
+  --paper:#F2F4F6; --card:#FFFFFF; --ink:#17212B; --muted:#56616E; --line:#D3D9E0;
+  --accent:#0E6673; --accent-soft:#DCEEF0;
+  --jati:#B0432B; --jati-soft:#F8E2DB;
+  --ans:#2C7A4B; --ans-soft:#DDF0E3;
+  --gold:#8F6400; --gold-soft:#F6EBCF;
+  --band:#E5EAF0; --tz:#6A4C9C;
+  --f-display:"Gentium Book Plus","Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-body:"Gentium Book Plus","Zen Kaku Gothic New","Hiragino Sans","Yu Gothic","Noto Sans JP",serif;
+  --f-ia:"Gentium Book Plus","Noto Serif","Times New Roman",serif;
+  --measure:44em;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; --tz:#B9A2EE; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; --tz:#B9A2EE; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.9;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:var(--measure);margin-inline:auto}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.35;margin:0}
+h2{font-size:clamp(1.5rem,4.2vw,2rem);font-weight:800}
+h3{font-size:1.18rem;font-weight:800;margin-top:2.2em;margin-bottom:.5em}
+p{margin:0 0 1em}
+a{color:var(--accent)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+i,.ia{font-family:var(--f-ia)}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;color:var(--accent);font-weight:700}
+.muted{color:var(--muted)}
+.cap{font-size:.86rem;color:var(--muted);line-height:1.75}
+
+/* nav */
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line);
+  margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));
+  padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:auto;white-space:nowrap}
+nav.toc ol{list-style:none;margin:0 auto;padding:0;display:flex;gap:6px;max-width:var(--measure)}
+nav.toc a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-size:.84rem;
+  padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+nav.toc a b{font-family:var(--f-ia);color:var(--accent);font-weight:700}
+
+/* hero */
+header.hero{padding-block:44px 8px}
+.hero h1{font-size:clamp(2.3rem,8vw,3.6rem);font-weight:800;letter-spacing:.01em;margin-block:.2em .15em;font-family:var(--f-ia)}
+.hero .sub{font-family:var(--f-display);font-size:1.18rem;font-weight:600;margin-bottom:1.1em}
+.sample{display:inline-block;font-size:.8rem;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:6px;padding:2px 10px;margin-bottom:1em}
+
+section{padding-block:48px 8px;border-top:1px solid var(--line);margin-top:36px}
+section.first{border-top:0;margin-top:8px}
+.sec-head{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:baseline;margin-bottom:1em}
+.sec-no{font-family:var(--f-display);font-weight:800;font-size:2.4rem;line-height:1;color:var(--accent)}
+.sec-head .sub{grid-column:1 / -1;color:var(--muted);font-size:.92rem;margin-top:6px}
+.pg{font-family:var(--f-ia);font-size:.8rem;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:1px 7px;margin-right:6px;white-space:nowrap}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:12px;margin:0}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-width:0}
+.facts dt{font-size:.76rem;letter-spacing:.12em;color:var(--accent);font-weight:700}
+.facts dd{margin:4px 0 0;line-height:1.7}
+.facts small{color:var(--muted);font-size:.84rem}
+
+/* source text */
+.mula{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px 10px 10px 4px;padding:12px 16px;margin-block:1.2em}
+.mula .src{font-family:var(--f-ia);font-size:1.08rem;line-height:1.75}
+.mula .tr{font-size:.95rem;margin-top:6px;color:var(--ink)}
+.mula .ref{font-size:.76rem;letter-spacing:.08em;color:var(--muted);font-weight:700;display:block;margin-bottom:2px}
+.mula.sutra{border-left-color:var(--gold)}
+.mula.sutra .src{font-weight:700}
+
+/* tables */
+.tbl{overflow-x:auto;margin-block:1.2em 1.6em;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.65}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+thead th{font-size:.78rem;letter-spacing:.06em;color:var(--muted);background:var(--band);font-weight:700;white-space:nowrap}
+td.k{font-weight:700}
+td.k i{white-space:nowrap}
+td .sm{display:block;font-size:.8rem;color:var(--muted);font-weight:400}
+.tbl.min table{min-width:640px}
+tr.grp td{background:var(--band);font-weight:700;font-size:.8rem;letter-spacing:.04em}
+tr.here td{background:var(--gold-soft)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--f-ia)}
+
+/* pills */
+.pill{display:inline-block;font-size:.74rem;font-weight:700;padding:0 8px;border-radius:999px;white-space:nowrap;line-height:1.8}
+.pill.j{background:var(--jati-soft);color:var(--jati)}
+.pill.a{background:var(--ans-soft);color:var(--ans)}
+.pill.g{background:var(--gold-soft);color:var(--gold)}
+.pill.c{background:var(--accent-soft);color:var(--accent)}
+
+/* dialogue */
+.talk{display:grid;gap:10px;margin-block:1.2em}
+.talk .row{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;align-items:start}
+.talk .who{font-size:.8rem;font-weight:700;padding-top:10px;text-align:right;line-height:1.4}
+.talk .who i{display:block;font-weight:400;font-size:.78rem;color:var(--muted)}
+.talk .say{border-radius:10px;padding:10px 14px;font-size:.94rem;line-height:1.7;min-width:0}
+.talk .v .say{background:var(--accent-soft)} .talk .v .who{color:var(--accent)}
+.talk .j .say{background:var(--jati-soft)} .talk .j .who{color:var(--jati)}
+.talk .u .say{background:var(--ans-soft)} .talk .u .who{color:var(--ans)}
+@media (max-width:560px){.talk .row{grid-template-columns:minmax(0,1fr)}.talk .who{text-align:left;padding-top:0}}
+
+/* chart card */
+.karte{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);margin-block:1.2em}
+.karte div{padding:10px 14px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);min-width:0}
+.karte dt{font-size:.74rem;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.karte dt i{color:var(--accent);font-weight:700;margin-left:4px}
+.karte dd{margin:2px 0 0;font-size:.94rem;line-height:1.6}
+.karte-h{background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:10px 10px 0 0;font-weight:700;font-size:.9rem;margin-top:1.4em}
+.karte-h + .karte{border-radius:0 0 10px 10px;margin-top:0}
+
+/* figures */
+figure{margin:1.6em 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+figure .scroll{overflow-x:auto}
+figcaption{font-size:.86rem;color:var(--muted);margin-top:10px;line-height:1.75}
+figcaption b{color:var(--ink)}
+svg text{font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif}
+svg text.ia{font-family:var(--f-ia)}
+.s-ink{fill:var(--ink)} .s-muted{fill:var(--muted)} .s-acc{fill:var(--accent)} .s-jati{fill:var(--jati)} .s-ans{fill:var(--ans)} .s-gold{fill:var(--gold)}
+.s-card{fill:var(--card)} .s-paper{fill:var(--paper)} .s-accsoft{fill:var(--accent-soft)} .s-jatisoft{fill:var(--jati-soft)} .s-anssoft{fill:var(--ans-soft)} .s-goldsoft{fill:var(--gold-soft)} .s-band{fill:var(--band)}
+.st-line{stroke:var(--line)} .st-ink{stroke:var(--ink)} .st-muted{stroke:var(--muted)} .st-acc{stroke:var(--accent)} .st-jati{stroke:var(--jati)} .st-ans{stroke:var(--ans)} .st-gold{stroke:var(--gold)}
+.nofill{fill:none}
+
+/* callouts */
+.point{background:var(--gold-soft);border-radius:10px;padding:14px 18px;margin-block:1.4em}
+.point .lbl{font-size:.76rem;letter-spacing:.12em;font-weight:700;color:var(--gold);display:block;margin-bottom:2px}
+.point p:last-child{margin:0}
+
+/* quiz */
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-block:10px}
+summary{cursor:pointer;font-weight:700}
+details p{margin:.6em 0 0;font-size:.94rem}
+
+dl.gloss{display:grid;grid-template-columns:minmax(9em,auto) minmax(0,1fr);gap:0;margin:0;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+dl.gloss dt,dl.gloss dd{padding:7px 12px;border-bottom:1px solid var(--line);margin:0}
+dl.gloss dt{font-family:var(--f-ia);font-style:italic;font-weight:700;color:var(--accent)}
+dl.gloss dd{font-size:.93rem}
+@media (max-width:520px){dl.gloss{grid-template-columns:minmax(0,1fr)}dl.gloss dt{border-bottom:0;padding-bottom:0}}
+
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:.84rem;color:var(--muted)}
+footer p{margin-bottom:.6em}
+.vprose{font-weight:400;font-style:normal}
+.vind{display:inline-block;padding-left:2.5em}
+
+
+html,body{margin:0}
+body{overflow-x:clip}
+.mula .src.deva{font-family:"Noto Serif Devanagari","Sanskrit Text","Mangal",serif;font-size:1.12rem;line-height:2.05;overflow-wrap:anywhere}
+.mula.sutra .src.deva{font-weight:600}
+.mula .tr{font-size:.98rem;line-height:1.95;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.mula .exp{margin-top:12px;padding:12px 14px;background:var(--band);border-radius:8px;font-size:.92rem;line-height:1.9}
+.mula .exp .lbl{display:inline-block;font-size:.74rem;letter-spacing:.12em;font-weight:700;color:var(--accent);margin-bottom:4px}
+.mula .exp p{margin:0 0 .7em}
+.mula .exp p:last-child{margin-bottom:0}
+.mula .exp .stk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .stk .lbl{color:var(--gold)}
+.mula .exp .chk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .chk .lbl{color:var(--accent)}
+.mula .nt{font-size:.82rem;color:var(--muted);margin-top:6px;line-height:1.7}
+.mula .nt::before{content:"注　";font-weight:700;color:var(--gold)}
+.mula .ref{font-family:var(--f-ia)}
+.hero .deva-title{font-family:"Noto Serif Devanagari",serif;font-size:clamp(1.4rem,5vw,2rem);color:var(--accent);margin:0}
+.tbl td a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:10px;margin-block:1em}
+.howto div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.9rem;line-height:1.7}
+.howto b{display:block;font-size:.76rem;letter-spacing:.1em;color:var(--accent)}
+
+
+.mula.sutra .src.ia.vi,.mula .src.ia.vi{font-weight:400;font-style:italic;font-size:.98rem;color:var(--muted);line-height:1.7;margin-top:4px;overflow-wrap:anywhere}
+.kno{font-family:var(--f-ia);font-size:.72rem;font-style:normal;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:4px;padding:0 6px;margin:0 4px;white-space:nowrap}
+.mula .tr p,.mula .exp p{margin:0 0 .6em}
+.mula .tr p:last-child{margin-bottom:0}
+.sub-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+h5.sub-h{font-family:var(--f-display);font-size:.95rem;font-weight:700;margin:1.5em 0 .35em;color:var(--ink-2,var(--ink))}
+.kada ol{list-style:none;margin:0;padding-left:1.1em;border-left:1px solid var(--line)}
+.kada > ol{padding-left:0;border-left:0}
+.kada li{margin:.15em 0;line-height:1.6}
+.kada a{color:var(--ink);text-decoration:none}
+.kada a:hover{color:var(--accent);text-decoration:underline}
+.kada .n{font-family:var(--f-ia);font-size:.82rem;font-weight:700;color:var(--accent);margin-right:.5em}
+.kada .s{font-family:var(--f-ia);font-size:.8rem;font-style:italic;color:var(--muted);margin-left:.5em}
+.kada li.l1{margin-top:.7em}
+.kada li.l1 > a{font-weight:700}
+.kada details > summary{cursor:pointer;color:var(--muted);font-size:.9rem;margin-bottom:.4em}
+h4.sub-h{font-family:var(--f-display);font-size:1.02rem;font-weight:800;margin:1.8em 0 .4em;color:var(--ink)}
+.sub-h .snum{font-family:var(--f-ia);font-size:.85rem;font-weight:700;color:var(--accent)}
+.sub-h .sk{font-family:var(--f-ia);font-size:.85rem;font-weight:400;color:var(--muted)}
+.chapter-band{text-align:center;padding-block:64px 24px}
+.chapter-band .ch-title{font-size:clamp(1.9rem,6vw,2.6rem);margin-top:.2em}
+.mula .exp .stk.first{margin-top:0;padding-top:0;border-top:0}
+.point.stk-pt .lbl{color:var(--accent)}
+.mula .exp .stk.pv3 .lbl{color:var(--ans)}
+.mula .exp .stk.pv3 p{margin:0}
+.mula .exp .stk.tz .lbl,.howto b.tzb{color:var(--tz)}
+.mula .exp .stk.tz p{margin:0 0 .5em}
+.mula .exp .stk.tz p:last-child{margin-bottom:0}
+.mula .exp .stk.tz b{color:var(--tz);font-weight:700}
+.tznote{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--tz);border-radius:10px;padding:12px 16px;margin-top:1.2em;font-size:.92rem;line-height:1.85}
+.tznote h3{margin-top:0;color:var(--tz);font-size:1.05rem}
+.tznote ul{margin:.3em 0 0;padding-left:1.2em}
+.tznote li{margin-bottom:.35em}
+nav.toc a.chp{background:var(--accent);color:var(--card);border-color:var(--accent);font-weight:700}
+
+
+/* additions for the Tattvasaṃgraha page */
+.mula .tr blockquote.q{margin:.5em 0 .6em 1.2em;padding:2px 0 2px 12px;border-left:2px solid var(--line);color:var(--ink)}
+.mula .tr blockquote.q p{margin:0 0 .3em}
+.mula .tr p.cl{margin-top:-.3em}
+.mula .tr ol.lab{list-style:none;margin:.4em 0;padding:0 0 0 2.6em}
+.mula .tr ol.lab li{position:relative;margin:.2em 0}
+.mula .tr ol.lab li>.n{position:absolute;left:-2.6em;width:2.4em;text-align:right;color:var(--muted)}
+.mula .tw{overflow-x:auto;max-width:100%;margin:.5em 0}
+.mula .tr,.mula .exp{min-width:0;overflow-wrap:anywhere}
+.mula table.trt{width:auto;font-size:.86rem;border-collapse:collapse}
+.mula table.trt td{padding:2px 10px;border-bottom:0}
+.mula table.trt td.br{border-right:1px solid var(--line)}
+.mula table.trt td.bt{border-top:1px solid var(--line)}
+.mula table.trt td.bl{border-left:1px solid var(--line)}
+.mula table.trt td.ac{text-align:center} .mula table.trt td.ar{text-align:right}
+.mula .exp p{margin:0 0 .4em;line-height:1.85}
+.mula .exp p:last-child{margin-bottom:0}
+.mula :target{background:var(--gold-soft);border-radius:4px}
+.mula .ref a{color:var(--muted)}
+.mula .tr blockquote.trv,.mula .tr .vn{all:unset}
+
+</style>
+</head>
+<body>
+<p class="bt-nav" style="font-family:'Zen Kaku Gothic New',sans-serif;font-size:.9rem;margin:1rem max(1rem,calc(50% - 23rem));padding:0"><a href="index.html">対訳の目次</a>　｜　<a href="../mimamsakaustubha-kadan.html#k3-2-11-3">目次と詳しい科段</a>　｜　<a href="../index.html">資料一覧</a></p>
+<nav class="toc" aria-label="目次">
+  <ol>
+    <li><a href="#intro">入口</a></li><li><a href="#map">全体の地図</a></li><li><a href="#kada">科段</a></li><li><a href="#s1"><b>1</b>第二の前主張</a></li><li><a href="#s2"><b>2</b>挟まれた論題再び汲み足された杯</a></li><li><a href="#s3"><b>3</b>挟まれた論題Pātnīvata…</a></li><li><a href="#s4"><b>4</b>挟まれた論題Tvaṣṭṛ と三…</a></li>
+  </ol>
+</nav>
+
+<header class="hero wrap">
+  <div class="eyebrow">ミーマーンサーを読む</div>
+  <h1>Mīmāṃsākaustubha 対訳（四十九）</h1>
+  <p class="deva-title" lang="sa">मीमांसाकौस्तुभः — अभ्युन्नीत- -- पात्नीवत- -- त्वष्टृ- -- त्रिंशदधिकरणानि</p>
+  <p class="sub">カンダデーヴァ『ミーマーンサー・カウストゥバ』を，原文・和訳でテキスト順に読む</p>
+  <span class="sample">分冊49　改変の主張と、挟まれた論題（一〜四）（MS 3.2.28–36・刊本 pp.280–295）</span>
+  <p>「Indra の飲んだ」の論題の<strong>第二の前主張</strong>（Indra 以外のものでは語を改変して用いる）と、それが正しいと仮定したうえでの付随的な論題。汲み足した杯、Patnīvat のもの、Tvaṣṭṛ、三十三神について、どの神格をマントラに入れるかを論じます。</p>
+  <p>このページでは，経（金色の線）と注を刊本の順に並べ，サンスクリットからの和訳を対照させました。必要に応じて「解説」を付けています。</p>
+</header>
+
+<main>
+<section id="intro" class="first wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">まず30秒で</h2></div>
+  <dl class="facts">
+    <div><dt>経</dt><dd>Jaimini（ジャイミニ）『ミーマーンサー・スートラ』（MS）<br><small>番号は刊本の印刷による。誤植は直し，解説に記した</small></dd></div>
+    <div><dt>注釈</dt><dd>Khaṇḍadeva（カンダデーヴァ）『ミーマーンサー・カウストゥバ』（MK）<br><small>17世紀のバーッタ派の学匠。経に沿って，先行の諸注を新ニヤーヤの術語で吟味する。1.2 から 3.3 までが残る</small></dd></div>
+    <div><dt>底本</dt><dd>Chowkhamba Sanskrit Series, Benares 1933 の刊本<br><small>OCR を刊本の画像と照合して整えたテキスト。明らかな誤植は文脈によって正し，意味にかかわるものは解説に記した。推定の読みは「試読」とした</small></dd></div>
+    <div><dt>省いたもの</dt><dd>編者の脚注<br><small>異読と典拠の注。必要なものだけ解説で触れた（「脚注」とあるもの）。本文中の注番号も省いた</small></dd></div>
+    <div><dt>和訳</dt><dd>このページのためにサンスクリットから訳したもの<br><small>［　］は訳者の補い，（　）は言い換え・原語。【問】【答】は対論の話者の区別</small></dd></div>
+    <div><dt>この対訳</dt><dd>89のブロック<br><small>経ごとに分け，注は論の切れ目でまとめた。本文は省略していない</small></dd></div>
+  </dl>
+
+  <h3>このページの読み方</h3>
+  <div class="howto">
+    <div><b>番号</b>各ブロック左上の <span class="ia">MS 1.2.1</span> は経，<span class="ia">MK</span> は注釈。<span class="pg">p.14</span> は刊本のページ。「科段」は<a href="../mimamsakaustubha-kadan.html">詳しい科段</a>の同じ箇所へのリンク</div>
+    <div><b>原文</b>デーヴァナーガリー。経は金色の線のブロック。注釈は青緑の線</div>
+    <div><b>和訳</b>サンスクリットからの訳。注釈の中の引用は「　」で示した</div>
+    <div><b>解説</b>灰色の欄。論の流れ，術語，論敵，典拠を短く説明した</div>
+  </div>
+</section>
+
+<section id="map" class="wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">全体の地図</h2><span class="sub">経の順にしたがって分けた。右の列はその節の小見出し</span></div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>節</th><th>見出し</th><th>経</th><th>刊本</th><th>小見出し</th></tr></thead>
+      <tbody><tr><td class="num">1</td><td class="k"><a href="#s1">第二の前主張（改変）</a></td><td class="num">経3.2.28</td><td class="num">pp.280–282</td><td class="sm">—</td></tr><tr><td class="num">2</td><td class="k"><a href="#s2">挟まれた論題（一）再び汲み足された杯</a></td><td class="num">経3.2.29–31</td><td class="num">pp.282–287</td><td class="sm">—</td></tr><tr><td class="num">3</td><td class="k"><a href="#s3">挟まれた論題（二）Pātnīvata と二神格</a></td><td class="num">経3.2.32–33</td><td class="num">pp.287–290</td><td class="sm">—</td></tr><tr><td class="num">4</td><td class="k"><a href="#s4">挟まれた論題（三）（四）Tvaṣṭṛ と三十三神</a></td><td class="num">経3.2.34–36</td><td class="num">pp.290–295</td><td class="sm">—</td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="kada" class="wrap kada">
+  <div class="sec-head"><h2 style="grid-column:1/-1">この冊の科段</h2><span class="sub">このページのために立てた見出しを階層順に並べた。項目をクリックすると本文のその箇所へ移る</span></div>
+  <details open><summary>科段を開く／閉じる</summary>
+  <ol><li class="l1"><a href="#s1"><span class="n">1</span>第二の前主張（改変）</a><span class="s" lang="sa">द्वितीयः पूर्वपक्षः</span></li><li class="l1"><a href="#s2"><span class="n">2</span>挟まれた論題（一）再び汲み足された杯</a><span class="s" lang="sa">अभ्युन्नीताधिकरणम्</span></li><li class="l1"><a href="#s3"><span class="n">3</span>挟まれた論題（二）Pātnīvata と二神格</a><span class="s" lang="sa">पात्नीवताधिकरणम्</span></li><li class="l1"><a href="#s4"><span class="n">4</span>挟まれた論題（三）（四）Tvaṣṭṛ と三十三神</a><span class="s" lang="sa">त्वष्टृत्रिंशदधिकरणे</span></li></ol>
+  </details>
+</section>
+
+<section id="s1" class="wrap first">
+  <div class="sec-head"><span class="sec-no">1</span><h2>第二の前主張（改変）</h2><span class="sub"><span class="ia" lang="sa">द्वितीयः पूर्वपक्षः</span> <span class="pg">経3.2.28・pp.280–282</span> <a href="../mimamsakaustubha-kadan.html#k3-2-11-3">科段 3.2.11.3</a></span></div>
+<div class="mula sutra" id="b1">
+  <span class="ref">MS 3.2.28 <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-3">科段 3.2.11.3</a> <span class="pgref">p.280</span></span>
+  <div class="src deva" lang="sa">यथादेवतं वा तत्प्रकृतित्वं हि दर्शयति ॥</div>
+  <div class="tr"><p>あるいは、神格に応じて。というのも、それを元来の祭式とすることを、示すから。（第二の前主張）</p></div>
+</div>
+<div class="mula" id="b2">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-3">科段 3.2.11.3</a> <span class="pgref">p.280</span></span>
+  <div class="src deva" lang="sa">३-२-२८ ॥</div>
+  <div class="tr"><p>（経 3.2.28）</p></div>
+</div>
+<div class="mula" id="b3">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-3">科段 3.2.11.3</a> <span class="pgref">p.280</span></span>
+  <div class="src deva" lang="sa">(अथ द्वितीयः पूर्वपक्षः)</div>
+  <div class="tr"><p>（さて、第二の前主張）</p></div>
+</div>
+<div class="mula" id="b4">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-3-1">科段 3.2.11.3.1</a> <span class="pgref">p.280</span></span>
+  <div class="src deva" lang="sa">सत्यमैन्द्रादिष्वेवोपदेशेन मन्त्रः । तद्भिन्नेष्वपि त्वतिदेशेन संभवन् केन वार्येत । सत्यपि यागैकत्वेऽभ्यासानां भेदाच्छ्रयणादिव्यवस्थावत्प्रकृतिविकृतिभावस्याप्युपपत्तेः । न च प्रकरणाविशेषात्पारिप्लवत्वम्, मानग्रहणमन्त्रानुरोधेन धर्माणामैन्द्रमात्रप्रदानविषयत्वोपपत्तेः । तथाहि—‘इन्द्राय त्वा वसुमते सोमं मिनोमि । इन्द्राय त्वा वसुमते सोमं गृह्णामी’ति सोममानग्रहणमन्त्रयोस्तावाल्लिङ्गादैन्द्रप्रदानीयसोममानाद्यङ्गत्वं वादित्रयसिद्धम् । अतस्तत्प्रकाश्ययोर्मानग्रहणयोरपि तन्मात्राङ्गत्वम् । इष्यते च सर्वविषयतया संभाव्यमानस्यापि प्रधानस्याङ्गानुरोधेनाल्पविषयत्वम् । अर्थिमात्रविषयत्वेन प्रतीयमानानामपि क्रतुविधीनामङ्गभूताग्निविद्याजनकाधानाध्ययनानुरोधेन त्रैवर्णिकमात्रविषयत्वाङ्गीकारात् । अत एव मानग्रहणसंस्कार्यस्य सोमस्यापि तन्मात्राङ्गत्वम् । एवं चोत्पत्तिवाक्ये सोमो विजातीययागत्वसामानाधिकरण्येनैव विधीयते न त्ववच्छेदकावच्छेदेन । अथ वा नैव तत्र सोमविधिः । संस्कारविध्यनुपपत्त्यैवेन्द्रप्रदानाङ्गतायाः प्राप्तिसम्भवात् । अतश्चोत्पत्तिवाक्यस्थं सोमपदमप्युपदेशातिदेशप्रापितं सोमानुवादमात्रमित्यपि ध्येयम् ।</div>
+  <div class="tr"><p>たしかに、「Indra のものなど」にだけ、教示によって、マントラがある。一方、それとは異なるものにも、類推適用によって、ありうる［マントラ］は、何によって、止められよう。</p><p>祭祀が一つであるとしても、諸々の反復が異なるから、「混ぜること（śrayaṇa）など」の振り分けのように、「元来の祭式と変化した祭式との関係」も、成り立つからである。</p><p>また、「文脈が異ならないから、［属性が、すべてに］行きわたる」のでもない。「量ること・取ることのマントラ」に従うことによって、諸属性は、「Indra のものを捧げることだけ」を対象とすることが、成り立つからである。</p><p>すなわち、「Vasu をもつ Indra のために、あなたを、ソーマを、私は量る。Vasu をもつ Indra のために、あなたを、ソーマを、私は取る」という、「ソーマを量ることと、取ることとの、二つのマントラ」は、まず、徴証から、「Indra のものを捧げることに属する、ソーマを量ることなどの、補助要素」である、ということは、二人の論者とも、成り立っている。だから、「それによって明らかにされるべき、量ることと、取ること」も、それだけの補助要素である。</p><p>また、「すべてを対象とするものとして、ありうる、主要なもの」も、「補助要素に従うこと」によって、「わずかなものを対象とすること」が、望まれる。「望む者すべてを対象とするもの」として認識されつつある、祭式の諸々の規定も、「補助要素となった、火と学とを生み出す、設火と学習と」に従うことによって、「上位三身分だけを、対象とすること」が、認められるからである。</p><p>だからこそ、「量ることと、取ることとによって、清められるべき、ソーマ」も、それだけの補助要素である。</p><p>またこのようであれば、発生の文では、ソーマは、「『種類を異にする祭祀であること』と、基体を同じくすること」だけによって、規定されるのであって、「［祭祀であることの］限定者のすべてにわたって」ではない。</p><p>あるいは、まさにそこには、ソーマの規定はない。まさに「清めの規定が、［ほかの仕方では］成り立たないこと」によって、「Indra への捧げることの、補助要素」であることの獲得が、ありうるからである。だから、発生の文にある「ソーマ」の語も、「教示と類推適用とによって得られた、ソーマ」を、指し直すだけのものである、とも、考えるべきである。</p></div>
+</div>
+<div class="mula" id="b5">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-3-1">科段 3.2.11.3.1</a> <span class="pgref">p.281</span></span>
+  <div class="src deva" lang="sa">सोमधर्माणां त्वभिषवादीनां तन्मात्रार्थत्वं निरङ्कुशमेव । तत्संवलितत्वाच्च दीक्षणीयादयोऽपि तन्मात्राङ्गमेवेत्यनैन्द्रप्रदानानां द्रव्यादिधर्मसाकाङ्क्षाणामव्यक्तत्वसामान्यादैन्द्रप्रदानविकृतित्वोपपत्तेरतिदेशप्राप्तस्य भक्षमन्त्रस्य समवेतार्थत्वादूहन्यायेनोहितस्य प्रयोगस्तत्र नानुपपन्नः ।</div>
+  <div class="tr"><p>一方、「搾ることなどの、ソーマの諸属性」が、それだけのためのものであることは、まさに妨げがない。また、それと交じっているから、Dīkṣaṇīyā なども、まさにそれだけの補助要素である、というわけで、「物体などの属性を期待する、Indra のものでない、諸々の捧げること」は、「顕わでないことの等しさ」から、「Indra のものを捧げることの、変化した祭式」であることが、成り立つから、「類推適用によって得られた、飲むことのマントラ」は、「内属する意味をもつもの」だから、「改変の原理」によって、改変されたものが、そこで、用いられることは、成り立たないのではない。</p></div>
+</div>
+<div class="mula" id="b6">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-3-2">科段 3.2.11.3.2</a> <span class="pgref">p.281</span></span>
+  <div class="src deva" lang="sa">एवं च नाराशंसदेवत्यपितृदेवत्यप्रदानेष्वप्यूहेनैव भक्षमन्त्रप्राप्त्युपपत्तौ पुनस्तदाम्नानमूहितस्य मन्त्रत्वसिद्ध्यर्थं न विरुध्यते । एवं च षोडशिन्यतिरात्रे च पितृदेवत्येऽनुष्टुप्छन्दस इति भक्षमन्त्रं नयतीति सामान्यतोऽस्मिन् मन्त्रे पदान्तरनिष्ठतयोहस्य प्राप्तत्वात्तद्विशेषस्य जगतीच्छन्दःपदेऽनुष्टुप्छन्दःपदोहरूपस्य विधानमवकल्पते । इतरथा षोडशिन्यतिरात्रे च भक्षमन्त्रस्यानूहितस्यैव पितृदेवत्यप्रदानत्वेन प्राप्तेर्विशेषविधानं नोपपद्येत ।</div>
+  <div class="tr"><p>またこのようであれば、「Narāśaṃsa を神格とする、また、祖霊を神格とする、諸々の捧げること」にも、まさに改変によって、飲むことのマントラが得られることが、成り立つとき、再び、それを伝えることは、「改変されたものが、マントラであることの、成り立ちのため」のもので、矛盾しない。</p><p>またこのようであれば、「Ṣoḍaśin と Atirātra とで、祖霊を神格とするもので、『Anuṣṭubh を韻律とする』と、飲むことのマントラを、曲げる」と、「一般的に、このマントラについて、『ほかの語にあるもの』として、改変が得られているから、それの特定のもの、すなわち、『Jagatī の韻律の語における、Anuṣṭubh の韻律の語の、改変』の形のものの、規定」が、理に適う。</p><p>そうでなければ、Ṣoḍaśin と Atirātra とでは、「改変されていない、まさに飲むことのマントラ」が、「祖霊を神格とする捧げること」として得られるから、特定の規定は、成り立たないであろう。</p></div>
+</div>
+<div class="mula" id="b7">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-3-2">科段 3.2.11.3.2</a> <span class="pgref">p.281</span></span>
+  <div class="src deva" lang="sa">यद्यपि चाग्निष्टोमान्तप्रदानानामेव समानविधानत्वमिति तत्रत्यपितृदेवत्यप्रदान एव पितृपीतपदयुक्तो मन्त्रः उपदेशेन प्राप्यते तथापि षोडश्यतिरात्रयोस्तार्तीयसवनिकपितृदेवत्यप्रदानविकृतित्वस्यैव सादृश्यविशेषेणावगतेरनूहितस्यैव भक्षमन्त्रस्यातिदेशेन प्राप्त्यापत्तेः विशिष्टविधाने गौरवापत्तिः ।</div>
+  <div class="tr"><p>また、たしかに、「Agniṣṭoma を終わりとする、諸々の捧げること」だけが、「等しく規定されたもの」である、というわけで、「そこにある、祖霊を神格とする捧げること」だけに、「『祖霊の飲んだ』の語と結びついたマントラ」が、教示によって、得られる。</p><p>しかしそれでも、「Ṣoḍaśin と Atirātra との、［祖霊を神格とする捧げること］」は、「第三の搾りの、祖霊を神格とする捧げること」の、変化した祭式であることだけが、「特定の類似」によって、理解されるから、「改変されていない、まさに飲むことのマントラ」が、類推適用によって、得られることに、なってしまうから、「限定されたものの規定」であるなら、煩雑さに、なってしまう。</p></div>
+</div>
+<div class="mula" id="b8">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-3-2">科段 3.2.11.3.2</a> <span class="pgref">p.281</span></span>
+  <div class="src deva" lang="sa">एवं सवनविशेषणत्वसिद्धान्तेऽपि द्रष्टव्यम् । अस्मन्मते त्वैन्द्रप्रदानस्यैव प्रकृतित्वाद्विकृतौ सत्यपि मन्त्रत्वसिद्ध्यर्थं तदुपदेशे वस्तुतः प्रकृतिप्राप्ते इन्द्रपदस्थानापन्नत्वेन पितृपदस्योहत्वोपपत्तेः युक्तं तदघटितमन्त्रे ऊहविशेषविधानम् ।</div>
+  <div class="tr"><p>「搾りを限定するものである」という定説でも、同じように、見るべきである。</p><p>一方、我々の考えでは、「Indra のものを捧げること」だけが、元来の祭式だから、変化した祭式では、「マントラであることの成り立ちのため」に、それの教示があるとしても、実際には、「元来のものから得られた、『Indra』の語の、位置に就いたもの」として、「祖霊」の語が、改変されたものであることが、成り立つから、「それを含まないマントラ」において、特定の改変を規定することは、正しい。</p></div><div class="exp"><span class="lbl">解説</span><p>「それを含まない」は底本のとおりに訳した。「それを含む」とあるほうが解しやすい。</p></div>
+</div>
+<div class="mula" id="b9">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-3-2">科段 3.2.11.3.2</a> <span class="pgref">p.281</span></span>
+  <div class="src deva" lang="sa">यद्यपि च जगतीच्छन्दःपदे ऊहस्याप्रसक्तत्वान्न तदनुवादेनानुष्टुप्छन्दःपदमात्रविधिर्ममापि शक्यते वक्तुं तथाप्यस्मिन्मन्त्रे पदान्तरेऽपि तावदूहस्य मन्मते प्राप्तत्वाद्युक्तस्तत्रानुष्टुप्पदविशिष्टोहविधिः । छन्दःपदवत्वसाधर्म्याच्च जगतीपदस्थानत्वलाभः ।</div>
+  <div class="tr"><p>また、たしかに、「Jagatī の韻律の語」には、改変が、及んでいないから、「それを指し直すことによる、『Anuṣṭubh の韻律』の語だけの規定」は、私にも、言うことができない。しかしそれでも、このマントラでは、「ほかの語」にも、まず、改変が、私の考えでは、得られているから、そこで、「『Anuṣṭubh』の語に限定された、改変」の規定は、正しい。</p><p>また、「『韻律』の語をもつことの、共通性」から、「『Jagatī』の語の位置にあること」が、得られる。</p></div>
+</div>
+<div class="mula" id="b10">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-3-2">科段 3.2.11.3.2</a> <span class="pgref">p.282</span></span>
+  <div class="src deva" lang="sa">वार्तिकमप्येवमेव व्याख्येयम् । तस्माद्यथादेवतमूहेन प्रयोगः ॥ सूत्रं स्पष्टम् ॥</div>
+  <div class="tr"><p>『ヴァールッティカ』も、まさにこのように、説明されるべきである。だから、神格に応じて、改変によって、用いられる。経は、明らかである。</p></div>
+</div>
+<div class="mula" id="b11">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-3-2">科段 3.2.11.3.2</a> <span class="pgref">p.282</span></span>
+  <div class="src deva" lang="sa">(इति द्वितीयः पूर्वपक्षः)</div>
+  <div class="tr"><p>（以上、第二の前主張）</p></div>
+</div>
+</section>
+<section id="s2" class="wrap">
+  <div class="sec-head"><span class="sec-no">2</span><h2>挟まれた論題（一）再び汲み足された杯</h2><span class="sub"><span class="ia" lang="sa">अभ्युन्नीताधिकरणम्</span> <span class="pg">経3.2.29–31・pp.282–287</span> <a href="../mimamsakaustubha-kadan.html#k3-2-11-4">科段 3.2.11.4</a></span></div>
+<div class="mula" id="b12">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-4">科段 3.2.11.4</a> <span class="pgref">p.282</span></span>
+  <div class="src deva" lang="sa">(अत्रान्तरागर्भिणीत्वेन पञ्चाधिकरणानि । तत्र प्रथममभ्युन्नीताधिकरणम् ।) १२ ॥</div>
+  <div class="tr"><p>（ここに、「内に含まれるもの」として、五つの論題がある。そのうち、第一の、汲み足されたものの論題。）（12）</p></div>
+</div>
+<div class="mula sutra" id="b13">
+  <span class="ref">MS 3.2.29 <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-4">科段 3.2.11.4</a> <span class="pgref">p.282</span></span>
+  <div class="src deva" lang="sa">पुनरभ्युन्नीतेषु सर्वेषामुपलक्षणं द्विशेषत्वात् ॥</div>
+  <div class="tr"><p>再び汲み足されたものでは、すべてを、付帯的に指し示す。二つの残りだから。</p></div>
+</div>
+<div class="mula" id="b14">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-4">科段 3.2.11.4</a> <span class="pgref">p.282</span></span>
+  <div class="src deva" lang="sa">३-२-२९ ॥</div>
+  <div class="tr"><p>（経 3.2.29）</p></div>
+</div>
+<div class="mula" id="b15">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-4-1">科段 3.2.11.4.1</a> <span class="pgref">p.282</span></span>
+  <div class="src deva" lang="sa">(विषयसंशयौ)</div>
+  <div class="tr"><p>（主題と疑い）</p></div>
+</div>
+<div class="mula" id="b16">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-4-1">科段 3.2.11.4.1</a> <span class="pgref">p.282</span></span>
+  <div class="src deva" lang="sa">एवं पूर्वपक्ष एवावस्थिते प्रसङ्गादूहितमन्त्रप्रयोगगतविशेषविचारः क्रियते । प्रातस्सवने तृतीयसवने च सवनमुखीयेषु सर्वेषु चमसेष्विन्द्रार्थं सकृद्धुतेषु ये तावद्धोतृब्रह्मोद्गातृयजमानानां वैकल्पिकसदस्ययुक्तानां मध्यतःकारिणां चमसास्तेष्वनुवषट्कारेऽपि हुतेषु पश्चाद्धोत्रकाणां मैत्रावरुणब्राह्मणाच्छंसिपोतृनेष्ट्रच्छावाकाग्नीध्राणां ये चमसास्तेषु द्रोणकलशात्सोमान्तरं सशेषेष्वेवाभ्युन्नीय तैर्मित्रावरुणादिदेवतान्तरेभ्यो हुत्वा भक्ष्यन्ते । तत्र किं पूर्वहोमदेवताभूतेन्द्रपदमपि भक्षमन्त्रे कीर्तयितव्यं उत नेति विचार्यते । अत्र चाच्छावाकचमसस्य प्रातस्सवने तदानीमहोमादनुदाहरणत्वं तृतीयसवने तूदाहरणमेव ।</div>
+  <div class="tr"><p>このように、［第二の］前主張だけが、確立したとき、付随して、「改変されたマントラの使用にある、特定のこと」の考察が、なされる。</p><p>朝の搾りと、第三の搾りとで、「搾りの始めの、すべての杯（camasa）」が、Indra のために、一度、献じられたとき、「Hotṛ・Brahman・Udgātṛ・祭主と、任意選択的に、Sadasya とを伴った、中央の行為者たち（madhyataḥkārin）の、杯」、それらは、anuvaṣaṭ の発声でも、献じられる。その後、「Maitrāvaruṇa・Brāhmaṇācchaṃsin・Potṛ・Neṣṭṛ・Acchāvāka・Āgnīdhra という、Hotraka たちの、杯」、それらに、droṇakalaśa から、別のソーマを、「まさに残りをもつもの」に、汲み足して、それらによって、「Mitra と Varuṇa などの、別の神格たち」のために、献じてから、飲まれる。</p><p>そこで、「『前の献供の神格となった、Indra』の語も、飲むことのマントラで、唱えられるべきであるのか、それとも、そうでないのか」と、考察される。</p><p>また、ここでは、Acchāvāka の杯は、朝の搾りでは、その時には、献供がないから、例ではない。一方、第三の搾りでは、まさに例である。</p></div>
+</div>
+<div class="mula" id="b17">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-4-1">科段 3.2.11.4.1</a> <span class="pgref">p.282</span></span>
+  <div class="src deva" lang="sa">(सङ्गतिः)</div>
+  <div class="tr"><p>（関連）</p></div>
+</div>
+<div class="mula" id="b18">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-4-1">科段 3.2.11.4.1</a> <span class="pgref">p.282</span></span>
+  <div class="src deva" lang="sa">अत्र च भक्षमन्त्रस्य लिङ्गादिन्द्रदेवत्यपूर्वप्रदानाङ्गत्वस्यैव पूर्वाधिकरणपूर्वपक्षोक्तस्याक्षिप्य समाधानात्पादाध्यायानन्तरसङ्गतयः । आद्यपूर्वपक्षमात्रोपजीवित्वेऽपि वा अस्याधिकरणस्यैतदधिकरणापवादभूताग्निमाधिकरणस्योहपक्षोपजीवित्वात्तदुत्तरमारम्भः ।</div>
+  <div class="tr"><p>また、ここでは、「飲むことのマントラは、徴証から、まさに『Indra を神格とする、前の捧げること』の補助要素である」という、「前の論題の前主張で述べられたこと」だけを、反駁して、解決するから、章・課・直前との関連がある。</p><p>あるいは、「最初の前主張だけによって生きるもの」であるとしても、この論題は、「これの論題の例外となった、後の論題」が、「改変の主張によって生きるもの」だから、それの後に、始められる。</p></div>
+</div>
+<div class="mula" id="b19">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-4-2">科段 3.2.11.4.2</a> <span class="pgref">p.283</span></span>
+  <div class="src deva" lang="sa">(सिद्धान्तः)</div>
+  <div class="tr"><p>（定説）</p></div>
+</div>
+<div class="mula" id="b20">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-4-2">科段 3.2.11.4.2</a> <span class="pgref">p.283</span></span>
+  <div class="src deva" lang="sa">तत्र पूर्वदेवताशेषस्य सत्यप्यभ्युन्नीयमानेन संसर्गे ऽभ्युन्नीतस्यैवोत्तरदेवतासम्बन्धेन शेषस्य पूर्वदेवतासम्बन्धानपायादुभयोरपि भक्षणाख्यसंस्कारावश्यंभावे तन्मन्त्रे उत्तरप्रदानाङ्गभूताया देवताया ऊहेनोपलक्षणवत्पूर्वप्रदानाङ्गभूतस्यापीन्द्रस्योपलक्षणं लिङ्गेन न विरुध्यते ।</div>
+  <div class="tr"><p>そこで、「前の神格の、残り」は、「汲み足されつつあるもの」と、交じるとしても、「まさに汲み足されたもの」が、後の神格と結びつくので、「残り」は、「前の神格との結びつき」が、離れないから、両方とも、「『飲むこと』という名の清め」が、不可欠なので、それのマントラで、「後の捧げることの、補助要素となった、神格」を、改変によって、付帯的に指し示すように、「前の捧げることの、補助要素となった、Indra」をも、付帯的に指し示すことは、徴証と、矛盾しない。</p></div>
+</div>
+<div class="mula" id="b21">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-4-2">科段 3.2.11.4.2</a> <span class="pgref">p.283</span></span>
+  <div class="src deva" lang="sa">यद्यपि चोभयोरपि संसृष्टत्वान्नात्र भक्षणस्य तन्मन्त्रोच्चारणस्य वा पृथगनुष्ठानं तथापि तन्त्रेणैव भक्ष्यमाणे सोमे सूक्तवाकवदितरपदतन्त्रत्वेऽपि इन्द्रमित्रावरुणपीतस्येत्येवमुभयोरप्युपलक्षणत्वं न विरुध्यते । अत एव ब्राह्मणाच्छंसिचमसे पूर्वोत्तरप्रदानयोरिन्द्रमात्रदेवत्यत्वेऽपि सकृदुच्चरितेन्द्रपदेनैवोभयापूर्वीयत्वेन तदनुसन्धानं द्रष्टव्यम् ।</div>
+  <div class="tr"><p>また、たしかに、両方とも、交じっているから、ここには、飲むことの、あるいは、それのマントラを唱えることの、別々の実行はない。</p><p>しかしそれでも、「共通に一度、飲まれつつあるソーマ」において、sūktavāka のように、「ほかの諸々の語が、共通に一度のものであること」があるとしても、「Indra と、Mitra と Varuṇa との飲んだ」と、このように、両方とも、付帯的に指し示すことは、矛盾しない。</p><p>だからこそ、Brāhmaṇācchaṃsin の杯では、前の捧げることと、後の捧げることとが、「Indra だけを、神格とする」としても、「一度唱えられた、『Indra』の語」だけによって、「両方の新得力に属するもの」として、それの思念があると、見るべきである。</p></div>
+</div>
+<div class="mula" id="b22">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-4-2">科段 3.2.11.4.2</a> <span class="pgref">p.283</span></span>
+  <div class="src deva" lang="sa">एवं माध्यन्दिनसवनस्य सवनमुखीयेष्वपि । तत्रापि सर्वचमसानां पूर्वोत्तरप्रदानयोरिन्द्रमात्रदेवत्यत्वात् । सूत्रं स्पष्टम् ॥</div>
+  <div class="tr"><p>同じように、「真昼の搾りの、搾りの始めのもの」でも。そこでも、すべての杯の、前の捧げることと、後の捧げることとは、Indra だけを、神格とするからである。経は、明らかである。</p></div>
+</div>
+<div class="mula" id="b23">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-4-2">科段 3.2.11.4.2</a> <span class="pgref">p.283</span></span>
+  <div class="src deva" lang="sa">(इति सिद्धान्तः)</div>
+  <div class="tr"><p>（以上、定説）</p></div>
+</div>
+<div class="mula sutra" id="b24">
+  <span class="ref">MS 3.2.30 <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-4-3">科段 3.2.11.4.3</a> <span class="pgref">p.283</span></span>
+  <div class="src deva" lang="sa">अपनयाद्वा पूर्वस्यानुपलक्षणम् ॥ ३-२-३० ॥</div>
+  <div class="tr"><p>あるいは、離れ去るから、前のものは、付帯的に指し示さない。（前主張）</p></div>
+</div>
+<div class="mula" id="b25">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-4-3">科段 3.2.11.4.3</a> <span class="pgref">p.283</span></span>
+  <div class="src deva" lang="sa">(अथ पूर्वपक्षः)</div>
+  <div class="tr"><p>（さて、前主張）</p></div>
+</div>
+<div class="mula" id="b26">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-4-3">科段 3.2.11.4.3</a> <span class="pgref">p.283</span></span>
+  <div class="src deva" lang="sa">होमकाले तावत्संसृष्टत्वादुभयोरप्याश्रावणप्रत्याश्रावणादिभिरुक्तदेवतासम्बन्धो ऽवसीयते ।</div>
+  <div class="tr"><p>献供の時には、まず、交じっているから、両方とも、「āśrāvaṇa・pratyāśrāvaṇa（呼びかけと応答）などによって、述べられた神格との、結びつき」が、確定される。</p></div>
+</div>
+<div class="mula" id="b27">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-4-3">科段 3.2.11.4.3</a> <span class="pgref">pp.283–284</span></span>
+  <div class="src deva" lang="sa">न च संसर्गेऽपि वायव्येन्द्रवायवसोमवद्ग्रहणकालीनविवेकमात्रेण बुद्ध्या निष्कर्षोपपत्तिः । तत्र ग्रहणकाले देवतासंयोगसत्त्वेन बुद्ध्या निष्कर्षोपपत्तावप्युन्नयने देवताविधेर्बौधायनीयादिकल्पेष्वदर्शनेनाभ्युन्नीतमात्रस्योत्तरदेवतासम्बन्धकल्पने प्रमाणाभावात्त्यागकालीनस्य च याज्यामन्त्रवर्णकल्प्यदेवतासम्बन्धस्य संसृष्टविषयत्वान्निष्कर्षानुपपत्तेः ।</div>
+  <div class="tr"><p>また、「交じるとしても、『Vāyu のもの』における、『Indra と Vāyu のもの』のソーマのように、『取ることの時の、区別』だけによって、知によって、引き離すことが、成り立つ」のでもない。</p><p>そこでは、「取ることの時」に、神格との結びつきがあることによって、知によって、引き離すことが、成り立つとしても、「汲むこと」においては、「神格の規定」が、Baudhāyana などの、諸々のカルパ［・スートラ］に、見られないことによって、「汲み足されたものだけ」に、後の神格との結びつきを想定することに、認識根拠がないからであり、また、「手放すことの時の、『yājyā のマントラの文言によって想定されるべき、神格との結びつき』」は、「交じったもの」を対象とするから、引き離すことは、成り立たないからでもある。</p></div>
+</div>
+<div class="mula" id="b28">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-4-3">科段 3.2.11.4.3</a> <span class="pgref">p.284</span></span>
+  <div class="src deva" lang="sa">न चोन्नयने देवताविध्यभावे याज्यामन्त्रवर्णे यागविशेषणतयैव देवताप्राप्तेरव्यक्तत्वभङ्गः । उक्तविधाव्यक्तत्वभङ्गेऽप्युत्पत्तिवाक्येऽविहितदेवताकेष्टिभिन्नयागत्वरूपस्यैव तस्याङ्गीकारात् । अत्रोपांशुयाजव्यावृत्त्यै इष्टिभिन्नेतिविशेषणम् । न च शेषस्योत्तरदेवतोद्देशेन त्यागेऽपि पूर्वदेवतासम्बन्धस्यापि सत्त्वात्तदुपलक्षणत्वोपपत्तिः । प्रतिगृहीतृत्वाख्यस्य हि देवतासम्बन्धस्य नवमे निषेत्स्यमानत्वेनानिष्टत्वात्तदुद्देशेन च त्यक्तत्वरूपस्य च त्यागनाशेन नाशादन्यथा त्यक्तस्य कालान्तरे परम्परयापि विनिमयप्रतिग्रहादिना लब्धस्य देवतासम्बन्धानपगमेन ‘देवस्वं न गृह्णीया’दिति निषेधातिक्रमापत्तेरेतन्निषेधबलेन देवतायास्स्वीकाराख्यस्सम्बन्धो वाच्यः ।</div>
+  <div class="tr"><p>また、「汲むことに、神格の規定がないとき、『yājyā のマントラの文言』において、『祭祀を限定するもの』としてだけ、神格が得られるから、『顕わでないこと』が、破られる」のでもない。</p><p>「述べた類の、顕わでないこと」が、破られるとしても、「『発生の文で、神格が規定されていない、イシュティとは異なる、祭祀であること』の形のもの」だけが、それ（顕わでないこと）であると、認めるからである。ここで、Upāṃśuyāja を退けるために、「イシュティとは異なる」という、限定するものがある。</p><p>また、「残りを、後の神格を目指すことによって、手放すとしても、『前の神格との結びつき』も、あるから、それを、付帯的に指し示すことが、成り立つ」のでもない。</p><p>というのも、「『受け取る者であること』という名の、神格との結びつき」は、第九［課］で、退けられるであろうから、望まれず、また、「『それを目指すことによって、手放されたものであること』の形の［結びつき］」は、手放すことが滅することによって、滅するからである。</p><p>そうでなければ、「手放されたもの」が、別の時に、間接的にも、交換や受け取りなどによって、得られたとき、神格との結びつきが、離れないことによって、「神の財産を、受け取るべからず」という禁令を、越えることに、なってしまうから、それの禁令の力によって、「神格の、『自分のものとすること（svīkāra）』という名の結びつき」が、言われるべきである。</p></div>
+</div>
+<div class="mula" id="b29">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-4-3">科段 3.2.11.4.3</a> <span class="pgref">p.284</span></span>
+  <div class="src deva" lang="sa">न च तत्र प्रमाणाभावः । अस्य यथेष्टविनियोगानर्हतासम्पादकत्वापरपर्यायस्य स्वीकारस्य ‘देवस्वं न गृह्णीया’दिति निषेधविषयीभूतदेवस्वपदालम्बनतयाऽवश्यकल्प्यत्वात् ।</div>
+  <div class="tr"><p>また、それについて、認識根拠がないのでもない。「『望みのままに配属することに、適さないこと』をもたらすもの、の別名である、自分のものとすること」は、「神の財産を、受け取るべからず」という「禁令の対象となった、『神の財産（devasva）』の語の、拠り所」として、必ず想定されるべきだからである。</p></div>
+</div>
+<div class="mula" id="b30">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-4-3">科段 3.2.11.4.3</a> <span class="pgref">pp.284–285</span></span>
+  <div class="src deva" lang="sa">न च यथेष्टविनियोगानर्हत्वस्य त्यागेनैवोपपत्तेस्तत्संपादकदेवतानिष्ठपदार्थान्तरकल्पने गौरवापत्तिः । ‘अस्वं न गृह्णीया’दिति निषेधविषयीभूतास्वपदालम्बनस्य यथेष्टविनियोगानर्हत्वस्य त्यागेनैव जननात्तद्व्यतिरिक्तस्य देवस्वपदालम्बनस्य वाक्यद्वयवैयर्थ्यभयेनावश्यं वाच्यत्वात् । अतश्चानुद्देश्यत्यागस्थले स्वत्वाभावमात्रं, देवतोद्देश्यकत्यागस्थले देवतास्वीकारोऽपि, मनुष्योद्देश्यकत्यागस्थले तद्भोगार्हत्वमप्यधिकमिति विवेकः । मास्तु वा देवस्वपदावलम्बनतया देवतास्वीकारसिद्धिः । तथाप्यकृतेऽपि त्यागे याज्ञिकानां निर्वापप्रभृति प्रतिपत्तिपर्यन्तं देवतासम्बन्धिहविर्व्यवहारदर्शनादवश्यं देवतासम्बन्धो द्रव्ये कश्चिदभ्युपेयः । न ह्यसौ देवतोद्देशेनोपकल्पितत्वमात्रं, प्रतिपत्त्युत्तरं लौकिकव्यवहारेण तस्यासंभवात् । अतोऽवश्यं प्रतिपत्तिनाश्यः कश्चिद्देवतासम्बन्धोऽभ्युपेयः । तस्य च धर्मिग्राहकप्रमाणेन देवतान्तरसम्बन्धिविरोधित्वावगतेस्तदत्यन्ताभावसमानाधिकरणस्यास्य तत्सामानाधिकरण्यानुपपत्तेरवश्यं शेषस्योत्तरदेवतासम्बन्धे पूर्वदेवतासम्बन्धोऽपगच्छतीत्यभ्युपगन्तव्यम् ।</div>
+  <div class="tr"><p>また、「望みのままに配属することに、適さないことは、手放すことだけによって、成り立つから、『それをもたらすものである、神格にある、別のもの』を想定することは、煩雑さに、なってしまう」のでもない。</p><p>「自分の財産でないもの（asva）を、受け取るべからず」という、禁令の対象となった、「自分の財産でないもの」の語の、拠り所である、「望みのままに配属することに、適さないこと」が、まさに手放すことによって、生み出されるから、それとは別の、「『神の財産』の語の、拠り所」が、「二つの文の、［一方が］無意味になることの恐れ」によって、必ず、言われるべきだからである。</p><p>だから、「目指されるべき者のない、手放すこと」の場合には、「所有物であることの、非存在だけ」があり、「神格を目指されるべきものとする、手放すこと」の場合には、「神格が、自分のものとすること」も、また、「人間を目指されるべきものとする、手放すこと」の場合には、「その人の享受に、値すること」も、加わる、という区別がある。</p><p>あるいは、「『神の財産』の語の、拠り所」としては、「神格が、自分のものとすること」は、成り立たないとしてもよい。それでも、手放すことが、なされていないときも、祭式家たちに、「捧げること（nirvāpa）に始まり、処理に至るまで、『神格と結びつく供物』と、言い習わすこと」が見られるから、必ず、何らかの、「物体における、神格との結びつき」が、認められるべきである。</p><p>というのも、それは、「神格を目指すことによって、用意されたものであることだけ」ではない。処理の後には、世間の言い習わしによって、それは、ありえないからである。だから、必ず、「処理によって滅するべき、何らかの、神格との結びつき」が、認められるべきである。</p><p>また、それは、「基体を把握させる認識根拠」によって、「別の神格との結びつきと、矛盾するもの」であると、理解されるから、「それの絶対的非存在と同じ基体をもつ、これ」が、「それと同じ基体をもつこと」は、成り立たないから、必ず、残りが、「後の神格との結びつき」をもつとき、「前の神格との結びつき」は、離れ去る、と、認められるべきである。</p></div>
+</div>
+<div class="mula" id="b31">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-4-3">科段 3.2.11.4.3</a> <span class="pgref">p.285</span></span>
+  <div class="src deva" lang="sa">न चैवं पूर्वदेवतासम्बन्धापगमेऽपि तस्य भूतत्वमात्रेणोपलक्षणत्वोपपत्तिः । मध्यतःकारिचमससाध्येन्द्रप्रदाने विद्यमानस्यैव सन्बन्धस्योपलक्षणत्वेन होत्रकचमससाध्येन्द्रप्रदाने भूतपूर्वगत्या तदुपलक्षणत्वाङ्गीकारे वैरूप्यापत्तेः । अतो मित्रावरुणपीतस्येत्याद्येवोपलक्षणम् । सूत्रं स्पष्टम् ॥</div>
+  <div class="tr"><p>また、「そうであれば、『前の神格との結びつき』が、離れ去るとしても、それが、『過去のものであることだけ』によって、付帯的に指し示すことが、成り立つ」のでもない。</p><p>「中央の行為者たちの杯によって実現されるべき、Indra への捧げること」では、「現に存在する、結びつき」だけが、付帯的に指し示されることによって、「Hotraka の杯によって実現されるべき、Indra への捧げること」で、「過去にあったことの仕方」によって、それを付帯的に指し示すと認めるなら、不均一に、なってしまうからである。</p><p>だから、「Mitra と Varuṇa との飲んだ」などだけが、付帯的に指し示すべきである。経は、明らかである。</p></div>
+</div>
+<div class="mula" id="b32">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-4-3">科段 3.2.11.4.3</a> <span class="pgref">p.285</span></span>
+  <div class="src deva" lang="sa">(इति पूर्वपक्षः)</div>
+  <div class="tr"><p>（以上、前主張）</p></div>
+</div>
+<div class="mula sutra" id="b33">
+  <span class="ref">MS 3.2.31 <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-4-4">科段 3.2.11.4.4</a> <span class="pgref">p.285</span></span>
+  <div class="src deva" lang="sa"> अग्रहणाद्वाऽनपायस्स्यात् ॥ ३-२-३१ ॥</div>
+  <div class="tr"><p>あるいは、把握がないから、離れ去ることは、なかろう。</p></div>
+</div>
+<div class="mula" id="b34">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-4-4">科段 3.2.11.4.4</a> <span class="pgref">p.285</span></span>
+  <div class="src deva" lang="sa">(पुनस्सिद्धान्तः)</div>
+  <div class="tr"><p>（再び、定説）</p></div>
+</div>
+<div class="mula" id="b35">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-4-4">科段 3.2.11.4.4</a> <span class="pgref">p.285</span></span>
+  <div class="src deva" lang="sa">न शेषस्योत्तरदेवतासम्बन्धः, पूर्वदेवतासम्बन्धापनयो वा, उन्नीतमात्रस्यैवोत्तरदेवतासम्बन्धात् ।</div>
+  <div class="tr"><p>残りには、「後の神格との結びつき」、あるいは、「前の神格との結びつきの、離れ去ること」は、ない。「汲まれたものだけ」が、後の神格と結びつくからである。</p></div>
+</div>
+<div class="mula" id="b36">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-4-4">科段 3.2.11.4.4</a> <span class="pgref">p.285</span></span>
+  <div class="src deva" lang="sa">यद्यपि च त्यागवेलायां संसृष्टत्वान्न विवेकप्रतीतिः, तथाप्युन्नयनवेलायां विवेकोपपत्तेः वायव्यैन्द्रवायवसोमवत्त्यागवेलायामपि तस्यैव त्यागोपपत्तिः ।</div>
+  <div class="tr"><p>また、たしかに、手放すことの時には、交じっているから、区別は、認識されない。しかしそれでも、「汲むことの時」に、区別が、成り立つから、「Vāyu のもの」「Indra と Vāyu のもの」のソーマのように、手放すことの時にも、まさにそれだけを、手放すことが、成り立つ。</p></div>
+</div>
+<div class="mula" id="b37">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-4-4">科段 3.2.11.4.4</a> <span class="pgref">pp.285–286</span></span>
+  <div class="src deva" lang="sa">यद्यपि च नोन्नयनवेलायां प्रकृतौ विकृतौ वा देवतासम्बन्धस्तथापि प्रकृतौ तावदुन्नयनस्य दृष्टार्थत्वाद्यागीयद्रव्यसंस्कारकत्वावगतेः विकृतावपि प्राकृतोन्नयनानुवादेन द्रोणकलशापादानकत्वमात्रविधानेन प्राकृतकार्यापन्नतयोन्नयनानन्तरविधानेन वा पुनरभ्युन्नीतस्यैव फलचमसहृदयादिवद्यागीयत्वप्रतीतेः पूर्वशेषस्य च यागीयद्रव्याधारभूतपात्रोपलक्षणतया ‘पयसा मैत्रावरुणं श्रीणाती’तिवदभ्युन्नीतसंस्कारमात्रत्वावगतेः उत्तरयागार्थत्वे प्रमाणाभावः ।</div>
+  <div class="tr"><p>また、たしかに、汲むことの時に、元来の祭式にも、あるいは、変化した祭式にも、神格との結びつきは、ない。</p><p>しかしそれでも、元来の祭式では、まず、汲むことは、目に見える目的のものだから、「祭祀に属する物体を、清めるもの」であると理解されるから、変化した祭式でも、「元来の、汲むことを指し直すことによる、『droṇakalaśa を、離れる元とすること』だけの規定」によって、あるいは、「元来の役目に就いたものとしての、別の汲むことの規定」によって、「まさに再び汲み足されたもの」が、「果実の杯」「心臓」などのように、「祭祀に属するもの」であると、認識されるから、また、「前の残り」は、「祭祀に属する物体の、拠り所となった器を、付帯的に指し示すもの」として、「Mitra と Varuṇa のものを、乳で、混ぜる」のように、「汲み足されたものの、清めだけ」であると理解されるから、それが、「後の祭祀のためのもの」であることに、認識根拠はない。</p></div>
+</div>
+<div class="mula" id="b38">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-4-4">科段 3.2.11.4.4</a> <span class="pgref">p.286</span></span>
+  <div class="src deva" lang="sa">एवं परमसिद्धान्ते प्रकृतिविकाराभावेऽप्युन्नयनस्य दृष्टार्थत्वादेव यागीयद्रव्यसंस्कारार्थत्वावगतेः पूर्वशेषस्योत्तरयागार्थत्वे प्रमाणाभावो द्रष्टव्यः ।</div>
+  <div class="tr"><p>このように、究極の定説では、「元来の祭式と変化した祭式との関係」がないとしても、「汲むことは、まさに目に見える目的のものだから、『祭祀に属する物体の、清めのためのもの』であると、理解されるから、『前の残り』が、『後の祭祀のためのもの』であることに、認識根拠がないこと」が、見られるべきである。</p></div>
+</div>
+<div class="mula" id="b39">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-4-4">科段 3.2.11.4.4</a> <span class="pgref">p.286</span></span>
+  <div class="src deva" lang="sa">वस्तुतस्तून्नयनेऽपि चाश्रावणकाले देवतासम्बन्ध इत्यादि भाष्यवार्तिकग्रन्थाद्देवतासम्बन्धविधिः कल्पान्तरेऽस्तीत्यभ्युपगन्तव्यम् । अन्यथा अव्यक्तत्वनिर्वचनानुपपत्तेः । न चोत्पत्तिवाक्येऽविहितदेवताकेष्टिभिन्नयागत्वं तत् उत्पत्तिवाक्येऽविहितदेवताकज्योतिष्टोमभिन्नयागत्वेन विनिगमनाविरहात् । अतः स्वाङ्गतयाऽविहितदेवताकत्वमेव तत् ।</div>
+  <div class="tr"><p>［しかし］じつのところは、「汲むことにおいてであっても、あるいは、āśrāvaṇa の時に、神格との結びつきがある」などという、バーシュヤと『ヴァールッティカ』との文言から、「神格との結びつきの規定が、別のカルパに、ある」と、認められるべきである。</p><p>そうでなければ、「顕わでないこと」の定義が、成り立たないからである。</p><p>また、「それは、『発生の文で、神格が規定されていない、イシュティとは異なる、祭祀であること』である」のでもない。「『発生の文で、神格が規定されていない、ジョーティシュトーマとは異なる、祭祀であること』との間に、決め手がないこと」からである。だから、「『自らの補助要素』として、神格が規定されていないこと」だけが、それである。</p></div>
+</div>
+<div class="mula" id="b40">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-4-4">科段 3.2.11.4.4</a> <span class="pgref">pp.286–287</span></span>
+  <div class="src deva" lang="sa">न चास्यापि पूर्वोक्तेन विनिगमनाविरहः । ‘ऐन्द्रवायवं गृह्णाती’त्यादौ ग्रहणसम्बन्धितयाऽग्रे देवताविधिवैयर्थ्यस्यैव नियामकत्वात् । अतश्चोन्नयनेऽपि देवतासम्बन्धसत्त्वादभ्युन्नीतस्यैवोत्तरयागार्थत्वं न पूर्वशेषस्येति तस्य पूर्वदेवतासम्बन्धानपायात्तत्प्रतिपत्तिरूपे भक्षणे कर्तव्ये उपलक्षणीय एवेन्द्रः । यदि ह्युन्नयनस्योन्नीतसंसर्गस्य वा पूर्वशेषप्रतिपत्त्यर्थता प्रयाजशेषाभिघारणवद्भवेत् ततो विशेषप्रतिपत्त्या सामान्यप्रतिपत्तिरूपस्य भक्षणस्य बाधान्नोपलक्ष्येतापि । न तु तदस्ति । शेषस्य पात्रोपलक्षणत्वेन श्रुतस्य प्राधान्यलक्षणायां प्रमाणाभावादभ्युन्नीतस्योत्तरयागाङ्गत्वेन विधाने वाक्यभेदाच्च । अतो भक्षणरूपप्रतिपत्तेरावश्यकत्वादुपलक्षणीय एवेन्द्र इति सिद्धम् ।</div>
+  <div class="tr"><p>また、「これも、先に述べたものとの間に、決め手がない」のでもない。「Indra と Vāyu のものを、取る」などで、「『取ることと結びつくもの』として、始めに、神格を規定することが、無意味になること」だけが、定めるものだからである。</p><p>だから、「汲むこと」においても、神格との結びつきがあるから、「まさに汲み足されたもの」が、「後の祭祀のためのもの」であって、「前の残り」は、そうでない、というわけで、それは、「前の神格との結びつき」が、離れないから、「『それの処理』の形の、飲むこと」が、なされるべきとき、まさに Indra が、付帯的に指し示されるべきである。</p><p>というのも、もし、「汲むこと」が、あるいは、「汲まれたものと、交じること」が、「Prayāja の残りを、注ぎかけること」のように、「前の残りの、処理のためのもの」であろうなら、それから、「特定の処理」によって、「『一般的な処理』の形の、飲むこと」が、取り消されるから、付帯的に指し示されないでも、あろう。しかし、それは、ない。</p><p>「残り」は、「器を、付帯的に指し示すもの」として聞かれるので、主要なものであることの間接表示に、認識根拠がないからであり、また、「汲み足されたもの」を、「後の祭祀の、補助要素」として規定するなら、文分裂だからでもある。</p><p>だから、「飲むことの形の、処理」は、不可欠だから、Indra は、まさに付帯的に指し示されるべきである、ということが成り立った。</p></div>
+</div>
+<div class="mula" id="b41">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-4-4">科段 3.2.11.4.4</a> <span class="pgref">p.287</span></span>
+  <div class="src deva" lang="sa">प्रयोजनस्य पक्षोक्तत्वेऽप्यूहस्यैन्द्रप्रदानमात्रसम्बन्धित्वस्य वा स्थायित्वाभावादेतद्विचारहेतुभूतस्य पूर्वशेषवृत्युत्तरयागाङ्गत्वसदसद्भावरूपस्य विचारस्य स्थायिनः स्थायिभूतं प्रयोजनमुत्तरयागकालेऽभ्युन्नीतस्यैव देवतासम्बन्धानुसन्धानमित्येवंविधं द्रष्टव्यम् ॥ सूत्रं स्पष्टम् ॥</div>
+  <div class="tr"><p>目的は、［それぞれの］主張で述べられているとしても、「改変」、あるいは、「Indra のものを捧げることだけと、結びつくこと」は、恒久のものではないから、「『この考察の原因となった、前の残りに存する、後の祭祀の補助要素であることの、存在と非存在』の形の、恒久の考察」の、「恒久となった目的」は、「後の祭祀の時に、まさに汲み足されたものだけの、神格との結びつきを、思念すること」と、このような類のものであると、見るべきである。経は、明らかである。</p></div>
+</div>
+<div class="mula" id="b42">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-4-4">科段 3.2.11.4.4</a> <span class="pgref">p.287</span></span>
+  <div class="src deva" lang="sa">इत्यन्तरागर्भिण्यां प्रथमं पुनरभ्युन्नीताधिकरणम् ॥</div>
+  <div class="tr"><p>以上、「内に含まれるもの」のうちの、第一の、再び汲み足されたものの論題。</p></div>
+</div>
+<div class="mula" id="b43">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-4-4">科段 3.2.11.4.4</a> <span class="pgref">p.287</span></span>
+  <div class="src deva" lang="sa">(पुनरभ्युन्नीतपूर्वदेवतोपलक्षणाधिकरणम्) </div>
+  <div class="tr"><p>（再び汲み足されたものの、前の神格を、付帯的に指し示すことの論題）（12）</p></div>
+</div>
+</section>
+<section id="s3" class="wrap">
+  <div class="sec-head"><span class="sec-no">3</span><h2>挟まれた論題（二）Pātnīvata と二神格</h2><span class="sub"><span class="ia" lang="sa">पात्नीवताधिकरणम्</span> <span class="pg">経3.2.32–33・pp.287–290</span> <a href="../mimamsakaustubha-kadan.html#k3-2-11-5">科段 3.2.11.5</a></span></div>
+<div class="mula" id="b44">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-5">科段 3.2.11.5</a> <span class="pgref">p.287</span></span>
+  <div class="src deva" lang="sa">अथ द्वितीयं पात्नीवते द्विदैवत्यदेवतोपलक्षणाधिकरणम् ॥ </div>
+  <div class="tr"><p>さて、第二の、「Patnīvat のもの」における、二神格のものの神格を、付帯的に指し示すことの論題（13）。</p></div>
+</div>
+<div class="mula sutra" id="b45">
+  <span class="ref">MS 3.2.32 <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-5">科段 3.2.11.5</a> <span class="pgref">p.287</span></span>
+  <div class="src deva" lang="sa">पात्नीवते तु पूर्ववत् ॥ ३-३-३२ ॥</div>
+  <div class="tr"><p>一方、Patnīvat のものでは、前と同じである。</p></div><div class="exp"><span class="lbl">解説</span><p>底本の経番号は 3.3.32。3.2.32 の誤植と見られる。</p></div>
+</div>
+<div class="mula" id="b46">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-5-1">科段 3.2.11.5.1</a> <span class="pgref">p.287</span></span>
+  <div class="src deva" lang="sa">(विषयसंशयौ)</div>
+  <div class="tr"><p>（主題と疑い）</p></div>
+</div>
+<div class="mula" id="b47">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-5-1">科段 3.2.11.5.1</a> <span class="pgref">p.287</span></span>
+  <div class="src deva" lang="sa">द्विदेवत्यशेषार्धमादित्यस्थालीस्थसोमे प्रातस्सवने समवनीय तृतीयसवने संसृष्टादित्यस्थालीस्थसोमेन सह पूर्वगृहीताग्रयणस्थालीस्थसोमः पात्रान्तरे कृत्वा पुनराग्रयणस्थाल्यां गृह्यते । पश्चाच्च्‘ओपांशुपात्रेण पात्नीवतमाग्रयणाद्गृह्णाती’ति श्रुतम् । तस्मिन्पात्नीवते तच्छेषे भक्ष्यमाणे किं मन्त्रे तद्देवताग्निः पत्नीवानूहेनोपलक्षणीयः? उत द्विदेवत्यशेषार्धस्यापि संसृष्टत्वात्तद्देवता अपि वाय्विन्द्रवायुमित्रावरुणाश्विनोऽपीति विचार्यते ।</div>
+  <div class="tr"><p>「二神格のものの、残りの半分」を、「Āditya の器にあるソーマ」に、朝の搾りで、注ぎ集めて、第三の搾りで、「Āditya の器にある、交じったソーマ」とともに、「前に取られた、Āgrayaṇa の器にあるソーマ」が、別の器に入れてから、再び、Āgrayaṇa の器に、取られる。また、その後、「Upāṃśu の器によって、Āgrayaṇa から、Patnīvat のもの（pātnīvata）を、取る」と、聞かれる。</p><p>その Patnīvat のものにおいて、「それの残りが、飲まれつつあるとき、マントラで、『それの神格である、patnīvat（妻をもつ者）である Agni』が、改変によって、付帯的に指し示されるべきであるのか、それとも、『二神格のものの残りの半分』も、交じっているから、『それの神格である、Vāyu、Indra と Vāyu、Mitra と Varuṇa、Aśvin 双神』も、か」と、考察される。</p></div>
+</div>
+<div class="mula" id="b48">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-5-1">科段 3.2.11.5.1</a> <span class="pgref">p.287</span></span>
+  <div class="src deva" lang="sa">(सङ्गतिः)</div>
+  <div class="tr"><p>（関連）</p></div>
+</div>
+<div class="mula" id="b49">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-5-1">科段 3.2.11.5.1</a> <span class="pgref">pp.287–288</span></span>
+  <div class="src deva" lang="sa">पूर्वाधिकरणव्युत्पादितस्य पूर्वदेवतासम्बन्धापनयस्यापवादादनन्तरसङ्गतिः । अपादानभूताग्रयणापेतरूपाद्वस्तुसामर्थ्यादनाग्रयणरूपस्यापि पूर्वशेषस्य पात्नीवतयागाङ्गत्वाभिधानाच्च पादाध्यायसङ्गतिः ।</div>
+  <div class="tr"><p>「前の論題で論証された、『前の神格との結びつきが、離れ去ること』」の、例外だから、直前［の論題との関連］がある。</p><p>また、「『離れる元となった、Āgrayaṇa から離れたものであること』の形の、物の能力」から、「Āgrayaṇa の形でない、前の残り」も、「Patnīvat の祭祀の、補助要素」であると述べるから、章と課との関連がある。</p></div>
+</div>
+<div class="mula" id="b50">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-5-1">科段 3.2.11.5.1</a> <span class="pgref">p.288</span></span>
+  <div class="src deva" lang="sa">अत्र च यद्यपीदं सङ्गतित्रयमूहविषयविचारहेतुभूतपूर्वशेषापनयनविचार एव सम्भवतीति नोहविशेषविचारस्येह कश्चिदुपयोगः, तथापि इन्द्रपीताधिकरणमध्ये चिन्तनात्तेनापि सङ्गतिलाभार्थं तदीयद्वितीयपूर्वपक्षोपजीवनेन तत्करणं नातीवासङ्गतम् ।</div>
+  <div class="tr"><p>また、ここでは、たしかに、この三つの関連は、「『改変を対象とする考察の、原因となった、前の残りの、離れ去ること』の考察」だけに、ありうる、というわけで、「特定の改変の考察」には、ここに、何の役目もない。しかしそれでも、「indrapīta の論題」の中間で、考えられるから、「それによっても、関連を得るため」に、「それの第二の前主張によって生きること」によって、それをなすことは、それほど、関連のないことではない。</p></div>
+</div>
+<div class="mula" id="b51">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-5-2">科段 3.2.11.5.2</a> <span class="pgref">p.288</span></span>
+  <div class="src deva" lang="sa">(पूर्वपक्षः)</div>
+  <div class="tr"><p>（前主張）</p></div>
+</div>
+<div class="mula" id="b52">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-5-2">科段 3.2.11.5.2</a> <span class="pgref">p.288</span></span>
+  <div class="src deva" lang="sa">तत्र गृह्णातीत्यस्य कर्माकाङ्क्षाया आवश्यकत्वात् स्ववाक्ये कर्मकारकान्तराश्रुतेराग्रयणाख्यसोमस्यैव कर्मत्वेनान्वयात्तस्यैव पत्नीवद्देवतासम्बन्धेन पात्नीवतयागाङ्गत्वप्रतीतेस्तत्संसृष्टस्यापि पूर्वशेषस्योत्तरदेवतासम्बन्धाभावात्पूर्ववत्पूर्वदेवतासम्बन्धापनयानुपपत्तेस्तस्यापि प्रतिपत्त्यर्थं भक्षणावश्यंभावे चमसवद्ग्रहाभ्यासानामप्यैन्द्रयागाभ्यासप्रकृतितयाऽतिदेशप्राप्ते मन्त्रे ऊहेन सर्वदेवतोपलक्षणम् ।</div>
+  <div class="tr"><p>そこで、「取る」というこれは、行為対象への期待が、不可欠だから、自らの文に、「別の、行為対象という行為参与者」が、聞かれないから、「『Āgrayaṇa』という名のソーマ」だけが、行為対象として、連関するから、「まさにそれが、『patnīvat という神格との結びつき』によって、Patnīvat の祭祀の補助要素であること」が認識されるので、「それと交じった、前の残り」も、「後の神格との結びつき」がないから、前のように、「前の神格との結びつきの、離れ去ること」は、成り立たないから、それも、処理のために、飲むことが、不可欠なので、杯のように、「graha の諸々の反復」も、「Indra のものの祭祀の反復を、元来の祭式とするもの」として、類推適用によって得られたマントラで、改変によって、すべての神格を、付帯的に指し示す。</p></div>
+</div>
+<div class="mula" id="b53">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-5-2">科段 3.2.11.5.2</a> <span class="pgref">p.288</span></span>
+  <div class="src deva" lang="sa">न चाग्रयणादित्यापादानविभक्तिश्रवणाद्वितीयाषष्ठ्योरभावेन तस्य कर्मत्वानुपपत्तेरपादनापेतस्य चाग्रयणानाग्रयणसाधारणस्य संसृष्टस्य सोमरसस्य ग्रहणकर्मत्वेनान्वयोपपत्तेः पूर्वशेषस्याप्युत्तरदेवतासम्बन्धोपपत्तिरिति वाच्यम् । अपेतद्रव्यस्याशाब्दत्वेन ग्रहणकर्मत्वेनान्वयानुपपत्तेः । अतश्च तद्वाचकपदाध्याहारापेक्षया पञ्चम्या एव कर्मत्वलक्षणाया न्याय्यत्वाद्युक्तमाग्रयणस्यैव कर्मत्वम् । अस्तु वाऽग्रयणापेतस्यैव कर्मत्वं, तथाप्याग्रयणशेषस्यैव तदपेतत्वं न त्वनाग्रयणशेषस्य । तस्य पूर्वशेषादपेतत्वात् । अतस्तस्योत्तरदेवतासम्बन्धाभावेन पूर्वदेवतासम्बन्धानपायात्पूर्ववत्सर्वोपलक्षणमिति सूत्रार्थः ॥</div>
+  <div class="tr"><p>また、「『Āgrayaṇa から』という、離れる元の格語尾が、聞かれるから、第二格と第六格とがないことによって、それが、行為対象であることは、成り立たないから、また、『離れる元から離れたもの』、すなわち、『Āgrayaṇa と Āgrayaṇa でないものとに共通な、交じった、ソーマの液』が、『取ることの、行為対象』として、連関することが、成り立つから、『前の残り』も、『後の神格との結びつき』が、成り立つ」と、言うべきでもない。</p><p>「離れた物体」は、語によるものではないので、「取ることの、行為対象」として連関することは、成り立たないからである。</p><p>だから、「それを表示する語を、補うこと」に比べて、「まさに第五格に、行為対象であることの、間接表示がある」のが、理に適うから、まさに Āgrayaṇa が、行為対象であることが、正しい。</p><p>あるいは、「まさに Āgrayaṇa から離れたもの」が、行為対象であるとしてもよい。それでも、「Āgrayaṇa の残り」だけが、「それから離れたもの」であって、「Āgrayaṇa でないものの残り」は、そうでない。それは、「前の残り」から離れたものだからである。</p><p>だから、それは、「後の神格との結びつき」がないことによって、「前の神格との結びつき」が、離れないから、前のように、すべてを、付帯的に指し示す、というのが、経の意味である。</p></div>
+</div>
+<div class="mula" id="b54">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-5-2">科段 3.2.11.5.2</a> <span class="pgref">p.288</span></span>
+  <div class="src deva" lang="sa">(इति पूर्वपक्षः)</div>
+  <div class="tr"><p>（以上、前主張）</p></div>
+</div>
+<div class="mula sutra" id="b55">
+  <span class="ref">MS 3.2.33 <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-5-3">科段 3.2.11.5.3</a> <span class="pgref">p.289</span></span>
+  <div class="src deva" lang="sa">ग्रहणाद्वाऽपनीतं स्यात् ॥ ३-२-३३ ॥</div>
+  <div class="tr"><p>あるいは、取ることから、離れ去らせられたことになろう。（定説）</p></div>
+</div>
+<div class="mula" id="b56">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-5-3">科段 3.2.11.5.3</a> <span class="pgref">p.289</span></span>
+  <div class="src deva" lang="sa">(अथ सिद्धान्तः)</div>
+  <div class="tr"><p>（さて、定説）</p></div>
+</div>
+<div class="mula" id="b57">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-5-3">科段 3.2.11.5.3</a> <span class="pgref">p.289</span></span>
+  <div class="src deva" lang="sa">नाग्रयणस्यैव पत्नीवद्देवतासम्बन्धः, तस्यापादानमात्रतया श्रवणेन ग्रहणकर्मत्वाभावात् । न च प्रयाजशेषवल्लक्षणा । अपादानत्वेऽप्यदृष्टार्थत्वाभावात् । न च कर्माकाङ्क्षावशात्सा । अपादानसामर्थ्येनोपस्थितस्यापेतस्यैव कर्मत्वेनान्वयोपपत्तेः । न च तस्याशाब्दत्वम्, उक्तविधयोपस्थितस्य पात्नीवतमिति तद्धितेन परामर्शसंभवात् । यत्त्वाग्रयणावयवस्यैव तदपेतत्वं न त्वनाग्रयणावयवस्येत्युक्तम् । तत् ‘वृक्षात् पर्णं पतती’त्यादौ कङ्ककुररादिपत्रस्यापि वृक्षपत्रवद्वृक्षापादानकत्वप्रतीतेः प्रकृतेऽप्याग्रयणावयववदनाग्रयणावयवस्याग्रयणापेतत्वोपपत्तेरयुक्तम् ।</div>
+  <div class="tr"><p>まさに Āgrayaṇa が、「patnīvat という神格との結びつき」をもつのではない。それは、「離れる元であることだけ」として、聞かれることによって、「取ることの、行為対象」ではないからである。</p><p>また、Prayāja の残りのように、間接表示があるのでもない。離れる元であるとしても、「目に見えないもののため」のものではないからである。</p><p>また、「行為対象への期待」の力から、それがあるのでもない。「離れる元の能力」によって現れた、「まさに離れたもの」が、行為対象として連関することが、成り立つからである。</p><p>また、それは、語によらないのでもない。「述べた仕方によって現れたもの」が、「Patnīvat のもの」という taddhita によって、指されることが、ありうるからである。</p><p>一方、「まさに Āgrayaṇa の部分が、それから離れたものであって、Āgrayaṇa でないものの部分は、そうでない」と述べられた、それは、正しくない。「木から、葉（羽）が、落ちる」などで、「鷺や鶚などの羽（patra）」も、「木の葉」のように、「木を、離れる元とするもの」と認識されるから、当面の［場合］にも、「Āgrayaṇa の部分」のように、「Āgrayaṇa でないものの部分」も、「Āgrayaṇa から離れたもの」であることが、成り立つからである。</p></div>
+</div>
+<div class="mula" id="b58">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-5-3">科段 3.2.11.5.3</a> <span class="pgref">p.289</span></span>
+  <div class="src deva" lang="sa">न चैवं संसृष्टस्य सोमरसस्याग्रयणापादानकत्ववदनाग्रयणापादानकत्वस्यापि सत्त्वादाग्रयणापादानकत्वरूपस्य विशेषणस्यान्ययोगव्यावर्तकत्वाभावेन विशेषणत्वानुपपत्तिः । स्वसंसृष्टानाग्रयणयोगव्यावर्तकत्वाभावेऽप्ययोगव्यावर्तकत्वेनासंसृष्टान्ययोगव्यावर्तकत्वेन वा विशेषणत्वोपपत्तेः ।</div>
+  <div class="tr"><p>また、「そうであれば、『交じった、ソーマの液』は、『Āgrayaṇa を、離れる元とすること』のように、『Āgrayaṇa でないものを、離れる元とすること』も、あるから、『「Āgrayaṇa を離れる元とすること」の形の、限定するもの』は、『別のものとの結びつきを、退けるもの』ではないことによって、限定するものであることが、成り立たない」のでもない。</p><p>「自らと交じった、Āgrayaṇa でないものとの結びつきを、退けるもの」ではないとしても、「結びつかないことを、退けるもの」として、あるいは、「交じっていない、別のものとの結びつきを、退けるもの」として、限定するものであることが、成り立つからである。</p></div>
+</div>
+<div class="mula" id="b59">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-5-3">科段 3.2.11.5.3</a> <span class="pgref">p.289</span></span>
+  <div class="src deva" lang="sa">अतश्च अनाग्रयणस्यापि पूर्वशेषस्य पत्नीवद्देवतासम्बन्धात्तस्य च पूर्वदेवतासम्बन्धापनयं विना पूर्वाधिकरणपूर्वपक्षन्यायेनानुपपत्तेः अपनीतदेवतासम्बन्धरूपसोमभक्षणेनापनीतसम्बन्धदेवतोपलक्षयितव्या ।</div>
+  <div class="tr"><p>だから、「Āgrayaṇa でない、前の残り」も、「patnīvat という神格との結びつき」があるから、また、それは、「前の神格との結びつきが、離れ去ること」なしには、「前の論題の前主張の原理」によって、成り立たないから、「『神格との結びつきが離れ去った』形の、ソーマを飲むこと」によって、「結びつきの離れ去った神格」は、付帯的に指し示されるべきでは［ない］。</p></div><div class="exp"><span class="lbl">解説</span><p>原文には否定辞がないが、文脈（定説）に合わせて否定に取った（試読）。</p></div>
+</div>
+<div class="mula" id="b60">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-5-3-1">科段 3.2.11.5.3.1</a> <span class="pgref">p.289</span></span>
+  <div class="src deva" lang="sa">ननु सम्बन्धापनयेऽपि भूतपूर्वगत्योपलक्षणं पूर्वदेवताया युक्तमेव । न च प्रकृतौ तथाऽनुपलक्षणादप्राकृतकार्यापत्तिः । इन्द्रपीतस्येति क्तप्रत्ययेन भूतकालवाचिना भूतस्यैवोपलक्षणीयत्वावगतेः ।</div>
+  <div class="tr"><p>【問】しかし、「結びつきが、離れ去る」としても、「過去にあったことの仕方」によって、「前の神格」を付帯的に指し示すことは、まさに正しい。</p><p>また、「元来の祭式では、そのように、付帯的に指し示さないから、元来のものでない役目に、なってしまう」のでもない。「Indra の飲んだ」という、「過去の時を表示する、kta の接辞」によって、「まさに過去のもの」が、付帯的に指し示されるべきであると、理解されるからである。</p></div>
+</div>
+<div class="mula" id="b61">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-5-3-2">科段 3.2.11.5.3.2</a> <span class="pgref">p.290</span></span>
+  <div class="src deva" lang="sa">प्रकृतौ च भूतसम्बन्धाभावेनादिकर्मणि क्तप्रत्ययमङ्गीकृत्य यस्येन्द्रसम्बन्धोत्पत्तिक्षणो वृत्तः तस्येत्यर्थावगमात् प्रकृतौ सम्बन्धसत्त्वकाल इव विकृतौ तन्नाशकालेऽप्युत्पत्तिक्षणवृत्तित्वस्याविशेषादुपलक्षणोपपत्तिरिति चेत्न; पीतशब्दस्यात्र स्वीकाराख्यसम्बन्धवाचित्वात्तस्य च लोके नाशदशायां स्वीकृत इत्येवं प्रयोगाभावेन विद्यमानस्यैव प्रत्ययेन कथञ्चिद्वाच्यत्वेनावधारणात्प्रतीतिवशेन विद्यमानफलसमानकालीनव्यापारातीतत्वस्यैव क्तप्रत्ययेन सर्वत्राभिधानाच्च विद्यमानस्यैव सम्बन्धाख्यफलस्य प्रकृतावुपलक्षणेन विकृतौ तदभावादप्राकृतकार्यकारितापातेन विकृतावुपलक्षणानुपपत्तेः । तस्मात्पत्नीवदेवतैवोपलक्षणीया । स्थायिविचारप्रयोजनं त्यागकाले आग्रयणस्यैवानुसन्धानाभावः । सूत्रं स्पष्टम् ॥</div>
+  <div class="tr"><p>また、元来の祭式では、「過去の結びつき」がないので、「行為の始まり」について、kta の接辞を認めて、「それの、Indra との結びつきの、発生の瞬間が、過ぎ去った、それの」という意味が、理解されるから、「元来の祭式での、結びつきがある時」のように、「変化した祭式での、それの滅の時」にも、「発生の瞬間が、過ぎ去ったものであること」は、異ならないから、付帯的に指し示すことが、成り立つ、と［言う］なら——</p><p>【答】そうではない。「pīta（飲まれた）」の語は、ここでは、「『自分のものとすること』という名の結びつき」を表示するものだから、また、それは、世間で、滅した状態では、「自分のものとされた（svīkṛta）」と、このように用いられることがないことによって、「まさに現に存在するもの」が、接辞によって、どうにか、表示されるべきものとして、確定されるからであり、また、認識の力によって、「『現に存在する果報と、同じ時にある働き』が、過ぎ去ったものであること」だけが、「kta の接辞」によって、すべてのところで、述べられるからでもある。</p><p>だから、「まさに現に存在する、『結びつき』という名の果報」が、元来の祭式で、付帯的に指し示されることによって、変化した祭式では、それがないから、「元来のものでない役目を、なすもの」であることに、なってしまうことによって、変化した祭式では、付帯的に指し示すことは、成り立たないからである。</p><p>だから、patnīvat という神格だけが、付帯的に指し示されるべきである。恒久の考察の目的は、「手放すことの時に、『まさに Āgrayaṇa だけの、思念』が、ないこと」である。経は、明らかである。</p></div>
+</div>
+</section>
+<section id="s4" class="wrap">
+  <div class="sec-head"><span class="sec-no">4</span><h2>挟まれた論題（三）（四）Tvaṣṭṛ と三十三神</h2><span class="sub"><span class="ia" lang="sa">त्वष्टृत्रिंशदधिकरणे</span> <span class="pg">経3.2.34–36・pp.290–295</span> <a href="../mimamsakaustubha-kadan.html#k3-2-11-6">科段 3.2.11.6</a></span></div>
+<div class="mula" id="b62">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-6">科段 3.2.11.6</a> <span class="pgref">p.290</span></span>
+  <div class="src deva" lang="sa">इत्यन्तरागर्भिण्यां द्वितीयं पात्नीवताधिकरणम् अथ तृतीयं पात्नीवते त्वष्टुरदेवतात्वाधिकरणम् </div>
+  <div class="tr"><p>以上、「内に含まれるもの」のうちの、第二の、Pātnīvata の論題（13）。さて、第三の、「Patnīvat のもの」における、Tvaṣṭṛ が神格でないことの論題（14）。</p></div>
+</div>
+<div class="mula sutra" id="b63">
+  <span class="ref">MS 3.2.34 <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-6">科段 3.2.11.6</a> <span class="pgref">p.290</span></span>
+  <div class="src deva" lang="sa">त्वष्टारं तूपलक्षयेत्पानात् ॥ ३-२-३४ ॥</div>
+  <div class="tr"><p>一方、Tvaṣṭṛ を、付帯的に指し示すべし。飲むから。（前主張）</p></div>
+</div>
+<div class="mula" id="b64">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-6-1">科段 3.2.11.6.1</a> <span class="pgref">p.290</span></span>
+  <div class="src deva" lang="sa">(विषयसंशयसङ्गतयः)</div>
+  <div class="tr"><p>（主題・疑い・関連）</p></div>
+</div>
+<div class="mula" id="b65">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-6-1">科段 3.2.11.6.1</a> <span class="pgref">p.290</span></span>
+  <div class="src deva" lang="sa">तस्मिन्नेव पात्नीवतयागाङ्गभूते भक्षमन्त्रे किं त्वष्टुरप्यूहेनोपलक्षणम्? उत नेति विचार्यते । ‘अग्ना३ इ पत्नीवा३स्सजूर्देवेन त्वष्ट्रा सोमं पिबे’त्याध्वर्यवमन्त्रलिङ्गात्त्वष्टुरपि पात्नीवतयागाङ्गत्वमस्ति न वेति स्थायिविचारस्य पादाध्यायसङ्गतिस्स्पष्टा । पात्नीवतयागे पूर्वं द्रव्यविचारे कृतेऽधुना देवताविचारात्प्रासङ्गिकी । ऊहविचारसङ्गतिस्तु पूर्ववदेव ।</div>
+  <div class="tr"><p>まさにその、「Patnīvat の祭祀の補助要素となった、飲むことのマントラ」で、「Tvaṣṭṛ も、改変によって、付帯的に指し示されるのか、それとも、そうでないのか」と、考察される。</p><p>「『Agni よ、妻をもつ者よ、Tvaṣṭṛ 神とともに、ソーマを飲め』という、Adhvaryu のものであるマントラの徴証から、Tvaṣṭṛ も、Patnīvat の祭祀の補助要素であるのか、ないのか」という、恒久の考察には、章と課との関連は、明らかである。</p><p>一方、［直前との関連は、］「Patnīvat の祭祀で、前に、物体の考察が、なされたとき、いま、神格を考察するから」、付随的なものである。一方、改変の考察の関連は、まさに前と同じである。</p></div>
+</div>
+<div class="mula" id="b66">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-6-2">科段 3.2.11.6.2</a> <span class="pgref">p.291</span></span>
+  <div class="src deva" lang="sa">(पूर्वपक्षः)</div>
+  <div class="tr"><p>（前主張）</p></div>
+</div>
+<div class="mula" id="b67">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-6-2-1">科段 3.2.11.6.2.1</a> <span class="pgref">p.291</span></span>
+  <div class="src deva" lang="sa">तत्र यद्यपि तावद्विधौ पत्नीवन्मात्रस्य तद्धितेन देवतात्वमुक्तम्, तथापि पत्नीवच्छब्दस्य यौगिकस्य नित्यं विशेष्यसाकाङ्क्षत्वादवश्यं प्रमाणान्तरेण विशेष्यं पूरणीयम् । न च शब्दस्य देवतात्वात्पूरणवैयर्थ्यम्, तथात्वेऽपि प्रातिपदिकत्वसिद्ध्यर्थं तदपेक्षणात् ।</div>
+  <div class="tr"><p>そこで、たしかに、まず、規定において、「patnīvat だけ」が、taddhita によって、神格であると、述べられた。しかしそれでも、「patnīvat」の語は、語源的なものであって、つねに、限定されるものを期待するから、必ず、別の認識根拠によって、「限定されるもの」が、満たされるべきである。</p><p>また、「語が、神格だから、満たすことは、無意味である」のでもない。そうであるとしても、「名詞語幹であることの成り立ち」のために、それを必要とするからである。</p></div>
+</div>
+<div class="mula" id="b68">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-6-2-1">科段 3.2.11.6.2.1</a> <span class="pgref">p.291</span></span>
+  <div class="src deva" lang="sa">ननु त्यागकालीनोच्चारणविषयत्वरूपदेवतात्वस्य तद्धितार्थत्वात्तदनुरोधेनार्थपरस्यापि प्रातिपदिकस्य लक्षणया शब्दपरत्वमङ्गीकृत्य शब्दस्य देवतात्वमिष्टम् । अतश्च त्यागकालेऽर्थानुसन्धानं विनापि पत्नीवच्छब्दमात्रप्रयोगेण शास्त्रार्थोपपत्तेः यत्र चतुर्थ्यपि न प्रयोक्तव्या तत्र विशेष्यवाचकपदप्रयोगस्य कोपयोगः? परं प्रथमैव साधुत्वार्थमुच्चारणीयेति चेत्—</div>
+  <div class="tr"><p>【問】しかし、「『手放すことの時の、唱えることの、対象であること』の形の、神格であること」が、taddhita の意味だから、それに従うことによって、「意味を趣旨とする、名詞語幹」も、間接表示によって、「語を趣旨とすること」を認めて、「語が、神格であること」が、望まれる。</p><p>だから、手放すことの時に、「意味を思念すること」なしにも、「『patnīvat』の語だけを用いること」によって、［教］書の意味が、成り立つから、「第四格さえも、用いられるべきでない」ところ、そこで、「限定されるものを表示する語を、用いること」に、何の役目があるのか。ただ、「第一格だけ」が、［語形の］正しさのために、唱えられるべきである、と［言う］なら——</p></div>
+</div>
+<div class="mula" id="b69">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-6-2-1">科段 3.2.11.6.2.1</a> <span class="pgref">p.291</span></span>
+  <div class="src deva" lang="sa">न; अर्थप्रत्ययानुकूलचतुर्थ्यन्तपदोच्चारणरूपस्यैवोद्देशस्य वृद्धव्यवहाराद्यागघटकत्वावगमेन चतुर्थ्यन्तपदोच्चारणवच्छब्दस्यार्थप्रत्ययस्याप्यावश्यकत्वेन तत्र विशेष्यापेक्षायां तद्वाचकचतुर्थ्यन्तशब्दोच्चारणस्यावश्यकत्वात् । अत एव त्यागस्य मानसत्त्वेऽप्युक्तविधोद्देशस्य निराकाङ्क्षत्वसिद्ध्यर्थं तद्वाचकपदप्रयोगोऽपि याज्ञिकानां सङ्गच्छते । तस्मात्सिद्धं विशेष्यसाकाङ्क्षयौगिकपदस्थले तत्समर्पणं प्रमाणान्तरेणेति ।</div>
+  <div class="tr"><p>【答】そうではない。「『意味の認識に適した、第四格で終わる語を、唱えること』の形の、目指すこと」だけが、長老の言い習わしから、「祭祀を構成するもの」であると理解されるので、「第四格で終わる語を唱えること」のように、「語の、意味の認識」も、不可欠なので、そこで、「限定されるものへの期待」があるとき、「それを表示する、第四格で終わる語」を唱えることが、不可欠だからである。</p><p>だからこそ、「手放すこと」は、意によるものであるとしても、「述べた類の、目指すこと」が、期待の止んだものであることの成り立ちのために、「それを表示する語を、用いること」も、祭式家たちには、整合する。</p><p>だから、「限定されるものを期待する、語源的な語」の場合には、別の認識根拠によって、それを差し出すことが、成り立った。</p></div>
+</div>
+<div class="mula" id="b70">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-6-2-1">科段 3.2.11.6.2.1</a> <span class="pgref">p.291</span></span>
+  <div class="src deva" lang="sa">तदिह यथैवाग्निरूपस्य विशेष्यस्य मन्त्रवर्णेन समर्पणं तथैव त्वष्टुरपि । तस्यापि मन्त्रवर्णेन देवतात्वाभिधानात् । तथाहि—</div>
+  <div class="tr"><p>それゆえ、ここでは、「Agni の形の、限定されるもの」が、「マントラの文言」によって、差し出されるのと、まさに同じように、Tvaṣṭṛ も［差し出される］。それも、「マントラの文言」によって、神格であることが、述べられるからである。すなわち——</p></div>
+</div>
+<div class="mula" id="b71">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-6-2-2">科段 3.2.11.6.2.2</a> <span class="pgref">pp.291–292</span></span>
+  <div class="src deva" lang="sa">यद्यपि तावदग्नेरिव शब्दतः पानपदलक्ष्यस्वीकारः प्रतीयते पत्नीवच्छब्दसामानाधिकरण्यं च तथापि त्वष्टुस्सहत्ववाचिसजूशब्देन साहित्यावगमात्तस्य चैकक्रियान्वयनिमित्तकत्वात्त्वष्टुरप्यर्थाद्विशिष्टविधौ विशेषणविधिवत्स्वीकाराख्यपानसम्बन्धावगतेस्तस्य च तदुद्देशेन त्यागं विनानुपपत्तेर्देवतात्वसिद्धिः । अत एव तद्बलेन पत्नीवत्तायामपि तस्य साहित्यम् । एवं च देवशब्दोऽपि देवतात्वपरस्सङ्गच्छते । अतश्च मन्त्रे त्वष्टुरपि स्वीकारान्वयित्वेनाग्निवद्विधौ पत्नीवच्छब्दविशेष्यत्वप्रतीतेस्तस्यापि देवतात्वम् । तत्राप्यग्नित्वष्ट्रोर्न व्यासक्ता विशेष्यता । मन्त्रे भिन्नपदोपादानेन प्रत्येकमेव तत्प्रतीतेः । अपि तु प्रत्येकमेव समुच्चयेन । अतश्च ‘पत्नीवते ऽग्नये त्वष्ट्र इदं न ममे’ति त्यागसिद्धिः । अथ वा मन्त्रे त्वष्टुसाहित्यविशिष्टस्याग्नेरुपादानाद्विधावपि तादृशस्यैव विशेष्यता । तेन पत्नीवते त्वष्टुसहितायाग्नय इति त्यागः । तेन त्वष्टुरप्युपलक्षणम् । सूत्रं स्पष्टम् ॥</div>
+  <div class="tr"><p>たしかに、まず、「Agni が、『飲むこと』の語によって間接表示されるべき、自分のものとすること」のようには、［Tvaṣṭṛ のそれは］、語からは、認識されず、また、「『patnīvat』の語と、同格であること」も、［Tvaṣṭṛ には認識されない］。しかしそれでも、「Tvaṣṭṛ の、共にあることを表示する、『sajūs』の語」によって、相伴うことが、理解されるから、また、それは、「一つの行為への連関を、機縁とするもの」だから、Tvaṣṭṛ も、意味から、「限定されたものの規定」における「限定するものの規定」のように、「『自分のものとすること』という名の、飲むことの、結びつき」が、理解されるから、また、それは、「それを目指すことによる、手放すこと」なしには、成り立たないから、神格であることが、成り立つ。</p><p>だからこそ、それの力によって、「妻をもつこと」においても、それが、相伴うことがある。またこのようであれば、「神（deva）」の語も、「神格であることを、趣旨とするもの」として、整合する。</p><p>だから、マントラで、Tvaṣṭṛ も、「自分のものとすることに、連関するもの」として、Agni のように、規定において、「『patnīvat』の語の、限定されるもの」であると認識されるから、それも、神格である。</p><p>そこでも、Agni と Tvaṣṭṛ とには、「共有された、限定されるものであること」が、ない。マントラでは、異なる語によって取り上げられることによって、まさにそれぞれに、それが、認識されるからである。そうではなく、まさにそれぞれに、併合によって、である。だから、「patnīvat である Agni に、Tvaṣṭṛ に、これは［ある］、私のものではない」と、手放すことが、成り立つ。</p><p>あるいは、マントラで、「Tvaṣṭṛ の相伴うことに限定された、Agni」が取り上げられるから、規定においても、「まさにそのようなもの」が、「限定されるもの」である。それによって、「patnīvat である、Tvaṣṭṛ を伴った、Agni に」と、手放すことがある。それによって、Tvaṣṭṛ も、付帯的に指し示される。経は、明らかである。</p></div>
+</div>
+<div class="mula" id="b72">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-6-2-2">科段 3.2.11.6.2.2</a> <span class="pgref">p.292</span></span>
+  <div class="src deva" lang="sa">(इति पूर्वपक्षः)</div>
+  <div class="tr"><p>（以上、前主張）</p></div>
+</div>
+<div class="mula sutra" id="b73">
+  <span class="ref">MS 3.2.35 <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-6-3">科段 3.2.11.6.3</a> <span class="pgref">p.292</span></span>
+  <div class="src deva" lang="sa">अतुल्यत्वात् नैवं स्यात् ॥ ३-२-३५</div>
+  <div class="tr"><p>等しくないから、そのようでは、なかろう。（定説）</p></div>
+</div>
+<div class="mula" id="b74">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-6-3">科段 3.2.11.6.3</a> <span class="pgref">p.292</span></span>
+  <div class="src deva" lang="sa">(अथ सिद्धान्तः)</div>
+  <div class="tr"><p>（さて、定説）</p></div>
+</div>
+<div class="mula" id="b75">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-6-3">科段 3.2.11.6.3</a> <span class="pgref">p.292</span></span>
+  <div class="src deva" lang="sa">नाग्निना तुल्यस्त्वष्टा । शब्देन पाधातुलक्षितस्वीकारान्वयेन शीघ्रप्रतीतिविशेष्यत्वेनाग्निनासहभावश्रुत्यन्यथानुपपत्तिकल्पितस्वीकारसम्बन्धबललभ्यविशेष्यत्वस्य त्वष्टुस्साम्यानुपपत्तेः । न चान्यथानुपपत्तिरपि, ‘सहैव दशभिः पुत्रैर्भारं वहति गर्दभी ।’ इत्यादौ क्रियान्वयाभावेऽपि विद्यमानत्वमात्रेण सहभावदर्शनात् । अतश्च त्वष्टुस्स्वीकारसम्बन्धाभावेऽप्यग्निस्तुत्यर्थं विद्यमानत्वोपचारेण सहभावसङ्कीर्तनोपपत्तेः न मन्त्रादपि सहभावप्रतीतिरेकान्तिकी । देवशब्दोऽपि न देवताशब्दादिव देवतात्वमाह । मनुष्यत्वादिवदिन्द्रादिवृत्तिजातिवाचित्वात् ।</div>
+  <div class="tr"><p>Tvaṣṭṛ は、Agni と、等しくない。「語によって、『飲む（pā）』の動詞語根によって間接表示された、自分のものとすることへの連関」によって、「速やかに認識される、限定されるもの」である Agni と、「『共にあることの明言が、ほかの仕方では成り立たないこと』によって想定された、『自分のものとすること』との結びつき、の力によって得られるべき、限定されるもの」である Tvaṣṭṛ とは、等しいことが、成り立たないからである。</p><p>また、「ほかの仕方では成り立たないこと」も、ない。「まさに十頭の子たちとともに、雌ろばは、荷を、運ぶ」などで、「行為への連関」がないとしても、「現に存在することだけ」によって、「共にあること」が見られるからである。</p><p>だから、Tvaṣṭṛ に、「自分のものとすること、との結びつき」がないとしても、Agni の称賛のために、「現に存在することの、転用」によって、「共にあること」を述べることが、成り立つから、マントラからも、「共にあることの認識」は、必ずしも、［一つの行為への連関を］もたない。</p><p>「神（deva）」の語も、「神格（devatā）」の語などのようには、神格であることを、言わない。「人間であること」などのように、「Indra などに存する普遍」を、表示するものだからである。</p></div>
+</div>
+<div class="mula" id="b76">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-6-3">科段 3.2.11.6.3</a> <span class="pgref">p.293</span></span>
+  <div class="src deva" lang="sa">देवतात्ववाचित्वेऽपि वा यागान्तरगतस्यैव देवतात्वस्याग्निस्तुत्यर्थं सङ्कीर्तनोपपत्तेश्च । तस्मान्न त्वष्टोपलक्षणीयः । स्थायिविचारप्रयोजनं सूत्रं च स्पष्टम् ॥ इत्यन्तरागर्भिण्यां तृतीयं त्वष्ट्रधिकरणम् ॥ </div>
+  <div class="tr"><p>あるいは、神格であることを表示するものであるとしても、まさに「別の祭祀にある、神格であること」が、Agni の称賛のために、述べられることが、成り立つからでもある。</p><p>だから、Tvaṣṭṛ は、付帯的に指し示されるべきではない。恒久の考察の目的と、経とは、明らかである。以上、「内に含まれるもの」のうちの、第三の、Tvaṣṭṛ の論題（14）。</p></div>
+</div>
+<div class="mula" id="b77">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-7">科段 3.2.11.7</a> <span class="pgref">p.293</span></span>
+  <div class="src deva" lang="sa">अथ चतुर्थं त्रिंशदधिकरणम् ॥ </div>
+  <div class="tr"><p>さて、第四の、「三十」の論題（15）。</p></div>
+</div>
+<div class="mula sutra" id="b78">
+  <span class="ref">MS 3.2.36 <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-7">科段 3.2.11.7</a> <span class="pgref">p.293</span></span>
+  <div class="src deva" lang="sa">त्रिंशच्च परार्थत्वात् ॥ ३-२-३६ ॥</div>
+  <div class="tr"><p>また、三十［と三］も。ほかのためのものだから。</p></div>
+</div>
+<div class="mula" id="b79">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-7-1">科段 3.2.11.7.1</a> <span class="pgref">p.293</span></span>
+  <div class="src deva" lang="sa">(विषयसंशयसङ्गतयः)</div>
+  <div class="tr"><p>（主題・疑い・関連）</p></div>
+</div>
+<div class="mula" id="b80">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-7-1">科段 3.2.11.7.1</a> <span class="pgref">p.293</span></span>
+  <div class="src deva" lang="sa">तद्यागाङ्गभूतभक्षमन्त्र एव किं त्रयस्त्रिंशद्देवतोपलक्षयितव्या? नेति विचारः । अत्रापि ‘एभिरग्ने सरथं याह्यर्वाङ्नानारथं वा विभवो ह्यश्वाः । पत्नीवतस्त्रिंशतं त्रींश्च देवाननुष्वधमावह मादयस्वे’ति याज्यामन्त्रवर्णात्तेषां पात्नीवतयागे देवतात्वमस्ति न वेति स्थायिविचारस्य पादाध्यायसङ्गतिः पूर्ववत् । आतिदेशिकी त्वनन्तरा ।</div>
+  <div class="tr"><p>まさにその祭祀の補助要素となった、飲むことのマントラで、「三十三の神格が、付帯的に指し示されるべきであるのか、そうでないのか」と、考察がある。</p><p>ここでも、「Agni よ、これらとともに、同じ車で、こちらへ、来い。あるいは、種々の車で。［あなたの］馬たちは、力強いから。妻をもつ、三十と三の神々を、svadhā に従って、運んで来い。［みずからを］喜ばせよ」という、yājyā のマントラの文言から、「それらに、Patnīvat の祭祀における、神格であることが、あるのか、ないのか」という、恒久の考察の、章と課との関連は、前と同じである。一方、直前［の論題との関連］は、類推適用によるものである。</p></div><div class="exp"><span class="lbl">解説</span><p>『リグ・ヴェーダ』3.6.9（訳者の同定、未照合）。</p></div>
+</div>
+<div class="mula" id="b81">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-7-2">科段 3.2.11.7.2</a> <span class="pgref">p.293</span></span>
+  <div class="src deva" lang="sa">(पूर्वपक्षः)</div>
+  <div class="tr"><p>（前主張）</p></div>
+</div>
+<div class="mula" id="b82">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-7-2">科段 3.2.11.7.2</a> <span class="pgref">pp.293–294</span></span>
+  <div class="src deva" lang="sa">अधिकाशङ्कातु पूर्वं त्वष्टुः पत्नीवच्छब्दसामानाधिकरण्याभावात् प्रत्युत ‘सहयुक्ते ऽप्रधाने’ इत्यनुशासनेन गुणत्वस्यैवावगतेः नाग्नितुल्यत्वमित्युक्तम् । प्रकृतेतु यथैवाध्वर्यवमन्त्रे अग्नेः पत्नीवच्छब्दसामानाधिकरण्यं तथाऽग्नीत्प्रयोज्ये याज्यामन्त्रे त्रयस्त्रिंशद्देवानामपीत्यविशेषादुभयोरपि विशेष्यत्वम् । न चैवं पात्नीवतमिति विधावग्न्यंशे एकवचनान्तेन विग्रहः त्रयस्त्रिंशदंशे च बहुवचनान्तेनेत्येवं वैरूप्यापत्तिः । उभयांशे ऽविशेषेण बहुवचनान्तेनैव विग्रहोपपत्तेः । अत एव तत्तन्मन्त्रे उभयोरपि नैरपेक्ष्येण पत्नीवत्पदसामानाधिकरण्यावगमान्नैरपेक्ष्येणैव विशेष्यत्वावगमेऽपि विधावुभयोस्तात्पर्यग्राहकसहकृतेन पत्नीवच्छब्देन युगपदभिधानादुपादेयसाहित्यस्य विवक्षितत्वादुभयोस्समुच्चयोपपत्तिः ।</div>
+  <div class="tr"><p>一方、さらなる疑いは、［こうである。］</p><p>前には、「Tvaṣṭṛ は、『patnīvat』の語と、同格でないから、逆に、『saha と結びついたとき、主要でないものに［第三格がある］（Pāṇini 2.3.19）』という教示によって、従属要素であることだけが、理解されるから、Agni と等しくない」と、述べられた。</p><p>一方、当面の［場合］には、「Adhvaryu のものであるマントラで、Agni が、『patnīvat』の語と、同格である」のと、まさに同じように、「Agnīdh の用いるべき、yājyā のマントラ」で、三十三の神々も、［同格である］、というわけで、異ならないから、両方とも、「限定されるもの」である。</p><p>また、「そうであれば、『pātnīvata』という規定で、Agni の部分では、単数で終わるもので、分析が、また、三十三の部分では、複数で終わるもので［分析がある］、と、このように、不均一に、なってしまう」のでもない。両方の部分で、差別なしに、まさに複数で終わるものによって、分析が、成り立つからである。</p><p>だからこそ、それぞれのマントラで、両方とも、互いに必要とせずに、「『patnīvat』の語と、同格であること」が理解されるから、まさに互いに必要とせずに、「限定されるものであること」が、理解されるとしても、規定では、両方とも、「趣旨を把握させるものを伴った、『patnīvat』の語」によって、同時に、述べられるから、「取り上げられるべきものの、相伴うこと」は、意図されるから、両方の、併合が、成り立つ。</p></div>
+</div>
+<div class="mula" id="b83">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-7-2">科段 3.2.11.7.2</a> <span class="pgref">p.294</span></span>
+  <div class="src deva" lang="sa">वस्तुतस्तु याज्यामन्त्रेऽग्नेः पत्नीवत्पदसामानाधिकरण्याभावेऽपि विशेष्यमात्रस्याग्नेश्श्रवणादेकवाक्योपादानेन त्रयस्त्रिंशदेवैस्समुच्चयोपपत्तिः ।</div>
+  <div class="tr"><p>［しかし］じつのところは、yājyā のマントラで、Agni が、「patnīvat」の語と、同格でないとしても、「限定されるものだけ」である Agni が、聞かれるから、「一つの文で取り上げること」によって、三十三の神々との、併合が、成り立つ。</p></div>
+</div>
+<div class="mula" id="b84">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-7-2">科段 3.2.11.7.2</a> <span class="pgref">p.294</span></span>
+  <div class="src deva" lang="sa">अस्तु वा याज्यामन्त्रे उत्तरार्धे हे अग्ने पत्नीवतो देवान्स्वधां सोमाख्यमन्नमनु लक्षीकृत्याऽऽवह मादयस्व चेत्यैवमर्थके त्रयस्त्रिंशदेवानामेव सोमसम्बन्धावगमादग्नेश्च तदावाहनकरणार्थमेव पूर्वार्धे हे अग्ने त्वमेभिस्त्रयस्त्रिंशदेवैस्सह सरथं समानं रथमधिरुह्य नानारथैर्वा आयाहि, यतस्तेऽश्वा विभवन्तीत्यर्थके आवाहनात् अग्नेर्हविस्सम्बन्धाभावावगमेनाध्वर्यवमन्त्रे च तस्य हविस्सम्बन्धावगमेनाग्नेः पाक्षिकं विशेष्यत्वम् । नत्वेतावता त्रयस्त्रिंशदेवानां विशेष्यत्वे किञ्चिद्बाधकमस्ति । तेषां याज्यामन्त्रे नित्यमेव हविस्सम्बन्धावगमादिति ।</div>
+  <div class="tr"><p>あるいは、「yājyā のマントラの、後ろの半分」が、「Agni よ、妻をもつ神々を、svadhā に、すなわち、『ソーマ』という名の食物に、従って、すなわち、それを目当てとして、運んで来い、また、喜ばせよ」という、このような意味であるとき、まさに三十三の神々の、「ソーマとの結びつき」が理解されるから、また、Agni は、「まさにそれを、運んで来ることを、なすため」に、前の半分が、「Agni よ、あなたは、これら三十三の神々とともに、同じ車に、乗って、あるいは、種々の車で、来い。あなたの馬たちは、力強いから」という意味であるとき、呼び寄せられるから、「Agni の、供物との結びつき」がないことが理解されることによって、また、「Adhvaryu のものであるマントラ」では、それの、「供物との結びつき」が理解されることによって、Agni は、「一方の場合の、限定されるもの」であるとしてもよい。</p><p>しかし、これだけによって、「三十三の神々が、限定されるものであること」に、何らかの、妨げるものが、あるのではない。それらは、「yājyā のマントラ」で、まさに恒常的に、「供物との結びつき」が、理解されるからである、と。</p></div>
+</div>
+<div class="mula" id="b85">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-7-3">科段 3.2.11.7.3</a> <span class="pgref">p.294</span></span>
+  <div class="src deva" lang="sa">(सिद्धान्तः)</div>
+  <div class="tr"><p>（定説）</p></div>
+</div>
+<div class="mula" id="b86">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-7-3">科段 3.2.11.7.3</a> <span class="pgref">p.294</span></span>
+  <div class="src deva" lang="sa">सा त्वेवं परिहर्तव्या—न त्रयस्त्रिंशदेवा उपलक्षणीयाः । तेषां याज्यामन्त्रेऽपि त्यागोद्देश्यत्वानवगमेन पत्नीवत्पदविशेष्यत्वायोगात् ।</div>
+  <div class="tr"><p>一方、それ（さらなる疑い）は、このように、避けられるべきである——三十三の神々は、付帯的に指し示されるべきではない。それらは、yājyā のマントラにおいてであっても、「手放すことの、目指されるべきもの」であることが、理解されないことによって、「『patnīvat』の語の、限定されるもの」であることが、適さないからである。</p></div>
+</div>
+<div class="mula" id="b87">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-7-3">科段 3.2.11.7.3</a> <span class="pgref">p.294</span></span>
+  <div class="src deva" lang="sa">यद्यपि हि तेषामग्निदत्तेन सोमेन मदश्श्रूयते तथापि यजमानेन तावदग्नय एव दत्त इति गम्यते । अन्यथा अग्निकर्तृकमादनश्रवणानुपपत्तेः । अतश्च यद्यपि तेषां मादनं मुख्यं स्यात्तथापि न यजमानकर्तृकत्यागोद्देश्यत्वावगमः । अग्नेरेव त्वाध्वर्यवमन्त्रवर्णाद्याज्यामन्त्रेऽपि साक्षादग्नीधा आवहनात्तत् ।</div>
+  <div class="tr"><p>というのも、たしかに、それらについて、「Agni の与えたソーマによる、陶酔（喜び）」が、聞かれる。しかしそれでも、祭主によっては、まず、「まさに Agni に、与えられた」と、理解される。そうでなければ、「Agni を行為主体とする、喜ばせること」が聞かれることが、成り立たないからである。</p><p>だから、たしかに、それらの、「喜ばせること」は、第一義であろう。しかしそれでも、「『祭主を行為主体とする、手放すこと』の、目指されるべきものであること」の理解は、ない。</p><p>一方、まさに Agni には、「Adhvaryu のものであるマントラの文言」から、「yājyā のマントラ」でも、直接に、Agnīdh によって、「運んで来ること」が［命じられる］から、それがある。</p></div>
+</div>
+<div class="mula" id="b88">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-7-3">科段 3.2.11.7.3</a> <span class="pgref">p.295</span></span>
+  <div class="src deva" lang="sa">वस्तुतस्तु मादनस्याप्यग्निकर्तृकस्याग्निगतस्वामित्वख्यापनार्थमेवोपादानमित्याध्वर्यवमन्त्रवर्णानुसारेण कल्प्यमानत्वादग्नेरेव देवतात्वमविरुद्धम् । तेन न त्रयस्त्रिंशद्देवा उपलक्षणीयाः । स्थायिविचारप्रयोजनं सूत्रं च स्पष्टम् ॥</div>
+  <div class="tr"><p>［しかし］じつのところは、「喜ばせること」も、「Agni を行為主体とするもの」として、まさに「Agni にある、所有者であることを、知らせるため」に、取り上げられた、と、「Adhvaryu のものであるマントラの文言」に従って、想定されるから、Agni だけが、神格であることは、矛盾しない。</p><p>それゆえ、三十三の神々は、付帯的に指し示されるべきではない。恒久の考察の目的と、経とは、明らかである。</p></div>
+</div>
+<div class="mula" id="b89">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-2-11-7-3">科段 3.2.11.7.3</a> <span class="pgref">p.295</span></span>
+  <div class="src deva" lang="sa">इत्यन्तरागर्भिण्यां चतुर्थं त्रिंशदधिकरणम् ॥ अथ पञ्चममनुवषट्कारदेवतानुपलक्षणाधिकरणम् </div>
+  <div class="tr"><p>以上、「内に含まれるもの」のうちの、第四の、「三十」の論題（15）。さて、第五の、anuvaṣaṭ の発声の神格を、付帯的に指し示さないことの論題（16）。</p></div>
+</div>
+</section>
+
+<footer class="wrap">
+  <p><strong>テキストについて</strong>　底本：<i>The Mīmāṃsā-Kaustubha by Khaṇḍa Deva</i>, ed. A. Chinnaswami Sastri and Pattabhirama Sastri, Chowkhamba Sanskrit Series, Benares 1933。編者の脚注は省いた。</p>
+  <p>和訳と解説はこのページのためにサンスクリットから作成した。本冊は刊本 pp.280–295。前の冊は第一の前主張（マントラなし）まで。次の冊は残りの挟まれた論題と、全体の定説（3.2.43）へ。</p>
+</footer>
+</main>
+<p class="bt-nav" style="font-family:'Zen Kaku Gothic New',sans-serif;font-size:.9rem;margin:1rem max(1rem,calc(50% - 23rem));padding:0;display:flex;justify-content:space-between;margin-top:2rem;margin-bottom:2rem"><a href="part48.html">← 第48冊</a><a href="index.html">目次</a><a href="part50.html">第50冊 →</a></p>
+</body>
+</html>
