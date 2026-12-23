@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mīmāṃsākaustubha 対訳（二十四）Vaiśvadeva の論題・Vaiśvānara の論題</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Devanagari:wght@400;600&display=swap">
+<style>
+
+/* Layout: 読み物の1カラム（約44em）。図と表は同じ幅の白いパネル。節はテキストの頁順に並べ、各節の頭に原典の頁番号を置く。 */
+:root{
+  --paper:#F2F4F6; --card:#FFFFFF; --ink:#17212B; --muted:#56616E; --line:#D3D9E0;
+  --accent:#0E6673; --accent-soft:#DCEEF0;
+  --jati:#B0432B; --jati-soft:#F8E2DB;
+  --ans:#2C7A4B; --ans-soft:#DDF0E3;
+  --gold:#8F6400; --gold-soft:#F6EBCF;
+  --band:#E5EAF0; --tz:#6A4C9C;
+  --f-display:"Gentium Book Plus","Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-body:"Gentium Book Plus","Zen Kaku Gothic New","Hiragino Sans","Yu Gothic","Noto Sans JP",serif;
+  --f-ia:"Gentium Book Plus","Noto Serif","Times New Roman",serif;
+  --measure:44em;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; --tz:#B9A2EE; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; --tz:#B9A2EE; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.9;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:var(--measure);margin-inline:auto}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.35;margin:0}
+h2{font-size:clamp(1.5rem,4.2vw,2rem);font-weight:800}
+h3{font-size:1.18rem;font-weight:800;margin-top:2.2em;margin-bottom:.5em}
+p{margin:0 0 1em}
+a{color:var(--accent)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+i,.ia{font-family:var(--f-ia)}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;color:var(--accent);font-weight:700}
+.muted{color:var(--muted)}
+.cap{font-size:.86rem;color:var(--muted);line-height:1.75}
+
+/* nav */
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line);
+  margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));
+  padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:auto;white-space:nowrap}
+nav.toc ol{list-style:none;margin:0 auto;padding:0;display:flex;gap:6px;max-width:var(--measure)}
+nav.toc a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-size:.84rem;
+  padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+nav.toc a b{font-family:var(--f-ia);color:var(--accent);font-weight:700}
+
+/* hero */
+header.hero{padding-block:44px 8px}
+.hero h1{font-size:clamp(2.3rem,8vw,3.6rem);font-weight:800;letter-spacing:.01em;margin-block:.2em .15em;font-family:var(--f-ia)}
+.hero .sub{font-family:var(--f-display);font-size:1.18rem;font-weight:600;margin-bottom:1.1em}
+.sample{display:inline-block;font-size:.8rem;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:6px;padding:2px 10px;margin-bottom:1em}
+
+section{padding-block:48px 8px;border-top:1px solid var(--line);margin-top:36px}
+section.first{border-top:0;margin-top:8px}
+.sec-head{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:baseline;margin-bottom:1em}
+.sec-no{font-family:var(--f-display);font-weight:800;font-size:2.4rem;line-height:1;color:var(--accent)}
+.sec-head .sub{grid-column:1 / -1;color:var(--muted);font-size:.92rem;margin-top:6px}
+.pg{font-family:var(--f-ia);font-size:.8rem;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:1px 7px;margin-right:6px;white-space:nowrap}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:12px;margin:0}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-width:0}
+.facts dt{font-size:.76rem;letter-spacing:.12em;color:var(--accent);font-weight:700}
+.facts dd{margin:4px 0 0;line-height:1.7}
+.facts small{color:var(--muted);font-size:.84rem}
+
+/* source text */
+.mula{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px 10px 10px 4px;padding:12px 16px;margin-block:1.2em}
+.mula .src{font-family:var(--f-ia);font-size:1.08rem;line-height:1.75}
+.mula .tr{font-size:.95rem;margin-top:6px;color:var(--ink)}
+.mula .ref{font-size:.76rem;letter-spacing:.08em;color:var(--muted);font-weight:700;display:block;margin-bottom:2px}
+.mula.sutra{border-left-color:var(--gold)}
+.mula.sutra .src{font-weight:700}
+
+/* tables */
+.tbl{overflow-x:auto;margin-block:1.2em 1.6em;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.65}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+thead th{font-size:.78rem;letter-spacing:.06em;color:var(--muted);background:var(--band);font-weight:700;white-space:nowrap}
+td.k{font-weight:700}
+td.k i{white-space:nowrap}
+td .sm{display:block;font-size:.8rem;color:var(--muted);font-weight:400}
+.tbl.min table{min-width:640px}
+tr.grp td{background:var(--band);font-weight:700;font-size:.8rem;letter-spacing:.04em}
+tr.here td{background:var(--gold-soft)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--f-ia)}
+
+/* pills */
+.pill{display:inline-block;font-size:.74rem;font-weight:700;padding:0 8px;border-radius:999px;white-space:nowrap;line-height:1.8}
+.pill.j{background:var(--jati-soft);color:var(--jati)}
+.pill.a{background:var(--ans-soft);color:var(--ans)}
+.pill.g{background:var(--gold-soft);color:var(--gold)}
+.pill.c{background:var(--accent-soft);color:var(--accent)}
+
+/* dialogue */
+.talk{display:grid;gap:10px;margin-block:1.2em}
+.talk .row{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;align-items:start}
+.talk .who{font-size:.8rem;font-weight:700;padding-top:10px;text-align:right;line-height:1.4}
+.talk .who i{display:block;font-weight:400;font-size:.78rem;color:var(--muted)}
+.talk .say{border-radius:10px;padding:10px 14px;font-size:.94rem;line-height:1.7;min-width:0}
+.talk .v .say{background:var(--accent-soft)} .talk .v .who{color:var(--accent)}
+.talk .j .say{background:var(--jati-soft)} .talk .j .who{color:var(--jati)}
+.talk .u .say{background:var(--ans-soft)} .talk .u .who{color:var(--ans)}
+@media (max-width:560px){.talk .row{grid-template-columns:minmax(0,1fr)}.talk .who{text-align:left;padding-top:0}}
+
+/* chart card */
+.karte{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);margin-block:1.2em}
+.karte div{padding:10px 14px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);min-width:0}
+.karte dt{font-size:.74rem;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.karte dt i{color:var(--accent);font-weight:700;margin-left:4px}
+.karte dd{margin:2px 0 0;font-size:.94rem;line-height:1.6}
+.karte-h{background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:10px 10px 0 0;font-weight:700;font-size:.9rem;margin-top:1.4em}
+.karte-h + .karte{border-radius:0 0 10px 10px;margin-top:0}
+
+/* figures */
+figure{margin:1.6em 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+figure .scroll{overflow-x:auto}
+figcaption{font-size:.86rem;color:var(--muted);margin-top:10px;line-height:1.75}
+figcaption b{color:var(--ink)}
+svg text{font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif}
+svg text.ia{font-family:var(--f-ia)}
+.s-ink{fill:var(--ink)} .s-muted{fill:var(--muted)} .s-acc{fill:var(--accent)} .s-jati{fill:var(--jati)} .s-ans{fill:var(--ans)} .s-gold{fill:var(--gold)}
+.s-card{fill:var(--card)} .s-paper{fill:var(--paper)} .s-accsoft{fill:var(--accent-soft)} .s-jatisoft{fill:var(--jati-soft)} .s-anssoft{fill:var(--ans-soft)} .s-goldsoft{fill:var(--gold-soft)} .s-band{fill:var(--band)}
+.st-line{stroke:var(--line)} .st-ink{stroke:var(--ink)} .st-muted{stroke:var(--muted)} .st-acc{stroke:var(--accent)} .st-jati{stroke:var(--jati)} .st-ans{stroke:var(--ans)} .st-gold{stroke:var(--gold)}
+.nofill{fill:none}
+
+/* callouts */
+.point{background:var(--gold-soft);border-radius:10px;padding:14px 18px;margin-block:1.4em}
+.point .lbl{font-size:.76rem;letter-spacing:.12em;font-weight:700;color:var(--gold);display:block;margin-bottom:2px}
+.point p:last-child{margin:0}
+
+/* quiz */
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-block:10px}
+summary{cursor:pointer;font-weight:700}
+details p{margin:.6em 0 0;font-size:.94rem}
+
+dl.gloss{display:grid;grid-template-columns:minmax(9em,auto) minmax(0,1fr);gap:0;margin:0;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+dl.gloss dt,dl.gloss dd{padding:7px 12px;border-bottom:1px solid var(--line);margin:0}
+dl.gloss dt{font-family:var(--f-ia);font-style:italic;font-weight:700;color:var(--accent)}
+dl.gloss dd{font-size:.93rem}
+@media (max-width:520px){dl.gloss{grid-template-columns:minmax(0,1fr)}dl.gloss dt{border-bottom:0;padding-bottom:0}}
+
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:.84rem;color:var(--muted)}
+footer p{margin-bottom:.6em}
+.vprose{font-weight:400;font-style:normal}
+.vind{display:inline-block;padding-left:2.5em}
+
+
+html,body{margin:0}
+body{overflow-x:clip}
+.mula .src.deva{font-family:"Noto Serif Devanagari","Sanskrit Text","Mangal",serif;font-size:1.12rem;line-height:2.05;overflow-wrap:anywhere}
+.mula.sutra .src.deva{font-weight:600}
+.mula .tr{font-size:.98rem;line-height:1.95;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.mula .exp{margin-top:12px;padding:12px 14px;background:var(--band);border-radius:8px;font-size:.92rem;line-height:1.9}
+.mula .exp .lbl{display:inline-block;font-size:.74rem;letter-spacing:.12em;font-weight:700;color:var(--accent);margin-bottom:4px}
+.mula .exp p{margin:0 0 .7em}
+.mula .exp p:last-child{margin-bottom:0}
+.mula .exp .stk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .stk .lbl{color:var(--gold)}
+.mula .exp .chk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .chk .lbl{color:var(--accent)}
+.mula .nt{font-size:.82rem;color:var(--muted);margin-top:6px;line-height:1.7}
+.mula .nt::before{content:"注　";font-weight:700;color:var(--gold)}
+.mula .ref{font-family:var(--f-ia)}
+.hero .deva-title{font-family:"Noto Serif Devanagari",serif;font-size:clamp(1.4rem,5vw,2rem);color:var(--accent);margin:0}
+.tbl td a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:10px;margin-block:1em}
+.howto div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.9rem;line-height:1.7}
+.howto b{display:block;font-size:.76rem;letter-spacing:.1em;color:var(--accent)}
+
+
+.mula.sutra .src.ia.vi,.mula .src.ia.vi{font-weight:400;font-style:italic;font-size:.98rem;color:var(--muted);line-height:1.7;margin-top:4px;overflow-wrap:anywhere}
+.kno{font-family:var(--f-ia);font-size:.72rem;font-style:normal;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:4px;padding:0 6px;margin:0 4px;white-space:nowrap}
+.mula .tr p,.mula .exp p{margin:0 0 .6em}
+.mula .tr p:last-child{margin-bottom:0}
+.sub-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+h5.sub-h{font-family:var(--f-display);font-size:.95rem;font-weight:700;margin:1.5em 0 .35em;color:var(--ink-2,var(--ink))}
+.kada ol{list-style:none;margin:0;padding-left:1.1em;border-left:1px solid var(--line)}
+.kada > ol{padding-left:0;border-left:0}
+.kada li{margin:.15em 0;line-height:1.6}
+.kada a{color:var(--ink);text-decoration:none}
+.kada a:hover{color:var(--accent);text-decoration:underline}
+.kada .n{font-family:var(--f-ia);font-size:.82rem;font-weight:700;color:var(--accent);margin-right:.5em}
+.kada .s{font-family:var(--f-ia);font-size:.8rem;font-style:italic;color:var(--muted);margin-left:.5em}
+.kada li.l1{margin-top:.7em}
+.kada li.l1 > a{font-weight:700}
+.kada details > summary{cursor:pointer;color:var(--muted);font-size:.9rem;margin-bottom:.4em}
+h4.sub-h{font-family:var(--f-display);font-size:1.02rem;font-weight:800;margin:1.8em 0 .4em;color:var(--ink)}
+.sub-h .snum{font-family:var(--f-ia);font-size:.85rem;font-weight:700;color:var(--accent)}
+.sub-h .sk{font-family:var(--f-ia);font-size:.85rem;font-weight:400;color:var(--muted)}
+.chapter-band{text-align:center;padding-block:64px 24px}
+.chapter-band .ch-title{font-size:clamp(1.9rem,6vw,2.6rem);margin-top:.2em}
+.mula .exp .stk.first{margin-top:0;padding-top:0;border-top:0}
+.point.stk-pt .lbl{color:var(--accent)}
+.mula .exp .stk.pv3 .lbl{color:var(--ans)}
+.mula .exp .stk.pv3 p{margin:0}
+.mula .exp .stk.tz .lbl,.howto b.tzb{color:var(--tz)}
+.mula .exp .stk.tz p{margin:0 0 .5em}
+.mula .exp .stk.tz p:last-child{margin-bottom:0}
+.mula .exp .stk.tz b{color:var(--tz);font-weight:700}
+.tznote{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--tz);border-radius:10px;padding:12px 16px;margin-top:1.2em;font-size:.92rem;line-height:1.85}
+.tznote h3{margin-top:0;color:var(--tz);font-size:1.05rem}
+.tznote ul{margin:.3em 0 0;padding-left:1.2em}
+.tznote li{margin-bottom:.35em}
+nav.toc a.chp{background:var(--accent);color:var(--card);border-color:var(--accent);font-weight:700}
+
+
+/* additions for the Tattvasaṃgraha page */
+.mula .tr blockquote.q{margin:.5em 0 .6em 1.2em;padding:2px 0 2px 12px;border-left:2px solid var(--line);color:var(--ink)}
+.mula .tr blockquote.q p{margin:0 0 .3em}
+.mula .tr p.cl{margin-top:-.3em}
+.mula .tr ol.lab{list-style:none;margin:.4em 0;padding:0 0 0 2.6em}
+.mula .tr ol.lab li{position:relative;margin:.2em 0}
+.mula .tr ol.lab li>.n{position:absolute;left:-2.6em;width:2.4em;text-align:right;color:var(--muted)}
+.mula .tw{overflow-x:auto;max-width:100%;margin:.5em 0}
+.mula .tr,.mula .exp{min-width:0;overflow-wrap:anywhere}
+.mula table.trt{width:auto;font-size:.86rem;border-collapse:collapse}
+.mula table.trt td{padding:2px 10px;border-bottom:0}
+.mula table.trt td.br{border-right:1px solid var(--line)}
+.mula table.trt td.bt{border-top:1px solid var(--line)}
+.mula table.trt td.bl{border-left:1px solid var(--line)}
+.mula table.trt td.ac{text-align:center} .mula table.trt td.ar{text-align:right}
+.mula .exp p{margin:0 0 .4em;line-height:1.85}
+.mula .exp p:last-child{margin-bottom:0}
+.mula :target{background:var(--gold-soft);border-radius:4px}
+.mula .ref a{color:var(--muted)}
+.mula .tr blockquote.trv,.mula .tr .vn{all:unset}
+
+</style>
+</head>
+<body>
+<p class="bt-nav" style="font-family:'Zen Kaku Gothic New',sans-serif;font-size:.9rem;margin:1rem max(1rem,calc(50% - 23rem));padding:0"><a href="index.html">対訳の目次</a>　｜　<a href="../mimamsakaustubha-kadan.html#k1-4-11">目次と詳しい科段</a>　｜　<a href="../index.html">資料一覧</a></p>
+<nav class="toc" aria-label="目次">
+  <ol>
+    <li><a href="#intro">入口</a></li><li><a href="#map">全体の地図</a></li><li><a href="#kada">科段</a></li><li><a href="#s1"><b>1</b>Vaiśvadeva の論題前…</a></li><li><a href="#s2"><b>2</b>Vaiśvadeva の論題定…</a></li><li><a href="#s3"><b>3</b>Vaiśvānara の論題名…</a></li><li><a href="#s4"><b>4</b>Vaiśvānara の論題定…</a></li><li><a href="#s5"><b>5</b>Vaiśvānara の論題果…</a></li>
+  </ol>
+</nav>
+
+<header class="hero wrap">
+  <div class="eyebrow">ミーマーンサーを読む</div>
+  <h1>Mīmāṃsākaustubha 対訳（二十四）</h1>
+  <p class="deva-title" lang="sa">मीमांसाकौस्तुभः — वैश्वदेव-, वैश्वानराधिकरणे</p>
+  <p class="sub">カンダデーヴァ『ミーマーンサー・カウストゥバ』を，原文・和訳でテキスト順に読む</p>
+  <span class="sample">分冊24　Vaiśvadeva の論題・Vaiśvānara の論題（MS 1.4.13–22・刊本 pp.244–268）</span>
+  <p>四か月祭の「<em>vaiśvadeva</em> によって祭るべし」は、神格の規定ではなく、<strong>八つの祭祀全体の名称</strong>です。一つの祭祀にだけある特徴が、なぜ八つ全体の名になるかも説明されます。続く <em>Vaiśvānara</em> の論題は、子の誕生の祭式です。「八つの皿の祭餅があるとき、梵の輝きで清める」などは、名称でも規定でもなく、<strong>十二の皿の祭餅の称賛</strong>です。数の発生の理論も使われます。</p>
+  <p>このページでは，経（金色の線）と注を刊本の順に並べ，サンスクリットからの和訳を対照させました。必要に応じて「解説」を付けています。</p>
+</header>
+
+<main>
+<section id="intro" class="first wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">まず30秒で</h2></div>
+  <dl class="facts">
+    <div><dt>経</dt><dd>Jaimini（ジャイミニ）『ミーマーンサー・スートラ』（MS）<br><small>番号は刊本の印刷による。誤植は直し，解説に記した</small></dd></div>
+    <div><dt>注釈</dt><dd>Khaṇḍadeva（カンダデーヴァ）『ミーマーンサー・カウストゥバ』（MK）<br><small>17世紀のバーッタ派の学匠。経に沿って，先行の諸注を新ニヤーヤの術語で吟味する。1.2 から 3.3 までが残る</small></dd></div>
+    <div><dt>底本</dt><dd>Chowkhamba Sanskrit Series, Benares 1933 の刊本<br><small>OCR を刊本の画像と照合して整えたテキスト。明らかな誤植は文脈によって正し，意味にかかわるものは解説に記した。推定の読みは「試読」とした</small></dd></div>
+    <div><dt>省いたもの</dt><dd>編者の脚注<br><small>異読と典拠の注。必要なものだけ解説で触れた（「脚注」とあるもの）。本文中の注番号も省いた</small></dd></div>
+    <div><dt>和訳</dt><dd>このページのためにサンスクリットから訳したもの<br><small>［　］は訳者の補い，（　）は言い換え・原語。【問】【答】は対論の話者の区別</small></dd></div>
+    <div><dt>この対訳</dt><dd>88のブロック<br><small>経ごとに分け，注は論の切れ目でまとめた。本文は省略していない</small></dd></div>
+  </dl>
+
+  <h3>このページの読み方</h3>
+  <div class="howto">
+    <div><b>番号</b>各ブロック左上の <span class="ia">MS 1.2.1</span> は経，<span class="ia">MK</span> は注釈。<span class="pg">p.14</span> は刊本のページ。「科段」は<a href="../mimamsakaustubha-kadan.html">詳しい科段</a>の同じ箇所へのリンク</div>
+    <div><b>原文</b>デーヴァナーガリー。経は金色の線のブロック。注釈は青緑の線</div>
+    <div><b>和訳</b>サンスクリットからの訳。注釈の中の引用は「　」で示した</div>
+    <div><b>解説</b>灰色の欄。論の流れ，術語，論敵，典拠を短く説明した</div>
+  </div>
+</section>
+
+<section id="map" class="wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">全体の地図</h2><span class="sub">経の順にしたがって分けた。右の列はその節の小見出し</span></div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>節</th><th>見出し</th><th>経</th><th>刊本</th><th>小見出し</th></tr></thead>
+      <tbody><tr><td class="num">1</td><td class="k"><a href="#s1">Vaiśvadeva の論題（1）前主張：神格の規定</a></td><td class="num">経1.4.13</td><td class="num">pp.244–248</td><td class="sm">—</td></tr><tr><td class="num">2</td><td class="k"><a href="#s2">Vaiśvadeva の論題（2）定説：八つの祭祀の名称</a></td><td class="num">経1.4.14–16</td><td class="num">pp.248–254</td><td class="sm">—</td></tr><tr><td class="num">3</td><td class="k"><a href="#s3">Vaiśvānara の論題（1）名称説と、従属要素の規定説</a></td><td class="num">経1.4.17</td><td class="num">pp.254–260</td><td class="sm">—</td></tr><tr><td class="num">4</td><td class="k"><a href="#s4">Vaiśvānara の論題（2）定説：十二の皿の称賛</a></td><td class="num">経1.4.18–20</td><td class="num">pp.261–264</td><td class="sm">—</td></tr><tr><td class="num">5</td><td class="k"><a href="#s5">Vaiśvānara の論題（3）果報のための規定ではない</a></td><td class="num">経1.4.21–22</td><td class="num">pp.264–268</td><td class="sm">—</td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="kada" class="wrap kada">
+  <div class="sec-head"><h2 style="grid-column:1/-1">この冊の科段</h2><span class="sub">このページのために立てた見出しを階層順に並べた。項目をクリックすると本文のその箇所へ移る</span></div>
+  <details open><summary>科段を開く／閉じる</summary>
+  <ol><li class="l1"><a href="#s1"><span class="n">1</span>Vaiśvadeva の論題（1）前主張：神格の規定</a><span class="s" lang="sa">वैश्वदेवाधिकरणम्</span></li><li class="l1"><a href="#s2"><span class="n">2</span>Vaiśvadeva の論題（2）定説：八つの祭祀の名称</a><span class="s" lang="sa">वैश्वदेवसिद्धान्तः</span></li><li class="l1"><a href="#s3"><span class="n">3</span>Vaiśvānara の論題（1）名称説と、従属要素の規定説</a><span class="s" lang="sa">वैश्वानराधिकरणम्</span></li><li class="l1"><a href="#s4"><span class="n">4</span>Vaiśvānara の論題（2）定説：十二の皿の称賛</a><span class="s" lang="sa">वैश्वानरसिद्धान्तः</span></li><li class="l1"><a href="#s5"><span class="n">5</span>Vaiśvānara の論題（3）果報のための規定ではない</a><span class="s" lang="sa">फलार्थगुणविधिनिरासः</span></li></ol>
+  </details>
+</section>
+
+<section id="s1" class="wrap first">
+  <div class="sec-head"><span class="sec-no">1</span><h2>Vaiśvadeva の論題（1）前主張：神格の規定</h2><span class="sub"><span class="ia" lang="sa">वैश्वदेवाधिकरणम्</span> <span class="pg">経1.4.13・pp.244–248</span> <a href="../mimamsakaustubha-kadan.html#k1-4-11">科段 1.4.11</a></span></div>
+<div class="mula" id="b1">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-11">科段 1.4.11</a> <span class="pgref">p.244</span></span>
+  <div class="src deva" lang="sa">अथैकादशं वैश्वदेवाधिकरणम् ।</div>
+  <div class="tr"><p>さて、第十一の、Vaiśvadeva の論題。</p></div>
+</div>
+<div class="mula sutra" id="b2">
+  <span class="ref">MS 1.4.13 <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-11">科段 1.4.11</a> <span class="pgref">p.244</span></span>
+  <div class="src deva" lang="sa">वैश्वदेवे विकल्प इति चेत् ॥ १-४-१३ ॥</div>
+  <div class="tr"><p>Vaiśvadeva には、任意選択がある、というなら。（前主張）</p></div>
+</div>
+<div class="mula" id="b3">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-11-1">科段 1.4.11.1</a> <span class="pgref">p.244</span></span>
+  <div class="src deva" lang="sa">चातुर्मास्येषु वैश्वदेवे पर्वणि आग्नेयादीनष्टौ यागान् विधाय ‘वैश्वदेवेन यजेते’ति समाम्नातम् । तत्र वैश्वदेवपदं किं देवतारूपगुणविधिः उत कर्मनामधेयमिति विचारः । पादाध्यायसङ्गती स्पष्टे । अनन्तरा तु आग्नेयाधिकरणे तत्प्रख्यन्यायासम्भवेन गुणविधित्वे साधिते तत्प्रसङ्गेनान्यत्रापि गुणविधौ विधेयगुणविशेषे विचारिते ‘यत्प्रसङ्गेन यदागतं तत्समाप्तौ तद्बुद्धिस्थं जायते’ इति न्यायेन आग्नेयाधिकरणोक्तगुणविधित्वे बुद्धिस्थे सति अत्रापि तत्प्रख्यन्यायाक्षेपेण गुणविधित्वपूर्वपक्षकरणादापवादिकी ।</div>
+  <div class="tr"><p>（主題・関連）</p><p>四か月祭（Cāturmāsya）の Vaiśvadeva の部（parvan）で、Agni に捧げるもの（Āgneya）などの、八つの祭祀を規定して、「vaiśvadeva によって祭るべし」（『マイトラーヤニー・サンヒター』1.10.1 相当）と伝承されている。そこで、「vaiśvadeva」の語は、「神格」の形の従属要素の規定なのか、それとも、祭式の名称なのか、という考察である。</p><p>章と課との関連は、明らかである。一方、直前［の論題］との［関連］は、［次のとおりである］。Āgneya の論題で、「それを告げる」の原理がありえないことによって、従属要素の規定であることが論証されたとき、それに付随して、ほかのところでも、従属要素の規定について、規定されるべき特定の従属要素が考察されたので、「あるものに付随して、あるものがやって来るとき、それが終わると、［もとの］それが心に浮かぶ」という原理によって、Āgneya の論題で述べられた、従属要素の規定であることが心に浮かぶとき、ここでも、「それを告げる」の原理に異議を述べることによって、従属要素の規定であるという前主張を立てるから、例外による［関連］である。</p></div><div class="exp"><span class="lbl">解説</span><p>八つの祭祀＝Agni・Soma・Savitṛ・Sarasvatī・Pūṣan・Marut への祭餅など、Viśvedevāḥ（一切神）への āmikṣā、天地への祭餅。vaiśvadeva＝「一切神の」。āmikṣā は熱い乳に凝乳を加えてできる固まり、vājina はそのとき残る液。</p></div>
+</div>
+<div class="mula" id="b4">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-11-2">科段 1.4.11.2</a> <span class="pgref">pp.244–245</span></span>
+  <div class="src deva" lang="sa">तत्र यद्यपि ‘वैश्वदेव्यामिक्षे’ त्यामिक्षायागे विश्वेषां देवानां प्राप्तत्वान्न तत्र देवताविधानं संभवति, तथापि कर्मान्तरे आग्नेयादिषु सप्तसु वा तेषामप्राप्तत्वेन विधानोपपत्तेः आमिक्षायागमात्रनामत्वस्य च प्राचीनप्रवणादिदेशसम्बन्धस्य तदभावेऽपि सिद्धेः वैयर्थ्यप्रसङ्गेन सिद्धान्तिनोऽप्यनभिमतत्वात् । अन्येषु च तत्प्रख्यन्यायाभावेन नामत्वानुपपत्तेः गुणविधिरेवायम् । न हि वैश्वदेवपदस्य देवतातद्धितान्तत्वात् तस्य च ‘सूक्तहविषोश्चे’ त्यनेन सूक्ते हविषि च नियमात् यागपरत्वानुपपत्तेः विश्वदेवदेवताकहविष्कयागपरत्वे च लक्षणापत्तेः यागनामधेयत्वमुपपत्तिमत्, अत एवैकदेशप्रवृत्तिनिमित्ताङ्गीकरणेनापि अग्निहोत्रपदस्य सायंप्रातरभ्यामद्वयनामत्वे लक्षणाद्यनापत्तेः नास्य तत्तुल्यत्वम् ।</div>
+  <div class="tr"><p>（前主張）</p><p>そこで、たしかに、「一切神に捧げる āmikṣā」と、āmikṣā の祭祀では、一切神は、得られているので、そこに、神格の規定は、ありえない。しかしそれでも、別の祭式についてか、あるいは、Āgneya などの七つについて、それらは得られていないので、規定が成り立つから、［従属要素の規定である］。</p><p>また、āmikṣā の祭祀だけの名称であることは、東に傾いた場所などとの結びつきが、それがなくても成り立つので、無意味になることに陥るから、定説を述べる者も、認めていないからである。また、ほかのものについては、「それを告げる」の原理がないので、名称であることは成り立たないから、これは、まさに従属要素の規定である。</p><p>というのも、「vaiśvadeva」の語は、神格［を表す］taddhita で終わるから、また、それは、「讃歌と供物とについて」というこれによって、讃歌と供物とに制限されるので、祭祀を趣旨とすることが、成り立たないから、また、「一切神を神格とする供物をもつ祭祀」を趣旨とするなら、間接表示になってしまうから、祭祀の名称であることは、理に適わない。だからこそ、一部分にある、働く機縁を認めることによっても、「agnihotra」の語は、夕と朝との二つの反復の名称であるなら、間接表示などにはならないので、これは、それとは等しくない。</p></div>
+</div>
+<div class="mula" id="b5">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-11-2">科段 1.4.11.2</a> <span class="pgref">p.245</span></span>
+  <div class="src deva" lang="sa">न च तद्धितस्य सम्बन्धसामान्याभिप्रायत्वेन यागेऽप्युपपत्तेर्न लक्षणेति वाच्यम् । तदनुशासनस्यैव लक्षणिकविषयत्वात् । अन्यथा योग्यताबलेनैव देवतात्वरूपसंबन्धविशेषलाभे पुनर्देवतातद्धितानुशासनवैयर्थ्यापत्तेः । अतो देवतातद्धितान्तत्वेन यागनामधेयत्वासम्भवात् गुणविधिरेवायम् ।</div>
+  <div class="tr"><p>【問】taddhita は、結びつき一般を意図するので、祭祀についても成り立つから、間接表示はない。</p><p>【答】そう言うことはできない。それの教えは、間接表示によるものを対象とするからである。そうでなければ、適合性の力だけによって、「神格であること」の形の、特定の結びつきが得られるとき、さらに、神格［を表す］taddhita を教えることが、無意味になってしまうからである。</p><p>だから、神格の taddhita で終わるので、祭祀の名称であることは、ありえないから、これは、まさに従属要素の規定である。</p></div>
+</div>
+<div class="mula" id="b6">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-11-2-1">科段 1.4.11.2.1</a> <span class="pgref">p.245</span></span>
+  <div class="src deva" lang="sa">तत्र यद्यप्याग्नेयादिषु उत्पत्तिशिष्टाग्न्यादिदेवतावरोधान्न देवतान्तरस्य निवेशस्सम्भवति, तथापि गुणात् भेदोपपत्तेः भिन्ने च कर्मणि देवताप्राप्त्यभावात् देवताविशिष्टकर्मान्तरविधिरेवायम् । तद्धितेन चानिर्धारिते द्रव्यविशेषेऽवगते निर्धारणापेक्षायां अनेकदेवताकत्वसादृश्येनातिदेशात् पुरोडाशादिद्रव्यविशेषावधारणम् ‘अष्टौ हवींषी’ ति लिङ्गं च पुरोडाशामिक्षयोरेकदेवताकत्वात् सान्नाय्यवत् सहयागावगतेश्च ‘त्रयोदशामावास्याया’ मितिवदुपपद्यते । अस्तु वा ‘वैश्वदेव्यामिक्षे’ त्यनेन वैश्वदेववाक्यविहितयागोद्देशेनामिक्षामात्रविधानात् द्रव्यविशेषावधारणम् । सर्वथाऽयमाग्नेयाद्यपेक्षया कर्मान्तरविधिः । न च मत्वर्थलक्षणा; तस्यास्तवापि समानत्वेनापर्यनुयोज्यत्वात् ।</div>
+  <div class="tr"><p>そこで、たしかに、Āgneya などでは、発生［の文］で教示された、Agni などの神格によって塞がれているから、別の神格の入り込みは、ありえない。しかしそれでも、従属要素によって［祭式の］違いが成り立つから、また、異なる祭式には、神格の獲得がないから、これは、まさに、神格に限定された、別の祭式の規定である。</p><p>また、taddhita によって、定まっていない特定の物体が理解されたとき、［それの］確定を必要とするので、「多くの［神々］を神格とすること」という類似によって、類推適用から、祭餅などの、特定の物体が確定される。また、「八つの供物」という徴証も、［加わった］祭餅と āmikṣā とは、一つの神格をもつので、Sānnāyya のように、祭祀が一緒になされると理解されるから、「新月には、十三」というのと同じように、成り立つ。</p><p>あるいは、「一切神に捧げる āmikṣā」というこれによって、「vaiśvadeva」の文に規定された祭祀を指して、āmikṣā だけを規定するから、特定の物体が確定される、としよう。どのみち、これは、Āgneya などに対して、別の祭式の規定である。</p><p>また、所有の意味の間接表示は、［瑕疵では］ない。それは、あなたにとっても同じなので、問い詰められるべきではないからである。</p></div>
+</div>
+<div class="mula" id="b7">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-11-2-2">科段 1.4.11.2.2</a> <span class="pgref">pp.245–246</span></span>
+  <div class="src deva" lang="sa">अथ वा आग्नेयादिवाक्येषु तावदनेकगुणोपादानेन कर्मणोऽवश्यं विधेयत्वात् तेन तत्रैव वैश्वदेववाक्येन देवतान्तरविधिसंभवे न विशिष्टविधिगौरवाश्रयणं मत्वर्थलक्षणा वा युक्ता समाश्रयितुम् । किञ्च वैश्वदेववाक्ये तद्धितान्तर्गतस्य सर्वनाम्नः प्रकृतद्रव्यपरामर्शित्वात् स्ववाक्यगतद्रव्याभावेऽपि च प्राकरणिकाग्नेयादिवाक्यस्थाष्टाकपालादिद्रव्यपरामर्शित्वावगतेः तत्रैव देवताविधानम् । स्ववाक्यस्य प्रकरणाद्यालोचनोत्तरं हि तत्रेतिकर्तव्यतायाः अलाभे सादृश्येनातिदेशं प्रकल्प्य तत्प्रापितपुरोडाशपरत्वं सर्वनाम्नः कल्प्यते । सति तु सर्वनामापेक्षितप्रकृतद्रव्यलाभे तत्रैव देवतान्तरविधाने च संभवति नातिदेशकल्पनापादकः विशिष्टविध्यङ्गीकारो युक्तः; न वा आमिक्षावाक्येन विशेषावधारणम्; वैश्वदेवेनेत्यत्र पुल्लिंगेन नपुंसकेन वोपात्तस्य द्रव्यसामान्यस्य स्त्रीलिंगेन वैश्वदेवीपदेनानुवादायोगात्, आग्नेयवाक्यस्थेन ‘निर्वपेदि’त्यनेन आख्यातेन सर्वत्रानुषक्तेन अन्येषु विशिष्टविधिः आमिक्षावाक्ये च गुणमात्रविधिरिति वैरूप्यप्रसङ्गाच्च ।</div>
+  <div class="tr"><p>あるいは、Āgneya などの文では、まず、多くの従属要素が取り上げられているので、祭式が、必ず規定されるべきである。だから、まさにそこに、「vaiśvadeva」の文によって、別の神格を規定することがありうるとき、限定されたものの規定の煩雑さや、所有の意味の間接表示に拠ることは、正しくない。</p><p>さらに、「vaiśvadeva」の文では、taddhita に含まれる代名詞［の意味］は、進行中の物体を指すものなので、自らの文にある物体がなくても、文脈の中の、Āgneya などの文にある、八つの皿の［祭餅］などの物体を指すと理解されるから、まさにそこに、神格を規定する。</p><p>というのも、自らの文が、文脈などを見た後で、そこに、「どのように」が得られないとき、類似によって、類推適用を想定して、代名詞が、それによって得られた祭餅を趣旨とすることが、想定される。しかし、代名詞の必要とする、進行中の物体が得られ、また、まさにそこに、別の神格を規定することがありうるとき、類推適用の想定をもたらす、限定されたものの規定を認めることは、正しくない。</p><p>また、āmikṣā の文によって、特定のものを確定することも［正しく］ない。「vaiśvadevena」というここで、男性形によって、あるいは中性形によって取り上げられた物体一般を、女性形による「vaiśvadevī」の語によって、指し直すことは適さないからである。また、Āgneya の文にある「取り出すべし（nirvapet）」という、すべてに補われる定動詞によって、ほかのものでは、限定されたものの規定があり、一方、āmikṣā の文では、従属要素だけの規定がある、という食い違いに陥るからでもある。</p></div>
+</div>
+<div class="mula" id="b8">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-11-2-2">科段 1.4.11.2.2</a> <span class="pgref">p.246</span></span>
+  <div class="src deva" lang="sa">अत एव ‘सप्तदशमारुतीस्तिवत्सा उपाकरोति, तावतश्चोक्ष्ण’ इत्यत्र उक्ष्णां पर्यग्निकृतानां उत्सर्गे कर्मभेदापादकस्य एकपशुनिष्पन्नैकादशावदानगणातिदेशस्याभावेऽपि मारुतीवाक्यस्थेन सप्तदशकर्मविधायिना आख्यातेनात्राप्यनुषक्तेन भिन्नान्येव कर्माणि विधीयन्ते वैरूप्यपरिहारार्थमित्याकरे वक्ष्यते ।</div>
+  <div class="tr"><p>だからこそ、「十七［頭］の、Marut に捧げる三歳の［牝牛］を用意する。また、同じだけの牡牛を」（『ターンディヤ・ブラーフマナ』21.14.8）というここで、火を巡らされた牡牛を放つとき、祭式の違いをもたらす、「一頭の獣から実現する、十一の切り分けの一群」の類推適用がなくても、「Marut に」の文にある、十七の祭式を規定する定動詞が、ここにも補われることによって、まさに別々の祭式が規定される。食い違いを除くために、と、源泉（ākara）で述べられるであろう。</p></div>
+</div>
+<div class="mula" id="b9">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-11-2-2">科段 1.4.11.2.2</a> <span class="pgref">p.246</span></span>
+  <div class="src deva" lang="sa">न चामिक्षावाक्ये निर्वापस्यातिदेशेन प्राप्त्यभावात् कथं निर्वपेदित्यस्य अनुषङ्गोपपत्तिः । आग्नेयादिवाक्याष्टकेऽपि अर्थप्राप्तस्य पृथक्करणरूपस्यैव निर्वापस्यानुवादेनामिक्षावाक्येऽप्यनुषङ्गोपपत्तेः । सौर्यादिवाक्येष्वेव हि सत्यामपि पृथक्करणरूपस्य निर्वापस्यार्थतः प्राप्तौ अतिदेशेनापि सधर्मकनिर्वापप्राप्तिरष्टमादावुपपादिता । प्रकृते त्वामिक्षावाक्ये स्वतन्त्राख्याताध्याहारगौरवपरिहारार्थमाग्नेयवाक्यस्थस्य निर्वपेदित्यस्यार्थप्राप्तपृथक्करणमात्रानुवादकत्वमेवाङ्गीक्रियत इति न दोषः कश्चित् ।</div>
+  <div class="tr"><p>【問】āmikṣā の文では、取り出すこと（nirvāpa）は、類推適用によっては得られないから、どうして、「取り出すべし」という、これの補いが成り立つのか。</p><p>【答】［そうではない。］Āgneya などの八つの文でも、意味から得られる、「分けること」の形の、まさに取り出すことの指し直しによって、āmikṣā の文でも、補いが成り立つからである。</p><p>というのも、「Sūrya に捧げる」などの文でだけ、「分けること」の形の取り出すことが、意味から得られるとしても、類推適用によっても、属性を伴う取り出すことが得られることが、第八［課］の初めなどで、根拠づけられた。一方、いまの場合は、āmikṣā の文に、独立した定動詞を補う煩雑さを除くために、Āgneya の文にある「取り出すべし」は、「意味から得られる、分けること」だけの指し直しであると認められる、というので、何の瑕疵もない。</p></div>
+</div>
+<div class="mula" id="b10">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-11-2-2">科段 1.4.11.2.2</a> <span class="pgref">pp.246–247</span></span>
+  <div class="src deva" lang="sa">अतश्चामिक्षावाक्येऽपि यागविधेरावश्यकत्वात् वैश्वदेववाक्येऽपि देवताविशिष्टयागविधाने गौरवापत्तेः आग्नेयादिष्वेव देवतामात्रविधानम् ।</div>
+  <div class="tr"><p>だから、āmikṣā の文でも、祭祀の規定が不可欠なので、「vaiśvadeva」の文でも、神格に限定された祭祀を規定するなら、煩雑になってしまうから、まさに Āgneya などに、神格だけを規定する。</p></div>
+</div>
+<div class="mula" id="b11">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-11-2-2">科段 1.4.11.2.2</a> <span class="pgref">p.247</span></span>
+  <div class="src deva" lang="sa">अत एव सर्वनामश्रुत्या उत्पत्तिशिष्टाग्न्याद्यवरुद्धस्यापि अष्टाकपालादेः परामर्शादुत्पन्नशिष्टाया अपि देवतायाः विधिर्नायुक्तः । यदि हि वैश्वदेव्यामिक्षा, तेभ्यो वाजिनञ्चेत्यश्रोष्यत, तदा कथञ्चिदुत्पत्तिशिष्टप्राबल्यमङ्गीक्रियेत ।</div>
+  <div class="tr"><p>だからこそ、代名詞の明言によって、発生［の文］で教示された Agni などに塞がれているとしても、八つの皿の［祭餅］などが指されるので、発生した［祭式について後に］教示されたものであっても、神格の規定は、正しくないのではない。</p><p>もし、「一切神に捧げる āmikṣā。それらに、vājina を」とこのように聞かれたなら、そのときは、どうにかして、発生［の文］で教示されたものが強いと、認められよう。</p></div>
+</div>
+<div class="mula" id="b12">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-11-2-2">科段 1.4.11.2.2</a> <span class="pgref">p.247</span></span>
+  <div class="src deva" lang="sa">अत एव गुणाधिकरणपूर्वपक्षे वाजमामिक्षारूपमन्नं येषां विश्वेषां देवानां ते वाजिनः विश्वे देवाः तेभ्यो वाजिनमित्यर्थाङ्गीकारेणैवोत्पत्तिशिष्टप्राबल्याशङ्का निरस्ता । सिद्धान्ते च वाजिशब्दस्य रूढत्वोपपादनेन प्रत्यभिज्ञापकाभाव एवोपन्यस्तः । प्रकृते तु यौगिकत्वस्यासंदिग्धत्वात् सर्वनाम्नाष्टाकपालादिपरामर्शोपपत्तेर्युक्तः उत्पन्नशिष्टस्यापि देवतान्तरस्य विधिः ।</div>
+  <div class="tr"><p>だからこそ、従属要素の論題（2.2.23）の前主張では、「『vāja』、すなわち āmikṣā の形の食物をもつ一切神、それらが、vājin、すなわち一切神であり、それらに vājina を」という意味を認めることだけによって、「発生［の文］で教示されたものが強い」という疑いが、退けられた。一方、定説では、「vājin」の語が慣用によることを根拠づけることによって、再認識させるものがないことだけが、挙げられた。</p><p>一方、いまの場合は、語源によることに疑いがないから、代名詞が、八つの皿の［祭餅］などを指すことが成り立つので、発生した［祭式について後に］教示されたものであっても、別の神格の規定は、正しい。</p></div>
+</div>
+<div class="mula" id="b13">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-11-2-2">科段 1.4.11.2.2</a> <span class="pgref">p.247</span></span>
+  <div class="src deva" lang="sa">तत्रापि शिक्ये घटोऽस्ति तमानयेत्यादौ सर्वनाम्नः सिद्धद्रव्यपरामर्शित्वस्यैव दर्शनात् पूर्वदेवतासंबन्धापरित्यागेन देवतान्तरसंबन्धस्य प्रधानावृत्त्यापादकत्वेनायोगाच्च समुच्चयानुपपत्तेः उत्पत्त्युत्पन्नशिष्टयोरपि विकल्प एव ।</div>
+  <div class="tr"><p>そこでも、「網袋に、壺がある。それを持って来い」などで、代名詞は、できあがった物体を指すことだけが見られるので、前の神格との結びつきを捨てないから、また、別の神格との結びつきは、主要なもののくり返しをもたらすので、適さないからでもあって、併合が成り立たない。だから、発生［の文］で教示されたものと、発生した［後に教示された］ものとの間にも、まさに任意選択がある。</p></div>
+</div>
+<div class="mula" id="b14">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-11-2-3">科段 1.4.11.2.3</a> <span class="pgref">p.247</span></span>
+  <div class="src deva" lang="sa">किञ्च नामधेयत्वे वैश्वदेववाक्यस्य वैयर्थ्यापत्तेः आनर्थक्यप्रतिहतन्यायेनापि विकल्पाङ्गीकरणमदोषः । तथा हि—</div>
+  <div class="tr"><p>さらに、名称であるなら、「vaiśvadeva」の文が無意味になってしまうから、「無意味によって妨げられる」の原理によっても、任意選択を認めることは、瑕疵ではない。すなわち、</p></div>
+</div>
+<div class="mula" id="b15">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-11-2-3">科段 1.4.11.2.3</a> <span class="pgref">pp.247–248</span></span>
+  <div class="src deva" lang="sa">न तावद्यागो विधीयते । नापि नामधेयम् । तस्याविधेयत्वात् न चाष्टानां यागानामयं समुदायसिध्यर्थमनुवादः, तत्सिद्धेः प्रयोजनाभावात् । न चैतदभावे ‘प्राचीनप्रवणे वैश्वदेवेन यजेत’ ‘वसन्ते वैश्वदेवेन यजेते’ त्यादौ क्लृप्तप्रवृत्तिनिमित्तवैश्वदेवपदसमभिव्याहारेणामिक्षायागस्यैव देशकालसंबन्धापत्तेस्सर्वेषामाग्नेयादीनां तत्सिध्यर्थं समुदायानुवादोऽर्थवानिति वाच्यम् । वैश्वदेववाक्येऽपि तर्हि तस्यैवानुवादप्रसंगेन समुदायानुवादानुपपत्तेः । आग्नेयादौ देशकालादिसंबन्धस्य प्रकारान्तरेण सिद्धेश्च । एतदभावे हि वसन्तादिवाक्ये आमिक्षायागस्यैव साक्षात्कालाद्यन्वयेऽपि ‘चातुर्मास्यैः स्वर्गकामो यजेते’ त्यत्रामिक्षायागस्यैव वरुणप्रघासादिपर्वावान्तरसहचरितस्य फलसंबन्धापत्तेः आग्नेयादीनां वैश्वदेवपर्वावान्तरप्रकरणादामिक्षायागाङ्गत्वापत्तिः । चातुर्मास्यशब्दो हि ‘चतुर्थे चतुर्थे मास्येकैकेन पर्वणा यजेत’ इति वाक्यान्तरानुरोधेनोत्तरपर्वत्रये मासचतुष्टयोत्तरत्वस्य श्रौतस्य पूर्वावध्यपेक्षायां अर्थादाद्यस्य पर्वणो मासचतुष्टयपूर्वभावावगतेर्मासचतुष्टयपूर्वोत्तरभावरूपप्रवृत्तिनिमित्तकेन चतुर्णामपि पर्वणां नामधेयम् । पूर्वोत्तरभावस्य च विशेषापेक्षायां वसन्तादिवाक्येन कालविधानात् येषामेव पूर्वोत्तरभावघटकवसन्तादिसंबन्धः, तेषामेव चातुर्मास्यनामावच्छिन्नेन यजिना फलसंबन्धावगतेरामिक्षायागस्यैव फलसंबन्धादाग्नेयादीनां वाजिनयागवत्तदङ्गत्वोपपत्तिः । अतश्चाङ्गप्रधानयोरेकदेशकालकर्तृत्वात् प्राचीनप्रवणदेशादिसंबन्धः आग्नेयादीनां सिद्ध्यत्येवेति नामधेयत्वे वैश्वदेववाक्यस्य वैयर्थ्यापत्तेः गुणविधित्वाङ्गीकारेणागत्या विकल्पाङ्गीकरणमपि अदोष एव । सूत्रं तु इति चेत् कर्मान्तरविधिं मन्यसे तदपि कर्मनामधेयत्ववदनभिमतम्; वैश्वदेवशब्दस्य देवतातद्धितान्तत्वेन प्रकृतसर्वद्रव्यपरामर्शित्वावगमात् । अतः तेषु गुणविधिरेव युक्तः । ततश्चागत्या विकल्प इति व्याख्येयम् ।</div>
+  <div class="tr"><p>まず、祭祀が規定されるのではない。また、名称が［規定されるの］でもない。それは、規定されるべきものではないからである。</p><p>また、これは、八つの祭祀の、集まりが成り立つための、指し直しでもない。それが成り立つことに、目的がないからである。</p><p>【問】これがなければ、「東に傾いたところで、vaiśvadeva によって祭るべし」「春に、vaiśvadeva によって祭るべし」などで、働く機縁の定まっている「vaiśvadeva」の語と共に述べられることによって、āmikṣā の祭祀だけが、場所や時と結びつくことになってしまうから、すべての Āgneya などに、それ（結びつき）が成り立つために、集まりの指し直しは、意味をもつ。</p><p>【答】そう言うことはできない。それなら、「vaiśvadeva」の文でも、まさにそれ（āmikṣā の祭祀）の指し直しに陥るから、集まりの指し直しが、成り立たないからである。</p><p>また、Āgneya などについて、場所や時などとの結びつきは、別のあり方によって、成り立つからである。というのも、これ（この文）がなければ、「春に」などの文で、āmikṣā の祭祀だけが、直接に、時などと連関するとしても、「四か月祭によって、天界を望む者は祭るべし」というここで、Varuṇapraghāsa などの、ほかの部と共にある āmikṣā の祭祀だけが、果報と結びつくことになってしまうから、Āgneya などは、Vaiśvadeva の部の中間の文脈によって、āmikṣā の祭祀の補助要素になってしまう。</p><p>というのも、「四か月祭（cāturmāsya）」の語は、「四か月ごとに、一つずつの部によって祭るべし」という別の文に従って、後の三つの部に、「四か月より後であること」が、聖典によって［知られる］ので、前の境を必要とするとき、意味から、最初の部に、「四か月より前にあること」が理解されるから、「四か月より前と後にあること」の形の、働く機縁をもつものとして、まさに四つの部の名称である。</p><p>また、前と後にあることが、特定のものを必要とするとき、「春に」などの文によって、時が規定されるから、前と後にあることを構成する、春などとの結びつきをもつものだけが、「四か月祭」という名称に限定された「祭る」によって、果報と結びつくと理解されるので、āmikṣā の祭祀だけが果報と結びつくから、Āgneya などは、vājina の祭祀のように、それの補助要素であることが、成り立つ。</p><p>だから、補助要素と主要なものとは、一つの場所・時・行為者をもつので、東に傾いた場所などとの結びつきが、Āgneya などにも、まさに成り立つ。だから、名称であるなら、「vaiśvadeva」の文が無意味になってしまうから、従属要素の規定であると認めることによって、ほかに道がないので、任意選択を認めることも、まさに瑕疵ではない。</p><p>一方、経は、「『というなら』、すなわち、別の祭式の規定であると考えるなら、それも、祭式の名称であるというのと同じように、認められない。『vaiśvadeva』の語は、神格の taddhita で終わるので、進行中のすべての物体を指すと理解されるからである。だから、それらについて、従属要素の規定だけが、正しい。そしてそれゆえ、ほかに道がないので、任意選択がある」と、説明すべきである。</p></div>
+</div>
+</section>
+<section id="s2" class="wrap">
+  <div class="sec-head"><span class="sec-no">2</span><h2>Vaiśvadeva の論題（2）定説：八つの祭祀の名称</h2><span class="sub"><span class="ia" lang="sa">वैश्वदेवसिद्धान्तः</span> <span class="pg">経1.4.14–16・pp.248–254</span> <a href="../mimamsakaustubha-kadan.html#k1-4-11-3">科段 1.4.11.3</a></span></div>
+<div class="mula sutra" id="b16">
+  <span class="ref">MS 1.4.14 <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-11-3">科段 1.4.11.3</a> <span class="pgref">p.248</span></span>
+  <div class="src deva" lang="sa">न प्रकरणात् प्रत्यक्षविधानाच्च न हि प्रकरणं द्रव्यस्य ॥ १-४-१४. ॥</div>
+  <div class="tr"><p>そうではない。文脈によるから。また、知覚による規定があるから。というのも、文脈は、物体についての［ものでは］ない。（定説）</p></div>
+</div>
+<div class="mula" id="b17">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-11-3-1">科段 1.4.11.3.1</a> <span class="pgref">p.248</span></span>
+  <div class="src deva" lang="sa">नैतदेवम् वैश्वदेवशब्दस्य गुणविधित्वम्; प्रकृतेषु आग्नेयादिषु गुणाधिकरणे वक्ष्यमाणरीत्योत्पत्तिशिष्टाग्न्याद्यवरुद्धत्वेन देवतान्तरसमर्पकत्वानुपपत्तेरामिक्षायागे तस्याः प्रत्यक्षविधिना प्राप्तत्वेनैव विध्यनुपपत्तेश्च ।</div>
+  <div class="tr"><p>（定説）</p><p>「vaiśvadeva」の語が、従属要素の規定である、というこれは、そのとおりではない。進行中の Āgneya などは、従属要素の論題で述べられるであろう仕方によって、発生［の文］で教示された Agni などに塞がれているので、［この語が］別の神格を提供するものであることは、成り立たないからである。また、āmikṣā の祭祀では、それ（一切神）は、知覚による規定によって、まさに得られているので、規定が成り立たないからでもある。</p></div>
+</div>
+<div class="mula" id="b18">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-11-3-1">科段 1.4.11.3.1</a> <span class="pgref">p.249</span></span>
+  <div class="src deva" lang="sa">न चाग्नेयादीनामुत्पत्तिशिष्टाग्न्याद्यवरुद्धत्वेऽपि वैश्वदेवपदस्य देवतातद्धितान्तत्वात् तस्य च सर्वनामार्थकत्वात् सर्वनाम्नश्च स्ववाक्योपात्तद्रव्याभावे प्राकरणिकद्रव्यपरामर्शित्वस्यावश्यकत्वात् गुणाधिकरणपूर्वपक्षन्यायेनोत्पन्नशिष्टस्यापि देवतान्तरस्य विधानोपपत्तिरिति वाच्यम् । सर्वनाम्नः स्ववाक्योपात्तद्रव्यपरत्वासम्भवेऽपि स्ववाक्योपात्तयागपरत्वस्यैवोपपत्तेः असम्भवन्निवेशप्राकरणिकद्रव्यपरत्वकल्पनायोगात् ।</div>
+  <div class="tr"><p>【問】Āgneya などが、発生［の文］で教示された Agni などに塞がれているとしても、「vaiśvadeva」の語は、神格の taddhita で終わるから、また、それは、代名詞の意味をもつから、また、代名詞は、自らの文で取り上げられた物体がないとき、文脈の中の物体を指すことが不可欠なので、従属要素の論題の前主張の原理によって、発生した［後に］教示されたものであっても、別の神格の規定が、成り立つ。</p><p>【答】そう言うことはできない。代名詞が、自らの文で取り上げられた物体を趣旨とすることは、ありえないとしても、自らの文で取り上げられた祭祀を趣旨とすることだけが、成り立つから、［神格の］入り込みがありえない、文脈の中の物体を趣旨とする想定は、適さないからである。</p></div>
+</div>
+<div class="mula" id="b19">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-11-3-1-1">科段 1.4.11.3.1.1</a> <span class="pgref">p.249</span></span>
+  <div class="src deva" lang="sa">न च देवतातद्धितस्य ‘सूक्तहविषोश्चे’ति महाभाष्यान्नियमविषयत्वप्रतीतेर्न यागपरत्वोपपत्तिः ‘आग्नेयो वै ब्राह्मणो देवतये’ त्यादौ अन्यपरत्वस्यापि दर्शनेनास्याः स्मृतेरनियामकत्वात् ।</div>
+  <div class="tr"><p>【問】神格の taddhita は、「讃歌と供物とについて」という『マハーバーシュヤ』［の言葉］から、制限の対象であると理解されるので、祭祀を趣旨とすることは、成り立たない。</p><p>【答】そうではない。「Brāhmaṇa は、神格によって、Agni に捧げるもの（āgneya）である」（TS 2.1.2.8）などで、ほかのものを趣旨とすることも見られるので、このスムリティは、制限するものではないからである。</p></div>
+</div>
+<div class="mula" id="b20">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-11-3-1-1">科段 1.4.11.3.1.1</a> <span class="pgref">p.249</span></span>
+  <div class="src deva" lang="sa">अथ तत्र ‘तस्येद’ मिति सूत्रेण संबन्धसामान्ये विहितं तद्धितमङ्गीकृत्य विशेषापेक्षायां योग्यतया देवतापदश्रवणाच्च देवतात्वरूपविशेषप्रतीतिः, तदन्यत्रापि समानमिति यागपरत्वे बाधकाभावः ।</div>
+  <div class="tr"><p>もし、「そこでは、『それの、これ』（Pāṇini 4.3.120）という経によって、結びつき一般について規定された taddhita を認めて、特定のものを必要とするとき、適合性によって、また、『神格』の語が聞かれるから、『神格であること』の形の特定のものが理解される」というなら、それは、ほかのところでも同じである。だから、祭祀を趣旨とすることに、妨げるものはない。</p></div>
+</div>
+<div class="mula" id="b21">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-11-3-1-1">科段 1.4.11.3.1.1</a> <span class="pgref">p.249</span></span>
+  <div class="src deva" lang="sa">न च तस्य लाक्षणिकत्वानुशासनत्वात् आग्नेय इत्यादौ पदान्तरसामानाधिकरण्यात्तदङ्गीकारेऽपि प्रकृते तथाङ्गीकारे प्रमाणाभावः, तस्य लाक्षणिकत्वे प्रमाणाभावात् ।</div>
+  <div class="tr"><p>【問】それは、間接表示によるという教えなので、「āgneya」などでは、別の語と同じものを指すことから、それを認めるとしても、いまの場合、そのように認めることに、根拠がない。</p><p>【答】そうではない。それが間接表示によることに、根拠がないからである。</p></div>
+</div>
+<div class="mula" id="b22">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-11-3-1-1">科段 1.4.11.3.1.1</a> <span class="pgref">p.249</span></span>
+  <div class="src deva" lang="sa">अस्तु वा लाक्षणिकत्वम्, तथापि तदङ्गीकारः आवश्यक एव । तथाहि—तद्धितो हि देवतात्वयुक्तोपस्थितद्रव्यवाची । प्रातिपदिकञ्च देवतात्वाधिष्ठानवाचि । देवतात्ववैशिष्ट्यञ्च निरूपकतासम्बन्धेन । देवतातात्वरूपं विशेषणमपि शक्त्यैव भासते लक्षणया वेत्यन्यदेतत् । तच्च सर्वथा सर्वनामार्थविशेषणमेव । अतश्च प्रधानभूतसर्वनामार्थप्राबल्यात् स्ववाक्योपात्तयागपरत्वावगतेः विशेषणीभूतासम्भवन्निवेशदेवतात्वत्यागेनापि सम्बन्धसामान्यलक्षणायां न काचित् क्षतिः ।</div>
+  <div class="tr"><p>あるいは、間接表示によるとしよう。それでも、それを認めることは、まさに不可欠である。</p><p>すなわち、taddhita は、「神格であることと結びつき、［心に］現れた物体」を表示し、また、語幹は、「神格であることの場」を表示する。また、神格であることの限定は、「規定するものであること」という結びつきによってである。「神格であること」という形の、限定するものも、表示能力だけによって現れるのか、間接表示によってなのか、それは、別のことである。しかし、それは、どのみち、まさに代名詞の意味を限定するものである。</p><p>だから、主要なものである、代名詞の意味が強いので、［それが］自らの文で取り上げられた祭祀を趣旨とすると理解されるから、限定するものとなった、入り込みのありえない、神格であることを捨ててでも、結びつき一般を間接表示するなら、何の損失もない。</p></div>
+</div>
+<div class="mula" id="b23">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-11-3-1-1">科段 1.4.11.3.1.1</a> <span class="pgref">p.250</span></span>
+  <div class="src deva" lang="sa">न चात्र देवतात्वत्यागोऽपि । संबन्धसामान्यस्य विशेषापेक्षायां देवतात्वरूपसंबन्धविशेषस्याङ्गीकरणात् । यथा च सर्वेषु यागेषु देवतात्वरूपसंबन्धविशेषसिद्धिस्तथानुपदमेव वक्ष्यामः ।</div>
+  <div class="tr"><p>また、ここでは、神格であることを捨てるのでもない。結びつき一般が、特定のものを必要とするとき、「神格であること」の形の、特定の結びつきを認めるからである。また、すべての祭祀に、どのようにして、「神格であること」の形の特定の結びつきが成り立つかは、すぐ後に、述べよう。</p></div>
+</div>
+<div class="mula" id="b24">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-11-3-1-1">科段 1.4.11.3.1.1</a> <span class="pgref">p.250</span></span>
+  <div class="src deva" lang="sa">किञ्च विषमशिष्टयोरष्टदोषदुष्टविकल्पस्वीकारापेक्षया आनुशासनिकलक्षणाङ्गीकरणमपि नातीवायुक्तम् । अतश्च प्रकृतेष्वाग्नेयादिषु गुणविधित्वासम्भवात् सामानाधिकरण्येन यज्यनूदितसर्वयागनामधेयं वैश्वदेवशब्दः । नामधेयत्वं चोत्पत्तिशिष्टगुणावरोधसहकृतेन तत्प्रख्यन्यायेन गुणविध्यसंभवसंपादनद्वारा स्वापादितप्रवृत्तिनिमित्तसंपादनद्वारा वा अवगन्तव्यम् । न तु शुद्धेन तत्प्रख्यन्यायेनैव । तेनामिक्षायागे गुणविध्यसम्भवसम्पादनेऽपि इतरेषु तदसम्भवस्य सम्पादयितुमशक्यत्वात् ।</div>
+  <div class="tr"><p>さらに、教示の仕方の不揃いな二つのものの、八つの瑕疵に汚された任意選択を認めることに比べれば、教えにもとづく間接表示を認めることも、はなはだしく正しくないのではない。</p><p>だから、進行中の Āgneya などでは、従属要素の規定であることが、ありえないから、同じものを指すことによって、「vaiśvadeva」の語は、「祭る」によって指し直された、すべての祭祀の名称である。</p><p>また、名称であることは、「発生［の文］で教示された従属要素によって塞がれていること」に助けられた、「それを告げる」の原理によって、「従属要素の規定がありえないことを作り出すこと」を通じて、あるいは、「それ自身がもたらした働く機縁を作り出すこと」を通じて、理解すべきであって、純粋な「それを告げる」の原理だけによってではない。それは、āmikṣā の祭祀については、従属要素の規定がありえないことを作り出すとしても、ほかのものについては、それがありえないことを、作り出すことができないからである。</p></div>
+</div>
+<div class="mula" id="b25">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-11-3-2">科段 1.4.11.3.2</a> <span class="pgref">p.250</span></span>
+  <div class="src deva" lang="sa">यत्तु कैश्चित् गुणविध्यसम्भवं प्रति तत्प्रख्यन्यायस्य न समानविषयकत्वेन हेतुता, प्रमाणाभावात्; किन्तु यत्र क्वचिद्गुणविधित्वे निरस्ते सर्वेषु वक्ष्यमाणरीत्या प्रवृत्तिनिमित्तमात्रसम्पादनद्वारा नामत्वसाधकता तत्प्रख्यन्यायस्येत्युक्तम्, तन्न ‘दध्नेन्द्रियकामस्य जुहुया’ दित्यत्रापि ‘दध्ना जुहोती’ त्यनेन दध्नः होमे प्राप्तत्वाद्विधिसम्भवनिरासोपपत्तेः दर्शादिवच्च लक्षणया प्रवृत्त्युपपत्तेर्नामत्वापातात् । अतश्च समानविषयत्वमप्यवश्यं प्रवेशनीयम् । ततश्च दध्नः होमे प्राप्तावपि फलार्थं प्राप्त्यभावात् विधेयत्वोपपत्तेर्न नामत्वापत्तिः । अतश्चाग्नेयादिषु गुणविध्यसम्भवसम्पादनार्थं उत्पत्तिशिष्टबलवत्वस्य सहकारित्वाङ्गीकरणं युक्तमेव ।</div>
+  <div class="tr"><p>ところで、ある人々は、「従属要素の規定がありえないことに対して、『それを告げる』の原理は、同じ対象をもつことによる原因ではない。根拠がないからである。そうではなく、どこかで、従属要素の規定であることが退けられたなら、［あとは］すべてについて、後に述べる仕方で、働く機縁だけを作り出すことを通じて、『それを告げる』の原理は、名称であることを論証する」と述べている。</p><p>それは正しくない。「感官を望む者のためには、凝乳によって献供すべし」（『タイッティリーヤ・ブラーフマナ』2.1.5.6 相当）というここでも、「凝乳によって献供する」というこれによって、凝乳は、献供について得られているので、規定がありうることを退けることが成り立つから、また、「darśa」などのように、間接表示によって、働くことが成り立つから、名称になってしまうからである。</p><p>だから、「同じ対象をもつこと」も、必ず、入れるべきである。そしてそれゆえ、凝乳は、献供については得られているとしても、果報のためのものとしては、得られていないから、規定されるべきものであることが成り立つので、名称にはならない。</p><p>だから、Āgneya などで、従属要素の規定がありえないことを作り出すために、「発生［の文］で教示されたものが強いこと」を、助けるものであると認めることは、まさに正しい。</p></div>
+</div>
+<div class="mula" id="b26">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-11-3-3">科段 1.4.11.3.3</a> <span class="pgref">pp.250–251</span></span>
+  <div class="src deva" lang="sa">प्रवृत्तिनिमित्तं च यद्यपि तत्प्रख्यन्यायेनामिक्षायाग एव सम्पाद्यते तथापि यजेतेत्यनेन प्रकृतत्वाविशेषात् वक्ष्यमाणार्थवत्वाय च सर्वेषां यागानां समुदायीकरणार्थं अनुवादात्, समुदाये च विश्वेदेवदेवताकत्वस्य स्वजन्यघटितत्वसंबन्धेन सत्वात् तद्वारा समुदायिषु अष्टसु प्रवृत्तिनिमित्तसम्पादनोपपत्तिः ।</div>
+  <div class="tr"><p>また、働く機縁は、たしかに、「それを告げる」の原理によって、āmikṣā の祭祀だけについて、作り出される。しかしそれでも、「祭るべし」というこれによって、進行中であることに違いがないから、また、後に述べる、意味をもつことのために、すべての祭祀を、集まりの成員とするために、指し直すから、また、集まりについて、「一切神を神格とすること」が、「それ自身の生み出すものからなること」という結びつきによって、あるので、それを通じて、集まりの成員である八つについて、働く機縁を作り出すことが、成り立つ。</p></div>
+</div>
+<div class="mula" id="b27">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-11-3-3">科段 1.4.11.3.3</a> <span class="pgref">p.251</span></span>
+  <div class="src deva" lang="sa">एवञ्चात्र तद्धितेन समुदायिन एवोच्यन्ते, प्रातिपदिकेन विश्वेदेवाः । तेषां तत्संबन्धसामान्ये पदश्रुत्यावगते तद्विशेषापेक्षायां योग्यतया विश्वेदेवदेवताजन्यामिक्षायागघटितसमुदायाश्रयत्वरूपविशेषसम्बन्धावगतिर्न विरुध्यते ।</div>
+  <div class="tr"><p>そしてこのように、ここでは、taddhita によって、まさに集まりの成員だけが述べられ、語幹によって、一切神が［述べられる］。それらの、それとの結びつき一般が、語による明言によって理解され、それの特定のものを必要とするとき、適合性によって、「一切神を神格とするものから生じる、āmikṣā の祭祀からなる集まりの、基体であること」の形の、特定の結びつきが理解されることは、矛盾しない。</p></div>
+</div>
+<div class="mula" id="b28">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-11-3-3">科段 1.4.11.3.3</a> <span class="pgref">p.251</span></span>
+  <div class="src deva" lang="sa">अथ वा न प्रवृत्तिनिमित्तमपि तत्प्रख्यन्यायेनैव सम्पादनीयमिति नियमः । किन्तु तस्य सहकारिसहकृतस्य शुद्धस्य वा गुणविध्यसम्भवसम्पादकत्वमात्रम् । अतश्च प्रकृते सहकारियुक्तेन तेन गुणविध्यसम्भवे सम्पादिते यजिसामानाधिकरण्यादेव नामधेयत्वे अवगते प्रवृत्तिनिमित्तापेक्षायां अगत्या विश्वेदेवशब्दस्य क्लृप्तामपि देवताविशेषरूढिं परित्यज्य विश्वशब्दस्य सर्वशब्दपर्यायत्वाङ्गीकारेण ‘सर्वत्वमाधिकारिक’ मिति न्यायात् प्रकृतसर्वविषयत्वमापाद्य देवशब्दस्य च देवतापरत्वमङ्गीकृत्य प्रकृताग्न्यादिसर्वदेवताकत्वस्यैवाष्टस्वपि यागेषु प्रवृत्तिनिमित्तत्वमङ्गीक्रियते । एवं चास्मिन् पक्षे नावश्यं तत्प्रख्यन्यायस्य नामत्वपर्यन्तव्यापारोऽभ्युपगन्तव्यः; तेन विधेयसमर्पकत्वमात्रे निराकृते शब्दस्य प्राप्तगुणानुवादकत्वेनाप्युपपत्तेः । किन्तु सामानाधिकरण्यमेव नामत्वसाधकमित्यवगन्तव्यम् । पक्षद्वयेऽपि च वैश्वदेवेनेत्येकवचनं राजसूयवत् समुदायाभिप्रायं सत् उक्तलक्षणार्थं द्रष्टव्यम् । यत्तु ‘यद्विश्वे देवास्समयजन्त । तद्वैश्वदेवस्य वैश्वदेवत्व’ मिति वाक्यशेषे अष्टस्वपि यागेषु विश्वेदेवकर्तृकत्वरूपप्रवृत्तिनिमित्तकथनम्, तत् वाक्यशेषस्य स्तुतिमात्रपरत्वेन तादृशप्रवृत्तिनिमित्तसद्भावे प्रमाणाभावात् उद्भित्पदप्रवृत्तिनिमित्तबलच्यवनस्येव ‘गमेर्डोम्’ इतिवत् साधुत्वज्ञापनमात्रमित्यवधेयम् । तत्सिद्धं वैश्वदेवशब्दः अष्टानामपि यागानां नामधेयमिति ।</div>
+  <div class="tr"><p>あるいは、「働く機縁も、『それを告げる』の原理だけによって、作り出すべきである」という制限は、ない。そうではなく、助けるものに助けられた、あるいは純粋な、それ（原理）は、従属要素の規定がありえないことを作り出すだけである。</p><p>だから、いまの場合、助けるものと結びついたそれによって、従属要素の規定がありえないことが作り出されたとき、「祭る」と同じものを指すことだけから、名称であることが理解されるので、働く機縁を必要とするとき、ほかに道がないので、「viśvedevāḥ」の語の、定まっている、特定の神格についての慣用も捨てて、「viśva」の語が、「すべて（sarva）」の語の同義語であると認めることによって、「『すべてであること』は、主題となっているものについてである」（1.2.16）という原理によって、「進行中のすべてを対象とすること」をもたらして、また、「deva」の語が、神格を趣旨とすると認めて、「進行中の、Agni などの、すべての神格をもつこと」だけが、八つの祭祀すべてについて、働く機縁であると認められる。</p><p>そしてこのように、この主張では、必ずしも、「それを告げる」の原理に、名称であることまで及ぶ働きを、認めるべきではない。それによって、規定されるべきものを提供することだけが退けられたとき、語は、得られている従属要素を指し直すものとしても、成り立つからである。そうではなく、同じものを指すことだけが、名称であることを論証するものである、と理解すべきである。</p><p>また、二つの主張のどちらでも、「vaiśvadevena」という単数は、「rājasūya」のように、集まりを意図するものとして、述べた間接表示のためのものであると、見るべきである。</p><p>一方、「一切神が、共に祭った。それが、vaiśvadeva の、vaiśvadeva たるゆえんである」（『タイッティリーヤ・ブラーフマナ』1.4.10.5）という文の残りに、「一切神を行為者とすること」の形の働く機縁が、八つの祭祀すべてについて語られている、それは、文の残りは、称賛だけを趣旨とするので、そのような働く機縁があることに、根拠がないから、「udbhid」の語の働く機縁である、「Bala を裂き開くこと」と同じように、「『gam から ḍo が［ついて go となる］』」のように、［語の］正しさを知らせるだけである、と心得るべきである。</p><p>だから、「vaiśvadeva」の語は、八つの祭祀すべての名称である、ということが成り立った。</p></div><div class="exp"><span class="lbl">解説</span><p>名称は、八つのうちの一つ（āmikṣā 祭）にだけある特徴を、「集まり」を介して全体に及ぼす、という説明と、「すべての神々の」という語義による説明との二案が示される。</p></div>
+</div>
+<div class="mula" id="b29">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-11-3-3">科段 1.4.11.3.3</a> <span class="pgref">p.252</span></span>
+  <div class="src deva" lang="sa">सूत्रं तु न वैश्वदेवशब्दः गुणविधिः; स्ववाक्योपात्तदेवतान्तरावरुद्धेषु प्रकरणाद्देवतान्तरविधानानुपपत्तेः, प्रत्यक्षविहितविश्वदेवदेवताके आमिक्षायागे देवतायाः प्राप्तत्वेन विध्यनुपपत्तेश्च । न च सर्वनाम्ना स्ववाक्योपात्तद्रव्याभावे प्रकृतानां द्रव्याणां ग्रहणस्यावश्यकत्वादुत्पत्तिशिष्टदेवतावरोधेऽपि न क्षतिरिति वाच्यम् । सर्वनाम्ना स्ववाक्योपात्तयागग्रहणसम्भवे प्रकृतद्रव्यग्रहणे प्रकरणस्यानियामकत्वादिति व्याख्येयम् ॥</div>
+  <div class="tr"><p>一方、経は、「『vaiśvadeva』の語は、従属要素の規定ではない。自らの文で取り上げられた別の神格によって塞がれているものに、文脈から、［さらに］別の神格を規定することは、成り立たないからである。また、知覚によって規定された、一切神を神格とする āmikṣā の祭祀では、神格は得られているので、規定が成り立たないからでもある。また、『代名詞によって、自らの文で取り上げられた物体がないとき、進行中の物体を理解することが不可欠なので、発生［の文］で教示された神格によって塞がれていても、損失はない』と言うべきではない。代名詞によって、自らの文で取り上げられた祭祀を理解することがありうるとき、進行中の物体を理解することについて、文脈は、制限するものではないからである」と、説明すべきである。</p></div>
+</div>
+<div class="mula sutra" id="b30">
+  <span class="ref">MS 1.4.15 <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-11-3-4">科段 1.4.11.3.4</a> <span class="pgref">p.252</span></span>
+  <div class="src deva" lang="sa">मिथश्चानर्थसम्बन्धः ॥ १-४-१५ ॥</div>
+  <div class="tr"><p>また、互いの、無意味な結びつきが［ない］。（定説）</p></div>
+</div>
+<div class="mula" id="b31">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-11-3-4-1">科段 1.4.11.3.4.1</a> <span class="pgref">p.252</span></span>
+  <div class="src deva" lang="sa">इदं सूत्रं भाष्यादौ वैश्वदेवशब्देनैव वैश्वदेवावैश्वदेवसमुदाये वैश्वदेवशब्दाङ्गीकारेण अष्टौ यागानुद्दिश्य पुनस्तेनैव विश्वदेवदेवताविधिरस्त्वित्याशङ्क्य वैश्वदेवपदावृत्तिप्रसङ्गात् मिथः परस्परमुद्देश्यत्वविधेयत्वयोरेकेन शब्देन असम्बन्ध इत्येवं व्याख्यातम् । तस्याः शङ्कायाः स्पष्टदूषणत्वेन तदर्थं सूत्रप्रणयनवैय्यर्थ्यापत्तेरन्यथा व्याख्यायते ।</div>
+  <div class="tr"><p>この経は、『バーシュヤ』などでは、「『vaiśvadeva』の語だけによって、一切神のものと、一切神のものでないものとの集まりを、『vaiśvadeva』の語［の意味］であると認めることによって、八つの祭祀を指して、さらに、まさにそれによって、一切神という神格の規定が、あれ」と疑って、「『vaiśvadeva』の語のくり返しに陥るから、『互いに』、すなわち相互に、指示されるものであることと、規定されるべきものであることとが、一つの語によって、結びつくことはない」と、このように説明されている。</p><p>その疑いは、明らかな瑕疵をもつので、それのために経を作ることが、無意味になってしまうから、［ここでは］別の仕方で説明される。</p></div>
+</div>
+<div class="mula" id="b32">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-11-3-4-1">科段 1.4.11.3.4.1</a> <span class="pgref">p.252</span></span>
+  <div class="src deva" lang="sa">यदुक्तं वैश्वदेवपदस्य नामधेयत्वे तस्याविधेयत्वात् यागान्तरस्य च रूपाभावेन विद्वद्वाक्यवद्विधानुमशक्यत्वात् प्रवृत्तिनिमित्ताभावेन च कर्मान्तरे वैश्वदेवपदस्य नामत्वानुपपत्तेः देवताविशिष्टकर्मान्तरविधेश्च पूर्वमेव निराकृतत्वेन तवाप्यसम्मतत्वात् समुदायानुवादत्वमङ्गीकार्यम् ।</div>
+  <div class="tr"><p>「『vaiśvadeva』の語が名称であるなら、それは、規定されるべきものではないから、また、別の祭祀は、形（物体と神格）がないので、『知って』の文のように、規定することができないから、また、働く機縁がないので、別の祭式について、『vaiśvadeva』の語が名称であることは成り立たないから、また、神格に限定された別の祭式の規定は、まさに前に退けられたので、あなたにとっても認められないから、集まりの指し直しであると、認めるべきである。</p></div>
+</div>
+<div class="mula" id="b33">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-11-3-4-2">科段 1.4.11.3.4.2</a> <span class="pgref">pp.252–253</span></span>
+  <div class="src deva" lang="sa">न च तस्य प्रयोजनमस्ति, वसन्तादिकालसम्बन्धस्य समुदायानुवादाभावेऽपि आग्नेयादियागानां आमिक्षायागाङ्गत्वसम्भवेनोपपत्तेः । अतः प्रयोजनाभावादस्य वाक्यस्यानर्थक्यप्रसङ्ग इति तन्निराकरणार्थमिदं सूत्रम् । मिथः परस्परं आग्नेयामिक्षायागानां अङ्गाङ्गित्वसम्बन्धासिद्धिरेवास्य प्रयोजनम् । अस्मिन् हि सति समुदायानुवादे सर्वेषामाग्नेयादीनां वैश्वदेवसंज्ञकत्वसिद्धेः वसन्तादिवाक्येऽपि वैश्वदेववाक्येन सर्वेषामनुवादपूर्वकं कालादिसम्बन्धोपपत्तेः मासचतुष्टयपूर्वोत्तरभावघटकवसन्तकालसम्बन्धेन चातुर्मास्यपदाभिधेयत्वसम्भवादाग्नेयादीनां फलसम्बन्धसिद्धिः । असति त्वेतस्मिन् वसन्तादिवाक्ये क्लृप्तप्रवृत्तिनिमित्तत्वेनामिक्षायागस्यैव तत्रत्यवैश्वदेवपदेन कालसम्बन्धापत्त्या तस्यैव फलसम्बन्धापत्तेरितरेषां अङ्गत्वापत्तिः । ततश्च समुदायानुवादेन प्राधान्यसिद्धौ नामिक्षाविकारेष्वाग्नेयाद्यतिदेश इत्याद्यपि प्रयोजनम् ।</div>
+  <div class="tr"><p>また、それに、目的はない。春などの時との結びつきは、集まりの指し直しがなくても、Āgneya などの祭祀が、āmikṣā の祭祀の補助要素であることがありうるので、成り立つからである。だから、目的がないから、この文は、無意味であることに陥る」と述べられた、それを退けるために、この経がある。</p><p>「互いに」、すなわち相互に、Āgneya と āmikṣā との祭祀に、「補助要素と主要なもの」の結びつきが成り立たないことだけが、これの目的である。</p><p>というのも、この、集まりの指し直しがあるとき、すべての Āgneya などは、「vaiśvadeva」という名称をもつことが成り立つから、「春に」などの文でも、「vaiśvadeva」の文によって、すべてを指し直したうえで、時などとの結びつきが成り立つので、「四か月より前と後にあること」を構成する、春という時との結びつきによって、「四か月祭」の語の表示対象であることがありうるから、Āgneya などは、果報との結びつきが成り立つ。</p><p>一方、これがなければ、「春に」などの文で、働く機縁の定まっている āmikṣā の祭祀だけが、そこにある「vaiśvadeva」の語によって、時と結びつくことになってしまうので、まさにそれだけが、果報と結びつくことになってしまうから、ほかのものは、補助要素になってしまう。</p><p>またそれゆえ、集まりの指し直しによって、主要なものであることが成り立つなら、āmikṣā の派生祭に、Āgneya などの類推適用がない、などということも、目的である。</p></div>
+</div>
+<div class="mula" id="b34">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-11-3-4-2">科段 1.4.11.3.4.2</a> <span class="pgref">p.253</span></span>
+  <div class="src deva" lang="sa">नचैवं ‘वैश्वदेवेन यजेत’ इत्यत्रापि क्लृप्तप्रवृत्तिनिमित्तत्वेनामिक्षायागस्यैवानुवादापत्तेः प्रकरणाविशेषाद्वा सर्वानुवादे वाजिनयागस्याप्यनुवादापत्तेः आमिक्षायागमात्रानुवादे सर्वस्याप्यस्य वाक्यस्य वैय्यर्थ्यापत्तेः । वाजिनयागस्य तु आमिक्षाऽनुनिष्पन्नवाजिनप्रतिपत्त्यर्थत्वस्य चतुर्थे वक्ष्यमाणत्वात् आमिक्षायागाङ्गत्वावगतेरतिदेशप्राप्तप्रयाजादिवदेव नानुवादः । तस्मादष्टानामेव यागानां फलसम्बन्धार्थमनुवादात् नानर्थक्यम् ।</div>
+  <div class="tr"><p>【問】そうであれば、「vaiśvadeva によって祭るべし」というここでも、働く機縁の定まっているものとして、āmikṣā の祭祀だけの指し直しになってしまう。あるいは、文脈に違いがないから、すべてを指し直すなら、vājina の祭祀も、指し直されることになってしまう。</p><p>【答】［そうではない。］āmikṣā の祭祀だけを指し直すなら、この文は、すべてが、無意味になってしまうからである。一方、vājina の祭祀は、āmikṣā に付随して実現した vājina の、処理のためのものであることが、第四［課］で述べられるであろうから、āmikṣā の祭祀の補助要素であると理解されるので、類推適用によって得られた Prayāja などと、まさに同じように、指し直しはない。</p><p>だから、まさに八つの祭祀の、果報との結びつきのために、指し直すから、無意味ではない。</p></div>
+</div>
+<div class="mula" id="b35">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-11-3-4-3">科段 1.4.11.3.4.3</a> <span class="pgref">p.253</span></span>
+  <div class="src deva" lang="sa">यत्तु न्यायसुधायां वसन्तादिवाक्ये अष्टानां यागानां कालसम्बन्धावगमेऽपि ‘य इष्ट्या पशुना सोमेन’ इत्यादिवदेकप्रयोगत्वे प्रमाणाभावादेकप्रयोगतासिद्धिः समुदायानुवादप्रयोजनं इत्युक्तम्; तत् समुदायानुवादाभावे सर्वेषां वसन्तादिसम्बन्धे प्रमाणाभावात् सत्वे वा सर्वेषां सहितानां फलसम्बन्धसम्भवेन एकफलसाधनानामेककालयोगे पूर्णमासादिवदेकप्रयोगत्वस्यापि सिद्धेः विकृतीष्ट्यादीनां चैकफलसाधनत्वतत्साहित्ययोरभावेन एककालयोगेऽपि साहित्यानुपपत्तेरुपेक्षणीयम् । तस्मादुक्तसमुदायानुवादप्रयोजनकथनार्थमेवेदं सूत्रम् ।</div>
+  <div class="tr"><p>ところで、『ニヤーヤスダー』では、「『春に』などの文で、八つの祭祀に、時との結びつきが理解されるとしても、『iṣṭi によって、獣［祭］によって、soma によって……する者は』などのように、一つの執行であることに、根拠がないから、一つの執行であることが成り立つことが、集まりの指し直しの目的である」と述べられている。</p><p>それは、集まりの指し直しがなければ、すべてに、春などとの結びつきがあることに根拠がないから、あるいは、あるとしても、相伴うすべてに、果報との結びつきがありうるので、一つの果報の実現手段が、一つの時と結びつくなら、満月祭などのように、一つの執行であることも、成り立つからである。また、派生の iṣṭi などには、「一つの果報の実現手段であること」と、「それ（ほかのもの）と相伴うこと」とがないので、一つの時と結びつくとしても、相伴うことが成り立たないから、［それらと同じではない。だから］無視されるべきである。</p><p>だから、述べた、集まりの指し直しの目的を語るためだけに、この経がある。</p></div>
+</div>
+<div class="mula" id="b36">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-11-3-4-3">科段 1.4.11.3.4.3</a> <span class="pgref">p.254</span></span>
+  <div class="src deva" lang="sa">अथ वा उत्तरसूत्रेणैकवाक्यतापन्नम्—</div>
+  <div class="tr"><p>あるいは、後の経と、一つの文をなしている。</p></div>
+</div>
+<div class="mula sutra" id="b37">
+  <span class="ref">MS 1.4.16 <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-11-3-5">科段 1.4.11.3.5</a> <span class="pgref">p.254</span></span>
+  <div class="src deva" lang="sa">परार्थत्वात् गुणानाम् ॥ १-४-१६. ॥</div>
+  <div class="tr"><p>従属要素は、ほかのもののためであるから。（定説）</p></div>
+</div>
+<div class="mula" id="b38">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-11-3-5">科段 1.4.11.3.5</a> <span class="pgref">p.254</span></span>
+  <div class="src deva" lang="sa">यदि ह्ययं आग्नेयादियागेषु देवताविधिः स्यात्, ततः पक्षे सम्प्रतिपन्नदेवताकत्वेनाग्नेयादीनां मिथोऽन्विततया सहानुष्ठनापत्तेः ‘नव प्रयाजाः । नवानूयाजाः । द्वावाघारौ । द्वावाज्यभागौ । अष्टौ हवींषि’ इति त्रिंशत्संख्यासम्पत्तिरूपार्थसम्बन्धानुपपत्तिः कस्यांचिच्छाखायां त्वाघारद्वयस्थाने स्विष्टकृद्वाजिनेज्ये गणिते । न च सम्प्रतिपन्नदेवताकत्वेऽपि द्रव्यभेदादेव प्रधानाहुतिभेदश्शङ्क्यः । गुणानां द्रव्यादीनां प्रधानार्थत्वेन तदावृत्त्यापादकत्वानुपपत्तेः । सर्वेषां द्रव्याणां युगपत् त्यक्तुं शक्यत्वेन प्रयोगविध्यवगतप्रधानसाहित्यबाधानुपपत्तेश्च । देवताभेद एव हि सर्वादेशेन युगपत् त्यक्तुमशक्यत्वात् तद्बाधः, न तु सान्नाय्यवत् द्रव्यभेदेऽपि । अतः प्रधानाहुत्यैक्यापत्त्या त्रिंशत्संपत्तिवाक्यानुपपत्तेरपि न देवताविधिस्सम्भवतीति सिद्धम् ॥</div>
+  <div class="tr"><p>というのも、もしこれが、Āgneya などの祭祀についての、神格の規定であるなら、そのときは、［任意選択の］一方の場合に、一致した神格をもつものとして、Āgneya などが、互いに連関するものとして、一緒に実行されることになってしまうから、「Prayāja が九つ、Anuyāja が九つ、āghāra が二つ、ājyabhāga が二つ、供物が八つ」（『タイッティリーヤ・ブラーフマナ』1.6.3.3）という、「三十という数に達すること」の形の意味との結びつきが、成り立たない。</p><p>（一方、ある学派では、二つの āghāra の代わりに、Sviṣṭakṛt と vājina の祭祀とが、数えられている。）</p><p>【問】一致した神格をもつとしても、まさに物体の違いから、主要な献供が別々であると、疑われる。</p><p>【答】そうではない。物体などの従属要素は、主要なもののためなので、それのくり返しをもたらすものであることが、成り立たないからである。また、すべての物体を、同時に放棄することができるので、執行の規定から理解された、主要なものが相伴うことを、取り消すことが成り立たないからでもある。というのも、神格が異なるときにだけ、すべてを指しては、同時に放棄することができないから、それの取り消しがあるのであって、Sānnāyya のように、物体が異なっても、［それは］ない。</p><p>だから、主要な献供が一つになってしまうので、「三十に達すること」の文が成り立たないことからも、神格の規定はありえない、ということが成り立った。</p></div>
+</div>
+<div class="mula" id="b39">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-11-3-5">科段 1.4.11.3.5</a> <span class="pgref">p.254</span></span>
+  <div class="src deva" lang="sa">इति एकादशं वैश्वदेवाधिकरणम् ।</div>
+  <div class="tr"><p>以上、第十一の、Vaiśvadeva の論題。</p></div>
+</div>
+</section>
+<section id="s3" class="wrap">
+  <div class="sec-head"><span class="sec-no">3</span><h2>Vaiśvānara の論題（1）名称説と、従属要素の規定説</h2><span class="sub"><span class="ia" lang="sa">वैश्वानराधिकरणम्</span> <span class="pg">経1.4.17・pp.254–260</span> <a href="../mimamsakaustubha-kadan.html#k1-4-12">科段 1.4.12</a></span></div>
+<div class="mula" id="b40">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-12">科段 1.4.12</a> <span class="pgref">p.254</span></span>
+  <div class="src deva" lang="sa">अथ द्वादशं वैश्वानराधिकरणम् ॥</div>
+  <div class="tr"><p>さて、第十二の、Vaiśvānara の論題（12）。</p></div>
+</div>
+<div class="mula sutra" id="b41">
+  <span class="ref">MS 1.4.17 <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-12">科段 1.4.12</a> <span class="pgref">p.254</span></span>
+  <div class="src deva" lang="sa">पूर्ववन्तोऽविधानार्थास्तत्सामर्थ्यं समाम्नाये ॥ १-४-१७. ॥</div>
+  <div class="tr"><p>前［からの獲得］をもつものは、規定の意味をもたない。［ここには］それの能力が、伝承にある。（前主張）</p></div>
+</div>
+<div class="mula" id="b42">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-12-1">科段 1.4.12.1</a> <span class="pgref">pp.254–255</span></span>
+  <div class="src deva" lang="sa"> ‘वैश्वानरं द्वादशकपालं निर्वपेत् पुत्रे जाते, यदष्टाकपालो भवति गायत्रियैवैनं ब्रह्मवर्चसेन पुनाति, यन्नवकपालो भवति त्रिवृतैवास्मिन् तेजो दधाति, यद्दशकपालो भवति विराजैवास्मिन्नन्नाद्यं दधाति, यदेकादशकपालस्त्रिष्टुभैवास्मिन्निन्द्रियं दधाति, यद्वादशकपालो जगत्यैवास्मिन् पशून् दधाति, यस्मित् जाते एतामिष्टिं निर्वपति पूत एव स तेजस्व्यन्नाद इन्द्रियावी पशुमान् भवती’ति श्रूयते । तत्र पुत्रे जाते इत्यन्तस्य तावदाग्नेयाधिकरणन्यायेन निर्वपतेरतिदेशप्राप्तनिर्वापानुवादेन यागलक्षकत्वमङ्गीकृत्य वैश्वानरादिपदस्य च द्वितीयान्तस्य सक्तुन्यायेन करणत्वलक्षणार्थत्वमङ्गीकृत्य पुत्रजनने निमित्ते वैश्वानरदेवताकेन द्वादशकपालेन यजेतेत्ययमर्थो निस्सन्दिग्धः । अष्टाकपालादिपदानि तु किं तस्यैव यागस्य नामधेयम्? अथ वा तत्रैव गुणविधयः? उत तदाश्रितगुणाः फलार्थं विधीयन्ते? आहोस्वित् तदीयद्वादशकपालस्तुत्यर्थान्यर्थवादाः? इति सन्दिह्यते ।</div>
+  <div class="tr"><p>（主題）</p><p>「Vaiśvānara に捧げる、十二の皿の［祭餅］を、子が生まれたとき、取り出すべし。八つの皿の［祭餅］があるとき、まさに gāyatrī によって、彼を、梵の輝きによって清める。九つの皿の［祭餅］があるとき、まさに trivṛt によって、彼に、光輝を置く。十の皿の［祭餅］があるとき、まさに virāj によって、彼に、食物を置く。十一の皿の［祭餅］があるとき、まさに triṣṭubh によって、彼に、感官［の力］を置く。十二の皿の［祭餅］があるとき、まさに jagatī によって、彼に、家畜を置く。［子が］生まれたとき、この iṣṭi を取り出すなら、その［子］は、まさに清められ、光輝をもち、食物を食べ、感官［の力］をもち、家畜をもつ者になる」（TS 2.2.5.3）と聞かれる。</p><p>そこで、「子が生まれたとき」までは、まず、Āgneya の論題の原理によって、「取り出す」が、類推適用によって得られた、取り出すことの指し直しによって、祭祀を間接表示すると認めて、また、対格で終わる「vaiśvānara」などの語が、挽き麦（saktu）の原理によって、手段であることを間接表示する意味であると認めて、「子の誕生を機縁として、Vaiśvānara を神格とする、十二の皿の［祭餅］によって祭るべし」という、この意味に、疑いはない。</p><p>一方、「八つの皿の［祭餅］」などの語は、まさにその祭祀の名称なのか。それとも、まさにそこでの、従属要素の規定なのか。あるいは、それを拠り所とする従属要素が、果報のために規定されるのか。あるいは、それの、十二の皿の［祭餅］の称賛のための、意義説明なのか、と疑われる。</p></div><div class="exp"><span class="lbl">解説</span><p>皿の数が韻律の音節数に対応する：gāyatrī＝八、trivṛt（讃歌の型）＝九、virāj＝十、triṣṭubh＝十一、jagatī＝十二。</p></div>
+</div>
+<div class="mula" id="b43">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-12-2">科段 1.4.12.2</a> <span class="pgref">p.255</span></span>
+  <div class="src deva" lang="sa">पादाध्यायसङ्गती स्पष्टे । अनन्तरा त्वापवादिकी । नामत्वापवादात् पूर्वाधिकरणोक्तोत्पत्तिशिष्टबलीयस्त्वादिरूपन्यायाभावेनात्र द्वितीयतृतीयपूर्वपक्षोत्थानात् प्रत्युदाहरणरूपाच । आद्याधिकरणोक्तोत्पत्तिशिष्टगुणविधिनामधेयत्वरूपप्रकारद्वयापवादाच्च प्रकरणसङ्गतिरपि । औदुम्बराधिकरणोक्तस्याप्यर्थवादत्वस्य गुणविधिनामधेयत्वरूपप्रकारद्वयासम्भवे उपपादिते वैयर्थ्याशङ्कापरिहारार्थं स्मरणादाक्षिप्य समाधानाद्वा न पौनरुक्त्यमपि ।</div>
+  <div class="tr"><p>章と課との関連は、明らかである。一方、直前［の論題］とは、例外による［関連］である。名称であることの例外だからであり、また、前の論題で述べられた、「発生［の文］で教示されたものが強いこと」などの形の原理がないことによって、ここでは、第二と第三の前主張が起こるので、反対の例の形の［関連］でもある。</p><p>また、初めの論題で述べられた、「発生［の文］で教示された、従属要素の規定と、名称であることとの形の、二つのあり方」の例外なので、論題間の関連もある。</p><p>また、audumbara の論題（1.2.19 以下）で述べられた、意義説明であることも、従属要素の規定と、名称であることとの形の、二つのあり方が、ありえないと根拠づけられたとき、無意味であるという疑いを除くために、想起されるから、あるいは、異議を述べて解決するから、重複もない。</p></div>
+</div>
+<div class="mula" id="b44">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-12-3">科段 1.4.12.3</a> <span class="pgref">pp.255–256</span></span>
+  <div class="src deva" lang="sa">तत्र यद्यपि अष्टाकपालादिपदैः अष्टत्वादिसंख्या, कपालानि, तदधिकरणकस्संस्कारः, द्रव्यमित्येतावदेव शक्त्योच्यते, न तु यागः; तथापि सर्वेषाममीषां द्वादशकपालपदेनैव प्राप्तत्वात् तत्प्रख्यन्यायेन लक्षणया समिदादिपदवदष्टाकपालपदानि वैश्वानरयागनामधेयम् । न चान्येषां प्राप्तत्वेऽपि अष्टत्वादेरप्राप्तत्वाद्विध्युपपत्तिः; तस्यापि द्वादशत्वेऽन्तर्गतत्वेन प्राप्तत्वात् । अन्यथा सहस्रदर्शनेन शतानुमानानुपपत्तेः । अत एव ‘शतं ब्राह्मणास्सोमं भक्षयन्ती’ त्युक्त्वा ‘दश दर्शैकैकं चमसमनुप्रसर्पन्ती’ ति विभागकथनं दृश्यते । अत एव च सप्तमान्ते चोदनालिङ्गातिदेशापेक्षया नामधेयस्य बलवत्वे साधिते गवामयने तर्हि ‘वैश्वानरो ज्योतिष्टोमः प्रायणीयमहर्भवती’ ति प्रथमस्याह्नः नामधेयबलीयस्त्वात् ज्योतिष्टोमविकारत्वप्रतिप्रसवेनोपसत्रित्वप्राप्तेः तस्य च मुख्यत्वात् तदनुरोधेनान्येषामपि तथैव प्राप्तेः द्वादशोपसत्वदर्शनमयुक्तमित्याशङ्क्य द्वादशसु तिसृणां सत्वात् सर्वेषामनुग्रहाय द्वादशत्वस्यैव आपत्तेर्युक्तं तदर्शनमित्युक्तम् । अतश्च कपालादिवदेवाष्टत्वादेरपि प्राप्तत्वात् द्वादशत्वप्राप्तेः निर्विवादत्वादेव तत्प्रख्यन्यायेनैव एते शब्दा यागनामधेयम् । न च प्रथमान्तत्वात् निर्वपेदित्यनेन श्रौतसामानाधिकरण्याभावान्नामत्वानुपपत्तिः; ‘अग्निहोत्रं जुहोती’ तिवत् लाक्षणिकसामानाधिकरण्योपपत्तेः । न चैव सज्ञया कर्मभेदापत्तिः; संज्ञात्वस्य पाचक याजकादिवत् भेदं विनाप्युपपत्तौ तदङ्गीकारे प्रमाणाभावात् । तथा हि— अष्टाकपालादिपदस्य नामधेयत्वाभावे गायत्र्यैवैनमित्याद्यर्थवादत्वस्यैवाङ्गीकारात् तस्य च रात्रिसत्रन्यायेन फलपरत्वाभ्युपगमात् फलानां च नामधेयत्वाभावे लाघवेन एकस्यैव कामशब्दस्य कल्पनेन युगपदुत्पत्यभ्युपगमेन योगसिद्ध्यधिकरणविषयत्वानापत्तेः तद्विषयत्वसिद्ध्यर्थं सर्वनामधेयार्थवत्वोपपत्तेः । तदा हि सर्वेषां नामधेयानां सङ्कल्पादौ विकल्पेनार्थवत्वेऽपि यदा यन्नामधेयेन सङ्कल्पः तदा तस्य पुत्रस्य तन्नामधेयावच्छिन्नादेव फलं पूतत्वादि जायते इत्यस्याप्यर्थस्यावगमेन तत्तन्नामधेयपुरस्कारेण उपात्ते पूतत्वादौ प्रत्येकमेव कामशब्दकल्पनावसायात् योगसिध्यधिकरणविषयत्वोपपत्तिः ।</div>
+  <div class="tr"><p>（第一の前主張）</p><p>そこで、たしかに、「八つの皿の［祭餅］」などの語によって、八などの数・皿・それを場所とする浄化・物体と、これだけのものが、表示能力によって述べられるのであって、祭祀が、ではない。しかしそれでも、これらすべては、「十二の皿の［祭餅］」の語だけによって得られているので、「それを告げる」の原理によって、間接表示によって、「samidh」などの語のように、「八つの皿の［祭餅］」［など］の語は、Vaiśvānara の祭祀の名称である。</p><p>【問】ほかのものが得られているとしても、八であることなどは、得られていないから、規定が成り立つ。</p><p>【答】そうではない。それも、十二であることに、含まれるものとして、得られているからである。そうでなければ、千を見ることによって、百を推理することが、成り立たないからである。</p><p>だからこそ、「百人の Brāhmaṇa が、soma を飲む」（『タイッティリーヤ・ブラーフマナ』1.8.2.2）と述べてから、「十人ずつが、一つずつの杯に近づく」という、分割の語りが、見られる。</p><p>だからこそまた、第七［課］の終わり（7.4）で、規定の徴証による類推適用に比べて、名称が強いことが論証されたとき、「そうであれば、Gavāmayana で、『Vaiśvānara の［讃歌の］ジョーティシュトーマが、prāyaṇīya の日である』という、最初の日は、名称が強いので、ジョーティシュトーマの派生祭であることの復活によって、三つの upasad をもつことが得られ、また、それは初めのものなので、それに従って、ほかのものも、まさにそのように得られるから、十二の upasad をもつことが見られるのは、正しくない」と疑って、「十二の中に、三つがあるから、すべてを助けるために、十二であることだけになるので、それが見られるのは、正しい」と述べられている。</p><p>だから、まさに皿などのように、八であることなども得られているから、［また］十二であることの獲得には、異論がないから、「それを告げる」の原理だけによって、これらの語は、祭祀の名称である。</p><p>【問】主格で終わるので、「取り出すべし」というこれと、明言によって、同じものを指すことがないから、名称であることは、成り立たない。</p><p>【答】そうではない。「agnihotra を献ずる」のように、間接表示によって、同じものを指すことが、成り立つからである。</p><p>【問】そうであれば、名称によって、祭式が異なることになってしまう。</p><p>【答】そうではない。名称であることは、「煮る者」「祭る者」などのように、違いがなくても成り立つので、それ（違い）を認めることに、根拠がないからである。</p><p>すなわち、「八つの皿の［祭餅］」などの語が、名称でないなら、「まさに gāyatrī によって、彼を」などは、意義説明であるとだけ認めるので、また、それは、夜の sattra の原理によって、果報を趣旨とすると認めるから、また、諸々の果報は、名称がないとき、簡潔さから、ただ一つの「望む」の語を想定することによって、同時に生じると認めることによって、yogasiddhi の論題（4.3.27 以下）の対象ではないことになってしまうから、それの対象であることが成り立つために、すべての名称が意味をもつことが、成り立つ。</p><p>というのも、そのとき、すべての名称は、決意の言葉などで、任意選択によって意味をもつとしても、「ある名称によって決意をなすとき、その子には、まさにその名称に限定されたものから、清められることなどの果報が生じる」という、この意味も、理解されるので、それぞれの名称を先に立てて取り上げられた、清められることなどについて、一つずつに、「望む」の語の想定がなされるから、yogasiddhi の論題の対象であることが、成り立つ。</p></div><div class="exp"><span class="lbl">解説</span><p>yogasiddhi の論題：多くの果報をもつ祭式は、一度の執行で一つずつの果報をもたらす、という原理。</p></div>
+</div>
+<div class="mula" id="b45">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-12-3">科段 1.4.12.3</a> <span class="pgref">p.257</span></span>
+  <div class="src deva" lang="sa">नचैवं वाक्यभेदापत्तिः; अर्थवादोन्नीतवाक्येन पूतत्वाद्यनेकोदेश्यसमर्पणवत् उक्तव्यवस्थाया अपि करणोपपत्तेः श्रूयमाणवाक्यस्य स्तुतिमात्रपरत्वेन वाक्यभेदाभावात् । तस्मात् नामधेयमष्टाकपालादिशब्दा इत्येवमाद्यः पक्षः ।</div>
+  <div class="tr"><p>【問】そうであれば、文分裂になってしまう。</p><p>【答】そうではない。意義説明から導き出された文によって、「清められること」などの、多くの指示されるものを提供するのと同じように、述べた振り分けも、なすことが成り立つから、また、聞かれている文は、称賛だけを趣旨とするので、文分裂は、ないからである。</p><p>だから、「八つの皿の［祭餅］」などの語は、名称である。以上が、第一の主張である。</p></div>
+</div>
+<div class="mula" id="b46">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-12-4">科段 1.4.12.4</a> <span class="pgref">p.257</span></span>
+  <div class="src deva" lang="sa">द्वितीयस्तु नेमे नामधेयम्; तत्प्रख्यापकशास्त्राभावात् । तथा हि—यद्यपि तावत् कपालादीनि प्राप्तानि तथापि अष्टत्वादीनां द्वादशत्वे सत्युत्पादकसामग्र्यभावादेवासत्वादप्राप्तिः । द्वादशत्वसंख्याया हि द्वादशव्यक्तिविशेष्यकद्वादशत्वावच्छिन्नप्रत्येकैकत्वप्रकारकबोधरूपापेक्षाबुद्धिजन्यत्वेन उक्तकारणसद्भावे सति द्वादशत्वोत्पत्युपपत्तौ अष्टव्यक्तिविशेष्यकोक्तबोधरूपकारणस्यासम्भवेन नाष्टत्वादेरुत्पत्तिस्सम्भवति ।</div>
+  <div class="tr"><p>（第二の前主張）</p><p>一方、第二［の主張］は、［次のとおりである］。これらは、名称ではない。それを告げる教えが、ないからである。</p><p>すなわち、まず、皿などは得られているとしても、八であることなどは、十二であることがあるとき、［それを］生み出すものの集まりがないことだけから、ないので、得られていない。</p><p>というのも、十二という数は、「十二の個物を限定されるものとし、十二であることに限定された、『それぞれが一つであること』を様相とする認識」の形の、依拠する認識（apekṣābuddhi）から生じるので、述べた原因があるとき、十二であることの発生が成り立つとしても、「八つの個物を限定されるものとする、述べた認識」の形の原因は、ありえないので、八であることなどの発生は、ありえない。</p></div><div class="exp"><span class="lbl">解説</span><p>二以上の数は「これは一つ、これは一つ」という認識（apekṣābuddhi）から生じる、というニヤーヤ・ヴァイシェーシカの理論を使っている。</p></div>
+</div>
+<div class="mula" id="b47">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-12-4">科段 1.4.12.4</a> <span class="pgref">p.257</span></span>
+  <div class="src deva" lang="sa">नचैवं शतेन दशानुमानानुपपत्तिः । तादृशस्थले शतबोधोत्तरं दशव्यक्तिविशेष्यकोक्तबोधरूपकारणस्य नियमेनोत्पद्यमानत्वेन दशत्वोत्पत्तावनुमित्सायां सत्यां अतीतसाध्यकानुमानोपपत्तेः । प्रकृते तु द्वादशत्वोत्पत्यनन्तरं ततः पूर्वं वा अष्टत्वोत्पादककारणस्य नियमेनोत्पत्तौ प्रमाणाभावेन अष्टत्वाद्युत्पत्तौ प्रमाणाभावात् । अतः तस्या अप्राप्तत्वेन विधेयत्वोपपत्तेर्न नामत्वम् ।</div>
+  <div class="tr"><p>【問】そうであれば、百によって、十を推理することが、成り立たない。</p><p>【答】そうではない。そのような場合には、百の認識の後に、「十の個物を限定されるものとする、述べた認識」の形の原因が、必ず生じるので、十であることが発生し、推理しようとする望みがあるとき、「過去の、論証されるべきもの」の推理が、成り立つからである。</p><p>一方、いまの場合は、十二であることの発生の直後に、あるいは、それより前に、八であることを生み出す原因が、必ず生じることに、根拠がないので、八であることなどが発生することに、根拠がないからである。</p><p>だから、それは、得られていないので、規定されるべきものであることが成り立つから、名称ではない。</p></div>
+</div>
+<div class="mula" id="b48">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-12-4">科段 1.4.12.4</a> <span class="pgref">p.257</span></span>
+  <div class="src deva" lang="sa">अस्तु वा महासंख्यायामवान्तरसंख्या, तथापि तस्याः संख्यान्तरानिवर्तकत्वेनापरिच्छेदकत्वात् द्वादशत्वस्यैव व्याप्यसंख्यासत्वेऽपि व्यापकसंख्यामात्रनिवर्तकत्वेन परिच्छेदकत्वात् अष्टत्वादीनां परिच्छेदकत्वेनाप्राप्तत्वात् तेन रूपेण विधेयत्वोपपत्तिः । नचाष्टाकपालपदे संबन्धविशेषानुपादानात् परिच्छेदकत्वप्रतीतेः कथं तद्विधिरिति वाच्यम् । अत एव योग्यतया परिच्छेदकत्वप्रतीत्युपपत्तेः ।</div>
+  <div class="tr"><p>あるいは、大きい数の中に、含まれる数がある、としよう。それでも、それは、ほかの数を退けるものではないので、確定するもの（paricchedaka）ではないから、十二であることだけが、含まれる数があっても、［より大きい］覆う数だけを退けるので、確定するものであるから、八であることなどは、確定するものとしては、得られていないので、その形で、規定されるべきものであることが、成り立つ。</p><p>【問】「八つの皿の［祭餅］」の語には、特定の結びつきが取り上げられていないから、確定するものであるとは理解されないので、どうして、それの規定があるのか。</p><p>【答】そう言うことはできない。だからこそ、適合性によって、確定するものであることの理解が、成り立つからである。</p></div>
+</div>
+<div class="mula" id="b49">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-12-4-1">科段 1.4.12.4.1</a> <span class="pgref">p.258</span></span>
+  <div class="src deva" lang="sa">वस्तुतस्तु अष्टाकपालादिपदात् ‘तत्रोद्धृतममत्रेभ्य’ इति सूत्रात् तत्रेत्यस्यानुवृत्तौ ‘संस्कृतं भक्षाः’ इत्यनेन अष्टसु कपालेषु संस्कृतमित्यस्मिन्नर्थे विहितस्य तद्धितरूपस्याण्प्रत्ययस्य ‘द्विगोर्लुगनपत्य’ इत्यनेन संख्यापूर्वसमासत्वेन द्विगुसमाससंज्ञादष्टाकपालप्रातिपदिकात् परत्वेन लोपकरणात् तद्धितान्तत्वावगमेन तदन्तर्गतस्याष्टत्वस्य संस्कारसाधनीभूतकपालत्वावच्छिन्नविशेषणत्वप्रतीतेः तस्य च व्यापकसंख्यानिवर्तनव्यतिरेकेणासम्भवात् परिच्छेदकत्वप्रतीतिस्स्फुटैव ।</div>
+  <div class="tr"><p>［しかし］じつのところは、「八つの皿の［祭餅］（aṣṭākapāla）」などの語から、［確定するものであることの理解は、まさに明らかである］。「『そこに取り分けた』は、器［の語］から」（Pāṇini 4.2.14）という経から、「そこに」が引き継がれるとき、「浄化された、食べられるもの」（同4.2.16）というこれによって、「八つの皿の上で浄化された」という、この意味について規定された、taddhita の形の aṇ 接辞は、「dvigu について、［taddhita の］子孫の意味でないものの、脱落」（同4.1.88）というこれによって、数を前にもつ複合語なので、dvigu 複合語という術語をもつ「aṣṭākapāla」という語幹の後にあるものとして、脱落させるから、［この語は］taddhita で終わると理解されるので、それに含まれる、八であることは、「浄化の実現手段となった、皿であること」に限定されたものを限定する、と理解されるから、また、それは、覆う数を退けることなしには、ありえないからである。</p></div>
+</div>
+<div class="mula" id="b50">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-12-4-1">科段 1.4.12.4.1</a> <span class="pgref">p.258</span></span>
+  <div class="src deva" lang="sa">नचैवमपि तद्धितप्राग्भाविद्विगुसमासकरणदशायां कपालेषु संस्कारोपाधेरभावात् शुद्धेष्वेव कपालेषु समवायसम्बन्धेनाष्टमात्रवृत्तिव्यापकसंख्यान्तरपरिच्छेदकत्वरूपसम्बन्धेन वाष्टत्वस्य संबन्धोपपत्तेः समासविधानात् पश्चात् तद्धितकरणवेलायामपि च अष्टत्वोपलक्षितानामेव कपालानां चित्रगुगृहमितिवत् तद्धितवृत्युपपत्तेः संस्कारकत्वोपहितकपालत्वावच्छिन्नविशेषणत्वस्य शब्दादप्रतीतेः प्रतीतस्य वाष्टमात्रवृत्तिसंख्यान्तरपरिच्छेदस्य द्वादशकपालेऽपि प्राप्तत्वाद्विध्यनुपपत्तेरिति वाच्यम् ‘तद्धितार्थोत्तरपदसमाहारे चे’ति सूत्रेण तद्धितार्थे विवक्षित एव दिक्संख्ययोः समानाधिकरणसमासस्मरणात् । अष्टत्वस्य भक्षद्रव्यसंस्काराधिकरणकपालत्वावच्छिन्नेष्वेव तद्वृत्तिव्यापकसंख्यान्तरपरिच्छेदकत्वसंबन्धेनान्वयप्रतीतेः । तस्मादष्टत्वादीनां परिच्छेदकत्वेन द्वादशकपाले अप्राप्तत्वात् पुरोडाशानुवादेन विधिर्नानुपपन्नः ।</div>
+  <div class="tr"><p>【問】そうであっても、taddhita より前にある dvigu 複合語を作る段階では、皿に、浄化という偶有的な規定がないので、まさに純粋な皿に、内属の結びつきによって、あるいは、「八だけにある、覆う別の数を［退けて］確定するものであること」の形の結びつきによって、八であることの結びつきが成り立つから、複合語が規定される。後の、taddhita を作る時にも、「多彩な牛をもつ者の家（citragu-gṛham）」のように、まさに八であることによって標示された皿に、taddhita が働くことが成り立つから、「浄化するものであることに規定された、皿であることに限定されたもの」を限定することは、語から理解されず、あるいは、理解された、「八だけにある、別の数の確定」は、十二の皿の［祭餅］にも得られているので、規定は、成り立たない。</p><p>【答】そう言うことはできない。「taddhita の意味、後分の語、集合について」（同2.1.51）という経によって、まさに taddhita の意味が意図されるときに、方角と数との、同じものを指す複合語が、伝承されているからである。八であることは、「食べられる物体の浄化の場所である、皿であることに限定されたもの」だけに、「それにある、覆う別の数を［退けて］確定するものであること」という結びつきによって、連関すると理解されるからである。</p><p>だから、八であることなどは、確定するものとしては、十二の皿の［祭餅］に得られていないので、祭餅を指し直して規定することは、成り立たないのではない。</p></div>
+</div>
+<div class="mula" id="b51">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-12-4-1">科段 1.4.12.4.1</a> <span class="pgref">p.258</span></span>
+  <div class="src deva" lang="sa">यदि तु पदश्रुत्या द्वादशकपालपुरोडाशे द्वादशत्वस्यान्वितत्वेन तदवरुद्धे पुरोडाशे नाष्टत्वादिविधिस्संभवतीत्याशंक्येत ततो गुणात् क्रयवदेव पुरोडाशादिवैजात्यकल्पनया भेदप्रतीतेर्वैश्वानरयागे अष्टाकपालादिरूपद्रव्यान्तरविधिरङ्गीकर्तव्यः ।</div>
+  <div class="tr"><p>一方、もし、「語による明言によって、十二の皿の祭餅には、十二であることが連関しているので、それに塞がれた祭餅には、八であることなどの規定は、ありえない」と疑われるなら、そのときは、従属要素から、まさに［soma の］買い取りのように、祭餅などの種類の違いを想定することによって、違いが理解されるので、Vaiśvānara の祭祀に、「八つの皿の［祭餅］」などの形の、別の物体の規定を、認めるべきである。</p></div>
+</div>
+<div class="mula" id="b52">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-12-4-1">科段 1.4.12.4.1</a> <span class="pgref">p.259</span></span>
+  <div class="src deva" lang="sa">न चोत्पत्तिशिष्टद्वादशकपालावरोधात् न द्रव्यान्तरविधिस्संभवतीति वाच्यम् । उपक्रमोपसंहारयोरेकविषयत्वेनैकवाक्यत्वप्रतीतेस्सर्वेषामेवोत्पत्तिशिष्टत्वात् ।</div>
+  <div class="tr"><p>【問】発生［の文］で教示された、十二の皿の［祭餅］によって塞がれているから、別の物体の規定は、ありえない。</p><p>【答】そう言うことはできない。始めと結びとは、一つの対象をもつことによって、一つの文であると理解されるから、まさにすべてが、発生［の文］で教示されたものだからである。</p></div>
+</div>
+<div class="mula" id="b53">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-12-4-1">科段 1.4.12.4.1</a> <span class="pgref">p.259</span></span>
+  <div class="src deva" lang="sa">न चैवमेकवाक्योपात्तत्वात् समुच्चयापत्तिः । संख्यानां समुच्चये संख्यान्तरोपजननापत्तेर्विकल्पस्यैव न्यायत्वात् । द्रव्यान्तरविधिपक्षे समुच्चयस्त्विष्ट एव ।</div>
+  <div class="tr"><p>【問】そうであれば、一つの文で取り上げられたので、併合になってしまう。</p><p>【答】そうではない。数を併合するなら、別の数が生じてしまうから、任意選択だけが、理に適うからである。一方、別の物体の規定という主張では、併合は、まさに望むところである。</p></div>
+</div>
+<div class="mula" id="b54">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-12-4-2">科段 1.4.12.4.2</a> <span class="pgref">p.259</span></span>
+  <div class="src deva" lang="sa">अथ वा आख्यातभेदादस्तु नानावाक्यत्वमपि, तथापि न द्वादशकपालस्य बलवत्वम्, ‘यद्वादशकपालो भवती’त्यनेनैव तद्विध्यङ्गिकरणे तस्याप्युत्पन्नशिष्टत्वेन तुल्यबलवत्वोपपत्तेः । अस्मिंश्च पक्षे द्रव्याणामपि विकल्पो निरपेक्षसाधनत्वात् व्रीहियववन्नानुपपन्नः । वैश्वानरवाक्ये तु प्रमाणान्तरसिद्धद्रव्यानुवादत्वात् द्वादशकपालपदं सर्वेषामुपलक्षणार्थमङ्गीकृत्य केवलदेवतामात्रविशिष्टयागविधानमिति लाघवम् ।</div>
+  <div class="tr"><p>あるいは、定動詞の違いから、別々の文である、としよう。それでも、十二の皿の［祭餅］が、強いのではない。「十二の皿の［祭餅］があるとき」というこれだけによって、それの規定を認めるなら、それも、発生した［後に］教示されたものなので、強さが等しいことが、成り立つからである。</p><p>また、この主張では、物体の任意選択も、互いに依らない実現手段なので、米と大麦とのように、成り立たないのではない。一方、Vaiśvānara の文では、［十二の皿は］ほかの認識根拠によって成り立っている物体の指し直しなので、「十二の皿の［祭餅］」の語は、すべてのものの標示のためであると認めて、「神格だけに限定された、祭祀の規定」がある、という簡潔さがある。</p></div>
+</div>
+<div class="mula" id="b55">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-12-4-2">科段 1.4.12.4.2</a> <span class="pgref">p.259</span></span>
+  <div class="src deva" lang="sa">एवं सर्वेषां विधायकत्वेनोपपत्तौ नामधेयत्वमर्थवादत्वं वा नाङ्गीकर्तुं युक्तम् । किंच नामत्ववदर्थवादेऽपि प्राप्त्यपेक्षत्वस्याविशिष्टत्वात् द्वादशकपाले चाष्टाकपालाप्राप्तेः पूर्वमुपपादितत्वात् द्वादशकपालस्य अष्टाकपालपदवाच्यत्वानुपपत्तेः न तावद्वादशकपालस्तुतिरियम् । अष्टाकपालस्य तु अविधेयत्वादेव स्तुतिरनाशङ्कनीया । न चापां स्तुत्या विधेयवेतसावकास्तुतिवदत्रापि जन्यजनकभावेन स्तुत्युपपत्तिः । अष्टत्वादीनां पूर्वोक्तविधया द्वादशत्वारम्भकत्वे प्रमाणाभावेनाष्टत्वादिस्तुत्या द्वादशत्वस्तुतेः तद्वारा च पुरोडाशस्तुतेः तद्वारा च यागस्तुतेरनुपपत्तेः ।</div>
+  <div class="tr"><p>このように、すべてが、規定するものとして成り立つとき、名称であること、あるいは意義説明であることを、認めるのは、正しくない。</p><p>さらに、名称であることと同じように、意義説明であっても、［それが何かの］獲得を必要とすることに、違いがないから、また、十二の皿の［祭餅］には、八つの皿の［祭餅］が得られていないことが、前に根拠づけられたから、十二の皿の［祭餅］が、「八つの皿の［祭餅］」の語の表示対象であることは成り立たないので、まず、これは、十二の皿の［祭餅］の称賛ではない。</p><p>一方、八つの皿の［祭餅］は、規定されるべきものではないことだけから、［それの］称賛は、疑うことができない。</p><p>また、「水の称賛によって、規定されるべき、葦と水草とを称賛する」のと同じように、ここでも、生み出されるものと生み出すものとの関係によって、称賛が成り立つのでもない。八であることなどが、前に述べた仕方で、十二であることを作り出すことに、根拠がないので、「八であることなどの称賛によって、十二であることを称賛し、また、それを通じて、祭餅を称賛し、また、それを通じて、祭祀を称賛する」ということが、成り立たないからである。</p></div>
+</div>
+<div class="mula" id="b56">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-12-4-2">科段 1.4.12.4.2</a> <span class="pgref">p.259</span></span>
+  <div class="src deva" lang="sa">अष्टाकपालरूपद्रव्यान्तरस्य तु द्वादशकपालरूपद्रव्यान्तरजनकत्वस्य शंकितुमप्यशक्यत्वेन द्वादशकपालस्तुतिद्वारा यागस्तुतेस्सुतरामनुपपत्तेश्च ।</div>
+  <div class="tr"><p>一方、「八つの皿の［祭餅］」の形の別の物体が、「十二の皿の［祭餅］」の形の別の物体を生み出すことは、疑うことすらできないので、十二の皿の［祭餅］の称賛を通じて、祭祀を称賛することが、なおさら成り立たないからでもある。</p></div>
+</div>
+<div class="mula" id="b57">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-12-4-2">科段 1.4.12.4.2</a> <span class="pgref">p.260</span></span>
+  <div class="src deva" lang="sa">किञ्च ‘यद्द्वादशकपालो भवती’त्यनेन लक्षणां विनैव द्वादशकपालस्तुतेः कृतत्वात् न लाक्षणिकी अष्टाकपालादिपदकृता स्तुतिः उपयुज्यते । अतः प्रकृतयागसाधनीभूतकपालानुवादेनाष्टत्वादिविधिः प्रकृतयागानुवादेन वा अष्टाकपालादिद्रव्यविधिरित्येव युक्तम् ।</div>
+  <div class="tr"><p>さらに、「十二の皿の［祭餅］があるとき」というこれによって、まさに間接表示なしに、十二の皿の［祭餅］の称賛がなされているので、「八つの皿の［祭餅］」などの語による、間接表示による称賛は、役に立たない。</p><p>だから、進行中の祭祀の実現手段となった、皿を指し直して、八であることなどを規定するか、あるいは、進行中の祭祀を指し直して、八つの皿の［祭餅］などの物体を規定するか、とだけが、正しい。</p></div>
+</div>
+<div class="mula" id="b58">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-12-4-2">科段 1.4.12.4.2</a> <span class="pgref">p.260</span></span>
+  <div class="src deva" lang="sa">अत्र चा ‘ष्टाकपालो भवती’त्यादौ अप्राप्तार्थत्वादेव संख्यामात्रविषयः तद्विशिष्टद्रव्यविषयो वा विधिः कल्प्यते । तदपेक्षिता च भावना अष्टाकपालकर्मिका यागकर्मिका वा वैश्वानरवाक्यप्राप्ता भवतिना लक्षणयानूद्यते । गायत्र्यैवैनमित्यादिना तु तत्तद्वाक्यविधेयस्य संख्यादेः स्तुतिः । अत्रापि ‘ब्रह्मवर्चसेन पुनाती’त्यादिना अध्वर्युकर्तृको व्यापारो ‘यस्मिञ्जात’ इत्यनेनोक्तस्य पुत्रनिष्ठपूतत्वादिभवनस्योपपादकत्वेनोच्यते ।</div>
+  <div class="tr"><p>また、ここでは、「八つの皿の［祭餅］がある」などで、［ほかから］得られていない事柄であることだけから、「数だけを対象とする、あるいは、それに限定された物体を対象とする、規定」が想定される。また、それの必要とする、生じさせる働きは、「八つの皿の［祭餅］を対象とするもの」、あるいは「祭祀を対象とするもの」であり、Vaiśvānara の文によって得られたものが、「ある」によって、間接表示によって、指し直される。</p><p>一方、「まさに gāyatrī によって、彼を」などによって、それぞれの文の、規定されるべき、数などの称賛がある。ここでも、「梵の輝きによって清める」などによって、Adhvaryu を行為者とする働きが、「［子が］生まれたとき」というこれによって述べられた、「子にある、清められたものなどになること」を、根拠づけるものとして、述べられる。</p></div>
+</div>
+<div class="mula" id="b59">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-12-4-3">科段 1.4.12.4.3</a> <span class="pgref">p.260</span></span>
+  <div class="src deva" lang="sa">अत एव चोपपाद्यं पूतत्वादिभवनमपि य एतामष्टाकपालगुणकामिष्टिं निर्वपति स पूत एव भवति; य एतां नवकपालगुणकामिष्टिं निर्वपति । स तेजस्व्येव भवतीत्यनुषङ्गाङ्गीकारेण प्रत्येकं सम्बध्यते तत्र चेष्टिशिरस्कत्वेन पूतत्वादिकथनं प्रधानगतफलप्रयोजकतासंबन्धस्य स्तुत्यालम्बनत्वद्योतनार्थम् । अत एवार्थवादिकं फलमपीष्टेरेव कल्प्यते, नत्वष्टत्वादेरिति दिक् ।</div>
+  <div class="tr"><p>だからこそ、根拠づけられるべき、「清められたものなどになること」も、「この、八つの皿を従属要素とする iṣṭi を取り出す者、彼は、まさに清められたものになる。この、九つの皿を従属要素とする iṣṭi を取り出す者、彼は、まさに光輝をもつ者になる」と、補いを認めることによって、一つずつに、結びつく。また、そこで、iṣṭi を頂点として、「清められたものであること」などを語ることは、主要なものにある、「果報を引き起こすこと」という結びつきが、称賛の拠り所であることを、照らし出すためである。だからこそ、意義説明による果報も、iṣṭi だけに想定されるのであって、八であることなどに、ではない、という方向［で考えるべき］である。</p></div>
+</div>
+<div class="mula" id="b60">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-12-4-3">科段 1.4.12.4.3</a> <span class="pgref">p.260</span></span>
+  <div class="src deva" lang="sa">केचित्तु ‘यस्मिन् जात’ इत्यन्तस्याष्टत्वादावनन्वयात् इष्टेश्च दूरस्थत्वेन स्तुत्यनर्हत्वादगत्या कामशब्दं विधिञ्च कल्पयित्वा ‘सर्वेभ्यो दर्शपूर्णमासा’ वितिवदिष्टिफलविधिरेवायमित्याहुः । तत्तु अष्टत्वाद्यन्वयस्योपपादितत्वादकिञ्चित्करम् ।</div>
+  <div class="tr"><p>一方、ある人々は、「『［子が］生まれたとき』までは、八であることなどと、連関しないから、また、iṣṭi は、遠くにあるので、称賛するのにふさわしくないから、ほかに道がないので、『望む』の語と規定とを想定して、『すべてのもののために、新満月祭』などのように、これは、まさに iṣṭi の果報の規定である」と述べている。</p><p>しかしそれは、八であることなどとの連関が、根拠づけられたので、取るに足らない。</p></div>
+</div>
+<div class="mula" id="b61">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-12-4-3">科段 1.4.12.4.3</a> <span class="pgref">p.260</span></span>
+  <div class="src deva" lang="sa">सूत्रं तु ये पूर्ववन्तः प्रमाणान्तरेण सम्भवत्प्राप्तिकाः ते विधानानर्हाः इति नामधेयमर्थवादा वा भवेयुः यथा वैश्वदेवादयः, इह समाम्नाये पुनर्विधानस्यैवोक्तविधया सामर्थ्यम्; अतो गुणविधय एवैत इति व्याख्येयम् ॥</div>
+  <div class="tr"><p>一方、経は、「前をもつもの、すなわち、ほかの認識根拠によって、獲得がありうるもの、それらは、規定するのにふさわしくないから、名称、あるいは意義説明であろう。たとえば、vaiśvadeva などのように。［しかし］この伝承には、述べた仕方で、まさに規定の能力がある。だから、これらは、まさに従属要素の規定である」と、説明すべきである。</p></div>
+</div>
+</section>
+<section id="s4" class="wrap">
+  <div class="sec-head"><span class="sec-no">4</span><h2>Vaiśvānara の論題（2）定説：十二の皿の称賛</h2><span class="sub"><span class="ia" lang="sa">वैश्वानरसिद्धान्तः</span> <span class="pg">経1.4.18–20・pp.261–264</span> <a href="../mimamsakaustubha-kadan.html#k1-4-12-5">科段 1.4.12.5</a></span></div>
+<div class="mula sutra" id="b62">
+  <span class="ref">MS 1.4.18 <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-12-5">科段 1.4.12.5</a> <span class="pgref">p.261</span></span>
+  <div class="src deva" lang="sa">गुणस्य तु विधानार्थेऽतदगुणाः प्रयोगे स्युरनर्थका न हि तं प्रत्यर्थवत्तास्ति ॥ १-४-१८. ॥</div>
+  <div class="tr"><p>しかし、従属要素の規定の意味であるなら、［先の祭式の］従属要素ではないものは、執行において、無意味であろう。というのも、それに対して、意味をもつことはないから。（定説）</p></div>
+</div>
+<div class="mula" id="b63">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-12-5-1">科段 1.4.12.5.1</a> <span class="pgref">p.261</span></span>
+  <div class="src deva" lang="sa">न तावदेते कपालानुवादेनाष्टत्वादिविधयः; तदा हि कपालविधिः द्वितीयान्तद्वादशकपालपदेन वाभ्युपगम्यते? अतिदेशेन वा? नाद्यः; पदश्रुत्युपात्तद्वादशत्वसंख्यावरुद्धेषु कपालेषु अष्टत्वादीनां पदान्तरोपात्तानामन्वयानुपपत्तेः । न च प्रथमान्तद्वादशकपालपदेनैव द्वादशत्वविधानात् द्वितीयान्तेन च द्वादशत्वानुवादेन कपालमात्रविधानात् तत्राष्टत्वादिविधेरुपपत्तिरिति वाच्यम् । उपक्रमस्थद्वितीयान्तपदान्तर्गतस्य द्वादशपदस्य सर्वसंख्यापरत्वे लक्षणापत्तेः । अवयुत्यानुवादेन द्वादशत्वमात्रपरत्वे सापेक्षत्वात् कपालपदेन समासानुपपत्तेश्च, अष्टाकपालादिपदैः एकप्रसरताभङ्गभयेन कपालाद्युदेशेन संख्याविधानानुपपत्तेश्च ।</div>
+  <div class="tr"><p>（定説）</p><p>まず、これらは、皿を指し直しての、八であることなどの規定ではない。というのも、そのとき、皿の規定は、対格で終わる「十二の皿の［祭餅］」の語によって、認められるのか、それとも、類推適用によってか。</p><p>前者ではない。語による明言によって取り上げられた、十二という数によって塞がれた皿に、別の語によって取り上げられた、八であることなどが連関することは、成り立たないからである。</p><p>【問】主格で終わる「十二の皿の［祭餅］」の語だけによって、十二であることを規定し、また、対格で終わるものによっては、十二であることの指し直しによって、皿だけを規定するから、そこに、八であることなどの規定が、成り立つ。</p><p>【答】そう言うことはできない。始めにある、対格で終わる語に含まれる「十二」の語が、すべての数を趣旨とするなら、間接表示になってしまうからである。また、部分に分けた指し直しによって、十二であることだけを趣旨とするなら、［ほかのものを］必要とするので、「皿」の語と複合語をなすことが、成り立たないからでもある。また、「八つの皿の［祭餅］」などの語によっては、「一つにまとまって働くこと（ekaprasaratā）」が破れることを恐れて、皿などを指して、数を規定することが、成り立たないからでもある。</p></div>
+</div>
+<div class="mula" id="b64">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-12-5-1">科段 1.4.12.5.1</a> <span class="pgref">p.261</span></span>
+  <div class="src deva" lang="sa">अत एव नान्त्योऽपि; यागाद्यनुवादेन संख्याविधिस्तु यागस्यैव भेदकतया अभ्यासापादकतया वा संख्यान्वयापत्तेरिष्टापत्तौ च कपालपदेन समासानुपपत्तेरयुक्त एव ।</div>
+  <div class="tr"><p>だからこそ、後者（類推適用）でもない。一方、祭祀などを指し直しての、数の規定は、まさに祭祀について、違いをもたらすものとして、あるいは、反復をもたらすものとして、数が連関することになってしまうから、また、それを望むとしても、「皿」の語と複合語をなすことが、成り立たないから、まさに正しくない。</p></div>
+</div>
+<div class="mula" id="b65">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-12-5-1">科段 1.4.12.5.1</a> <span class="pgref">pp.261–262</span></span>
+  <div class="src deva" lang="sa">एवमष्टाकपालादिरूपद्रव्यान्तरविधिरुत्पत्तिशिष्टद्वादशकपालावरोधादेव नाशङ्क्यः । न च ‘यद्वादशकपालो भवती’त्यनेनैव द्वादशकपालविधानात् सर्वेषामुत्पन्नशिष्टत्वम् । तथा सति उत्पत्तिशिष्टद्वादशकपालस्योपक्रमस्थस्यानर्थक्यापत्तेः । न चोपसंहारस्थानामपि बहूनां लाक्षणिकत्वापेक्षया वरमेकस्याविवक्षितत्वमिति वाच्यम् । तेषां स्तावकानां लाक्षणिकत्वेऽप्यानर्थक्याभावात् निर्वपतिसम्बन्धार्थं प्रथमायाः तृतीयार्थलक्षणायास्तवाप्यावश्यकत्वात् । किञ्चास्मिन् पक्षे वक्ष्यमाणसूत्रोक्तया रीत्यावगम्यमानैकवाक्यत्वत्यागोऽपि तदवस्थ एव । एकवाक्यत्वाभ्युपगमेन सर्वेषामुत्पत्तिशिष्टत्वाङ्गीकरणं तु सत्यपि सर्वेषां पदानां सक्तुन्यायेन तृतीयार्थलक्षकत्वे अष्टाकपालादीनां करणत्वेन निर्वपतिलक्षितयागान्वयाङ्गीकारे भवतिनानन्वयात् तद्वैयर्थ्यापत्तेः, भूधातुलक्षितयागान्वयाङ्गीकारे च भूधातुना यागविधानस्य तावद्देवतासम्बन्धाभावेना शक्यत्वात्, शक्यत्वेऽपि वा विशिष्टैक्याभावेन वाक्यभेदस्य तदवस्थत्वापत्तेः, अनुवादाङ्गीकरणे च वचनव्यक्तिभेदेन वाक्यभेदापत्तेः स्फुटत्वादेवायुक्तम् । यथा च स्तावकत्वपक्षे एकवाक्यत्वोपपत्तेः तथा ‘आनर्थक्या’ दिति सूत्रे वक्ष्यामः । तस्मात् गुणविधिपक्षे वाक्यभेदस्यावश्यकत्वात्, तत्र च वैश्वानरवाक्ये पूर्वोक्तविधया द्वादशकपालस्यावश्यविधेयत्वात् उत्पत्तिशिष्टद्वादशकपालावरुद्धे यागे द्रव्यान्तराविधानानुपपत्तेः नैतेऽष्टाकपालादिशब्दाः गुणविधयः; अतश्चार्थवादा एवेति सिद्धम् ॥</div>
+  <div class="tr"><p>同じように、「八つの皿の［祭餅］」などの形の、別の物体の規定は、発生［の文］で教示された、十二の皿の［祭餅］によって塞がれていることだけから、疑うことができない。</p><p>【問】「十二の皿の［祭餅］があるとき」というこれだけによって、十二の皿の［祭餅］を規定するから、すべてが、発生した［後に］教示されたものである。</p><p>【答】そうではない。そうであれば、始めにある、発生［の文］で教示された、十二の皿の［祭餅］が、無意味になってしまうからである。</p><p>【問】結びにあるものが、多く、間接表示になることに比べれば、一つのものが意図されないほうが、よりよい。</p><p>【答】そう言うことはできない。称賛するものであるそれらは、間接表示によるとしても、無意味ではないからである。また、「取り出す」との結びつきのために、主格が具格の意味を間接表示することは、あなたにとっても、不可欠だからである。</p><p>さらに、この主張では、後に述べる経に述べられた仕方で理解される、一つの文であることを捨てることも、まさにそのままである。</p><p>一方、一つの文であることを認めることによって、すべてが発生［の文］で教示されたものであると認めることは、すべての語が、挽き麦の原理によって、具格の意味を間接表示するとしても、「八つの皿の［祭餅］」などが、手段として、「取り出す」によって間接表示された祭祀と連関すると認めるなら、「ある」とは連関しないので、それが無意味になってしまうから、また、語根 bhū によって間接表示された祭祀と連関すると認めるなら、語根 bhū によって祭祀を規定することは、まず、神格との結びつきがないのでできないから、あるいは、できるとしても、限定されたものが一つではないので、文分裂が、そのままになってしまうから、また、指し直しであると認めるなら、言葉の表し方が異なるので、文分裂になってしまうことが明らかだから、正しくない。</p><p>また、称賛するものであるという主張では、どのようにして、一つの文であることが成り立つかは、「無意味であるから」という経（1.4.22）で、述べよう。</p><p>だから、従属要素の規定という主張では、文分裂が不可欠なので、また、そこでは、Vaiśvānara の文で、前に述べた仕方で、十二の皿の［祭餅］が、必ず規定されるべきものなので、発生［の文］で教示された、十二の皿の［祭餅］によって塞がれた祭祀に、別の物体を規定することは成り立たないから、これら「八つの皿の［祭餅］」などの語は、従属要素の規定ではない。だから、まさに意義説明である、ということが成り立った。</p></div>
+</div>
+<div class="mula" id="b66">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-12-5-1">科段 1.4.12.5.1</a> <span class="pgref">p.262</span></span>
+  <div class="src deva" lang="sa">सूत्रं तु गुणस्य विधानार्थे अष्टाकपालादिशब्देऽभ्युपगम्यमाने अतद्गुणाः पूर्वकर्मणोऽगुणास्सन्तः यागान्तरविधानाशक्तेः प्रयोगप्रतिपादके विधौ अनर्थकाः अविषयीभूताः स्युः, न हि तं द्वादशकपालावरुद्धं यागं प्रत्यर्थवत्तास्तीति व्याख्येयम् ॥</div>
+  <div class="tr"><p>一方、経は、「『八つの皿の［祭餅］』などの語が、『従属要素の、規定の意味であると』認められるなら、『それの従属要素ではないもの』、すなわち、前の祭式の従属要素ではないので、別の祭祀を規定することができないから、『執行』、すなわち［執行を］説く規定において、『無意味』、すなわち対象ではないものになろう。というのも、十二の皿の［祭餅］によって塞がれた、その祭祀に対して、意味をもつことはないからである」と、説明すべきである。</p></div>
+</div>
+<div class="mula sutra" id="b67">
+  <span class="ref">MS 1.4.19 <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-12-6">科段 1.4.12.6</a> <span class="pgref">p.262</span></span>
+  <div class="src deva" lang="sa">तच्छेषो नोपपद्यत इति चेत् ॥ १-४-१९. ॥</div>
+  <div class="tr"><p>それの補足であることは、成り立たない、というなら。（異論）</p></div>
+</div>
+<div class="mula" id="b68">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-12-6">科段 1.4.12.6</a> <span class="pgref">p.262</span></span>
+  <div class="src deva" lang="sa">भाष्यकारेण इति चेदिति पदद्वयं न पठितम् । यदुक्तं—अष्टाकपालादीनामविधेयत्वेन स्तुत्यनर्हत्वात् द्वादशकपालादीनां च असम्बन्धेन स्तुत्यनुपपत्तेः नार्थवादत्वमुपपद्यत इति, अत्रोच्यते—</div>
+  <div class="tr"><p>『バーシュヤ』の作者は、「というなら（iti cet）」という二つの語を、読んでいない。</p><p>「『八つの皿の［祭餅］』などは、規定されるべきものではないので、称賛するのにふさわしくないから、また、『十二の皿の［祭餅］』などは、［それと］結びつかないので、［それの］称賛が成り立たないから、意義説明であることは、成り立たない」と述べられた。これについて、述べる。</p></div>
+</div>
+<div class="mula sutra" id="b69">
+  <span class="ref">MS 1.4.20 <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-12-7">科段 1.4.12.7</a> <span class="pgref">p.262</span></span>
+  <div class="src deva" lang="sa">अविभागाद्विधानार्थे स्तुत्यर्थेनोपपद्येरन् ॥ १-४-२० ॥</div>
+  <div class="tr"><p>分かれていないから、規定の意味について、称賛の目的によって、成り立とう。（定説）</p></div>
+</div>
+<div class="mula" id="b70">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-12-7">科段 1.4.12.7</a> <span class="pgref">pp.262–263</span></span>
+  <div class="src deva" lang="sa">यद्यपि च अष्टत्वस्याष्टाकपालादेर्वाऽविधेयत्वात् स्तुत्यनर्हत्वम्, तथापि तत्स्तुतिः वेतसावकान्यायेन द्वादशत्वस्य द्वादशकपालस्य वा स्तुत्यर्थं न विरुध्यते । न च सम्बन्धाभावः, द्वादशत्वे अष्टत्वस्याप्यन्तर्गतत्वेन सम्बन्धोपपत्तेः । यथैव हि द्वादशत्वं द्वादशव्यक्तिविशेष्यकप्रत्येकैकत्वप्रकारकापेक्षाबुध्योत्पद्यते तथा कदाचिदिमेऽष्टौ इमे चत्वार इत्येवं अष्टत्वचतुष्ट्वप्रकारकापेक्षाबुध्योत्पद्यत एव । ततश्चास्यापि कारणकोटिप्रविष्टत्वेन सम्बन्धादुपपन्ना स्तुतिः । तत्र गायत्र्याद्यक्षरसाम्यात् ब्रह्मवर्चसादिजनकत्वेन स्तूयमानमष्टत्वादि लक्षणया द्वादशत्वस्तुत्यर्थं सम्पद्यते । अथ वा अष्टाकपालादिशब्दः आग्नेयादिसाधनीभूतेऽष्टाकपाले मुख्यस्सन् सादृश्यात् द्वादशकपालावयवभूतं पुरोडाशावयवं उपस्थापयति । यद्यप्यसौ अष्टसु कपालेषु न संस्कृतः, वैधस्यैव श्रपणस्य संस्कारपदवाच्यत्वेन अवयवे तदसम्भवात्, तथापि अष्टसु कपालेषु श्रपितस्तावत् । अतश्च गौण्या वृत्त्याष्टाकपालपदेन द्वादशकपालावयवाभिधानात्, तत्स्तुत्या तदवयविनो द्वादशकपालस्य स्तुतिर्न विरुध्यते ।</div>
+  <div class="tr"><p>たしかに、八であること、あるいは、八つの皿の［祭餅］などは、規定されるべきものではないので、称賛するのにふさわしくない。しかしそれでも、それの称賛が、葦と水草との原理によって、十二であること、あるいは、十二の皿の［祭餅］の称賛のためであることは、矛盾しない。</p><p>また、結びつきが、ないのではない。十二であることに、八であることも含まれるので、結びつきが成り立つからである。というのも、十二であることが、「十二の個物を限定されるものとする、それぞれが一つであることを様相とする、依拠する認識」によって生じるのと同じように、あるときには、「これらは八つ、これらは四つ」と、このように、「八であることと四であることとを様相とする、依拠する認識」によっても、まさに生じる。そしてそれゆえ、これ（八であること）も、原因の側に入っているので、結びつきがあるから、称賛は成り立つ。</p><p>そこで、gāyatrī などの音節と等しいことから、梵の輝きなどを生み出すものとして称賛される、八であることなどは、間接表示によって、十二であることの称賛のためになる。</p><p>あるいは、「八つの皿の［祭餅］」などの語は、Āgneya などの実現手段となった、八つの皿の［祭餅］について、主要な意味をもち、類似によって、十二の皿の［祭餅］の部分となった、祭餅の一部分を、心に現れさせる。</p><p>たしかに、それ（一部分）は、八つの皿の上で、浄化されてはいない。規定による、焼くことだけが、「浄化」の語の表示対象なので、部分には、それがありえないからである。しかしそれでも、まず、八つの皿の上で、焼かれてはいる。だから、派生的な働きによって、「八つの皿の［祭餅］」の語によって、十二の皿の［祭餅］の部分を表示するから、それの称賛によって、それの部分をもつもの、すなわち十二の皿の［祭餅］の称賛は、矛盾しない。</p></div>
+</div>
+<div class="mula" id="b71">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-12-7-1">科段 1.4.12.7.1</a> <span class="pgref">p.263</span></span>
+  <div class="src deva" lang="sa">एवं गौणीगर्भलक्षणया द्वादशकपालमात्रस्तुत्युपपत्तौ द्वादशकपाले न तद्वत्तासम्बन्धेन लक्षणान्तरमङ्गीकृत्य यागनामधेयत्वं युक्तमाश्रयितुम् ।</div>
+  <div class="tr"><p>このように、派生的［用法］を内に含む間接表示によって、十二の皿の［祭餅］だけの称賛が成り立つとき、十二の皿の［祭餅］に、「それをもつこと」という結びつきによって、別の間接表示を認めて、祭祀の名称であることに拠るのは、正しくない。</p></div>
+</div>
+<div class="mula" id="b72">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-12-7-1">科段 1.4.12.7.1</a> <span class="pgref">p.263</span></span>
+  <div class="src deva" lang="sa">यत्तु द्वादशकपालस्य ‘यद्वादशकपालो भवती’त्यनेन लक्षणां गौणीं वा विनैव स्तुतेः कृतत्वान्न परोक्षस्तुत्यङ्गीकरणं युक्तमित्युक्तम्, तत् ‘यस्मिञ्जात’ इत्येतत्प्रतिपाद्याया इष्टिस्तुतेरुपपादकत्वेन क्रियमाणानां द्वादशकपालस्तुतीनां पूतत्वाद्युपपादनार्थं सर्वासामपेक्षितत्वेन ग्रहणोपपत्तेः अनपेक्षितत्वेऽपि वा यथैव विध्युदेशमात्रात् प्रवृत्तं पुरुषं प्रति स्तुतेरानर्थक्येऽपि पुरुषान्तरं प्रति सार्थक्यम्, तथैव अल्पस्तुत्या केषुचित् प्रवृत्तेष्वपि पुरुषान्तरं प्रति स्तुत्यन्तरस्य सार्थक्योपपत्तेरकिञ्चित्करम् ॥</div>
+  <div class="tr"><p>ところで、「十二の皿の［祭餅］については、『十二の皿の［祭餅］があるとき』というこれによって、間接表示や派生的［用法］なしに、まさに称賛がなされているので、間接的な称賛を認めることは、正しくない」と述べられた。</p><p>それは、「［子が］生まれたとき」というこれによって説かれるべき、iṣṭi の称賛を、根拠づけるものとしてなされる、十二の皿の［祭餅］の称賛は、「清められること」などを根拠づけるために、すべてが必要とされるので、［それらを］受け入れることが成り立つから、あるいは、必要とされないとしても、ちょうど、規定の部分だけから活動した人に対しては、称賛が無意味であるとしても、ほかの人に対しては、意味をもつのと同じように、わずかな称賛によって、ある人々が活動したとしても、ほかの人に対しては、ほかの称賛が意味をもつことが成り立つから、取るに足らない。</p></div>
+</div>
+<div class="mula" id="b73">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-12-7-1">科段 1.4.12.7.1</a> <span class="pgref">pp.263–264</span></span>
+  <div class="src deva" lang="sa">सूत्रं तु विधानार्थं विधेये द्वादशकपाले स्तुतिं कर्तुं अष्टाकपालादिशब्दास्तावका उपपद्येरन्, तयोर्जन्यजनकभावादिनासम्बन्धसत्वादित्येवं व्याख्येयम् ॥</div>
+  <div class="tr"><p>一方、経は、「規定の意味、すなわち規定されるべき十二の皿の［祭餅］について、称賛をなすために、『八つの皿の［祭餅］』などの語は、称賛するものとして、成り立とう。その二つには、生み出されるものと生み出すものとの関係などによって、結びつきがあるからである」と、このように、説明すべきである。</p></div>
+</div>
+</section>
+<section id="s5" class="wrap">
+  <div class="sec-head"><span class="sec-no">5</span><h2>Vaiśvānara の論題（3）果報のための規定ではない</h2><span class="sub"><span class="ia" lang="sa">फलार्थगुणविधिनिरासः</span> <span class="pg">経1.4.21–22・pp.264–268</span> <a href="../mimamsakaustubha-kadan.html#k1-4-12-8">科段 1.4.12.8</a></span></div>
+<div class="mula sutra" id="b74">
+  <span class="ref">MS 1.4.21 <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-12-8">科段 1.4.12.8</a> <span class="pgref">p.264</span></span>
+  <div class="src deva" lang="sa">कारणं स्यादिति चेत् ॥ १-४-२१ ॥</div>
+  <div class="tr"><p>原因であろう、というなら。（前主張）</p></div>
+</div>
+<div class="mula" id="b75">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-12-8">科段 1.4.12.8</a> <span class="pgref">p.264</span></span>
+  <div class="src deva" lang="sa">इदानीं फले गुणविधिवादी प्रत्यवतिष्ठते—नेयं द्वादशकपालस्तुतिः, जघन्यवृत्त्याश्रयणापत्तेः । किन्तु ‘यदष्टाकपालो भवती’ त्यादिनाऽप्राप्तार्थत्वादेव विधिं प्रकल्प्य विहितानामष्टाकपालादीनां ‘गायत्र्यैवैन’ मित्यादिनोपपाद्योपपादकभावेन स्तुतिं कृत्वा उत्पत्तिशिष्टद्वादशकपालावरुद्धे यागे साक्षादङ्गत्वेन निवेशायोगात् देवतान्तराभावेन च यागान्तरकल्पनानुपपत्तेः फलापेक्षायां रात्रिसत्रन्यायेन पूतत्वादिकं फलत्वेन कल्प्यते ।</div>
+  <div class="tr"><p>（第三の前主張）</p><p>いま、「果報についての、従属要素の規定」を説く者が、立ち向かう。これは、十二の皿の［祭餅］の称賛ではない。劣った働きに拠ることになってしまうからである。</p><p>そうではなく、「八つの皿の［祭餅］があるとき」などによって、［ほかから］得られていない事柄であることだけから、規定を想定して、規定された、「八つの皿の［祭餅］」などの、「まさに gāyatrī によって、彼を」などによる、根拠づけられるものと根拠づけるものとの関係による称賛をなして、発生［の文］で教示された、十二の皿の［祭餅］によって塞がれた祭祀には、直接に、補助要素として入り込むことが適さないから、また、別の神格がないので、別の祭祀を想定することが成り立たないから、果報を必要とするとき、夜の sattra の原理によって、「清められること」などが、果報として、想定される。</p></div>
+</div>
+<div class="mula" id="b76">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-12-8">科段 1.4.12.8</a> <span class="pgref">p.264</span></span>
+  <div class="src deva" lang="sa">तत्र चोपपादकानां प्रत्येकवृत्तित्वादुपपाद्यं पूतत्वादिकमपि प्रत्येकमेव फलत्वेन सम्बध्यते । तत्र चाश्रयापेक्षायां प्रकृतो वैश्वानरयाग एवाश्रयत्वेन सम्बध्यते । तत्र च काम्यत्वेनाष्टाकपालादीनां उत्पत्तिशिष्टद्वादशकपालबाधकत्वं न विरुध्यते ।</div>
+  <div class="tr"><p>またそこで、根拠づけるものは、一つずつにあるので、根拠づけられるべき「清められること」なども、一つずつにだけ、果報として、結びつく。また、そこで、拠り所を必要とするとき、進行中の、まさに Vaiśvānara の祭祀が、拠り所として、結びつく。また、そこで、望みによるものなので、「八つの皿の［祭餅］」などが、発生［の文］で教示された、十二の皿の［祭餅］を取り消すことは、矛盾しない。</p></div>
+</div>
+<div class="mula" id="b77">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-12-8">科段 1.4.12.8</a> <span class="pgref">p.264</span></span>
+  <div class="src deva" lang="sa">नचैवमुत्पत्तिशिष्टत्वेन द्वादशकपालस्य बाधकत्वमेव किं न स्यादिति वाच्यम् । उत्पत्तिशिष्टत्वस्य प्रमाणाश्रयत्वेन प्रमेयाश्रितस्य काम्यत्वस्यैव बलवत्तासाधकत्वात् ।</div>
+  <div class="tr"><p>【問】そうであれば、発生［の文］で教示されたものなので、十二の皿の［祭餅］のほうが、取り消すものであることに、なぜ、ならないのか。</p><p>【答】そう言うことはできない。「発生［の文］で教示されたものであること」は、認識根拠に拠るので、認識対象に拠る、「望みによるものであること」だけが、強さを論証するからである。</p></div>
+</div>
+<div class="mula" id="b78">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-12-8">科段 1.4.12.8</a> <span class="pgref">pp.264–265</span></span>
+  <div class="src deva" lang="sa">नचैवमनेकगुणफलसम्बन्धाङ्गीकारेण वाक्यभेदापत्तेरुपक्रमोपसंहारयोरेकविषयत्वेन गम्यमानैकवाक्यत्वभङ्गापत्तिः, तस्य सिद्धान्तेऽप्यावश्यकत्वात् । अन्यथा एकस्यां जातेष्टौ निमित्तस्य पूतत्वादिफलानाञ्चोद्देश्यत्वानुपपत्तेः । यद्यपि च निमित्तं विजातीयमुद्देश्यम्, तथापि तद्बलकल्प्यस्य पापक्षयस्य तावत् सजातीयस्यैवोद्देश्यत्वात्तमादायानेकोद्देश्यता अपरिहार्यैव ।</div>
+  <div class="tr"><p>【問】そうであれば、多くの従属要素と果報との結びつきを認めるので、文分裂になってしまうから、始めと結びとが、一つの対象をもつことによって理解される、一つの文であることが、破れることになってしまう。</p><p>【答】そうではない。それは、定説でも、不可欠だからである。そうでなければ、一つの、誕生の iṣṭi について、機縁と、「清められること」などの果報とが、指示されるものであることは、成り立たないからである。たしかに、機縁は、種類の異なる、指示されるものである。しかしそれでも、それの力によって想定されるべき、罪の消滅は、まず、まさに同じ種類の、指示されるものであるから、それを取り入れると、多くのものが指示されることは、まさに避けられない。</p></div>
+</div>
+<div class="mula" id="b79">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-12-8">科段 1.4.12.8</a> <span class="pgref">p.265</span></span>
+  <div class="src deva" lang="sa">नचैषां कल्प्यत्वेन न वाक्यभेदापादकत्वम् । फलवाचकपदानां कल्प्यत्वेऽपि श्रूयमाणविधावेवोद्देश्यत्वेनान्वयाङ्गीकरणेन तदावृत्त्या वाक्यभेदस्यापरिहार्यत्वात् । अतश्च तत्र उपक्रमोपसंहारयोरसाधकत्वादाख्यातभेदाद्वाक्यभेदो युक्त एव । तेनाश्रयस्यापि प्राकरणिकस्य लाभादष्टाकपालादयः फलार्थं विधीयन्ते । यद्यपि चात्र द्वितीयपूर्वपक्ष इवाष्टत्वादिरेव फलार्थं विधीयत इत्यनाशङ्क्यम्, तथात्वे आश्रयालाभापत्तेः; नह्यत्र यागः पुरोडाशो वा आश्रयीभवितुं योग्यः, तथात्वे संख्यायाः कपालविशेषणत्वानुवादानुपपत्तेः । नापि कपालम्, तस्यावान्तरप्रकरणेन विशिष्य प्रणयनादिवदनुपस्थितेः; तथाप्यष्टाकपालादिद्रव्याण्येव फलार्थं विधीयन्ते । तत्र च प्रधानत्वाद्विशिष्योपस्थितो याग एवाश्रयत्वेन सम्बध्यत इति न किञ्चिदनुपपन्नम् । अतोऽष्टाकपालादिद्रव्याण्येव फलस्य कारणं स्यात् इति सूत्रार्थः ॥</div>
+  <div class="tr"><p>【問】これらは、想定されるべきものなので、文分裂をもたらさない。</p><p>【答】そうではない。果報を表示する語は、想定されるべきものであるとしても、聞かれている、まさに規定に、指示されるものとして連関すると認めるので、それのくり返しによって、文分裂は、避けられないからである。</p><p>だから、そこでは、始めと結びとは、［一つの文であることを］論証するものではないので、定動詞の違いから、文分裂は、まさに正しい。それゆえ、文脈の中の拠り所も得られるので、「八つの皿の［祭餅］」などは、果報のために規定される。</p><p>たしかに、ここで、第二の前主張のように、八であることなどだけが、果報のために規定される、と疑うことはできない。そうであれば、拠り所が、得られないことになってしまうからである。というのも、ここでは、祭祀、あるいは祭餅は、拠り所になるのに、適していない。そうであれば、数が、皿を限定するものであることの指し直しが、成り立たないからである。皿も、［拠り所では］ない。それは、中間の文脈によって特に、［水を］運ぶことなどのように、心に現れないからである。</p><p>しかしそれでも、「八つの皿の［祭餅］」などの物体だけが、果報のために規定される。また、そこで、主要なものなので、特に心に現れる、まさに祭祀が、拠り所として、結びつく。だから、何も成り立たないことはない。</p><p>だから、「『八つの皿の［祭餅］』などの物体だけが、果報の原因であろう」というのが、経の意味である。</p></div>
+</div>
+<div class="mula sutra" id="b80">
+  <span class="ref">MS 1.4.22 <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-12-9">科段 1.4.12.9</a> <span class="pgref">p.265</span></span>
+  <div class="src deva" lang="sa">आनर्थक्यादकारणं कर्तुर्हि कारणानि गुणार्थे हि विधीयन्ते ॥ १-४-२२ ॥</div>
+  <div class="tr"><p>無意味であるから、原因ではない。というのも、行為者にとっての原因は、従属要素の意味で、規定される。（定説）</p></div>
+</div>
+<div class="mula" id="b81">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-12-9">科段 1.4.12.9</a> <span class="pgref">pp.265–266</span></span>
+  <div class="src deva" lang="sa">नैते गुणफलसम्बन्धविधयः, वाक्यभेदप्रसङ्गात् । नचाख्यातभेदात्तस्यादोषत्वम् । आख्यातभेदेऽपि‘यस्योभयं हविरार्तिमार्च्छ’दित्यादावेकवाक्यत्वोपगमात् । अतश्च यथैव तत्र यच्छब्दोपबन्धादेकवाक्यत्वप्रतीतिः तथैवात्र ‘यस्मिञ्जात’ इत्युपसंहारस्य यत्तच्छब्दोपबद्धत्वेनोपक्रमस्थजातेष्टिविषयत्वप्रतीतेरेकवाक्यत्वमवगम्यते । सम्भवति च तत् । स्तावकत्वपक्षे सर्वेषां निर्वपत्यतिरिक्तानामाख्यातानामनुवादकत्वेन एकस्तुतिलक्षकत्वाङ्गीकारात् । गुणविधिपक्षे तु तत्तदाख्यातेनैव तत्तद्गुणविधानात् विभज्यमानसाकाङ्क्षत्वे सति ऐकार्थ्याभावात् वाक्यभेदापत्तिरनिवार्यैव । नच निर्वपत्याख्यातेनैव सर्वगुणविधानम् । तथात्वे भवत्याख्यातेनैव तत्तद्गुणोत्पत्तिविनियोगानामन्वयेन तद्वैयर्थ्यापत्तेः । किञ्चैवमेकवाक्यत्वाभ्युपगमोऽपि फलार्थं गुणविधिवादिनो ऽत्यन्तायुक्तः । नह्येकेन वाक्येनाश्रयोत्पत्तिविनियोगप्रयोगाणां तत्तद्गुणोत्पत्तिविनियोगप्रयोगाणाञ्च विधिस्सम्भावयितुमपि शक्यः । तेन वाक्यभेदप्रसङ्गात् न फले गुणविधानम् ।</div>
+  <div class="tr"><p>（定説）</p><p>これらは、従属要素と果報との結びつきの規定ではない。文分裂に陥るからである。</p><p>また、定動詞の違いから、それが瑕疵でない、のではない。定動詞が違っても、「ある者の、両方の供物が、損なわれるなら」（『タイッティリーヤ・ブラーフマナ』3.7.1 相当）などで、一つの文であると認めるからである。だから、ちょうどそこで、「〜もの（yad）」の語による結びつけから、一つの文であると理解されるのと同じように、ここでも、「［子が］生まれたとき」という結びは、「〜もの」「それ」の語によって結びつけられているので、始めにある、誕生の iṣṭi を対象とすると理解されるから、一つの文であることが、理解される。</p><p>また、それは、ありうる。称賛するものであるという主張では、「取り出す」以外の、すべての定動詞は、指し直しなので、一つの称賛を間接表示すると認めるからである。一方、従属要素の規定という主張では、それぞれの定動詞だけによって、それぞれの従属要素を規定するから、「分ければ期待が残ること」があるとしても、意味が一つではないから、文分裂になってしまうことは、まさに避けられない。</p><p>また、「取り出す」という定動詞だけによって、すべての従属要素を規定するのでもない。そうであれば、「ある」という定動詞だけによって、それぞれの従属要素の発生と配属とが連関するので、それが無意味になってしまうからである。</p><p>さらに、このように、一つの文であると認めることも、「果報のための従属要素の規定」を説く者には、はなはだ、正しくない。というのも、一つの文によって、拠り所の、発生・配属・執行と、また、それぞれの従属要素の、発生・配属・執行との、規定を、想像することすら、できない。</p><p>それゆえ、文分裂に陥るから、果報についての、従属要素の規定は、ない。</p></div>
+</div>
+<div class="mula" id="b82">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-12-9-1">科段 1.4.12.9.1</a> <span class="pgref">p.266</span></span>
+  <div class="src deva" lang="sa">यत्तु सिद्धान्तेऽपि उपपाद्योपपादकरूपेणेष्टिस्तावकस्यापि इष्टेः फलाकाङ्क्षायां पूतत्वादेः फलत्वेन कल्पनस्य चतुर्थे वक्ष्यमाणत्वात् फलनिमित्तरूपोद्देश्यानेकत्वनिमित्तो वाक्यभेदो दुष्परिहर इत्युक्तम्, तन्न; निमित्तस्यावश्यानुष्ठापकत्वरूपोद्देश्यत्वेऽपि ईप्सितजन्यत्वरूपोद्देश्यत्वाभावात् फलस्यैव च तद्रूपत्वाद्विजातीयोद्देश्ययोश्चैकेनान्वयेऽपीतरविषयकाकाङ्क्षानिवृत्त्यभावेन तस्याप्यन्वयोपपत्तेर्वाक्यभेदाभावात् ।</div>
+  <div class="tr"><p>ところで、「定説でも、［意義説明は］根拠づけられるものと根拠づけるものとの形で、iṣṭi を称賛するものであるとしても、iṣṭi が果報を期待するとき、『清められること』などが、果報として想定されることが、第四［課］で述べられるであろうから、果報と機縁との形の、多くのものが指示されることによる、文分裂は、除きがたい」と述べられた。</p><p>それは正しくない。機縁は、「必ず実行させるものであること」の形の、指示されるものであるとしても、「望まれ、生み出されるものであること」の形の、指示されるものではないから、また、果報だけが、その形のものであるから、また、種類の異なる二つの指示されるものについては、一方と連関しても、他方を対象とする期待が退かないので、それの連関も成り立つから、文分裂はないからである。</p></div>
+</div>
+<div class="mula" id="b83">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-12-9-1">科段 1.4.12.9.1</a> <span class="pgref">pp.266–267</span></span>
+  <div class="src deva" lang="sa">न च निमित्तसम्बन्धोपपत्तावपि भावनाया भाव्यापेक्षायां निमित्तबलेनावगतस्यापि अकरणे प्रत्यवायस्य करणे सत्यनुत्पत्तेः तत्परिहारस्याजन्यत्वेन भाव्यत्वानुपपत्तेरन्यनिषिद्धाचरणजन्यप्रत्यवायध्वंसस्यैव दर्शपूर्णमासादिवत् भाव्यत्वकल्पनात् पूतत्वादेरपि सजातीयस्य भाव्यत्वकल्पने वाक्यभेदः स्यादेवेति वाच्यम् । दर्शादौ ध्वंसस्य भाव्यत्वकल्पनेऽपि प्रकृते आर्थवादिकपूतत्वाद्यपेक्षया तस्यानुपस्थितत्वात् । प्रतियोग्युपस्थितिसापेक्षत्वेन विलम्बोपस्थितिकत्वाच्च भाव्यत्वेनाकल्पनाद्वाक्यभेदानापत्तेः । अत एव निमित्तबलावगतप्रत्यवायध्वंसस्यैव भाव्यत्वकल्पनात् आर्थवादिकफलकल्पना न युक्तेत्यपास्तम् । न चैवमप्यनेकेषां पूतत्वादीनां फलानामुद्देश्यत्वाद्वाक्यभेदस्तदवस्थ एव, फलवाचकपदानां कल्पितत्वेऽपि श्रूयमाणस्यैव विधेः प्रत्युद्देश्यं सम्बन्धादिति वाच्यम् । अर्थवादोपात्तफलकामे निर्वपेदित्येवं लाघवेन पूतत्वादीनां व्यासज्यवृत्तिफलत्वकल्पनेन वा प्रत्येकमुद्देश्यत्वाभावात् । अत एव नात्र योगसिध्यधिकरणन्यायोऽपि ।</div>
+  <div class="tr"><p>【問】機縁との結びつきが成り立つとしても、生じさせる働きが、実現されるべきものを必要とするとき、機縁の力によって理解される、「なさないときの罪」も、なせば、生じないから、それを除くことは、生み出されるものではないので、実現されるべきものであることが成り立たないから、「ほかの、禁じられた行いから生じる罪の消滅」だけが、新満月祭などのように、実現されるべきものとして想定されるので、「清められること」なども、同じ種類の、実現されるべきものであると想定するなら、文分裂は、まさにあろう。</p><p>【答】そう言うことはできない。新満月祭などでは、［罪の］消滅が、実現されるべきものであると想定するとしても、いまの場合は、意義説明による「清められること」などに比べて、それは、心に現れていないからである。また、反対のもの（罪）が現れることに依存するので、遅れて現れるものだから、実現されるべきものとして想定しないので、文分裂には、ならないからである。</p><p>だからこそ、「機縁の力によって理解される、罪の消滅だけが、実現されるべきものとして想定されるので、意義説明による果報の想定は、正しくない」ということも、退けられた。</p><p>【問】そうであっても、「清められること」などの、多くの果報が指示されるので、文分裂は、まさにそのままである。果報を表示する語は、想定されたものであるとしても、聞かれている、まさに規定が、指示されるものごとに、結びつくからである。</p><p>【答】そう言うことはできない。「意義説明によって取り上げられた果報を望むとき、取り出すべし」と、このように、簡潔さから、「清められること」などを、全体にわたって一つの果報であると想定することによって、一つずつが指示されるものではないからである。</p><p>だからこそ、ここには、yogasiddhi の論題の原理も、ない。</p></div>
+</div>
+<div class="mula" id="b84">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-12-9-2">科段 1.4.12.9.2</a> <span class="pgref">p.267</span></span>
+  <div class="src deva" lang="sa">नचैवमार्थवादिकफलकल्पने वाक्यभेदाभावेऽपि पूतत्वादिकामनायाः स्वर्गादिकामनावदनुष्ठापकत्वावगमात् कामनाभावे पुत्रे जातेऽपि करणानापत्तिः, दर्शपूर्णमासादिवद्वा कामनायां प्रयोगान्तरत्वापत्तिरिति वाच्यम् । जातेष्टिभावनायां अनुष्ठापकापेक्षायां निमित्तस्यैवानुष्ठापकत्वेन श्रुतत्वादनुष्ठापकान्तरापेक्षाभावेन पूतत्वादिकामनाया अनुष्ठापकत्वाकल्पनात् ।</div>
+  <div class="tr"><p>【問】このように、意義説明による果報を想定するなら、文分裂はないとしても、「清められること」などの望みは、天界などの望みのように、実行させるものであると理解されるから、望みがなければ、子が生まれても、なさないことになってしまう。あるいは、新満月祭などのように、望みがあれば、別の執行であることになってしまう。</p><p>【答】そう言うことはできない。誕生の iṣṭi の、生じさせる働きは、実行させるものを必要とするとき、まさに機縁が、実行させるものとして聞かれるので、ほかの実行させるものを必要としないから、「清められること」などの望みが、実行させるものであるとは、想定されないからである。</p></div>
+</div>
+<div class="mula" id="b85">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-12-9-2">科段 1.4.12.9.2</a> <span class="pgref">p.267</span></span>
+  <div class="src deva" lang="sa">अत एव भावनाया भाव्यापेक्षायां लाघवात् पूतत्वादीनां इच्छाविषयत्वयोग्यानां जन्यत्वमात्रं कल्प्यते न त्वनुष्ठापकत्वम् । स्वर्गादिकामनायास्तु यागानुष्ठापकत्वस्यापि श्रुतत्वात् नैमित्तिकभावनाभाव्यसमर्पकत्वानुपपत्तेः युक्तं प्रयोगान्तरविषयत्वम् । अतश्च पुत्रजनने निमित्ते अवश्यं पुत्रगतपूतत्वाद्यर्थं जातेष्टिः कर्तव्या, अन्यथा प्रत्यवैतीति वाक्यार्थावगमात् पुत्रे मृते तत्र पूतत्वाद्युत्पत्यसम्भवात् दिष्टं गतस्य पुत्रस्य पूतत्वादेरनीप्सितत्वेन फलत्वायोगात् फलाभावे च निमित्तेनापि नैमित्तिकस्याननुष्ठापनात् पुत्रे मृते नैव जातेष्टिः कार्या, न च तदकरणे पुरुषस्य प्रत्यवाय इति फलाभावात् संवलिताधिकारा जातेष्टिरिति सिद्धं भवति । तस्मादर्थवादत्वे वाक्यभेदाभावादर्थवादा एव अष्टाकपालादिशब्दाः इति सिद्धम् ॥</div>
+  <div class="tr"><p>だからこそ、生じさせる働きが、実現されるべきものを必要とするとき、簡潔さから、望みの対象であるのに適した、「清められること」などに、生み出されるものであることだけが想定され、実行させるものであることは、［想定され］ない。</p><p>一方、天界などの望みは、祭祀を実行させるものであることも聞かれるので、機縁による、生じさせる働きの、実現されるべきものを提供することは成り立たないから、別の執行を対象とすることが、正しい。</p><p>だから、「子の誕生を機縁として、必ず、子にある『清められること』などのために、誕生の iṣṭi をなすべきである。そうでなければ、罪になる」という文の意味が理解されるので、子が死んだときには、その［子］に、「清められること」などが生じることが、ありえないから、［すなわち］定めに赴いた子の、「清められること」などは、望まれるものではないので、果報であることが適さないから、また、果報がなければ、機縁によっても、機縁によるもの（誕生の iṣṭi）を、実行させないから、子が死んだときには、誕生の iṣṭi は、まさに、なすべきではない。また、それをなさなくても、人に、罪はない。果報がないからである。だから、誕生の iṣṭi は、［機縁と果報との］混じり合った資格をもつ、ということが成り立つ。</p><p>だから、意義説明であれば、文分裂がないから、「八つの皿の［祭餅］」などの語は、まさに意義説明である、ということが成り立った。</p></div>
+</div>
+<div class="mula" id="b86">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-12-9-2">科段 1.4.12.9.2</a> <span class="pgref">pp.267–268</span></span>
+  <div class="src deva" lang="sa">सूत्रं तु गम्यमानैकार्थ्यत्यागप्रसङ्गादकारणं पूतत्वादीनामष्टाकपालादीनि; यदि ह्येतानि कर्तुरुपदिष्टानि स्युः तदा फलकारणानि भवेयुरपि, न त्वेतानि तस्योपदिष्टानि, प्रकरणप्राप्ताश्रयाभावेन सिद्धरूपाणामेषां कर्तुरुपदशाविषयत्वात् । अतो गौण्या वृत्त्या स्तुतिरूपार्थ एव विधीयन्त इति व्याख्येयम् ॥</div>
+  <div class="tr"><p>一方、経は、「理解されている、意味が一つであることを、捨てることに陥るから、『八つの皿の［祭餅］』などは、『清められること』などの原因ではない。というのも、もし、これらが、行為者に教示されたものであるなら、そのときは、果報の原因でも、あろう。しかし、これらは、彼に教示されたものではない。文脈から得られる拠り所がないので、できあがった形のこれらは、行為者への教示の対象ではないからである。だから、派生的な働きによって、称賛の形の意味でだけ、規定される」と、説明すべきである。</p></div>
+</div>
+<div class="mula" id="b87">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-12-9-2">科段 1.4.12.9.2</a> <span class="pgref">p.268</span></span>
+  <div class="src deva" lang="sa">प्रयोजनं तु तत्तत्पक्षोपपादनवेलायामेव स्पष्टीकृतम् ॥</div>
+  <div class="tr"><p>一方、目的は、それぞれの主張を根拠づけるときに、まさに明らかにされた。</p></div>
+</div>
+<div class="mula" id="b88">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-12-9-2">科段 1.4.12.9.2</a> <span class="pgref">p.268</span></span>
+  <div class="src deva" lang="sa">इति द्वादशं वैश्वानराधिकरणम् ॥</div>
+  <div class="tr"><p>以上、第十二の、Vaiśvānara の論題。</p></div>
+</div>
+</section>
+
+<footer class="wrap">
+  <p><strong>テキストについて</strong>　底本：<i>The Mīmāṃsā-Kaustubha by Khaṇḍa Deva</i>, ed. A. Chinnaswami Sastri and Pattabhirama Sastri, Chowkhamba Sanskrit Series, Benares 1933。編者の脚注は省いた。</p>
+  <p>和訳と解説はこのページのためにサンスクリットから作成した。本冊は刊本 pp.244–268。前の冊は pp.218–244。次の冊は派生的意味の六つの根拠（経1.4.23）から。</p>
+</footer>
+</main>
+<p class="bt-nav" style="font-family:'Zen Kaku Gothic New',sans-serif;font-size:.9rem;margin:1rem max(1rem,calc(50% - 23rem));padding:0;display:flex;justify-content:space-between;margin-top:2rem;margin-bottom:2rem"><a href="part23.html">← 第23冊</a><a href="index.html">目次</a><a href="part25.html">第25冊 →</a></p>
+</body>
+</html>
