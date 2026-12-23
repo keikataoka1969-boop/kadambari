@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mīmāṃsākaustubha 対訳（十）矛盾の論題：聖典と食い違うスムリティ、仏典の無効</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Devanagari:wght@400;600&display=swap">
+<style>
+
+/* Layout: 読み物の1カラム（約44em）。図と表は同じ幅の白いパネル。節はテキストの頁順に並べ、各節の頭に原典の頁番号を置く。 */
+:root{
+  --paper:#F2F4F6; --card:#FFFFFF; --ink:#17212B; --muted:#56616E; --line:#D3D9E0;
+  --accent:#0E6673; --accent-soft:#DCEEF0;
+  --jati:#B0432B; --jati-soft:#F8E2DB;
+  --ans:#2C7A4B; --ans-soft:#DDF0E3;
+  --gold:#8F6400; --gold-soft:#F6EBCF;
+  --band:#E5EAF0; --tz:#6A4C9C;
+  --f-display:"Gentium Book Plus","Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-body:"Gentium Book Plus","Zen Kaku Gothic New","Hiragino Sans","Yu Gothic","Noto Sans JP",serif;
+  --f-ia:"Gentium Book Plus","Noto Serif","Times New Roman",serif;
+  --measure:44em;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; --tz:#B9A2EE; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; --tz:#B9A2EE; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.9;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:var(--measure);margin-inline:auto}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.35;margin:0}
+h2{font-size:clamp(1.5rem,4.2vw,2rem);font-weight:800}
+h3{font-size:1.18rem;font-weight:800;margin-top:2.2em;margin-bottom:.5em}
+p{margin:0 0 1em}
+a{color:var(--accent)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+i,.ia{font-family:var(--f-ia)}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;color:var(--accent);font-weight:700}
+.muted{color:var(--muted)}
+.cap{font-size:.86rem;color:var(--muted);line-height:1.75}
+
+/* nav */
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line);
+  margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));
+  padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:auto;white-space:nowrap}
+nav.toc ol{list-style:none;margin:0 auto;padding:0;display:flex;gap:6px;max-width:var(--measure)}
+nav.toc a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-size:.84rem;
+  padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+nav.toc a b{font-family:var(--f-ia);color:var(--accent);font-weight:700}
+
+/* hero */
+header.hero{padding-block:44px 8px}
+.hero h1{font-size:clamp(2.3rem,8vw,3.6rem);font-weight:800;letter-spacing:.01em;margin-block:.2em .15em;font-family:var(--f-ia)}
+.hero .sub{font-family:var(--f-display);font-size:1.18rem;font-weight:600;margin-bottom:1.1em}
+.sample{display:inline-block;font-size:.8rem;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:6px;padding:2px 10px;margin-bottom:1em}
+
+section{padding-block:48px 8px;border-top:1px solid var(--line);margin-top:36px}
+section.first{border-top:0;margin-top:8px}
+.sec-head{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:baseline;margin-bottom:1em}
+.sec-no{font-family:var(--f-display);font-weight:800;font-size:2.4rem;line-height:1;color:var(--accent)}
+.sec-head .sub{grid-column:1 / -1;color:var(--muted);font-size:.92rem;margin-top:6px}
+.pg{font-family:var(--f-ia);font-size:.8rem;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:1px 7px;margin-right:6px;white-space:nowrap}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:12px;margin:0}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-width:0}
+.facts dt{font-size:.76rem;letter-spacing:.12em;color:var(--accent);font-weight:700}
+.facts dd{margin:4px 0 0;line-height:1.7}
+.facts small{color:var(--muted);font-size:.84rem}
+
+/* source text */
+.mula{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px 10px 10px 4px;padding:12px 16px;margin-block:1.2em}
+.mula .src{font-family:var(--f-ia);font-size:1.08rem;line-height:1.75}
+.mula .tr{font-size:.95rem;margin-top:6px;color:var(--ink)}
+.mula .ref{font-size:.76rem;letter-spacing:.08em;color:var(--muted);font-weight:700;display:block;margin-bottom:2px}
+.mula.sutra{border-left-color:var(--gold)}
+.mula.sutra .src{font-weight:700}
+
+/* tables */
+.tbl{overflow-x:auto;margin-block:1.2em 1.6em;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.65}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+thead th{font-size:.78rem;letter-spacing:.06em;color:var(--muted);background:var(--band);font-weight:700;white-space:nowrap}
+td.k{font-weight:700}
+td.k i{white-space:nowrap}
+td .sm{display:block;font-size:.8rem;color:var(--muted);font-weight:400}
+.tbl.min table{min-width:640px}
+tr.grp td{background:var(--band);font-weight:700;font-size:.8rem;letter-spacing:.04em}
+tr.here td{background:var(--gold-soft)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--f-ia)}
+
+/* pills */
+.pill{display:inline-block;font-size:.74rem;font-weight:700;padding:0 8px;border-radius:999px;white-space:nowrap;line-height:1.8}
+.pill.j{background:var(--jati-soft);color:var(--jati)}
+.pill.a{background:var(--ans-soft);color:var(--ans)}
+.pill.g{background:var(--gold-soft);color:var(--gold)}
+.pill.c{background:var(--accent-soft);color:var(--accent)}
+
+/* dialogue */
+.talk{display:grid;gap:10px;margin-block:1.2em}
+.talk .row{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;align-items:start}
+.talk .who{font-size:.8rem;font-weight:700;padding-top:10px;text-align:right;line-height:1.4}
+.talk .who i{display:block;font-weight:400;font-size:.78rem;color:var(--muted)}
+.talk .say{border-radius:10px;padding:10px 14px;font-size:.94rem;line-height:1.7;min-width:0}
+.talk .v .say{background:var(--accent-soft)} .talk .v .who{color:var(--accent)}
+.talk .j .say{background:var(--jati-soft)} .talk .j .who{color:var(--jati)}
+.talk .u .say{background:var(--ans-soft)} .talk .u .who{color:var(--ans)}
+@media (max-width:560px){.talk .row{grid-template-columns:minmax(0,1fr)}.talk .who{text-align:left;padding-top:0}}
+
+/* chart card */
+.karte{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);margin-block:1.2em}
+.karte div{padding:10px 14px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);min-width:0}
+.karte dt{font-size:.74rem;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.karte dt i{color:var(--accent);font-weight:700;margin-left:4px}
+.karte dd{margin:2px 0 0;font-size:.94rem;line-height:1.6}
+.karte-h{background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:10px 10px 0 0;font-weight:700;font-size:.9rem;margin-top:1.4em}
+.karte-h + .karte{border-radius:0 0 10px 10px;margin-top:0}
+
+/* figures */
+figure{margin:1.6em 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+figure .scroll{overflow-x:auto}
+figcaption{font-size:.86rem;color:var(--muted);margin-top:10px;line-height:1.75}
+figcaption b{color:var(--ink)}
+svg text{font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif}
+svg text.ia{font-family:var(--f-ia)}
+.s-ink{fill:var(--ink)} .s-muted{fill:var(--muted)} .s-acc{fill:var(--accent)} .s-jati{fill:var(--jati)} .s-ans{fill:var(--ans)} .s-gold{fill:var(--gold)}
+.s-card{fill:var(--card)} .s-paper{fill:var(--paper)} .s-accsoft{fill:var(--accent-soft)} .s-jatisoft{fill:var(--jati-soft)} .s-anssoft{fill:var(--ans-soft)} .s-goldsoft{fill:var(--gold-soft)} .s-band{fill:var(--band)}
+.st-line{stroke:var(--line)} .st-ink{stroke:var(--ink)} .st-muted{stroke:var(--muted)} .st-acc{stroke:var(--accent)} .st-jati{stroke:var(--jati)} .st-ans{stroke:var(--ans)} .st-gold{stroke:var(--gold)}
+.nofill{fill:none}
+
+/* callouts */
+.point{background:var(--gold-soft);border-radius:10px;padding:14px 18px;margin-block:1.4em}
+.point .lbl{font-size:.76rem;letter-spacing:.12em;font-weight:700;color:var(--gold);display:block;margin-bottom:2px}
+.point p:last-child{margin:0}
+
+/* quiz */
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-block:10px}
+summary{cursor:pointer;font-weight:700}
+details p{margin:.6em 0 0;font-size:.94rem}
+
+dl.gloss{display:grid;grid-template-columns:minmax(9em,auto) minmax(0,1fr);gap:0;margin:0;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+dl.gloss dt,dl.gloss dd{padding:7px 12px;border-bottom:1px solid var(--line);margin:0}
+dl.gloss dt{font-family:var(--f-ia);font-style:italic;font-weight:700;color:var(--accent)}
+dl.gloss dd{font-size:.93rem}
+@media (max-width:520px){dl.gloss{grid-template-columns:minmax(0,1fr)}dl.gloss dt{border-bottom:0;padding-bottom:0}}
+
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:.84rem;color:var(--muted)}
+footer p{margin-bottom:.6em}
+.vprose{font-weight:400;font-style:normal}
+.vind{display:inline-block;padding-left:2.5em}
+
+
+html,body{margin:0}
+body{overflow-x:clip}
+.mula .src.deva{font-family:"Noto Serif Devanagari","Sanskrit Text","Mangal",serif;font-size:1.12rem;line-height:2.05;overflow-wrap:anywhere}
+.mula.sutra .src.deva{font-weight:600}
+.mula .tr{font-size:.98rem;line-height:1.95;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.mula .exp{margin-top:12px;padding:12px 14px;background:var(--band);border-radius:8px;font-size:.92rem;line-height:1.9}
+.mula .exp .lbl{display:inline-block;font-size:.74rem;letter-spacing:.12em;font-weight:700;color:var(--accent);margin-bottom:4px}
+.mula .exp p{margin:0 0 .7em}
+.mula .exp p:last-child{margin-bottom:0}
+.mula .exp .stk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .stk .lbl{color:var(--gold)}
+.mula .exp .chk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .chk .lbl{color:var(--accent)}
+.mula .nt{font-size:.82rem;color:var(--muted);margin-top:6px;line-height:1.7}
+.mula .nt::before{content:"注　";font-weight:700;color:var(--gold)}
+.mula .ref{font-family:var(--f-ia)}
+.hero .deva-title{font-family:"Noto Serif Devanagari",serif;font-size:clamp(1.4rem,5vw,2rem);color:var(--accent);margin:0}
+.tbl td a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:10px;margin-block:1em}
+.howto div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.9rem;line-height:1.7}
+.howto b{display:block;font-size:.76rem;letter-spacing:.1em;color:var(--accent)}
+
+
+.mula.sutra .src.ia.vi,.mula .src.ia.vi{font-weight:400;font-style:italic;font-size:.98rem;color:var(--muted);line-height:1.7;margin-top:4px;overflow-wrap:anywhere}
+.kno{font-family:var(--f-ia);font-size:.72rem;font-style:normal;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:4px;padding:0 6px;margin:0 4px;white-space:nowrap}
+.mula .tr p,.mula .exp p{margin:0 0 .6em}
+.mula .tr p:last-child{margin-bottom:0}
+.sub-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+h5.sub-h{font-family:var(--f-display);font-size:.95rem;font-weight:700;margin:1.5em 0 .35em;color:var(--ink-2,var(--ink))}
+.kada ol{list-style:none;margin:0;padding-left:1.1em;border-left:1px solid var(--line)}
+.kada > ol{padding-left:0;border-left:0}
+.kada li{margin:.15em 0;line-height:1.6}
+.kada a{color:var(--ink);text-decoration:none}
+.kada a:hover{color:var(--accent);text-decoration:underline}
+.kada .n{font-family:var(--f-ia);font-size:.82rem;font-weight:700;color:var(--accent);margin-right:.5em}
+.kada .s{font-family:var(--f-ia);font-size:.8rem;font-style:italic;color:var(--muted);margin-left:.5em}
+.kada li.l1{margin-top:.7em}
+.kada li.l1 > a{font-weight:700}
+.kada details > summary{cursor:pointer;color:var(--muted);font-size:.9rem;margin-bottom:.4em}
+h4.sub-h{font-family:var(--f-display);font-size:1.02rem;font-weight:800;margin:1.8em 0 .4em;color:var(--ink)}
+.sub-h .snum{font-family:var(--f-ia);font-size:.85rem;font-weight:700;color:var(--accent)}
+.sub-h .sk{font-family:var(--f-ia);font-size:.85rem;font-weight:400;color:var(--muted)}
+.chapter-band{text-align:center;padding-block:64px 24px}
+.chapter-band .ch-title{font-size:clamp(1.9rem,6vw,2.6rem);margin-top:.2em}
+.mula .exp .stk.first{margin-top:0;padding-top:0;border-top:0}
+.point.stk-pt .lbl{color:var(--accent)}
+.mula .exp .stk.pv3 .lbl{color:var(--ans)}
+.mula .exp .stk.pv3 p{margin:0}
+.mula .exp .stk.tz .lbl,.howto b.tzb{color:var(--tz)}
+.mula .exp .stk.tz p{margin:0 0 .5em}
+.mula .exp .stk.tz p:last-child{margin-bottom:0}
+.mula .exp .stk.tz b{color:var(--tz);font-weight:700}
+.tznote{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--tz);border-radius:10px;padding:12px 16px;margin-top:1.2em;font-size:.92rem;line-height:1.85}
+.tznote h3{margin-top:0;color:var(--tz);font-size:1.05rem}
+.tznote ul{margin:.3em 0 0;padding-left:1.2em}
+.tznote li{margin-bottom:.35em}
+nav.toc a.chp{background:var(--accent);color:var(--card);border-color:var(--accent);font-weight:700}
+
+
+/* additions for the Tattvasaṃgraha page */
+.mula .tr blockquote.q{margin:.5em 0 .6em 1.2em;padding:2px 0 2px 12px;border-left:2px solid var(--line);color:var(--ink)}
+.mula .tr blockquote.q p{margin:0 0 .3em}
+.mula .tr p.cl{margin-top:-.3em}
+.mula .tr ol.lab{list-style:none;margin:.4em 0;padding:0 0 0 2.6em}
+.mula .tr ol.lab li{position:relative;margin:.2em 0}
+.mula .tr ol.lab li>.n{position:absolute;left:-2.6em;width:2.4em;text-align:right;color:var(--muted)}
+.mula .tw{overflow-x:auto;max-width:100%;margin:.5em 0}
+.mula .tr,.mula .exp{min-width:0;overflow-wrap:anywhere}
+.mula table.trt{width:auto;font-size:.86rem;border-collapse:collapse}
+.mula table.trt td{padding:2px 10px;border-bottom:0}
+.mula table.trt td.br{border-right:1px solid var(--line)}
+.mula table.trt td.bt{border-top:1px solid var(--line)}
+.mula table.trt td.bl{border-left:1px solid var(--line)}
+.mula table.trt td.ac{text-align:center} .mula table.trt td.ar{text-align:right}
+.mula .exp p{margin:0 0 .4em;line-height:1.85}
+.mula .exp p:last-child{margin-bottom:0}
+.mula :target{background:var(--gold-soft);border-radius:4px}
+.mula .ref a{color:var(--muted)}
+.mula .tr blockquote.trv,.mula .tr .vn{all:unset}
+
+</style>
+</head>
+<body>
+<p class="bt-nav" style="font-family:'Zen Kaku Gothic New',sans-serif;font-size:.9rem;margin:1rem max(1rem,calc(50% - 23rem));padding:0"><a href="index.html">対訳の目次</a>　｜　<a href="../mimamsakaustubha-kadan.html#k1-3-2">目次と詳しい科段</a>　｜　<a href="../index.html">資料一覧</a></p>
+<nav class="toc" aria-label="目次">
+  <ol>
+    <li><a href="#intro">入口</a></li><li><a href="#map">全体の地図</a></li><li><a href="#kada">科段</a></li><li><a href="#s1"><b>1</b>矛盾の論題前主張：矛盾しても認…</a></li><li><a href="#s2"><b>2</b>矛盾の論題『バーシュヤ』の定説</a></li><li><a href="#s3"><b>3</b>矛盾の論題『ヴァールッティカ』…</a></li><li><a href="#s4"><b>4</b>矛盾の論題経の読み直しと、仏典…</a></li>
+  </ol>
+</nav>
+
+<header class="hero wrap">
+  <div class="eyebrow">ミーマーンサーを読む</div>
+  <h1>Mīmāṃsākaustubha 対訳（十）</h1>
+  <p class="deva-title" lang="sa">मीमांसाकौस्तुभः — विरोधाधिकरणम्</p>
+  <p class="sub">カンダデーヴァ『ミーマーンサー・カウストゥバ』を，原文・和訳でテキスト順に読む</p>
+  <span class="sample">分冊10　矛盾の論題：聖典と食い違うスムリティ、仏典の無効（MS 1.3.3–4・刊本 pp.12–29）</span>
+  <p>スムリティが、手もとの聖典と食い違うときはどうするのでしょうか。例は、柱を布ですべて覆えという定め、四十八年の学習、Soma を買った祭主の食物を食べてよいという許し、の三つです。<strong>『バーシュヤ』</strong>はこれらを無効とし、布への貪欲などが動機だと疑います。<strong>『ヴァールッティカ』</strong>は、三つともじつは根の聖典があると示し、「根を自分の目で見るまでは<strong>実行を控えるだけ</strong>」と経を読み直します。末尾は、仏典などがなぜダルマの認識根拠と認められないかの議論です。任意選択の<strong>八つの瑕疵</strong>も、ここで説明されます。</p>
+  <p>このページでは，経（金色の線）と注を刊本の順に並べ，サンスクリットからの和訳を対照させました。必要に応じて「解説」を付けています。</p>
+</header>
+
+<main>
+<section id="intro" class="first wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">まず30秒で</h2></div>
+  <dl class="facts">
+    <div><dt>経</dt><dd>Jaimini（ジャイミニ）『ミーマーンサー・スートラ』（MS）<br><small>番号は刊本の印刷による。誤植は直し，解説に記した</small></dd></div>
+    <div><dt>注釈</dt><dd>Khaṇḍadeva（カンダデーヴァ）『ミーマーンサー・カウストゥバ』（MK）<br><small>17世紀のバーッタ派の学匠。経に沿って，先行の諸注を新ニヤーヤの術語で吟味する。1.2 から 3.3 までが残る</small></dd></div>
+    <div><dt>底本</dt><dd>Chowkhamba Sanskrit Series, Benares 1933 の刊本<br><small>OCR を刊本の画像と照合して整えたテキスト。明らかな誤植は文脈によって正し，意味にかかわるものは解説に記した。推定の読みは「試読」とした</small></dd></div>
+    <div><dt>省いたもの</dt><dd>編者の脚注<br><small>異読と典拠の注。必要なものだけ解説で触れた（「脚注」とあるもの）。本文中の注番号も省いた</small></dd></div>
+    <div><dt>和訳</dt><dd>このページのためにサンスクリットから訳したもの<br><small>［　］は訳者の補い，（　）は言い換え・原語。【問】【答】は対論の話者の区別</small></dd></div>
+    <div><dt>この対訳</dt><dd>42のブロック<br><small>経ごとに分け，注は論の切れ目でまとめた。本文は省略していない</small></dd></div>
+  </dl>
+
+  <h3>このページの読み方</h3>
+  <div class="howto">
+    <div><b>番号</b>各ブロック左上の <span class="ia">MS 1.2.1</span> は経，<span class="ia">MK</span> は注釈。<span class="pg">p.14</span> は刊本のページ。「科段」は<a href="../mimamsakaustubha-kadan.html">詳しい科段</a>の同じ箇所へのリンク</div>
+    <div><b>原文</b>デーヴァナーガリー。経は金色の線のブロック。注釈は青緑の線</div>
+    <div><b>和訳</b>サンスクリットからの訳。注釈の中の引用は「　」で示した</div>
+    <div><b>解説</b>灰色の欄。論の流れ，術語，論敵，典拠を短く説明した</div>
+  </div>
+</section>
+
+<section id="map" class="wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">全体の地図</h2><span class="sub">経の順にしたがって分けた。右の列はその節の小見出し</span></div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>節</th><th>見出し</th><th>経</th><th>刊本</th><th>小見出し</th></tr></thead>
+      <tbody><tr><td class="num">1</td><td class="k"><a href="#s1">矛盾の論題（1）前主張：矛盾しても認識根拠である</a></td><td class="num">経1.3.3</td><td class="num">pp.12–14</td><td class="sm">—</td></tr><tr><td class="num">2</td><td class="k"><a href="#s2">矛盾の論題（2）『バーシュヤ』の定説</a></td><td class="num">経1.3.4–4</td><td class="num">pp.14–20</td><td class="sm">知りたいという欲求がなければ推論は起こらない・任意選択には八つの瑕疵がある・願望法の意味が「実現手段であること」だとしても・範囲を分ける解釈の退け・経4：貪欲などの動機が見られる</td></tr><tr><td class="num">3</td><td class="k"><a href="#s3">矛盾の論題（3）『ヴァールッティカ』の批判</a></td><td class="num">—</td><td class="num">pp.20–25</td><td class="sm">根の聖典がないと言う証拠はない・退けるものも成り立たない・三つの例には実際に根の聖典がある・『ヴァールッティカ』の別解とその検討</td></tr><tr><td class="num">4</td><td class="k"><a href="#s4">矛盾の論題（4）経の読み直しと、仏典などの無効</a></td><td class="num">—</td><td class="num">pp.25–29</td><td class="sm">根が見つかるまで実行しないだけである・別解：仏典などは認識根拠か</td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="kada" class="wrap kada">
+  <div class="sec-head"><h2 style="grid-column:1/-1">この冊の科段</h2><span class="sub">このページのために立てた見出しを階層順に並べた。項目をクリックすると本文のその箇所へ移る</span></div>
+  <details open><summary>科段を開く／閉じる</summary>
+  <ol><li class="l1"><a href="#s1"><span class="n">1</span>矛盾の論題（1）前主張：矛盾しても認識根拠である</a><span class="s" lang="sa">विरोधाधिकरणम्</span></li><li class="l1"><a href="#s2"><span class="n">2</span>矛盾の論題（2）『バーシュヤ』の定説</a><span class="s" lang="sa">भाष्यकारसिद्धान्तः</span><ol><li class="l2"><a href="#h2-1"><span class="n">2.1</span>知りたいという欲求がなければ推論は起こらない</a><span class="s" lang="sa">जिज्ञासा</span></li><li class="l2"><a href="#h2-2"><span class="n">2.2</span>任意選択には八つの瑕疵がある</a><span class="s" lang="sa">विकल्पस्याष्टदोषाः</span></li><li class="l2"><a href="#h2-3"><span class="n">2.3</span>願望法の意味が「実現手段であること」だとしても</a><span class="s" lang="sa">इष्टसाधनत्वपक्षेऽपि</span></li><li class="l2"><a href="#h2-4"><span class="n">2.4</span>範囲を分ける解釈の退け</a><span class="s" lang="sa">विषयव्यवस्थानिरासः</span></li><li class="l2"><a href="#h2-5"><span class="n">2.5</span>経4：貪欲などの動機が見られる</a><span class="s" lang="sa">हेतुदर्शनात्</span></li></ol></li><li class="l1"><a href="#s3"><span class="n">3</span>矛盾の論題（3）『ヴァールッティカ』の批判</a><span class="s" lang="sa">वार्त्तिककारमतम्</span><ol><li class="l2"><a href="#h3-1"><span class="n">3.1</span>根の聖典がないと言う証拠はない</a><span class="s" lang="sa">साधकाभावनिरासः</span></li><li class="l2"><a href="#h3-2"><span class="n">3.2</span>退けるものも成り立たない</a><span class="s" lang="sa">बाधकसद्भावनिरासः</span></li><li class="l2"><a href="#h3-3"><span class="n">3.3</span>三つの例には実際に根の聖典がある</a><span class="s" lang="sa">उदाहरणानां प्रत्यक्षश्रुतिमूलत्वम्</span></li><li class="l2"><a href="#h3-4"><span class="n">3.4</span>『ヴァールッティカ』の別解とその検討</a><span class="s" lang="sa">सङ्कल्पविधिपक्षः</span></li></ol></li><li class="l1"><a href="#s4"><span class="n">4</span>矛盾の論題（4）経の読み直しと、仏典などの無効</a><span class="s" lang="sa">सूत्रयोजना बाह्यस्मृत्यप्रामाण्यं च</span><ol><li class="l2"><a href="#h4-1"><span class="n">4.1</span>根が見つかるまで実行しないだけである</a><span class="s" lang="sa">अननुष्ठानलक्षणाप्रामाण्यम्</span></li><li class="l2"><a href="#h4-2"><span class="n">4.2</span>別解：仏典などは認識根拠か</a><span class="s" lang="sa">शाक्यादिग्रन्थाप्रामाण्यम्</span></li></ol></li></ol>
+  </details>
+</section>
+
+<section id="s1" class="wrap first">
+  <div class="sec-head"><span class="sec-no">1</span><h2>矛盾の論題（1）前主張：矛盾しても認識根拠である</h2><span class="sub"><span class="ia" lang="sa">विरोधाधिकरणम्</span> <span class="pg">経1.3.3・pp.12–14</span> <a href="../mimamsakaustubha-kadan.html#k1-3-2">科段 1.3.2</a></span></div>
+<div class="mula" id="b1">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-2">科段 1.3.2</a> <span class="pgref">p.12</span></span>
+  <div class="src deva" lang="sa"> अथ विरोधाधिकरणम् ॥</div>
+  <div class="tr"><p>（2）さて、矛盾の論題。</p></div>
+</div>
+<div class="mula sutra" id="b2">
+  <span class="ref">MS 1.3.3 <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-2">科段 1.3.2</a> <span class="pgref">p.12</span></span>
+  <div class="src deva" lang="sa">विरोधे त्वनपेक्षं स्यादसति ह्यनुमानम् ॥ ॥ १-३-३ ॥</div>
+  <div class="tr"><p>しかし、［聖典と］矛盾するときは、［そのスムリティは］顧みられるべきでない。［矛盾が］ないときに、［聖典の］推論があるからである。（定説1）</p></div>
+</div>
+<div class="mula" id="b3">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-2-1">科段 1.3.2.1</a> <span class="pgref">p.12</span></span>
+  <div class="src deva" lang="sa">अत्र याः प्रत्यक्षश्रुतिविरुद्धाः स्मृतयः ‘औदुम्बरी सर्वा परिवेष्टयितव्या ’ ‘अष्टाचत्वारिंशद्वर्षाणि वेदब्रह्मचर्य’ ‘क्रीतराजको भोज्यान्नः’ इत्याद्याः ताः प्रमाणमप्रमाणं वेति संदेहः । पादाध्यायसंगती स्पष्टे । अपवादिकीत्वनन्तरा ।</div>
+  <div class="tr"><p>（主題・疑い・関連）</p><p>ここで、知覚できる聖典と矛盾するスムリティ、［すなわち］「Udumbara［の柱］は、すべて覆われるべきである」「四十八年のあいだ、ヴェーダの梵行を［行うべし］」「王（Soma）を買った者の食物は、食べてよい」などは、認識根拠であるか、認識根拠でないか、という疑いがある。</p><p>章と課との関連は、明らかである。直前［の論題］との［関連］は、例外（apavāda）によるものである。</p></div><div class="exp"><span class="lbl">解説</span><p>Udumbara の柱は、ソーマ祭の座小屋（Sadas）の中央に立てる Udumbara 材の柱。三例はそれぞれ、(1)「Udumbara の柱に触れて歌うべし」、(2)「息子が生まれ、髪の黒い者は、火を設置すべし」、(3)「潔斎者の食物を食べるべきでない」「Agni-Soma の［獣祭］が完了したとき、祭主の家で食べてよい」という聖典と矛盾する。</p></div>
+</div>
+<div class="mula" id="b4">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-2-2">科段 1.3.2.2</a> <span class="pgref">pp.12–13</span></span>
+  <div class="src deva" lang="sa">तत्र उत्सूत्रः पूर्वः पक्षः । यथा हि शिष्टत्रैवर्णिकप्रणीतत्वादष्टकादिस्मृतीनां श्रुतिमूलत्वाङ्गीकारेण भ्रान्त्यादिमूलत्वम् नाश्रितं तथा प्रत्यक्षश्रुतिविरोधेऽपि मन्वादिप्रणीतत्वाविशेषात्तन्नाश्रयितुं युक्तम् । अन्यथा ह्यनाश्वासान्मन्वाद्युक्तं सर्वमेवाप्रमाणं भवेत् । न च श्रुतिविरोधस्यैवान्यत्र श्रुतिमूलत्वाभावसाधकस्याभावान्न भ्रान्त्यादिमूलकत्वकल्पनावसरः । प्रत्यक्षश्रुतिविरोधस्य ग्रहणाग्रहणादिषु बहुशो दर्शनेन अनैकान्त्यादभावसाधकत्वानुपपत्तेः, अतः ‘औदुंबरी स्पृष्टोद्गायेत्’ इति श्रुत्या सर्ववेष्टनस्मृतेः, ‘जातपुत्रः कृष्णकेशोऽग्नीनादधीत’ इत्यनया च अष्टाचत्वारिंशद्वर्षब्रह्मचर्यस्मृतेः, ‘न दीक्षितस्यान्नमश्नीयात्’ इति निषेधापेक्षितावधिसमर्पिकया च ‘अग्नीषोमीये संस्थिते यजमानस्य गृहेऽशितव्यम्’ इत्यनया राजक्रयावधिकत्वस्मृतेः विरोधेऽपि प्रमाणत्वोपपत्तिः । विकल्पाङ्गीकाराच्च विरोधपरिहारः ।</div>
+  <div class="tr"><p>そこで、経にない前主張は、次のとおり。というのも、学識ある上位三階級の人々が著したので、Aṣṭakā などのスムリティは聖典を根とすると認めて、錯誤などを根とすることには依らなかった。それと同じように、知覚できる聖典と矛盾するときにも、マヌなどが著したものであることに違いはないので、それに依るのは正しくない。そうでなければ、信頼できないことから、マヌなどの述べたことはすべて、認識根拠でないことになるであろう。</p><p>【問】聖典との矛盾だけが、聖典を根とすることがないのを証明する。ほかの場合には、それがないので、錯誤などを根とすると想定する余地はない。</p><p>【答】そうではない。知覚できる聖典どうしの矛盾は、［Ṣoḍaśin の杯を］汲むことと汲まないことなどについて、しばしば見られるので、確定的でないから、［根が］ないことを証明することは成り立たないからである。</p><p>だから、「Udumbara［の柱］に触れて歌うべし」という聖典と、すべて覆うことのスムリティとが［矛盾し］、「息子が生まれ、髪の黒い者は、火を設置すべし」というこれと、四十八年の梵行のスムリティとが［矛盾し］、「潔斎者の食物を食べるべきでない」という禁止が必要とする、期限を与える「Agni-Soma の［獣祭］が完了したとき、祭主の家で食べてよい」というこれと、王を買うことを期限とするスムリティとが矛盾しても、認識根拠であることが成り立つ。また、任意選択を認めることによって、矛盾が解消される。</p></div>
+</div>
+<div class="mula" id="b5">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-2-2-2">科段 1.3.2.2.2</a> <span class="pgref">p.13</span></span>
+  <div class="src deva" lang="sa">नचैवं—स्मृतेः श्रुत्यधीनत्वेन मन्थरप्रवृत्तित्वात् मन्थरस्यापि च प्रथमतरप्रवृत्तेन बाधानंगीकारे श्रौतेनापि लैङ्गिकस्य बाधानापत्तिरितिवाच्यम् । युक्तं हि ‘ऐन्द्र्या गार्हपत्य’मित्यनया प्रत्यक्षश्रुत्या गार्हपत्याङ्गत्वेनैव मंत्रस्य नैराकाङ्क्ष्ये आकाङ्क्षामूलिकाया लैंगिकश्रुतेरेवाकल्पनान्मूलोच्छेदलक्षणं लिङ्गादेर्बाधतम्, प्रकृते तु स्पर्शश्रुत्या वेष्टनस्मृतेर्मूलाकाङ्क्षाया अनुच्छेदान्न मूलोच्छेदलक्षणो बाधः संभवतीति मन्थराया अपि स्मृतेः श्रुतिकल्पकत्वेन प्रामाण्याविघातः; अत एव प्रबलेनोपदेशेन धर्माणां प्रकृत्यङ्गत्वावगमेऽपि विकृत्याकाङ्क्षानुच्छेदाद्दुर्बलस्यापि अतिदेशस्य न बाधनम् ।</div>
+  <div class="tr"><p>【問】そうすると、スムリティは聖典に依存するので、遅く働く。遅いものであっても、もっとも早く働いたものによって取り消されないと認めるなら、［直接の］明言によるものによっても、徴証によるものが取り消されないことになってしまう。</p><p>【答】そう言うことはできない。「Indra の［ṛc］によって Gārhapatya に［近侍する］」という、この知覚できる明言によって、Gārhapatya の補助要素であるとだけ、マントラの期待が満たされるとき、期待を根とする、徴証による明言は、想定されないことだけから、根を断つことを特徴とする、徴証などの取り消しが、正しい。しかしいまの場合は、触れることの聖典によって、覆うことのスムリティの、根への期待は断たれないので、根を断つことを特徴とする取り消しはありえない。だから、遅いものであっても、スムリティは、聖典を想定させるものとして、認識根拠であることが損なわれない。</p><p>だからこそ、強い教示によって、諸属性が基本祭の補助要素であると知られても、派生祭の期待は断たれないので、弱い類推適用も取り消されない。</p></div>
+</div>
+<div class="mula" id="b6">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-2-2-2">科段 1.3.2.2.2</a> <span class="pgref">p.13</span></span>
+  <div class="src deva" lang="sa">नचैवं श्रुत्या गार्हपत्याङ्गत्वावगमेन मन्त्रस्याकाङ्क्षानिवृत्तावपि विकृतिवदिन्द्रस्याप्याकाङ्क्षानुच्छेदाल्लिङ्गस्य श्रुतिकल्पकत्वोपपत्तेर्बाधानापत्तिः; इन्द्रस्य ध्यानाद्युपायान्तरेणापि स्मारकाकाङ्क्षानिवृत्तेति विकृतिवैषम्यात् । अतो विकृत्याकाङ्क्षावत् स्मृतेः मूलाकाङ्क्षाया अनिवृत्तेः श्रुतिकल्पकत्वाविघाताद्विकल्पो युक्त एव । अत एव शैत्यानुमान इवात्र न प्रमेयापहारलक्षणोऽपि बाधः शंक्यः; न हि तत्र विकल्पेन विरोधपरिहारः संभवति, वस्तुनि विकल्पासंभवात् । स्वरूपेण च शैत्यौष्ण्ययोः परस्परात्यन्ताभावसमानाधिकरणयोर्विरोधस्य प्रत्यक्षसिद्धत्वात् विरोधे चौष्ण्यप्रत्यक्षेणाग्नेर्विपक्षत्वावगतौ तद्वत्तिहेतोर्व्याप्तिविरहाद्युक्तः शैत्यानुमानस्य प्रमेयापहारलक्षणो बाधः । इह तु स्पर्शवेष्टनयोः स्वरूपेण परस्परात्यन्ताभावसमानाधिकरणयोरपि विकल्पेनानुष्ठानसंभवान्न स्मार्त्तविधेरनुष्ठापनरूपस्य प्रमेयस्यापहारः ।</div>
+  <div class="tr"><p>【問】そうすると、明言によって Gārhapatya の補助要素であると知られ、マントラの期待が止んでも、派生祭と同じように、Indra の期待も断たれないので、徴証が聖典を想定させるものであることが成り立ち、取り消されないことになってしまう。</p><p>【答】そうではない。Indra については、想起させるものへの期待は、思念などのほかの手段によっても止むので、派生祭とは事情が同じでないからである。</p><p>だから、派生祭の期待と同じように、スムリティの、根への期待は止まないので、聖典を想定させるものであることが損なわれず、任意選択が、まさに正しい。</p><p>だからこそ、［火の］冷たさの推論のように、ここで、対象を奪うことを特徴とする取り消しを疑うこともできない。というのも、そこでは、任意選択によって矛盾を解消することはありえない。事物については、任意選択はありえないからである。そして、それ自体として、互いの絶対的な非存在と同じ拠り所をもつ、冷たさと熱さとの矛盾は、知覚によって成り立っているので、矛盾があるとき、熱さの知覚によって、火が反対例（vipakṣa）であると知られれば、それをもつものの理由には、遍充が欠ける。だから、冷たさの推論に、対象を奪うことを特徴とする取り消しがあるのは、正しい。しかしここでは、触れることと覆うこととは、それ自体としては、互いの絶対的な非存在と同じ拠り所をもつとしても、任意選択によって実行することがありうるので、実行させることという形の、スムリティの規定の対象は、奪われない。</p></div><div class="exp"><span class="lbl">解説</span><p>「火は冷たい、物体であるから、水のように」という推論は、火の熱さの知覚によって覆される。これは、認識の対象（冷たさ）そのものが奪われる型の取り消し。一方、マントラの徴証の取り消しは、聖典の想定という根を断つ型の取り消しである。</p></div>
+</div>
+<div class="mula" id="b7">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-2-2-3">科段 1.3.2.2.3</a> <span class="pgref">pp.13–14</span></span>
+  <div class="src deva" lang="sa">येषां तु मते इष्टसाधनत्वमेव लिङर्थः तेषामसत्यप्यनुष्ठाने साधनत्वरूपायाः शक्तेः अरण्यस्य दण्ड इव स्मार्तविधिनिष्ठाया अनपायात्स्मार्तविधेः शक्तिरूपस्य प्रमेयस्यानपहारः स्पष्ट एव । एवं तावत्सत्यपि विरोधे विकल्पेन तत्परिहार उक्तः । अथ वा वेष्टनस्मृतेर्द्वित्रांगुलव्यतिरिक्तविषयत्वात् स्पर्शश्रुतेश्च तन्मात्रविषयत्वात् चाण्डालादिस्पर्शे वस्त्रान्तरितेऽपि स्पर्शव्यवहारात्सर्वोदुंबरीवेष्टनेऽपि वा स्पर्शोपपत्तेः कृष्णकेशाधानश्रुत्यष्टाचत्वारिंशद्वत्सरब्रह्मचर्यस्मृत्योश्च गार्हस्थ्ययोग्यायोग्यविषयकत्वात्कृष्णकेशत्वादेर्वा कस्मिंश्चित्पुरुषे अष्टाचत्वारिंशद्वर्षोत्तरमपि संभवात् राजक्रयाग्नीषोमीयावध्योश्चापदनापद्विषयत्वाद्विरोधपरिहारः कार्यः । तस्मान्न तावत् प्रत्यक्षश्रुतिविरोधः स्मृतेः अप्रामाण्यबीजम् । लोभाद्युत्प्रेक्षयात्वप्रामाण्योक्तिरष्टकादिस्मृतेरप्यप्रामाण्यापत्तेः अयुक्तेति प्राप्ते—</div>
+  <div class="tr"><p>一方、「望ましいものの実現手段であること」だけが、願望法［の語尾］の意味であるとする人々の説では、実行されなくても、森にある杖に［壺をつくる能力がある］ように、スムリティの規定に宿る、実現手段であることという形の能力は去らないので、スムリティの規定の、能力の形をとる対象が奪われないことは、まったく明らかである。</p><p>このように、まず、矛盾があっても、任意選択によってそれを解消することが述べられた。</p><p>あるいは、［次のように矛盾を解消すべきである］。覆うことのスムリティは、二、三指幅以外を対象とし、触れることの聖典は、それだけを対象とするからである。また、賤民（caṇḍāla）などに触れることについて、布を隔てていても「触れる」という言い方があるので、Udumbara の柱をすべて覆っても、触れることが成り立つからである。また、黒髪のときに［火を］設置する聖典と、四十八年の梵行のスムリティとは、家住期にふさわしい者とふさわしくない者とを対象とするからである。あるいは、ある人については、四十八年の後でも、髪が黒いことなどがありうるからである。また、王を買うことと、Agni-Soma の［獣祭］との二つの期限は、窮境と、窮境でない場合とを対象とするからである。</p><p>だから、まず、知覚できる聖典との矛盾は、スムリティが認識根拠でないことの種ではない。また、貪欲などを推量することによって、認識根拠でないと述べることは、Aṣṭakā などのスムリティも認識根拠でないことになってしまうので、正しくない。以上が［前主張として］得られたとき、</p></div>
+</div>
+</section>
+<section id="s2" class="wrap">
+  <div class="sec-head"><span class="sec-no">2</span><h2>矛盾の論題（2）『バーシュヤ』の定説</h2><span class="sub"><span class="ia" lang="sa">भाष्यकारसिद्धान्तः</span> <span class="pg">経1.3.4–4・pp.14–20</span> <a href="../mimamsakaustubha-kadan.html#k1-3-2-2-3">科段 1.3.2.2.3</a></span></div>
+<h3 class="sub-h" id="h2-1"><span class="snum">2.1</span>知りたいという欲求がなければ推論は起こらない<span class="sk" lang="sa">जिज्ञासा</span></h3>
+<div class="mula" id="b8">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-2-2-3">科段 1.3.2.2.3</a> <span class="pgref">p.14</span></span>
+  <div class="src deva" lang="sa">भाष्यकारेण तावदेवं सिद्धान्तितम् । तथाहि—सर्वत्र धूमादिदर्शनानन्तरं व्याप्त्यादिस्मरणे सत्यपि जिज्ञासाविरहे अनुमित्यनुदयात् परोक्षज्ञानमात्रेऽनुमित्यर्थापत्त्योरेव वा जिज्ञासायाः कारणत्वमवसीयते । अतश्च स्पर्शश्रुत्याऽवेष्टितत्वरूपेणौदुम्बर्याः परिच्छिन्नत्वात् वेष्टनविषयजिज्ञासाया विरहेण सत्यपि स्मरणरूपेऽनुमापके न मूलश्रुत्यनुमित्युदयः । अत एव शैत्यानुमाने न केवलं व्याप्तिविघटनेनैवानुमित्युदयः, किन्तु जिज्ञासाविरहादपि स इति द्रष्टव्यम् । अत एव लिङ्गादिवत् शैत्यानुमितावपि जिज्ञासारूपकल्पनामूलोच्छेदादेव बाधोपपत्तेः प्रमेयापहारलक्षणबाधप्रकारविषयाभावात् बाधद्वैविध्यानापत्तिरप्यदोषः ।</div>
+  <div class="tr"><p>『バーシュヤ』の作者は、まず、次のように定説を立てた。すなわち、すべての場合に、煙などを見た後で、遍充などを想起しても、知りたいという欲求（jijñāsā）がなければ、推論知は生じない。だから、間接的な知の全般について、あるいは推論知と含意だけについて、知りたいという欲求が原因であると確定される。</p><p>だから、触れることの聖典によって、Udumbara［の柱］は、「覆われていないもの」という形で確定されているので、覆うことを対象とする、知りたいという欲求がない。だから、想起の形をとる、推論させるもの（スムリティ）があっても、根である聖典の推論知は生じない。</p><p>だからこそ、冷たさの推論でも、遍充が崩れることだけによって推論知が生じないのではなく、知りたいという欲求がないことによっても、それはそうであると見るべきである。だからこそ、徴証などと同じように、冷たさの推論知についても、知りたいという欲求の形をとる、想定の根が断たれることだけによって、取り消しが成り立つ。だから、対象を奪うことを特徴とする取り消しの種類には、当てはまるものがないので、取り消しが二種類でなくなってしまうことも、瑕疵ではない。</p></div>
+</div>
+<div class="mula" id="b9">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-2-2-4">科段 1.3.2.2.4</a> <span class="pgref">pp.14–15</span></span>
+  <div class="src deva" lang="sa">केचित्तु—शैत्याद्यनुमितौ जिज्ञासायाः प्रमेयकल्पनामूलत्वेऽपि प्रमाणस्य द्रव्यत्वादिहेतोः वेष्टनस्मृतेर्वा क्लृप्तत्वेन तन्मूलत्वाभावात् प्रमेयापहारलक्षणबाधप्रकारविषयत्वं शैत्यानुमितेर्वेष्टनस्मृत्या श्रुत्यनुमितेश्च युक्तम् । लिङ्गादौ तु मन्त्राद्याकाङ्क्षाया इन्द्राद्यङ्गत्वबोधकश्रुतिरूपप्रमाणकल्पनामूलत्वेन अङ्गत्वरूपप्रमेयकल्पनामूलत्वाभावात् कल्पनामूलोच्छेदलक्षणबाधप्रकारविषयत्वमिति वदन्ति । तन्न; शैत्यानुमितौ तावदौष्ण्यप्रत्यक्षेण व्याप्तेरेव विघटितत्वात्प्रमाणमक्लृप्तम् । वेष्टनोदाहरणेऽपि वेष्टनं वा प्रमेयं तवाभिप्रेतं? तद्विषयिणीश्रुतिर्वा? आद्ये लिङ्गादिवदेव श्रुतिः तत्र प्रमाणं, न तु स्मृतिः । अतश्च जिज्ञासाया मन्त्राकाङ्क्षावत् श्रुतिरूपप्रमाणकल्पकत्वमेव, स्मृतिरपि लिङ्गादिस्थानीया तत्कल्पिकैव । अन्त्ये लिङ्गादिकल्प्यश्रुतेरपि तद्वदेव प्रमेयत्वापत्तिः । तस्माद्द्वैविध्याभावेऽपि न कश्चिद्दोष इत्येव द्रष्टव्यम् । द्वैविध्यांगीकारेऽपि वा सामान्यविशेषादिरूपे बाधे प्रमाणस्य सामान्यशास्त्रस्य क्लृप्तत्वेन जिज्ञासिततयोदयायोगात् पदहोमेप्याहवनीयप्राप्तिरूपः प्रमेयापहाररूप एव प्रकारोंगीक्रियते इति सोऽस्य विषयः, न तु शैत्यानुमानम्, वेष्टनस्मृतिर्वा ॥</div>
+  <div class="tr"><p>ある人々は言う。「冷たさなどの推論知では、知りたいという欲求が、対象の想定の根であるとしても、認識根拠である『物体であること』などの理由、あるいは覆うことのスムリティは、確立しているので、それ（欲求）を根とすることがない。だから、冷たさの推論知と、覆うことのスムリティによる聖典の推論知とは、対象を奪うことを特徴とする取り消しの種類に当てはまるのが、正しい。しかし徴証などでは、マントラなどの期待は、Indra などの補助要素であることを知らせる聖典という形の、認識根拠の想定の根であって、補助要素であることという形の、対象の想定の根ではない。だから、想定の根を断つことを特徴とする、取り消しの種類に当てはまる」と。</p><p>それは正しくない。冷たさの推論知では、まず、熱さの知覚によって、遍充そのものが崩されているので、認識根拠は確立していない。覆うことの例でも、あなたが認める対象は、覆うことか、それとも、それを対象とする聖典か。前者なら、徴証などとまったく同じように、聖典がそれについての認識根拠であって、スムリティではない。だから、知りたいという欲求は、マントラの期待と同じように、聖典の形をとる認識根拠を想定させるものにほかならず、スムリティも、徴証などの位置にあって、それを想定させるものにほかならない。後者なら、徴証などから想定される聖典も、それとまったく同じように、対象であることになってしまう。</p><p>だから、二種類でないとしても、何の瑕疵もない、とだけ見るべきである。あるいは、二種類であると認めるとしても、一般と特殊などの形の取り消しでは、認識根拠である、一般の教えは、確立したものなので、知りたいと望まれるものとして生じることに適さない。だから、［第七歩で献供する］足跡の献供（padahoma）でも、Āhavanīya［火］が得られることという形の、対象を奪うという種類だけを認める。だから、それがこれに当てはまるのであって、冷たさの推論や、覆うことのスムリティではない。</p></div><div class="exp"><span class="lbl">解説</span><p>「Āhavanīya で献供すべし」（一般）と「［牝牛の］足跡で献供すべし」（特殊）。一般の規定は直接の聖典として確立しているので、根を断たれるのでなく、足跡の献供という対象だけを奪われる。</p></div>
+</div>
+<h3 class="sub-h" id="h2-2"><span class="snum">2.2</span>任意選択には八つの瑕疵がある<span class="sk" lang="sa">विकल्पस्याष्टदोषाः</span></h3>
+<div class="mula" id="b10">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-2-3">科段 1.3.2.3</a> <span class="pgref">p.15</span></span>
+  <div class="src deva" lang="sa">न च—शैत्यानुमानादौ वस्तुनि विकल्पासंभवादगत्या युक्तो बाधः, स्मृतेस्तु कार्यप्रमेयतया विकल्पेनाप्युभयोपपत्तौ बाधांगीकरणमन्याय्यमिति—वाच्यम् । विकल्पस्यैव तावदष्टदोषदुष्टत्वेनान्याय्यत्वात् । तथाहि—व्रीह्यनुष्ठाने तावद्यवशास्त्रस्यैव निर्दोषस्य सतोऽननुष्ठापकत्वात् प्रतीतप्रामाण्यत्यागरूप एको दोषः, अप्रतीताप्रामाण्यकल्पनं च निष्प्रमाणकमपरम् । यद्यपि च सन्देहविपर्ययजनकत्वरूपमप्रामाण्यं सन्देहविपर्यययोर्दोषजन्यत्वाद्वेदे च तदसंभवात्कल्पयितुमप्यशक्यं, तथापि प्रामाण्याभावरूपमेवाप्रामाण्यं कल्प्यते, तस्य च प्रामाण्यानुपलंभप्रमाणकत्वात् यवशास्त्रे च प्रामाण्यस्य प्रत्यक्षमुपलभ्यमानत्वेन तदनुपलंभाभावादप्रमाणकत्वम् । तृतीयचतुर्थौ च पुनः यवानुष्ठानवेलायां यवशास्त्रस्यैव परित्यक्तप्रामाण्योज्जीवनात्कल्पिताप्रामाण्यत्यागाच्चापरौ दोषौ । एवं व्रीहिशास्त्रेऽपि चत्वारो दोषाः । एवमेते अष्टौ दोषाः ।</div>
+  <div class="tr"><p>【問】冷たさの推論などでは、事物について任意選択がありえないので、ほかに道がなく、取り消しが正しい。しかしスムリティについては、なされるべきことを対象とするので、任意選択によっても、両方が成り立つのに、取り消しを認めるのは、理に合わない。</p><p>【答】そう言うことはできない。まず、任意選択そのものが、八つの瑕疵によって損なわれているので、理に合わないからである。</p><p>すなわち、まず、米を実行するときには、大麦の教え自体は、瑕疵なく存在していながら、実行させるものではない。だから、［既に］理解された認識根拠性を捨てるという形の、一つの瑕疵がある。また、理解されていない、認識根拠でないことを想定するという、根拠のないもう一つの［瑕疵］がある。</p><p>たしかに、疑いや誤りを生じさせることという形の、「認識根拠でないこと」は、疑いと誤りが欠陥から生じるものであり、ヴェーダにはそれがありえないので、想定することもできない。しかしそれでも、認識根拠性がないことという形だけの、「認識根拠でないこと」が想定される。そしてそれは、認識根拠性が知覚されないことを認識根拠とするが、大麦の教えには、認識根拠性が直接に知覚されつつあるので、それが知覚されないことはないから、根拠がない。</p><p>そして、第三と第四は、さらに、大麦を実行する時に、大麦の教えそのものの、いったん捨てた認識根拠性をよみがえらせることと、想定した「認識根拠でないこと」を捨てることとの、もう二つの瑕疵である。</p><p>同じように、米の教えについても、四つの瑕疵がある。このように、これらが八つの瑕疵である。</p></div>
+</div>
+<div class="mula" id="b11">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-2-3-2">科段 1.3.2.3.2</a> <span class="pgref">pp.15–16</span></span>
+  <div class="src deva" lang="sa">यत्र द्वयोरपि तुल्यबलत्वं तत्र विकल्पव्यतिरेकेण गत्यभावादगत्याऽश्रीयते । यथा व्रीहियवादौ । न च तत्रापि प्रयोगविध्यवगतसर्वांगोपसंहारबलेन समुच्चयसंभवादगत्यभावः । यत्र हि विनियोगविधिवेलायां द्वयोः पदार्थयोरेकावान्तरोपकारजनकत्वमन्योन्यनैरपेक्ष्येणैवावगम्यते, यथा प्रयाजानुयाजादौ यथा वा दशानामपि क्रयाणामेकसोमप्राप्तौ, तत्र प्रयोगविधिः सर्वांगोपसंहारायालम् । यत्र तु विनियोगवेलायामेव दृष्टार्थत्वबलेन तृतीयाद्यवगतनैरपेक्ष्यबलेन वा नियमविधिबलेन वा एकस्मिन्नेव पुरोडाशनिष्पत्तिरूपावान्तरकार्ये नैरपेक्ष्येण साधनत्वावगतिः तत्र तदुत्तरकालकल्प्यप्रयोगविधिबलेन समुच्चयावगतिः निष्प्रमाणिका । यत्र तु न तुल्यबलत्वं तत्रान्यसापेक्षया स्मृत्या अन्यनिरपेक्षायाः प्रत्यक्षश्रुतेः पाक्षिकाप्रामाण्यस्य कल्पयितुमशक्यत्वान्न विकल्पांगीकरणं युक्तम् । न च तस्या अन्यसापेक्षत्वेऽपि आवश्यकस्मृतिमूलभूतया श्रुत्यैव पाक्षिकत्वापादनसंभवः । श्रुत्यनुमाने जिज्ञासाया अपि कारणत्वस्य स्थापितत्वेन तद्विरहे श्रुतिकल्पनस्यैवानुदयात् । किं च समशिष्टविकल्पस्थले एकानुष्ठाने इतरशास्त्रस्यापि निर्दोषत्वात्संशयविपर्ययज्ञानजनकत्वरूपाप्रामाण्यकल्पनासंभवादगत्या अप्रमाणकमपि प्रामाण्याभावरूपमप्रामाण्यमाश्रितम् । प्रत्यक्षश्रुत्यर्थानुष्ठाने तु स्मृतिशास्त्रस्य पौरुषेयत्वेन भ्रमजनकत्वरूपमुख्याप्रामाण्यस्यैव सप्रमाणकस्य संभवेन श्रुतिमूलत्वायोगादप्रामाण्यं तदवस्थमेव । न चैवं—यत्र प्रथमतः स्मृत्यर्थ एवानुष्ठितः तस्य स्मृतिमूलश्रुतिकल्पनायां बाधकाभावात्तदर्थानुष्ठाने च प्रत्यक्षश्रुतेर्निर्दोषत्वेन प्रामाण्याभावरूपस्यैवाप्रामाण्यस्य कल्पनाद्विकल्पोपपत्तिरिति—वाच्यम् । प्राक्कल्पितस्यापि श्रुतिमूलत्वस्य औत्तरकालिकेन पूर्वनिरपेक्षेण प्रत्यक्षश्रुतिदर्शनेन बाधोपपत्तेः । तस्मान्न तावदुभयोर्विध्योर्विकल्पेन विरोधपरिहारः ।</div>
+  <div class="tr"><p>両者の力が等しいところでは、任意選択のほかに道がないので、しかたなく［それに］依る。たとえば、米と大麦などである。</p><p>【問】そこでも、執行の規定から知られる、すべての補助要素をまとめることの力によって、併合がありうるので、道がないのではない。</p><p>【答】そうではない。というのも、配属の規定の時に、二つの事柄が、一つの中間の助けを生み出すことが、互いを必要としないものとしてではなく知られるところ、たとえば Prayāja・Anūyāja などのように、あるいは一つの Soma を得ることについての、十の代価のようなところ、そこでは、執行の規定は、すべての補助要素をまとめるのに足りる。</p><p>しかし、配属の時に、見られる目的をもつことの力によって、あるいは具格などから知られる「互いを必要としないこと」の力によって、あるいは制限規定の力によって、祭餅をつくることという形の、一つの中間の仕事について、互いを必要としないものとして、実現手段であると知られるところ、そこでは、それより後の時に想定される、執行の規定の力によって、併合が知られるというのは、根拠がない。</p><p>一方、力が等しくないところでは、ほかのものを必要とするスムリティによって、ほかのものを必要としない、知覚できる聖典が、一方の場合に認識根拠でないと想定することはできないので、任意選択を認めるのは正しくない。</p><p>【問】それ（スムリティ）がほかのものを必要とするとしても、必ずあるはずの、スムリティの根となった聖典だけによって、一方の場合とすることがありうる。</p><p>【答】そうではない。聖典を推論することについて、知りたいという欲求も原因であることが確立されたので、それがないとき、聖典の想定そのものが生じないからである。</p><p>さらに、等しく教えられたものどうしの任意選択の場合には、一つを実行するとき、ほかの教えも瑕疵がないので、疑いや誤りの知を生み出すことという形の、「認識根拠でないこと」を想定することはありえない。だから、ほかに道がなく、根拠がなくても、認識根拠性がないことという形の、「認識根拠でないこと」に依った。しかし、知覚できる聖典の意味を実行するときには、スムリティの教えは、人の手になるものなので、錯誤を生み出すことという形の、本来の意味の「認識根拠でないこと」が、根拠をもって、ありうる。だから、聖典を根とすることに適さないので、認識根拠でないことは、もとのままである。</p><p>【問】そうすると、最初に、スムリティの意味だけが実行されたところでは、それのスムリティの根である聖典を想定することに、妨げがない。また、それの意味を実行するとき、知覚できる聖典は瑕疵がないので、認識根拠性がないことという形だけの、「認識根拠でないこと」を想定するから、任意選択が成り立つ。</p><p>【答】そう言うことはできない。前に想定されたとしても、聖典を根とすることは、後の時の、前のものを必要としない、知覚できる聖典を見ることによって、取り消しが成り立つからである。</p><p>だから、まず、両方の規定の矛盾を、任意選択によって解消することはない。</p></div><div class="exp"><span class="lbl">解説</span><p>十の代価：Soma を買うときには、牝牛・山羊・金・布など十の物を差し出す。</p></div>
+</div>
+<h3 class="sub-h" id="h2-3"><span class="snum">2.3</span>願望法の意味が「実現手段であること」だとしても<span class="sk" lang="sa">इष्टसाधनत्वपक्षेऽपि</span></h3>
+<div class="mula" id="b12">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-2-3-3">科段 1.3.2.3.3</a> <span class="pgref">pp.16–17</span></span>
+  <div class="src deva" lang="sa">यदपि—इष्टसाधनत्वरूपलिङर्थवादिनां मते साधनत्वरूपायाः शक्तेररण्यस्थदण्डवदननुष्ठानेऽपि सत्वाच्छक्तिमात्रस्यैव च विधिप्रमेयत्वान्न स्मृतेरप्रामाण्यं—इति । तन्न, सर्वथाननुष्ठाने ‘सागरं तरेदि’ त्यादिवत् शक्तिसत्वे प्रामाणाभावात् । यदवच्छेदेन शक्तिस्तदवच्छिन्नस्य कदाचित्फलोपधाननैयत्याच्च ।</div>
+  <div class="tr"><p>ところで、「望ましいものの実現手段であることという形が願望法の意味であると述べる人々の説では、実現手段であることという形の能力は、森にある杖のように、実行されなくても存在し、能力だけが規定の対象であるので、スムリティは認識根拠でないことはない」と言われた。それは正しくない。まったく実行されないとき、「海を渡るべし」などと同じように、能力があることに、根拠がないからである。また、ある限定者によって能力があるなら、その限定者によって限定されたものが、いつか果報をもたらすことは、必ずそうだからでもある。</p></div>
+</div>
+<div class="mula" id="b13">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-2-3-3">科段 1.3.2.3.3</a> <span class="pgref">p.17</span></span>
+  <div class="src deva" lang="sa">किञ्चैवंवादिनां सामान्यविशेषादिबाध्यबाधकभावोऽपि दुर्घटः । पदहोमे आहवनीयाननुष्ठानेऽपि आहवनीयशक्तेरनपायात् । वस्तुतस्तु इष्टसाधनत्वस्य विध्याक्षेपादेवावगतिसिद्धेः वाच्यत्वकल्पने प्रमाणाभावः । प्रवर्तकव्यापाररूपप्रवर्तनायास्तु ‘देवदत्तो मां प्रवर्तयति’ इत्यनुभवसिद्धाया अनन्यलभ्यत्वाद्वाच्यत्वकल्पनमावश्यकम् । न च देवदत्तस्येष्टसाधनताबोधकत्वेनैव प्रवर्तकता, ‘देवदत्तस्त्वां गामानयेति वदती’त्यत्र यज्ञदत्तस्येष्टसाधनताबोधकत्वात् प्रवर्तकतापत्तेः । अतः इष्टसाधनत्वस्य लिङादिवाच्यत्वाभावात्प्रवृत्यनुकूलव्यापाररूपप्रवर्तनैव लिङादिवाच्या । विस्तरेण चेदमुपपादितमर्थवादाधिकरणे । प्रवृत्त्यनुकूलत्वमपि नात्यन्ताननुष्ठाने संभवति । नित्यस्य स्वरूपयोग्यस्य फलावश्यंभावनियमात्, तेन कादाचित्कफलोपहितत्वं विवक्षितम् । अतोऽवश्यमेकमात्रानुष्ठाने उक्तविधप्रवृत्यनुकूलव्यापारत्वरूपविधिप्रमेयासंभवात् अपरस्याप्रामाण्यमभ्युपगन्तव्यम् ।</div>
+  <div class="tr"><p>さらに、このように説く人々にとっては、一般と特殊などの、取り消されるものと取り消すものという関係も、成り立ちがたい。足跡の献供で、Āhavanīya が実行されなくても、Āhavanīya の能力は去らないからである。</p><p>じつのところは、「望ましいものの実現手段であること」は、規定の引き込みだけから知られることが成り立つので、それが表示対象であると想定することには、根拠がない。一方、発動させる者の働きという形の、「発動させる働き」は、「Devadatta が私を発動させている」という経験によって成り立っており、ほかからは得られないので、表示対象であると想定することが避けられない。</p><p>また、Devadatta は、望ましいものの実現手段であることを知らせる者であることだけによって、発動させる者であるのではない。「『Devadatta は、お前に、牛を連れて来いと言っている』というところで、Yajñadatta は、望ましいものの実現手段であることを知らせる者であるから、発動させる者であることになってしまうからである。</p><p>だから、「望ましいものの実現手段であること」は、願望法などの表示対象ではないので、発動に適う働きという形の、発動させる働きだけが、願望法などの表示対象である。これは、意義説明の論題で、詳しく根拠づけた。</p><p>「発動に適うこと」も、まったく実行されなければ、ありえない。常住なもので、それ自体としてふさわしいものは、必ず果報があるという定まりがあるからである。それによって、「ときおり、果報に至ること」が意図されている。</p><p>だから、必ず、一つだけを実行するときには、いま述べたような、発動に適う働きという形の、規定の対象はありえないので、もう一方は、認識根拠でないと認めるべきである。</p></div><div class="exp"><span class="lbl">解説</span><p>「意義説明の論題で」は、経1.2.7 の注での śābdī bhāvanā の議論（第1冊・第2冊）。</p></div>
+</div>
+<h3 class="sub-h" id="h2-4"><span class="snum">2.4</span>範囲を分ける解釈の退け<span class="sk" lang="sa">विषयव्यवस्थानिरासः</span></h3>
+<div class="mula" id="b14">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-2-3-4">科段 1.3.2.3.4</a> <span class="pgref">p.17</span></span>
+  <div class="src deva" lang="sa">यत्तु द्वित्राङ्गुलव्यतिरिक्तविषयत्वेनापि स्मृतेरुपपत्तेः स्पर्शश्रुतेश्च तावन्मात्रविषयत्वादविरोध इत्युक्तम्, तत् परिशब्दानुपपत्तेः परास्तम् ।</div>
+  <div class="tr"><p>ところで、「スムリティは、二、三指幅以外を対象とするものとしても成り立ち、触れることの聖典は、それだけを対象とするので、矛盾はない」と言われた。それは、「すっかり（pari）」の語が成り立たないことによって、退けられた。</p></div>
+</div>
+<div class="mula" id="b15">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-2-3-4">科段 1.3.2.3.4</a> <span class="pgref">pp.17–18</span></span>
+  <div class="src deva" lang="sa">यत्तु वस्त्रान्तरितचाण्डालादिस्पर्शवत् वस्त्रान्तरितौदुंबरीस्पर्शेप्यविरोध इत्युक्तम्, तन्न; त्वगिन्द्रियजन्यप्रत्यक्षविषयकज्ञानस्य स्पृशिधात्वर्थत्वात्कुशवस्त्रान्तरितौदुम्बरीस्पार्शनप्रत्यक्षस्यानुपलब्धिबाधितत्वात्तत्कल्पनानुपपत्तेः । यस्तु अन्तरायेऽपि औदुम्बरी स्पृष्टेति प्रयोगः स संयुक्तसंयोगेन गौणः । न च स्मृत्यनुरोधेन श्रुतौ गौणताङ्गीकरणं युक्तम्, तथात्वेऽपि वा भूमिस्पर्शेनैव तत्सिद्धेः स्पर्शविधिवैयर्थ्यात् । न च भूमिस्पर्शे औदुम्बरी स्पृष्टेति बुध्यभावात् स्पृशिधातोः संयुक्तसंयोगलक्षकत्वानंगीकारेऽपि स्पार्शनप्रत्यक्षवाचित्वांगीकारेणैव वस्त्रान्तरितायां औदुम्बर्यां वस्त्रान्तरितचण्डालस्पर्शवत् स्पर्शप्रयोगसत्वादेवानुभवकल्पनोपपत्तेः न स्पर्शविधिवैयर्थ्यमिति वाच्यम् । निष्प्रमाणकानुभवकल्पने प्रमाणाभावेन वस्त्रान्तरितस्पर्शप्रयोगस्यौपचारिकत्वात् । नचैवं वस्त्रान्तरितचाण्डालस्पर्शे सचेलस्नानानापत्तिः, चण्डालस्पर्शनिमित्तकस्नानविधौ औपचारिकस्पर्शाङ्गीकरणदोषस्य तुल्यत्वादिति वाच्यम् । ‘पतितचाण्डालसूतिकोदक्याशवस्पृष्टितत्स्पृष्टिस्पर्शनं सचेलो जलमाविशेद्’ इति वचनेन चण्डालस्पर्शवत्तत्स्पृष्टवस्त्रस्पर्शस्यापि स्नाननिमित्तत्वा वसायात् तादृशविषये चण्डालस्पर्शस्य निमित्तत्वासंभवेऽपि वस्त्रस्पर्शस्यैव निमित्तत्वोपपत्तेः ।</div>
+  <div class="tr"><p>ところで、「布を隔てて賤民などに触れることと同じように、布を隔てて Udumbara［の柱］に触れることも、矛盾しない」と言われた。それは正しくない。触覚から生じる知覚を対象とする知が、「触れる」という語根の意味である。だから、kuśa や布を隔てた Udumbara［の柱］の、触覚による知覚は、［それが］認められないことによって否定されるので、それを想定することは成り立たないからである。</p><p>一方、隔たりがあっても、「Udumbara［の柱］に触れた」という言い方は、「接触したものとの接触」という［結びつきによる］、派生的なものである。そして、スムリティに従って、聖典に派生的な意味を認めるのは、正しくない。あるいは、そうであるとしても、地面に触れることだけによって、それが成り立つので、触れることの規定が無駄になってしまうからである。</p><p>【問】地面に触れているとき、「Udumbara［の柱］に触れた」という知はないので、「触れる」という語根が、「接触したものとの接触」を間接表示するとは認めない。しかしそれでも、触覚による知覚を意味すると認めることによってこそ、布を隔てた Udumbara［の柱］についても、布を隔てて賤民に触れることと同じように、「触れる」の用法があるから、［そのような］経験を想定することが成り立つ。だから、触れることの規定は無駄ではない。</p><p>【答】そう言うことはできない。根拠のない経験を想定することに、根拠はないので、布を隔てたものについての「触れる」の用法は、比喩的だからである。</p><p>【問】そうすると、布を隔てて賤民に触れたとき、衣を着たままの沐浴をしないことになってしまう。賤民に触れることを機縁とする沐浴の規定で、比喩的な「触れる」を認める瑕疵は、等しいからである。</p><p>【答】そう言うことはできない。「堕落した者、賤民、産婦、月経の女、死体に触れた者、それに触れた者に触れたとき、衣を着たまま水に入るべし」（『ガウタマ・ダルマスートラ』14.30）という言明によって、賤民に触れることと同じように、それが触れた布に触れることも、沐浴の機縁であると確定される。だから、そのような場合に、賤民に触れることは機縁でありえないとしても、布に触れることそのものが、機縁であることが成り立つからである。</p></div><div class="exp"><span class="lbl">解説</span><p>当時の法典にもとづく浄・不浄の議論で、原文の身分的な前提をそのまま訳した。</p></div>
+</div>
+<div class="mula" id="b16">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-2-3-5">科段 1.3.2.3.5</a> <span class="pgref">p.18</span></span>
+  <div class="src deva" lang="sa">न च वस्त्रस्य चाण्डालवत् स्वतोऽशुचित्वाभावान्मनुष्यवच्च निषेधाधिकाराभावेन चण्डालस्पर्शरूपनिषिद्धाचरणनिमित्ताशुचित्वस्याप्यभावादुक्तवचनस्य च चण्डालादिस्पृष्टमनुष्यमात्रविषयत्वेनाप्युपपत्तेः चाण्डालस्पृष्टलोष्टकाष्ठादिस्पर्शस्येव तत्स्पृष्टवस्त्रस्पर्शस्यापि न सचेलस्नाननिमित्तत्वमिति वाच्यम् । सचेलस्नानविधिबलेन वस्त्रस्यापि प्रक्षालनरूपशुद्धिविधिप्रतीतेः शुद्धिविधानेनैव चाण्डाल स्पर्शमात्रस्यैव वस्त्रादावशुचित्वापादकतया साम्याद्वस्त्रस्यापि सचेलस्नाननिमित्तत्वोपपत्तेः । काष्ठादीनां चण्डालादिस्पृष्टानामपि मारुतशुद्धिविधानान्न तत्स्पर्शस्य स्नाननिमित्तता । अत एव यत्र गवादौ चाण्डालादिस्पर्शेऽपि प्रक्षालनादिरूपा शुद्धिर्नोक्ता तत्र तत्स्पृष्टस्पर्शेऽपि न स्नानानुष्ठानम् । अतो यथा चण्डालासंयुक्तेऽपि तत्स्पृष्टेऽपि वस्त्रे स्पृष्टे सचेलस्नानं, तथा तत्संयुक्तवस्त्रस्पर्शेऽपि तदिति न वस्त्रान्तरितचाण्डालस्पर्शस्य स्नाननिमित्तत्वम्, अतश्च सिद्धं न वस्त्रान्तराये स्पर्शोपपत्तिरिति ॥</div>
+  <div class="tr"><p>【問】布は、賤民のように、それ自体が不浄なのではない。また、人のように、禁止の資格をもたないので、賤民に触れるという形の、禁じられたことを行うことを機縁とする、不浄もない。また、いま述べた言明は、賤民などに触れた人だけを対象とするものとしても成り立つ。だから、賤民に触れられた土塊や木などに触れることと同じように、それに触れられた布に触れることも、衣を着たままの沐浴の機縁ではない。</p><p>【答】そう言うことはできない。衣を着たままの沐浴の規定の力によって、布についても、洗うことという形の、清めの規定が知られる。だから、清めを規定することだけによって、賤民に触れることだけが、布などに不浄をもたらすものであることが等しいので、布［に触れること］も、衣を着たままの沐浴の機縁であることが成り立つからである。</p><p>賤民などに触れられた木などについては、風による清めが規定されているので、それに触れることは、沐浴の機縁ではない。だからこそ、牛などのように、賤民などに触れられても、洗うことなどの形の清めが述べられていないところでは、それに触れられたものに触れても、沐浴を行わない。</p><p>だから、賤民に触れていなくても、それに触れられた布に触れれば、衣を着たままの沐浴があるのと同じように、それに触れている布に触れても、それがある。だから、布を隔てて賤民に触れることが、沐浴の機縁なのではない。だから、布の隔たりがあるとき、触れることは成り立たない、ということが成り立った。</p></div>
+</div>
+<div class="mula" id="b17">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-2-3-6">科段 1.3.2.3.6</a> <span class="pgref">pp.18–19</span></span>
+  <div class="src deva" lang="sa">यदपि अन्त्योदाहरणद्वये गार्हस्थ्ययोग्यायोग्यविषयत्वेन आपदनापद्विषयत्वेन च व्यवस्थोपपत्तेरविरोध इत्युक्तम्, तत् प्रत्यक्षश्रुतिविरोधे स्मृतिमूलभूतश्रुतिकल्पनस्यैवानुदयात् स्मृतिप्रामाण्याभावेन स्वकपोलकल्पितव्यवस्थाभ्युपगमे प्रमाणाभावात् परिहर्तव्यम् । यच्च द्वितीयोदाहरणे जातपुत्रत्वस्य कृष्णकेशत्वस्य च कस्मिंश्चित्पुरुषे अष्टाचत्वारिंशद्वर्षोत्तरमपि संभवादविरोध इत्युक्तं, तन्न; अष्टाचत्वारिंशद्वर्षोत्तरकालं पुत्रजन्मप्रतीक्षणे बहुकालातिक्रमेण कृष्णकेशत्वापगमात् । न चानयोरधिकारिविशेषणयोर्विकल्पः । अर्थादधिकारिविशेषणत्वेऽपि उपादेयकर्तृविशेषणयोरनयोः एकवाक्योपादानात्समुच्चयप्रतीतेः । वस्तुतस्तु प्राप्ताधानानुवादेनोभयविधाने वाक्यभेदापत्तेर्दारपरिग्रहोत्तरकालं च कृष्णकेशस्य नियमेनाधानप्राप्तेः कृष्णकेशत्वश्रवणस्य पलितकेशपरिसंख्यार्थत्वापत्तेरजातपुत्रस्यापि हरिश्चन्द्रादेः पुत्रार्थयागोपाख्यानेन आहिताग्नित्वदर्शनात्स्वरूपेणानयोर्विशेषणत्वानुपपत्तेः ‘अर्धमन्तर्वेदि मिनोति’ इतिवत् ‘युवैव धर्ममन्विच्छेत्’ इति वचनानुसाराच्च यौवनावस्थाविशेषलक्षकत्वावसायात्तस्याश्च चरकसुश्रुतादौ पञ्चाशद्वर्षपर्यन्तत्वश्रवणान्न विरोधपरिहारोपपत्तिः । तेन सिद्धं प्रत्यक्षश्रुतिविरोधे स्मृतीनामप्रामाण्यमिति । सूत्रं स्पष्टम् ॥</div>
+  <div class="tr"><p>また、「後の二つの例について、家住期にふさわしい者とふさわしくない者とを対象とすることによって、また、窮境と窮境でない場合とを対象とすることによって、振り分けが成り立つので、矛盾しない」と言われた。それは、知覚できる聖典との矛盾があるとき、スムリティの根となった聖典の想定そのものが生じないので、スムリティは認識根拠でないから、自分の頭で考え出した振り分けを認めることに、根拠がない、ということから、退けるべきである。</p><p>また、「第二の例では、息子が生まれたことと、髪が黒いこととは、ある人については、四十八年の後でもありうるので、矛盾しない」と言われた。それは正しくない。四十八年の後の時に、息子の誕生を待てば、長い時間が過ぎるので、髪の黒さが失われるからである。</p><p>【問】資格者のこの二つの限定は、任意選択である。</p><p>【答】そうではない。必要から資格者の限定であるとしても、取り入れられるべき、行為者の限定であるこの二つは、一つの文で取り上げられているので、併合が知られるからである。</p><p>じつのところは、［既に］得られている、火の設置を指し直して、両方を規定すれば、文分裂になってしまう。また、妻を娶った後の時には、髪の黒い者について、火の設置は必ず得られるので、髪が黒いことを聞かせるのは、白髪の者を除外するためのものになってしまう。また、息子の生まれていない Hariścandra なども、息子を得るための祭祀の物語によって、火を設置した者であることが見られるので、［その二つは］それ自体としては、限定であることが成り立たない。だから、「半ばは祭壇の内に測る」と同じように、また、「まさに若者は、ダルマを求めるべし」という言明に従っても、青年期という特定の時期を間接表示すると確定される。それは、Caraka や Suśruta などでは、五十年までと聞かれるので、矛盾の解消は成り立たない。</p><p>だから、知覚できる聖典と矛盾するとき、スムリティは認識根拠でない、ということが成り立った。経［の意味］は明らかである。</p></div><div class="exp"><span class="lbl">解説</span><p>著者は振り分け説を、二つの面から退けている。印刷本ではここまでが『バーシュヤ』説の紹介で、後の『ヴァールッティカ』説では、この三例はみな認識根拠と認められる。「五十年まで」の根拠として医学書を引く点が珍しい。</p></div>
+</div>
+<h3 class="sub-h" id="h2-5"><span class="snum">2.5</span>経4：貪欲などの動機が見られる<span class="sk" lang="sa">हेतुदर्शनात्</span></h3>
+<div class="mula sutra" id="b18">
+  <span class="ref">MS 1.3.4 <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-2-4">科段 1.3.2.4</a> <span class="pgref">p.19</span></span>
+  <div class="src deva" lang="sa">हेतुदर्शनाच्च ॥ १-३-४ । यदा च प्रत्यक्षश्रुतिविरोधे श्रुतिमूलत्वासंभवः तदा स्मृतेर्मूलाकाङ्क्षायां भ्रांत्यादिमूलत्वमेव परिशेषात् यथासंभवं कल्पयितुमुचितम् । तत्र वेष्टनस्मृतेस्तावद्वस्त्रलोभः; अष्टाचत्वारिंशद्वर्षब्रह्मचर्यस्मृतेश्च नपुंसकत्वप्रच्छादनम्, राजक्रयावधिस्मृतेस्तु बुभुक्षैव । संभाव्यते हि भ्रान्त्यादिमूलत्वं, पौरुषेयत्वात् । अदृष्टश्रुतिकल्पनापेक्षया लोभादेर्दृष्टरूपत्वाच्च ॥</div>
+  <div class="tr"><p>また、［貪欲などの］原因が見られるから。</p><p>［『バーシュヤ』によれば］知覚できる聖典と矛盾するために、聖典を根とすることがありえないとき、そのとき、スムリティの、根への期待については、残るところから、錯誤などを根とすることだけを、可能なかぎり想定するのが適切である。そのうち、覆うことのスムリティについては、まず、布への貪欲。四十八年の梵行のスムリティについては、男でないことの隠蔽。王を買うことを期限とするスムリティについては、まさに空腹である。</p><p>というのも、錯誤などを根とすることは、人の手になるものなので、ありうる。未見の聖典を想定することに比べて、貪欲などは、既見の形のものだからでもある。</p></div>
+</div>
+<div class="mula" id="b19">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-2-4-1">科段 1.3.2.4.1</a> <span class="pgref">p.20</span></span>
+  <div class="src deva" lang="sa">अधिकरणान्तरंवेदं सूत्रम् ॥</div>
+  <div class="tr"><p>あるいは、この経は、別の論題である。</p></div>
+</div>
+<div class="mula sutra" id="b20">
+  <span class="ref">MS 1.3.4 <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-2-4-1">科段 1.3.2.4.1</a> <span class="pgref">p.20</span></span>
+  <div class="src deva" lang="sa">हेतुदर्शनाच्च ॥ १-३-४ । ननु—सर्वत्र व्याख्यानान्तरं पूर्वत्रापरितोषाद्वा विषयान्तरव्याप्त्यर्थं वा क्रियते तदत्र किं कारणं व्याख्यानान्तरे इति चेत्—अत्रोच्यते । श्रुतिविरोधस्यैव वेष्टनादिस्मृत्यप्रामाण्ये मुख्यं हेतुत्वम्, लोभादिहेतुदर्शनस्य तु अन्वाचयहेतुत्वादपरितोषः । अथवा यत्र न श्रुतिविरोधः यथा ‘वैसर्जनहोमीयं वासोऽध्वर्युः प्रतिगृह्णाति’ ‘यूपहस्तिनो दानमाचरन्ति’ इत्यादौ, तत्रापि लोभादिमूलकत्वकथनाद्विषयान्तरव्याप्तिरप्यत्रास्ति तत्र प्रत्यक्षश्रुतिविरोधाभावे दानधर्मादिस्मृतिवत् श्रुतिमूलत्वमेवासामिति प्राप्ते— यद्यपि मन्वादिमहर्षिप्रणीतत्वादस्य श्रुतिकल्पकत्वं लोभादिदर्शनेन न प्रतिबध्यते, तथापि ‘अपि वा कारणाग्रहणे प्रयुक्तानि प्रतीयेरन्’ इत्यत्र लोभादिदृष्टासंभव एवाचारे स्मृतिमूलत्वस्य वक्ष्यमाणत्वादेतासां च होलाकादिस्मृतिवदाचारानुमितेदानींतनप्रणीतस्मृतिरूपत्वेन मन्वादिप्रणीतत्वाभावात् दृष्टविधया लोभादिमूलकत्वे संभवति अदृष्टश्रुतिकल्पनं न प्रमाणवत् । संभाव्यते हि वैसर्जनहोमीयवासोदानस्मृतेर्लोभमूलत्वम्, यूपहस्तिपदवाच्ययूपपरिव्याणवस्त्रदानस्मृतेरपि तत् । यद्यपि चेदानींतनैर्धर्मबुद्ध्यैवेदमनुष्ठीयते, तथापि स्मृतिप्रणेतॄणां लोभमूलकत्वसंभवादप्रमाणम् ।</div>
+  <div class="tr"><p>また、［貪欲などの］原因が見られるから。（定説）</p><p>【問】すべての場合に、別の説明は、前のものに満足しないことからか、あるいは、別の対象に行きわたらせるためになされる。では、ここで、別の説明の理由は何か。</p><p>【答】答えよう。覆うことなどのスムリティが認識根拠でないことについては、聖典との矛盾だけが、主要な理由である。一方、貪欲などの原因が見られることは、付随的な（anvācaya）理由なので、満足しないのである。</p><p>あるいは、聖典との矛盾がないところ、たとえば「Vaisarjana 献供の布は、Adhvaryu が受け取る」「yūpahastin の布施を行う」などでも、貪欲などを根とすることを語るので、別の対象に行きわたらせることも、ここにある。</p><p>そこでは、知覚できる聖典との矛盾がないので、布施の法などのスムリティと同じように、これら［のスムリティ］は聖典を根とするものにほかならない、ということが［前主張として］得られたとき、［次のように答える］。</p><p>たしかに、マヌなどの大聖仙が著したものであることから、これが聖典を想定させるものであることは、貪欲などを見ることによっては妨げられない。しかしそれでも、「むしろ、原因が捉えられないとき、用いられているものが［認識根拠であると］理解されるであろう」（1.3.7）というところで、貪欲などの既見のものがありえないときにだけ、良俗がスムリティを根とすることが述べられるであろう。また、これらは、Holākā などのスムリティと同じように、良俗から推論された、いまの人の著したスムリティの形をとるので、マヌなどの著したものではない。だから、見られる仕方で、貪欲などを根とすることがありうるとき、未見の聖典を想定するのは、根拠をもたない。</p><p>じつに、Vaisarjana 献供の布を与えることのスムリティは、貪欲を根とすることがありうる。yūpahastin の語で表示される、祭柱を巻く布を与えることのスムリティも、そうである。たしかに、いまの人々は、これをまさにダルマと思って実行している。しかしそれでも、スムリティの作者たちには、貪欲を根とすることがありうるので、認識根拠ではない。</p></div><div class="exp"><span class="lbl">解説</span><p>祭で使った布が、祭官の取り分になるという定め。『バーシュヤ』は、祭官の欲から生まれた慣行が書き記されたものとみる。Holākā は東国の春祭り（1.3.15 以下で論じられる）。</p></div>
+</div>
+</section>
+<section id="s3" class="wrap">
+  <div class="sec-head"><span class="sec-no">3</span><h2>矛盾の論題（3）『ヴァールッティカ』の批判</h2><span class="sub"><span class="ia" lang="sa">वार्त्तिककारमतम्</span> <span class="pg">pp.20–25</span> <a href="../mimamsakaustubha-kadan.html#k1-3-2-5">科段 1.3.2.5</a></span></div>
+<h3 class="sub-h" id="h3-1"><span class="snum">3.1</span>根の聖典がないと言う証拠はない<span class="sk" lang="sa">साधकाभावनिरासः</span></h3>
+<div class="mula" id="b21">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-2-5">科段 1.3.2.5</a> <span class="pgref">pp.20–21</span></span>
+  <div class="src deva" lang="sa">वार्तिककारस्तु नेदमधिकरणद्वयमपि युक्तिमत् । तथाहि— प्रत्यक्षश्रुतिविरोधे स्मृतीनां मूलभूतश्रुत्यभावः साधकाभावाद्वावधार्यते? बाधकसद्भावाद्वा? न तावदाद्यः, मन्वादिमहर्षिप्रणीतत्वादेः शिष्टत्रैवर्णिकपरिग्रहादेश्चाष्टकादिस्मृतिष्विव मूलश्रुतिसाधकस्याविशेषात् । न च—उक्तविधसाधकसत्वेऽपि जिज्ञासाया अपि साधकत्वस्य स्थापितत्वात् तस्याश्च प्रत्यक्षश्रुतिविरोधेऽभावेन मूलश्रुत्यभाव इति वाच्यम् । परमाण्वादौ कदाप्यनुपलब्धत्वात् व्यवहारानुपयोगित्वाच्चाजिज्ञासितेषूपलब्धस्थूलकार्यानुपपत्तिपरिहारार्थं प्रमाणप्रवृत्तिदर्शनेन जिज्ञासायाः साधकत्वे प्रमाणाभावात् । धूमादिदर्शनानन्तरं अग्न्याद्यजिज्ञासायामपि अनुमित्यादेरानुभाविकत्वाच्च । सत्यपि वा जिज्ञासायाः कारणत्वे स्पर्शश्रुत्या औदुम्बर्याः परिच्छेदेऽपि किमियं स्मृतिः प्रमाणं न वेति जिज्ञासयैव श्रुत्यनुमानोपपत्तेश्च । दृष्टा च प्रमाणान्तरेण परिच्छिन्नेऽपि शंखशौक्ल्ये शंकितपित्तोपपातस्य किं मे चक्षुरदुष्टं न वेति जिज्ञासयैव चक्षुर्विस्फारणप्रवृत्तिः ।</div>
+  <div class="tr"><p>しかし『ヴァールッティカ』の作者は、この二つの論題は、どちらも理に適っていないとする。すなわち、知覚できる聖典と矛盾するとき、スムリティの根となった聖典がないことは、［あることを］証明するものがないことから確定されるのか、それとも、退けるものがあることからか。</p><p>まず、前者ではない。マヌなどの大聖仙が著したものであることなどと、学識ある上位三階級の人々に受け入れられていることなどとは、Aṣṭakā などのスムリティと同じように、根である聖典を証明するものとして、違いがないからである。</p><p>【問】いま述べたような、証明するものがあっても、知りたいという欲求も証明するものであると確立されており、知覚できる聖典と矛盾するときには、それがないので、根である聖典はない。</p><p>【答】そう言うことはできない。原子などは、一度も知覚されず、言葉のやりとりの役に立たないので、知りたいと望まれないものである。それについても、知覚された粗大な結果が成り立たないことを退けるために、認識根拠が働くことが見られるので、知りたいという欲求が証明するものであることに、根拠がないからである。また、煙などを見た後で、火などを知りたいと望まなくても、推論知などが［生じることは］経験によるものだからでもある。</p><p>あるいは、知りたいという欲求が原因であるとしても、触れることの聖典によって Udumbara［の柱］が確定されていても、「このスムリティは認識根拠か、そうでないか」という、知りたいという欲求だけによって、聖典を推論することが成り立つからでもある。また、ほかの認識根拠によって、法螺貝の白さが確定されていても、胆汁の病を疑う人には、「私の目は損なわれていないか、そうでないか」という、知りたいという欲求だけによって、目を見開くことを行うのが、見られる。</p></div><div class="exp"><span class="lbl">解説</span><p>黄疸などで白いものが黄色く見えるという、インド哲学によく出る例。</p></div>
+</div>
+<div class="mula" id="b22">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-2-5-1">科段 1.3.2.5.1</a> <span class="pgref">p.21</span></span>
+  <div class="src deva" lang="sa">किंच स्मृतेर्मूलोपस्थापनमात्रेण कृतार्थत्वाच्छ्रुतिरेव प्रमेयं न त्वौदुम्बरी, तस्याः श्रुतिप्रमेयत्वात् । अतश्च स्मृतिमूलभूतश्रुतेः स्पर्शश्रुत्यविषयत्वेनापरिच्छिन्नत्वात्तज्जिज्ञासोपपत्तेः नानुमानप्रतिबन्धः । अतश्च स्मृतिमूलश्रुतिकल्पनावश्यंभावे यद्यन्यविषयत्वेनापि कल्प्यश्रुत्यवकाशो भवेत् तदा औदुम्बर्याः स्पर्शश्रुत्या अवेष्टितत्वरूपेण परिच्छेदाद्वेष्टनाकाङ्क्षाविरहेण बर्हिःकार्यस्य शरैर्निराकाङ्क्षत्वादतिदेशस्यावश्यकल्प्यस्यापि कुशव्यतिरिक्तप्रयाजादिरूपाङ्गविषयत्वेन सावकाशस्य कुशविषयत्वाकल्पनवत् कल्प्यश्रुतेरपि औदुंबरीविषयत्वाकल्पनात् संकोचरूपबाधोऽपि कल्प्येत तावत् । तस्यास्त्वनन्यविषयत्वेन निरवकाशत्वेन वा विरोधेऽपि व्रीहियवादिवदगत्या विकल्पोऽङ्गीक्रियते, न त्वप्रामाण्याश्रयणम् । न चैवं—लिंगेनाप्यवश्यं स्वप्रमेयश्रुतिकल्पनापत्तेर्मन्त्रस्य श्रुत्यवगतगार्हपत्याङ्गत्वेन निराकाङ्क्षस्यापि लिङ्गकल्प्यश्रुतेरनन्यविषयत्वादगत्या विकल्पसमुच्चयाङ्गीकरणोपपत्तेः कल्पनामूलोच्छेदलक्षणबाधानापत्तिरिति वाच्यम् । मन्त्रस्य प्रयोजनाकाङ्क्षाविरहे इन्द्राङ्गत्वविनियोगयोग्यत्वरूपलिङ्गस्य पाकादौ विनियोक्तुं योग्यस्यापि देवदत्तस्याकाङ्क्षाविरहे तत्र विनियोगाकल्पनवद्विनियोजकश्रुतिकल्पकत्वस्यैवाभावात् ।</div>
+  <div class="tr"><p>さらに、スムリティは、根を提示することだけで目的を果たすので、聖典だけがその対象であって、Udumbara［の柱］ではない。それは聖典の対象だからである。だから、スムリティの根となった聖典は、触れることの聖典の対象ではなく、確定されていないので、それを知りたいという欲求が成り立つから、推論は妨げられない。</p><p>だから、スムリティの根である聖典の想定は避けられないとき、もし、想定される聖典が、ほかのものを対象とするものとしても、余地をもつなら、そのときは、Udumbara［の柱］は、触れることの聖典によって、覆われていないものという形で確定されているので、覆うことの期待がない。だから、敷草の仕事が śara 草によって期待を満たされているので、類推適用は、必ず想定されるべきものであっても、kuśa 草以外の、Prayāja などの形の補助要素を対象とするものとして余地をもつから、kuśa 草を対象とすると想定しないのと同じように、想定される聖典も、Udumbara［の柱］を対象とすると想定しない。だから、狭めるという形の取り消しも、想定されるであろう。</p><p>しかし、それは、ほかのものを対象としないので、あるいは余地をもたないので、矛盾しても、米と大麦などと同じように、しかたなく、任意選択を認める。しかし、認識根拠でないことに依るのではない。</p><p>【問】そうすると、徴証によっても、自らの対象である聖典を想定することが避けられないので、マントラは、明言によって知られた、Gārhapatya の補助要素であることによって、期待を満たされていても、徴証から想定される聖典は、ほかのものを対象としない。だから、ほかに道がなく、任意選択か併合かを認めることが成り立つので、想定の根を断つことを特徴とする取り消しは、ないことになってしまう。</p><p>【答】そう言うことはできない。マントラに目的への期待がないとき、「Indra の補助要素として配属するのにふさわしいこと」という形の徴証が、配属させる聖典を想定させるものであること自体が、ないからである。料理などに用いるのにふさわしくても、Devadatta に期待がなければ、そこに用いることを想定しないのと同じである。</p></div>
+</div>
+<div class="mula" id="b23">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-2-5-1">科段 1.3.2.5.1</a> <span class="pgref">p.22</span></span>
+  <div class="src deva" lang="sa">प्रकृते तु श्रुतिकल्पनावश्यंभावाद्विकल्पो युक्त इति वैषम्यम् । अत एव यत्र दुर्बलेनापि समाख्यादिना श्रुतिरवश्यं कल्पनीया यथा प्रत्यक्षश्रुतिविहितवषट्कारादिनिमित्ते भक्षे सत्यपि यजमानचमससमाख्यया तत्रागत्योभयोरपि समुच्चय एवाश्रयितुं युक्त इति तृतीये वक्ष्यते । तस्मान्न तावत्साधकाभावः ।</div>
+  <div class="tr"><p>しかしいまの場合は、聖典を想定することが避けられないので、任意選択が正しい。だから、事情が同じでない。</p><p>だからこそ、名称などの弱いものによっても、聖典を必ず想定しなければならないところ、たとえば、知覚できる聖典が規定する、vaṣaṭ を唱えることなどを機縁とする［Soma を］飲むことがあっても、「祭主の杯」という名称によって、しかたなく、両方の併合だけに依るのが正しい、と第三［課］（3.5）で述べられるであろう。</p><p>だから、まず、証明するものがないのではない。</p></div>
+</div>
+<h3 class="sub-h" id="h3-2"><span class="snum">3.2</span>退けるものも成り立たない<span class="sk" lang="sa">बाधकसद्भावनिरासः</span></h3>
+<div class="mula" id="b24">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-2-5-2">科段 1.3.2.5.2</a> <span class="pgref">p.22</span></span>
+  <div class="src deva" lang="sa">नापि बाधकसद्भावः । तद्धि विरुद्धश्रुतिदर्शनरूपं वा स्यात्? तदनुपलब्धिरूपं वा? नाद्यः, तस्य व्रीहियवादिश्रुतिषु बहुशो दर्शनेनानैकान्तिकत्वात् । न द्वितीयः, विप्रकीर्णशाखान्तरगतश्रुतीनामस्मदादिभिरनुपलम्भेऽपि मन्वादिभिरप्यनुपलम्भस्यासिद्धेः । न च स्मर्तृपुरुषप्रत्यक्षमात्रेण स्वादृष्टश्रुतावनाश्वासः । अग्निहोत्रादिश्रुतीनामपि वर्णस्वरूपस्य प्रत्यक्षेणावगतावपि अनादिपुरुषागतत्वस्याध्यापकपुरुषाधीनत्वेनानाश्वासापत्तेः । परप्रत्यक्षशाखान्तरगतश्रुतिविहितानामपि पदार्थानां स्वशाखाविहितपदार्थैः सह विकल्पस्य शाखान्तराधिकरणे वक्ष्यमाणत्वाच्च । अतो न तावत्प्रत्यक्षश्रुतिविरोधे स्मृतीनां श्रुतिमूलत्वासम्भवः ।</div>
+  <div class="tr"><p>退けるものがあるのでもない。というのも、それは、矛盾する聖典が見られることという形のものであろうか、それとも、それ（根の聖典）が知覚されないことという形のものか。</p><p>前者ではない。それは、米と大麦などの聖典について、しばしば見られるので、確定的でないからである。後者でもない。散らばった、ほかの学派の中にある聖典は、我々などには知覚されなくても、マヌなどにも知覚されないことは、成り立っていないからである。</p><p>【問】スムリティを伝える人の知覚だけによっては、自分の見ていない聖典について、信頼がない。</p><p>【答】そうではない。Agnihotra などの聖典も、音素そのものは知覚によって知られるとしても、始まりのない人の連なりから伝わったものであることは、教える人に依存しているので、信頼がないことになってしまうからである。</p><p>また、他人の知覚する、ほかの学派の中にある聖典が規定する事柄についても、自分の学派が規定する事柄との任意選択が、ほかの学派の論題（2.4.2）で述べられるであろうからである。</p><p>だから、まず、知覚できる聖典と矛盾するとき、スムリティが聖典を根とすることがありえないのではない。</p></div>
+</div>
+<h3 class="sub-h" id="h3-3"><span class="snum">3.3</span>三つの例には実際に根の聖典がある<span class="sk" lang="sa">उदाहरणानां प्रत्यक्षश्रुतिमूलत्वम्</span></h3>
+<div class="mula" id="b25">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-2-5-3">科段 1.3.2.5.3</a> <span class="pgref">p.22</span></span>
+  <div class="src deva" lang="sa">किं च सर्ववेष्टनस्मरणस्य मूलभूता शाट्यायनिशाखिनामौदुम्बरीप्रकरणे ‘तामूर्ध्वदशेन परिवेष्टयती’ति प्रत्यक्षैव श्रुतिः । अत एव जैमिनिनापि छान्दोग्यानुपदसंज्ञके स्वग्रन्थे औदुम्बरीवेष्टनमूलत्वेनेयमेव श्रुतिरुदाहृता । किञ्च स्मृतेर्द्वित्राङ्गुलव्यतिरिक्तविषयत्वेनाप्युपपत्तेर्नावश्यमप्रामाण्याश्रयणम् । न ह्यत्र सर्वपदं श्रूयते । परिशब्दस्तु यथा कर्णयोर्मूले वा वेष्टनाभावेऽपि समन्तत्त्वमात्रपरतयाप्युपपन्नः तथोद्गातृस्पर्शविषयौदुम्बरीमध्योत्तरभागव्यतिरिक्तविषयत्वेनोपपन्न एव ।</div>
+  <div class="tr"><p>さらに、すべて覆うことの伝承の根となるのは、Śāṭyāyani 派の、Udumbara［の柱］の文脈にある、「それを、［房の］先を上にして、すっかり覆う」という、まさに知覚できる聖典である。だからこそ、ジャイミニも、『チャーンドーギヤ・アヌパダ』という名の自分の書物で、Udumbara［の柱］を覆うことの根として、まさにこの聖典を例に挙げている。</p><p>さらに、スムリティは、二、三指幅以外を対象とするものとしても成り立つので、認識根拠でないことに、必ず依るわけではない。というのも、ここに「すべて」の語は、［聖典には］聞かれない。一方、「すっかり（pari）」の語は、［頭を覆うとき］耳のところや根元に覆いがなくても、まわりであることだけを意味するものとしても成り立つのと同じように、Udgātṛ の触れる場所である、Udumbara［の柱］の、中央から上の部分以外を対象とするものとして、まさに成り立つ。</p></div>
+</div>
+<div class="mula" id="b26">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-2-5-4">科段 1.3.2.5.4</a> <span class="pgref">pp.22–23</span></span>
+  <div class="src deva" lang="sa">एवमष्टाचत्वारिंशद्वर्षब्रह्मचर्यस्मृतेरपि आथर्ववैदिकप्रत्यक्षश्रुतिमूलत्वं द्रष्टव्यम् । तत्र त्वेवं विरोधपरिहारः—ये तु अन्धपंग्वादयो गृहस्थाधिकृतकर्मानधिकारित्वाद्गार्हस्थ्याश्रमायोग्याः, बहुक्लेशत्वाच्च नैष्ठिकब्रह्मचर्यं वानप्रस्थाश्रमं वा अविरक्तत्वाच्चादावेव संन्यासमपि गृहीतुमशक्नुवन्तः, तैरष्टाचत्वारिंशद्वर्षपर्यन्तं वेदब्रह्मचर्यं चरित्वोपरिष्टात् यथोचितं गार्हस्थ्यातिरिक्तं आश्रमान्तरं कार्यमित्यष्टाचत्वारिंशद्वर्षब्रह्मचर्यपक्षस्तद्विषयः ।</div>
+  <div class="tr"><p>同じように、四十八年の梵行のスムリティについても、『アタルヴァ・ヴェーダ』の、知覚できる聖典を根とすると見るべきである。ただし、そこでは、矛盾の解消は次のとおりである。盲人や足の不自由な人などは、家住者の資格のある行為に資格がないので、家住期にふさわしくない。また、苦労が多いので、終生の梵行者の期にも、林住期にも［入れず］、離欲していないので、はじめから遊行期をとることもできない。これらの人々は、四十八年までヴェーダの梵行を行ってから、後に、適切に、家住期以外の、別の期をとるべきである。だから、四十八年の梵行という主張は、その人々を対象とする。</p></div>
+</div>
+<div class="mula" id="b27">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-2-5-4">科段 1.3.2.5.4</a> <span class="pgref">p.23</span></span>
+  <div class="src deva" lang="sa">न च तस्याग्निहोत्रादिकर्मानधिकारात्तं प्रति वेदाध्ययनतदर्थज्ञानयोरनुपयोगः । ब्रह्मयज्ञे तदाश्रमविहितकर्मसु तदुत्तरं क्रियमाणाश्रमान्तरविहितकर्मसु च श्रवणादिषूपयोगसंभवात् । यस्तु मेधावितया शीघ्रमेव वेदचतुष्टयं गृहीतुं समर्थो गृहस्थाधिकृतकर्माधिकारी च, तेन यौवनावस्थायामेवाधानकरणाज्जातपुत्रश्रुतेस्तद्विषयत्वम् । अत एव तं प्रति मेधातारम्येन ब्रह्मचर्यादौ पक्षान्तराण्युक्तानि ‘तदर्थं पादिकं वापि ग्रहणान्तिकमेव वा’ इत्यादिना मन्वादिभिः ॥</div>
+  <div class="tr"><p>【問】その人は、Agnihotra などの行為に資格がないので、その人にとって、ヴェーダの学習と、それの意味を知ることとは、役に立たない。</p><p>【答】そうではない。梵の祭式（ヴェーダの日々の読誦）、その期に規定された行為、また、その後に行われつつある、別の期に規定された、［教えを］聞くことなどの行為に、役立つことがありうるからである。</p><p>一方、理解力があるので、すみやかに四つのヴェーダを受けることができ、家住者の資格のある行為に資格のある者は、青年期にこそ火を設置するので、「息子が生まれ」の聖典は、その人を対象とする。</p><p>だからこそ、その人に対しては、理解力の程度によって、梵行などについて、別の選択肢が、「その半分、あるいは四分の一、あるいは［ヴェーダを］受け終わるまで」（マヌ法典3.1）などによって、マヌなどによって述べられている。</p></div>
+</div>
+<div class="mula" id="b28">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-2-5-5">科段 1.3.2.5.5</a> <span class="pgref">p.23</span></span>
+  <div class="src deva" lang="sa">तथा राजक्रयावधिकभोज्यान्नत्वस्मृतेरपि मूलभूता अथर्ववेदे प्रत्यक्षैव श्रुतिः ‘तस्माद्दीक्षितस्य विज्ञानस्य क्रीतराजकस्य भोज्यं भवती’ति । श्रेयोऽर्थमयं यजते न प्रायश्चित्तार्थमित्येवं विज्ञातस्येत्यर्थः । न च अथर्ववेदस्यैकर्त्विक्साध्यशान्तिकपौष्टिकाभिचारादिविषये प्रामाण्येऽपि वेदत्रयाधिकृतयज्ञादिविषयत्वाभावात् दीक्षितान्नभोजननिषेधावधिविषये प्रामाण्यासंभवः । दीक्षितान्नभोजननिषेधस्य सर्वपुरुषसाधारणस्य पुरुषार्थत्वेन यज्ञाङ्गत्वाभावात् । अतश्चैवं तत्र विरोधपरिहारः । ‘न दीक्षितस्यान्नमश्नीयादि’त्यनेन पुरुषार्थतया निषिद्धस्य दीक्षितान्नभोजनस्य मुख्योऽवधिः अग्नीषोमीयप्रयोगसंस्थारूपः ‘अग्नीषोमीये संस्थिते’ इत्यनेन विधीयते । आपदि तु ऐतरेयब्राह्मणगतेना ‘शितव्यं हुतायां वपायां’ इत्यनेन वपाप्रचाररूपः । ततोप्यत्यन्तापदि राजक्रयावधिरूपः । यद्यपि च ‘जीवितात्ययमापन्नो योऽन्नमत्त्याद्यतस्ततः ।’</div>
+  <div class="tr"><p>同じように、「王（Soma）を買うことを期限として、食物を食べてよいこと」のスムリティも、根となるのは、『アタルヴァ・ヴェーダ』の、「だから、［それと］知られた、潔斎者の、王を買った者の［食物］は、食べてよい」という、まさに知覚できる聖典である。「これは至福のために祭るのであって、罪滅ぼしのためではない」というように知られた者の、という意味である。</p><p>【問】『アタルヴァ・ヴェーダ』は、一人の祭官で実現される、鎮め・繁栄・呪詛などについて認識根拠であるとしても、三ヴェーダが資格をもつ祭式などを対象としない。だから、潔斎者の食物を食べることの禁止の期限について、認識根拠でありえない。</p><p>【答】そうではない。潔斎者の食物を食べることの禁止は、すべての人に共通で、人のためのものであるから、祭式の補助要素ではないからである。</p><p>だから、そこでは、矛盾の解消は次のとおりである。「潔斎者の食物を食べるべきでない」という［文］によって、人のためのものとして禁じられた、潔斎者の食物を食べることの、主要な期限は、Agni-Soma の［獣祭の］執行の完了という形で、「Agni-Soma の［獣祭］が完了したとき」という［文］によって規定される。一方、窮境では、『アイタレーヤ・ブラーフマナ』にある「大網膜が献じられたとき、食べてよい」という［文］によって、大網膜の献供という形の［期限］がある。さらに、それよりもひどい窮境では、王を買うことを期限とする形の［期限］がある。</p><p>たしかに、「命の危険に陥り、あちらこちらから食物を食べる者は、</p></div>
+</div>
+<div class="mula" id="b29">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-2-5-5">科段 1.3.2.5.5</a> <span class="pgref">p.24</span></span>
+  <div class="src deva" lang="sa">‘आकाश इव पङ्केन न स पापेन लिप्यते’ इति मनुवचनेनापदि सामान्येन निषिद्धमात्रान्नभोजनस्याभ्यनुज्ञानं कृतम् । तथापि विशेषाभ्यनुज्ञाविधिबलाद्दोषतारतम्येनाभ्यनुज्ञाविधीनां व्यवस्था द्रष्टव्या । अतश्चात्यन्तापदि राजक्रयात्पूर्वं दीक्षितान्नभोजने मनुवचनेन सामान्यतोऽभ्यनुज्ञानात्किंचिन्न्यूनो दोषः, राजक्रयादूर्ध्वं च अथर्ववैदिकविशेषाभ्यनुज्ञाविधिबलाद्दोषाभावः । अत्यन्तापदभावे तु दोष एव, स्वल्पापदि तु वपाप्रचारात्पूर्वं दोषः, न तु तदुत्तरम् । अनापदि तु अग्नीषोमीयप्रयोगसमाप्तेः पूर्वं दोष एवेति । यस्तु अथर्ववेद एव ‘तस्माद्दीक्षितस्याविज्ञातस्याक्रीतराजकस्याभोज्यं भवती’ति प्रतिषेधः सः न दीक्षितस्येत्यनेनैव क्रीतराजकवदक्रीतराजकस्यापि निषेधसिद्धेर्न तत्प्रतिषेधार्थो विधिः, किन्त्वविज्ञातान्नभोजन एव । यथा जीवितात्ययव्यतिरिक्तात्यन्तापद्यपि अक्रीतराजकान्नभोजनं सदोषम्, तथा अविज्ञातान्नभोजनमपि सदोषमेवेत्येवं सदृष्टान्तं निन्दितुमनुवादः । अन्यथा पृथङ्निषेधे वाक्यभेदापत्तेः । अत एव नाविज्ञातविशेषणं अक्रीतराजकपदम् । निषेध्यस्य निषेधाधिकारेऽनुवाद्यत्वेन तद्विशेषणविवक्षायोगात् । अत एव क्रीतराजकावधिविधौ विज्ञातपदमपि यथाह्यत्यन्तापदि विज्ञातान्नभोजनं न दोषाय, तथा राजक्रयादूर्ध्वं दीक्षितान्नभोजनमपीति सदृष्टान्तं स्तुत्यर्थमनुवादः, परिशेषसिद्धविज्ञातपरत्वानुवादो वा । यदा ह्यविज्ञातान्नभोजननिषेधो न राजक्रयावधिकः, किन्तु यावद्दीक्षानिवृत्त्यनुवर्तते तदा सावधिकदीक्षितान्नभोजननिषेधोर्थाद्विज्ञातपर एवावतिष्ठते । अतश्च राजक्रयावधिवाक्ये विज्ञातपदमर्थसिद्धानुवादः । अतोऽत्र सर्वाभ्यनुज्ञाविधीनां आपदनापद्विषयत्वेन व्यवस्थेति सिद्धम् ।</div>
+  <div class="tr"><p>泥によって空が［汚れない］ように、罪によって汚れない」（マヌ法典10.104）というマヌの言葉によって、窮境では、一般的に、禁じられたあらゆる食物を食べることが、許されている。しかしそれでも、特別な許可の規定の力によって、瑕疵の程度による、許可の諸規定の振り分けを見るべきである。</p><p>だから、非常な窮境で、王を買うより前に、潔斎者の食物を食べるときには、マヌの言葉によって一般的に許されているので、やや少ない瑕疵がある。一方、王を買った後では、『アタルヴァ・ヴェーダ』の、特別な許可の規定の力によって、瑕疵はない。非常な窮境でないなら、まさに瑕疵がある。小さな窮境では、大網膜の献供より前には瑕疵があるが、その後にはない。窮境でないなら、Agni-Soma の［獣祭の］執行の完了より前には、まさに瑕疵がある、と。</p><p>一方、まさに『アタルヴァ・ヴェーダ』にある、「だから、［それと］知られていない、潔斎者の、王を買っていない者の［食物］は、食べてはならない」という禁止は、［それ自体が］禁止を目的とする規定ではない。「潔斎者の［食物を］」という［文］だけによって、王を買った者と同じく、王を買っていない者の［食物］の禁止も成り立つからである。そうではなく、［それと］知られていない者の食物を食べることだけについての［禁止である］。「命の危険以外の、非常な窮境でも、王を買っていない者の食物を食べるのは瑕疵があるように、［それと］知られていない者の食物を食べることも、まさに瑕疵がある」と、このように、たとえを伴って非難するための再言である。そうでなければ、別々の禁止だとすると、文分裂になってしまうからである。</p><p>だからこそ、「王を買っていない者」の語は、「知られていない者」の限定ではない。禁じられるべきものは、禁止の部門では、指し直されるべきものなので、それの限定を意図することに適さないからである。</p><p>だからこそ、「王を買った者」を期限とする規定での、「知られた者」の語も、「非常な窮境では、知られた者の食物を食べることが瑕疵にならないように、王を買った後では、潔斎者の食物を食べることも［そうである］」と、たとえを伴って称賛するための再言である。あるいは、残るところから成り立つ、知られた者を対象とすることの再言である。</p><p>なぜなら、知られていない者の食物を食べることの禁止は、王を買うことを期限とするのではなく、潔斎が終わるまで続く。そのとき、期限をもつ、潔斎者の食物を食べることの禁止は、おのずから、知られた者だけを対象とするものとして残る。だから、王を買うことを期限とする文での、「知られた者」の語は、必要から成り立つことの再言である。</p><p>だから、ここでは、すべての許可の規定が、窮境と窮境でない場合とを対象とするものとして振り分けられる、ということが成り立った。</p></div>
+</div>
+<h3 class="sub-h" id="h3-4"><span class="snum">3.4</span>『ヴァールッティカ』の別解とその検討<span class="sk" lang="sa">सङ्कल्पविधिपक्षः</span></h3>
+<div class="mula" id="b30">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-2-5-5-1">科段 1.3.2.5.5.1</a> <span class="pgref">pp.24–25</span></span>
+  <div class="src deva" lang="sa">यत्तु वार्तिके पक्षान्तरमुक्तम्—आथर्ववैदिकोऽपि राजक्रयात्पूर्वं विज्ञातदीक्षितान्नभोजनविषयेऽपि निषेधविधिरेव । तस्यत्ववधिराथर्ववैदिको राजक्रयरूपः । ‘न दीक्षितस्येति’ तु ‘नेक्षेतोद्यन्तमादित्यं’ इतिवत् फलार्थमभोजनसङ्कल्पविधिः । यद्यपि चात्र तद्वद्व्रतशब्दोपक्रमो न विद्यते तथापि एतस्य निषेधविधित्वे आथर्ववैदिकप्रतिषेधस्यानर्थक्यापत्तेरवधिद्वयवैयर्थ्यप्रसङ्गाच्चागत्या लक्षणाश्रयणम् । तस्य त्ववधिद्वयं वपाप्रचाराग्नीषोमीयप्रयोगसंस्थारूपं फलतारतम्यकल्पनया नानुपपन्नं इति । न्यायसुधायां चायमेव पक्षः संमतत्वेनोक्तस्तदनादरादिति द्रष्टव्यम् । न हि ‘नेक्षेतोद्यन्त’मित्यादिवदत्र सङ्कल्पलक्षणायां प्रमाणमस्ति । आथर्ववैदिकस्थाक्रीतराजकपदस्याविज्ञातनिषेधैकवाक्यत्वेन अनुवादरूपत्वात् । सत्यपि च तस्य विधित्वे विशेषनिषेधस्य ‘ब्राह्मणं न हन्यात् परिव्राजकं न हन्यादि’तिवद्दोषाधिक्यख्यापनार्थत्वेनाप्युपपत्तेः ।</div>
+  <div class="tr"><p>ところで、『ヴァールッティカ』に述べられている別の主張は、［次のとおり］。「『アタルヴァ・ヴェーダ』の［文］も、王を買うより前に、［それと］知られた、潔斎者の食物を食べることについても、まさに禁止の規定である。それの期限が、『アタルヴァ・ヴェーダ』の、王を買うという形のものである。一方、『潔斎者の［食物を］』は、『昇る太陽を見るべきでない』と同じように、果報のための、食べないという決意（saṅkalpa）の規定である。</p><p>たしかに、ここには、そこでのように、誓戒（vrata）の語による始まりはない。しかしそれでも、これが禁止の規定であるなら、『アタルヴァ・ヴェーダ』の禁止が無意味になってしまい、また、二つの期限が無駄になることに陥るので、しかたなく、間接表示に依る。それには、大網膜の献供と、Agni-Soma の［獣祭の］執行の完了という形の、二つの期限が、果報の程度を想定することによって、成り立たなくはない」と。</p><p>『ニヤーヤスダー』では、まさにこの主張が、［先師の］認めるものとして述べられている。それは、［『ヴァールッティカ』の意図を］重んじないことからであると見るべきである。</p><p>というのも、ここには、「昇る［太陽］を見るべきでない」などのように、決意を間接表示することに、根拠はない。『アタルヴァ・ヴェーダ』にある「王を買っていない者」の語は、知られていない者の禁止と一文をなすので、再言の形をとるからである。それが規定であるとしても、特別な禁止は、「バラモンを殺すべきでない、遊行者を殺すべきでない」と同じように、瑕疵がより大きいことを知らせるためのものとしても、成り立つからである。</p></div>
+</div>
+<div class="mula" id="b31">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-2-5-5-1">科段 1.3.2.5.5.1</a> <span class="pgref">p.25</span></span>
+  <div class="src deva" lang="sa">किञ्चाथर्ववैदिकनिषेधस्य स्ववाक्य एव विज्ञातावधिकस्यावध्यन्तरापेक्षाभावान्नाथर्ववैदिकावधेस्तच्छेषत्वम् । यत्तु त्रयीगतावध्यंतरदर्शनजनितदोषशङ्कानिराकरणार्थत्वेनास्य तच्छेषत्वमुक्तं, तत् त्रयीगतावधीनां त्वन्मतेऽभोजनसंकल्पविधिशेषत्वात् आथर्ववैदिकनिषेधस्य च स्ववाक्ये निर्ज्ञातावधिकत्वेनावध्यंतरशङ्कानुपपत्तेः पुरुषशङ्कानिवृत्यर्थत्वस्य च वेदवाक्ये क्वाप्यनिष्टत्वेनायोगादयुक्तम् । यदपि चावधिद्वयवैयर्थ्यप्रसंगात्संकल्पलक्षणेत्युक्तम्, तत् आपदनापद्विषयत्वेन वैयर्थ्यस्य सुपरिहरत्वान्न किंचित् । तस्मादुदाहरणायोगादयुक्तं भाष्यकारीयप्रथमाधिकरणम् ।</div>
+  <div class="tr"><p>さらに、『アタルヴァ・ヴェーダ』の禁止は、自らの文の中で期限が知られているので、ほかの期限を必要としないから、『アタルヴァ・ヴェーダ』の期限は、それに付属するものではない。</p><p>ところで、「三ヴェーダにある、ほかの期限を見ることから生じる、瑕疵の疑いを退けるためのものとして、これはそれに付属する」と述べられているのは、正しくない。三ヴェーダにある期限は、あなたの説では、食べないという決意の規定に付属するものであり、『アタルヴァ・ヴェーダ』の禁止は、自らの文の中で期限が知られているので、ほかの期限の疑いが成り立たないからである。また、人の疑いを退けるためのものであることは、ヴェーダの文では、どこでも望まれず、適さないからである。</p><p>また、「二つの期限が無駄になることに陥るので、決意を間接表示する」と述べられているのも、窮境と窮境でない場合とを対象とすることによって、無駄であることは容易に退けられるので、取るに足りない。</p><p>だから、例が適さないので、『バーシュヤ』の作者の第一の論題は、正しくない。</p></div>
+</div>
+<div class="mula" id="b32">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-2-5-6">科段 1.3.2.5.6</a> <span class="pgref">p.25</span></span>
+  <div class="src deva" lang="sa">द्वितीये तु उक्तस्मृतीनामपि शिष्टत्रैवर्णिकैर्धर्मबुद्ध्या तदर्थानुष्ठानाद्दानधर्मादिस्मृतिवल्लोभादिमूलकत्वकल्पनायां नैव किंचित्प्रमाणं पश्यामः । ‘अपि वा कारणाग्रहणे प्रयुक्तानी’त्यत्र तु न दृष्टमूलासंभवमात्रेणाचारप्रामाण्यमुच्यते, किन्तु धर्मबुद्ध्यानुष्ठीयमानत्वेनैव । अन्वाचयहेतुमात्रं तु दृष्टमूलासंभव इति न विरोधः ।</div>
+  <div class="tr"><p>一方、第二［の論題］については、いま述べたスムリティも、学識ある上位三階級の人々が、ダルマと思って、それの意味を実行しているので、布施の法などのスムリティと同じように、貪欲などを根とすると想定することに、何の根拠も見ない。</p><p>一方、「むしろ、原因が捉えられないとき、用いられているものが」（1.3.7）というところでは、既見の根がありえないことだけによって、良俗が認識根拠であると言われるのではない。そうではなく、ダルマと思って実行されていることによってこそである。既見の根がありえないことは、付随的な理由にすぎないので、矛盾はない。</p></div>
+</div>
+</section>
+<section id="s4" class="wrap">
+  <div class="sec-head"><span class="sec-no">4</span><h2>矛盾の論題（4）経の読み直しと、仏典などの無効</h2><span class="sub"><span class="ia" lang="sa">सूत्रयोजना बाह्यस्मृत्यप्रामाण्यं च</span> <span class="pg">pp.25–29</span> <a href="../mimamsakaustubha-kadan.html#k1-3-2-6">科段 1.3.2.6</a></span></div>
+<h3 class="sub-h" id="h4-1"><span class="snum">4.1</span>根が見つかるまで実行しないだけである<span class="sk" lang="sa">अननुष्ठानलक्षणाप्रामाण्यम्</span></h3>
+<div class="mula" id="b33">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-2-6">科段 1.3.2.6</a> <span class="pgref">pp.25–26</span></span>
+  <div class="src deva" lang="sa">अतोऽन्यथा सूत्रं व्याख्येयम् । यावद्धि प्रत्यक्षश्रुतिविरुद्धासु स्मृतिषु मूलभूतश्रुतिः स्वयं नोपलभ्यते तावत्तदर्थाननुष्ठानलक्षणमप्रामाण्यम् । तस्याः परप्रत्यक्षत्वेऽपि स्वप्रत्यक्षत्वाभावात् । स्वप्रत्यक्षस्य हि विश्रंभणीयत्वादनुष्ठेयत्वप्रतीतिः स्वारसिकी, परप्रत्यक्षस्य तु मूलानुसंधानसापेक्षत्वाद्दुर्बलेति तयोर्विरोधे यदनपेक्षं यस्य वान्यदपेक्ष्यं नास्ति तत्र श्रौतं विज्ञानं तावदेव प्रमाणमादरणीयं स्यात्, यावत्स्मार्तश्रुतिः प्रत्यक्षेण नोपलभ्यते; तदुपलंभोत्तरं तु द्वयोरपि विकल्पेन व्यवस्थया वा आदरः कार्यः ।</div>
+  <div class="tr"><p>だから、経は別の仕方で説明すべきである。「知覚できる聖典と矛盾するスムリティについて、根となった聖典が、自分自身に知覚されないうちは、それの意味を実行しないことを特徴とする、『認識根拠でないこと』がある」。それは、他人には知覚できるものであっても、自分には知覚できないからである。</p><p>というのも、自分に知覚できるものは、信頼できるので、［それを］実行すべきであるという理解が、おのずから生じる。一方、他人に知覚できるものについては、根を探すことを必要とするので、弱い。だから、両者が矛盾するとき、顧みるものをもたないもの、すなわち、ほかに顧みるべきもののないもの、そこでは、聖典による知識だけが、認識根拠として尊重されるべきであろう。スムリティの［根である］聖典が、知覚によって知られないうちは。しかし、それを知った後では、両方とも、任意選択か、振り分けによって、尊重すべきである。</p></div>
+</div>
+<div class="mula" id="b34">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-2-6-1">科段 1.3.2.6.1</a> <span class="pgref">p.26</span></span>
+  <div class="src deva" lang="sa">नचैवं प्रामाण्याविशेषेऽपि यत्किंचिद्विशेषेणैकार्थादरे भिन्नशाखागतयोः उदितानुदितहोमश्रुत्योरपि स्वपठितत्वविशेषेणैकार्थादरापत्तेः ‘एवं प्रातरुपोदयं व्युषित उदिते वा’ इत्यादिना आश्वलायनस्य समविकल्पाभिधानानापत्तिः, वैषम्यात् । न ह्यस्माभिर्यत्किंचिद्विशेषेणैकार्थादर उच्यते, किन्तु स्मृतेः श्रूयमाणविधिमूलकत्ववन्मन्त्रार्थवादकल्प्यविधिमूलकत्वस्यापि संभवात् ‘नैकस्यै बहवः सहपतयः’ इत्याद्यर्थवादाक्षिप्तस्य च निषेधस्य न्यायेन ‘नैका बहून् पतीन् विन्देत’ इति श्रुतनिषेधानुसारेण वा विवक्षितसाहित्यरूपविशेषणकानेकपतिमात्रनिषेधपरतया व्याख्यानदर्शनात् ‘य अश्वदाः सहते सूर्येण’ इत्यादिमन्त्राक्षिप्तस्य चाश्वदानविधेः ‘न केसरिणो ददाति’ इति श्रुतनिषेधविधिबलेन साक्षाद्विहिताश्वदानविषयत्वेन व्याख्यानदर्शनात् । किं बहुना । यत्र श्रूयमाणविधिष्वपि ‘ग्रहं संमार्ष्टि’ ‘पुरोडाशं चतुर्धा करोति’ इत्यादिषु न्यायेन ‘आग्नेयं चतुर्धा करोति’ इति वचनान्तरेण वा अनेकग्रहविषयत्वाग्नेयमात्रविषयत्वरूपव्याख्यानदर्शनात्तन्मूलभूतानां स्मृतीनां प्रत्यक्षश्रुतिविरोधेऽन्यथा व्याख्यानसंभवेन परप्रत्यक्षस्यापि मूलस्य यावद्दर्शनं याथार्थ्यनिश्चयेनाप्रामाण्यशङ्कोदयात् स्मृत्यर्थाननुष्ठानेन श्रुत्यर्थादरः कार्य इत्युच्यते । न चैतादृशी शङ्का शाखान्तरपठितेऽस्ति ।</div>
+  <div class="tr"><p>【問】そうすると、認識根拠であることに違いがなくても、何らかの特殊性によって、一方の事柄を尊重するのなら、異なる学派にある、日の出の後の献供と日の出前の献供との聖典についても、自分の読むものであるという特殊性によって、一方の事柄を尊重することになってしまう。だから、「同じように、朝は、日の出に近く、あるいは夜明けに、あるいは日が昇ったときに」などによって、アーシュヴァラーヤナが、等しい任意選択を述べたことが、成り立たないことになってしまう。</p><p>【答】そうではない。事情が同じでないからである。というのも、我々は、何らかの特殊性によって、一方の事柄を尊重する、と言うのではない。そうではなく、スムリティは、聞かれる規定を根とするのと同じように、マントラや意義説明から想定される規定を根とすることも、ありうる。</p><p>そして、「一人の女に、多くの夫が共にいることはない」などの意義説明から引き出された禁止は、原理によって、あるいは「一人の女は多くの夫を得てはならない」という、聞かれる禁止に従って、意図された「共にいること」という形の限定をもつ、複数の夫だけの禁止を意味すると、説明することが見られる。また、「馬を与える者たち、彼らは太陽とともに」（RV 10.107.2）などのマントラから引き出された、馬を与えることの規定は、「たてがみのあるものを与えない」という、聞かれる禁止の規定の力によって、直接に規定された、馬を与えることを対象とすると、説明することが見られる。</p><p>多くを言う必要があろうか。聞かれる規定においてさえ、「盃をぬぐう」「祭餅を四つにする」などについて、原理によって、あるいは「Agni のものを四つにする」というほかの言明によって、複数の盃を対象とすること、あるいは Agni のものだけを対象とすること、という形の説明が見られる。だから、それを根とするスムリティは、知覚できる聖典と矛盾するとき、別の仕方で説明することがありうる。だから、他人には知覚できるものであっても、根が見られないうちは、［内容が］そのとおりであることが決定されず、認識根拠でないという疑いが起こるから、スムリティの意味を実行せず、聖典の意味を尊重すべきである、と言うのである。</p><p>そして、このような疑いは、ほかの学派で読まれているものについては、ない。</p></div><div class="exp"><span class="lbl">解説</span><p>要点：スムリティは、根の聖典を「誰かが読み解いた」結果なので、読み違いの可能性がある。ほかの学派の聖典は、原文そのものだから、その恐れがない。</p></div>
+</div>
+<div class="mula" id="b35">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-2-6-1">科段 1.3.2.6.1</a> <span class="pgref">p.27</span></span>
+  <div class="src deva" lang="sa">तस्याश्चधीनत्वे स्वप्रत्यक्षत्वात् । अतश्चाननुष्ठानलक्षणाप्रामाण्यपरतया पूर्वसूत्रं योज्यम् । हेतुदर्शनसूत्रं तु पूर्वाधिकरणशेषतया व्याख्यापक्षे न्यायाभासभ्रान्त्यादिसंभवदर्शनादित्येवं योज्यम् । अधिकरणान्तरत्वपक्षे तु आचारमूलकेदानींतनस्मृतिविगाने संभवन्मूलान्तराया अनादृत्यत्वोक्त्यर्थमिति द्रष्टव्यम् । एवं च ‘सर्वत्र च प्रयुक्तत्वा’दित्यनेन प्रत्यक्षश्रुतिविरोधे न्यायाभासमूलकस्मृतीनामनादर इत्येवोक्ते गतार्थत्वापत्तेर्वार्तिककारैर्व्याख्यानान्तरं कृतम् ।</div>
+  <div class="tr"><p>それは、学習されたときには、自分に知覚できるものだからである。だから、前の経は、「実行しないことを特徴とする、認識根拠でないこと」を意味するものとして、つなぐべきである。</p><p>一方、「原因が見られること」の経（1.3.4）は、前の論題に付属するものとして説明する主張では、「見せかけの原理・錯誤などが、ありうるものとして見られるから」とつなぐべきである。一方、別の論題であるという主張では、良俗を根とする、いまの人のスムリティが［聖典と］食い違うとき、ありうるほかの根のために、尊重されるべきでないことを述べるためである、と見るべきである。</p><p>このように、「また、すべてのところで用いられているから」（1.3.14）というこれによって、知覚できる聖典と矛盾するとき、見せかけの原理を根とするスムリティは、尊重されない、とだけ述べられたのなら、［この経の］意味は尽くされてしまう。だから、『ヴァールッティカ』の作者は、別の説明を行った。</p></div>
+</div>
+<h3 class="sub-h" id="h4-2"><span class="snum">4.2</span>別解：仏典などは認識根拠か<span class="sk" lang="sa">शाक्यादिग्रन्थाप्रामाण्यम्</span></h3>
+<div class="mula" id="b36">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-2-7">科段 1.3.2.7</a> <span class="pgref">p.27</span></span>
+  <div class="src deva" lang="sa">तद्यथा—</div>
+  <div class="tr"><p>それは、次のとおりである。</p></div>
+</div>
+<div class="mula" id="b37">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-2-7-1">科段 1.3.2.7.1</a> <span class="pgref">p.27</span></span>
+  <div class="src deva" lang="sa">यानि बाह्यप्रणीतानि शाक्यादिनिबन्धनानि यानि च सांख्ययोगपांचरात्रपाशुपतादिग्रन्थपरिगृहीतधर्माधर्मनिबन्धनानि तानि किं धर्मे प्रमाणं न वेति सन्देहः । तत्र शाक्यादेरपि क्षत्रियादित्वप्रसिद्धेः त्रैवर्णिकत्वादुपपन्नो वेदसंयोगः । अतश्च मन्वादिस्मृतिवदेव त्रैवर्णिकप्रणीतत्वरूपहेतोरविशेषाद्वेदमूलत्वापत्तेर्युक्तं प्रामाण्यम् । सांख्ययोगपांचरात्राद्यागमेषु तु शिष्टत्रैवर्णिकपरिग्रहोप्यनुवर्तत एव । किं च शाक्यादिग्रन्थेष्वपि अहिंसादिवचनानां तावन्निस्संदिग्धमेव वेदमूलत्वम् । अतश्च तेषां सत्यवादित्वावगतेरन्यत्रापि वेदमूलत्वानुमानं नानुपपन्नमुपनयनादिस्मृतिदृष्टान्तेनेवाष्टकादिषु । न हि शाक्यादिग्रन्थानां वेदमूलत्वं क्वचिन्निराकृतम् । कल्पसूत्राधिकरणे वेदवत् स्वातन्त्र्यस्य, प्रत्यक्षसूत्रे च प्रत्यक्षमूलकत्वाङ्गीकारेण धर्मप्रामाण्यस्य निराकरणात् । अतश्च मन्वादिस्मृतिवदेव शाक्यादिस्मृतीनामपि प्रामाण्यमिति प्राप्ते—</div>
+  <div class="tr"><p>（主題・疑い・前主張）</p><p>外道の著した、Śākya などの書物、また、サーンキヤ・ヨーガ・Pāñcarātra・Pāśupata などの書物が収めている、ダルマと非ダルマについての書物は、ダルマについて認識根拠であるか、そうでないか、という疑いがある。</p><p>そのうち、Śākya なども王族であることなどが周知であるので、上位三階級に属するから、ヴェーダとの結びつきは成り立つ。だから、マヌなどのスムリティとまったく同じように、上位三階級の者が著したものであることという理由に違いがないので、ヴェーダを根とすることになるから、認識根拠であるのは正しい。サーンキヤ・ヨーガ・Pāñcarātra などの聖典については、学識ある上位三階級の人々が受け入れていることも、まさに当てはまる。</p><p>さらに、Śākya などの書物でも、不殺生などの言葉は、まず、疑いなくヴェーダを根とする。だから、それらが真実を語るものであることが知られるので、ほかのところでも、ヴェーダを根とすることの推論は、成り立たなくはない。ちょうど、入門式などのスムリティの例によって、Aṣṭakā などについて［推論する］ように。</p><p>じつに、Śākya などの書物がヴェーダを根とすることは、どこでも退けられていない。祭式綱要の論題（1.3.11–14）では、ヴェーダと同じように独立していることが、また、知覚の経（1.1.4）では、［自らの］知覚を根とすると認めることによって、ダルマについて認識根拠であることが、退けられているからである。</p><p>だから、マヌなどのスムリティとまったく同じように、Śākya などのスムリティも、認識根拠である。以上が［前主張として］得られたとき、</p></div>
+</div>
+<div class="mula" id="b38">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-2-7-2">科段 1.3.2.7.2</a> <span class="pgref">p.27</span></span>
+  <div class="src deva" lang="sa">पूर्वसूत्रेण सिद्धान्तः । पूर्वाधिकरणे हि कर्तृसामान्यरूपसंभावनाहेतुसहकृतः शिष्टत्रैवर्णिकपरिग्रह एव मुख्यो हेतुः । न चासौ शाक्यादिनिबन्धनेष्वस्ति । अत एवात्र पूर्वाधिकरणमुख्यहेतुप्रत्युदाहरणरूपेण संगतिः ।</div>
+  <div class="tr"><p>（定説）</p><p>前の経（1.3.3）によって、定説がある。というのも、前の論題では、行為者が共通であることという、可能性の理由に助けられた、学識ある上位三階級の人々に受け入れられていることだけが、主要な理由であった。それは、Śākya などの書物にはない。だからこそ、ここでは、前の論題の主要な理由の、反例という形で、関連がある。</p></div>
+</div>
+<div class="mula" id="b39">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-2-7-3">科段 1.3.2.7.3</a> <span class="pgref">pp.27–28</span></span>
+  <div class="src deva" lang="sa">यत्तु योगादौ पांचरात्राद्यागमेषु च शिष्टत्रैवर्णिकपरिग्रहोप्यविशिष्ट इत्युक्तम्, तन्न; विरुद्धसांख्ययोगादेः त्रैवर्णिकपरिगृहीतत्वाभावात्, अविरुद्धे तु प्रामाण्यं नैवानिष्टम् । पांचरात्राद्यागमस्य तु शिष्टत्रैवर्णिकापरिगृहीतवामागमप्रचुरत्वात्सर्वस्यैवाप्रामाण्यम् । अत एव वामागमरहितानां नृसिंहरामगोपालाद्युपासनाप्रतिपादकानां गौतमीयतन्त्रप्रभृतीनामागमानां सकलशिष्टत्रैवर्णिकाविगीतपरिग्रहात् तापिन्यादिप्रत्यक्षश्रुतिमूलकत्वदर्शनाच्च प्रामाण्यमिष्टमेव ।</div>
+  <div class="tr"><p>ところで、「ヨーガなどと、Pāñcarātra などの聖典とには、学識ある上位三階級の人々が受け入れていることも、違いなくある」と言われたのは、正しくない。［ヴェーダと］矛盾する、サーンキヤ・ヨーガなどは、上位三階級の人々に受け入れられていないからである。矛盾しないものについては、認識根拠であることは、まさに望まれないことではない。</p><p>一方、Pāñcarātra などの聖典は、学識ある上位三階級の人々に受け入れられていない左道の聖典が多いので、すべてが認識根拠でない。だからこそ、左道の聖典を離れた、Nṛsiṃha・Rāma・Gopāla などの念想を説く、『ガウタミーヤ・タントラ』をはじめとする聖典は、すべての学識ある上位三階級の人々が、異論なく受け入れていること、また、『［ヌリシンハ・］ターピニー』などの、知覚できる聖典を根とすることが見られることから、認識根拠であることが、まさに認められる。</p></div>
+</div>
+<div class="mula" id="b40">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-2-7-3">科段 1.3.2.7.3</a> <span class="pgref">p.28</span></span>
+  <div class="src deva" lang="sa">यदपि च पांचरात्राद्यागमेषु इतरागमसंवादिषूपासनाजातं तदपि चागमप्रचारसिद्ध्यर्थमेवोपनिबद्धमिति तदनुष्ठानं न त्रैवर्णिकानां तन्मूलकम्, अपि तु सदागममूलकमेवेति न विरोधः ।</div>
+  <div class="tr"><p>また、Pāñcarātra などの聖典における、ほかの聖典と一致する念想の群れも、聖典の流布が成り立つためにだけ、書かれたものである。だから、上位三階級の人々がそれを実行することは、それ（Pāñcarātra）を根とするのではなく、正しい聖典だけを根とするので、矛盾はない。</p></div>
+</div>
+<div class="mula" id="b41">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-2-7-3">科段 1.3.2.7.3</a> <span class="pgref">p.28</span></span>
+  <div class="src deva" lang="sa">एतेन बाह्यग्रन्थेष्वहिंसादिवचनान्यपि व्याख्यातानि । अतश्च बाह्यग्रन्थादिष्वविगीतशिष्टपरिग्रहाभावादप्रामाण्यम् । यस्तु त्रैवर्णिकप्रणीतत्वाख्यो हेतुः स पूर्वाधिकरण एवान्वाचयहेतुत्वेनोक्त इति न तद्बलेन प्रामाण्याध्यवसानम् । किं च वेदद्वेषिभिरेव प्रणीतत्वात्तैरेव च परिगृहीतत्वान्न वेदमूलकत्वकल्पनावसरः । अतश्च वेदविद्वेषरूपे विरोधे अनपेक्षं इति सूत्रार्थः ।</div>
+  <div class="tr"><p>これによって、外道の書物における、不殺生などの言葉も、説明された。だから、外道の書物などには、異論なく学識ある人々に受け入れられていることがないので、認識根拠ではない。</p><p>一方、上位三階級の者が著したものであることという理由は、前の論題で、付随的な理由としてだけ述べられたので、それの力によって、認識根拠であると決定することはない。さらに、ヴェーダを憎む者たちだけが著し、また、まさに彼らだけが受け入れているので、ヴェーダを根とすると想定する余地はない。だから、「ヴェーダを憎むことという形の矛盾（virodha）があるとき、顧みられるべきでない」というのが、経の意味である。</p></div>
+</div>
+<div class="mula" id="b42">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-2-7-4">科段 1.3.2.7.4</a> <span class="pgref">pp.28–29</span></span>
+  <div class="src deva" lang="sa">अथ वा शाक्यस्य क्षत्रियत्वप्रसिद्धेः तस्य च प्रवक्तृत्वप्रतिग्रहीतृत्वनिषेधात् शाक्यस्य च तदनुष्ठातृत्वात् स्वधर्मविरोधे अनपेक्ष्यं इत्यर्थः । न चैवं मनोरपि क्षत्रियत्वेन प्रवक्तृत्वानुपपत्तिः ‘यद्वै किंच मनुरवदत्तद्भेषजम्’ इति श्रुत्या मनुवचनस्याभ्यनुज्ञानात् । सर्वदा च प्रवाहनित्यतया मनुस्वीकारान्नानित्यसंयोगः । न चैवं शाक्यस्याभ्यनुज्ञास्तीत्यप्रमाणमेव तन्निबन्धनम् । लोभादिकारणांतरदर्शनं चात्राविगीतमेव । शाक्यादिभिश्च स्वप्रतिपाद्यानि सर्वाणि हेतुभिरेवोपन्यस्यन्ते । अतश्च हेतुमूलकत्वस्य स्फुटत्वान्न वेदमूलत्वाध्यवसानम् । न हि मन्वादयः स्वप्रतिपाद्ये सर्वत्र हेतून् वदन्ति । यदपि क्वचित्तेषां हेतूपदर्शनं तदपि ‘वेद एव द्विजातीनां निःश्रेयसकरः परः’ इत्यादिना प्राधान्येन वेदमूलत्वस्यैव तैरुक्तत्वात् ‘नेन ह्यन्नं क्रियते’ इतिवद्धेत्वर्थवादमात्रम् । अत एव शाक्यादीनां हैतुकत्वात् ‘हैतुकान् बकवृत्तींश्च वाङ्मात्रेणापि नार्चयेत्’ इति स्मरणादसंभाष्यत्वम् । तदीयग्रन्थानां च ‘या वेदबाह्याः स्मृतयो याश्च काश्चित्कुदृष्टयः । सर्वास्ता निष्फलाः प्रेत्य तमोनिष्ठा हि ताः स्मृताः’ इति वचनान्निष्फलत्वस्मृतेरनादरणीयत्वम् । न चैवं तेषां हेतुमूलत्वेनैव तर्हि प्रामाण्यं स्यादिति वाच्यम् । तेषामसद्धेतुत्वेनासाधकत्वात् । अतोऽसद्धेतुदर्शनाच्च इति द्वितीयसूत्रार्थः । अतः प्रमाणाभासमूलकान्येव तानीति सिद्धम् । यत्तु स्मृत्यधिकरणे सांख्यबाह्यग्रन्थादीनामर्थवत्त्वं वैराग्याद्युत्पादकतयोक्तम्, तत् तदीययुक्तिशास्त्रस्य, न तु धर्मोपदेशशास्त्रस्येति न विरोधः ॥ इति विरोधाधिकरणम् ॥</div>
+  <div class="tr"><p>あるいは、Śākya は王族であることが周知であり、その者（王族）には、［ダルマを］説く者であることと、［布施を］受ける者であることとが禁じられており、Śākya はそれを行ったので、「自らのダルマとの矛盾があるとき、顧みられるべきでない」という意味である。</p><p>【問】そうすると、マヌも王族であるから、説く者であることが成り立たない。</p><p>【答】そうではない。「じつに、マヌの語ったことは何であれ、薬である」（TS 2.2.10.2）という聖典によって、マヌの言葉は承認されているからである。そして、いつの世にも、流れとして常住であるものとして、マヌを認めるので、無常のものとの結びつきはない。しかし、このような承認は、Śākya にはないので、その書物は、まさに認識根拠ではない。</p><p>また、貪欲などのほかの原因が見られることは、ここでは、まさに異論がない。そして、Śākya などは、自らの説くべきことを、すべて理由だけによって提示している。だから、［人の］理由を根とすることが明らかなので、ヴェーダを根とすると決定することはない。</p><p>というのも、マヌなどは、自らの説くべきことについて、すべてのところで理由を語るのではない。ある場合に、彼らが理由を示すことも、「ヴェーダだけが、再生族にとって、至福をもたらす最高のものである」（『ヤージュニャヴァルキヤ・スムリティ』1.40）などによって、主としてヴェーダを根とすることだけを、彼らが述べているので、「なぜなら、それによって食物がつくられるからである」と同じように、理由の意義説明にすぎない。</p><p>だからこそ、Śākya などは理屈をこねる者（haituka）なので、「理屈をこねる者たち、鷺のようにふるまう者たちには、言葉だけによっても敬意を表すべきでない」（マヌ法典4.30）という伝承から、語り合うべきでない。</p><p>また、彼らの書物は、「ヴェーダの外にあるスムリティ、また、何であれ邪な見解、それらはすべて、死後に果報をもたらさない。というのも、それらは闇にもとづくものと伝えられている」（マヌ法典12.95）という言葉から、果報をもたらさないと伝承されているので、尊重されるべきではない。</p><p>【問】それらは、そうすると、理由を根とすることだけによって、認識根拠であろう。</p><p>【答】そう言うことはできない。それらは、正しい理由ではないので、証明するものではないからである。だから、「正しくない理由が見られるからでもある」というのが、第二の経（1.3.4）の意味である。だから、それらは、見せかけの認識根拠を根とするものにほかならない、ということが成り立った。</p><p>ところで、スムリティの論題で、サーンキヤや外道の書物などが、離欲などを生じさせるものとして意味をもつと述べられているのは、彼らの理屈の書についてであって、ダルマを教示する書についてではないので、矛盾はない。</p><p>以上、矛盾の論題。</p></div><div class="exp"><span class="lbl">解説</span><p>脚注の典拠表示（「yā. smṛ. 2.40」「ma. smṛ. 12.15」）は、対応する現行の番号に合わせて 1.40・12.95 とした（未照合）。仏陀を「王族でありながらダルマを説いた」と批判するのは Kumārila 以来の論法で、当時の身分秩序を前提とする。</p></div>
+</div>
+</section>
+
+<footer class="wrap">
+  <p><strong>テキストについて</strong>　底本：<i>The Mīmāṃsā-Kaustubha by Khaṇḍa Deva</i>, ed. A. Chinnaswami Sastri and Pattabhirama Sastri, Chowkhamba Sanskrit Series, Benares 1933。編者の脚注は省いた。</p>
+  <p>和訳と解説はこのページのためにサンスクリットから作成した。本冊は刊本 pp.12–29。前の冊はスムリティの論題（pp.1–12）。次の冊は p.29 の経1.3.5 から。</p>
+</footer>
+</main>
+<p class="bt-nav" style="font-family:'Zen Kaku Gothic New',sans-serif;font-size:.9rem;margin:1rem max(1rem,calc(50% - 23rem));padding:0;display:flex;justify-content:space-between;margin-top:2rem;margin-bottom:2rem"><a href="part09.html">← 第9冊</a><a href="index.html">目次</a><a href="part11.html">第11冊 →</a></p>
+</body>
+</html>
