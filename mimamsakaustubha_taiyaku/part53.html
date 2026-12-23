@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mīmāṃsākaustubha 対訳（五十三）強弱の論題（一）明言が強い場合</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Devanagari:wght@400;600&display=swap">
+<style>
+
+/* Layout: 読み物の1カラム（約44em）。図と表は同じ幅の白いパネル。節はテキストの頁順に並べ、各節の頭に原典の頁番号を置く。 */
+:root{
+  --paper:#F2F4F6; --card:#FFFFFF; --ink:#17212B; --muted:#56616E; --line:#D3D9E0;
+  --accent:#0E6673; --accent-soft:#DCEEF0;
+  --jati:#B0432B; --jati-soft:#F8E2DB;
+  --ans:#2C7A4B; --ans-soft:#DDF0E3;
+  --gold:#8F6400; --gold-soft:#F6EBCF;
+  --band:#E5EAF0; --tz:#6A4C9C;
+  --f-display:"Gentium Book Plus","Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-body:"Gentium Book Plus","Zen Kaku Gothic New","Hiragino Sans","Yu Gothic","Noto Sans JP",serif;
+  --f-ia:"Gentium Book Plus","Noto Serif","Times New Roman",serif;
+  --measure:44em;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; --tz:#B9A2EE; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; --tz:#B9A2EE; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.9;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:var(--measure);margin-inline:auto}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.35;margin:0}
+h2{font-size:clamp(1.5rem,4.2vw,2rem);font-weight:800}
+h3{font-size:1.18rem;font-weight:800;margin-top:2.2em;margin-bottom:.5em}
+p{margin:0 0 1em}
+a{color:var(--accent)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+i,.ia{font-family:var(--f-ia)}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;color:var(--accent);font-weight:700}
+.muted{color:var(--muted)}
+.cap{font-size:.86rem;color:var(--muted);line-height:1.75}
+
+/* nav */
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line);
+  margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));
+  padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:auto;white-space:nowrap}
+nav.toc ol{list-style:none;margin:0 auto;padding:0;display:flex;gap:6px;max-width:var(--measure)}
+nav.toc a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-size:.84rem;
+  padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+nav.toc a b{font-family:var(--f-ia);color:var(--accent);font-weight:700}
+
+/* hero */
+header.hero{padding-block:44px 8px}
+.hero h1{font-size:clamp(2.3rem,8vw,3.6rem);font-weight:800;letter-spacing:.01em;margin-block:.2em .15em;font-family:var(--f-ia)}
+.hero .sub{font-family:var(--f-display);font-size:1.18rem;font-weight:600;margin-bottom:1.1em}
+.sample{display:inline-block;font-size:.8rem;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:6px;padding:2px 10px;margin-bottom:1em}
+
+section{padding-block:48px 8px;border-top:1px solid var(--line);margin-top:36px}
+section.first{border-top:0;margin-top:8px}
+.sec-head{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:baseline;margin-bottom:1em}
+.sec-no{font-family:var(--f-display);font-weight:800;font-size:2.4rem;line-height:1;color:var(--accent)}
+.sec-head .sub{grid-column:1 / -1;color:var(--muted);font-size:.92rem;margin-top:6px}
+.pg{font-family:var(--f-ia);font-size:.8rem;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:1px 7px;margin-right:6px;white-space:nowrap}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:12px;margin:0}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-width:0}
+.facts dt{font-size:.76rem;letter-spacing:.12em;color:var(--accent);font-weight:700}
+.facts dd{margin:4px 0 0;line-height:1.7}
+.facts small{color:var(--muted);font-size:.84rem}
+
+/* source text */
+.mula{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px 10px 10px 4px;padding:12px 16px;margin-block:1.2em}
+.mula .src{font-family:var(--f-ia);font-size:1.08rem;line-height:1.75}
+.mula .tr{font-size:.95rem;margin-top:6px;color:var(--ink)}
+.mula .ref{font-size:.76rem;letter-spacing:.08em;color:var(--muted);font-weight:700;display:block;margin-bottom:2px}
+.mula.sutra{border-left-color:var(--gold)}
+.mula.sutra .src{font-weight:700}
+
+/* tables */
+.tbl{overflow-x:auto;margin-block:1.2em 1.6em;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.65}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+thead th{font-size:.78rem;letter-spacing:.06em;color:var(--muted);background:var(--band);font-weight:700;white-space:nowrap}
+td.k{font-weight:700}
+td.k i{white-space:nowrap}
+td .sm{display:block;font-size:.8rem;color:var(--muted);font-weight:400}
+.tbl.min table{min-width:640px}
+tr.grp td{background:var(--band);font-weight:700;font-size:.8rem;letter-spacing:.04em}
+tr.here td{background:var(--gold-soft)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--f-ia)}
+
+/* pills */
+.pill{display:inline-block;font-size:.74rem;font-weight:700;padding:0 8px;border-radius:999px;white-space:nowrap;line-height:1.8}
+.pill.j{background:var(--jati-soft);color:var(--jati)}
+.pill.a{background:var(--ans-soft);color:var(--ans)}
+.pill.g{background:var(--gold-soft);color:var(--gold)}
+.pill.c{background:var(--accent-soft);color:var(--accent)}
+
+/* dialogue */
+.talk{display:grid;gap:10px;margin-block:1.2em}
+.talk .row{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;align-items:start}
+.talk .who{font-size:.8rem;font-weight:700;padding-top:10px;text-align:right;line-height:1.4}
+.talk .who i{display:block;font-weight:400;font-size:.78rem;color:var(--muted)}
+.talk .say{border-radius:10px;padding:10px 14px;font-size:.94rem;line-height:1.7;min-width:0}
+.talk .v .say{background:var(--accent-soft)} .talk .v .who{color:var(--accent)}
+.talk .j .say{background:var(--jati-soft)} .talk .j .who{color:var(--jati)}
+.talk .u .say{background:var(--ans-soft)} .talk .u .who{color:var(--ans)}
+@media (max-width:560px){.talk .row{grid-template-columns:minmax(0,1fr)}.talk .who{text-align:left;padding-top:0}}
+
+/* chart card */
+.karte{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);margin-block:1.2em}
+.karte div{padding:10px 14px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);min-width:0}
+.karte dt{font-size:.74rem;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.karte dt i{color:var(--accent);font-weight:700;margin-left:4px}
+.karte dd{margin:2px 0 0;font-size:.94rem;line-height:1.6}
+.karte-h{background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:10px 10px 0 0;font-weight:700;font-size:.9rem;margin-top:1.4em}
+.karte-h + .karte{border-radius:0 0 10px 10px;margin-top:0}
+
+/* figures */
+figure{margin:1.6em 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+figure .scroll{overflow-x:auto}
+figcaption{font-size:.86rem;color:var(--muted);margin-top:10px;line-height:1.75}
+figcaption b{color:var(--ink)}
+svg text{font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif}
+svg text.ia{font-family:var(--f-ia)}
+.s-ink{fill:var(--ink)} .s-muted{fill:var(--muted)} .s-acc{fill:var(--accent)} .s-jati{fill:var(--jati)} .s-ans{fill:var(--ans)} .s-gold{fill:var(--gold)}
+.s-card{fill:var(--card)} .s-paper{fill:var(--paper)} .s-accsoft{fill:var(--accent-soft)} .s-jatisoft{fill:var(--jati-soft)} .s-anssoft{fill:var(--ans-soft)} .s-goldsoft{fill:var(--gold-soft)} .s-band{fill:var(--band)}
+.st-line{stroke:var(--line)} .st-ink{stroke:var(--ink)} .st-muted{stroke:var(--muted)} .st-acc{stroke:var(--accent)} .st-jati{stroke:var(--jati)} .st-ans{stroke:var(--ans)} .st-gold{stroke:var(--gold)}
+.nofill{fill:none}
+
+/* callouts */
+.point{background:var(--gold-soft);border-radius:10px;padding:14px 18px;margin-block:1.4em}
+.point .lbl{font-size:.76rem;letter-spacing:.12em;font-weight:700;color:var(--gold);display:block;margin-bottom:2px}
+.point p:last-child{margin:0}
+
+/* quiz */
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-block:10px}
+summary{cursor:pointer;font-weight:700}
+details p{margin:.6em 0 0;font-size:.94rem}
+
+dl.gloss{display:grid;grid-template-columns:minmax(9em,auto) minmax(0,1fr);gap:0;margin:0;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+dl.gloss dt,dl.gloss dd{padding:7px 12px;border-bottom:1px solid var(--line);margin:0}
+dl.gloss dt{font-family:var(--f-ia);font-style:italic;font-weight:700;color:var(--accent)}
+dl.gloss dd{font-size:.93rem}
+@media (max-width:520px){dl.gloss{grid-template-columns:minmax(0,1fr)}dl.gloss dt{border-bottom:0;padding-bottom:0}}
+
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:.84rem;color:var(--muted)}
+footer p{margin-bottom:.6em}
+.vprose{font-weight:400;font-style:normal}
+.vind{display:inline-block;padding-left:2.5em}
+
+
+html,body{margin:0}
+body{overflow-x:clip}
+.mula .src.deva{font-family:"Noto Serif Devanagari","Sanskrit Text","Mangal",serif;font-size:1.12rem;line-height:2.05;overflow-wrap:anywhere}
+.mula.sutra .src.deva{font-weight:600}
+.mula .tr{font-size:.98rem;line-height:1.95;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.mula .exp{margin-top:12px;padding:12px 14px;background:var(--band);border-radius:8px;font-size:.92rem;line-height:1.9}
+.mula .exp .lbl{display:inline-block;font-size:.74rem;letter-spacing:.12em;font-weight:700;color:var(--accent);margin-bottom:4px}
+.mula .exp p{margin:0 0 .7em}
+.mula .exp p:last-child{margin-bottom:0}
+.mula .exp .stk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .stk .lbl{color:var(--gold)}
+.mula .exp .chk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .chk .lbl{color:var(--accent)}
+.mula .nt{font-size:.82rem;color:var(--muted);margin-top:6px;line-height:1.7}
+.mula .nt::before{content:"注　";font-weight:700;color:var(--gold)}
+.mula .ref{font-family:var(--f-ia)}
+.hero .deva-title{font-family:"Noto Serif Devanagari",serif;font-size:clamp(1.4rem,5vw,2rem);color:var(--accent);margin:0}
+.tbl td a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:10px;margin-block:1em}
+.howto div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.9rem;line-height:1.7}
+.howto b{display:block;font-size:.76rem;letter-spacing:.1em;color:var(--accent)}
+
+
+.mula.sutra .src.ia.vi,.mula .src.ia.vi{font-weight:400;font-style:italic;font-size:.98rem;color:var(--muted);line-height:1.7;margin-top:4px;overflow-wrap:anywhere}
+.kno{font-family:var(--f-ia);font-size:.72rem;font-style:normal;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:4px;padding:0 6px;margin:0 4px;white-space:nowrap}
+.mula .tr p,.mula .exp p{margin:0 0 .6em}
+.mula .tr p:last-child{margin-bottom:0}
+.sub-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+h5.sub-h{font-family:var(--f-display);font-size:.95rem;font-weight:700;margin:1.5em 0 .35em;color:var(--ink-2,var(--ink))}
+.kada ol{list-style:none;margin:0;padding-left:1.1em;border-left:1px solid var(--line)}
+.kada > ol{padding-left:0;border-left:0}
+.kada li{margin:.15em 0;line-height:1.6}
+.kada a{color:var(--ink);text-decoration:none}
+.kada a:hover{color:var(--accent);text-decoration:underline}
+.kada .n{font-family:var(--f-ia);font-size:.82rem;font-weight:700;color:var(--accent);margin-right:.5em}
+.kada .s{font-family:var(--f-ia);font-size:.8rem;font-style:italic;color:var(--muted);margin-left:.5em}
+.kada li.l1{margin-top:.7em}
+.kada li.l1 > a{font-weight:700}
+.kada details > summary{cursor:pointer;color:var(--muted);font-size:.9rem;margin-bottom:.4em}
+h4.sub-h{font-family:var(--f-display);font-size:1.02rem;font-weight:800;margin:1.8em 0 .4em;color:var(--ink)}
+.sub-h .snum{font-family:var(--f-ia);font-size:.85rem;font-weight:700;color:var(--accent)}
+.sub-h .sk{font-family:var(--f-ia);font-size:.85rem;font-weight:400;color:var(--muted)}
+.chapter-band{text-align:center;padding-block:64px 24px}
+.chapter-band .ch-title{font-size:clamp(1.9rem,6vw,2.6rem);margin-top:.2em}
+.mula .exp .stk.first{margin-top:0;padding-top:0;border-top:0}
+.point.stk-pt .lbl{color:var(--accent)}
+.mula .exp .stk.pv3 .lbl{color:var(--ans)}
+.mula .exp .stk.pv3 p{margin:0}
+.mula .exp .stk.tz .lbl,.howto b.tzb{color:var(--tz)}
+.mula .exp .stk.tz p{margin:0 0 .5em}
+.mula .exp .stk.tz p:last-child{margin-bottom:0}
+.mula .exp .stk.tz b{color:var(--tz);font-weight:700}
+.tznote{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--tz);border-radius:10px;padding:12px 16px;margin-top:1.2em;font-size:.92rem;line-height:1.85}
+.tznote h3{margin-top:0;color:var(--tz);font-size:1.05rem}
+.tznote ul{margin:.3em 0 0;padding-left:1.2em}
+.tznote li{margin-bottom:.35em}
+nav.toc a.chp{background:var(--accent);color:var(--card);border-color:var(--accent);font-weight:700}
+
+
+/* additions for the Tattvasaṃgraha page */
+.mula .tr blockquote.q{margin:.5em 0 .6em 1.2em;padding:2px 0 2px 12px;border-left:2px solid var(--line);color:var(--ink)}
+.mula .tr blockquote.q p{margin:0 0 .3em}
+.mula .tr p.cl{margin-top:-.3em}
+.mula .tr ol.lab{list-style:none;margin:.4em 0;padding:0 0 0 2.6em}
+.mula .tr ol.lab li{position:relative;margin:.2em 0}
+.mula .tr ol.lab li>.n{position:absolute;left:-2.6em;width:2.4em;text-align:right;color:var(--muted)}
+.mula .tw{overflow-x:auto;max-width:100%;margin:.5em 0}
+.mula .tr,.mula .exp{min-width:0;overflow-wrap:anywhere}
+.mula table.trt{width:auto;font-size:.86rem;border-collapse:collapse}
+.mula table.trt td{padding:2px 10px;border-bottom:0}
+.mula table.trt td.br{border-right:1px solid var(--line)}
+.mula table.trt td.bt{border-top:1px solid var(--line)}
+.mula table.trt td.bl{border-left:1px solid var(--line)}
+.mula table.trt td.ac{text-align:center} .mula table.trt td.ar{text-align:right}
+.mula .exp p{margin:0 0 .4em;line-height:1.85}
+.mula .exp p:last-child{margin-bottom:0}
+.mula :target{background:var(--gold-soft);border-radius:4px}
+.mula .ref a{color:var(--muted)}
+.mula .tr blockquote.trv,.mula .tr .vn{all:unset}
+
+</style>
+</head>
+<body>
+<p class="bt-nav" style="font-family:'Zen Kaku Gothic New',sans-serif;font-size:.9rem;margin:1rem max(1rem,calc(50% - 23rem));padding:0"><a href="index.html">対訳の目次</a>　｜　<a href="../mimamsakaustubha-kadan.html#k3-3-7">目次と詳しい科段</a>　｜　<a href="../index.html">資料一覧</a></p>
+<nav class="toc" aria-label="目次">
+  <ol>
+    <li><a href="#intro">入口</a></li><li><a href="#map">全体の地図</a></li><li><a href="#kada">科段</a></li><li><a href="#s1"><b>1</b>強弱の論題</a></li>
+  </ol>
+</nav>
+
+<header class="hero wrap">
+  <div class="eyebrow">ミーマーンサーを読む</div>
+  <h1>Mīmāṃsākaustubha 対訳（五十三）</h1>
+  <p class="deva-title" lang="sa">मीमांसाकौस्तुभः — बलाबलाधिकरणम् (श्रुतिः)</p>
+  <p class="sub">カンダデーヴァ『ミーマーンサー・カウストゥバ』を，原文・和訳でテキスト順に読む</p>
+  <span class="sample">分冊53　強弱の論題（一）明言が強い場合（MS 3.3.14・刊本 pp.347–357）</span>
+  <p>明言・徴証・文・文脈・位置・名称が食い違うとき、<strong>後のものほど弱い</strong>（3.3.14）。「出会う（samavāya）」の定義の後、明言が他の五つより強いことを、「Indra の詩節によって家長の火に近侍する」をはじめとする例で一つずつ示します。</p>
+  <p>このページでは，経（金色の線）と注を刊本の順に並べ，サンスクリットからの和訳を対照させました。必要に応じて「解説」を付けています。</p>
+</header>
+
+<main>
+<section id="intro" class="first wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">まず30秒で</h2></div>
+  <dl class="facts">
+    <div><dt>経</dt><dd>Jaimini（ジャイミニ）『ミーマーンサー・スートラ』（MS）<br><small>番号は刊本の印刷による。誤植は直した</small></dd></div>
+    <div><dt>注釈</dt><dd>Khaṇḍadeva（カンダデーヴァ）『ミーマーンサー・カウストゥバ』（MK）<br><small>17世紀のバーッタ派の学匠。経に沿って，先行の諸注を新ニヤーヤの術語で吟味する。1.2 から 3.3 までが残る</small></dd></div>
+    <div><dt>底本</dt><dd>Chowkhamba Sanskrit Series, Benares 1933 の刊本<br><small>OCR を通読し，疑わしい語を刊本の画像で確かめて整えたテキスト（全文字の照合はしていない）。対訳にあたり誤植と見た箇所は文脈によって正したが，解説に記していない直しもある。推定の読みは「試読」とした</small></dd></div>
+    <div><dt>省いたもの</dt><dd>編者の脚注<br><small>異読と典拠の注。必要なものだけ解説で触れた（「脚注」とあるもの）。本文中の注番号も省いた</small></dd></div>
+    <div><dt>和訳</dt><dd>このページのためにサンスクリットから訳したもの<br><small>［　］は訳者の補い，（　）は言い換え・原語。【問】【答】は対論の話者の区別</small></dd></div>
+    <div><dt>この対訳</dt><dd>44のブロック<br><small>経ごとに分け，注は論の切れ目でまとめた。本文は省略していない</small></dd></div>
+  </dl>
+
+  <h3>このページの読み方</h3>
+  <div class="howto">
+    <div><b>番号</b>各ブロック左上の <span class="ia">MS 1.2.1</span> は経，<span class="ia">MK</span> は注釈。<span class="pg">p.14</span> は刊本のページ。「科段」は<a href="../mimamsakaustubha-kadan.html">詳しい科段</a>の同じ箇所へのリンク</div>
+    <div><b>原文</b>デーヴァナーガリー。経は金色の線のブロック。注釈は青緑の線</div>
+    <div><b>和訳</b>サンスクリットからの訳。注釈の中の引用は「　」で示した</div>
+    <div><b>解説</b>灰色の欄。論の流れ，術語，論敵，典拠を短く説明した</div>
+  </div>
+</section>
+
+<section id="map" class="wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">全体の地図</h2><span class="sub">経の順にしたがって分けた。右の列はその節の小見出し</span></div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>節</th><th>見出し</th><th>経</th><th>刊本</th><th>小見出し</th></tr></thead>
+      <tbody><tr><td class="num">1</td><td class="k"><a href="#s1">強弱の論題</a></td><td class="num">経3.3.14</td><td class="num">pp.347–357</td><td class="sm">—</td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="kada" class="wrap kada">
+  <div class="sec-head"><h2 style="grid-column:1/-1">この冊の科段</h2><span class="sub">このページのために立てた見出しを階層順に並べた。項目をクリックすると本文のその箇所へ移る</span></div>
+  <details open><summary>科段を開く／閉じる</summary>
+  <ol><li class="l1"><a href="#s1"><span class="n">1</span>強弱の論題</a><span class="s" lang="sa">बलाबलाधिकरणम्</span></li></ol>
+  </details>
+</section>
+
+<section id="s1" class="wrap first">
+  <div class="sec-head"><span class="sec-no">1</span><h2>強弱の論題</h2><span class="sub"><span class="ia" lang="sa">बलाबलाधिकरणम्</span> <span class="pg">経3.3.14・pp.347–357</span> <a href="../mimamsakaustubha-kadan.html#k3-3-7">科段 3.3.7</a></span></div>
+<div class="mula" id="b1">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-7">科段 3.3.7</a> <span class="pgref">p.347</span></span>
+  <div class="src deva" lang="sa">अथ सप्तमं श्रुतिलिङ्गादीनां प्राबल्यदौर्बल्याधिकरणम् ॥</div>
+  <div class="tr"><p>さて、第七の、明言・徴証などの、強弱の論題。</p></div>
+</div>
+<div class="mula" id="b2">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-7">科段 3.3.7</a> <span class="pgref">p.347</span></span>
+  <div class="src deva" lang="sa">(बलाबलाधिकरणम्) </div>
+  <div class="tr"><p>（強弱の論題）（7）</p></div>
+</div>
+<div class="mula sutra" id="b3">
+  <span class="ref">MS 3.3.14 <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-7">科段 3.3.7</a> <span class="pgref">p.347</span></span>
+  <div class="src deva" lang="sa">श्रुतिलिङ्गवाक्यप्रकरणस्थानसमाख्यानां समवाये पारदौर्बल्यमर्थविप्रकर्षात् ॥ ३-३-१४ ॥</div>
+  <div class="tr"><p>明言・徴証・文・文脈・位置・名称が、出会うときは、後のものが、弱い。意味が、隔たるから。</p></div>
+</div>
+<div class="mula" id="b4">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-7-1">科段 3.3.7.1</a> <span class="pgref">p.347</span></span>
+  <div class="src deva" lang="sa">तदेवं श्रुत्यादीनां षण्णां विनियोगहेतुत्वमुक्तम् । इहेदानीं तेषां समवाये कस्य दौर्बल्यमिति चिन्त्यते । समवायश्च विरोधे सत्येकविषयत्वम्, तद्यथा—प्रमाणानां विषयशेषः । स यत्रैको द्वयोः प्रमाणयोर्विरुद्धानेकशेष्यन्वयित्वाच्च विरुध्यते, यथा—एकैवैन्द्री श्रुतिलिङ्गयोर्गार्हपत्येन्द्ररूपशेष्यन्वयित्वात् । यत्र वा प्रमाणविषयशेषानेकत्वेऽपि शेषविषयीभूतशेष्येकत्वम्, यथा—एकस्मिन् गार्हपत्ये श्रुत्यैन्द्रशेषः, लिङ्गाच्च तेनैव द्वारेण प्रकरणस्थाऽऽग्नेयी, तत्राऽपि शेषिण एव परम्परया कथञ्चित्प्रमाणविषयत्वाद्विरुद्धानेकशेषान्वयितया च विरुद्धत्वात्समवायः । अयं च शेषसमवायत्वेनैव वार्तिके व्यवहृतः । अस्माभिस्तु सूत्रस्वारस्यात्प्रमाणसमवाय एव कथंचिद्व्यवह्रियते । अत्र च न विरोधमात्रं समवायस्य; सत्यपि विरोधेऽश्वमहिषादिवदेकविषयत्वाभावे बलाबलस्याभावात् ।</div>
+  <div class="tr"><p>それゆえ、このように、「明言などの六つが、配属の原因であること」が、述べられた。いま、ここで、「それらが出会うとき、どれが弱いか」と、考えられる。</p><p>また、「出会うこと（samavāya）」とは、「矛盾があるとき、一つの対象をもつこと」である。すなわち——「認識根拠の対象」は、「補助要素」である。</p><p>「それが、一つでありながら、二つの認識根拠の、『矛盾する、一つでない、主となるもの』に連関するものである」ところ、［そこで、］それは、矛盾する。たとえば、まさに一つの、「Indra の詩節（aindrī）」が、「明言と徴証との、『家長の火と Indra』の形の、主となるもの」に連関するものだから。</p><p>あるいは、「認識根拠の対象である、補助要素が、一つでないとしても、『補助要素の対象となった、主となるもの』が、一つである」ところ、［そこで、矛盾する］。たとえば、一つの家長の火に、明言によって、「Indra の［詩節］」が、補助要素であり、また、徴証から、まさにその入口によって、「文脈にある、Agni の［詩節］」が、［補助要素である］。</p><p>そこでも、「主となるもの」だけが、間接的に、どうにか、「認識根拠の対象」だから、また、「矛盾する、一つでない補助要素」に連関するものとして、矛盾するから、出会うことがある。</p><p>また、これは、『ヴァールッティカ』では、「補助要素の、出会うこと」としてだけ、言い習わされている。一方、我々によっては、「経の、本来の味わい」から、まさに「認識根拠の、出会うこと」と、どうにか、言い習わされる。</p><p>また、ここで、「矛盾だけ」が、出会うことであるのではない。矛盾があるとしても、「馬と水牛」などのように、「一つの対象をもつこと」がないとき、強弱は、ないからである。</p></div>
+</div>
+<div class="mula" id="b5">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-7-1">科段 3.3.7.1</a> <span class="pgref">p.348</span></span>
+  <div class="src deva" lang="sa">नाप्येकविषयत्वमात्रम् । सत्यप्यरुणया क्रीणातीत्यादावारुण्यसाधनीभूतक्रयार्थत्वरूपैकार्थविषयत्वे श्रुतिवाक्यप्रकरणानां विरोधाभावेन तदभावात् ।</div>
+  <div class="tr"><p>「一つの対象をもつことだけ」でもない。「赤褐色の［牛］によって、買う」などで、「『赤さによって実現される、買うこと、のためのものであること』の形の、一つの意味を、対象とすること」があるとしても、明言・文・文脈には、矛盾がないので、それ（出会うこと）は、ないからである。</p></div>
+</div>
+<div class="mula" id="b6">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-7-1-1">科段 3.3.7.1.1</a> <span class="pgref">p.348</span></span>
+  <div class="src deva" lang="sa">वस्तुतस्तु श्रुतेरेव तत्र विनियोजकत्वं, वाक्यप्रकरणयोस्तूद्देश्यविशेषणसमर्पणमात्र एव व्यापार इति नैकविषयत्वम् । अतश्च द्वयोः प्रमाणयोरेकविषयत्वमेव समवायशब्दार्थः । तत्र क्वचिदेकस्मिञ्च्छेषे द्वयोः प्रमाणयोर्विभिन्नशेषिविषयत्वेन ज्ञापकत्वात् । क्वचिच्च द्वयोश्शेषयोरैकरूप्येणैकशेषिविषयत्वेन ज्ञापकत्वात् । अत्र चैकरूप्यग्रहणं वैमृधप्रयाजादीनामेकदर्शपूर्णमासाख्यशेषिविषयत्वेन वाक्यप्रकरणज्ञाप्यत्वेऽपि न समवायः, द्वारैक्याभावात् । अस्मिंश्च स्थलद्वये प्रमाणयोः प्रबलदुर्बलभावे बाध एव । साम्ये त्वाद्ये समुच्चयः, द्वितीये विकल्प इति द्रष्टव्यम् ॥</div>
+  <div class="tr"><p>［しかし］じつのところは、そこでは、まさに明言だけが、配属するものであり、一方、文と文脈とは、「目指されるべきものを限定するものを、差し出すこと」だけに、働きがある、というわけで、「一つの対象をもつこと」は、ない。</p><p>だから、「二つの認識根拠が、一つの対象をもつこと」だけが、「出会うこと」の語の意味である。</p><p>そこで、あるところでは、一つの補助要素について、二つの認識根拠が、「異なる主となるもの」を対象とするものとして、知らせるものだから［出会い］、また、あるところでは、二つの補助要素について、「同じ形によって、一つの主となるもの」を対象とするものとして、知らせるものだから［出会う］。</p><p>また、ここで、「同じ形」の把握は、「Vaimṛdha と Prayāja などは、『満月祭・新月祭』という名の、一つの主となるもの」を対象とするものとして、「文と文脈とによって、知らせられるべきもの」であるとしても、入口が一つでないから、「出会うこと」ではない、［ということのためである］。</p><p>また、この二つの場合に、「二つの認識根拠の、強いもの・弱いものの関係」があるとき、まさに取り消しがある。一方、等しいとき、第一の［場合］には、併合が、第二の［場合］には、任意選択がある、と、見るべきである。</p></div><div class="exp"><span class="lbl">解説</span><p>底本は「一つの補助要素（śeṣa）を対象とするもの」。すぐ前の定義に合わせて「一つの主となるもの（śeṣin）」と読んだ（試読）。</p></div>
+</div>
+<div class="mula" id="b7">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-7-1-1">科段 3.3.7.1.1</a> <span class="pgref">p.348</span></span>
+  <div class="src deva" lang="sa">यत्र त्वेकस्यैव शेषस्यैकशेषिविषयत्व एव प्रमाणद्वयं तत्र वैषम्ये प्रबलस्यैव विनियोजकत्वं न दुर्बलस्येति । तत्रापि नैकविषयत्वाख्यस्समवायः । अस्तु वा तत्रापि सः । प्रयोजनाभावात्तु न विचारविषयः । साम्ये त्वेकस्यैव विनियोजकत्वमितरस्य तु पुनश्श्रुतित्वेन प्रयोजनान्तरकल्पनम् । विनिगमकाभावे तु द्वयोरप्यभ्युदयशिरस्कत्वकल्पनया विनियोजकत्वं कर्मान्तरत्वकल्पनया विषयभेद एव वेति द्रष्टव्यम् ॥</div>
+  <div class="tr"><p>一方、「まさに一つの補助要素が、まさに一つの主となるものを対象とすることについて、二つの認識根拠がある」ところ、そこでは、等しくないとき、まさに強いものだけが、配属するものであって、弱いものは、そうでない。というわけで、そこにも、「『一つの対象をもつこと』という名の、出会うこと」は、ない。</p><p>あるいは、そこにも、それがあるとしてもよい。しかし、目的がないから、考察の対象ではない。</p><p>一方、等しいとき、まさに一つが、配属するものであり、もう一方には、「再び聞かれること（punaḥśruti）」として、別の目的の想定がある。</p><p>一方、決め手がないとき、二つとも、「『繁栄をもたらすもの』の想定」によって、配属するものであるか、あるいは、「別の行為であること」の想定によって、まさに対象の違いがある、と、見るべきである。</p></div>
+</div>
+<div class="mula" id="b8">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-7-1-2">科段 3.3.7.1.2</a> <span class="pgref">pp.348–349</span></span>
+  <div class="src deva" lang="sa">तदिह यथैव विनियोजकप्रमाणानां समवाये बलाबलं चिन्त्यते, तथा सामान्यसम्बन्धबोधकप्रमाणानामुद्देश्यविशेषलक्षणातात्पर्यग्राहकाणां च परस्परं समवायेऽपि बलाबलं चिन्तनीयम् । इदं च तत्र तत्र प्रकटीकरिष्यते । तदिह वाक्यादिप्रमाणदौर्बल्यस्य तावत्तद्गम्यविनियोगापवादोपयोगित्वात्पादाध्यायसङ्गतिस्स्पष्टैव । दौर्बल्यं च प्रतियोगिप्रमाणगतप्राबल्यसापेक्षमिति तन्निरूपणमर्थसिद्धम् ।</div>
+  <div class="tr"><p>それゆえ、ここでは、「配属する諸々の認識根拠」が出会うとき、強弱が、考えられるのと、まさに同じように、「一般的な結びつきを知らせる諸々の認識根拠」と、「目指されるべき特定のものの、間接表示の趣旨を、把握させるもの」との、互いに出会うときにも、強弱が、考えられるべきである。また、これは、それぞれのところで、明らかにされるであろう。</p><p>それゆえ、ここで、「文などの認識根拠が、弱いこと」は、まず、「それによって認識されるべき配属の、例外」に役立つから、章と課との関連は、まさに明らかである。また、弱いことは、「相関者である認識根拠にある、強いこと」を必要とする、というわけで、それを述べることは、意味から、成り立っている。</p></div>
+</div>
+<div class="mula" id="b9">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-7-2">科段 3.3.7.2</a> <span class="pgref">p.349</span></span>
+  <div class="src deva" lang="sa">एवं च श्रुतिलिङ्गयोः श्रुत्योर्लिङ्गयोश्च परस्परविरोधे बलाबलविचारः प्रासङ्गिक इति नातीव तत्र पादसङ्गतौ यतितव्यम् । तत्र शेष्यनेकत्वे तावच्छ्रुत्योः श्रुतिलिङ्गयोश्चेदमुदाहरणम् —</div>
+  <div class="tr"><p>またこのようであれば、「明言と徴証」「明言と明言」「徴証と徴証」の、互いの矛盾における、強弱の考察は、付随的なものである、というわけで、そこで、章との関連について、それほど努めるべきではない。</p><p>そこで、「主となるものが、一つでない」とき、まず、「明言と明言」と、「明言と徴証」とには、これが、例である——</p></div>
+</div>
+<div class="mula" id="b10">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-7-2-1">科段 3.3.7.2.1</a> <span class="pgref">p.349</span></span>
+  <div class="src deva" lang="sa">(श्रुतिलिङ्गविरोधोदाहरणम्)</div>
+  <div class="tr"><p>（明言と徴証との、矛盾の例）</p></div>
+</div>
+<div class="mula" id="b11">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-7-2-1">科段 3.3.7.2.1</a> <span class="pgref">p.349</span></span>
+  <div class="src deva" lang="sa">अग्नौ ‘कदाचन स्तरीरसीत्यैन्द्र्या गार्हपत्यमुपतिष्ठते’ इति श्रुतम् । तत्रायं मन्त्रः किं तद्धितश्रुत्या लिङ्गेन चेन्द्राङ्गमपि? किं वा तृतीयया गार्हपत्यस्यैवाङ्गमिति सन्देहः । न चास्य विचारस्य प्रासङ्गिकत्वे कथं प्रथमतः कर्तव्यता? पादसङ्गतस्य विचारस्यैव प्रथमतः कर्तव्यत्वौचित्यादिति वाच्यम् । वाक्यापेक्षया श्रुतिप्राबल्यस्य पूर्वनिराकरणीयत्वेऽपि श्रुतेः श्रुत्यपेक्षया लिङ्गापेक्षया च प्राबल्ये सिद्धे वाक्यापेक्षया तस्य सुखोपपादत्वेनास्य विचारस्य प्राथम्योपपत्तेः ।</div>
+  <div class="tr"><p>［祭］火（煉瓦積み）で、「『あなたは、いつ、不毛である』という、Indra の詩節によって、家長の火に、近侍する」と、聞かれる。</p><p>そこで、「このマントラは、『taddhita という明言』と、徴証とによって、『Indra の補助要素』でもあるのか、あるいは、第三格によって、『家長の火だけの、補助要素』であるのか」と、疑いがある。</p><p>また、「この考察は、付随的なものであるなら、どうして、最初に、なされるべきであるのか。章と関連する考察だけが、最初に、なされるべきであるのが、ふさわしいからである」と、言うべきでもない。</p><p>「文に比べて、明言が、より強いこと」が、前に、述べられるべきであるとしても、「明言が、［ほかの］明言に比べて、また、徴証に比べて、より強いこと」が成り立ったとき、「文に比べて、それ（より強いこと）」は、根拠づけやすいものなので、この考察が、最初のものであることは、成り立つからである。</p></div><div class="exp"><span class="lbl">解説</span><p>「述べられるべき」は、原文の「退けられるべき」を文脈に合わせて改めて読んだ（試読）。</p></div>
+</div>
+<div class="mula" id="b12">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-7-2-1">科段 3.3.7.2.1</a> <span class="pgref">p.349</span></span>
+  <div class="src deva" lang="sa">अनन्तरा तु पूर्वप्रमाणस्वरूपेऽवगते तद्गतबलाबलविचारोदयात् स्पष्टा ।</div>
+  <div class="tr"><p>一方、直前［の論題との関連］は、「前に、認識根拠それ自身の形が、理解されたとき、それにある、強弱の考察が、起こるから」、明らかである。</p></div>
+</div>
+<div class="mula" id="b13">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-7-2-2">科段 3.3.7.2.2</a> <span class="pgref">pp.349–350</span></span>
+  <div class="src deva" lang="sa">तत्र तृतीयाश्रुत्या तावदयं मन्त्रो गार्हपत्याङ्गमित्यविवादमेव । न चात्र मन्त्रविशिष्टोपस्थानस्य गार्हपत्याङ्गत्वेन विधानादारुण्यादिवन्मन्त्रस्य धात्वर्थाङ्गत्वमेव तया भवेन्न गार्हपत्याङ्गत्वमिति वाच्यम् । अभिधानस्य मन्त्रसामर्थ्यबलेन समीपस्थितेश्चामन्त्रणविभक्तिबलेन प्राप्तत्वादिह लाघवेन गार्हपत्योद्देशेन मन्त्रमात्रस्यैवेन्द्रियकामवाक्यवत् विधेयत्वात् । अतश्च युक्तमेव तृतीयया तदङ्गत्वेन विनियोगः । द्वितीयायाः श्रुतित्वपक्षे च तथापि सः । इन्द्राङ्गत्वमपि च तद्धितश्रुत्या । स हि प्राधान्येन प्रकाश्यत्वरूपं देवतात्वं वदन्मन्त्रं प्रतीन्द्रस्य प्राधान्यमभिधत्त इति अङ्गत्वघटकीभूतपरोद्देश्यतावाचित्वाद्युक्त एव तद्धितश्रुत्या पदश्रुत्या वेन्द्राङ्गत्वेन विनियोगः । न हि कारकविभक्तेरेव कश्चिदधिको विशेषः ।</div>
+  <div class="tr"><p>そこで、「第三格という明言」によって、まず、このマントラは、「家長の火の補助要素」である、ということは、まさに論争の余地がない。</p><p>また、「ここでは、『マントラに限定された、近侍』が、家長の火の補助要素として、規定されるから、『赤さ』などのように、マントラは、それ（第三格）によって、『動詞語根の意味の補助要素』だけであろうのであって、『家長の火の補助要素』ではない」と、言うべきでもない。</p><p>「述べること（abhidhāna）」は、「マントラの能力」の力によって、また、「近くに立つこと」は、「呼びかけの格語尾」の力によって、得られているから、ここでは、簡潔さによって、「家長の火を目指すこと」によって、まさにマントラだけが、「［凝乳によって］感官の力を望む者の」の文のように、規定されるべきものだからである。</p><p>だから、第三格によって、「それの補助要素」として、配属されることは、まさに正しい。また、「第二格が、明言である」という主張でも、同じように、それ（配属）がある。</p><p>また、「Indra の補助要素であること」も、「taddhita という明言」によって、ある。というのも、それは、「『主要に、明らかにされるべきものであること』の形の、神格であること」を言いつつ、マントラに対して、Indra が主要なものであることを、述べる、というわけで、「補助要素であることを構成するものとなった、ほかのものを目指されるべきものとすること」を表示するものだから、「taddhita という明言」によって、あるいは、「語という明言」によって、Indra の補助要素として、配属されることは、まさに正しい。</p><p>というのも、行為参与者の格語尾だけに、何らかの、より多くの特別なことが、あるのではない。</p></div>
+</div>
+<div class="mula" id="b14">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-7-2-2">科段 3.3.7.2.2</a> <span class="pgref">p.350</span></span>
+  <div class="src deva" lang="sa">न चेन्द्रस्य चयने विनियोगाभावादनुद्देश्यत्वं, तत्र विनियोगाभावेऽपि तदङ्गभूतेन्द्रदेवत्ये ऽविहितमन्त्रके होमे इन्द्रस्योपयोगसम्भवेनोद्देश्यत्वोपपत्तेः । अतश्च समुच्चयेनैवोभयाङ्गत्वम्, प्रतिप्रधानं गुणावृत्तेर्युक्तत्वेन विकल्पस्याप्रसक्तत्वात् । वस्तुतस्तूपक्रमस्थत्वात्तद्धितश्रुतेरेव प्राबल्यमिति प्राप्ते— प्राधान्येन प्रकाश्यत्वस्य तद्धितार्थत्वेऽपि प्राधान्यस्य विशेष्यतया तद्धितादनुपस्थितेर्न तस्य वस्तुतो मुख्यश्रुतित्वलक्षणाक्रान्तत्वम् । प्राधान्यमपि च नाङ्गत्वघटकीभूतेप्सितत्वाख्यं तदर्थः, अपि तु भावनावच्छाब्दबोधे विशेष्यत्वमात्रम् । अतश्चोक्तप्राधान्येनेप्सितत्वाख्यं तल्लक्षयित्वा विनियोगस्तद्धितश्रुत्या बोध्येतेति कारकश्रुतितो दौर्बल्यम् । अन्यानि च दौर्बल्यकारणान्यैन्द्र्यधिकरण एव निरूपितानि ।</div>
+  <div class="tr"><p>また、「Indra は、煉瓦積みに、配属されていないから、目指されるべきものではない」のでもない。そこに、配属されていないとしても、「それの補助要素となった、Indra を神格とし、マントラの規定されていない、献供」に、Indra の役目が、ありうることによって、「目指されるべきもの」であることが、成り立つからである。</p><p>だから、まさに併合によって、両方の補助要素である。「主要なものごとに、従属要素が、繰り返されること」は、正しいので、任意選択は、及ばないからである。</p><p>［しかし］じつのところは、「taddhita という明言」は、「冒頭にあるもの」だから、まさにより強い、と［前主張が］得られたとき、</p><p>「主要に、明らかにされるべきものであること」は、taddhita の意味であるとしても、「主要なものであること」は、「限定されるもの」としては、taddhita から、現れないから、それは、実際には、「第一義の明言」の定義に、含まれない。</p><p>また、「主要なものであること」も、「補助要素であることを構成するものとなった、『最も得たいものであること（īpsitatva）』という名のもの」が、それの意味であるのではない。そうではなく、「生じさせる働き」のように、「語による認識において、限定されるものであることだけ」が、である。</p><p>だから、「述べられた、主要なものであること」によって、「『最も得たいものであること』という名のもの」を、間接表示して、配属が、「taddhita という明言」によって、知らせられよう、というわけで、「行為参与者という明言」よりも、弱い。</p><p>また、弱いことの、ほかの諸原因は、まさに「Indra の詩節の論題（3.2.3–4）」で、述べられた。</p></div>
+</div>
+<div class="mula" id="b15">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-7-2-3">科段 3.3.7.2.3</a> <span class="pgref">p.350</span></span>
+  <div class="src deva" lang="sa">न चैवं तेन पौनरुक्त्यम् । तत्र गौणसामर्थ्यस्य श्रुतिसहायत्वमात्रनिरूपणात् । तत्सिद्धं श्रुत्योर्विरोधे कारकश्रुतेर्बलीयस्त्वमिति ॥</div>
+  <div class="tr"><p>また、「そうであれば、それと、重複である」のでもない。そこでは、「派生的な能力が、明言を、補助とするものであることだけ」を、述べたからである。だから、「明言と明言との矛盾では、『行為参与者という明言』が、より強い」ということが成り立った。</p></div>
+</div>
+<div class="mula" id="b16">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-7-2-3">科段 3.3.7.2.3</a> <span class="pgref">p.350</span></span>
+  <div class="src deva" lang="sa">तथा कारकश्रुत्योरपि विरोधे ‘आग्नेयं चतुर्धा करोति’ ‘पुरोडाशं चतुर्धा करोती’त्यादौ बलाबलं सामान्यविशेषभावादिना द्रष्टव्यम् ।</div>
+  <div class="tr"><p>同じように、「二つの、行為参与者という明言」の矛盾でも、「Agni のものを、四つに、分ける」「祭餅を、四つに、分ける」などで、強弱は、「一般的なものと、特定のものとの関係」などによって、見るべきである。</p></div>
+</div>
+<div class="mula" id="b17">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-7-2-3">科段 3.3.7.2.3</a> <span class="pgref">p.350</span></span>
+  <div class="src deva" lang="sa">तथा शेषानेकत्वे विजातीयश्रुत्योर्विरोधे ‘सोमेन यजेते’त्यादौ पदश्रुत्यपेक्षया कारकश्रुतेरुपजीवकत्वेन दौर्बल्यं भावार्थाधिकरणे व्याख्यातम् । समानजातीयश्रुत्योर्विरोधे एकस्मिन्नेव पदहोमे सप्तमीश्रुत्या पदेनाहवनीयस्य बाधः ।</div>
+  <div class="tr"><p>同じように、「補助要素が、一つでないとき」、「異なる類の、二つの明言」の矛盾では、「ソーマによって、祭るべし」などで、「語という明言」に比べて、「行為参与者という明言」が、［それによって］生きるものなので、弱いことは、「bhāvārtha の論題（2.1.1–4）」で、説明された。</p><p>「同じ類の、二つの明言」の矛盾では、まさに一つの「足跡での献供」において、「第七格という明言」によって、足跡によって、献供火の取り消しがある。</p></div>
+</div>
+<div class="mula" id="b18">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-7-2-3">科段 3.3.7.2.3</a> <span class="pgref">p.351</span></span>
+  <div class="src deva" lang="sa">तदेवं श्रुत्योर्विरोधे बलाबलं वर्णितम् ।</div>
+  <div class="tr"><p>それゆえ、このように、「二つの明言の矛盾」における、強弱が、述べられた。</p></div>
+</div>
+<div class="mula" id="b19">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-7-2-4">科段 3.3.7.2.4</a> <span class="pgref">p.351</span></span>
+  <div class="src deva" lang="sa">श्रुतिलिङ्गविरोधे तूभयोरपि समबलत्वमेवेत्याशङ्कते— तथाहि—मन्त्रे इन्द्रपदस्य मुख्यसामर्थ्यादिन्द्राङ्गत्वयोग्यतारूपं लिङ्गं तावत्प्रत्यक्षमेव ।</div>
+  <div class="tr"><p>一方、「明言と徴証との矛盾」では、「両方とも、まさに等しい力をもつ」と、疑う。すなわち——マントラで、「Indra」の語の、第一義の能力から、「『Indra の補助要素であることに、適したものであること』の形の、徴証」は、まず、まさに直接に知覚される。</p></div>
+</div>
+<div class="mula" id="b20">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-7-2-4">科段 3.3.7.2.4</a> <span class="pgref">p.351</span></span>
+  <div class="src deva" lang="sa">न च तस्याङ्गत्ववाचिपदरूपश्रुतिकल्पनसापेक्षत्वेन दुर्बलत्वम् । तत्कल्पनं विनापि तस्यास्तदङ्गत्वबोधकत्वोपपत्तेः । अतश्चोभयोरपि तुल्यबलत्वात्प्रतिप्रधानावृत्तेर्न्याय्यत्वेनोभयोरपि समुच्चयेनाङ्गता । अस्ति चात्र सामान्यसम्बन्धबोधकं प्रकरणम् । इन्द्रस्य च विनियोगः पूर्ववदेव द्रष्टव्यः ।</div>
+  <div class="tr"><p>また、「それは、『「補助要素であることを表示する語」の形の、明言』の想定を、必要とするので、弱い」のでもない。それの想定なしにも、それが、「それの補助要素であることを、知らせるもの」であることが、成り立つからである。</p><p>だから、両方とも、等しい力をもつから、「主要なものごとの、繰り返し」が、理に適うので、両方とも、併合によって、補助要素である。</p><p>また、ここには、「一般的な結びつきを知らせる、文脈」が、ある。また、「Indra の配属」は、まさに前と同じであると、見るべきである。</p></div>
+</div>
+<div class="mula" id="b21">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-7-2-4">科段 3.3.7.2.4</a> <span class="pgref">p.351</span></span>
+  <div class="src deva" lang="sa">किञ्च यद्यपि लिङ्गस्य श्रुतिकल्पकत्वं भवेत् तथाप्यवगतेऽपि मन्त्रस्य गार्हपत्याङ्गत्वे इन्द्रस्य स्मारकाकाङ्क्षयैव सहकृतं लिङ्गं मन्त्रस्येन्द्राङ्गताबोधकम् । इष्यत एव हि प्रबलप्रमाणावगतप्रकृतिसम्बन्धस्यापि प्रयाजादेरन्यतराकांक्षयैव विकृतिसम्बन्धित्वम् ।</div>
+  <div class="tr"><p>さらに、たしかに、徴証は、「明言を想定させるもの」であろう。しかしそれでも、マントラが、家長の火の補助要素であることが理解されたとしても、まさに「Indra の、想起させるものへの期待」に助けられた徴証が、マントラが、「Indra の補助要素であることを、知らせるもの」である。</p><p>というのも、「『より強い認識根拠』によって理解された、元来の祭式との結びつき、をもつ、Prayāja など」も、まさに「どちらか一方の期待」によって、変化した祭式と結びつくことが、望まれる。</p></div>
+</div>
+<div class="mula" id="b22">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-7-2-4">科段 3.3.7.2.4</a> <span class="pgref">p.351</span></span>
+  <div class="src deva" lang="sa">न चोपायान्तराक्षेपेण स्मारकाकाङ्क्षाशान्तिः । विकृतावपि दृष्टार्थाङ्गविषये तुल्यत्वात् । किञ्च श्रुतेरप्यसमर्थविनियोगायोगेनास्त्येव स्वावगताङ्गतापर्यवसानार्थं गौणसामर्थ्यपेक्षा । तस्य च मुख्यसामर्थ्योपजीवित्वेन श्रुतेरपि स्वपर्यवसानार्थं मुख्यसामर्थ्योपजीवित्वात्तस्य प्राबल्यमेवावगम्यते । अतश्चैन्द्र्यधिकरणपूर्वपक्षन्यायेन कथञ्चिच्छ्रुतिरेव व्याख्येया । सर्वथा न गार्हपत्यमात्राङ्गमयं मन्त्र इति प्राप्ते—</div>
+  <div class="tr"><p>また、「『ほかの手だての引き込み』によって、『想起させるものへの期待』が、静まる」のでもない。変化した祭式でも、「目に見える目的をもつ、補助要素の対象」では、等しいからである。</p><p>さらに、明言も、「能力のないものを、配属すること」は、適さないので、「自らによって理解された、補助要素であることを、完成させるため」に、「派生的な能力への期待」が、まさにある。</p><p>また、それ（派生的な能力）は、「第一義の能力によって生きるもの」なので、明言も、「自らの完成のため」に、「第一義の能力によって生きるもの」だから、それ（徴証）が、まさにより強いことが、理解される。</p><p>だから、「Indra の詩節の論題の、前主張の原理」によって、どうにか、まさに明言が、説明されるべきである。どうあっても、「このマントラは、家長の火だけの補助要素」ではない、と［前主張が］得られたとき、</p></div>
+</div>
+<div class="mula" id="b23">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-7-2-5">科段 3.3.7.2.5</a> <span class="pgref">pp.351–352</span></span>
+  <div class="src deva" lang="sa">अभिधीयते—न तावल्लिङ्गं स्वत एव प्रमाणं ‘वेदोऽखिलो धर्ममूल’मिति स्मृत्या वेदस्यैव क्लृप्तस्यानुमानिकस्य वा धर्मबोधकत्वनियमादर्थाध्याहारनिराकरणाच्च ।</div>
+  <div class="tr"><p>述べられる。まず、徴証は、まさにおのずから、認識根拠であるのではない。「ヴェーダのすべてが、正しい行い（ダルマ）の根本である」という伝承によって、「成り立っている、あるいは、推理による、まさにヴェーダ」だけが、「ダルマを、知らせるもの」であると、制限されるからであり、また、「意味の補い」は、退けられるからでもある。</p></div>
+</div>
+<div class="mula" id="b24">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-7-2-5">科段 3.3.7.2.5</a> <span class="pgref">p.352</span></span>
+  <div class="src deva" lang="sa">किञ्च विहितत्वघटितमङ्गत्वं न विधिकल्पनां विना निर्वहति । स च लिङादिशब्दैकगम्य इत्यवश्यं लिङादिशब्दस्तावत् कल्पनीय एव । अतश्च शब्दोपस्थितस्यैव शब्देनान्वयात्कृतिकारकत्वादिवाचकस्यापि पदस्य कल्पनेति न लिङ्गं स्वतः प्रमाणम् । अत एवाङ्गत्ववाचिपदकल्पनानुकूला योग्यता श्रुतपदार्थनिष्ठा लिङ्गमिष्टमित्युक्तम् ।</div>
+  <div class="tr"><p>さらに、「『命じられたものであること』によって構成される、補助要素であること」は、「規定の想定」なしには、成り立たない。また、それ（規定）は、「liṅ などの語だけによって、認識されるべきもの」である、というわけで、必ず、liṅ などの語が、まず、まさに想定されるべきである。</p><p>だから、「まさに語によって現れたもの」だけが、語によって連関するから、「『努力の、行為参与者であること』などを表示する、語」の想定もある、というわけで、徴証は、おのずから、認識根拠であるのではない。</p><p>だからこそ、「『補助要素であることを表示する、語』の想定に適した、聞かれた語の意味に存する、適合性」が、徴証であることが、望まれる、と、述べられた。</p></div>
+</div>
+<div class="mula" id="b25">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-7-2-5">科段 3.3.7.2.5</a> <span class="pgref">p.352</span></span>
+  <div class="src deva" lang="sa">किञ्च यद्यप्यङ्गत्वकल्पनानुकूलैव सा लिङ्गमित्याश्रित्य लिङ्गं श्रुतिं च कल्पयेत्तथापि श्रुतिस्थले श्रावणप्रत्यक्षेण विधिवाक्येऽवगते झटित्येवाङ्गत्वरूपार्थावगतिः । लिङ्गस्थले तु प्रत्यक्षेण मन्त्रपदेऽवगते तेन शक्यार्थावगमोत्तरं तदङ्गत्वयोग्यताज्ञानात्तदङ्गत्वप्रतीतिरिति दौर्बल्यम् ।</div>
+  <div class="tr"><p>さらに、たしかに、「それは、『補助要素であることの想定に適したもの』だけとして、徴証である」と、拠り所として、徴証と明言とを、想定するとしよう。</p><p>しかしそれでも、明言の場合には、「耳による直接知覚」によって、規定の文が理解されたとき、まさにただちに、「『補助要素であること』の形の、意味」が、理解される。</p><p>一方、徴証の場合には、直接知覚によって、マントラの語が理解されたとき、それによって、「表示対象の意味を理解した」後に、「それの補助要素であることに、適したものであること」の知から、「それの補助要素であること」の認識がある、というわけで、弱い。</p></div>
+</div>
+<div class="mula" id="b26">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-7-2-5-1">科段 3.3.7.2.5.1</a> <span class="pgref">p.352</span></span>
+  <div class="src deva" lang="sa">यत्त्ववगतेऽपि श्रुत्या विनियोगे इन्द्रस्य स्मारकापेक्षयैवास्य विनियोग इति, तन्न स्मारकाकांक्षाया अविशेषोपस्थितध्यानाद्युपायान्तराक्षेपेणापि निवृत्तिसिद्धेः एतन्मन्त्रनियमे प्रमाणाभावात् । विकृतिस्थले तु देवतारूपाङ्गापेक्षाया आक्षेपेणानिवृत्तेः सादृश्यविशेषोपस्थितप्राकृताङ्गनियमो नायुक्तः । यदपि श्रुतेरप्यसमर्थविनियोगायोगेन सामर्थ्यापेक्षणमित्युक्तं तद्योग्यतानिश्चयस्य श्रुतशब्दजन्यशाब्दबोधे कारणत्वाभावादयोग्यतानिश्चयाभावमात्रेण श्रौतविनियोगोपपत्तेः उत्तरकालं तदपेक्षायामपि विनियोगप्रमारूपे कार्येऽविप्रकर्षाभावाल्लिङ्गोपजीवित्वाभावेन परास्तम् । तस्मात् श्रुत्यैव गार्हपत्याङ्गत्वेन मन्त्रविनियोगः ।</div>
+  <div class="tr"><p>一方、「明言によって、配属が理解されたとしても、まさに『Indra の、想起させるものへの期待』によって、これの配属がある」と［述べられた］、それは、正しくない。</p><p>「想起させるものへの期待」は、「差別なしに現れる、静慮などの、ほかの手だて」を引き込むことによっても、止むことが、成り立つから、「このマントラの制限」に、認識根拠がないからである。</p><p>一方、変化した祭式の場合には、「『神格』の形の、補助要素への期待」は、引き込みによって、止まないから、「特定の類似によって現れた、元来の補助要素」の制限は、正しくないのではない。</p><p>また、「明言も、『能力のないものを、配属すること』は、適さないので、能力を必要とする」と述べられた、それは、「適合性の確定」が、「聞かれた語から生じるべき、語による認識」について、原因ではないので、「適合しないことの、確定」がないことだけによって、「明言による配属」が、成り立つから、後の時に、それを必要とするとしても、「『配属の真知』の形の、結果」については、隔たりがないから、「徴証によって生きるもの」ではないことによって、退けられた。</p><p>だから、まさに明言によって、家長の火の補助要素として、マントラは、配属される。</p></div>
+</div>
+<div class="mula" id="b27">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-7-2-5-2">科段 3.3.7.2.5.2</a> <span class="pgref">pp.352–353</span></span>
+  <div class="src deva" lang="sa">नन्वङ्गत्वं नाम परोद्देशप्रवृत्तकृतिकारकत्वेन विहितत्वम् । तत्र परोद्देश्यताकृतिकारकत्वयोश्रौतत्वेऽपि परस्परसमभिव्याहृतगार्हपत्यप्रातिपदिकगम्यत्वेन वाक्यीयत्वाल्लिङ्गविरोधस्य तत्कृतत्वेन श्रुतिकृतत्वाभावात्कथमत्र लिङ्गं बाध्यमिति चेत्—न; एवमपि विधिवाक्यत्वेन तस्य मन्त्रगतलिङ्गापेक्षया प्राबल्यात् । वक्ष्यते हि ‘यद्यप्यन्यदेवत्यः पशु’रित्यादौ तत् । वस्तुतस्तु यथैव नायं केवलश्रुतिविरोधः, एवं न केवलवाक्यविरोधोऽपि । गार्हपत्यपदसमभिव्याहारस्यैन्द्र्यधिकरणपूर्वपक्षन्यायेन समीपस्थितिविशेषणत्वादिनाप्युपपत्तेः । अतश्चायमुभयविरोधोऽपि सन् कृतिकारकत्वादेर्भावनान्वयितया प्राधान्यात्तद्बोधकतृतीयादेरपि प्राधान्यावगतेः ‘प्रधानेन व्यपदेशा भवन्ती’ति न्यायात् श्रुतिविरोध एवेति भण्यते, न वाक्यविरोधः । अत एव यत्र वाक्यमेव परस्य कृतिकारकत्वादेश्च गमकं तत्रैव तद्विनियोगस्तेन प्रमाणान्तरविरोधश्च । प्रकृते तु केवलं श्रुतिलिङ्गविरोध एवेति युक्तस्तया तस्य बाधः । बाध्यलिङ्गविषयोऽपि चात्र केवलमिन्द्रपदमेव । अवशिष्टपदानां तु तदेकवाक्यतयेन्द्राङ्गत्वान्न तद्विषयत्वम् । अतश्च तदंशे श्रुतिवाक्यविरोध एव ।</div>
+  <div class="tr"><p>【問】しかし、補助要素であることとは、「ほかのものを目指すことによって発動した努力の、行為参与者として、命じられたものであること」である。そこで、「ほかのものが、目指されるべきものであること」と、「努力の、行為参与者であること」とは、明言によるものであるとしても、「互いに同伴する、『家長の火』という名詞語幹」によって、認識されるべきものなので、文によるものだから、「徴証との矛盾」は、それによってなされるので、「明言によってなされるもの」ではないから、どうして、ここで、徴証が、取り消されるべきであるのか、と［言う］なら——</p><p>【答】そうではない。そうであっても、それは、「規定の文」なので、「マントラにある徴証」に比べて、より強いからである。というのも、「たとえ、ほかの神格をもつ獣であっても」などで、それが、述べられるであろう。</p><p>［しかし］じつのところは、これが、「ただ明言だけとの、矛盾」ではないのと、まさに同じように、「ただ文だけとの、矛盾」でも、ない。「『家長の火』の語の、同伴」は、「Indra の詩節の論題の、前主張の原理」によって、「近くに立つことを、限定するもの」などとしても、成り立つからである。</p><p>だから、これは、「両方との矛盾」であっても、「努力の、行為参与者であること」などは、「生じさせる働きに、連関するもの」なので、主要なものだから、「それを知らせる、第三格など」も、主要なものであると理解されるから、「主要なものによって、言い習わしは、ある」という原理によって、まさに「明言との矛盾」と、語られるのであって、「文との矛盾」と、ではない。</p><p>だからこそ、「まさに文が、『ほかのもの』と、『努力の、行為参与者であること』などとを、認識させるものである」ところ、まさにそこに、「それによる配属」と、「それとの、別の認識根拠の矛盾」とがある。</p><p>一方、当面の［場合］には、ただ、「明言と徴証との矛盾」だけがある、というわけで、それ（明言）による、それ（徴証）の取り消しは、正しい。</p><p>また、ここで、「取り消されるべき徴証の、対象」も、ただ「Indra」の語だけである。一方、残りの諸語は、「それと、一つの文であること」によって、Indra の補助要素だから、それの対象ではない。だから、「それの部分」については、まさに「明言と文との矛盾」がある。</p></div>
+</div>
+<div class="mula" id="b28">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-7-2-5-3">科段 3.3.7.2.5.3</a> <span class="pgref">p.353</span></span>
+  <div class="src deva" lang="sa">वस्तुतस्तु श्रुत्येन्द्रपदस्य गार्हपत्याङ्गत्वे प्रमापिते अवशिष्टपदानां तदेकवाक्यतया गार्हपत्याङ्गत्वस्यैवापत्तेर्न तदंशे श्रुतेर्व्यापार इति सा वस्तुतस्तात्पर्यगत्येन्द्रपदमात्रविषयिण्येवेति ध्येयम् ॥</div>
+  <div class="tr"><p>［しかし］じつのところは、「明言によって、『Indra』の語が、家長の火の補助要素であること」が、真知とされたとき、残りの諸語は、「それと、一つの文であること」によって、まさに「家長の火の補助要素」に、なってしまうから、「それの部分」については、明言の働きはない、というわけで、それ（明言）は、実際には、「趣旨の行き先」によって、まさに「『Indra』の語だけを、対象とするもの」である、と、考えるべきである。</p></div>
+</div>
+<div class="mula" id="b29">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-7-2-5-3">科段 3.3.7.2.5.3</a> <span class="pgref">p.353</span></span>
+  <div class="src deva" lang="sa">एवमेकस्मिञ्च्छेषिणि शेषानेकत्वस्य श्रुतिलिङ्गविरोधोदाहरणं—एकस्मिञ्च्छेषिणि गार्हपत्ये चयनाधेयतासम्पत्त्यर्थं स्मरणापेक्षे प्रकरणपठितासंयुक्ताग्नेय्या लिङ्गेन प्राप्नुवन्त्याः श्रुतिप्राप्तैन्द्र्या बाध इति द्रष्टव्यम् । तदा चाग्नेयीमन्त्रस्य सामान्यसम्बन्धसत्त्वेऽन्यत्राप्युत्कर्षः, नो चेज्जपादौ विनियोग इति ध्येयम् ॥</div>
+  <div class="tr"><p>同じように、「一つの主となるものに、補助要素が、一つでないこと」についての、「明言と徴証との矛盾」の例は——一つの主となるものである、家長の火が、「煉瓦積みの、拠り所であること（ādheyatā）を備えるため」に、想起を必要とするとき、「文脈に読まれた、［明言と］結びつかない、Agni の詩節」が、徴証によって、得られつつあるのを、「明言によって得られた、Indra の詩節」が、取り消す、と、見るべきである。</p><p>また、そのとき、「Agni のマントラ」は、「一般的な結びつき」があるなら、ほかのところに、移動させられ、もし、そうでないなら、低唱などに、配属される、と、考えるべきである。</p></div>
+</div>
+<div class="mula" id="b30">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-7-2-6">科段 3.3.7.2.6</a> <span class="pgref">p.354</span></span>
+  <div class="src deva" lang="sa">(श्रुतिवाक्यविरोधोदाहरणम्)</div>
+  <div class="tr"><p>（明言と文との、矛盾の例）</p></div>
+</div>
+<div class="mula" id="b31">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-7-2-6">科段 3.3.7.2.6</a> <span class="pgref">p.354</span></span>
+  <div class="src deva" lang="sa">श्रुतिवाक्ययोर्विरोधे- ‘आग्नेय’ इत्यादौ सम्बन्धसामान्ये तद्धितमभ्युपगम्य वाक्यादग्नेरष्टाकपालाङ्गत्वं श्रुत्या देवतातद्धितत्वादवगतेन यागाङ्गत्वेन बाध्यते । सर्वत्र चोत्तरोत्तरप्रमाणस्य पूर्वपूर्वप्रमाणकल्पकत्वावश्यकत्वस्य तत्तत्स्वरूपनिरूपणावसर एवोक्तत्वाद्दौर्बल्यम् । वार्तिके त्वारुण्यस्य वाक्यीयमेकहायन्यङ्गत्वं श्रौतेन क्रयाङ्गत्वेन बाध्यत इत्युक्तम् । तदेकहायनीसम्बन्धस्याव्युत्पन्नत्वादव्युत्पन्नपदसन्निधेर्वाक्यत्वानुपपत्तेरुपेक्षितम् । शेषानेकत्वे तु क्रमप्रकरणादिनाग्निष्टोमस्तोत्राङ्गतामापन्नगिरापदव्यतिरिक्तप्रगाधैकवाक्यतापन्नगिरापदस्यापि तदेकवाक्यत्वेनाङ्गत्वप्रसक्तौ ‘ऐरं कृत्वोद्गेय’मिति विकारार्थतद्धितश्रुत्या इरापदविधानम् ।</div>
+  <div class="tr"><p>「明言と文との矛盾」では、「Agni の［八つの皿のもの］」などで、「結びつき一般」に、taddhita を認めて、文から、「Agni が、『八つの皿のもの』の補助要素であること」が、「明言、すなわち、神格の taddhita であることによって理解された、祭祀の補助要素であること」によって、取り消される。</p><p>また、すべてのところで、「それぞれ後の認識根拠は、必ず、それぞれ前の認識根拠を、想定させるものであること」は、まさに「それぞれの、それ自身の形を述べる機会」に、述べられたから、弱い。</p><p>一方、『ヴァールッティカ』では、「赤さの、『文による、一歳の［牛］の補助要素であること』が、『明言による、買うことの補助要素であること』によって、取り消される」と、述べられた。それは、「一歳の［牛］との結びつき」は、語法によって成り立たないから、「語法によって成り立たない、語の近さ」は、文であることが、成り立たないから、顧みられない。</p><p>一方、「補助要素が、一つでないとき」、「順序や文脈などによって、『Agniṣṭoma の stotra の補助要素』であることに至った、『「girā」の語とは別の、pragātha（詩節の組）』」と、「一つの文であることに至った、『girā』の語」も、それと一つの文であることによって、補助要素であることが、及ぶとき、「『irā』をもつもの（aira）になして、歌うべきである」という、「変形の意味の、taddhita という明言」によって、「『irā』の語」の規定がある。</p></div>
+</div>
+<div class="mula" id="b32">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-7-2-6">科段 3.3.7.2.6</a> <span class="pgref">p.354</span></span>
+  <div class="src deva" lang="sa">यद्यपि नेयं मुख्या श्रुतिस्तथापि गौणश्रुतेरेवोदाहरणम् । मुख्यश्रुतेस्त्वन्यन्मृग्यम् ।</div>
+  <div class="tr"><p>たしかに、これは、第一義の明言ではない。しかしそれでも、「派生的な明言」だけの、例である。一方、「第一義の明言」の［例］は、ほかに、探すべきである。</p></div>
+</div>
+<div class="mula" id="b33">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-7-2-6">科段 3.3.7.2.6</a> <span class="pgref">p.354</span></span>
+  <div class="src deva" lang="sa">वस्तुतस्तु गिरापदव्यतिरिक्तप्रगाधस्येव गिरापदस्यापि तेनैव प्रमाणेन स्तोत्राङ्गत्वोपपत्तेर्नायमेकान्तेन श्रुतिवाक्यविरोधः । किन्तु यत्र तद्व्यतिरिक्तपदानां लिङ्गेन स्वार्थाङ्गत्वं तस्य च देवस्य त्वादिपदवद्वाक्येनैवेतरपदार्थाङ्गत्वं तत्र तत्स्थाने पदान्तरस्य श्रुत्या विधाने द्रष्टव्यम् ।</div>
+  <div class="tr"><p>［しかし］じつのところは、「『girā』の語とは別の、pragātha」のように、「girā」の語も、まさにその認識根拠によって、stotra の補助要素であることが、成り立つから、これは、一途に、「明言と文との矛盾」ではない。</p><p>そうではなく、「『それとは別の諸語』が、徴証によって、『自らの意味の補助要素』であり、また、それが、『神の、あなたを』などの語のように、まさに文によって、『ほかの語の意味の補助要素』である」ところ、そこで、「それの位置に、別の語が、明言によって、規定されるとき」、見るべきである。</p></div>
+</div>
+<div class="mula" id="b34">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-7-2-7">科段 3.3.7.2.7</a> <span class="pgref">p.354</span></span>
+  <div class="src deva" lang="sa">(श्रुतिप्रकरणविरोधोदाहरणम्)</div>
+  <div class="tr"><p>（明言と文脈との、矛盾の例）</p></div>
+</div>
+<div class="mula" id="b35">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-7-2-7">科段 3.3.7.2.7</a> <span class="pgref">p.354</span></span>
+  <div class="src deva" lang="sa">श्रुतिप्रकरणविरोधे-एकविंशत्याद्यनुवचनानां प्रकरणाद्दर्शाद्यङ्गत्वप्रसक्तौ प्रतिष्ठाकामस्येति गौणषष्ठीश्रुत्या पुरुषार्थत्वम् । द्वादशाहीनस्येति न श्रुतिप्रकरणविरोधोदाहरणम् । अपि तु श्रुतिक्रमविरोधोदाहरणमेव, द्वादशत्वस्य सिद्धरूपत्वेन प्रकरणाविषयत्वात् ।</div>
+  <div class="tr"><p>「明言と文脈との矛盾」では、「二十一などの、［Sāmidhenī を］唱えること」が、文脈から、満月祭などの補助要素であることが、及ぶとき、「安定を望む者の」という、「派生的な、第六格という明言」によって、「人間のためのもの」である。</p><p>一方、「Ahīna には、十二の」というのは、「明言と文脈との矛盾」の例ではない。そうではなく、まさに「明言と順序との矛盾」の例である。「十二であること」は、成り立っている形のものなので、文脈の対象ではないからである。</p></div>
+</div>
+<div class="mula" id="b36">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-7-2-7-1">科段 3.3.7.2.7.1</a> <span class="pgref">p.355</span></span>
+  <div class="src deva" lang="sa">यत्त्वत्र राणककारेण प्राकृताङ्गानुवादेन विधानादस्यापि प्रकरणविषयत्वमित्युक्तम् । तदहीने उपसदामातिदेशिकत्वेऽपि ज्योतिष्टोमे औपदेशिकत्वात्तदनुवादेन विहितस्य द्वादशत्वस्य ज्योतिष्टोमप्रकरणविषयत्वानुपपत्तेरुपेक्षितम् ।</div>
+  <div class="tr"><p>一方、ここで、『ラーナカ』の作者によって、「元来の補助要素を指し直すこと、によって規定されるから、これも、文脈の対象である」と、述べられた。</p><p>それは、「Ahīna では、諸々の Upasad が、類推適用によるものであるとしても、ジョーティシュトーマでは、教示によるものだから、それを指し直すこと、によって規定された、『十二であること』は、ジョーティシュトーマの文脈の対象であることが、成り立たない」から、顧みられない。</p></div>
+</div>
+<div class="mula" id="b37">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-7-2-7-1">科段 3.3.7.2.7.1</a> <span class="pgref">p.355</span></span>
+  <div class="src deva" lang="sa">शेषानेकत्वे तु प्रतिष्ठाकामदर्शपूर्णमासप्रयोगे प्रकरणात्पाञ्चदश्यानुवचनेऽङ्गत्वेन प्रसक्ते षष्ठीश्रुत्यैकविंशत्यनुवचनविधानम् । यद्यपि चात्र नित्यानुवचनस्याग्निसामिन्धनाङ्गत्वमेव वास्तवम्, न तु दर्शाद्यपूर्वीयप्रयोगाङ्गत्वमपि; तस्योद्देश्यतावच्छेदकत्वेनान्यथासिद्धेः । प्रतिष्ठाकामीयत्वं तु नोद्देश्यतावच्छेदकमपि । एवं काम्यानुवचनस्यापि श्रुत्या प्रतिष्ठाङ्गत्वमेव, न तु तत्कामीयदर्शादिप्रयोगाङ्गत्वं प्रमाणाभावात्, तथापि सम्बन्धमात्रेऽङ्गत्वमुपचर्य वार्तिककारेणोदाहृतमित्युदाहृतम् । वस्तुतस्तु युक्तमुदाहरणमूह्यम् । एवमन्यत्रापि द्रष्टव्यम् ॥</div>
+  <div class="tr"><p>一方、「補助要素が、一つでないとき」、「安定を望む者の、満月祭・新月祭の執行」で、文脈から、「十五［の Sāmidhenī］を唱えること」が、補助要素として、及ぶとき、「第六格という明言」によって、「二十一を唱えること」の規定がある。</p><p>また、たしかに、ここでは、「恒常の、唱えること」は、本当は、「火を燃え立たせることの、補助要素」だけであって、「満月祭などの新得力に属する、執行の補助要素」でもあるのではない。それ（新得力）は、「目指されるべきものであることの、限定者」として、ほかの仕方で成り立つからである。</p><p>一方、「安定を望む者に属すること」は、「目指されるべきものであることの、限定者」でさえもない。</p><p>同じように、「望みに基づく、唱えること」も、明言によって、まさに「安定の補助要素」であって、「それを望む者に属する、満月祭などの執行の補助要素」ではない。認識根拠がないからである。</p><p>しかしそれでも、「結びつきだけ」について、「補助要素であること」を転用して、『ヴァールッティカ』の作者によって、例とされた、というわけで、例とされた。</p><p>［しかし］じつのところは、正しい例が、推し量られるべきである。同じように、ほかのところでも、見るべきである。</p></div>
+</div>
+<div class="mula" id="b38">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-7-2-8">科段 3.3.7.2.8</a> <span class="pgref">p.355</span></span>
+  <div class="src deva" lang="sa">(श्रुतिक्रमविरोधोदाहरणम् ।)</div>
+  <div class="tr"><p>（明言と順序との、矛盾の例）</p></div>
+</div>
+<div class="mula" id="b39">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-7-2-8">科段 3.3.7.2.8</a> <span class="pgref">pp.355–356</span></span>
+  <div class="src deva" lang="sa">श्रुतिक्रमविरोधे—परिव्याणादियूपधर्माणामनुष्ठानसादेश्यादग्नीषोमीयाङ्गत्वे तदीययूपाङ्गत्वे वा प्रसक्ते द्वितीयाश्रुत्या यूपसंस्कारार्थत्वावगमात् यूपस्वरूपे चानर्थक्याभावेनापूर्वसाधनत्वलक्षणातात्पर्यग्राहकदुर्बलप्रमाणापेक्षाया अभावादनुवादस्य संनिहितगामित्वसिद्ध्यर्थं तदपेक्षणेऽपि च यूपस्योपदेशातिदेशाभ्यामवगताङ्गभावस्याप्यग्नीषोमीयप्रयोगान्तःपातोत्पत्तित्वाभावेन भिन्नकालानुष्ठितस्य ज्योतिष्टोमसम्बन्धिसर्वपशुयागार्थं व्यक्तिसाधारणत्वावगतेस्तदुद्देशेन विहितानां परिव्याणादीनां सर्वपशुयागसम्बन्धियूपाङ्गत्वमिति तान्युदाहरणम् । एवं ‘रशनया यूपं परिव्ययती’त्यनेनोक्तयूपकर्मकपरिव्याणोद्देशेन विहिताया रशनाया अपि सर्वसम्बन्धिपरिव्याणाङ्गत्वम् । तद्धर्माणां च दर्भमयत्वादीनां तादृशरशनाङ्गत्वम् ।</div>
+  <div class="tr"><p>「明言と順序との矛盾」では、「巻きつけることなどの、祭柱の諸属性」が、「実行の場所が同じこと」から、「Agni と Soma のもの」の補助要素、あるいは、「それの祭柱」の補助要素であることが、及ぶとき、「第二格という明言」によって、「祭柱の清めのためのもの」であると理解されるから、また、「祭柱それ自身の形」については、無意味ではないので、「『新得力の実現手段であること』の間接表示の、趣旨を把握させる、弱い認識根拠」への期待がないから、また、「指し直しが、近くにあるものに行くこと」の成り立ちのために、それを必要とするとしても、「教示と類推適用とによって、補助要素であることが理解された、祭柱」は、「Agni と Soma のものの執行の内に入って発生するもの」ではないので、「異なる時に実行されたもの」であって、「ジョーティシュトーマと結びつく、すべての獣の祭祀のため」に、「共通な個物」であると理解されるから、「それを目指すことによって規定された、巻きつけることなど」は、「すべての獣の祭祀と結びつく、祭柱の補助要素」である、というわけで、それらが、例である。</p><p>同じように、「綱によって、祭柱を、巻く」というこれによって、「述べられた、祭柱を行為対象とする、巻きつけること」を目指すことによって規定された、綱も、「すべてのものと結びつく、巻きつけることの補助要素」である。また、「ダルバ草でできていること」などの、それの諸属性は、「そのような綱の補助要素」である。</p></div>
+</div>
+<div class="mula" id="b40">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-7-2-8">科段 3.3.7.2.8</a> <span class="pgref">p.356</span></span>
+  <div class="src deva" lang="sa">न च परिव्याणादीनामग्नीषोमीयपशुमात्रसम्बन्धियूपाङ्गत्वेऽपि पश्वन्तरेऽतिदेशेन प्राप्त्युपपत्तेर्यूपस्यैकत्वेन च सकृदनुष्ठितानामेव प्रसङ्गेन सिद्ध्युपपत्तेः सर्वसम्बन्धे फलाभावः । परिव्याणे फलाभावेऽपि रशनाविधौ द्वितीयान्तयूपपदसमभिव्याहारमहिम्नैतद्यूपसम्बन्धिपरिव्याणत्वावच्छेदेन रशनातद्धर्मविधानात् सवनीयपश्वर्थापूर्वपरिव्याणान्तरेऽपि रशनातद्धर्मप्राप्तिरूपफलसत्त्वात् । सवनीये हि ‘आश्विनं ग्रहं गृहीत्वोपनिष्क्रम्य यूपं परिव्ययती’ति परिव्याणं कालविशेषे विहितम् । तच्च न सर्वार्थम् । एतद्वाक्ये यूपस्वरूपे आनर्थक्येना ‘ग्निं संमार्ष्टी’तिवदपूर्वसाधनलक्षणार्थमनुष्ठानसादेश्यापेक्षणेन सवनीयार्थत्वस्यैवावगतेः प्रकृतकार्यस्य सिद्धत्वाच्च न तदर्थमपि । अतश्चापूर्वे तस्मिन्नपि रशनातद्धर्मप्राप्तिः फलम् । प्रकारान्तरं चाग्रे निरूपयिष्यते । एवं यथाक्रमपाठस्य सन्निधौ पाठस्य च श्रुतिविरोधे उदाहरणमूह्यम् । शेषानेकत्वे तु संनिधानात् पशुकामसाध्यप्रणयनप्रयोगे च सिद्धरूपस्य चमसस्य प्रसक्तौ श्रौतेन गोदोहनेन बाधः । इदमपि च श्रुतिप्रकरणविरोधवत् सम्बन्धमात्रे विरोधादुदाहृतम् ।</div>
+  <div class="tr"><p>また、「巻きつけることなどが、『Agni と Soma のものの獣だけと結びつく、祭柱』の補助要素であるとしても、別の獣では、類推適用によって、得られることが、成り立つから、また、祭柱は、一つなので、『一度、実行されたもの』だけが、付随して、成り立つことが、成り立つから、『すべてとの結びつき』には、果報がない」のでもない。</p><p>「巻きつけること」については、果報がないとしても、綱の規定では、「『第二格で終わる「祭柱」の語』との同伴」の威力だけによって、「この祭柱と結びつく、巻きつけることのすべてにわたって」、「綱と、それの諸属性と」が規定されるから、「搾りの獣のための、新規の、別の巻きつけること」にも、「『綱と、それの諸属性とが、得られること』の形の、果報」が、あるからである。</p><p>というのも、搾りの［獣］では、「Aśvin 双神の graha を取ってから、出て行って、祭柱を、巻く」と、「巻きつけること」が、特定の時に、規定される。</p><p>また、それは、すべてのためのものではない。この文では、「祭柱それ自身の形」については、無意味なので、「火を、掃く」のように、「『新得力の実現手段』の間接表示のため」に、「実行の場所が同じこと」を必要とするので、まさに「搾りの［獣］のためのもの」であると理解されるからである。また、「当面の役目」は、成り立っているから、それのためのものでも、ない。</p><p>だから、新規のものである、それ（巻きつけること）においても、「綱と、それの諸属性とが、得られること」が、果報である。また、別の種類は、先で、述べるであろう。</p><p>同じように、「順序に従って読まれること」と、「近くに読まれること」との、明言との矛盾における例が、推し量られるべきである。</p><p>一方、「補助要素が、一つでないとき」、「獣（家畜）を望む者によって実現されるべき、［水を］前に運ぶことの執行」において、近くにあることから、「成り立っている形のものである、camasa の器」が、及ぶとき、「明言による、搾乳の桶」によって、取り消しがある。</p><p>また、これも、「明言と文脈との矛盾」のように、「結びつきだけ」において矛盾するから、例とされた。</p></div>
+</div>
+<div class="mula" id="b41">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-7-2-9">科段 3.3.7.2.9</a> <span class="pgref">p.356</span></span>
+  <div class="src deva" lang="sa">(श्रुतिसमाख्ययोर्विरोधोदाहरणम् ।)</div>
+  <div class="tr"><p>（明言と名称との、矛盾の例）</p></div>
+</div>
+<div class="mula" id="b42">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-7-2-9">科段 3.3.7.2.9</a> <span class="pgref">p.356</span></span>
+  <div class="src deva" lang="sa">श्रुतिसमाख्ययोर्विरोधे पौरोडाशिकमिति समाख्याते काण्डे समाम्नात ‘इषे त्वे’त्ययं मन्त्रः समाख्यया पुरोडाशाङ्गत्वेन प्रसक्तः ‘इषे त्वेति शाखां छिनत्ती’तीतिकरणाख्यगौणश्रुत्या शाखाच्छेदनाङ्गत्वेन विनियुज्यते ।</div>
+  <div class="tr"><p>「明言と名称との矛盾」では、「祭餅のもの（pauroḍāśika）」と名づけられた篇に伝えられた、「滋養のために、あなたを（iṣe tvā）」というこのマントラは、名称によって、「祭餅の補助要素」として及ぶが、「『滋養のために、あなたを』と、枝を、切る」という、「『iti（と）』という名の、派生的な明言」によって、「枝を切ることの補助要素」として、配属される。</p></div>
+</div>
+<div class="mula" id="b43">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-7-2-9">科段 3.3.7.2.9</a> <span class="pgref">pp.356–357</span></span>
+  <div class="src deva" lang="sa">न चात्राधिकाराख्यप्रकरणेन साक्षाद्यागाङ्गत्वावगतेरयं श्रुतिक्रमविरोधः । यागस्य स्पष्टलिङ्गकमन्त्रान्तरावरुद्धत्वेनास्य साक्षात्तत्रानन्वये आनर्थक्यतदङ्गन्यायेनाङ्गेषु प्रसक्तौ समाख्यानुरोधेन पुरोडाशाङ्गतोपपत्तेः । अत एवोपजीव्यसमाख्यानुरोधेन क्रमसङ्कोचः ।</div>
+  <div class="tr"><p>また、「ここでは、『資格という名の、文脈』によって、直接に、祭祀の補助要素であることが理解されるから、これは、『明言と順序との矛盾』である」のでもない。</p><p>祭祀は、「明らかな徴証をもつ、別のマントラ」によって、占められているので、これが、直接に、そこに連関しないとき、「無意味ならば、それの補助要素に」という原理によって、諸々の補助要素に、及ぶとき、名称に従うことによって、「祭餅の補助要素」であることが、成り立つからである。だからこそ、「生きる元である、名称」に従うことによって、順序の縮小がある。</p></div>
+</div>
+<div class="mula" id="b44">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-7-2-9">科段 3.3.7.2.9</a> <span class="pgref">p.357</span></span>
+  <div class="src deva" lang="sa">अथवा यत्रानारभ्याधीते मन्त्रे क्रतुविशेषाङ्गत्वबोधिका समाख्या तत्रान्यक्रत्वङ्गत्वे श्रुत्यन्तरमूह्यम् । शेषानेकत्वे तु हौत्रसमाख्यातायां ऋतुयाजयाज्यायां समाख्यया होतरि प्रसक्ते यजमानस्य याज्येति गौणषष्ठीश्रुत्या यजमानः कर्तेत्युदाहार्यम् । तस्मात्सिद्धं श्रुतेः स्वोत्तरेभ्यः प्राबल्यम् ॥</div>
+  <div class="tr"><p>あるいは、「特定の文脈の外で学ばれたマントラに、『特定の祭式の補助要素であることを知らせる、名称』がある」ところ、そこで、「別の祭式の補助要素であること」についての、別の明言を、推し量るべきである。</p><p>一方、「補助要素が、一つでないとき」、「『hautra』と名づけられた、季節の祭祀（ṛtuyāja）の yājyā」について、名称によって、Hotṛ が及ぶとき、「祭主の、yājyā」という、「派生的な、第六格という明言」によって、祭主が、行為主体である、と、例を挙げるべきである。</p><p>だから、「明言が、自らより後のものよりも、より強いこと」が成り立った。</p></div>
+</div>
+</section>
+
+<footer class="wrap">
+  <p><strong>テキストについて</strong>　底本：<i>The Mīmāṃsā-Kaustubha by Khaṇḍa Deva</i>, ed. A. Chinnaswami Sastri and Pattabhirama Sastri, Chowkhamba Sanskrit Series, Benares 1933。編者の脚注は省いた。</p>
+  <p>和訳と解説はこのページのためにサンスクリットから作成した。本冊は刊本 pp.347–357。前の冊は文脈・順序・名称の論題。次の冊は、徴証より下の強弱と、取り消しの種類、そして全巻の結びへ。</p>
+</footer>
+</main>
+<p class="bt-nav" style="font-family:'Zen Kaku Gothic New',sans-serif;font-size:.9rem;margin:1rem max(1rem,calc(50% - 23rem));padding:0;display:flex;justify-content:space-between;margin-top:2rem;margin-bottom:2rem"><a href="part52.html">← 第52冊</a><a href="index.html">目次</a><a href="part54.html">第54冊 →</a></p>
+</body>
+</html>

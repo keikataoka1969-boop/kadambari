@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mīmāṃsākaustubha 対訳（五十二）文脈・順序・名称は認識根拠か</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Devanagari:wght@400;600&display=swap">
+<style>
+
+/* Layout: 読み物の1カラム（約44em）。図と表は同じ幅の白いパネル。節はテキストの頁順に並べ、各節の頭に原典の頁番号を置く。 */
+:root{
+  --paper:#F2F4F6; --card:#FFFFFF; --ink:#17212B; --muted:#56616E; --line:#D3D9E0;
+  --accent:#0E6673; --accent-soft:#DCEEF0;
+  --jati:#B0432B; --jati-soft:#F8E2DB;
+  --ans:#2C7A4B; --ans-soft:#DDF0E3;
+  --gold:#8F6400; --gold-soft:#F6EBCF;
+  --band:#E5EAF0; --tz:#6A4C9C;
+  --f-display:"Gentium Book Plus","Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-body:"Gentium Book Plus","Zen Kaku Gothic New","Hiragino Sans","Yu Gothic","Noto Sans JP",serif;
+  --f-ia:"Gentium Book Plus","Noto Serif","Times New Roman",serif;
+  --measure:44em;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; --tz:#B9A2EE; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; --tz:#B9A2EE; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.9;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:var(--measure);margin-inline:auto}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.35;margin:0}
+h2{font-size:clamp(1.5rem,4.2vw,2rem);font-weight:800}
+h3{font-size:1.18rem;font-weight:800;margin-top:2.2em;margin-bottom:.5em}
+p{margin:0 0 1em}
+a{color:var(--accent)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+i,.ia{font-family:var(--f-ia)}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;color:var(--accent);font-weight:700}
+.muted{color:var(--muted)}
+.cap{font-size:.86rem;color:var(--muted);line-height:1.75}
+
+/* nav */
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line);
+  margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));
+  padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:auto;white-space:nowrap}
+nav.toc ol{list-style:none;margin:0 auto;padding:0;display:flex;gap:6px;max-width:var(--measure)}
+nav.toc a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-size:.84rem;
+  padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+nav.toc a b{font-family:var(--f-ia);color:var(--accent);font-weight:700}
+
+/* hero */
+header.hero{padding-block:44px 8px}
+.hero h1{font-size:clamp(2.3rem,8vw,3.6rem);font-weight:800;letter-spacing:.01em;margin-block:.2em .15em;font-family:var(--f-ia)}
+.hero .sub{font-family:var(--f-display);font-size:1.18rem;font-weight:600;margin-bottom:1.1em}
+.sample{display:inline-block;font-size:.8rem;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:6px;padding:2px 10px;margin-bottom:1em}
+
+section{padding-block:48px 8px;border-top:1px solid var(--line);margin-top:36px}
+section.first{border-top:0;margin-top:8px}
+.sec-head{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:baseline;margin-bottom:1em}
+.sec-no{font-family:var(--f-display);font-weight:800;font-size:2.4rem;line-height:1;color:var(--accent)}
+.sec-head .sub{grid-column:1 / -1;color:var(--muted);font-size:.92rem;margin-top:6px}
+.pg{font-family:var(--f-ia);font-size:.8rem;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:1px 7px;margin-right:6px;white-space:nowrap}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:12px;margin:0}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-width:0}
+.facts dt{font-size:.76rem;letter-spacing:.12em;color:var(--accent);font-weight:700}
+.facts dd{margin:4px 0 0;line-height:1.7}
+.facts small{color:var(--muted);font-size:.84rem}
+
+/* source text */
+.mula{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px 10px 10px 4px;padding:12px 16px;margin-block:1.2em}
+.mula .src{font-family:var(--f-ia);font-size:1.08rem;line-height:1.75}
+.mula .tr{font-size:.95rem;margin-top:6px;color:var(--ink)}
+.mula .ref{font-size:.76rem;letter-spacing:.08em;color:var(--muted);font-weight:700;display:block;margin-bottom:2px}
+.mula.sutra{border-left-color:var(--gold)}
+.mula.sutra .src{font-weight:700}
+
+/* tables */
+.tbl{overflow-x:auto;margin-block:1.2em 1.6em;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.65}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+thead th{font-size:.78rem;letter-spacing:.06em;color:var(--muted);background:var(--band);font-weight:700;white-space:nowrap}
+td.k{font-weight:700}
+td.k i{white-space:nowrap}
+td .sm{display:block;font-size:.8rem;color:var(--muted);font-weight:400}
+.tbl.min table{min-width:640px}
+tr.grp td{background:var(--band);font-weight:700;font-size:.8rem;letter-spacing:.04em}
+tr.here td{background:var(--gold-soft)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--f-ia)}
+
+/* pills */
+.pill{display:inline-block;font-size:.74rem;font-weight:700;padding:0 8px;border-radius:999px;white-space:nowrap;line-height:1.8}
+.pill.j{background:var(--jati-soft);color:var(--jati)}
+.pill.a{background:var(--ans-soft);color:var(--ans)}
+.pill.g{background:var(--gold-soft);color:var(--gold)}
+.pill.c{background:var(--accent-soft);color:var(--accent)}
+
+/* dialogue */
+.talk{display:grid;gap:10px;margin-block:1.2em}
+.talk .row{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;align-items:start}
+.talk .who{font-size:.8rem;font-weight:700;padding-top:10px;text-align:right;line-height:1.4}
+.talk .who i{display:block;font-weight:400;font-size:.78rem;color:var(--muted)}
+.talk .say{border-radius:10px;padding:10px 14px;font-size:.94rem;line-height:1.7;min-width:0}
+.talk .v .say{background:var(--accent-soft)} .talk .v .who{color:var(--accent)}
+.talk .j .say{background:var(--jati-soft)} .talk .j .who{color:var(--jati)}
+.talk .u .say{background:var(--ans-soft)} .talk .u .who{color:var(--ans)}
+@media (max-width:560px){.talk .row{grid-template-columns:minmax(0,1fr)}.talk .who{text-align:left;padding-top:0}}
+
+/* chart card */
+.karte{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);margin-block:1.2em}
+.karte div{padding:10px 14px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);min-width:0}
+.karte dt{font-size:.74rem;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.karte dt i{color:var(--accent);font-weight:700;margin-left:4px}
+.karte dd{margin:2px 0 0;font-size:.94rem;line-height:1.6}
+.karte-h{background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:10px 10px 0 0;font-weight:700;font-size:.9rem;margin-top:1.4em}
+.karte-h + .karte{border-radius:0 0 10px 10px;margin-top:0}
+
+/* figures */
+figure{margin:1.6em 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+figure .scroll{overflow-x:auto}
+figcaption{font-size:.86rem;color:var(--muted);margin-top:10px;line-height:1.75}
+figcaption b{color:var(--ink)}
+svg text{font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif}
+svg text.ia{font-family:var(--f-ia)}
+.s-ink{fill:var(--ink)} .s-muted{fill:var(--muted)} .s-acc{fill:var(--accent)} .s-jati{fill:var(--jati)} .s-ans{fill:var(--ans)} .s-gold{fill:var(--gold)}
+.s-card{fill:var(--card)} .s-paper{fill:var(--paper)} .s-accsoft{fill:var(--accent-soft)} .s-jatisoft{fill:var(--jati-soft)} .s-anssoft{fill:var(--ans-soft)} .s-goldsoft{fill:var(--gold-soft)} .s-band{fill:var(--band)}
+.st-line{stroke:var(--line)} .st-ink{stroke:var(--ink)} .st-muted{stroke:var(--muted)} .st-acc{stroke:var(--accent)} .st-jati{stroke:var(--jati)} .st-ans{stroke:var(--ans)} .st-gold{stroke:var(--gold)}
+.nofill{fill:none}
+
+/* callouts */
+.point{background:var(--gold-soft);border-radius:10px;padding:14px 18px;margin-block:1.4em}
+.point .lbl{font-size:.76rem;letter-spacing:.12em;font-weight:700;color:var(--gold);display:block;margin-bottom:2px}
+.point p:last-child{margin:0}
+
+/* quiz */
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-block:10px}
+summary{cursor:pointer;font-weight:700}
+details p{margin:.6em 0 0;font-size:.94rem}
+
+dl.gloss{display:grid;grid-template-columns:minmax(9em,auto) minmax(0,1fr);gap:0;margin:0;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+dl.gloss dt,dl.gloss dd{padding:7px 12px;border-bottom:1px solid var(--line);margin:0}
+dl.gloss dt{font-family:var(--f-ia);font-style:italic;font-weight:700;color:var(--accent)}
+dl.gloss dd{font-size:.93rem}
+@media (max-width:520px){dl.gloss{grid-template-columns:minmax(0,1fr)}dl.gloss dt{border-bottom:0;padding-bottom:0}}
+
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:.84rem;color:var(--muted)}
+footer p{margin-bottom:.6em}
+.vprose{font-weight:400;font-style:normal}
+.vind{display:inline-block;padding-left:2.5em}
+
+
+html,body{margin:0}
+body{overflow-x:clip}
+.mula .src.deva{font-family:"Noto Serif Devanagari","Sanskrit Text","Mangal",serif;font-size:1.12rem;line-height:2.05;overflow-wrap:anywhere}
+.mula.sutra .src.deva{font-weight:600}
+.mula .tr{font-size:.98rem;line-height:1.95;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.mula .exp{margin-top:12px;padding:12px 14px;background:var(--band);border-radius:8px;font-size:.92rem;line-height:1.9}
+.mula .exp .lbl{display:inline-block;font-size:.74rem;letter-spacing:.12em;font-weight:700;color:var(--accent);margin-bottom:4px}
+.mula .exp p{margin:0 0 .7em}
+.mula .exp p:last-child{margin-bottom:0}
+.mula .exp .stk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .stk .lbl{color:var(--gold)}
+.mula .exp .chk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .chk .lbl{color:var(--accent)}
+.mula .nt{font-size:.82rem;color:var(--muted);margin-top:6px;line-height:1.7}
+.mula .nt::before{content:"注　";font-weight:700;color:var(--gold)}
+.mula .ref{font-family:var(--f-ia)}
+.hero .deva-title{font-family:"Noto Serif Devanagari",serif;font-size:clamp(1.4rem,5vw,2rem);color:var(--accent);margin:0}
+.tbl td a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:10px;margin-block:1em}
+.howto div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.9rem;line-height:1.7}
+.howto b{display:block;font-size:.76rem;letter-spacing:.1em;color:var(--accent)}
+
+
+.mula.sutra .src.ia.vi,.mula .src.ia.vi{font-weight:400;font-style:italic;font-size:.98rem;color:var(--muted);line-height:1.7;margin-top:4px;overflow-wrap:anywhere}
+.kno{font-family:var(--f-ia);font-size:.72rem;font-style:normal;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:4px;padding:0 6px;margin:0 4px;white-space:nowrap}
+.mula .tr p,.mula .exp p{margin:0 0 .6em}
+.mula .tr p:last-child{margin-bottom:0}
+.sub-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+h5.sub-h{font-family:var(--f-display);font-size:.95rem;font-weight:700;margin:1.5em 0 .35em;color:var(--ink-2,var(--ink))}
+.kada ol{list-style:none;margin:0;padding-left:1.1em;border-left:1px solid var(--line)}
+.kada > ol{padding-left:0;border-left:0}
+.kada li{margin:.15em 0;line-height:1.6}
+.kada a{color:var(--ink);text-decoration:none}
+.kada a:hover{color:var(--accent);text-decoration:underline}
+.kada .n{font-family:var(--f-ia);font-size:.82rem;font-weight:700;color:var(--accent);margin-right:.5em}
+.kada .s{font-family:var(--f-ia);font-size:.8rem;font-style:italic;color:var(--muted);margin-left:.5em}
+.kada li.l1{margin-top:.7em}
+.kada li.l1 > a{font-weight:700}
+.kada details > summary{cursor:pointer;color:var(--muted);font-size:.9rem;margin-bottom:.4em}
+h4.sub-h{font-family:var(--f-display);font-size:1.02rem;font-weight:800;margin:1.8em 0 .4em;color:var(--ink)}
+.sub-h .snum{font-family:var(--f-ia);font-size:.85rem;font-weight:700;color:var(--accent)}
+.sub-h .sk{font-family:var(--f-ia);font-size:.85rem;font-weight:400;color:var(--muted)}
+.chapter-band{text-align:center;padding-block:64px 24px}
+.chapter-band .ch-title{font-size:clamp(1.9rem,6vw,2.6rem);margin-top:.2em}
+.mula .exp .stk.first{margin-top:0;padding-top:0;border-top:0}
+.point.stk-pt .lbl{color:var(--accent)}
+.mula .exp .stk.pv3 .lbl{color:var(--ans)}
+.mula .exp .stk.pv3 p{margin:0}
+.mula .exp .stk.tz .lbl,.howto b.tzb{color:var(--tz)}
+.mula .exp .stk.tz p{margin:0 0 .5em}
+.mula .exp .stk.tz p:last-child{margin-bottom:0}
+.mula .exp .stk.tz b{color:var(--tz);font-weight:700}
+.tznote{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--tz);border-radius:10px;padding:12px 16px;margin-top:1.2em;font-size:.92rem;line-height:1.85}
+.tznote h3{margin-top:0;color:var(--tz);font-size:1.05rem}
+.tznote ul{margin:.3em 0 0;padding-left:1.2em}
+.tznote li{margin-bottom:.35em}
+nav.toc a.chp{background:var(--accent);color:var(--card);border-color:var(--accent);font-weight:700}
+
+
+/* additions for the Tattvasaṃgraha page */
+.mula .tr blockquote.q{margin:.5em 0 .6em 1.2em;padding:2px 0 2px 12px;border-left:2px solid var(--line);color:var(--ink)}
+.mula .tr blockquote.q p{margin:0 0 .3em}
+.mula .tr p.cl{margin-top:-.3em}
+.mula .tr ol.lab{list-style:none;margin:.4em 0;padding:0 0 0 2.6em}
+.mula .tr ol.lab li{position:relative;margin:.2em 0}
+.mula .tr ol.lab li>.n{position:absolute;left:-2.6em;width:2.4em;text-align:right;color:var(--muted)}
+.mula .tw{overflow-x:auto;max-width:100%;margin:.5em 0}
+.mula .tr,.mula .exp{min-width:0;overflow-wrap:anywhere}
+.mula table.trt{width:auto;font-size:.86rem;border-collapse:collapse}
+.mula table.trt td{padding:2px 10px;border-bottom:0}
+.mula table.trt td.br{border-right:1px solid var(--line)}
+.mula table.trt td.bt{border-top:1px solid var(--line)}
+.mula table.trt td.bl{border-left:1px solid var(--line)}
+.mula table.trt td.ac{text-align:center} .mula table.trt td.ar{text-align:right}
+.mula .exp p{margin:0 0 .4em;line-height:1.85}
+.mula .exp p:last-child{margin-bottom:0}
+.mula :target{background:var(--gold-soft);border-radius:4px}
+.mula .ref a{color:var(--muted)}
+.mula .tr blockquote.trv,.mula .tr .vn{all:unset}
+
+</style>
+</head>
+<body>
+<p class="bt-nav" style="font-family:'Zen Kaku Gothic New',sans-serif;font-size:.9rem;margin:1rem max(1rem,calc(50% - 23rem));padding:0"><a href="index.html">対訳の目次</a>　｜　<a href="../mimamsakaustubha-kadan.html#k3-3-4">目次と詳しい科段</a>　｜　<a href="../index.html">資料一覧</a></p>
+<nav class="toc" aria-label="目次">
+  <ol>
+    <li><a href="#intro">入口</a></li><li><a href="#map">全体の地図</a></li><li><a href="#kada">科段</a></li><li><a href="#s1"><b>1</b>文脈の論題</a></li><li><a href="#s2"><b>2</b>順序の論題</a></li><li><a href="#s3"><b>3</b>名称の論題</a></li>
+  </ol>
+</nav>
+
+<header class="hero wrap">
+  <div class="eyebrow">ミーマーンサーを読む</div>
+  <h1>Mīmāṃsākaustubha 対訳（五十二）</h1>
+  <p class="deva-title" lang="sa">मीमांसाकौस्तुभः — प्रकरण- — क्रम- — समाख्याधिकरणानि</p>
+  <p class="sub">カンダデーヴァ『ミーマーンサー・カウストゥバ』を，原文・和訳でテキスト順に読む</p>
+  <span class="sample">分冊52　文脈・順序・名称は認識根拠か（MS 3.3.11–13・刊本 pp.329–347）</span>
+  <p>配属の六つの認識根拠のうち、後の三つ、<strong>文脈・順序（位置）・名称</strong>が、それ自体として認識根拠であることを確かめます。それぞれの定義と、明言を想定するまでに経る段階（名称→位置→文脈→文→徴証→明言）が述べられ、次の「強弱の論題」の土台になります。</p>
+  <p>このページでは，経（金色の線）と注を刊本の順に並べ，サンスクリットからの和訳を対照させました。必要に応じて「解説」を付けています。</p>
+</header>
+
+<main>
+<section id="intro" class="first wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">まず30秒で</h2></div>
+  <dl class="facts">
+    <div><dt>経</dt><dd>Jaimini（ジャイミニ）『ミーマーンサー・スートラ』（MS）<br><small>番号は刊本の印刷による。誤植は直した</small></dd></div>
+    <div><dt>注釈</dt><dd>Khaṇḍadeva（カンダデーヴァ）『ミーマーンサー・カウストゥバ』（MK）<br><small>17世紀のバーッタ派の学匠。経に沿って，先行の諸注を新ニヤーヤの術語で吟味する。1.2 から 3.3 までが残る</small></dd></div>
+    <div><dt>底本</dt><dd>Chowkhamba Sanskrit Series, Benares 1933 の刊本<br><small>OCR を通読し，疑わしい語を刊本の画像で確かめて整えたテキスト（全文字の照合はしていない）。対訳にあたり誤植と見た箇所は文脈によって正したが，解説に記していない直しもある。推定の読みは「試読」とした</small></dd></div>
+    <div><dt>省いたもの</dt><dd>編者の脚注<br><small>異読と典拠の注。必要なものだけ解説で触れた（「脚注」とあるもの）。本文中の注番号も省いた</small></dd></div>
+    <div><dt>和訳</dt><dd>このページのためにサンスクリットから訳したもの<br><small>［　］は訳者の補い，（　）は言い換え・原語。【問】【答】は対論の話者の区別</small></dd></div>
+    <div><dt>この対訳</dt><dd>74のブロック<br><small>経ごとに分け，注は論の切れ目でまとめた。本文は省略していない</small></dd></div>
+  </dl>
+
+  <h3>このページの読み方</h3>
+  <div class="howto">
+    <div><b>番号</b>各ブロック左上の <span class="ia">MS 1.2.1</span> は経，<span class="ia">MK</span> は注釈。<span class="pg">p.14</span> は刊本のページ。「科段」は<a href="../mimamsakaustubha-kadan.html">詳しい科段</a>の同じ箇所へのリンク</div>
+    <div><b>原文</b>デーヴァナーガリー。経は金色の線のブロック。注釈は青緑の線</div>
+    <div><b>和訳</b>サンスクリットからの訳。注釈の中の引用は「　」で示した</div>
+    <div><b>解説</b>灰色の欄。論の流れ，術語，論敵，典拠を短く説明した</div>
+  </div>
+</section>
+
+<section id="map" class="wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">全体の地図</h2><span class="sub">経の順にしたがって分けた。右の列はその節の小見出し</span></div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>節</th><th>見出し</th><th>経</th><th>刊本</th><th>小見出し</th></tr></thead>
+      <tbody><tr><td class="num">1</td><td class="k"><a href="#s1">文脈の論題</a></td><td class="num">経3.3.11</td><td class="num">pp.329–335</td><td class="sm">—</td></tr><tr><td class="num">2</td><td class="k"><a href="#s2">順序の論題</a></td><td class="num">経3.3.12</td><td class="num">pp.336–343</td><td class="sm">—</td></tr><tr><td class="num">3</td><td class="k"><a href="#s3">名称の論題</a></td><td class="num">経3.3.13</td><td class="num">pp.344–347</td><td class="sm">—</td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="kada" class="wrap kada">
+  <div class="sec-head"><h2 style="grid-column:1/-1">この冊の科段</h2><span class="sub">このページのために立てた見出しを階層順に並べた。項目をクリックすると本文のその箇所へ移る</span></div>
+  <details open><summary>科段を開く／閉じる</summary>
+  <ol><li class="l1"><a href="#s1"><span class="n">1</span>文脈の論題</a><span class="s" lang="sa">प्रकरणाधिकरणम्</span></li><li class="l1"><a href="#s2"><span class="n">2</span>順序の論題</a><span class="s" lang="sa">क्रमाधिकरणम्</span></li><li class="l1"><a href="#s3"><span class="n">3</span>名称の論題</a><span class="s" lang="sa">समाख्याधिकरणम्</span></li></ol>
+  </details>
+</section>
+
+<section id="s1" class="wrap first">
+  <div class="sec-head"><span class="sec-no">1</span><h2>文脈の論題</h2><span class="sub"><span class="ia" lang="sa">प्रकरणाधिकरणम्</span> <span class="pg">経3.3.11・pp.329–335</span> <a href="../mimamsakaustubha-kadan.html#k3-3-4">科段 3.3.4</a></span></div>
+<div class="mula sutra" id="b1">
+  <span class="ref">MS 3.3.11 <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-4">科段 3.3.4</a> <span class="pgref">p.329</span></span>
+  <div class="src deva" lang="sa">अथ प्रकरणाधिकरणं चतुर्थम् ॥ सू—असंयुक्तं प्रकरणादितिकर्तव्यतार्थित्वात् ॥ ३-३-११ ॥</div>
+  <div class="tr"><p>（さて、第四の、文脈の論題）（4）——［ほかの認識根拠と］結びつかないものは、文脈から。なされるべき手順を求めるものだから。</p></div>
+</div>
+<div class="mula" id="b2">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-4-1">科段 3.3.4.1</a> <span class="pgref">p.329</span></span>
+  <div class="src deva" lang="sa">(विषयसंशयसङ्गतयः)</div>
+  <div class="tr"><p>（主題・疑い・関連）</p></div>
+</div>
+<div class="mula" id="b3">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-4-1">科段 3.3.4.1</a> <span class="pgref">p.329</span></span>
+  <div class="src deva" lang="sa">‘शेषः परार्थत्वा’दित्यत्र प्रमाणं विना पारार्थ्यस्य वक्तुमशक्यत्वाच्छ्रुत्यादिकमपि प्रमाणमुपक्षिप्तम् । तत्र च श्रुतिवाक्ययोर्लिङ्गस्य च तद्भूताधिकरणे सामर्थ्याधिकरणे च स्वरूपेण विनियोजकत्वस्योक्तत्वादङ्गाङ्गितयोरवच्छेदकमात्रं निरूपितम् । इदानीं तु प्रकरणादीनां स्वरूपेणैव विनियोजकत्वमाक्षिप्य समाधीयते । स्वस्यापि कथञ्चित्स्वोपयोगित्वात्पादाध्यायसङ्गतिः । अनन्तरा तु पूर्वाधिकरणे वेदान्तरीयशुद्धोत्पत्तिविधेः प्रकरणोज्जीवनार्थत्वेऽभिहिते प्रकरणस्यैवाक्षेपाद्दृष्टव्या ।</div>
+  <div class="tr"><p>「補助要素は、ほかのためのものだから（3.1.2）」という、ここで、認識根拠なしに、「ほかのためのものであること」を言うことができないから、「明言など」という認識根拠も、［課の主題に］投げ込まれた。</p><p>また、そこで、明言と文と、また、徴証とは、「それとなったもの（tadbhūta）の論題（1.1.25）」と「能力の論題（1.4.30）」とで、それ自身の形として、「配属するもの」であると述べられたから、「補助要素と主となるものとの、限定者だけ」が、述べられた。</p><p>一方、いま、文脈などについて、まさに「それ自身の形として、配属するものであること」が、反駁されて、解決される。</p><p>「それ自身」も、どうにか、「それ自身に役立つもの」だから、章と課との関連がある。一方、直前［の論題との関連］は、「前の論題で、『別のヴェーダのものである、ただの発生の規定』が、『文脈を、よみがえらせるため』のものであると述べられたとき、まさに文脈の反駁から」と、見るべきである。</p></div>
+</div>
+<div class="mula" id="b4">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-4-2">科段 3.3.4.2</a> <span class="pgref">p.329</span></span>
+  <div class="src deva" lang="sa">(पूर्वपक्षः)</div>
+  <div class="tr"><p>（前主張）</p></div>
+</div>
+<div class="mula" id="b5">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-4-2-1">科段 3.3.4.2.1</a> <span class="pgref">p.329</span></span>
+  <div class="src deva" lang="sa">तत्र न प्रकरणं नाम किञ्चिदस्ति विनियोजकम् । तद्धि यदि सन्निधिमात्रं भवेत् ततो गोदोहनादेरपि दर्शाद्यङ्गत्वप्रसङ्गः । अथ साकाङ्क्षत्वमात्रं, ततो विकृतेरपि प्राकृताङ्गविषये साकाङ्क्षत्वात् तदङ्गत्वस्य च प्रकरणगम्यत्वापत्तिः । अथ साकाङ्क्षत्वे सति सन्निधिपठितत्वम्, ततो विकृतावुपहोमादौ तदापत्तिः ।</div>
+  <div class="tr"><p>そこで、「文脈」という名の、配属する何かは、ない。というのも、それが、もし、「近さだけ」であろうなら、それから、「搾乳の桶」なども、満月祭などの補助要素であることが、及ぶ。</p><p>もし、「期待をもつことだけ」なら、それから、変化した祭式も、「元来の補助要素の対象」について、期待をもつものだから、「それの補助要素であること」が、文脈によって認識されるべきものに、なってしまう。</p><p>もし、「期待をもつものであって、近くに読まれたもの」なら、それから、変化した祭式における、Upahoma などに、それが、及んでしまう。</p></div>
+</div>
+<div class="mula" id="b6">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-4-2-1">科段 3.3.4.2.1</a> <span class="pgref">p.329</span></span>
+  <div class="src deva" lang="sa">अथोभयाकाङ्क्षाविशिष्टं तत्प्रकरणमित्युच्येत, ततो मन्त्राणामपि सन्निधौ पाठात्प्रकरणाद्दर्शाद्यङ्गत्वप्रसङ्गः । न चेष्टापत्तिः । अत एव तत्र तत्र मूले तथा व्यवहार इति वाच्यम् । मन्त्राणां सिद्धरूपत्वेन प्रकरणाविषयत्वात् ।</div>
+  <div class="tr"><p>もし、「『両方の期待』に限定されたもの、それが、文脈である」と、言われるなら、それから、諸々のマントラも、近くに読まれるから、文脈から、満月祭などの補助要素であることが、及ぶ。</p><p>また、「それは、望まれることである。だからこそ、『根本［書］』で、それぞれのところで、そのように言い習わすことがある」と、言うべきでもない。諸々のマントラは、「成り立っている形のもの」なので、文脈の対象ではないからである。</p></div>
+</div>
+<div class="mula" id="b7">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-4-2-1">科段 3.3.4.2.1</a> <span class="pgref">p.330</span></span>
+  <div class="src deva" lang="sa">अत एव लिङ्गादेव तत्राङ्गत्वम् । प्रकरणं त्वधिकाराख्यं सामान्यसम्बन्धबोधकमेव । अस्तु वा क्वचिल्लिङ्गाभावे तस्यैव स्थानविधयाङ्गताबोधकत्वं न तु प्रकरणविधया । सिद्धान्ते सिद्धरूपस्य प्रकरणविषयत्वानङ्गीकारात् । अर्थप्रकाशनादिरूपक्रियाविशिष्टत्वेन क्रियारूपत्वं तु लिङ्गाद्यभावादनाशङ्क्यमेव । अथेतिकर्तव्यतात्वेन साकाङ्क्षत्वविशिष्टसन्निधौ पाठः प्रकरणमित्युच्यते, तत इतिकर्तव्यतात्वस्यैवाशक्यानिर्वचनत्वम् । तद्धि न तावत्प्रकरणेन फले जन्यमाने सहकारिकारणत्वम्, अग्नीषोमीयादेरप्याग्नेयाङ्गत्वापत्तेः; प्रयाजादीनां प्राधान्यापत्तेश्च । न चाग्नेयादीनां फलं प्रति करणत्वेन प्राधान्येऽपि न प्रयाजादीनां तत्प्रति करणता येन प्राधान्यमाशङ्क्येत । अपि त्वपूर्वे एव तेन जन्यमाने सहकारिकारणत्वमिति वाच्यम् । तथात्वेऽपि विकृतौ फलकारणत्वेन सौर्ये लब्धेऽप्यपूर्वकारणत्वेन प्रयाजादिवदाग्नेयस्यापि जनकत्वाविशेषादतिदेशापत्तेरपूर्वस्य धर्मिग्राहकप्रमाणेन स्वकार्यजनकजन्यत्वेन क्लृप्तस्य कारणान्तरानपेक्षत्वाच्च ।</div>
+  <div class="tr"><p>だからこそ、そこでは、まさに徴証から、補助要素である。一方、「『資格（adhikāra）』という名の、文脈」は、「一般的な結びつきを、知らせるもの」だけである。</p><p>あるいは、あるところで、徴証がないとき、まさにそれが、「位置の仕方」によって、「補助要素であることを、知らせるもの」であるとしてもよい。しかし、「文脈の仕方」によって、ではない。定説では、「成り立っている形のもの」が、文脈の対象であるとは、認められないからである。</p><p>一方、「『意味を明らかにすることなどの、行為に限定されたもの』として、行為の形であること」は、徴証などがないから、まさに疑うことさえ、できない。</p><p>もし、「『なされるべき手順であること』として、『期待をもつことに限定された、近さ』において、読まれることが、文脈である」と、言われるなら、それから、「なされるべき手順であること（itikartavyatātva）」だけが、述べることが、できない。</p><p>というのも、それは、まず、「主題となっているものによって、果報が、生み出されつつあるとき、補助する原因であること」ではない。Agni と Soma のものなども、Āgneya の補助要素に、なってしまうからであり、また、Prayāja なども、主要なものに、なってしまうからである。</p><p>また、「Āgneya などは、果報に対して、手段なので、主要なものであるとしても、Prayāja などは、それに対して、手段であるのではない——それによって、主要なものであることが、疑われよう——。そうではなく、それによって、まさに『新得力が、生み出されつつあるとき、補助する原因であること』がある」と、言うべきでもない。</p><p>そうであるとしても、変化した祭式で、「果報の原因であること」によって、Saurya が得られたとしても、「新得力の原因であること」によっては、Prayāja などのように、Āgneya も、「生み出すものであること」が異ならないから、類推適用に、なってしまうからであり、また、新得力は、「基体を把握させる認識根拠」によって、「自らの結果を生み出すもの、から生じるべきもの」として成り立っているので、「別の原因」を必要としないからでもある。</p></div>
+</div>
+<div class="mula" id="b8">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-4-2-2">科段 3.3.4.2.2</a> <span class="pgref">pp.330–331</span></span>
+  <div class="src deva" lang="sa">एतेन नापूर्वं प्रत्याग्नेयादीनामिव प्रयाजादीनां कारणत्वमात्रम् । अपि तु करणत्वमेव स्वस्वावान्तरादृष्टद्वारा । ततश्चाग्नेयादौ तदभावान्न विकृतावतिदेश इत्यपास्तम् । कारणानपेक्षत्ववत्करणानपेक्षत्वस्यापि तुल्यत्वात् । नापि करणजनकत्वमितिकर्तव्यतात्वम्, प्रयाजादिषु तस्य बाधितत्वात्, द्रव्यादावपि तत्सत्त्वेन प्रकरणग्राह्यत्वापत्तेश्च । एतेन करणानुग्राहकत्वमितिकर्तव्यतात्वमित्यपि निरस्तम् । करणतद्व्यापारतत्कार्यजनकत्वातिरिक्तस्यानुग्राहकत्वस्य दुर्वचत्वात् एवमन्योत्पादकस्वभावव्यापारत्वमेवाख्यातार्थो न तु यागानुकूलयत्नत्वम् । तस्य च विशेषापेक्षायां प्रयाजादीनां तत्त्वेनान्वयः । अतश्च व्यापारसामान्यरूपभावनापेक्षितविशेषत्वमेवेतिकर्तव्यतात्वमिति पार्थसारथिमतमपास्तम् । निरुक्तेतिकर्तव्यताकाङ्क्षालक्षणप्रकरणस्य निरुक्तसम्बन्धबोधकत्वेऽपि तदघटिताङ्गत्वबोधकत्वानुपपत्तेः । प्रयाजानां करणतद्व्यापारतत्कार्यजनकत्वायोगेन करणादीनामन्यपदवाच्यत्वायोगात् । प्रयाजादीनामुक्तविधभावनाविशेषत्वानुपपत्तेश्च । किञ्च प्रधानवाक्ये ऽपूर्वकल्पनातः पूर्वमाख्यातार्थोपस्थितिदशायामन्यपदार्थो न तावदपूर्वं सम्भवति । यागस्तु प्रयाजाद्यजन्यत्वाद्बाधित एव ।</div>
+  <div class="tr"><p>これによって、「新得力に対して、Āgneya などのように、Prayāja などが、原因であるだけなのではない。そうではなく、『それぞれの、下位の、目に見えないもの』を通して、まさに手段である。だから、Āgneya などには、それがないから、変化した祭式に、類推適用はない」という［主張］も、退けられた。「［別の］原因を必要としないこと」のように、「［別の］手段を必要としないこと」も、等しいからである。</p><p>「手段を生み出すものであること」が、「なされるべき手順であること」なのでもない。Prayāja などについては、それは、否定されるからであり、また、物体などにも、それがあることによって、「文脈によって把握されるべきもの」であることに、なってしまうからでもある。</p><p>これによって、「手段を助けるものであることが、なされるべき手順であることである」ということも、退けられた。「『手段・それの働き・それの結果』を生み出すものであること」以外の、「助けるものであること」は、言いがたいからである。</p><p>同じように、「『ほかのものを生み出すという本性の、働きであること』だけが、定動詞の意味であって、『祭祀に適した、努力であること』が、ではない。また、それが、特定のものを期待するとき、Prayāja などが、それとして、連関する。だから、『働き一般の形の、生じさせる働きによって期待される、特定のものであること』だけが、なされるべき手順であることである」という、パールタサーラティの考えも、退けられた。</p><p>「『述べられた、なされるべき手順への期待』を特徴とする文脈」は、「述べられた結びつきを、知らせるもの」であるとしても、「それによって構成されない、補助要素であること」を知らせるものであることは、成り立たないからである。</p><p>Prayāja などは、「『手段・それの働き・それの結果』を生み出すもの」であることは、適さないので、手段などは、［「ほかのものを生み出す」の］「ほかのもの」の語によって表示されるべきものであることは、適さないからであり、また、Prayāja などが、「述べた類の、生じさせる働きの、特定のもの」であることは、成り立たないからでもある。</p><p>さらに、主要なものの文で、「新得力を想定することの前に、定動詞の意味が現れた状態」では、「ほかのもの」の語の意味は、まず、新得力ではありえない。一方、祭祀は、Prayāja などから生じるべきものではないから、まさに否定される。</p></div>
+</div>
+<div class="mula" id="b9">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-4-2-3">科段 3.3.4.2.3</a> <span class="pgref">p.331</span></span>
+  <div class="src deva" lang="sa">न च फलम्, समप्राधान्यापत्तेः । न च फलं प्रति यागस्यैव समानपदश्रुत्या करणत्वं प्रयाजादीनां तु कारणत्वमेवेति न साम्यमिति वाच्यम् । प्रयाजादीनामपि स्वस्वादृष्टरूपव्यापारसत्त्वेन करणत्वस्य दुर्निवारत्वात् । यागस्य साक्षात्फलेन समानपदोपात्तत्वाभावेन भावनाद्वारैव तस्य वाच्यत्वात्तदपेक्षया भावनारूपाणां प्रयाजादीनामेव करणत्वस्य वक्तुमुचितत्वाच्च । अस्मन्मते तु यागानुकूलस्य यत्नस्यैव भावनापदार्थत्वात्तस्य च यागजननेनैव क्लृप्तप्रयोजनस्य फलकरणत्वकल्पनानुपपत्तिरिति वैषम्यम् ।</div>
+  <div class="tr"><p>また、果報でもない。「等しく主要なものであること」に、なってしまうからである。</p><p>また、「果報に対しては、まさに祭祀が、『同じ語という明言』によって、手段であり、一方、Prayāja などは、まさに原因であるから、等しくない」と、言うべきでもない。</p><p>Prayāja なども、「『それぞれの、目に見えないもの』の形の、働き」があるので、手段であることは、避けがたいからであり、また、祭祀は、直接には、「果報と、同じ語で取り上げられたもの」ではないので、まさに「生じさせる働き」を通して、それ（手段であること）が、言われるべきだから、それに比べて、「生じさせる働きの形のものである、Prayāja など」だけが、手段であることを言うのが、ふさわしいからでもある。</p><p>一方、我々の考えでは、「祭祀に適した、まさに努力」が、「『生じさせる働き』の語の意味」だから、また、それは、祭祀を生み出すことだけによって、「目的の成り立ったもの」であって、「果報の手段であること」の想定が、成り立たない、という不均一がある。</p></div>
+</div>
+<div class="mula" id="b10">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-4-2-4">科段 3.3.4.2.4</a> <span class="pgref">p.331</span></span>
+  <div class="src deva" lang="sa">किञ्चैवं प्रधानस्य स्वतो निराकाङ्क्षत्वादन्यतराकाङ्क्षयैव प्रकृतौ प्रयाजाद्यङ्गत्वापत्तिः । विकृतौ च भावनाया विशेषापेक्षायामक्लृप्तोपकारैरपि सन्निहितैरुपहोमैरेव निराकाङ्क्षत्वोपपत्तेर्नातिदेशकल्पनापत्तिः ।</div>
+  <div class="tr"><p>さらに、このようであれば、主要なものは、おのずから、期待をもたないので、まさに「どちらか一方の期待」によって、元来の祭式で、Prayāja などが、補助要素であることに、なってしまう。</p><p>また、変化した祭式では、「生じさせる働きが、特定のものを、期待するとき」、「助けの成り立っていないもの」であっても、近くにある Upahoma だけによって、期待の止んだものであることが、成り立つから、類推適用の想定が、ないことに、なってしまう。</p></div>
+</div>
+<div class="mula" id="b11">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-4-2-4">科段 3.3.4.2.4</a> <span class="pgref">pp.331–332</span></span>
+  <div class="src deva" lang="sa">अतश्चेतिकर्तव्यतात्वस्य दुर्निरूपत्वात्तद्घटितस्य प्रकरणस्यापि दुर्निरूपत्वमिति न तेन प्रयाजादीनां दर्शाद्यङ्गत्वम् । अपि तु फलाकाङ्क्षायां विश्वजिन्न्यायेन दर्शपूर्णमासफलानुषङ्गेण वा ‘वर्म भ्रातृव्याभिभूत्या’ इत्यर्थवादेन वा फलं पौरोडाशिकसमाख्यया वा तत्साध्याग्नेयाद्यङ्गत्वं सन्निधानमात्रेण वोपहोमवत् षड्यागाङ्गत्वमिति प्राप्ते — (सिद्धान्तः)</div>
+  <div class="tr"><p>だから、「なされるべき手順であること」は、述べがたいから、「それによって構成される、文脈」も、述べがたい、というわけで、それによって、Prayāja などが、満月祭などの補助要素であるのではない。</p><p>そうではなく、「果報への期待」があるとき、「Viśvajit の原理」によって、あるいは、「満月祭・新月祭の果報を、補うこと」によって、あるいは、「［Prayāja は、］鎧である。敵を、打ち負かすために」という意義説明によって、果報が［あり］、あるいは、「祭餅のもの（pauroḍāśika）」という名称によって、「それによって実現されるべき、Āgneya などの、補助要素」であり、あるいは、「近くにあることだけ」によって、Upahoma のように、「六つの祭祀の、補助要素」である、と［前主張が］得られたとき、（定説）</p></div>
+</div>
+<div class="mula" id="b12">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-4-3">科段 3.3.4.3</a> <span class="pgref">p.332</span></span>
+  <div class="src deva" lang="sa">अभिधीयते - अस्ति प्रकरणं नाम चतुर्थं प्रमाणम् । न च तन्निर्वचनासम्भवः । अवगतफलसम्बन्धसन्निहितवाक्यप्रमितपदार्थवृत्ति यत्पूर्वप्रमाणानवगताङ्गताकविषये इतिकर्तव्यतात्वप्रकारकापेक्षणं तस्यैव तत्त्वात् । अस्ति हि दर्शपूर्णमासादौ प्रयाजादिविषये तत्, दर्शपूर्णमासयोस्स्वर्गादिवाक्यैः फलसम्बन्धस्यावगतत्वात् ।</div>
+  <div class="tr"><p>述べられる。「文脈」という名の、第四の認識根拠が、ある。また、それを述べることが、ありえないのでもない。</p><p>「『果報との結びつきが、理解されたもの』に存し、『近くにある文によって真知とされた語の意味であって、前の諸々の認識根拠によって、補助要素であることが、理解されていないもの』を対象とする、『なされるべき手順であることを様相とする、期待』」だけが、それだからである。</p><p>というのも、満月祭・新月祭などには、「Prayāja などを対象とする、それ」がある。「天界」などの諸々の文によって、「満月祭・新月祭の、果報との結びつき」が、理解されているからである。</p></div>
+</div>
+<div class="mula" id="b13">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-4-3-1">科段 3.3.4.3.1</a> <span class="pgref">p.332</span></span>
+  <div class="src deva" lang="sa">अत एव फलसम्बन्धानवगतौ न समिद्यागस्य सत्यपीतिकर्तव्यताकाङ्क्षत्वे तनूनपाद्यागाङ्गता । अङ्गिनस्सन्निहितवाक्यप्रमितेति विशेषणाच्च नासन्निहितज्योतिष्टोमाद्यङ्गत्वं प्रयाजादीनाम् । अङ्गस्य पूर्वप्रमाणानवगताङ्गताकेति विशेषणाच्च न प्रोक्षणादीनां श्रुतिलिङ्गवाक्यैरवगतव्रीह्याद्यङ्गभावानां प्रकरणाद्दर्शाद्यङ्गतापत्तिः ।</div>
+  <div class="tr"><p>だからこそ、「果報との結びつき」が、理解されていないとき、「Samidh の祭祀」に、「なされるべき手順への期待」があるとしても、「Tanūnapāt の祭祀が、［それの］補助要素であること」は、ない。</p><p>また、「主となるものの、『近くにある文によって真知とされた』という、限定するもの」から、「近くにない、ジョーティシュトーマなどの、補助要素であること」は、Prayāja などには、ない。</p><p>また、「補助要素の、『前の諸々の認識根拠によって、補助要素であることが、理解されていない』という、限定するもの」から、「明言・徴証・文によって、『米などの補助要素であること』が理解された、水をふりかけることなど」が、文脈から、満月祭などの補助要素に、なってしまうことはない。</p></div>
+</div>
+<div class="mula" id="b14">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-4-3-1">科段 3.3.4.3.1</a> <span class="pgref">pp.332–333</span></span>
+  <div class="src deva" lang="sa">न चेष्टापत्त्या तत्पदवैयर्थ्यम् । प्रोक्षणादीनां श्रुत्यादिनैवाङ्गत्वावगतौ व्रीह्यादिपदे अङ्गितावच्छेदकलक्षणातात्पर्यग्राहकतामात्रस्य प्रकरणकृत्यत्वात् । तदपि चेदं नेतिकर्तव्यताकाङ्क्षलक्षणस्य विनियोजकप्रमाणस्य कृत्यम् । अपि तु सन्निध्यपरपर्यायस्याधिकाराख्यस्यैव । लोके तस्यैव तथा क्लृप्तत्वात् । न चापूर्वसाधनीभूताङ्गत्वस्य श्रुत्यादिगम्यत्वेऽप्यपूर्वाङ्गत्वस्य यागाङ्गत्वस्य वा कथंभावात्मकप्रकरणगम्यत्वोपपत्तिः । अपूर्वादिकं प्रति प्रयोज्यत्वमात्रेणैव सम्बन्धोपपत्तावङ्गत्वकल्पने प्रमाणाभावात्, अपूर्वसाधनीभूताङ्गत्वस्यापूर्वाङ्गत्वं विनानुपपत्तेस्तस्यार्थसिद्धत्वेन प्रकरणव्यापारानपेक्षणाच्च । अत्र च प्रकरणोत्तरप्रमाणानां बलाबलाधिकरणवक्ष्यमाणन्यायेन मन्थरप्रवृत्तित्वादङ्गताबोधकत्वानुपपत्तेर्व्यावर्त्याभावात्पूर्वपदं सिद्धानुवादमात्रम् ।</div>
+  <div class="tr"><p>また、「それは、望まれる結果である、ということによって、その語は、無意味である」のでもない。</p><p>水をふりかけることなどは、まさに明言などによって、補助要素であることが理解されたとき、「『米』などの語における、『主となるものであることの限定者』の間接表示の、趣旨を把握させるもの」であることだけが、文脈の役目だからである。</p><p>また、それさえも、「『なされるべき手順への期待』を特徴とする、配属する認識根拠」の、役目ではない。そうではなく、「『近さ』という別名をもつ、『資格』という名のもの」だけの、［役目］である。世間で、まさにそれが、そのように、成り立っているからである。</p><p>また、「『新得力の実現手段となったものの、補助要素であること』は、明言などによって認識されるべきものであるとしても、『新得力の補助要素であること』、あるいは、『祭祀の補助要素であること』は、『どのように、という関係を本性とする、文脈』によって認識されるべきものであることが、成り立つ」のでもない。</p><p>新得力などに対しては、「引き起こされるべきものであることだけ」によって、結びつきが、成り立つとき、補助要素であることの想定に、認識根拠がないからであり、また、「新得力の実現手段となったものの、補助要素であること」は、「新得力の補助要素であること」なしには、成り立たないから、それは、意味から成り立っているので、「文脈の働き」を必要としないからでもある。</p><p>また、ここで、「文脈より後の諸々の認識根拠」は、「強弱の論題（3.3.14）」で述べられるであろう原理によって、「ゆっくりと発動するもの」だから、「補助要素であることを、知らせるもの」であることが、成り立たないので、退けられるべきものがないから、「前の（pūrva）」の語は、「成り立っていることの、指し直しだけ」である。</p></div>
+</div>
+<div class="mula" id="b15">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-4-3-1">科段 3.3.4.3.1</a> <span class="pgref">p.333</span></span>
+  <div class="src deva" lang="sa">एवं वाक्यपदमप्येकवाक्योपात्तपदसन्निहिते बृहस्पतिसवादाववश्यं वाक्यादिप्रमाणेनाङ्गत्वावगमात् तेनैव व्यावृत्तिसिद्धेस्स्पष्टार्थमेव । ‘वामदेव्यं गायती’त्यादौ च प्रमाणान्तरेणानवगताङ्गताकसामविषयेऽवगतफलस्य स्तोत्रस्य सन्निहितस्य स्वसाधनीभूतऋगक्षराभिव्यक्त्यर्थमपेक्षासत्त्वात्प्रकरणेनाङ्गत्वप्राप्तौ तद्व्यावृत्त्यर्थमितिकर्तव्यतात्वेति विशेषणम् । तस्य ऋगक्षराभिव्यक्त्यर्थं सामापेक्षायामपीतिकर्तव्यतात्वेन सिद्धरूपसामविषयेऽनपेक्षणात् ।</div>
+  <div class="tr"><p>同じように、「文（vākya）」の語も、「一つの文で取り上げられた語によって、近くにある、Bṛhaspatisava など」では、必ず、「文などの認識根拠」によって、補助要素であることが理解されるから、まさにそれによって、退けることが、成り立つので、まさに明らかにするためのものである。</p><p>また、「Vāmadevya を、歌う」などで、「別の認識根拠によって、補助要素であることが理解されていない、sāman の対象」では、「果報が理解された、近くにある stotra」が、「自らの実現手段となった、ṛc の字音を、顕わにするため」に、期待をもつから、文脈によって、補助要素であることが、及ぶとき、それを退けるために、「なされるべき手順であること［を様相とする］」という、限定するものがある。</p><p>それは、「ṛc の字音を、顕わにするため」に、sāman を期待するとしても、「なされるべき手順であること」としては、「成り立っている形のものである、sāman の対象」を、期待しないからである。</p></div>
+</div>
+<div class="mula" id="b16">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-4-3-2">科段 3.3.4.3.2</a> <span class="pgref">p.333</span></span>
+  <div class="src deva" lang="sa">न चेतिकर्तव्यतात्वमेव दुर्निरूपम्, सर्वत्र ह्यशक्तस्य करणत्वायोगात् शक्तिः करणनिष्ठा समस्तीति निर्विवादम् । सा चास्मन्मते पदार्थान्तरमेव दण्डादिधर्मः । धर्मस्य च जन्यधर्मिवृत्तित्वात् जन्यत्वमेव रूपादिवदित्युत्सर्गः । क्वचिदेव तु बाधकसत्त्वेन कारणानिर्वचनेऽनादित्वमपि । अत एव दण्डादिवृत्तिशक्तिरनवस्थादोषभीत्याऽनादिरेव । यागादिवृत्तिशक्तिस्त्वपूर्वजननानुकूला उत्सर्गतस्स्वकारणमपेक्षमाणा यागस्यैव कारणत्वकल्पनेऽनवस्थापत्तेस्सन्निहितं प्रयोजनापेक्षं प्रयाजादि स्वकारणत्वेन गृह्णातीति इयमेवाकाङ्क्षेतिकर्तव्यताकाङ्क्षा । अत एव यावत्कारणलाभमेव तस्याजन्यत्वकल्पनान्नानवस्थादोषः । द्रव्यदेवतवामदेवादिसिद्धपदार्थस्य तु न करणवृत्तिशक्तिजनकत्वम् ।</div>
+  <div class="tr"><p>また、「なされるべき手順であること」だけが、述べがたいのでもない。</p><p>すべてのところで、「能力のないもの」が、手段であることは、適さないから、「手段に存する、能力」が、ある、ということは、論争の余地がない。</p><p>また、それは、我々の考えでは、まさに「別の［カテゴリーの］もの」であり、棒などの属性である。また、属性は、「生じるべき、基体」に存するものだから、「色など」のように、「まさに生じるべきもの」である、というのが、一般則である。一方、あるところでだけ、「妨げるもの」があることによって、「原因を述べることが、できない」とき、「始めのないもの」でも、ある。だからこそ、「棒などに存する能力」は、「無限遡及の瑕疵」を恐れて、まさに始めのないものである。</p><p>一方、「祭祀などに存する、新得力を生み出すことに適した、能力」は、一般則から、「自らの原因」を期待しつつ、「まさに祭祀が、［それの］原因であること」を想定するなら、無限遡及に、なってしまうから、「近くにあって、目的を期待する、Prayāja など」を、「自らの原因」として、把握する、というわけで、まさにこの期待が、「なされるべき手順への期待」である。</p><p>だからこそ、「それらの限りの、原因を得ること」だけで、それ（Prayāja などに存する能力）は、「生じるべきものでないもの」であると想定されるから、無限遡及の瑕疵はない。</p><p>一方、「物体・神格・Vāmadevya などの、成り立っているもの」は、「手段に存する能力を、生み出すもの」ではない。</p></div>
+</div>
+<div class="mula" id="b17">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-4-3-2">科段 3.3.4.3.2</a> <span class="pgref">p.334</span></span>
+  <div class="src deva" lang="sa">दृष्टविधयैव करणजनकत्वेन प्रयोजनानाकाङ्क्षत्वात् । स्वस्वनियमादृष्टोपहितस्य तु करणं प्रत्यजनकत्वात्तन्निष्ठशक्तिजनकत्वमिष्टमेव । नियमादृष्टोपहितत्वं च नोदासीनस्येति अवान्तरक्रियायुक्तस्य द्रव्यादेरितिकर्तव्यतात्वव्यवहारोऽपि शास्त्रे एतन्मूलक एव । तत्सिद्धं स्वकरणनिष्ठशक्तिजनकाकाङ्क्षत्वं भावनाया इतिकर्तव्यताकाङ्क्षत्वम् । शक्तिरेव मूले सामर्थ्योद्बोधपदेन व्यवह्रियत इति द्रष्टव्यम् । न चैवमपि वामदेव्यादेस्सामर्थ्यादेव स्तोत्राङ्गतावगमादनवगताङ्गताकेति विशेषणादेव व्यावृत्तिसिद्धेरितिकर्तव्यतात्वप्रकारकेति विशेषणानर्थक्यमिति वाच्यम् । सामर्थ्यमात्रस्यातिप्रसक्तत्वात्सामान्यसम्बन्धबोधकप्रमाणाभावाच्चाङ्गताबोधकत्वानुपपत्तेः ।</div>
+  <div class="tr"><p>［それらは、］まさに「目に見える仕方」によって、「手段を生み出すもの」なので、目的を期待しないからである。</p><p>一方、「『それぞれの、制限の、目に見えないもの』を伴ったもの」は、手段に対しては、「生み出すもの」ではないから、「それに存する能力を、生み出すもの」であることが、まさに望まれる。</p><p>また、「制限の、目に見えないものを、伴ったものであること」は、無関心なものには、ない、というわけで、「下位の行為と結びついた、物体など」を、「なされるべき手順」と言い習わすことも、［教］書においては、まさにこれを根とする。</p><p>だから、「『自らの手段に存する能力を、生み出すもの』への期待をもつことが、生じさせる働きが、『なされるべき手順への期待をもつこと』である」ということが成り立った。</p><p>まさに能力が、『根本［書］』では、「能力を目覚めさせること（sāmarthyodbodha）」の語によって、言い習わされる、と、見るべきである。</p><p>また、「そうであっても、Vāmadevya などは、まさに能力から、stotra の補助要素であることが理解されるから、『［前の認識根拠によって］補助要素であることが、理解されていない』という、限定するものだけによって、退けることが、成り立つから、『なされるべき手順であることを様相とする』という、限定するものは、無意味である」と、言うべきでもない。</p><p>「能力だけ」は、及びすぎるものだから、また、「一般的な結びつきを知らせる、認識根拠」がないから、「補助要素であることを、知らせるもの」であることが、成り立たないからである。</p></div>
+</div>
+<div class="mula" id="b18">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-4-3-3">科段 3.3.4.3.3</a> <span class="pgref">p.334</span></span>
+  <div class="src deva" lang="sa">अस्तु वा सूत्रस्वारस्यादितिकर्त्तव्यताकाङ्क्षत्वमेव प्रकरणम् । तस्य तु योग्यविषयजिज्ञासायां प्रमाणान्तरानवगतेत्यादिविशेषणम् । न तु तस्य लक्षणे प्रवेशः । श्रुत्यादिसर्वप्रमाणसाधारणस्य व्यावर्तकत्वादाकाङ्क्षाया आसत्तिसहकारेणैव कारणत्वात् ज्योतिष्टोमाद्यनङ्गत्वस्य तदभावादेवोपपत्तेः संनिहितेत्यादि विशेषणस्य प्रकरणलक्षणे प्रवेशः ।</div>
+  <div class="tr"><p>あるいは、経の本来の味わいから、「なされるべき手順への期待をもつこと」だけが、文脈であるとしてもよい。</p><p>一方、「それに適した対象」を知ろうと欲するとき、「別の認識根拠によって、理解されていない」などの、限定するものがある。しかし、それは、定義には、入らない。「明言などの、すべての認識根拠に共通なもの」は、退けるものではないからであり、また、期待は、「近接の補助」だけによって、原因だから、「ジョーティシュトーマなどの、補助要素でないこと」は、まさにそれ（近接）がないことから、成り立つので、「近くにある」などの、限定するものは、文脈の定義には、入らない。</p></div><div class="exp"><span class="lbl">解説</span><p>「入らない」は、原文の末尾の「入ること」を文脈に合わせて否定に取った（試読）。</p></div>
+</div>
+<div class="mula" id="b19">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-4-3-3">科段 3.3.4.3.3</a> <span class="pgref">p.334</span></span>
+  <div class="src deva" lang="sa">अस्तु वा विकृतावातिदेशिकस्य प्राकरणिकत्वव्यावृत्तये सः । सत्यपि प्रकरणे विनिगमनाविरहेणैव नाङ्गताबोधो भवेदिति प्रतिबन्धकीभूतविनिगमनाविरहनिवृत्त्यर्थं फलवत्त्वविशेषणं, न तु तस्यापि प्रकरणशरीरत्वम् । तस्मादितिकर्तव्यताकाङ्क्षत्वमेव सन्निहितप्रतियोगिकं प्रकरणम् ।</div>
+  <div class="tr"><p>あるいは、「変化した祭式での、類推適用によるものが、文脈によるものであること」を退けるために、それ（入ること）があるとしてもよい。</p><p>文脈があるとしても、「決め手がないこと」だけによって、補助要素であることの認識が、なかろう、というわけで、「『妨げるものとなった、決め手がないこと』を止めるため」に、「果報をもつものであること」という、限定するものがある。しかし、それも、文脈の本体ではない。</p><p>だから、「『なされるべき手順への期待をもつこと』だけ」が、「近くにあるものを、相関者とするもの」として、文脈である。</p></div>
+</div>
+<div class="mula" id="b20">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-4-3-3">科段 3.3.4.3.3</a> <span class="pgref">pp.334–335</span></span>
+  <div class="src deva" lang="sa">न चैवमपि विकृतावुपहोमाकाङ्क्षया कल्पितायामितिकर्तव्यताकाङ्क्षायामपि प्रकरणत्वापत्तेर्लक्षणे उत्थितत्वमप्याकाङ्क्षाविशेषणं देयमिति वाच्यम् । तस्य स्थानकल्पितस्य सत्यपि प्रकरणत्वे कल्प्यत्वेन शास्त्रे तत्त्वेन व्यवहाराभावेऽपि अलक्ष्यत्वाभावात् ।</div>
+  <div class="tr"><p>また、「そうであっても、変化した祭式で、『Upahoma への期待』によって想定された、なされるべき手順への期待も、文脈であることに、なってしまうから、定義において、『起こった（utthita）』ということも、期待の限定するものとして、与えるべきである」と、言うべきでもない。</p><p>「位置によって想定された、それ」は、文脈であるとしても、「想定されるべきもの」なので、［教］書で、それ（文脈）として言い習わされることが、ないとしても、「定義されるべきものでないこと」は、ないからである。</p></div>
+</div>
+<div class="mula" id="b21">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-4-3-4">科段 3.3.4.3.4</a> <span class="pgref">p.335</span></span>
+  <div class="src deva" lang="sa">न चैवमप्युक्तविधेतिकर्तव्यतात्वस्याङ्गत्वाघटकत्वात्कथमङ्गत्वे प्रामाण्यं तद्घटितप्रकरणस्येति वाच्यम् । भावनाकरणनिष्ठशक्तिजनकत्वस्य भावनाकारकत्वरूपतयाङ्गताघटकत्वात् । तदयमत्र बोधक्रमः—प्रधानगतेतिकर्तव्यताकाङ्क्षया प्रयाजादिगतप्रयोजनाकाङ्क्षासहकृतया प्रयाजवाक्यस्य प्रधानवाक्यस्य च स्वस्वावान्तरवाक्यार्थे समाप्तस्यापि महावाक्यैकदेशत्वरूपपदसन्निध्याख्यवाक्यकल्पनया सन्निहितपारिभाषिकपदानां च पदार्थोपस्थितिद्वारा तन्निष्ठाश्रुतपदान्तरकल्पनानुकूलयोग्यतानुमापकत्वाद्योग्यतारूपलिङ्गकल्पनया श्रुतेतिकर्तव्यतात्ववाचिपदरूपां श्रुतिं कल्पयित्वा ऽङ्गत्वघटकीभूतेतिकर्तव्यतात्वरूपं कृतिकारकत्वं बोध्यत इति साङ्गत्वबोधे प्रमाणम् । वाक्यैकवाक्यत्वकल्पनाप्रकारश्च-समिधो यजति इत्थं दर्शपूर्णमासाभ्यां स्वर्गकामो यजेतेति । तस्मात्सिद्धं प्रकरणस्याप्यङ्गत्वे प्रमाणत्वम् ।</div>
+  <div class="tr"><p>また、「そうであっても、述べた類の、『なされるべき手順であること』は、補助要素であることを、構成しないから、『それによって構成される、文脈』が、どうして、補助要素であることについて、認識根拠であるのか」と、言うべきでもない。</p><p>「『生じさせる働きの手段に存する能力』を生み出すものであること」は、「生じさせる働きの、行為参与者であること」の形なので、「補助要素であることを、構成するもの」だからである。</p><p>それゆえ、ここで、認識の順序は、こうである——「主要なものにある、なされるべき手順への期待」が、「Prayāja などにある、目的への期待」に助けられて、「『Prayāja の文』と『主要なものの文』とが、それぞれの下位の文の意味において、完了したものであっても、『大きな文の一部であること』の形の、『語の近さ』という名の、文」の想定によって、また、「近くにある、術語としての諸々の語が、語の意味の現れを通して、『それに存する、聞かれない、別の語の想定に適した、適合性』を、推理させるもの」だから、「『適合性』の形の徴証」の想定によって、「『聞かれた、なされるべき手順であることを表示する、語』の形の、明言」を想定して、「補助要素であることを構成するものとなった、『なされるべき手順であること』の形の、努力の行為参与者であること」を、知らせる、というわけで、それが、補助要素であることの認識における、認識根拠である。</p><p>また、「文と一つの文であることの、想定の種類」は、「諸々の Samidh を、祭る。このようにして、天界を望む者は、満月祭・新月祭によって、祭るべし」と。</p><p>だから、「文脈も、補助要素であることについて、認識根拠である」ということが成り立った。</p></div>
+</div>
+<div class="mula" id="b22">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-4-4">科段 3.3.4.4</a> <span class="pgref">p.335</span></span>
+  <div class="src deva" lang="sa">प्रयोजनं पूर्वपक्षे तुल्यन्यायतया विकृतेरपीतिकर्तव्यताकाङ्क्षाभावादतिदेशासिद्धिः । सिद्धान्ते तु तत्सिद्धिरिति द्रष्टव्यम् । विध्यन्ताधिकरणे तु आकाङ्क्षणीयालाभनिमित्तकाकाङ्क्षाशान्तिरिति पूर्वपक्षोत्थानाद्द्रष्टव्यम् ।</div>
+  <div class="tr"><p>目的は、前主張では、「原理が等しいことによって、変化した祭式も、なされるべき手順への期待がないから、類推適用が、成り立たないこと」であり、一方、定説では、「それの成り立ち」がある、と、見るべきである。</p><p>一方、「規定の後半の論題（vidhyantādhikaraṇa）」では、「『期待されるべきものが、得られないことを機縁とする、期待の静まること』がある」と、前主張が起こるから、と、見るべきである。</p></div>
+</div>
+<div class="mula" id="b23">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-4-4">科段 3.3.4.4</a> <span class="pgref">p.335</span></span>
+  <div class="src deva" lang="sa">सूत्रे ऽसंयुक्तपदं प्रमाणान्तरसंयुक्तस्य प्रयोजनानाकाङ्क्षत्वात्प्रयाजगतप्रयोजनाकाङ्क्षारूपसहकारिकारणद्योतनार्थं सद्विषयपरम् । तच्चेतिकर्तव्यतात्मकरूपात्प्रकरणादङ्गमिति शेषः ॥</div>
+  <div class="tr"><p>経で、「結びつかない（asaṃyukta）」の語は、「別の認識根拠と結びついたもの」は、目的を期待しないから、「『Prayāja にある、目的への期待』の形の、補助する原因」を照らし出すために、「そのような対象」を、趣旨とする。「また、それは、『なされるべき手順からなる形の、文脈』から、補助要素である」と、補う。</p></div>
+</div>
+<div class="mula" id="b24">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-4-4">科段 3.3.4.4</a> <span class="pgref">p.335</span></span>
+  <div class="src deva" lang="sa">इति चतुर्थं प्रकरणाधिकरणम् ॥ ४ ॥</div>
+  <div class="tr"><p>以上、第四の、文脈の論題。</p></div>
+</div>
+</section>
+<section id="s2" class="wrap">
+  <div class="sec-head"><span class="sec-no">2</span><h2>順序の論題</h2><span class="sub"><span class="ia" lang="sa">क्रमाधिकरणम्</span> <span class="pg">経3.3.12・pp.336–343</span> <a href="../mimamsakaustubha-kadan.html#k3-3-5">科段 3.3.5</a></span></div>
+<div class="mula" id="b25">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-5">科段 3.3.5</a> <span class="pgref">p.336</span></span>
+  <div class="src deva" lang="sa">अथ पञ्चमं क्रमाधिकरणम् । </div>
+  <div class="tr"><p>さて、第五の、順序の論題（5）。</p></div>
+</div>
+<div class="mula sutra" id="b26">
+  <span class="ref">MS 3.3.12 <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-5">科段 3.3.5</a> <span class="pgref">p.336</span></span>
+  <div class="src deva" lang="sa">क्रमश्च देशसामान्यात् ॥ ३-३-१२ ॥</div>
+  <div class="tr"><p>また、順序も。場所が等しいから。（定説）</p></div>
+</div>
+<div class="mula" id="b27">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-5-1">科段 3.3.5.1</a> <span class="pgref">p.336</span></span>
+  <div class="src deva" lang="sa">(विषयसंशयसङ्गतयः)</div>
+  <div class="tr"><p>（主題・疑い・関連）</p></div>
+</div>
+<div class="mula" id="b28">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-5-1">科段 3.3.5.1</a> <span class="pgref">p.336</span></span>
+  <div class="src deva" lang="sa">अत्र क्रमाख्यस्य प्रमाणस्याक्षेपसमाधानम् । पूर्ववदेव पादाध्यायसङ्गतिः । अनन्तरा त्वस्य प्रकरणकल्पनया विनियोजकत्वात्तदुत्तरमारम्भ इति द्रष्टव्या ।</div>
+  <div class="tr"><p>ここには、「『順序』という名の、認識根拠」の、反駁と解決とがある。章と課との関連は、まさに前と同じである。一方、直前［の論題との関連］は、「これは、『文脈の想定』によって、配属するものだから、それの後に、始められる」と、見るべきである。</p></div>
+</div>
+<div class="mula" id="b29">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-5-2">科段 3.3.5.2</a> <span class="pgref">p.336</span></span>
+  <div class="src deva" lang="sa">(पूर्वपक्षः)</div>
+  <div class="tr"><p>（前主張）</p></div>
+</div>
+<div class="mula" id="b30">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-5-2-1">科段 3.3.5.2.1</a> <span class="pgref">p.336</span></span>
+  <div class="src deva" lang="sa">तत्र क्रमो नाम सादेश्यस्थानापरपर्यायो द्विविधस्तवाभिप्रेतः—अनुष्ठानसादेश्यं पाठसादेश्यं च । अन्त्यमपि द्वेधा—यथाक्रमपाठस्सन्निधिपाठश्च । त्रयमपीदमुभयाकाङ्क्षमङ्गमात्राकाङ्क्षं चेति । प्रधानाकाङ्क्षा चात्रेतिकर्तव्यताकाङ्क्षाभिन्नाकाङ्क्षा द्रष्टव्या । तस्याः प्रकरणत्वेन स्थानत्वाभावात् । न चास्य षड्विधस्यापि विनियोजकत्वं सम्भवति । तथा हि—न तावदनुष्ठानसादेश्यस्य तत्, पशुधर्माणां ह्यग्नीषोमीयाङ्गत्वावगमात्पूर्वमौपवसथ्येऽहन्येवानुष्ठानमित्यत्र प्रमाणमस्ति । सत्यपि तत्र पाठे प्रकरणेनानर्थक्यतदङ्गन्यायसहकृतेन पशुत्रयेऽप्यङ्गत्वावगमात्तेषां कालभेदेन तत्र तत्रानुष्ठानप्रतीतेः । न हि प्रयोजनावगमात्पूर्वमनुष्ठानावगतिः ।</div>
+  <div class="tr"><p>そこで、「順序」というのは、「場所が同じこと」「位置」という別名をもち、二通りであると、あなたの意図するものである——「実行の場所が同じこと」と、「読誦の場所が同じこと」とである。後のものも、二通りである——「順序に従って読まれること」と、「近くに読まれること」とである。</p><p>この三つとも、「両方の期待をもつもの」と、「補助要素だけの期待をもつもの」とである。また、ここで、「主要なものの期待」は、「『なされるべき手順への期待』とは異なる期待」であると、見るべきである。それ（なされるべき手順への期待）は、文脈なので、位置ではないからである。</p><p>また、これら六種とも、「配属するもの」であることは、ありえない。すなわち——まず、「実行の場所が同じこと」に、それはない。というのも、「獣の諸属性」が、「『Agni と Soma のもの』の補助要素であること」の理解より前に、まさに「前日（aupavasathya）」に実行される、という、このことについて、認識根拠はない。</p><p>そこに読まれるとしても、「無意味ならば、それの補助要素に」という原理に助けられた、文脈によって、「三つの獣［の祭祀］とも、補助要素であること」が理解されるから、それらは、時の違いによって、それぞれのところで、実行されると、認識されるからである。というのも、「目的の理解」より前に、実行の理解はない。</p></div>
+</div>
+<div class="mula" id="b31">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-5-2-1">科段 3.3.5.2.1</a> <span class="pgref">p.336</span></span>
+  <div class="src deva" lang="sa">अत एवान्यत्रापि विश्वजिन्न्यायेन स्वर्गकल्पनस्यैवापत्तेः नानुष्ठानसादेश्यस्मरणमस्ति । प्रधानाकाङ्क्षयाऽनुष्ठानसादेश्यं त्वन्यत्र सम्भाव्यमानमपि साक्षाद्वाक्यकल्पकत्वेनैव तस्योपपत्तौ प्रकरणकल्पकत्वे प्रमाणाभावान्न पञ्चमप्रमाणेऽन्तर्भवति । एतेनोभयाकाङ्क्षया पाठक्रमोऽपि व्याख्यातः ।</div>
+  <div class="tr"><p>だからこそ、ほかのところでも、「Viśvajit の原理」によって、まさに天界の想定に、なってしまうから、「実行の場所が同じことの、想起」はない。</p><p>一方、「主要なものの期待」による、「実行の場所が同じこと」は、ほかのところで、ありうるとしても、まさに直接に、「文を想定させるもの」として、それが、成り立つとき、「文脈を想定させるもの」であることに、認識根拠がないから、第五の認識根拠には、含まれない。</p><p>これによって、「両方の期待による、読誦の順序」も、説明された。</p></div>
+</div>
+<div class="mula" id="b32">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-5-2-2">科段 3.3.5.2.2</a> <span class="pgref">pp.336–337</span></span>
+  <div class="src deva" lang="sa">किञ्च यत्र ब्राह्मणे एकमेव प्रधानं संहितायां चैकमेव तदपेक्षितं याज्यानुवाक्यायुगलं तत्र वाचनिकाङ्गसन्दंशरूपाधिकारेणैव सन्निधिरूपेण तत्सिद्धेः सङ्कीर्णत्वम् । यत्राप्यनेकानि प्रधानानि तत्रापि सन्निधानरूपाधिकारस्य साधारणत्वेन सर्वेषां मन्त्राणां सर्वार्थत्वात् पाठक्रमस्यानिर्णायकत्वम् । न ह्यधिकारः पाठक्रमाद्दुर्बल इत्यत्र प्रमाणमस्ति, कल्पनायास्समत्वात्, प्रत्युत तस्यैवेतरनिष्ठाकाङ्क्षासन्निधिकार्यप्रतिबन्धकत्वस्य निष्प्रमाणकस्य कल्पनेन दुर्बलत्वाच्च केषामधिकार इत्येवं विशेषजिज्ञासाभावेन स्पष्टस्योपसंहाराविषयत्वाच्च । यत्र दर्शपूर्णमासादौ स्पष्टलिङ्गकयाज्याद्याम्नानेनैवाग्नेयादीनां नैराकाङ्क्ष्यं तत्र परिशेषादेवोपांशुयाजे साकाङ्क्षसन्निधिना याज्यानुवाक्यायुगलस्याङ्गत्वसिद्धेः कृतं पाठक्रमेण । एवं निराकाङ्क्षप्रधानसंनिधिस्थलेऽपि परिशेषादेवोपांशुयाजे ‘दब्धिर्नामासी’त्यनुमन्त्रणमन्त्रस्यान्यतराकाङ्क्षासहकृताधिकारेण प्रधानाकाङ्क्षां परिकल्प्य विनियोगोपपत्तेः कृतं पाठक्रमेण । एवं संनिधिपाठोऽपि निराकर्तव्यः । साकाङ्क्षप्रधानस्थले तावत्सान्नाय्यसन्निधिपठितपात्रशुन्धनमन्त्रे साकाङ्क्षबुद्धिविपरिवृत्तिरूपाधिकारस्याग्नेयादिसाधारणत्वात् तस्य च पूर्वोक्तयुक्त्या ‘आनन्तर्यमचोदने’तिन्यायेन च प्रयाजादाविवाव्यवहितसन्निध्यपेक्षया प्राबल्यान्न केवलसान्नाय्याङ्गत्वम् । किञ्चात्र लिङ्गेनैव विनियोगान्न सन्निधेर्विनियोजकत्वम् । तस्य सामान्यसम्बन्धबोधकत्वेनाविनियोजकत्वात् । निराकाङ्क्षसन्निधिस्तु विकृतावुपहोमादेर्विनियोजकत्वेनोच्यमानो नैव युक्तः, विकृतेरितिकर्तव्यताकाङ्क्षाया जागरूकत्वात् ।</div>
+  <div class="tr"><p>さらに、「ブラーフマナに、ただ一つの、主要なものがあり、また、サンヒターに、それによって期待される、ただ一対の、yājyā・anuvākyā がある」ところ、そこでは、「言葉による補助要素の、挟み込みの形の、資格」だけによって、すなわち、近さの形のものによって、それが、成り立つから、［順序は］混じり合っている。</p><p>また、「多くの、主要なものがある」ところ、そこでも、「『近くにあること』の形の、資格」は、共通なものなので、すべてのマントラは、すべてのためのものだから、読誦の順序は、確定させるものではない。</p><p>というのも、「資格は、読誦の順序よりも、弱い」という、このことについて、認識根拠はない。想定は、等しいからであり、また、逆に、まさにそれ（読誦の順序）は、「『ほかのものに存する、期待と近さ』の結果を妨げるもの」であるという、認識根拠のないものの想定によって、弱いからであり、また、「どれらの、資格があるのか」と、このように、特定のものを知ろうと欲することがないので、明らかなものは、取りまとめの対象ではないからでもある。</p><p>「満月祭・新月祭などで、まさに『明らかな徴証をもつ、yājyā などの伝承』によって、Āgneya などが、期待の止んだものである」ところ、そこでは、まさに残りから、Upāṃśuyāja に、「期待をもつものの近さ」によって、「一対の yājyā・anuvākyā」が、補助要素であることが成り立つから、読誦の順序は、無用である。</p><p>同じように、「期待をもたない、主要なものの近さ」の場合にも、まさに残りから、Upāṃśuyāja に、「あなたは、欺くもの（dabdhi）という名である」という、後から呼びかけるマントラが、「どちらか一方の期待に助けられた、資格」によって、主要なものの期待を想定して、配属されることが、成り立つから、読誦の順序は、無用である。</p><p>同じように、「近くに読まれること」も、退けられるべきである。「期待をもつ、主要なもの」の場合には、まず、「Sāṃnāyya の近くに読まれた、器を清めるマントラ」では、「『期待をもつ、知の回帰』の形の、資格」が、「Āgneya などに共通なもの」だから、また、それは、前に述べた論拠によって、また、「直後であることは、教令ではない（3.1.24）」という原理によって、「Prayāja などでのように、隔てられない近さ」に比べて、より強いから、「ただ Sāṃnāyya だけの、補助要素」ではない。</p><p>さらに、ここでは、まさに徴証によって、配属されるから、近さは、配属するものではない。それは、「一般的な結びつきを、知らせるもの」なので、配属するものではないからである。</p><p>一方、「期待をもたないものの、近さ」は、「変化した祭式で、Upahoma などを、配属するもの」として、言われつつも、まさに正しくない。変化した祭式には、「なされるべき手順への期待」が、目覚めているからである。</p></div>
+</div>
+<div class="mula" id="b33">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-5-2-2">科段 3.3.5.2.2</a> <span class="pgref">pp.337–338</span></span>
+  <div class="src deva" lang="sa">न च क्लृप्तप्रयोजनत्वेन प्राकृतैरेव तच्छान्तिः । प्रकृतौ यावत्प्रमाणप्रमितत्वेनेतिकर्तव्यताकाङ्क्षानिवर्तकत्वदर्शनादिहाप्युपहोमादिसहकृतानामेव तन्निवर्तकत्वात् ।</div>
+  <div class="tr"><p>また、「目的の成り立っているものだから、まさに『元来の［補助要素］』によって、それが、静まる」のでもない。</p><p>元来の祭式で、「認識根拠によって真知とされた限りのもの」として、「なされるべき手順への期待を、止めるもの」であることが、見られるから、ここでも、「Upahoma などに助けられたもの」だけが、それを止めるものだからである。</p></div>
+</div>
+<div class="mula" id="b34">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-5-2-2">科段 3.3.5.2.2</a> <span class="pgref">p.338</span></span>
+  <div class="src deva" lang="sa">पार्थसारथिमते क्लृप्तप्रयोजनत्वस्याकिञ्चित्करत्वेन व्यापारसामान्यस्य विशेषापेक्षायां सन्निहितोपहोमानामेव तत्त्वेनान्वयोपपत्तावुभयाकाङ्क्षाया अव्याहतत्वाच्च । तस्मान्न षड्विधस्यापि स्थानस्य विनियोजकत्वमिति प्राप्ते—</div>
+  <div class="tr"><p>また、パールタサーラティの考えでは、「目的が成り立っていること」は、何もなさないので、「働き一般が、特定のものを期待するとき」、「近くにある、Upahoma だけ」が、それとして、連関することが、成り立つので、「両方の期待」は、損なわれないからでもある。</p><p>だから、「六種の位置とも、配属するもの」ではない、と［前主張が］得られたとき、</p></div>
+</div>
+<div class="mula" id="b35">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-5-3">科段 3.3.5.3</a> <span class="pgref">p.338</span></span>
+  <div class="src deva" lang="sa">(सिद्धान्तः)</div>
+  <div class="tr"><p>（定説）</p></div>
+</div>
+<div class="mula" id="b36">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-5-3">科段 3.3.5.3</a> <span class="pgref">p.338</span></span>
+  <div class="src deva" lang="sa">अभिधीयते—क्रमश्च षड्विधोऽपि स्थानापरपर्यायो विनियोजकः । तथाहि—</div>
+  <div class="tr"><p>述べられる。また、「六種の順序」も、「位置」という別名をもち、配属するものである。すなわち——</p></div>
+</div>
+<div class="mula" id="b37">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-5-3-1">科段 3.3.5.3.1</a> <span class="pgref">p.338</span></span>
+  <div class="src deva" lang="sa">अनुष्ठानसादेश्यस्थले तावत्प्रकरणेन क्लृप्तप्रयोजनस्य दैक्षपशुयागस्याक्लृप्तप्रयोजनानां च पशुधर्मादीनां समानदेशेऽनुष्ठानादेव तेषां फलवदङ्गत्वम् ।</div>
+  <div class="tr"><p>「実行の場所が同じこと」の場合には、まず、「文脈によって、目的の成り立った、Dīkṣā［のある祭式］のものである、獣の祭祀」と、「目的の成り立っていない、獣の諸属性など」とは、まさに「等しい場所での、実行」から、それらは、「果報をもつものの、補助要素」である。</p></div>
+</div>
+<div class="mula" id="b38">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-5-3-1">科段 3.3.5.3.1</a> <span class="pgref">pp.338–339</span></span>
+  <div class="src deva" lang="sa">न च प्रमाणासिद्धिः । तदनुष्ठानक्रमनियामकस्याग्नीषोमप्रणयनविध्यनन्तरपाठस्य सत्त्वेन तदनन्तरमनुष्ठानावगमोपपत्तेः । यद्यपि च पाठस्य स्वविरोधफलवत्ताप्रतिसन्धाने सत्यनुष्ठाननियामकत्वं व्यभिचरितं तथापि तदप्रतिसंधानदशायामुत्पत्तिवाक्ये इष्टसामान्यस्य भाव्यत्वावगममात्रेणानुष्ठानावगतेः पाठस्य तन्नियामकत्वात्तदनुष्ठानसादेश्योपपत्तिः । वस्तुतस्त्वङ्गप्रयोगस्य प्रधानवाक्य एव विधेयत्वात्फलविशेषानवगमेऽनुष्ठानस्य दुरवगमत्वादेवं वाच्यम्—नाग्नीषोमप्रणयनस्य पशुधर्मैः क्रमः, भिन्नप्रयोगपरिग्रहस्य भावित्वात् । अपि त्वं ‘ग्नीषोमाभ्यां प्रणीयाथ पशुतन्त्र’मित्यादिकल्पसूत्रानुसारेण श्रुतिवाक्यमपि क्त्वाप्रत्ययान्तमेवास्तीत्यवगम्यते । सोऽपि च कालविधिरेव । न त्वङ्गाङ्गिभावविधिः । पशुधर्माणां श्रुत्यादिभिः पशुसंस्कारार्थत्वेन क्लृप्तप्रयोजनत्वात् ।</div>
+  <div class="tr"><p>また、認識根拠が、成り立たないのでもない。「それの実行の順序を定める、『Agni と Soma とを、前に運ぶこと』の規定の、直後に、読まれること」があることによって、それの直後の、実行の理解が、成り立つからである。</p><p>また、たしかに、読誦は、「自らと矛盾する果報をもつこと」が、想起されるとき、「実行を定めるもの」であることを、逸脱する。しかしそれでも、それが想起されない状態では、発生の文で、「望まれるもの一般が、生じさせられるべきものであること」の理解だけによって、実行が理解されるから、読誦は、それを定めるものだから、「それの実行の場所が同じこと」が、成り立つ。</p><p>［しかし］じつのところは、「補助要素の執行」は、「まさに主要なものの文で、規定されるべきもの」だから、特定の果報が理解されないとき、実行は、理解しがたいから、このように、言われるべきである——「Agni と Soma とを、前に運ぶこと」の、「獣の諸属性」との順序は、ない。異なる執行に把握されることが、これから起こるものだからである。</p><p>そうではなく、「Agni と Soma とを、前に運んでから、次に、獣の儀軌を」などの、カルパ・スートラに従うことによって、「明言の文」も、「まさに ktvā の接辞で終わるもの」があると、理解される。</p><p>また、それも、まさに「時の規定」であって、「補助要素と主となるものの関係の規定」ではない。「獣の諸属性」は、明言などによって、「獣の清めのためのもの」として、目的が成り立っているからである。</p></div>
+</div>
+<div class="mula" id="b39">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-5-3-1">科段 3.3.5.3.1</a> <span class="pgref">p.339</span></span>
+  <div class="src deva" lang="sa">अस्तु ‘वौपवसथ्येऽहनि पशुतन्त्र’मित्याकारिका श्रुतिः । सर्वथा कालस्य फलावगमनिरपेक्षस्यैव प्रयोगविधायित्वादनुष्ठानसादेश्योपपत्तिः ।</div>
+  <div class="tr"><p>あるいは、「前日（aupavasathya）に、獣の儀軌を」という形の、明言があるとしてもよい。どうあっても、時は、「果報の理解を、必要としないもの」だけが、「執行を、規定するもの」だから、「実行の場所が同じこと」が、成り立つ。</p></div>
+</div>
+<div class="mula" id="b40">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-5-3-1-1">科段 3.3.5.3.1.1</a> <span class="pgref">p.339</span></span>
+  <div class="src deva" lang="sa">नन्वेवमपि पशुधर्माणां श्रुत्यादिभिरेवाङ्गत्वावगमान्नानुष्ठानसादेश्यस्य विनियोजकत्वम् । ये त्वारादुपकारकाः पशुप्राकृताङ्गसन्दष्टास्तेषामवान्तरप्रकरणेनैवाग्नीषोमीयाङ्गत्वसिद्धेः नैव तस्य तत् । ये त्वप्राकृतपशुधर्मसन्दष्टा असंदष्टा एव वा, तेषां बलवता महाप्रकरणेन ज्योतिष्टोमाङ्गत्वस्यैवापातात्कृतमनुष्ठानसादेश्येनेति चेत्—</div>
+  <div class="tr"><p>【問】しかし、そうであっても、「獣の諸属性」は、まさに明言などによって、補助要素であることが理解されるから、「実行の場所が同じこと」は、配属するものではない。</p><p>一方、「離れて助けるもので、獣の、元来の補助要素に挟み込まれたもの」、それらは、まさに「下位の文脈」によって、「Agni と Soma のものの、補助要素であること」が成り立つから、それに、それ（配属するものであること）は、まさにない。</p><p>一方、「獣の、元来のものでない諸属性に挟み込まれたもの」、あるいは、「まさに挟み込まれていないもの」、それらは、より強い「大きな文脈」によって、「ジョーティシュトーマの補助要素であること」だけに、なってしまうから、「実行の場所が同じこと」は、無用である、と［言う］なら——</p></div>
+</div>
+<div class="mula" id="b41">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-5-3-1-2">科段 3.3.5.3.1.2</a> <span class="pgref">p.339</span></span>
+  <div class="src deva" lang="sa">सत्यमेवम्—तथापि पशुधर्माणां तद्विधावपूर्वसाधनलक्षणातात्पर्यग्राहकतामात्रेण विनियोजकत्वव्यवहारो भाक्तो मूले । वास्तवं तूदाहरणमेवम्—यत्र फलवदेकं समाम्नातं स्थलान्तरे चानारभ्यविधयाऽफलमारादुपकारकं तयोश्चोभयोरपि वचनद्वयात्स्वतन्त्रैककालकर्तव्यता तत्र तस्याफलस्य फलवदङ्गत्वमनुष्ठानसादेश्यादिति ।</div>
+  <div class="tr"><p>【答】たしかに、そうである。しかしそれでも、「獣の諸属性」について、「それの規定における、『新得力の実現手段』の間接表示の、趣旨を把握させるもの」であることだけによって、「配属するもの」と言い習わすことが、『根本［書］』には、派生的に［ある］。</p><p>一方、本当の例は、このようである——「果報をもつ、あるものが、伝えられ、また、別の場所に、特定の文脈の外の仕方で、果報のない、離れて助けるものが［伝えられ］、また、その両方とも、二つの言葉から、『自立して、一つの時に、なされるべきもの』である」ところ、そこで、「その果報のないもの」は、「果報をもつものの、補助要素」である——「実行の場所が同じこと」から、と。</p></div>
+</div>
+<div class="mula" id="b42">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-5-3-1-2">科段 3.3.5.3.1.2</a> <span class="pgref">p.339</span></span>
+  <div class="src deva" lang="sa">न च तत्राप्यफले विश्वजिन्न्यायादिसर्वप्रमाणाभाव एव तस्योदयात् । अत एव सिद्धमनुष्ठानसादेश्यस्य विनियोजकत्वं तच्च फलवतो दर्वीहोमत्वेनापूर्वत्वे उभयाकाङ्क्षया विकृतित्वे त्वन्यतराकाङ्क्षयेति ध्येयम् ।</div>
+  <div class="tr"><p>また、「そこでも、果報のないものに、Viśvajit の原理［がある］」のでもない。それは、まさに「すべての認識根拠がないとき」に、起こるからである。</p><p>だからこそ、「実行の場所が同じことが、配属するものである」ということが、成り立った。また、それは、「果報をもつもの」が、「darvihoma なので、新規のもの（apūrva）」であるなら、「両方の期待」によって、一方、「変化した祭式」であるなら、「どちらか一方の期待」によって、と、考えるべきである。</p></div>
+</div>
+<div class="mula" id="b43">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-5-3-2">科段 3.3.5.3.2</a> <span class="pgref">p.339</span></span>
+  <div class="src deva" lang="sa">एवं पाठक्रमोऽपि । लोके देवदत्तविष्णुमित्रयज्ञदत्तेभ्यो नीलपीतरक्तवस्त्राणि देयानीत्यादौ तेनान्वयदर्शनात् । न चाधिकारेण सङ्कीर्णत्वादसङ्कीर्णोदाहरणाभावः । सत्यपि चोपांशुयाजादौ याज्यानुवाक्यादेरनुमन्त्रणादेश्च परिशेषसिद्धाधिकारेणैवाङ्गत्वावगतिसिद्धावुदाहरणान्तरत्वोपपत्तेः ।</div>
+  <div class="tr"><p>同じように、「読誦の順序」も。世間で、「Devadatta・Viṣṇumitra・Yajñadatta に、青・黄・赤の布が、与えられるべきである」などで、それによって、連関が見られるからである。</p><p>また、「資格と混じり合っているから、混じり合っていない例がない」のでもない。Upāṃśuyāja などでは、「yājyā・anuvākyā など」と、「後から呼びかけるマントラなど」とは、「残りによって成り立つ、資格」だけによって、補助要素であることの理解が、成り立つとしても、「別の例」が、成り立つからである。</p></div>
+</div>
+<div class="mula" id="b44">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-5-3-2">科段 3.3.5.3.2</a> <span class="pgref">p.340</span></span>
+  <div class="src deva" lang="sa">परिशेषसिद्धिश्चाग्नेयादौ स्पष्टलिङ्गकयाज्यानुवाक्यानुमन्त्रणैरवरोधात्सुलभैवेति नात्रैवासङ्कीर्णत्वोपपादनाय यतितव्यम् । काम्ययाज्यानुवाक्यास्थले तु लिङ्गस्यैव विनियोजकत्वात्क्रमस्य चापूर्वविशेषसम्बन्धित्वलक्षणातात्पर्यग्राहकत्वमात्रत्वेनाविनियोजकत्वं स्पष्टमेव । तस्मादीदृगुदाहरणं वाच्यम्— यत्र विभिन्नफलकानेकप्रधानाम्नानं ब्राह्मणे, मन्त्रे च तेनैव क्रमेण जपादिमन्त्रोच्चारणविधानं तत्र तत्तद्विधीनां पाठक्रमेणैव तत्तत्प्रधानविध्युपस्थापकत्वात्तत्तत्प्रधानाङ्गता तत्तन्मन्त्रोच्चारणस्य पाठक्रमेणैव ।</div>
+  <div class="tr"><p>また、「残りによって成り立つこと」は、Āgneya などでは、「明らかな徴証をもつ、yājyā・anuvākyā・後から呼びかけるマントラ」によって、占められているから、まさに得やすい、というわけで、まさにここで、「混じり合っていないこと」を根拠づけるために、努めるべきではない。</p><p>一方、「望みに基づくものの、yājyā・anuvākyā」の場合には、まさに徴証が、配属するものだから、また、順序は、「『特定の新得力と結びつくものであること』の間接表示の、趣旨を把握させるものであることだけ」なので、配属するものではないことは、まさに明らかである。</p><p>だから、このような例が、言われるべきである——「ブラーフマナに、異なる果報をもつ、多くの、主要なものの伝承があり、また、マントラ［の篇］に、まさにその順序で、低唱などのマントラを唱えることの、規定がある」ところ、そこで、「それぞれの規定」は、まさに「読誦の順序」によって、「それぞれの、主要なものの規定を、現れさせるもの」だから、「それぞれのマントラを、唱えること」は、まさに「読誦の順序」によって、「それぞれの、主要なものの、補助要素」である。</p></div><div class="exp"><span class="lbl">解説</span><p>底本は「配属するものであること（viniyojakatva）」。文意から否定の aviniyojakatva と読んだ（試読）。</p></div>
+</div>
+<div class="mula" id="b45">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-5-3-2">科段 3.3.5.3.2</a> <span class="pgref">p.340</span></span>
+  <div class="src deva" lang="sa">न चात्राप्यधिकाराशङ्का । मन्त्रकाण्डे वाचनिकाङ्गसन्दंशाथशब्दाद्यभावेन तस्यानुद्भवात् ।</div>
+  <div class="tr"><p>また、「ここでも、資格の疑いがある」のでもない。「マントラの篇」には、「言葉による補助要素の挟み込み」や、「さて（atha）」の語などが、ないので、それ（資格）は、現れないからである。</p></div>
+</div>
+<div class="mula" id="b46">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-5-3-2-1">科段 3.3.5.3.2.1</a> <span class="pgref">p.340</span></span>
+  <div class="src deva" lang="sa">न चैवं मन्त्रपाठक्रमस्यापि नियमेन विवक्षितग्रन्थान्तरस्थप्रधानविध्युपस्थापकत्वे प्रमाणाभावादङ्गत्वानुपपत्तेः उच्चारणानां विश्वजिन्न्यायेन स्वर्गफलकत्वापत्तिः । आद्यमन्त्रोच्चारणविधितः पूर्वमाद्यप्रधानसम्बन्धितया वाचनिकान्तिमाङ्गाम्नानेन तदुत्तराम्नाताद्योच्चारणविधेर्द्वितीयप्रधानविध्युपस्थापकत्वोपपत्त्या तदुत्तरेषामपि तदुत्तरोपस्थापकत्वोपपत्तेः ।</div>
+  <div class="tr"><p>また、「そうであれば、『マントラの読誦の順序』も、必ず、『意図された、別の書物にある、主要なものの規定』を現れさせるものであることに、認識根拠がないから、補助要素であることが、成り立たないので、［マントラを］唱えることは、Viśvajit の原理によって、天界を果報とするものに、なってしまう」のでもない。</p><p>「最初のマントラを、唱えることの規定」より前に、「最初の、主要なものと結びつくもの」として、「言葉による、最後の補助要素」が伝えられることによって、「それの後に伝えられた、最初の唱えることの規定」が、「第二の、主要なものの規定を、現れさせるもの」であることが、成り立つことによって、それの後のものも、「それの後のものを、現れさせるもの」であることが、成り立つからである。</p></div>
+</div>
+<div class="mula" id="b47">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-5-3-2-3">科段 3.3.5.3.2.3</a> <span class="pgref">pp.340–341</span></span>
+  <div class="src deva" lang="sa">अत एवाद्यस्यैव वाचनिकेनाधिकारात्तदङ्गत्वमेव सर्वेषामित्यनाशङ्क्यम् । वाचनिकस्यान्तिमत्वेन तदधिकारविच्छेदात् । अत्र जपादिमन्त्रोच्चारणस्यारादुपकारकत्वाल्लिङ्गादिविषयत्वाभावख्यापनायोदाहरणत्वम् । अत्रापि पूर्ववद्दर्वीहोमादिरूपत्वे उभयाकाङ्क्षा विकृतिरूपत्वे त्वन्यतराकाङ्क्षेति द्रष्टव्यम् । एवं संनिधेरप्यधिकारापरपर्यायस्य विनियोजकत्वम् । स हि क्वचिद्वाचनिकाङ्गसन्दंशाथशब्दादिना विभाव्यते । क्वचित्तं विनैव फलवत्प्रधानविध्युत्तरं अफलस्याम्नानात् । तस्य च विनियोजकत्वोदाहरणं यद्यपि न शुन्धनमन्त्रः संभवति, तस्य लिङ्गविनियुक्तत्वेन संनिधानप्रमाणकविनियोगाविषयत्वात् । अत एव तत्र पाठाव्यवहितसंनिधिरपूर्वविशेषलक्षणातात्पर्यग्राहक एव । न च व्रीह्यादाविव बुद्धिविपरिवृत्तिरूपाधिकारेण गौणप्रकरणेन सर्वार्थत्वावगमान्नात्यन्तसंनिधेस्सान्नाय्यापूर्वमात्रसम्बन्धित्वलक्षणातात्पर्यग्राहकत्वम् । गौणप्रकरणात् सर्वार्थत्वकल्पने आग्नेयादौ पात्रप्रोक्षणविध्यभावेन मान्त्रवार्णिकतत्क्रियाविधिकल्पनया तदापत्तेर्लाघवलिप्सया क्लृप्तो यत्र सान्नाय्ये तदीयपात्रे प्रोक्षणविधिः तत्रैव द्वारस्य क्लृप्तत्वेन निवेशौचित्यात् । वस्तुतस्तु द्वारगतक्लृप्तत्वेन सान्नाय्यमात्रविषयत्वाङ्गीकारे पाठसंनिधानस्याकिञ्चित्करत्वापत्तेः आग्नेयादिपात्रप्रोक्षणस्यापि समाम्नानाच्च वाचनिकाङ्गसन्दंशगम्यावान्तराधिकारेण सांनाय्यमात्रविषयत्वं तस्य चाभिक्रमणन्यायेन महाधिकारापेक्षया शीघ्रोपस्थितिकत्वाद्बलवत्त्वं युक्तमेव ।</div>
+  <div class="tr"><p>だからこそ、「まさに最初のものの、言葉によるものによる、資格から、すべては、それの補助要素である」と、疑うべきではない。「言葉によるもの」は、最後のものなので、それの資格は、断ち切られるからである。</p><p>ここでは、「低唱などのマントラを、唱えること」は、「離れて助けるもの」だから、「徴証などの対象ではないこと」を知らせるために、例とされた。ここでも、前のように、「darvihoma などの形」であるなら、「両方の期待」が、一方、「変化した祭式の形」であるなら、「どちらか一方の期待」がある、と、見るべきである。</p><p>同じように、「『資格』という別名をもつ、近さ」も、配属するものである。というのも、それは、あるところでは、「言葉による補助要素の挟み込み」や、「さて」の語などによって、顕わにされ、あるところでは、それなしに、「果報をもつ、主要なものの規定」の後に、「果報のないもの」が伝えられることから、［顕わにされる］。</p><p>また、「それが、配属するものである例」は、たしかに、「清めることのマントラ」では、ありえない。それは、徴証によって配属されるので、「近くにあることを認識根拠とする、配属」の対象ではないからである。</p><p>だからこそ、そこでは、「読誦によって隔てられない、近さ」は、「『特定の新得力』の間接表示の、趣旨を把握させるもの」だけである。</p><p>また、「米などにおけるように、『「知の回帰」の形の、資格』という、派生的な文脈によって、すべてのためのものであることが理解されるから、『きわめて近いこと』は、『ただ Sāṃnāyya の新得力だけと結びつくものであること』の間接表示の、趣旨を把握させるもの」ではないのでもない。</p><p>「派生的な文脈」から、「すべてのためのもの」であると想定するなら、Āgneya などには、「器に水をふりかけることの、規定」がないので、「マントラの文言による、それの行為の規定」の想定によって、それに、なってしまうから、簡潔さを得たいことによって、「水をふりかけることの規定が、成り立っている、Sāṃnāyya の器」、まさにそこに、入口が、成り立っているので、入るのが、ふさわしいからである。</p><p>［しかし］じつのところは、「入口にある、成り立っていること」によって、「Sāṃnāyya だけを、対象とすること」を認めるなら、「読誦の近さ」は、何もなさないことに、なってしまうから、また、「Āgneya などの器に、水をふりかけること」も、伝えられているから、「言葉による補助要素の挟み込みによって認識されるべき、下位の資格」によって、「Sāṃnāyya だけを、対象とすること」がある。また、それが、「Abhikramaṇa の原理（3.1.19–20）」によって、「大きな資格」に比べて、「速やかに現れるもの」なので、より強いことは、まさに正しい。</p></div>
+</div>
+<div class="mula" id="b48">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-5-3-3-1">科段 3.3.5.3.3.1</a> <span class="pgref">p.341</span></span>
+  <div class="src deva" lang="sa">वस्तुतस्तु तैत्तिरीयशाखायां पुरोडाशपात्रप्रोक्षणे पृथगेतस्यैव मन्त्रस्य पाठादुभयत्रापि मन्त्रस्संनिधिविनियोज्यस्तथाप्युपहोमानां विकृत्यङ्गत्वे संनिधिपाठस्योदाहरणत्वं तेषामुक्तप्रमाणातिरेकेणाविनियोगात् ।</div>
+  <div class="tr"><p>［しかし］じつのところは、『タイッティリーヤ』の枝では、「祭餅の器に、水をふりかけること」において、別に、まさにこのマントラが、読まれるから、両方とも、マントラは、「近さによって、配属されるべきもの」である。</p><p>しかしそれでも、「Upahoma が、変化した祭式の、補助要素であること」について、「近くに読まれること」が、例である。それらは、述べた認識根拠以外には、配属されないからである。</p></div>
+</div>
+<div class="mula" id="b49">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-5-3-3-1">科段 3.3.5.3.3.1</a> <span class="pgref">p.341</span></span>
+  <div class="src deva" lang="sa">न च प्रकरणाद्विनियोगः, प्रथमावगतेन क्लृप्तोपकारप्राकृताङ्गसम्बन्धेनैवेतिकर्तव्यताकाङ्क्षाशान्तेः ।</div>
+  <div class="tr"><p>また、「文脈から、配属される」のでもない。「最初に理解された、助けの成り立っている、元来の補助要素との、結びつき」だけによって、「なされるべき手順への期待」が、静まるからである。</p></div>
+</div>
+<div class="mula" id="b50">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-5-3-3-1">科段 3.3.5.3.3.1</a> <span class="pgref">pp.341–342</span></span>
+  <div class="src deva" lang="sa">यद्यपि च प्रकृतौ वस्तुतो यावत्प्रमाणप्रमितानामितिकर्तव्यताकाङ्क्षाशामकत्वं दृष्टं तथापि न तत्त्वेन रूपेण तत्, अपि तु सहितप्रयाजादित्वेनैव, तेनैव रूपेण जनकतया क्रतूपकारोद्देशेन विहितत्वात्, अतश्च तादृशरूपस्य विकृतावपि सत्त्वान्न प्रकरणोपपत्तिः ।</div>
+  <div class="tr"><p>また、たしかに、元来の祭式では、実際には、「認識根拠によって真知とされた限りのもの」が、「なされるべき手順への期待を、静めるもの」であることが、見られた。しかしそれでも、その形によって、それがあるのではない。そうではなく、「相伴った、Prayāja などであること」だけによって、である。</p><p>まさにその形によって、「［それを］生み出すもの」として、「祭式を助けること」を目指すことによって、規定されたからである。</p><p>だから、「そのような形」は、変化した祭式にも、あるから、文脈は、成り立たない。</p></div>
+</div>
+<div class="mula" id="b51">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-5-3-3-1">科段 3.3.5.3.3.1</a> <span class="pgref">p.342</span></span>
+  <div class="src deva" lang="sa">वस्तुतस्तु सहितत्वमपि न तन्त्रम्, अपितु प्रयाजादिजन्यादृष्टत्वमेव । तच्च साङ्गजन्यमेवेति प्रकृतौ साहित्यस्याप्यङ्गत्वान्न तद्विनैकैकेनाङ्गेन तत्सिद्धिः । गृहमेधीयादौ च आज्यभागयोः परप्रयुक्ताङ्गान्तरसाहित्यानाक्षेपकत्वेन स्वतस्तदनपेक्षत्वात्तद्विनैव साङ्गत्वोपपत्तेराकाङ्क्षाशामकत्वोपपत्तिः । विकृत्यन्तरे च प्राकृताङ्गमात्रेणोपहोमानन्वयेऽपि प्रकृतौ तेषामाकाङ्क्षाशामकत्वस्य क्लृप्तत्वाद्विकृत्याकाङ्क्षाशामकत्वं नानुपपन्नम् । अत एव तत्रोपहोमविधिं दृष्ट्वा तदन्यथानुपपत्त्यैव विकृतेराकाङ्क्षामुपजीव्य तेषां तदङ्गत्वेऽवगते तत्साहित्यस्याप्यङ्गत्वावगमान्न प्राकृताङ्गमात्रेण क्रतूपकारसिद्धिः । तस्माद्युक्तमिदमुदाहरणम् ।</div>
+  <div class="tr"><p>［しかし］じつのところは、「相伴っていること」も、決め手ではない。そうではなく、「『Prayāja などから生じるべき、目に見えないもの』であること」だけが、である。</p><p>また、それは、「補助要素を伴ったものから生じるべきもの」だけである、というわけで、元来の祭式では、「相伴うこと」も、補助要素だから、それなしには、「一つ一つの補助要素によって、それが成り立つこと」はない。</p><p>また、Gṛhamedhīya などでは、二つの Ājyabhāga は、「『ほかのものによって引き起こされた、別の補助要素』の相伴うことを、引き込まないもの」なので、おのずから、それを必要としないから、まさにそれなしに、「補助要素を伴ったもの」であることが、成り立つから、「期待を、静めるもの」であることが、成り立つ。</p><p>また、「別の、変化した祭式」では、「元来の補助要素だけ」によって、Upahoma が連関しないとしても、元来の祭式で、「それら（元来の補助要素）が、期待を静めるもの」であることは、成り立っているから、「変化した祭式の期待を、静めるもの」であることは、成り立たないのではない。</p><p>だからこそ、そこで、「Upahoma の規定」を見て、「それが、ほかの仕方では、成り立たないこと」だけによって、「変化した祭式の、期待」によって生きて、「それらが、それの補助要素であること」が、理解されたとき、「それの相伴うこと」も、補助要素であると理解されるから、「元来の補助要素だけ」によっては、「祭式を助けること」は、成り立たない。だから、この例は、正しい。</p></div>
+</div>
+<div class="mula" id="b52">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-5-3-4">科段 3.3.5.3.4</a> <span class="pgref">pp.342–343</span></span>
+  <div class="src deva" lang="sa">उभयाकाङ्क्षया संनिधेर्विनियोजकत्वे तु यद्यपि नैवोदाहरणं संभवति । तादृशस्थले सर्वत्र योग्यतारूपलिङ्गस्यैव विनियोजकत्वात् तथापि तस्यापूर्वविशेषोपस्थापनादिना तदुपयोगित्वाद्विनियोजकत्वव्यवहार इति सिद्धं क्रमस्य विनियोजकत्वम् । क्रमसामान्यलक्षणं तु—इतिकर्तव्यतात्वेनायोग्यसम्बन्धयोर्वाक्यार्थयोस्संनिधिः । इतिकर्तव्यतात्वेनायोग्यत्वं द्वेधा—काचित्तदाकाङ्क्षाविरहात्, यथा विकृतौ । काचिदव्यापारात्मकत्वात्, यथाऽनुमन्त्रणजपादिमन्त्रादौ । अत्र चैकवाक्योपात्तव्रीहियागादिसंनिधेरपि तथात्वप्रसङ्गाद्वाक्यार्थेत्युक्तम् । प्रयाजाद्यङ्गवाक्यप्रधानवाक्यार्थयोस्संनिधौ स्थानत्वापत्तिनिरासार्थमाद्यविशेषणम् । अनुष्ठानसादेश्यसङ्ग्रहार्थमर्थपदग्रहणम् । अत्रारादुपकारकस्थले तावद्विकृत्याकाङ्क्षाया एव कल्पनीयत्वात्प्रकरणकल्पनसापेक्षत्वम् । अनुमन्त्रणादिसिद्धपदार्थस्थले तु प्रधानाकाङ्क्षा तन्नियमादृष्टद्वारा चेतिकर्तव्यतात्वमिति द्वितयकल्पनसापेक्षत्वम् ।</div>
+  <div class="tr"><p>一方、「両方の期待による、近さ」が、配属するものであることについては、たしかに、例は、まさにありえない。そのような場合には、すべてのところで、「『適合性』の形の徴証」だけが、配属するものだからである。</p><p>しかしそれでも、それ（近さ）は、「特定の新得力を、現れさせること」などによって、「それに役立つもの」だから、「配属するもの」と言い習わすことがある、というわけで、「順序が、配属するものであること」が、成り立った。</p><p>一方、「順序一般の、定義」は——「『なされるべき手順であること』としては、結びつきに適さない、二つの文の意味の、近さ」である。</p><p>「なされるべき手順であることとして、適さないこと」は、二通りである——あるものは、「それの期待が、離れていること」から。たとえば、変化した祭式で。あるものは、「働きからなるものではないこと」から。たとえば、「後から呼びかけるマントラ・低唱などのマントラ」などで。</p><p>また、ここで、「一つの文で取り上げられた、米と祭祀となどの、近さ」も、そのようなものであることが、及ぶから、「文の意味」と、述べられた。</p><p>「Prayāja などの補助要素の文と、主要なものの文との、意味の、近さ」が、位置であることに、なってしまうのを退けるために、最初の、限定するものがある。「実行の場所が同じこと」を含めるために、「意味」の語の把握がある。</p><p>ここで、「離れて助けるもの」の場合には、まず、「変化した祭式の期待」だけが、想定されるべきものだから、「文脈の想定」を必要とする。一方、「後から呼びかけるマントラなどの、成り立っているもの」の場合には、「主要なものの期待」と、「『それの制限の、目に見えないもの』を通して、なされるべき手順であること」とを、と、二つの想定を、必要とする。</p></div>
+</div>
+<div class="mula" id="b53">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-5-3-5">科段 3.3.5.3.5</a> <span class="pgref">p.343</span></span>
+  <div class="src deva" lang="sa">अत एव सर्वेषु क्रमभेदेष्वयं विभागः निराकाङ्क्षानुष्ठानसादेश्यस्थले तावत्प्रधानाकाङ्क्षाया एव कल्पनीयत्वात्प्रकरणाद्दौर्बल्यं स्पष्टमेव । साकाङ्क्षानुष्ठानसन्निधेस्त्वारादुपकारकस्थले यद्यपि न किञ्चित्कल्प्यं तथापि पाठसंनिधिमात्रघटितात्प्रकरणाद्दौर्बल्यं सुसम्पादमेव । विधिसंनिधानस्य पुरस्स्फूर्तिकतया तद्धटितप्रकरणस्य प्राबल्यात् ।</div>
+  <div class="tr"><p>だからこそ、「順序の、すべての種類」について、この区分がある——「期待をもたないものの、実行の場所が同じこと」の場合には、まず、「主要なものの期待」だけが、想定されるべきものだから、「文脈よりも、弱いこと」は、まさに明らかである。</p><p>一方、「期待をもつものの、実行の近さ」は、「離れて助けるもの」の場合には、たしかに、何も、想定されるべきものはない。しかしそれでも、「読誦の近さだけによって構成される、文脈」よりも、弱いことは、まさにもたらしやすい。「規定の、近くにあること」は、先に閃くものなので、「それによって構成される、文脈」が、より強いからである。</p></div>
+</div>
+<div class="mula" id="b54">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-5-3-5">科段 3.3.5.3.5</a> <span class="pgref">p.343</span></span>
+  <div class="src deva" lang="sa">अत एव तादृशस्थलेऽन्यसमीपेऽनुष्ठीयमानस्यापि पाठसंनिहितफलवदङ्गत्वमेव । अनुष्ठानसंनिहितफलवतस्तु परं साकाङ्क्षत्वे प्रसङ्गेनोपकारः । अनयोस्तु द्विविधयोः परस्परविरोधे निराकाङ्क्षानुष्ठानसादेश्यस्य दौर्बल्यं स्पष्टमेव । एवं पाठसादेश्याद्विविधादप्यनुष्ठानसादेश्यस्य दौर्बल्यं पूर्वोक्तविधयानुसन्धेयम् ।</div>
+  <div class="tr"><p>だからこそ、そのような場合に、「ほかのものの近くで、実行されつつあるもの」であっても、「読誦によって近くにある、果報をもつもの」だけの、補助要素である。一方、「実行によって近くにある、果報をもつもの」には、ただ、期待をもつとき、「付随して助けられること」によって、助けがある。</p><p>一方、この二通り（期待をもつものと、もたないもの）の、互いの矛盾では、「期待をもたないものの、実行の場所が同じこと」が、弱いことは、まさに明らかである。</p><p>同じように、「二通りの、読誦の場所が同じこと」よりも、「実行の場所が同じこと」が、弱いことは、前に述べた仕方によって、思念すべきである。</p></div>
+</div>
+<div class="mula" id="b55">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-5-3-5">科段 3.3.5.3.5</a> <span class="pgref">p.343</span></span>
+  <div class="src deva" lang="sa">पाठसादेश्ययोस्तु परस्परं विरोधे यथाक्रमपाठस्य संनिधिपाठापेक्षया दौर्बल्यमेकग्रन्थस्थताघटितत्वेनेतरस्य प्राबल्यात् । भिन्नग्रन्थस्थसंनिधेस्तु वैपरीत्यम् । तस्मात्सिद्धं षड्विधस्यापि क्रमस्य विनियोगोपयोगित्वम् । सूत्रं प्रयोजनं च स्पष्टम् ॥</div>
+  <div class="tr"><p>一方、「二つの、読誦の場所が同じこと」の、互いの矛盾では、「順序に従って読まれること」が、「近くに読まれること」に比べて、弱い。もう一方は、「一つの書物にあることによって構成されるもの」なので、より強いからである。一方、「異なる書物にあるものの、近さ」については、逆である。</p><p>だから、「六種の順序とも、配属に役立つものである」ということが成り立った。経と、目的とは、明らかである。</p></div>
+</div>
+<div class="mula" id="b56">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-5-3-5">科段 3.3.5.3.5</a> <span class="pgref">p.343</span></span>
+  <div class="src deva" lang="sa">इति पञ्चमं क्रमाधिकरणम् ।</div>
+  <div class="tr"><p>以上、第五の、順序の論題。</p></div>
+</div>
+</section>
+<section id="s3" class="wrap">
+  <div class="sec-head"><span class="sec-no">3</span><h2>名称の論題</h2><span class="sub"><span class="ia" lang="sa">समाख्याधिकरणम्</span> <span class="pg">経3.3.13・pp.344–347</span> <a href="../mimamsakaustubha-kadan.html#k3-3-6">科段 3.3.6</a></span></div>
+<div class="mula" id="b57">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-6">科段 3.3.6</a> <span class="pgref">p.344</span></span>
+  <div class="src deva" lang="sa">अथ षष्ठं समाख्याधिकरणम् ॥ ६ ॥</div>
+  <div class="tr"><p>さて、第六の、名称の論題（6）。</p></div>
+</div>
+<div class="mula sutra" id="b58">
+  <span class="ref">MS 3.3.13 <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-6">科段 3.3.6</a> <span class="pgref">p.344</span></span>
+  <div class="src deva" lang="sa">आख्या चैवं तदर्थत्वात् ॥ ३-३-१३ ॥</div>
+  <div class="tr"><p>また、名称も、同じである。それのためのものだから。（定説）</p></div>
+</div>
+<div class="mula" id="b59">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-6-1">科段 3.3.6.1</a> <span class="pgref">p.344</span></span>
+  <div class="src deva" lang="sa">(विषयसंशयौ)</div>
+  <div class="tr"><p>（主題と疑い）</p></div>
+</div>
+<div class="mula" id="b60">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-6-1">科段 3.3.6.1</a> <span class="pgref">p.344</span></span>
+  <div class="src deva" lang="sa">दर्शपूर्णमासादिषु याजुर्वैदिकपदार्थेष्वाध्वर्यवमिति समाख्या, ऋग्वैदिकेषु हौत्रमिति समाख्या, सामवैदिकेष्वौद्गात्रमिति समाख्या वेद एव प्रयुक्ता । तथा होतृचमसः पौरोडाशिकमित्याद्यपि पात्रविशेषे दार्शपौर्णमासिकपदार्थेषु च वेद एव प्रयुक्ता । क्वचिच्च सोमचमस इत्याद्या याज्ञिकप्रयुक्ता लौकिकी । द्विविधापि सा न विनियोगे स्वतन्त्रं प्रमाणमित्याक्षिप्यते ।</div>
+  <div class="tr"><p>満月祭・新月祭などで、「『ヤジュル・ヴェーダ』のものである、語の意味」については、「ādhvaryava（Adhvaryu のもの）」という名称が、「『リグ・ヴェーダ』のもの」については、「hautra（Hotṛ のもの）」という名称が、「『サーマ・ヴェーダ』のもの」については、「audgātra（Udgātṛ のもの）」という名称が、まさにヴェーダで、用いられている。</p><p>同じように、「Hotṛ の杯（hotṛcamasa）」「祭餅のもの（pauroḍāśika）」などという［名称］も、「特定の器」と、「満月祭・新月祭のものである、語の意味」とについて、まさにヴェーダで、用いられている。また、あるところでは、「ソーマの杯（somacamasa）」などの、「祭式家たちの用いる、世間のもの」がある。</p><p>「その二種とも、配属について、自立した認識根拠ではない」と、反駁される。</p></div>
+</div>
+<div class="mula" id="b61">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-6-1">科段 3.3.6.1</a> <span class="pgref">p.344</span></span>
+  <div class="src deva" lang="sa">(सङ्गतिः)</div>
+  <div class="tr"><p>（関連）</p></div>
+</div>
+<div class="mula" id="b62">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-6-1">科段 3.3.6.1</a> <span class="pgref">p.344</span></span>
+  <div class="src deva" lang="sa">पादाध्यायसङ्गती पूर्ववत् । अनन्तरा तु क्रमकल्पकत्वेन तत्सापेक्षत्वात् ।</div>
+  <div class="tr"><p>章と課との関連は、前と同じである。一方、直前［の論題との関連］は、［名称が］「順序を、想定させるもの」なので、それを必要とするからである。</p></div>
+</div>
+<div class="mula" id="b63">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-6-2">科段 3.3.6.2</a> <span class="pgref">p.344</span></span>
+  <div class="src deva" lang="sa">(पूर्वपक्षः)</div>
+  <div class="tr"><p>（前主張）</p></div>
+</div>
+<div class="mula" id="b64">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-6-2-1">科段 3.3.6.2.1</a> <span class="pgref">p.344</span></span>
+  <div class="src deva" lang="sa">तत्र समाख्या तावन्न यौगिकी अध्वर्युकर्तृकलौकिकपदार्थेषु प्रयोगाभावेनावयवार्थव्यभिचारात् । अतश्चाश्वकर्णपङ्कजादिशब्दवद्रूढा योगरूढा वेत्यङ्गीकर्तव्यम् । न च रूढत्वेऽप्यपेक्षाबलादाध्वर्यवसमाख्यासादृश्येनाध्वर्युसमाख्योपस्थितेर्युक्तस्तया कर्तृनियम इति भर्तृमित्रादिमतं शङ्क्यम् । रूढशब्दसादृश्यमात्रेणोपदेशविषये नियमायोगात् । इतरथा सुतरां कण्वरथन्तरे रथन्तरधर्मातिदेशापत्तेः । अस्तु वारुणाधिकरणाद्युपपादितरीत्या कुत्रापि योगरूढ्यनङ्गीकारात्समाख्याया यौगिकत्वं तथापि नास्या स्वातन्त्र्येण मानत्वम्, विध्यभावेन पदार्थमात्रवाचिन्यास्समाख्याया विनियोजकत्वायोगात् ।</div>
+  <div class="tr"><p>そこで、まず、名称は、語源的なものではない。「Adhvaryu を行為主体とする、世間の語の意味」に、用いられないので、「部分の意味」が、逸脱するからである。だから、「aśvakarṇa」「paṅkaja（泥から生じるもの＝蓮）」などの語のように、慣用的なもの、あるいは、語源を伴う慣用のものである、と、認めるべきである。</p><p>また、「慣用的なものであるとしても、期待の力から、『Adhvaryu のもの』という名称の、類似によって、『Adhvaryu』という名称が、現れるから、それによって、行為主体の制限があることは、正しい」という、Bhartṛmitra などの考えも、疑うべきではない。</p><p>「慣用の語の、類似だけ」によって、「教示の対象」について、制限があることは、適さないからである。そうでなければ、まさにいっそう、「Kaṇvarathantara」に、「Rathantara の諸属性」の、類推適用に、なってしまうからである。</p><p>あるいは、「Vāruṇa の論題」などで根拠づけられた仕方によって、どこにも、「語源を伴う慣用」を認めないから、名称は、語源的なものであるとしてもよい。それでも、これは、自立して、認識根拠であるのではない。規定がないことによって、「語の意味だけを表示する、名称」が、配属するものであることは、適さないからである。</p></div>
+</div>
+<div class="mula" id="b65">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-6-2-2">科段 3.3.6.2.2</a> <span class="pgref">p.345</span></span>
+  <div class="src deva" lang="sa">यद्यपि चाप्राप्तार्थत्वेन तत्कल्पनया प्रयोगविध्येकवाक्यत्वेन वा तदुपपत्तिः तथाप्याध्वर्यवमित्यादौ प्रकृत्याध्वर्युस्तद्धितेन पदार्था अन्वाधानादयः । कर्तृतादिरूपस्तु सम्बन्धो न कस्यचिद्वाच्य इति कथं तया तन्नियमसिद्धिः ।</div>
+  <div class="tr"><p>また、たしかに、「得られていない意味をもつもの」として、「それ（規定）の想定」によって、あるいは、「執行の規定と、一つの文であること」によって、それが、成り立つ。</p><p>しかしそれでも、「Adhvaryu のもの」などでは、語基によって、Adhvaryu が、taddhita によって、「anvādhāna などの、語の意味」が［表示される］。一方、「『行為主体であること』などの形の、結びつき」は、何によっても、表示されるべきものではない、というわけで、どうして、それによって、それの制限が、成り立つのか。</p></div>
+</div>
+<div class="mula" id="b66">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-6-2-2">科段 3.3.6.2.2</a> <span class="pgref">p.345</span></span>
+  <div class="src deva" lang="sa">यदि तु वैयाकरणवत्सम्बन्धसामान्येऽपि शक्तिरित्यभ्युपगम्यते तदापि विशेषलाभाभावस्तदवस्थ एव ।</div>
+  <div class="tr"><p>一方、もし、文法家のように、「結びつき一般」にも、表示能力がある、と認められるとしても、そのときも、「特定のものが、得られないこと」は、まさにもとのままである。</p></div>
+</div>
+<div class="mula" id="b67">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-6-2-3">科段 3.3.6.2.3</a> <span class="pgref">p.345</span></span>
+  <div class="src deva" lang="sa">किञ्चैवं पदश्रुत्यैव विनियोगोपपत्तेः कृतं समाख्यया । न हि ‘सोमेन यजेते’त्यादौ समाख्यया यागस्य करणत्वमिष्टम् । एतेन यद्यपि मीमांसकमते सम्बन्धस्य संसर्गविधया लक्षणया वा भानं तथापि न समाख्यायास्स्वातन्त्र्यम्, पदश्रुतिवदेव वाक्यविधया विनियोजकत्वोपपत्तेः । न ह्या ‘ग्नेयोऽष्टाकपाल’इत्यादावग्नेरष्टत्वादेर्वा विनियोगस्सामाख्यानिक इष्टः । अस्तु वा सा स्वतन्त्रं मानं, तथापि कथं सा स्थानादिकल्पिका । प्रकृतिप्रत्ययाभ्यां स्वशक्यार्थस्य सम्बन्धसामान्यस्य चोपस्थितावाकाङ्क्षादिवशेन कर्तृतादिरूपसम्बन्धविशेषपरत्वप्रमापणोपपत्तेः । यापि हि लौकिकी समाख्या तस्यां श्रुतिन्यायेन मूलश्रुतिकल्पकत्वेऽपि न स्थानादिकल्पकत्वम् । वैदिक्यास्तु न तदपीति दुर्लभतरं षष्ठप्रमाणमिति प्राप्ते—</div>
+  <div class="tr"><p>さらに、このようであれば、まさに「語という明言」によって、配属が、成り立つから、名称は、無用である。というのも、「ソーマによって、祭るべし」などで、名称によって、「祭祀が、手段であること」が、望まれるのではない。</p><p>これによって、「たしかに、ミーマーンサー学者の考えでは、結びつきは、『結びつきの仕方』によって、あるいは、間接表示によって、現れる。しかしそれでも、名称は、自立したものではない。まさに『語という明言』のように、『文の仕方』によって、配属するものであることが、成り立つから」と［言われる］。</p><p>というのも、「Agni の、八つの皿のもの」などで、Agni の、あるいは、「八つであること」などの、配属が、「名称によるもの」であるとは、望まれない。</p><p>あるいは、それは、自立した認識根拠であるとしてもよい。それでも、どうして、それは、「位置などを、想定させるもの」であるのか。語基と接辞との二つによって、「自らの表示対象の意味」と「結びつき一般」とが、現れたとき、期待などの力によって、「『行為主体であることなどの形の、特定の結びつき』を、趣旨とすること」が、真知とされることが、成り立つからである。</p><p>というのも、「世間のものである、名称」も、それは、「伝承の原理」によって、「根本の天啓聖典を、想定させるもの」であるとしても、「位置などを、想定させるもの」ではない。一方、「ヴェーダのもの」には、それさえも、ない、というわけで、第六の認識根拠は、より得がたい、と［前主張が］得られたとき、</p></div><div class="exp"><span class="lbl">解説</span><p>「伝承の原理」は、原文の「天啓聖典の原理」を文脈に合わせて改めて読んだ（試読）。</p></div>
+</div>
+<div class="mula" id="b68">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-6-3">科段 3.3.6.3</a> <span class="pgref">p.345</span></span>
+  <div class="src deva" lang="sa">(सिद्धान्तः)</div>
+  <div class="tr"><p>（定説）</p></div>
+</div>
+<div class="mula" id="b69">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-6-3">科段 3.3.6.3</a> <span class="pgref">p.345</span></span>
+  <div class="src deva" lang="sa">अभिधीयते—समाख्यापि षष्ठं प्रमाणम् । तथा हि—</div>
+  <div class="tr"><p>述べられる。名称も、第六の認識根拠である。すなわち——</p></div>
+</div>
+<div class="mula" id="b70">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-6-3-1">科段 3.3.6.3.1</a> <span class="pgref">pp.345–346</span></span>
+  <div class="src deva" lang="sa">सर्वत्र क्लृप्तावयवशक्तिकं पदं द्विविधं—प्रकृतविधौ वाक्यार्थान्वय्यवयवार्थकं तद्भिन्नं चेति । तत्राद्यं ‘निर्मन्थ्येनेष्टकाः पचन्ति’ ‘प्रोक्षिताभ्यामुलूखलमुसलाभ्यामवहन्ती’त्यादौ मन्थनप्रोक्षणादेः पाकावघाताद्यन्वयात्तत्र वाक्येनैव विनियोगः । द्वितीयं त्वा‘ध्वर्यवमधीते’ ‘प्रैतु होतुश्चमस’ इत्याद्यन्यपरविधिमन्त्रार्थवादादौ । तत्राध्वर्य्वादेः कर्तुर्भक्षणस्य चाध्ययनादावनन्वयात्तत्र च विशेष्यमात्रस्य काण्डपात्रादेः प्रकृतक्रियान्वये जाते विशेष्ये विशेषणरूपावयवार्थाऽन्वयस्य सिद्धवन्निर्देशात्तदन्यथानुपपत्त्या अवयवार्थसम्बन्धबोधकं वाक्यमाकाङ्क्षायोग्यतादिवशेन कल्पयित्वा कर्तृतादिरूपस्सम्बन्धः प्रतीयते । तस्य च न वाक्यादिना प्रमाणान्तरेण सिद्धिरिति सिद्धस्सामाख्यानिको विनियोगः ।</div>
+  <div class="tr"><p>すべてのところで、「部分の表示能力の、成り立っている語」は、二通りである——「当面の規定において、文の意味に連関する、部分の意味をもつもの」と、「それとは異なるもの」とである。</p><p>そこで、最初のものは、「撹拌して［生じた火］によって、煉瓦を、焼く」「水をふりかけた、臼と杵とによって、打つ」などで、「撹拌」「水をふりかけること」などが、焼くこと・脱穀などに連関するから、そこでは、まさに文によって、配属される。</p><p>一方、第二のものは、「Adhvaryu のものを、学ぶ」「Hotṛ の杯は、前に進め」などの、「ほかを趣旨とする、規定・マントラ・意義説明」などに、［ある］。</p><p>そこで、「Adhvaryu などの行為主体」と、「飲むこと」とは、学ぶことなどに、連関しないから、また、そこで、「限定されるものだけである、篇や器など」が、当面の行為に連関したとき、「限定されるもの」における、「『限定するもの』の形の、部分の意味」の連関が、「成り立っているもののように、示される」から、「それが、ほかの仕方では、成り立たないこと」によって、「部分の意味の結びつきを知らせる、文」を、期待・適合性などの力によって想定して、「『行為主体であること』などの形の、結びつき」が、認識される。</p><p>また、それは、文などの、別の認識根拠によって、成り立つのではない、というわけで、「名称による配属」が、成り立った。</p></div>
+</div>
+<div class="mula" id="b71">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-6-3-2">科段 3.3.6.3.2</a> <span class="pgref">p.346</span></span>
+  <div class="src deva" lang="sa">यद्यपि चैतादृशे विषये विध्यन्तरानुपपत्तिसिद्धो मान्त्रवर्णिक आर्थवादिको वा कर्तृताविधिरित्यपि शक्यते व्यवहर्तुं तथापि तत्र यौगिकपदान्यथानुपपत्तेरेव कारणत्वात्तयैव व्यवहारः । यत्र तु याज्ञिकप्रसिद्धिमात्रं तत्र विधेस्तदन्यथानुपपत्तिमात्रकल्पकत्वाद्युक्त एव तया व्यवहारः । अत्र च समाख्ययावयवार्थयोस्संसर्गविधादिना सम्बन्धे बुद्धे तन्निर्देशान्यथानुपपत्त्या न स्वतन्त्रविधिः कल्प्यते - अध्वर्युरन्वाधानादि कुर्यादिति; गौरवापत्तेः । अपि त्वन्वाधानादिवाक्यस्याध्वर्युं वृणीते इत्यध्वर्युवाक्यस्य चैकवाक्यतासम्पादकपदमात्रं-यमध्वर्युं वृणीते सोऽग्नीनन्वादधातीति । तच्च द्वयोर्विध्योः कथञ्चिदेकबुद्धिस्थतेत्येवंविधां स्थानकल्पनां विना न सम्भवतीति तत् कल्पयित्वा पूर्ववदेवाध्वर्योस्तन्नियमादृष्टद्वारेतिकर्तव्यतात्वं प्रकल्प्यान्वाधानस्य तदाकाङ्क्षारूपप्रकरणकल्पनया द्वयोर्विध्योर्महाविध्येकदेशत्वाख्यपदसंनिधिरूपं वाक्यं कल्प्यते । तश्चाध्वर्युमात्रनिष्ठं योग्यतारूपं लिङ्गं प्रकल्प्यैकवाक्यतासम्पादकपदरूपश्रुतिकल्पनाद्युक्तमस्याष्षष्ठप्रमाणत्वम् ॥</div>
+  <div class="tr"><p>また、たしかに、このような対象では、「別の規定が、成り立たないことによって成り立つ、マントラの文言による、あるいは、意義説明による、行為主体の規定」とも、言い習わすことができる。</p><p>しかしそれでも、そこでは、「語源的な語が、ほかの仕方では、成り立たないこと」だけが、原因だから、まさにそれ（名称）によって、言い習わすことがある。一方、「祭式家たちに知られていることだけ」があるところ、そこでは、規定は、「それが、ほかの仕方では、成り立たないことだけ、によって想定されるもの」だから、それによる言い習わしは、まさに正しい。</p><p>また、ここで、名称によって、二つの「部分の意味」の結びつきが、「結びつきの仕方」などによって、知られたとき、「それの示しが、ほかの仕方では、成り立たないこと」によって、自立した規定、すなわち、「Adhvaryu は、anvādhāna などを、なすべし」が、想定されるのではない。煩雑さに、なってしまうからである。</p><p>そうではなく、「anvādhāna などの文」と、「『Adhvaryu を、選ぶ』という、Adhvaryu の文」とが、「一つの文であることを、もたらす、語だけ」が［想定される］——「Adhvaryu として選ぶ者、彼が、諸々の火に、薪を足す（anvādadhāti）」と。</p><p>また、それは、「二つの規定が、どうにか、一つの知にあること」という、このような類の、「位置の想定」なしには、ありえない、というわけで、それを想定して、まさに前のように、Adhvaryu が、「それの制限の、目に見えないもの」を通して、「なされるべき手順であること」を想定して、「anvādhāna の、それへの期待の形の、文脈」の想定によって、「二つの規定の、『大きな規定の一部であること』という名の、『語の近さ』の形の、文」が、想定される。</p><p>また、それから、「Adhvaryu だけにある、『適合性』の形の徴証」を想定して、「『一つの文であることを、もたらす、語』の形の、明言」が想定されるから、これが、第六の認識根拠であることは、正しい。</p></div>
+</div>
+<div class="mula" id="b72">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-6-4">科段 3.3.6.4</a> <span class="pgref">p.346</span></span>
+  <div class="src deva" lang="sa">प्रयोजनं रूढत्वसम्बन्धानवगमादिपूर्वपक्षेऽन्वाधानादावध्वर्योर्नियमाभावः ।</div>
+  <div class="tr"><p>目的は、「慣用的なものであること」や、「結びつきが、理解されないこと」などの、前主張では、「anvādhāna などに、Adhvaryu の制限がないこと」。</p></div>
+</div>
+<div class="mula" id="b73">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-6-4">科段 3.3.6.4</a> <span class="pgref">p.347</span></span>
+  <div class="src deva" lang="sa">श्रुत्याद्यन्तर्भावपूर्वपक्षे स्थानाद्यपेक्षया प्राबल्यम्, सिद्धान्ते नेति द्रष्टव्यम् ॥ सूत्रं स्पष्टम् ॥</div>
+  <div class="tr"><p>「［名称が］明言などに含まれる」という前主張では、「位置などに比べて、より強いこと」があり、定説では、そうでない、と、見るべきである。経は、明らかである。</p></div>
+</div>
+<div class="mula" id="b74">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-3-6-4">科段 3.3.6.4</a> <span class="pgref">p.347</span></span>
+  <div class="src deva" lang="sa">इति षष्ठं समाख्याधिकरणम् ॥</div>
+  <div class="tr"><p>以上、第六の、名称の論題。</p></div>
+</div>
+</section>
+
+<footer class="wrap">
+  <p><strong>テキストについて</strong>　底本：<i>The Mīmāṃsā-Kaustubha by Khaṇḍa Deva</i>, ed. A. Chinnaswami Sastri and Pattabhirama Sastri, Chowkhamba Sanskrit Series, Benares 1933。編者の脚注は省いた。</p>
+  <p>和訳と解説はこのページのためにサンスクリットから作成した。本冊は刊本 pp.329–347。前の冊は声の調子を決めるヴェーダの論題。次の冊は、六つの認識根拠の強弱の論題（balābala、3.3.14）へ。</p>
+</footer>
+</main>
+<p class="bt-nav" style="font-family:'Zen Kaku Gothic New',sans-serif;font-size:.9rem;margin:1rem max(1rem,calc(50% - 23rem));padding:0;display:flex;justify-content:space-between;margin-top:2rem;margin-bottom:2rem"><a href="part51.html">← 第51冊</a><a href="index.html">目次</a><a href="part53.html">第53冊 →</a></p>
+</body>
+</html>
