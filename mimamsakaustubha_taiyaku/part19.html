@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mīmāṃsākaustubha 対訳（十九）普遍の論題（章の終わり）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Devanagari:wght@400;600&display=swap">
+<style>
+
+/* Layout: 読み物の1カラム（約44em）。図と表は同じ幅の白いパネル。節はテキストの頁順に並べ、各節の頭に原典の頁番号を置く。 */
+:root{
+  --paper:#F2F4F6; --card:#FFFFFF; --ink:#17212B; --muted:#56616E; --line:#D3D9E0;
+  --accent:#0E6673; --accent-soft:#DCEEF0;
+  --jati:#B0432B; --jati-soft:#F8E2DB;
+  --ans:#2C7A4B; --ans-soft:#DDF0E3;
+  --gold:#8F6400; --gold-soft:#F6EBCF;
+  --band:#E5EAF0; --tz:#6A4C9C;
+  --f-display:"Gentium Book Plus","Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-body:"Gentium Book Plus","Zen Kaku Gothic New","Hiragino Sans","Yu Gothic","Noto Sans JP",serif;
+  --f-ia:"Gentium Book Plus","Noto Serif","Times New Roman",serif;
+  --measure:44em;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; --tz:#B9A2EE; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; --tz:#B9A2EE; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.9;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:var(--measure);margin-inline:auto}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.35;margin:0}
+h2{font-size:clamp(1.5rem,4.2vw,2rem);font-weight:800}
+h3{font-size:1.18rem;font-weight:800;margin-top:2.2em;margin-bottom:.5em}
+p{margin:0 0 1em}
+a{color:var(--accent)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+i,.ia{font-family:var(--f-ia)}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;color:var(--accent);font-weight:700}
+.muted{color:var(--muted)}
+.cap{font-size:.86rem;color:var(--muted);line-height:1.75}
+
+/* nav */
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line);
+  margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));
+  padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:auto;white-space:nowrap}
+nav.toc ol{list-style:none;margin:0 auto;padding:0;display:flex;gap:6px;max-width:var(--measure)}
+nav.toc a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-size:.84rem;
+  padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+nav.toc a b{font-family:var(--f-ia);color:var(--accent);font-weight:700}
+
+/* hero */
+header.hero{padding-block:44px 8px}
+.hero h1{font-size:clamp(2.3rem,8vw,3.6rem);font-weight:800;letter-spacing:.01em;margin-block:.2em .15em;font-family:var(--f-ia)}
+.hero .sub{font-family:var(--f-display);font-size:1.18rem;font-weight:600;margin-bottom:1.1em}
+.sample{display:inline-block;font-size:.8rem;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:6px;padding:2px 10px;margin-bottom:1em}
+
+section{padding-block:48px 8px;border-top:1px solid var(--line);margin-top:36px}
+section.first{border-top:0;margin-top:8px}
+.sec-head{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:baseline;margin-bottom:1em}
+.sec-no{font-family:var(--f-display);font-weight:800;font-size:2.4rem;line-height:1;color:var(--accent)}
+.sec-head .sub{grid-column:1 / -1;color:var(--muted);font-size:.92rem;margin-top:6px}
+.pg{font-family:var(--f-ia);font-size:.8rem;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:1px 7px;margin-right:6px;white-space:nowrap}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:12px;margin:0}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-width:0}
+.facts dt{font-size:.76rem;letter-spacing:.12em;color:var(--accent);font-weight:700}
+.facts dd{margin:4px 0 0;line-height:1.7}
+.facts small{color:var(--muted);font-size:.84rem}
+
+/* source text */
+.mula{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px 10px 10px 4px;padding:12px 16px;margin-block:1.2em}
+.mula .src{font-family:var(--f-ia);font-size:1.08rem;line-height:1.75}
+.mula .tr{font-size:.95rem;margin-top:6px;color:var(--ink)}
+.mula .ref{font-size:.76rem;letter-spacing:.08em;color:var(--muted);font-weight:700;display:block;margin-bottom:2px}
+.mula.sutra{border-left-color:var(--gold)}
+.mula.sutra .src{font-weight:700}
+
+/* tables */
+.tbl{overflow-x:auto;margin-block:1.2em 1.6em;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.65}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+thead th{font-size:.78rem;letter-spacing:.06em;color:var(--muted);background:var(--band);font-weight:700;white-space:nowrap}
+td.k{font-weight:700}
+td.k i{white-space:nowrap}
+td .sm{display:block;font-size:.8rem;color:var(--muted);font-weight:400}
+.tbl.min table{min-width:640px}
+tr.grp td{background:var(--band);font-weight:700;font-size:.8rem;letter-spacing:.04em}
+tr.here td{background:var(--gold-soft)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--f-ia)}
+
+/* pills */
+.pill{display:inline-block;font-size:.74rem;font-weight:700;padding:0 8px;border-radius:999px;white-space:nowrap;line-height:1.8}
+.pill.j{background:var(--jati-soft);color:var(--jati)}
+.pill.a{background:var(--ans-soft);color:var(--ans)}
+.pill.g{background:var(--gold-soft);color:var(--gold)}
+.pill.c{background:var(--accent-soft);color:var(--accent)}
+
+/* dialogue */
+.talk{display:grid;gap:10px;margin-block:1.2em}
+.talk .row{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;align-items:start}
+.talk .who{font-size:.8rem;font-weight:700;padding-top:10px;text-align:right;line-height:1.4}
+.talk .who i{display:block;font-weight:400;font-size:.78rem;color:var(--muted)}
+.talk .say{border-radius:10px;padding:10px 14px;font-size:.94rem;line-height:1.7;min-width:0}
+.talk .v .say{background:var(--accent-soft)} .talk .v .who{color:var(--accent)}
+.talk .j .say{background:var(--jati-soft)} .talk .j .who{color:var(--jati)}
+.talk .u .say{background:var(--ans-soft)} .talk .u .who{color:var(--ans)}
+@media (max-width:560px){.talk .row{grid-template-columns:minmax(0,1fr)}.talk .who{text-align:left;padding-top:0}}
+
+/* chart card */
+.karte{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);margin-block:1.2em}
+.karte div{padding:10px 14px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);min-width:0}
+.karte dt{font-size:.74rem;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.karte dt i{color:var(--accent);font-weight:700;margin-left:4px}
+.karte dd{margin:2px 0 0;font-size:.94rem;line-height:1.6}
+.karte-h{background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:10px 10px 0 0;font-weight:700;font-size:.9rem;margin-top:1.4em}
+.karte-h + .karte{border-radius:0 0 10px 10px;margin-top:0}
+
+/* figures */
+figure{margin:1.6em 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+figure .scroll{overflow-x:auto}
+figcaption{font-size:.86rem;color:var(--muted);margin-top:10px;line-height:1.75}
+figcaption b{color:var(--ink)}
+svg text{font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif}
+svg text.ia{font-family:var(--f-ia)}
+.s-ink{fill:var(--ink)} .s-muted{fill:var(--muted)} .s-acc{fill:var(--accent)} .s-jati{fill:var(--jati)} .s-ans{fill:var(--ans)} .s-gold{fill:var(--gold)}
+.s-card{fill:var(--card)} .s-paper{fill:var(--paper)} .s-accsoft{fill:var(--accent-soft)} .s-jatisoft{fill:var(--jati-soft)} .s-anssoft{fill:var(--ans-soft)} .s-goldsoft{fill:var(--gold-soft)} .s-band{fill:var(--band)}
+.st-line{stroke:var(--line)} .st-ink{stroke:var(--ink)} .st-muted{stroke:var(--muted)} .st-acc{stroke:var(--accent)} .st-jati{stroke:var(--jati)} .st-ans{stroke:var(--ans)} .st-gold{stroke:var(--gold)}
+.nofill{fill:none}
+
+/* callouts */
+.point{background:var(--gold-soft);border-radius:10px;padding:14px 18px;margin-block:1.4em}
+.point .lbl{font-size:.76rem;letter-spacing:.12em;font-weight:700;color:var(--gold);display:block;margin-bottom:2px}
+.point p:last-child{margin:0}
+
+/* quiz */
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-block:10px}
+summary{cursor:pointer;font-weight:700}
+details p{margin:.6em 0 0;font-size:.94rem}
+
+dl.gloss{display:grid;grid-template-columns:minmax(9em,auto) minmax(0,1fr);gap:0;margin:0;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+dl.gloss dt,dl.gloss dd{padding:7px 12px;border-bottom:1px solid var(--line);margin:0}
+dl.gloss dt{font-family:var(--f-ia);font-style:italic;font-weight:700;color:var(--accent)}
+dl.gloss dd{font-size:.93rem}
+@media (max-width:520px){dl.gloss{grid-template-columns:minmax(0,1fr)}dl.gloss dt{border-bottom:0;padding-bottom:0}}
+
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:.84rem;color:var(--muted)}
+footer p{margin-bottom:.6em}
+.vprose{font-weight:400;font-style:normal}
+.vind{display:inline-block;padding-left:2.5em}
+
+
+html,body{margin:0}
+body{overflow-x:clip}
+.mula .src.deva{font-family:"Noto Serif Devanagari","Sanskrit Text","Mangal",serif;font-size:1.12rem;line-height:2.05;overflow-wrap:anywhere}
+.mula.sutra .src.deva{font-weight:600}
+.mula .tr{font-size:.98rem;line-height:1.95;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.mula .exp{margin-top:12px;padding:12px 14px;background:var(--band);border-radius:8px;font-size:.92rem;line-height:1.9}
+.mula .exp .lbl{display:inline-block;font-size:.74rem;letter-spacing:.12em;font-weight:700;color:var(--accent);margin-bottom:4px}
+.mula .exp p{margin:0 0 .7em}
+.mula .exp p:last-child{margin-bottom:0}
+.mula .exp .stk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .stk .lbl{color:var(--gold)}
+.mula .exp .chk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .chk .lbl{color:var(--accent)}
+.mula .nt{font-size:.82rem;color:var(--muted);margin-top:6px;line-height:1.7}
+.mula .nt::before{content:"注　";font-weight:700;color:var(--gold)}
+.mula .ref{font-family:var(--f-ia)}
+.hero .deva-title{font-family:"Noto Serif Devanagari",serif;font-size:clamp(1.4rem,5vw,2rem);color:var(--accent);margin:0}
+.tbl td a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:10px;margin-block:1em}
+.howto div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.9rem;line-height:1.7}
+.howto b{display:block;font-size:.76rem;letter-spacing:.1em;color:var(--accent)}
+
+
+.mula.sutra .src.ia.vi,.mula .src.ia.vi{font-weight:400;font-style:italic;font-size:.98rem;color:var(--muted);line-height:1.7;margin-top:4px;overflow-wrap:anywhere}
+.kno{font-family:var(--f-ia);font-size:.72rem;font-style:normal;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:4px;padding:0 6px;margin:0 4px;white-space:nowrap}
+.mula .tr p,.mula .exp p{margin:0 0 .6em}
+.mula .tr p:last-child{margin-bottom:0}
+.sub-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+h5.sub-h{font-family:var(--f-display);font-size:.95rem;font-weight:700;margin:1.5em 0 .35em;color:var(--ink-2,var(--ink))}
+.kada ol{list-style:none;margin:0;padding-left:1.1em;border-left:1px solid var(--line)}
+.kada > ol{padding-left:0;border-left:0}
+.kada li{margin:.15em 0;line-height:1.6}
+.kada a{color:var(--ink);text-decoration:none}
+.kada a:hover{color:var(--accent);text-decoration:underline}
+.kada .n{font-family:var(--f-ia);font-size:.82rem;font-weight:700;color:var(--accent);margin-right:.5em}
+.kada .s{font-family:var(--f-ia);font-size:.8rem;font-style:italic;color:var(--muted);margin-left:.5em}
+.kada li.l1{margin-top:.7em}
+.kada li.l1 > a{font-weight:700}
+.kada details > summary{cursor:pointer;color:var(--muted);font-size:.9rem;margin-bottom:.4em}
+h4.sub-h{font-family:var(--f-display);font-size:1.02rem;font-weight:800;margin:1.8em 0 .4em;color:var(--ink)}
+.sub-h .snum{font-family:var(--f-ia);font-size:.85rem;font-weight:700;color:var(--accent)}
+.sub-h .sk{font-family:var(--f-ia);font-size:.85rem;font-weight:400;color:var(--muted)}
+.chapter-band{text-align:center;padding-block:64px 24px}
+.chapter-band .ch-title{font-size:clamp(1.9rem,6vw,2.6rem);margin-top:.2em}
+.mula .exp .stk.first{margin-top:0;padding-top:0;border-top:0}
+.point.stk-pt .lbl{color:var(--accent)}
+.mula .exp .stk.pv3 .lbl{color:var(--ans)}
+.mula .exp .stk.pv3 p{margin:0}
+.mula .exp .stk.tz .lbl,.howto b.tzb{color:var(--tz)}
+.mula .exp .stk.tz p{margin:0 0 .5em}
+.mula .exp .stk.tz p:last-child{margin-bottom:0}
+.mula .exp .stk.tz b{color:var(--tz);font-weight:700}
+.tznote{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--tz);border-radius:10px;padding:12px 16px;margin-top:1.2em;font-size:.92rem;line-height:1.85}
+.tznote h3{margin-top:0;color:var(--tz);font-size:1.05rem}
+.tznote ul{margin:.3em 0 0;padding-left:1.2em}
+.tznote li{margin-bottom:.35em}
+nav.toc a.chp{background:var(--accent);color:var(--card);border-color:var(--accent);font-weight:700}
+
+
+/* additions for the Tattvasaṃgraha page */
+.mula .tr blockquote.q{margin:.5em 0 .6em 1.2em;padding:2px 0 2px 12px;border-left:2px solid var(--line);color:var(--ink)}
+.mula .tr blockquote.q p{margin:0 0 .3em}
+.mula .tr p.cl{margin-top:-.3em}
+.mula .tr ol.lab{list-style:none;margin:.4em 0;padding:0 0 0 2.6em}
+.mula .tr ol.lab li{position:relative;margin:.2em 0}
+.mula .tr ol.lab li>.n{position:absolute;left:-2.6em;width:2.4em;text-align:right;color:var(--muted)}
+.mula .tw{overflow-x:auto;max-width:100%;margin:.5em 0}
+.mula .tr,.mula .exp{min-width:0;overflow-wrap:anywhere}
+.mula table.trt{width:auto;font-size:.86rem;border-collapse:collapse}
+.mula table.trt td{padding:2px 10px;border-bottom:0}
+.mula table.trt td.br{border-right:1px solid var(--line)}
+.mula table.trt td.bt{border-top:1px solid var(--line)}
+.mula table.trt td.bl{border-left:1px solid var(--line)}
+.mula table.trt td.ac{text-align:center} .mula table.trt td.ar{text-align:right}
+.mula .exp p{margin:0 0 .4em;line-height:1.85}
+.mula .exp p:last-child{margin-bottom:0}
+.mula :target{background:var(--gold-soft);border-radius:4px}
+.mula .ref a{color:var(--muted)}
+.mula .tr blockquote.trv,.mula .tr .vn{all:unset}
+
+</style>
+</head>
+<body>
+<p class="bt-nav" style="font-family:'Zen Kaku Gothic New',sans-serif;font-size:.9rem;margin:1rem max(1rem,calc(50% - 23rem));padding:0"><a href="index.html">対訳の目次</a>　｜　<a href="../mimamsakaustubha-kadan.html#k1-3-10">目次と詳しい科段</a>　｜　<a href="../index.html">資料一覧</a></p>
+<nav class="toc" aria-label="目次">
+  <ol>
+    <li><a href="#intro">入口</a></li><li><a href="#map">全体の地図</a></li><li><a href="#kada">科段</a></li><li><a href="#s1"><b>1</b>普遍の論題前主張：個物が語の意…</a></li><li><a href="#s2"><b>2</b>普遍の論題定説：普遍が語の意味…</a></li><li><a href="#s3"><b>3</b>普遍の論題個物はどのようにして…</a></li><li><a href="#s4"><b>4</b>章の結び</a></li>
+  </ol>
+</nav>
+
+<header class="hero wrap">
+  <div class="eyebrow">ミーマーンサーを読む</div>
+  <h1>Mīmāṃsākaustubha 対訳（十九）</h1>
+  <p class="deva-title" lang="sa">मीमांसाकौस्तुभः — आकृत्यधिकरणम्</p>
+  <p class="sub">カンダデーヴァ『ミーマーンサー・カウストゥバ』を，原文・和訳でテキスト順に読む</p>
+  <span class="sample">分冊19　普遍の論題（章の終わり）（MS 1.3.30–35・刊本 pp.140–150）</span>
+  <p>「壺」という語が表すのは、目の前の壺（<strong>個物</strong>）でしょうか、壺であること（<strong>普遍</strong>）でしょうか。搗かれるのも殺されるのも個物なのに、ミーマーンサーは普遍だと答えます。Khaṇḍadeva はこの古典的な議論を<strong>新論理学の用語</strong>で組み直し、「個物は無数だから」という伝統的な批判だけでは決め手にならないことまで認めたうえで、より簡潔な定式化によって普遍説を立てます。伝承の章 1.3 の最後の論題です。</p>
+  <p>このページでは，経（金色の線）と注を刊本の順に並べ，サンスクリットからの和訳を対照させました。必要に応じて「解説」を付けています。</p>
+</header>
+
+<main>
+<section id="intro" class="first wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">まず30秒で</h2></div>
+  <dl class="facts">
+    <div><dt>経</dt><dd>Jaimini（ジャイミニ）『ミーマーンサー・スートラ』（MS）<br><small>番号は刊本の印刷による。誤植は直し，解説に記した</small></dd></div>
+    <div><dt>注釈</dt><dd>Khaṇḍadeva（カンダデーヴァ）『ミーマーンサー・カウストゥバ』（MK）<br><small>17世紀のバーッタ派の学匠。経に沿って，先行の諸注を新ニヤーヤの術語で吟味する。1.2 から 3.3 までが残る</small></dd></div>
+    <div><dt>底本</dt><dd>Chowkhamba Sanskrit Series, Benares 1933 の刊本<br><small>OCR を刊本の画像と照合して整えたテキスト。明らかな誤植は文脈によって正し，意味にかかわるものは解説に記した。推定の読みは「試読」とした</small></dd></div>
+    <div><dt>省いたもの</dt><dd>編者の脚注<br><small>異読と典拠の注。必要なものだけ解説で触れた（「脚注」とあるもの）。本文中の注番号も省いた</small></dd></div>
+    <div><dt>和訳</dt><dd>このページのためにサンスクリットから訳したもの<br><small>［　］は訳者の補い，（　）は言い換え・原語。【問】【答】は対論の話者の区別</small></dd></div>
+    <div><dt>この対訳</dt><dd>45のブロック<br><small>経ごとに分け，注は論の切れ目でまとめた。本文は省略していない</small></dd></div>
+  </dl>
+
+  <h3>このページの読み方</h3>
+  <div class="howto">
+    <div><b>番号</b>各ブロック左上の <span class="ia">MS 1.2.1</span> は経，<span class="ia">MK</span> は注釈。<span class="pg">p.14</span> は刊本のページ。「科段」は<a href="../mimamsakaustubha-kadan.html">詳しい科段</a>の同じ箇所へのリンク</div>
+    <div><b>原文</b>デーヴァナーガリー。経は金色の線のブロック。注釈は青緑の線</div>
+    <div><b>和訳</b>サンスクリットからの訳。注釈の中の引用は「　」で示した</div>
+    <div><b>解説</b>灰色の欄。論の流れ，術語，論敵，典拠を短く説明した</div>
+  </div>
+</section>
+
+<section id="map" class="wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">全体の地図</h2><span class="sub">経の順にしたがって分けた。右の列はその節の小見出し</span></div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>節</th><th>見出し</th><th>経</th><th>刊本</th><th>小見出し</th></tr></thead>
+      <tbody><tr><td class="num">1</td><td class="k"><a href="#s1">普遍の論題（1）前主張：個物が語の意味である</a></td><td class="num">経1.3.30–32</td><td class="num">pp.140–143</td><td class="sm">行為・数・性との結びつき・普遍は目印として働く・「白い壺」のような同格</td></tr><tr><td class="num">2</td><td class="k"><a href="#s2">普遍の論題（2）定説：普遍が語の意味である</a></td><td class="num">経1.3.33</td><td class="num">pp.143–146</td><td class="sm">個物なら、無数の能力を想定することになる・「鷹の形に積むべし」</td></tr><tr><td class="num">3</td><td class="k"><a href="#s3">普遍の論題（3）個物はどのようにして理解されるか</a></td><td class="num">経1.3.34–35</td><td class="num">pp.146–150</td><td class="sm">普遍と個物は異ならない、という説・一つの能力が両方を理解させる、という説・著者の説：個物は間接表示による・行為・数・同格は、個物を介して成り立つ</td></tr><tr><td class="num">4</td><td class="k"><a href="#s4">章の結び</a></td><td class="num">—</td><td class="num">p.150</td><td class="sm">—</td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="kada" class="wrap kada">
+  <div class="sec-head"><h2 style="grid-column:1/-1">この冊の科段</h2><span class="sub">このページのために立てた見出しを階層順に並べた。項目をクリックすると本文のその箇所へ移る</span></div>
+  <details open><summary>科段を開く／閉じる</summary>
+  <ol><li class="l1"><a href="#s1"><span class="n">1</span>普遍の論題（1）前主張：個物が語の意味である</a><span class="s" lang="sa">आकृत्यधिकरणम्</span><ol><li class="l2"><a href="#h1-1"><span class="n">1.1</span>行為・数・性との結びつき</a><span class="s" lang="sa">क्रियाद्यन्वयः</span></li><li class="l2"><a href="#h1-2"><span class="n">1.2</span>普遍は目印として働く</a><span class="s" lang="sa">जातेरुपलक्षणत्वम्</span></li><li class="l2"><a href="#h1-3"><span class="n">1.3</span>「白い壺」のような同格</a><span class="s" lang="sa">सामानाधिकरण्यम्</span></li></ol></li><li class="l1"><a href="#s2"><span class="n">2</span>普遍の論題（2）定説：普遍が語の意味である</a><span class="s" lang="sa">आकृतिवाच्यत्वसिद्धान्तः</span><ol><li class="l2"><a href="#h2-1"><span class="n">2.1</span>個物なら、無数の能力を想定することになる</a><span class="s" lang="sa">शक्त्यानन्त्यम्</span></li><li class="l2"><a href="#h2-2"><span class="n">2.2</span>「鷹の形に積むべし」</a><span class="s" lang="sa">श्येनचितम्</span></li></ol></li><li class="l1"><a href="#s3"><span class="n">3</span>普遍の論題（3）個物はどのようにして理解されるか</a><span class="s" lang="sa">व्यक्तिलाभप्रकारः</span><ol><li class="l2"><a href="#h3-1"><span class="n">3.1</span>普遍と個物は異ならない、という説</a><span class="s" lang="sa">अभेदवादः</span></li><li class="l2"><a href="#h3-2"><span class="n">3.2</span>一つの能力が両方を理解させる、という説</a><span class="s" lang="sa">उभयबोधवादः</span></li><li class="l2"><a href="#h3-3"><span class="n">3.3</span>著者の説：個物は間接表示による</a><span class="s" lang="sa">व्यक्तिलक्षणा</span></li><li class="l2"><a href="#h3-4"><span class="n">3.4</span>行為・数・同格は、個物を介して成り立つ</a><span class="s" lang="sa">सर्वोपपत्तिः</span></li></ol></li><li class="l1"><a href="#s4"><span class="n">4</span>章の結び</a><span class="s" lang="sa">पादोपसंहारः</span></li></ol>
+  </details>
+</section>
+
+<section id="s1" class="wrap first">
+  <div class="sec-head"><span class="sec-no">1</span><h2>普遍の論題（1）前主張：個物が語の意味である</h2><span class="sub"><span class="ia" lang="sa">आकृत्यधिकरणम्</span> <span class="pg">経1.3.30–32・pp.140–143</span> <a href="../mimamsakaustubha-kadan.html#k1-3-10">科段 1.3.10</a></span></div>
+<div class="mula" id="b1">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-10">科段 1.3.10</a> <span class="pgref">p.140</span></span>
+  <div class="src deva" lang="sa"> आकृत्यधिकरणम् ।</div>
+  <div class="tr"><p>（10）普遍の論題。</p></div>
+</div>
+<div class="mula sutra" id="b2">
+  <span class="ref">MS 1.3.30 <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-10">科段 1.3.10</a> <span class="pgref">p.140</span></span>
+  <div class="src deva" lang="sa">प्रयोगचोदनाभावादर्थैकत्वमविभागात् ॥ १-३-३०. ॥</div>
+  <div class="tr"><p>［普遍なら］使用と教令とがなくなってしまうから、［語の］意味は、［個物］一つである。区別がないから。（前主張）</p></div>
+</div>
+<div class="mula" id="b3">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-10-1">科段 1.3.10.1</a> <span class="pgref">p.140</span></span>
+  <div class="src deva" lang="sa">एवमेकत्वे सिद्धे विचार्यते-किं घटादिपदानां व्यक्तिरेव वाच्या? उत जातिः? इति । ये तु सहस्रत्रयसंख्याकाः पक्षा वार्तिके उक्ताः त इह बहुविस्तरभयादनुपयुक्तत्वाच्च न लिख्यन्ते ।</div>
+  <div class="tr"><p>（主題・疑い）</p><p>このように、［世俗とヴェーダとで、語と意味とが］一つであることが成り立ったとき、考察される。「壺」などの語は、個物（vyakti）だけが表示対象であるのか、それとも、類（jāti）なのか、と。</p><p>一方、三千を数える主張が『ヴァールッティカ』に述べられているが、それらは、ここでは、はなはだ長くなるのを恐れて、また、役立たないので、書かない。</p></div><div class="exp"><span class="lbl">解説</span><p>ākṛti（形・普遍）は、この論題では jāti（類・普遍）と同じ意味で使われる。</p></div>
+</div>
+<h3 class="sub-h" id="h1-1"><span class="snum">1.1</span>行為・数・性との結びつき<span class="sk" lang="sa">क्रियाद्यन्वयः</span></h3>
+<div class="mula" id="b4">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-10-2">科段 1.3.10.2</a> <span class="pgref">p.140</span></span>
+  <div class="src deva" lang="sa">तत्र ‘व्रीहीनवहन्ति’ ‘पशुमालभेत’, इत्यादिविधिचोदनासु जातेः अवघातालम्भयोरमूर्तत्वनित्यत्वाभ्यामसम्भवेन ‘ब्राह्मणं न हन्या’दिति प्रतिषेधचोदनासु च जातेर्नित्यत्वादेव हननकर्मत्वे प्राप्त्यभावात्प्रतिषेधासम्भवेन व्यक्तिगतत्वेन चोभयोः सम्भवात्क्रियान्वयानुपपत्या तावद्व्यक्तिरेव वाच्यत्वेन प्रतीयते ।</div>
+  <div class="tr"><p>（前主張）</p><p>そこで、「米を搗く」「獣を捕らえるべし」などの、規定の教令では、類は、形がなく常であることの二つから、搗くことと捕らえることとが、ありえない。また、「バラモンを殺すべきでない」という、禁止の教令では、類は、常であることだけから、殺すことの目的語としては、［殺すことが］得られないので、禁止がありえない。一方、個物にあるものとしては、両方がありうる。だから、行為との連関が成り立たないことによって、まず、個物だけが、表示対象として理解される。</p></div>
+</div>
+<div class="mula" id="b5">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-10-2-2">科段 1.3.10.2.2</a> <span class="pgref">p.140</span></span>
+  <div class="src deva" lang="sa">किञ्च जातेरेकत्वेन एकत्वातिरिक्तसंख्यासम्बन्धासम्भवात् अङ्गत्वेन च लिङ्गान्वयायोगात् अमूर्तत्वेन च क्रियाजन्यफलाश्रयत्वादिकारकत्वायोगात् व्यक्तेश्चैतत्रयसम्बन्धस्योपपन्नतरत्वादपि व्यक्तिवाचित्वम् ।</div>
+  <div class="tr"><p>さらに、類は、一つなので、一つであること以外の数との結びつきがありえず、また、［行為の］補助要素として、性との連関が適さず、また、形がないので、行為から生じる果報の拠り所であることなどの、行為参与者（kāraka）であることが適さない。一方、個物は、この三つとの結びつきが、よりよく成り立つ。このことからも、個物を表示する。</p></div>
+</div>
+<div class="mula" id="b6">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-10-2-2">科段 1.3.10.2.2</a> <span class="pgref">p.140</span></span>
+  <div class="src deva" lang="sa">न चैवं व्यक्तिमात्रविषयशक्तिकल्पने घटमानयेत्यतो घटत्वबोधानापत्तिः, जातेर्लक्षणया बोधोपपत्तेः । न च विनिगमनाविरहः । प्रत्युत लाघवेनैकस्यां जातौ शक्तिकल्पनाद्व्यक्तावेव लक्षणेति विपरीतं विनिगमकमिति वाच्यम् । जातेर्व्यभिचारेण व्यक्तिविशेषनिश्चायकत्वासम्भवेन व्यक्तेरव्यभिचारेण जातिविशेषनिश्चायकत्वाद्व्यक्त्यैव जातिलक्षणायां नियामकसत्वात् । जातिशक्तिकल्पनाया लाघवन्तु अनुपदमेव निराकरिष्यते ।</div>
+  <div class="tr"><p>【問】このように、個物だけを対象とする表示能力を想定するなら、「壺を持って来い」というこれから、壺であることの理解が、生じないことになってしまう。</p><p>【答】そうではない。類は、間接表示によって理解されることが成り立つからである。</p><p>【問】決め手がない。むしろ、簡潔さによって、一つの類に表示能力を想定するから、個物だけに間接表示がある、と、逆の決め手がある。</p><p>【答】そう言うことはできない。類は、逸脱があるので、特定の個物を決定するものではありえず、個物は、逸脱がないので、特定の類を決定するものであるから、まさに個物によって、類を間接表示することに、決め手があるからである。一方、類に表示能力を想定することの簡潔さは、すぐ後で、まさに退けられるであろう。</p></div><div class="exp"><span class="lbl">解説</span><p>個物（この壺）がわかれば「壺である」とわかるが、「壺である」だけでは、どの壺かはわからない、という非対称。</p></div>
+</div>
+<div class="mula" id="b7">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-10-2-2">科段 1.3.10.2.2</a> <span class="pgref">pp.140–141</span></span>
+  <div class="src deva" lang="sa">वस्तुतस्तु व्यक्त्या जातिलक्षणायां एकस्मिन्पदे वृत्तिद्वयविरोधापत्तिः । न च निरूढलक्षणायां वृत्तिद्वयविरोधो न तद्दूषकताबीजस्य, ‘सकृच्छ्रुतं पदं सकृदेवार्थं प्रत्याययती’त्येवंविधनियमभङ्गस्य साम्प्रतिकलक्षणायामिव निरूढलक्षणायामपि तुल्यत्वात् । अत एव न जात्या व्यक्तेर्लक्षणापि सिद्धान्त्यभिप्रेता सिद्ध्यति ।</div>
+  <div class="tr"><p>［しかし］じつのところは、個物によって類を間接表示するなら、一つの語に、二つの働き［があること］の矛盾になってしまう。</p><p>【問】確立した間接表示（nirūḍhalakṣaṇā）では、二つの働きの矛盾はない。</p><p>【答】そうではない。それが瑕疵であることの種である、「一度聞かれた語は、一度だけ意味を理解させる」という、このような制限が破れることは、近頃の間接表示と同じように、確立した間接表示でも、等しいからである。だからこそ、定説をとる者が意図する、類によって個物を間接表示することも、成り立たない。</p></div>
+</div>
+<h3 class="sub-h" id="h1-2"><span class="snum">1.2</span>普遍は目印として働く<span class="sk" lang="sa">जातेरुपलक्षणत्वम्</span></h3>
+<div class="mula" id="b8">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-10-2-3">科段 1.3.10.2.3</a> <span class="pgref">p.141</span></span>
+  <div class="src deva" lang="sa">अत एवमुभाभ्यां वक्तव्यम्—शक्तिग्रहस्य कार्यतावच्छेदकमेव जातिविशिष्टव्यक्तिशाब्दबोधत्वम् । तेन च यथायथमुभयोर्जातिव्यक्तिलाभ इति । कारणतावच्छेदकमपि न घटत्वशक्तिग्रहत्वम् । शक्तेर्नैयायिकमते ईश्वरेच्छारूपत्वेन मीमांसकमते च पदार्थान्तररूपत्वेन तत्त्वेन ज्ञानाभावेऽपि शाब्दबोधस्यानुभाविकत्वात् । घटत्वमित्येतस्मात् पदात् घटत्वशक्तिग्रहसत्त्वेन घटत्वविशिष्टशाब्दबोधापत्तेश्च; किन्तु शक्यत्वसम्बन्धेन घटपदवत्तानिश्चयत्वम् । सम्बन्धविधया शक्तिभाने च तत्त्वेन रूपेणाभानेऽपि न काचित्क्षतिः । अत्र च घटपदवत्तायाः आश्रयरूपो धर्मो न घटत्वम् । तथा सति धर्मितावच्छेदकगवेषणायां घटत्वत्वस्यैवावच्छेदकत्वापत्तेः तस्य च घटेतरावृत्तित्वे सति निखिलघटवृत्तित्वरूपत्वात् अनन्तघटव्यक्तीनां तदितरानन्तव्यक्तीनां च प्रवेशेन गौरवापत्तेः । तद्वरं घटव्यक्तीनामानन्त्येऽपि तासामेव धर्मिता । तदा घटत्वजातेरेव धर्मितावच्छेदकत्वोपपत्तेः न तदितरव्यक्तिप्रवेशकल्पना । अतश्च घटत्वं धर्मितावच्छेदकीकृत्य घटविशेष्यताशालिघटपदवत्तानिश्चयत्वमेव शक्यत्वसम्बन्धेन कारणतावच्छेदकम् । अतश्च व्यक्तावेव शक्तिः ।</div>
+  <div class="tr"><p>だから、両者とも、次のように言うべきである。［語の］表示能力を把握することの、結果であることの限定者そのものが、「類に限定された個物の、言葉による理解であること」である。そしてそれによって、それぞれに応じて、類と個物との両方が得られる、と。</p><p>原因であることの限定者も、「壺であることについての表示能力の把握であること」ではない。表示能力は、論理学者の説では、主宰神の望みの形をとるものであり、ミーマーンサー学者の説では、別の範疇の形をとるものなので、［それを］それとして知らなくても、言葉による理解があることが、経験によるからである。また、「壺であること（ghaṭatva）」というこの語からも、「壺であること」についての表示能力の把握があるので、壺であることに限定された［もの］の、言葉による理解が、生じてしまうからでもある。</p><p>そうではなく、「表示対象であることという結びつきによって、［壺が］『壺』という語をもつことの決定であること」である。そして、結びつきとして、表示能力が現れるとき、それとしての形で現れなくても、何の差し支えもない。</p><p>そしてここでは、「『壺』という語をもつこと」の拠り所の形の基体（dharmin）は、壺であることではない。もしそうなら、基体であることの限定者を探すとき、「壺であることたること（ghaṭatvatva）」だけが、限定者であることになってしまい、それは、「壺以外のものになく、すべての壺にあること」の形をとるので、無数の壺の個物と、それ以外の無数の個物とが［定義に］入ることによって、煩雑になってしまうからである。それより、壺の個物が無数であるとしても、それらだけが基体であるほうが、よりよい。そのときは、壺であることという類だけが、基体であることの限定者であることが成り立つので、それ以外の個物が入ると想定することはない。</p><p>だから、「壺であることを、基体であることの限定者として、壺を限定されるものとする、『壺』という語をもつことの決定であること」だけが、表示対象であることという結びつきによって、原因であることの限定者である。だから、まさに個物に、表示能力がある。</p></div><div class="exp"><span class="lbl">解説</span><p>新論理学（Navya-Nyāya）の用語による精密な定式化。「AをBの限定者として」とは「Aという性質のもとでBを捉えて」の意。</p></div>
+</div>
+<div class="mula" id="b9">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-10-2-3">科段 1.3.10.2.3</a> <span class="pgref">pp.141–142</span></span>
+  <div class="src deva" lang="sa">कथं तर्हि देवदत्तीयघटव्यक्तौ संकेतग्रहे सति व्यक्त्यन्तरे शब्दप्रयोगः? । संकेतग्रहवेलायां घटत्वजातेरुपलक्षणत्वात् । अतश्च घटत्वसामान्यमुपलक्षणीकृत्य सर्वव्यक्तिष्वेव सङ्केतग्रहो नैकव्यक्तावेवेति न दोषः । अस्तु वा देवदत्तीयघटव्यक्तावेव सङ्केतग्रहः, तथापि तत्कार्यतावच्छेदकस्य घटत्वविशिष्टशाब्दत्वस्यैव कल्पनान्नातिप्रसङ्गः । अस्मिंश्च पक्षे न व्यक्त्यानन्त्यप्रवेशोऽपि । यत्तु धर्मितावच्छेदकं घटत्वं न तदभिधेयमेव सत् धर्मिणमवच्छिनत्ति । किन्तु अनभिधेयमेवोपलक्षणतयेति न जातिविशिष्टव्यक्त्यभिधानापत्तिः । भवति हि अनभिधेयस्याप्युपलक्षणत्वम् । यथा योयं शुक्लवासाः स देवदत्त इत्युक्ते देवदत्तपदानभिधेयस्यापि शुक्लवस्त्रत्वस्य देवदत्तपदशक्तिग्रहे उपलक्षणत्वम् । अतोऽतिलाघवात् व्यक्तावेव शक्तिरिति मुख्यः पक्षः । यस्तु वार्तिके अभिधेयस्यैव धर्मितावच्छेदकत्वमिति नियममङ्गीकृत्य जातिमात्रवाचित्वपक्षापेक्षया लघुभूतत्वाज्जातिविशिष्टव्यक्तिवाचित्वपक्षोऽप्युपन्यस्तः स व्यक्तिमात्रवाचित्वपक्षापेक्षया गुरुभूतत्वादस्माभिरुपेक्षितः ।</div>
+  <div class="tr"><p>【問】それなら、Devadatta の壺という個物について取り決めを把握したとき、どうして、ほかの個物について、語を用いるのか。</p><p>【答】取り決めを把握する時に、壺であることという類が、標識（upalakṣaṇa）だからである。だから、壺であることという一般を標識として、すべての個物について、取り決めを把握するのであって、一つの個物だけについてではないから、瑕疵はない。</p><p>あるいは、Devadatta の壺の個物だけについて、取り決めの把握があるとしてもよい。それでも、それの結果であることの限定者として、「壺であることに限定されたものの、言葉による理解であること」だけを想定するので、広がりすぎることに陥らない。そしてこの主張では、無数の個物が入ることもない。</p><p>ところで、「基体であることの限定者である『壺であること』は、それの表示対象でありながら、基体を限定するのではなく、表示対象でないものこそが、標識として［限定する］」というので、類に限定された個物を表示することにはならない。というのも、表示対象でないものも、標識であることがある。たとえば、「この白い衣の人、それが Devadatta である」と言ったとき、「Devadatta」の語の表示対象ではない、「白い衣をもつこと」も、「Devadatta」の語の表示能力の把握について、標識であるのと同じように。</p><p>だから、はなはだ簡潔なので、まさに個物に表示能力がある、というのが、主要な主張である。</p><p>一方、『ヴァールッティカ』に、「表示対象だけが、基体であることの限定者である」という制限を認めて、類だけを表示するという主張に比べて、簡潔であるから、類に限定された個物を表示するという主張も、提示されている。それは、個物だけを表示するという主張に比べて、煩雑なので、我々は無視した。</p></div>
+</div>
+<div class="mula" id="b10">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-10-2-3">科段 1.3.10.2.3</a> <span class="pgref">p.142</span></span>
+  <div class="src deva" lang="sa">अत एव सूत्रकारेणापि प्रयोगचोदनानां विधिनिषेधरूपाणां जातावन्वयासम्भवादर्थैक्यम् व्यक्तिमात्रवाचित्वम् । सङ्केतग्रहवेलायां वा देवदत्तीयघटव्यक्तिरूपार्थैक्यम् । कथं तर्हि जातिभानम्? व्यक्त्यन्तरभानं वा? अविभागात् । कारणेन कार्यस्याविभागात् अवश्यजननादित्यर्थं वदता व्यक्तिमात्रपक्ष एवादृतः । अन्यथा हि विशिष्टवाचित्वपक्षे अर्थैकत्वमित्येकपदमनर्थकमेव स्यात् । अत एव भाष्यकारेणापि सन्देहवेलायां नैवायं पक्ष उपन्यस्तः । तत्सिद्धं व्यक्तिः शब्दार्थ इति ॥</div>
+  <div class="tr"><p>だからこそ、スートラの作者も、「使用と教令、すなわち規定と禁止の形のものは、類について連関がありえないので、意味は一つ、すなわち個物だけを表示する。あるいは、取り決めを把握する時に、Devadatta の壺の個物という形の、一つの意味がある。それなら、どうして、類が現れ、あるいは、ほかの個物が現れるのか。区別がないから、すなわち、原因と結果とは区別がなく、必ず生み出すからである」という意味を述べて、個物だけの主張に、まさに拠っている。</p><p>というのも、そうでなければ、限定されたものを表示するという主張では、「意味は一つである（arthaikatva）」という、［経の］一語が、まさに無意味になろう。だからこそ、『バーシュヤ』の作者も、疑いの［段の］時に、この主張を、まさに提示していない。だから、個物が語の意味である、ということが成り立った、と。</p></div>
+</div>
+<div class="mula sutra" id="b11">
+  <span class="ref">MS 1.3.31 <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-10-2-4">科段 1.3.10.2.4</a> <span class="pgref">p.142</span></span>
+  <div class="src deva" lang="sa">अद्रव्यशब्दत्वात् ॥ १-३-३१ ॥</div>
+  <div class="tr"><p>また、［普遍なら］物体の語でなくなるから。</p></div>
+</div>
+<h3 class="sub-h" id="h1-3"><span class="snum">1.3</span>「白い壺」のような同格<span class="sk" lang="sa">सामानाधिकरण्यम्</span></h3>
+<div class="mula" id="b12">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-10-2-4">科段 1.3.10.2.4</a> <span class="pgref">pp.142–143</span></span>
+  <div class="src deva" lang="sa">किञ्च व्यक्तिवाचित्वपक्षे ‘शुक्लो घट’ इत्यादौ पदद्वयस्याप्येकार्थवाचित्वात्सामानाधिकरण्योपपत्तिः । न चैवं पर्यायतापत्तिः । जातिवाचित्वे तु भिन्नार्थकत्वादेव न सामानाधिकरण्योपपत्तिः । न च व्यक्तेर्लक्षणादिनापि भानाभ्युपगमात् तामादाय सामानाधिकरण्योपपत्तिः । विभक्तेः प्रकृत्यभिधेयार्थान्वयार्थाभिधायकत्वस्य व्युत्पत्तिसिद्धत्वेन शुक्ल इति प्रथमोपात्तसंख्यादेः गुण एवान्वयप्रसङ्गात् । घट इति प्रथमोपात्तसंख्यादेश्च घटत्वेऽन्वयप्रसङ्गेन शुक्लादिशब्दानां विशेष्यनिघ्नत्वासम्भवात् । गुणिलिङ्गत्वानुपपत्या घटोघट इतिवत्सामानाधिकरण्यानुपपत्तेः । प्रत्युत जात्यादिरूपोऽर्थ एव व्यक्त्यादेर्लक्षक इति मते लक्ष्यस्याप्यशाब्दत्वात्सुतरां विभक्त्यर्थान्वयानुपपत्तिः ।</div>
+  <div class="tr"><p>さらに、個物を表示するという主張では、「白い壺（śuklo ghaṭaḥ）」などで、二つの語が、一つの意味を表示するので、同じものを指すこと（同格）が成り立つ。</p><p>【問】そうであれば、同義語になってしまう。……一方、類を表示するなら、意味が異なることだけから、同格が成り立たない。</p><p>【問】個物も、間接表示などによって現れると認めるので、それを取り上げて、同格が成り立つ。</p><p>【答】そうではない。語尾は、語幹の表示対象の意味と連関する意味を表示することが、語の理解の規則として成り立っている。だから、「白い（śuklaḥ）」という主格によって取り上げられた数などは、［白という］属性だけに連関することに陥り、「壺（ghaṭaḥ）」という主格によって取り上げられた数などは、壺であることに連関することに陥る。だから、「白い」などの語が、限定されるものに従うことがありえず、属性をもつものの性が成り立たないので、「壺は壺である」というのと同じように、同格が成り立たないからである。</p><p>むしろ、類などの形の意味だけが、個物などを間接表示するという説では、間接表示されるべきものも、言葉によるものではないので、なおさら、語尾の意味との連関が、成り立たない。</p></div><div class="exp"><span class="lbl">解説</span><p>原文は「na caivaM paryAyatApattiH」（同義語になってしまうことはない）と退けるだけで、理由は述べない。</p></div>
+</div>
+<div class="mula" id="b13">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-10-2-4">科段 1.3.10.2.4</a> <span class="pgref">p.143</span></span>
+  <div class="src deva" lang="sa">न च लक्षितव्यक्त्यभिप्रायेण सामानाधिकरण्यानुपपत्तावपि शक्ययोरिव जातिगुणयोः एकार्थसमवायसम्बन्धेन तदुपपत्तिः । रूपं रस इत्यादावपि अनेन सम्बन्धेन सामानाधिकरण्यापत्तेः । शुक्लादिशब्दानां त्वन्मते शुक्लत्वादिजातिवाचकत्वेनैकार्थसमवायाभावात् । अतश्च जातिवाचित्वपक्षे द्रव्यशब्दत्वाभावापत्तेः सामानाधिकरण्यानुपपत्तिरिति सूत्रार्थः ।</div>
+  <div class="tr"><p>【問】間接表示された個物を意図することによっては、同格が成り立たないとしても、表示対象である類と属性とが、「一つの事物に内属すること」という結びつきによって［結びつくので］、それ（同格）が成り立つ。</p><p>【答】そうではない。「色は味である」などでも、この結びつきによって、同格になってしまうからである。また、「白い」などの語は、あなたの説では、白であることなどの類を表示するので、［壺であることと］一つの事物に内属することがないからである。</p><p>だから、類を表示するという主張では、物体の語でないことになってしまうので、同格が成り立たない、というのが経の意味である。</p></div>
+</div>
+<div class="mula sutra" id="b14">
+  <span class="ref">MS 1.3.32 <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-10-2-5">科段 1.3.10.2.5</a> <span class="pgref">p.143</span></span>
+  <div class="src deva" lang="sa">अन्यदर्शनाच्च ॥ १-३-३२. ॥</div>
+  <div class="tr"><p>また、「別の」［という語］が見られるから。</p></div>
+</div>
+<div class="mula" id="b15">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-10-2-5">科段 1.3.10.2.5</a> <span class="pgref">p.143</span></span>
+  <div class="src deva" lang="sa">‘यदि पशुरुपाकृतः पलायेतान्यं तद्वर्णं तद्वयसमालभेत’ इत्यत्र जातिवाचित्वपक्षे जातेरेकत्वेनान्यत्वासम्भवात् वयोवस्थाविशेषासम्भवाच्च व्यक्तिवाचित्वमेव युक्तम् ॥</div>
+  <div class="tr"><p>「もし、［マントラで］捧げられた獣が逃げたなら、それと同じ色で、それと同じ年の、別の［獣］を捕らえるべし」というここでは、類を表示するという主張では、類は一つなので、別であることがありえず、また、年や状態の違いもありえないから、個物を表示することだけが、正しい。</p></div>
+</div>
+</section>
+<section id="s2" class="wrap">
+  <div class="sec-head"><span class="sec-no">2</span><h2>普遍の論題（2）定説：普遍が語の意味である</h2><span class="sub"><span class="ia" lang="sa">आकृतिवाच्यत्वसिद्धान्तः</span> <span class="pg">経1.3.33・pp.143–146</span> <a href="../mimamsakaustubha-kadan.html#k1-3-10-3">科段 1.3.10.3</a></span></div>
+<div class="mula sutra" id="b16">
+  <span class="ref">MS 1.3.33 <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-10-3">科段 1.3.10.3</a> <span class="pgref">p.143</span></span>
+  <div class="src deva" lang="sa">आकृतिस्तु क्रियार्थत्वात् ॥ १-३-३३ ॥</div>
+  <div class="tr"><p>むしろ、普遍である。行為を目的とするから。（定説）</p></div>
+</div>
+<h3 class="sub-h" id="h2-1"><span class="snum">2.1</span>個物なら、無数の能力を想定することになる<span class="sk" lang="sa">शक्त्यानन्त्यम्</span></h3>
+<div class="mula" id="b17">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-10-3-1">科段 1.3.10.3.1</a> <span class="pgref">pp.143–144</span></span>
+  <div class="src deva" lang="sa">न व्यक्तिवाचित्वं घटादिशब्दानाम् । तद्धि सकलव्यक्तिवाचित्वं वा स्यात्? एकव्यक्तिवाचित्वं वा? नाद्यः; तथा सति व्यक्तीनामानन्त्येनानन्तशक्तिकल्पनापत्तेः; न च जातेरुपलक्षणत्वाङ्गीकारादुपलक्षणैक्येन शक्त्येकत्वसंभवः । उपलक्षणैक्यस्य शक्त्येकत्वानियामकत्वात् । यथा हि यत्र सैन्धवपदाभिधेयं लवणाश्वादिकमेकापवरकस्थित्योपलक्ष्य सैन्धवपदशक्तिग्रहः तदा नैकापवरकस्थितेरुपलक्षणभूताया एकत्वेनैकैव शक्तिः, अपि तु शक्यतावच्छेदकस्य लवणत्वादेर्भेदादनेकशक्तिकल्पनम् तथा घटत्वादिजातेरुपलक्षणभूतायाः शक्यतावच्छेदकत्वाभावेन तत्तद्व्यक्तित्वस्यैव शक्यतावच्छेदकत्वकल्पनादनन्तशक्तिकल्पनापत्तिः । यद्यपि चोपलक्षणभूताया अपि जातेः शक्यतावच्छेदकत्वमपि कल्प्येत, तथापि शक्यनानात्वादेवानेकशक्तिकल्पनमावश्यकम् । न हि नानाव्यक्तिष्वेका शक्तिः संभवति ।</div>
+  <div class="tr"><p>（定説）</p><p>「壺」などの語は、個物を表示するのではない。というのも、それは、すべての個物を表示することであるか、それとも、一つの個物を表示することか。</p><p>前者ではない。そうであれば、個物は無数なので、無数の表示能力を想定することになってしまうからである。</p><p>【問】類が標識であると認めるので、標識が一つであることによって、表示能力が一つであることがありうる。</p><p>【答】そうではない。標識が一つであることは、表示能力が一つであることを決めるものではないからである。</p><p>すなわち、「saindhava」の語の表示対象である塩と馬などを、一つの部屋にあることによって標識づけて、「saindhava」の語の表示能力を把握するとき、そのとき、「一つの部屋にあること」という標識が一つであることによって、まさに一つの表示能力があるのではなく、むしろ、表示対象であることの限定者である、塩であることなどが異なるので、多くの表示能力を想定する。それと同じように、標識となった、壺であることなどの類は、表示対象であることの限定者ではないので、それぞれの個物であることだけが、表示対象であることの限定者であると想定するから、無数の表示能力を想定することになってしまう。</p><p>たとえ、標識となった類についても、表示対象であることの限定者であると想定するとしても、それでも、表示対象が多様であることだけから、多くの表示能力を想定することが避けられない。というのも、多様な個物について、一つの表示能力は、ありえない。</p></div>
+</div>
+<div class="mula" id="b18">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-10-3-1">科段 1.3.10.3.1</a> <span class="pgref">p.144</span></span>
+  <div class="src deva" lang="sa">यदि तु घटत्वादिजातिवदेकैव शक्तिः पर्याप्तिसंबन्धेन सर्वव्यक्तिषु कल्प्येत तदवच्छेदकञ्च घटत्वं जातिरित्युच्यते, ततोऽनभिहितस्य शक्यतावच्छेदकत्वानुपपत्तेर्जातेरप्यभिधानविषयत्वकल्पनापत्तिः । शक्त्येकत्वेऽपि च तत्तत्संबन्धानां प्रतिव्यक्ति कल्पनापत्तेरानन्त्यमेव ।</div>
+  <div class="tr"><p>【問】もし、壺であることなどの類とまったく同じように、まさに一つの表示能力が、「行きわたること（paryāpti）」という結びつきによって、すべての個物に想定され、それの限定者は、壺であることという類である、と言われるなら、</p><p>【答】そのときは、述べられていないものが、表示対象であることの限定者であることは成り立たないので、類も、表示することの対象であると想定することになってしまう。また、表示能力が一つであるとしても、それぞれとの結びつきを、個物ごとに想定することになってしまうので、まさに無数である。</p></div>
+</div>
+<div class="mula" id="b19">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-10-3-1">科段 1.3.10.3.1</a> <span class="pgref">p.144</span></span>
+  <div class="src deva" lang="sa">अथैकव्यक्तिवाचित्वं, ततो घटत्वस्यातिप्रसक्तत्वेन शक्यतावच्छेदकत्वानुपपत्तेः तद्व्यक्तित्वस्यैव शक्यतावच्छेदकत्वं वाच्यम् । तदा च तद्व्यक्तिविषयकशक्तिस्मरणाभावे घटपदादर्थबोधानापत्तिः । वस्तुतस्तु पूर्वोक्तविधया घटत्वं धर्मितावच्छेदकीकृत्य शक्यत्वसंबन्धेन घटपदवत्तानिश्चयत्वेन कारणत्वे कल्पिते यद्यपि शक्यानंत्यं तथापि फलमुखत्वादेव न दोषः, यदि च तद्व्यक्तित्वस्यैव शक्यतावच्छेदकत्वमङ्गीकृत्य एकव्यक्तिक एव शक्तिग्रहः, तथापि शक्तेः संबन्धविधया भानाङ्गीकरणात् तत्वेन रूपेणास्मरणेऽपि न काचित् क्षतिः । अतिप्रसक्तस्यापि च घटत्वादेः तद्वृत्तित्वमात्रेण धर्मितावच्छेदकत्वं नानुपपन्नम् ।</div>
+  <div class="tr"><p>【問】それでは、一つの個物を表示する。</p><p>【答】そのときは、壺であることは、広がりすぎるので、表示対象であることの限定者であることが成り立たないから、その個物であることだけが、表示対象であることの限定者であると、言わなければならない。そしてそのときは、その個物を対象とする表示能力の想起がなければ、「壺」の語から、意味の理解が生じないことになってしまう。</p><p>［しかし］じつのところは、前に述べた仕方で、壺であることを、基体であることの限定者として、表示対象であることという結びつきによって、「『壺』という語をもつことの決定であること」が原因であると想定するとき、たしかに、表示対象は無数であるが、それでも、［無数であることは］果報（結果）に向かうものなので、まさに瑕疵ではない。また、もし、その個物であることだけが、表示対象であることの限定者であると認めて、まさに一つの個物についての表示能力の把握があるとしても、それでも、表示能力は、結びつきとして現れると認めるので、それとしての形で想起しなくても、何の差し支えもない。また、広がりすぎるとしても、壺であることなどは、それにあることだけによって、基体であることの限定者であることが、成り立たないのではない。</p></div><div class="exp"><span class="lbl">解説</span><p>「無数」という批判だけでは前主張は倒れない、と著者は認める。そこで次に、より簡潔な定式化によって勝負する。</p></div>
+</div>
+<div class="mula" id="b20">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-10-3-2">科段 1.3.10.3.2</a> <span class="pgref">pp.144–145</span></span>
+  <div class="src deva" lang="sa">तस्मादेवं परिहर्तव्यम्—घटत्वं धर्मितावच्छेदकीकृत्य शक्यत्वसंबन्धेन घटपदवत्तानिश्चयत्वं कारणतावच्छेदकं, पदत्वं धर्मितावच्छेदकीकृत्य शक्तत्वसंबन्धेन घटवत्तानिश्चयत्वं वा कारणतावच्छेदकमित्यत्र नियामकाभावेन विनिगमनाविरहे सति उभयोः कारणत्वकल्पने व्यभिचारो गौरवापत्तिश्च । अतो लाघवात् पदत्वं धर्मितावच्छेदकीकृत्य शक्तत्वसंबन्धेन घटत्ववत्तानिश्चयस्यैव कारणत्वम् । न चास्मन्मते विनिगमनाविरहः । घटत्वस्य धर्मित्वे निरवच्छिन्नस्य धर्मित्वासंभवात् घटत्वत्वस्य अवच्छेदकत्वे त्वदुक्तरीत्या गौरवापत्तेर्नियामकत्वात् । घटत्वस्य प्रकारत्वे तु जातेः स्वरूपेणैव प्रकारत्वस्य नैयायिकैरप्यङ्गीकारात् । घटत्वत्वस्याप्रवेशेनानन्तव्यक्तिप्रवेशकल्पना अनाशङ्कनीयैव । न च जातेः समवायेनैव स्वरूपेण प्रकारता, न संबन्धान्तरेणेत्यत्र प्रमाणमस्ति । परैरपि तथानभ्युपगमात् । अत एव ‘अनुभवत्वान्ये’ति दीधितिफक्किकाव्याख्यानं ‘अनुभवत्वस्य स्वरूपेण प्रतियोगिविशेषसम्बन्धेन भेदेऽन्वय’ इत्येवं कृतं तट्टिप्पणीकारैः । अतो घटत्व एव शक्तं घटपदं न तु व्यक्ताविति सिद्धम् । एवं च शक्त्यानन्त्यादीनि वार्तिकोक्तानि दूषणानि फलमुखान्यपि न स्वीकृतानि भविष्यन्ति ।</div>
+  <div class="tr"><p>だから、次のように解消すべきである。</p><p>「壺であることを、基体であることの限定者として、表示対象であることという結びつきによって、『壺』という語をもつことの決定であること」が、原因であることの限定者であるのか、それとも、「語であることを、基体であることの限定者として、表示能力をもつものであることという結びつきによって、壺をもつことの決定であること」が、原因であることの限定者であるのか。ここでは、決めるものがないので、決め手がないとき、両方が原因であると想定すれば、逸脱と、煩雑さになってしまう。</p><p>だから、簡潔さから、「語であることを、基体であることの限定者として、表示能力をもつものであることという結びつきによって、壺であることをもつことの決定」だけが、原因である。</p><p>【問】［類を対象とする］我々（あなた）の説でも、決め手がない。</p><p>【答】そうではない。壺であることが基体であるとき、限定者のないものは、基体であることがありえず、「壺であることたること」が限定者であるなら、あなたが述べた仕方で、煩雑になってしまうことが、決めるものだからである。一方、壺であることが、様相（prakāra）であるとき、類は、それ自体の形だけで様相であることが、論理学者たちによっても認められているからである。だから、「壺であることたること」が入らないので、無数の個物が入ると想定することは、まさに疑うことができない。</p><p>また、「類は、内属だけによって、それ自体の形で様相であって、ほかの結びつきによってではない」というここにも、根拠はない。ほかの人々（論理学者）も、そのように認めないからである。だからこそ、「経験であること以外の」という『ディーディティ』の一節の説明は、「経験であることが、それ自体の形で、特定の［関係の］反対項との結びつきによって、差異に連関する」と、このように、それの注の作者たち（Jagadīśa など）によってなされている。</p><p>だから、「壺」の語は、壺であることだけについて表示能力をもち、個物についてではない、ということが成り立った。このように、『ヴァールッティカ』に述べられた、表示能力が無数であることなどの批判は、果報に向かうものであっても、認められないことになろう。</p></div><div class="exp"><span class="lbl">解説</span><p>『ディーディティ』は Raghunātha Śiromaṇi の『タットヴァチンターマニ』注。注の作者 Jagadīśa Tarkālaṃkāra は Khaṇḍadeva とほぼ同時代の人。</p></div>
+</div>
+<h3 class="sub-h" id="h2-2"><span class="snum">2.2</span>「鷹の形に積むべし」<span class="sk" lang="sa">श्येनचितम्</span></h3>
+<div class="mula" id="b21">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-10-3-3">科段 1.3.10.3.3</a> <span class="pgref">pp.145–146</span></span>
+  <div class="src deva" lang="sa">किञ्च व्यक्तिवाचित्ववादिनापि जातिस्तावदवश्यं शब्दाद्भासत इत्यङ्गीकार्यम् । अन्यथा ‘श्येनचितं चिन्वीत’ इति चोदनानुपपत्तिः । तथाहि — श्येनस्यात्र किं करणत्वेनान्वयो धात्वर्थं प्रति? उत कर्मत्वेन? नाद्यः; ‘कर्मण्यग्न्याख्यायाम्’ इति स्मृत्या ‘कर्मणि हन’ इत्येतत्सूत्रगतकर्मोपपदानुवृत्तौ क्विप्प्रत्ययविधानेन श्येनचिच्छब्दस्य कर्मवाचके श्येनपदरूपे उपपदे सति अग्न्याख्यस्थण्डिलसंज्ञायां कर्तव्यायां चिनोतेर्धातोश्चितमिति कर्मणि वाच्ये क्विप्प्रत्यय इत्यर्थावगमेन श्येनस्य कर्मत्वावगमात् करणत्वानुपपत्तिः । ‘तृतीया तत्कृतार्थेन गुणवचनेन’ इत्यादितृतीयासमासलक्षणाभावेन श्येनेन चितमित्येव तृतीयासमासानुपपत्तेरपि श्येनस्य करणत्वानुपपत्तेश्च ।</div>
+  <div class="tr"><p>さらに、個物を表示すると説く者も、類が、まず、必ず、語から現れると認めるべきである。そうでなければ、「鷹の形に積むべし（śyenacitaṃ cinvīta）」（TS 5.4.11.1）という教令が、成り立たない。</p><p>すなわち、ここで、「鷹」は、語根の意味に対して、手段として連関するのか、それとも、目的語としてか。</p><p>前者ではない。「目的語について、火［壇］の名称において」（Pāṇini 3.2.92）というスムリティによって、「目的語について、han は」というこの経にある、目的語の限定の語が続いているとき、kvip 接辞が規定されているので、「śyenacit」の語は、目的語を表示する「鷹」の語の形の限定の語があるとき、「火」という名の祭場の名称をつくるときに、「ci（積む）」という語根から、「積まれたもの」という、目的語が表示対象であるときの kvip 接辞である、という意味が知られる。だから、鷹は目的語であると知られるので、手段であることは、成り立たないからである。また、「具格は、それによってつくられたものを意味する、属性の語と」（同2.1.30）などの、具格の複合語の規則がないので、「鷹によって積まれた」というだけでは、具格の複合語が成り立たないからも、鷹が手段であることは、成り立たないからでもある。</p></div>
+</div>
+<div class="mula" id="b22">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-10-3-3">科段 1.3.10.3.3</a> <span class="pgref">p.146</span></span>
+  <div class="src deva" lang="sa">न द्वितीयः; श्येनव्यक्तेर्जातेर्वा इष्टकाभिः कर्तुमशक्यत्वात् । अतः सादृश्यलक्षणया श्येनसदृशं चीयमानं चयनेन संपादयेदित्येवं चोदनार्थः सम्पद्यते । सादृश्यं च न व्यक्त्या सहोपपद्यते । तद्धि एकव्यक्तिसादृश्यं वा स्यात्? सर्वव्यक्तिसादृश्यं वा? आद्ये अनिर्धारितरूपव्यक्त्यन्तरविलक्षणैकव्यक्तिसादृश्यस्येष्टकाभिरशक्यं संपादनम् । सर्वव्यक्तिसादृश्यं तु तासां परस्परवैलक्षण्यादतीतानागतानां चाग्रहणेन तत्सादृश्याग्रहणादनाशङ्क्यमेव । अतस्तज्जातीयसादृश्यं सम्पादयेदित्यर्थावगमादवश्यं जातिरपि श्येनपदात् प्रतीयत इत्यभ्युपगन्तव्यम् । अतश्च तस्या एव लाघवात् प्रथमोपस्थितत्वाच्च शक्तिविषयत्वोपपत्तौ न गौरवापादकं व्यक्तेः शक्तिविषयत्वकल्पनं प्रमाणवत् ।</div>
+  <div class="tr"><p>後者でもない。鷹の個物、あるいは類を、煉瓦によってつくることは、できないからである。</p><p>だから、類似の間接表示によって、「鷹に似た、積まれるものを、積むことによって、つくり上げるべし」と、このような教令の意味になる。そして、類似は、個物とは、成り立たない。というのも、それは、一つの個物との類似であるか、それとも、すべての個物との類似か。前者なら、形の確定されていない、ほかの個物と異なる、一つの個物との類似を、煉瓦によってつくり上げることは、できない。一方、すべての個物との類似は、それらが互いに異なっており、また、過去と未来のものは把握されないので、それとの類似を把握できないから、まさに疑うこともできない。</p><p>だから、「その類のものとの類似を、つくり上げるべし」という意味が知られるので、必ず、類も、「鷹」の語から理解されると、認めるべきである。だから、簡潔さから、また、最初に心に現れるから、まさにそれが、表示能力の対象であることが成り立つので、煩雑さをもたらす、個物が表示能力の対象であると想定することは、根拠をもたない。</p></div><div class="exp"><span class="lbl">解説</span><p>「鷹の形の火壇」（śyenaciti）の規定を、普遍が語の意味であることの決め手とする議論は、Śabara 以来のもの。</p></div>
+</div>
+</section>
+<section id="s3" class="wrap">
+  <div class="sec-head"><span class="sec-no">3</span><h2>普遍の論題（3）個物はどのようにして理解されるか</h2><span class="sub"><span class="ia" lang="sa">व्यक्तिलाभप्रकारः</span> <span class="pg">経1.3.34–35・pp.146–150</span> <a href="../mimamsakaustubha-kadan.html#k1-3-10-3-4">科段 1.3.10.3.4</a></span></div>
+<h3 class="sub-h" id="h3-1"><span class="snum">3.1</span>普遍と個物は異ならない、という説<span class="sk" lang="sa">अभेदवादः</span></h3>
+<div class="mula" id="b23">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-10-3-4">科段 1.3.10.3.4</a> <span class="pgref">pp.146–147</span></span>
+  <div class="src deva" lang="sa">कथं तर्हि व्यक्तिलाभः? तदुच्यते—जातेर्व्यक्त्या सहाभेदस्याप्यभ्युपगमात् । यथाहि पटे पटत्वं, इह शुक्लत्वं इत्यादि प्रतीत्या अयुतसिद्धयोः भेदः, तथा अयं गौः अयं शुक्लः इत्यादिप्रतीत्याऽभेदस्यापि सिद्धेः । न चैवं व्यक्त्यभेदे जातेरनित्यत्वापत्तेः । जात्यात्मना नित्यत्वेऽपि व्यक्त्यात्मनाऽनित्यत्वस्यास्माकमपीष्टत्वात् । अतश्च घटादिपदानां जातिवाचित्वेऽपि व्यक्त्यभेदात् जातेः जात्यैव व्यक्तिप्रतीतिसिद्धिः । न चैवं अभेदाङ्गीकारे व्यक्तेरपि वाच्यत्वापत्तेरधिकरणवैयर्थ्यापत्तिः । व्यक्तेर्वाच्यत्वेऽपि न व्यक्त्यात्मना वाच्यत्वम् । अपि तु जात्यात्मनेत्येवं तत्सार्थक्योपपत्तेः । तदेतन्मतं न्यायसुधायां तावन्मुख्यत्वेनैव लिखितम् । भवदेवस्तु जातिव्यक्त्योरभेदेऽपि जातिशक्तेरेव साक्षाद्विषयतासम्बन्धेन जातिसम्बन्धेऽपि उद्देश्यताख्यविषयतया व्यक्त्यायस्ति सम्बन्धः । सर्वैर्व्यक्तिप्रतीतिमुद्दिश्यैव शब्दप्रयोगात् । अतश्च यथैव ‘यजेत स्वर्गकाम’ इत्यत्र एकैव यागकृतिः यागविषयिणी स्वर्गोद्देश्यका चेति न भेदं प्रतिपद्यते, उभयोत्पादिका च भवति, तथैव एकैव घटपदशक्तिः घटत्वविषयिणी घटोद्देश्यका चेति न तस्यां भेदः, एकस्या एव चोभयप्रत्यायकत्वं न विरुध्यते । अतः शक्तिज्ञानस्यैव कार्यतावच्छेदकं जातिशाब्दबोधत्ववत् व्यक्तिशाब्दबोधत्वमपीत्याह ।</div>
+  <div class="tr"><p>【問】それなら、どうして、個物が得られるのか。</p><p>【答】それを述べる。［『ニヤーヤスダー』の説では］類は、個物と異ならないことも認めるからである。すなわち、「布に、布であることがある」「ここに、白であることがある」などの理解によって、不可分に成り立つ二つのものには、違いがある。それと同じように、「これは牛である」「これは白い」などの理解によって、違いのないことも、成り立つからである。</p><p>【問】そうであれば、個物と異ならないなら、類が、無常になってしまう。</p><p>【答】そうではない。類自体としては常であるとしても、個物自体としては無常であることは、我々も望むところだからである。だから、「壺」などの語は、類を表示するとしても、類は、個物と異ならないので、まさに類によって、個物の理解が成り立つ。</p><p>【問】そのように、違いがないと認めるなら、個物も、表示対象になってしまうので、この論題が、無駄になってしまう。</p><p>【答】そうではない。個物が表示対象であるとしても、個物自体として表示対象なのではなく、類自体としてだけである、と、このように、それが意味をもつことが成り立つからである。この説が、『ニヤーヤスダー』で、まず、主要なものとして、書かれている。</p><p>一方、Bhavadeva は［言う］。「類と個物とが異ならないとしても、類の表示能力だけが、直接に、対象であることの結びつきによって、類と結びつくとしても、『目指されること』という名の対象性によって、個物とも結びつく。すべての人は、個物の理解だけを目指して、語を用いるからである。だから、『天界を望む者は、祭るべし』というここで、まさに一つの、祭祀の意志的努力が、祭祀を対象とし、天界を目指すものとして、違いを得ることなく、また、両方を生み出すものとなる。それとまったく同じように、まさに一つの、『壺』の語の表示能力が、壺であることを対象とし、壺を目指すものとして、それに違いはなく、まさに一つのものが、両方を理解させることは、矛盾しない。だから、表示能力の知そのものの、結果であることの限定者は、『類の、言葉による理解であること』と同じように、『個物の、言葉による理解であること』でもある」と。</p></div>
+</div>
+<h3 class="sub-h" id="h3-2"><span class="snum">3.2</span>一つの能力が両方を理解させる、という説<span class="sk" lang="sa">उभयबोधवादः</span></h3>
+<div class="mula" id="b24">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-10-3-4-2">科段 1.3.10.3.4.2</a> <span class="pgref">p.147</span></span>
+  <div class="src deva" lang="sa">अन्ये तु—कार्यतावच्छेदकद्वयकल्पने गौरवात् जातिव्यक्तिबोधस्य च क्रमिकत्वाननुभवात् क्रमिकत्वाङ्गीकारे च वैशिष्ट्यबोधाभावेन निर्विकल्पकस्वरूपत्वापत्तेः पूर्वोक्तघटत्ववत्ताज्ञानरूपस्य कारणस्य घटत्वविशिष्टशाब्दबोधत्वमेव कार्यतावच्छेदकम् । अतश्चैकयैव शक्त्या उभयबोधोपपत्तिरित्याहुः ।</div>
+  <div class="tr"><p>一方、ほかの人々は言う。「結果であることの限定者を二つ想定すれば、煩雑なので、また、類と個物との理解が、順次にあることは経験されず、順次にあると認めるなら、［両者の］限定関係の理解がないので、無分別［知］の形になってしまう。だから、前に述べた、壺であることをもつことの知の形の原因は、『壺であることに限定されたものの、言葉による理解であること』だけが、結果であることの限定者である。だから、まさに一つの表示能力によって、両方の理解が成り立つ」と。</p></div>
+</div>
+<div class="mula" id="b25">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-10-3-4-2">科段 1.3.10.3.4.2</a> <span class="pgref">p.147</span></span>
+  <div class="src deva" lang="sa">तन्न; तथा सति ‘चतुरो मुष्टीन्निर्वपति’ ‘अरुणया क्रीणाति’ ‘पशुना यजेत’ इत्यादौ विशेष्यभूतायां व्यक्तावेव करणत्वान्वयद्वारा क्रियान्वयसम्भवेन विशेषणभूतयोर्जातिगुणयोः करणत्वान्वयाभावप्रसङ्गेन क्रियान्वयानापत्तिप्रसङ्गात् । विशेष्यभूतमुष्ट्याद्यन्वयद्वारैव क्रियान्वयाभ्युपगमे तु ‘सप्तदशशरावश्चरुः’ इत्यत्र निर्वापे जघन्यमुष्टिलोपेन प्रथमोपस्थितचतुःसंख्यानुग्रहो दशमे वक्ष्यमाणो न सिध्येत् । जघन्यस्यापि प्रधानस्यानुग्राह्यत्वेन मुष्ट्यनुग्रहस्यैव न्याय्यत्वापत्तेः ।</div>
+  <div class="tr"><p>それは正しくない。そうであれば、「四つかみを取り出す」「赤い［牛］によって買う」「獣によって祭るべし」などで、限定されるものとなった個物だけが、手段であることと連関するのを通じて、行為との連関がありうるので、限定となった類と属性とは、手段であることとの連関がないことに陥るから、行為との連関がないことになることに、陥るからである。</p><p>一方、限定されるものとなった、［四］つかみなどとの連関を通じてだけ、行為との連関を認めるなら、「十七 śarāva の粥」というここで、取り出しについて、後にある「つかみ」を失わせて、最初に心に現れた「四」という数を優遇することが、第十［課］で述べられるであろうが、それは成り立たないであろう。後にあるとしても、主要なものが優遇されるべきなので、「つかみ」を優遇することだけが、理に適うことになってしまうからである。</p></div>
+</div>
+<h3 class="sub-h" id="h3-3"><span class="snum">3.3</span>著者の説：個物は間接表示による<span class="sk" lang="sa">व्यक्तिलक्षणा</span></h3>
+<div class="mula" id="b26">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-10-3-4-3">科段 1.3.10.3.4.3</a> <span class="pgref">p.147</span></span>
+  <div class="src deva" lang="sa">अत एवं परिहर्तव्यम्—घटपदत्वं धर्मितावच्छेदकीकृत्य घटत्ववत्ताज्ञानस्य कार्यतावच्छेदकं घटत्वजातिविषयशाब्दबोधत्वमेव, लाघवात् । व्यक्तिबोधस्तु लक्षणयापि नानुपपन्नः ।</div>
+  <div class="tr"><p>だから、次のように解消すべきである。「壺」の語であることを、基体であることの限定者として、壺であることをもつことの知の、結果であることの限定者は、「壺であることという類を対象とする、言葉による理解であること」だけである。簡潔だからである。一方、個物の理解は、間接表示によっても、成り立たないのではない。</p></div>
+</div>
+<div class="mula" id="b27">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-10-3-4-4">科段 1.3.10.3.4.4</a> <span class="pgref">pp.147–148</span></span>
+  <div class="src deva" lang="sa">नचैवं एकस्मिन् पदे वृत्तिद्वयविरोधः । स हि एकबोधजनने वा आपाद्यते,? बोधद्वयजनने वा? अन्त्येऽपि बोधयोः यौगपद्ये? क्रमिकत्वे वा? न तावदाद्यौ, अनङ्गीकारात् । न तृतीयः, शक्यार्थस्य पदान्तरार्थान्वयप्रमितेः प्रागेव लक्षणाङ्गीकारात् । यथैव गङ्गापदाच्छक्यप्रवाहोपस्थितावपि तस्य घोषाद्यन्वयप्रमितेः प्रागेवानुपपत्या तीरलक्षणायामपि न वृत्तिद्वयविरोधः; अत एव न तत्र दूषकताबीजं ‘सकृच्छ्रुतं पदं सकृदेवार्थं प्रत्याययती’ त्येवंविधनियमभङ्गरूपं समस्ति, अपि तु अन्वयप्रमोत्तरकालं तस्यैव पदस्य यत्र वृत्त्यन्तरेणार्थान्तरप्रत्यायकत्वं तत्रैव तत्, एवमिहापि शक्त्या जात्युपस्थितावपि तस्याः कर्मत्वाद्यन्वयप्रमितेः प्रागेवानुपपत्तिवशात् व्यक्तिलक्षणायामपि न क्रमिकवृत्तिद्वयविरोधेन तावद्दूषकताबीजम्, अत एव यत्र करणत्वान्वये नानुपपत्तिः तत्र जातिगुणयोरपि करणत्वान्वयद्वारा क्रियान्वयोपपत्तेर्न लक्षितव्यक्तेस्तदन्वय इत्यनुपदमेव वक्ष्यते । न च क्रमिकबोधद्वयाङ्गीकरणे वैशिष्ट्यबोधाभावेन निर्विकल्पकरूपत्वापत्तिः । इष्टापत्तेः । अत एव निर्विकल्पकरूपायाः पदार्थोपस्थितेः कथं अन्वयशाब्दबोधजनकत्वमित्यप्यपास्तम् । बाधकाभावात् । अत एव परैरपि औपादानिकशक्तिवादिमते आकाशादिपदान्निर्विकल्पकरूपाया गगनादिव्यक्त्युपस्थितेरेव अन्वयशाब्दबोधजनकत्वमङ्गीकृतम् । तत्सुतरामस्माकं निष्प्रकारकजातिबोधस्य अन्वयशाब्दबोधजनकत्वोपपत्तिः इत्यलं विस्तरेण ।</div>
+  <div class="tr"><p>【問】そうであれば、一つの語に、二つの働きの矛盾がある。</p><p>【答】そうではない。というのも、それは、一つの理解を生み出すときに迫られるのか、それとも、二つの理解を生み出すときか。後者としても、二つの理解が同時であるときか、それとも、順次であるときか。</p><p>まず、最初の二つではない。認めないからである。第三でもない。表示対象の意味が、ほかの語の意味と連関することの正しい認識より、まさに前に、間接表示を認めるからである。</p><p>「ガンジス川」の語から、表示対象である流れが心に現れても、それが、牛飼いの村などと連関することの正しい認識より、まさに前に、［連関が］成り立たないことによって、岸を間接表示するとしても、二つの働きの矛盾はない。だからこそ、そこには、瑕疵であることの種である、「一度聞かれた語は、一度だけ意味を理解させる」という、このような制限が破れることの形のものは、ない。そうではなく、連関の正しい認識の後の時に、まさにその語が、別の働きによって、別の意味を理解させるところ、そこにだけ、それ（瑕疵）がある。それとまったく同じように、ここでも、表示能力によって、類が心に現れても、それが、目的語であることなどと連関することの正しい認識より、まさに前に、成り立たないことの力から、個物を間接表示するとしても、順次の二つの働きの矛盾によって、瑕疵であることの種があるのではない。</p><p>だからこそ、手段であることとの連関について、成り立たないことがないところ、そこでは、類と属性とも、手段であることとの連関を通じて、行為との連関が成り立つので、間接表示された個物が、それと連関するのではない、ということが、すぐ後で、まさに述べられるであろう。</p><p>【問】順次の二つの理解を認めるなら、限定関係の理解がないので、無分別［知］の形になってしまう。</p><p>【答】そうではない。それは望むところだからである。だからこそ、「無分別［知］の形の、語の意味が心に現れることが、どうして、連関の、言葉による理解を生み出すのか」ということも、退けられた。妨げるものがないからである。だからこそ、ほかの人々も、「取り上げによる表示能力」を説く者の説で、「虚空（ākāśa）」などの語から、無分別［知］の形の、虚空などの個物が心に現れることだけが、連関の、言葉による理解を生み出すと、認めている。だから、なおさら、我々にとって、様相のない類の理解が、連関の、言葉による理解を生み出すことが成り立つ。これ以上、詳しく述べることはない。</p></div>
+</div>
+<div class="mula" id="b28">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-10-3-4-4">科段 1.3.10.3.4.4</a> <span class="pgref">p.148</span></span>
+  <div class="src deva" lang="sa">सूत्रं तु आकृतिपदाभिधेया जातिरेव घटादिपदवाच्या चयनादिक्रियायाः सादृश्यरूपार्थघटकत्वादिति व्याख्येयम् ॥</div>
+  <div class="tr"><p>一方、経は、「『普遍（ākṛti）』の語の表示対象である類だけが、『壺』などの語の表示対象である。［火壇を］積むことなどの行為について、類似という形の目的（意味）の成り立ちに入るから」と説明すべきである。</p></div>
+</div>
+<h3 class="sub-h" id="h3-4"><span class="snum">3.4</span>行為・数・同格は、個物を介して成り立つ<span class="sk" lang="sa">सर्वोपपत्तिः</span></h3>
+<div class="mula sutra" id="b29">
+  <span class="ref">MS 1.3.34 <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-10-3-5">科段 1.3.10.3.5</a> <span class="pgref">p.148</span></span>
+  <div class="src deva" lang="sa">न क्रिया स्यादिति चेदर्थान्तरे विधानम्, न द्रव्यमिति चेत् ॥ १-३-३४ ॥</div>
+  <div class="tr"><p>［普遍なら］行為がないことになろう、と言うなら。また、別のものについての規定と、「物体が」と［いう同格とがないことになろう］、と言うなら。</p></div>
+</div>
+<div class="mula" id="b30">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-10-3-5">科段 1.3.10.3.5</a> <span class="pgref">p.148</span></span>
+  <div class="src deva" lang="sa">ननु जातिरेव वाच्येति चेदुच्येत ततोऽवघातादिक्रियान्वयः तथा अर्थान्तरे विधानं ‘अन्यं तद्वर्णं, तद्वयसमालभेत’ इत्यनेन अतिदेशप्राप्तस्य हविर्नाशादिनिमित्तकाज्यप्रतिनिधिनियमस्य बाधेन न्यायप्राप्तान्यपश्वालम्भनप्रतिप्रसवविधानं न स्यात् । तथा द्रव्याश्रयगुणवाचिपदसामानाधिकरण्यं च न स्यात् इत्यनुभाषणमिदं सूत्रम् ॥</div>
+  <div class="tr"><p>【問】「類だけが表示対象である」と、もし言うなら、そのときは、搗くことなどの行為との連関が、ないことになろう。同じように、「別のものについての規定」、すなわち、「それと同じ色で、それと同じ年の、別の［獣］を捕らえるべし」という［文］によって、類推適用によって得られた、供物が失われたことなどを機縁とする、バターという代わりの制限を取り消して、原理によって得られた、別の獣を捕らえることを再び認める規定が、ないことになろう。同じように、物体を拠り所とする、属性を表示する語との同格も、ないことになろう──と、これは、［異論を］提示する経である。</p></div>
+</div>
+<div class="mula sutra" id="b31">
+  <span class="ref">MS 1.3.35 <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-10-3-6">科段 1.3.10.3.6</a> <span class="pgref">p.149</span></span>
+  <div class="src deva" lang="sa">तदर्थत्वात्प्रयोगस्याविभागः ॥ १-३-३५ ॥</div>
+  <div class="tr"><p>［普遍は］それ（個物）のためであるから、使用に、齟齬はない。</p></div>
+</div>
+<div class="mula" id="b32">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-10-3-6">科段 1.3.10.3.6</a> <span class="pgref">p.149</span></span>
+  <div class="src deva" lang="sa">सर्वं चेदं लक्षितव्यक्तिमादायोपपन्नम् । अवघातादिक्रियान्वयो हि यद्यपि जातेरयोग्यः तथापि लक्षितव्यक्तेरुपपन्न एव ।</div>
+  <div class="tr"><p>これらはすべて、間接表示された個物を取り上げて、成り立つ。というのも、搗くことなどの行為との連関は、たしかに、類には適さないが、それでも、間接表示された個物には、まさに成り立つ。</p></div>
+</div>
+<div class="mula" id="b33">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-10-3-6">科段 1.3.10.3.6</a> <span class="pgref">p.149</span></span>
+  <div class="src deva" lang="sa">तथा कारकेऽपि क्रियाजन्यफलाश्रयत्वादिलक्षणे कर्मादिरूपे अधिकरणादिरूपे वा यत्र जातेरमूर्तत्वादवघातक्रियाजन्यफलरूपवितुषीभावाश्रयत्वाद्ययोगेनानन्वयः तत्र जातिलक्षितव्यक्तेरेव कर्मत्वाद्यन्वयद्वारा क्रियान्वयः, न तु जातेः । जातिस्तु तत्र व्यक्तिपरिचयोपायत्वादेव विवक्षितेति द्रष्टव्यम् ।</div>
+  <div class="tr"><p>同じように、行為から生じる果報の拠り所であることなどを特徴とする、目的語などの形の、あるいは、場所などの形の、行為参与者についても、類は形がないので、搗く行為から生じる果報の形をとる、籾殻が除かれることの拠り所であることなどが適さないから、連関しないところ、そこでは、類によって間接表示された個物だけが、目的語であることなどとの連関を通じて、行為と連関するのであって、類がではない。一方、類は、そこでは、個物を知る手段であることだけから、意図されている、と見るべきである。</p></div>
+</div>
+<div class="mula" id="b34">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-10-3-6-1">科段 1.3.10.3.6.1</a> <span class="pgref">p.149</span></span>
+  <div class="src deva" lang="sa">यत्र तु ‘पशुना यजेत’ ‘अरुणया क्रीणाति’ इत्यादौ करणत्वश्रवणं तत्र व्यापारवदसाधारणकारणत्वरूपस्य करणत्वस्यार्थाक्षिप्तद्रव्यपरिच्छेदरूपव्यापारद्वारेण काष्ठानामिव ज्वालाद्वारेण जातिगुणयोरेव संभवात् तद्वारेण च क्रियान्वयस्यापि संभवेन तत्र क्रियान्वयार्थं व्यक्तिलक्षणाशाब्दबोधः, किन्तु ज्वालाया इव आर्थिक एव तस्य क्रियान्वयो विशिष्टविधाविव विशेषणस्य ।</div>
+  <div class="tr"><p>一方、「獣によって祭るべし」「赤い［牛］によって買う」などで、手段であることが聞かれるところ、そこでは、「働きをもつ、固有の原因であること」という形の、手段であることが、意味によって引き込まれた物体を限定することの形の働きを通じて、薪が炎を通じて［料理の手段である］のと同じように、類と属性とだけにありうる。また、それを通じて、行為との連関もありうるので、そこでは、行為との連関のために、個物の間接表示による、言葉による理解があるのではなく、炎のように、それ（個物）の行為との連関は、まさに意味によるものである。限定されたものの規定における、限定［の規定］のように。</p></div>
+</div>
+<div class="mula" id="b35">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-10-3-6-2">科段 1.3.10.3.6.2</a> <span class="pgref">p.149</span></span>
+  <div class="src deva" lang="sa">एवं लिङ्गसंख्ययोरपि समानाभिधानश्रुत्या अधिकरणादिकारकस्थले स्वलक्षितव्यक्तेरेव कारकान्वयः । स्वस्य तु व्यक्तिपरिचायकत्वमात्रम् । पार्ष्ठिकश्च तत्र प्रातिपदिकार्थलक्षितव्यक्त्यभेदेन । करणकारकस्थले तु लिङ्गसंख्ययोरेवार्थिकद्रव्यपरिच्छेदरूपव्यापारद्वारेण करणत्वान्वयः । पार्ष्ठिकश्च प्रातिपदिकार्थाभ्यां जातिगुणाभ्यां एकार्थसमवायलक्षणः सम्बन्ध इति द्रष्टव्यम् ।</div>
+  <div class="tr"><p>同じように、性と数とも、同じ［語尾］によって表示されるという明言によって、場所などの行為参与者の場合には、自らが［限定する］、間接表示された個物だけが、行為参与者と連関する。一方、自らは、個物を知らせるだけである。そしてそこでは、語幹の意味によって間接表示された個物との、違いのないこととして、背後の［連関が］ある。</p><p>一方、手段という行為参与者の場合には、性と数とだけが、意味による、物体を限定することの形の働きを通じて、手段であることと連関する。そして、語幹の意味である類と属性とに対して、「一つの事物に内属すること」を特徴とする、背後の結びつきがある、と見るべきである。</p></div>
+</div>
+<div class="mula" id="b36">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-10-3-6-2">科段 1.3.10.3.6.2</a> <span class="pgref">p.149</span></span>
+  <div class="src deva" lang="sa">शुक्लादिपदानां शुक्लत्वादिजातिवाचित्वपक्षे तु एकार्थसमवेतवृत्तित्वरूपः पार्ष्ठिकसंबन्धोऽवगन्तव्यः । नचैवं विभक्त्यर्थस्य प्रकृत्यभिधेयार्थान्वयित्वव्युत्पत्तिभङ्गः । गङ्गायां घोष इत्यादौ लक्ष्येऽप्यर्थे अधिकरणत्वाद्यन्वयदर्शनेन तादृशव्युत्पत्तेरेवासिद्धेः । अतो वृत्त्या प्रकृत्युपस्थापितार्थान्वयित्वमेव विभक्त्यर्थस्य क्वचिदाद्यबोधे क्वचिच्च पार्ष्ठिकबोधे व्युत्पत्तिसिद्धमित्येव फलबलेन कल्पनीयम् ।</div>
+  <div class="tr"><p>一方、「白い」などの語が、白であることなどの類を表示するという主張では、「一つの事物に内属するものにあること」という形の、背後の結びつきを、知るべきである。</p><p>【問】そうであれば、「語尾の意味は、語幹の表示対象の意味と連関する」という、語の理解の規則が、破れてしまう。</p><p>【答】そうではない。「ガンジス川に牛飼いの村が」などで、間接表示された意味についても、場所であることなどとの連関が見られるので、そのような規則そのものが、成り立っていないからである。だから、「語尾の意味は、［語の］働きによって、語幹が心に現れさせた意味と連関すること」だけが、ある場合には、最初の理解において、ある場合には、背後の理解において、語の理解の規則として成り立っている、と、果報の力によって、想定すべきである。</p></div>
+</div>
+<div class="mula" id="b37">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-10-3-6-2">科段 1.3.10.3.6.2</a> <span class="pgref">pp.149–150</span></span>
+  <div class="src deva" lang="sa">यदापि चार्थस्य लक्षकत्वपक्षे लक्ष्यस्याशाब्दस्य विभक्त्यर्थानन्वय इत्युक्तम् तदप्यस्मिन्पक्षे तात्पर्याख्यवृत्तिविषयत्वेन शाब्दत्वस्य लक्ष्येऽपि स्थापयिष्यमाणत्वादकिञ्चित्करम् ।</div>
+  <div class="tr"><p>また、「意味が間接表示するものであるという主張では、間接表示されるべき、言葉によらないものは、語尾の意味と連関しない」と言われた、それも、この主張では、趣旨という名の働きの対象として、間接表示されるべきものについても、言葉によるものであることが、確立されるであろうから、何にもならない。</p></div>
+</div>
+<div class="mula" id="b38">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-10-3-6-3">科段 1.3.10.3.6.3</a> <span class="pgref">p.150</span></span>
+  <div class="src deva" lang="sa">एवं ‘अन्यं तद्वर्णं तद्वयसम्’ इत्यादौ अन्योन्याभावरूपस्य भेदस्य पशुपदलक्षितव्यक्तिप्रतियोगिकत्वमुपपादनीयम् । तथा सामानाधिकरण्यमपि गौः शुक्ल इत्यादौ शुक्लपदस्य गुणवाचित्वे लक्षणया शुक्लत्वजातिवाचित्वे लक्षितलक्षणयोपपादनीयम् । न चैवं जातिवाचिनामपि पदानां लक्षणया व्यक्तिपरत्वमङ्गीकृत्य सामानाधिकरण्योपपत्तौ पटत्वादिपदानामपि तदापत्तिः । रूपं घट इतिवदप्रयुक्तलक्षणाङ्गीकारेण तदनापत्तेः ।</div>
+  <div class="tr"><p>同じように、「それと同じ色で、それと同じ年の、別の」などで、相互の非存在（anyonyābhāva）の形の、差異は、「獣」の語によって間接表示された個物を、反対項とするものとして、根拠づけるべきである。</p><p>同じように、「白い牛」などの同格も、「白い」の語が、属性を表示するなら、間接表示によって、白であることという類を表示するなら、間接表示を重ねた間接表示（lakṣitalakṣaṇā）によって、根拠づけるべきである。</p><p>【問】このように、類を表示する語も、間接表示によって個物を意味すると認めて、同格が成り立つなら、「布であること（paṭatva）」などの語も、それになってしまう。</p><p>【答】そうではない。「壺は色である」というのと同じように、用いられていない間接表示は認めないので、それにはならないからである。</p></div>
+</div>
+<div class="mula" id="b39">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-10-3-6-3">科段 1.3.10.3.6.3</a> <span class="pgref">p.150</span></span>
+  <div class="src deva" lang="sa">अतः सर्वस्याप्यस्य लक्षितव्यक्तिद्वारकत्वादवघाताद्यनुष्ठानरूपस्य प्रयोगस्य तथा विभक्तिप्रयोगस्य अन्यपदप्रयोगस्य सामानाधिकरण्यप्रयोगस्य वाऽविभागः नासम्बद्धत्वम् इति सूत्रार्थः । अतः सिद्धमाकृतेरेव शब्दार्थत्वात् व्यक्तिशब्दार्थस्मृतेरप्रामाण्यम् ॥</div>
+  <div class="tr"><p>だから、このすべては、間接表示された個物を通じるので、搗くことなどの実行の形の使用にも、また、語尾の使用にも、「別の」という語の使用にも、同格の使用にも、齟齬がなく、つじつまが合わないことはない、というのが経の意味である。</p><p>だから、普遍だけが、語の意味であるので、「個物が語の意味である」という［Kātyāyana などの］スムリティは、認識根拠でない、ということが成り立った。</p></div>
+</div>
+<div class="mula" id="b40">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-10-3-6-3">科段 1.3.10.3.6.3</a> <span class="pgref">p.150</span></span>
+  <div class="src deva" lang="sa">इत्याकृत्यधिकरणम् ॥</div>
+  <div class="tr"><p>以上、普遍の論題。</p></div>
+</div>
+</section>
+<section id="s4" class="wrap">
+  <div class="sec-head"><span class="sec-no">4</span><h2>章の結び</h2><span class="sub"><span class="ia" lang="sa">पादोपसंहारः</span> <span class="pg">p.150</span> <a href="../mimamsakaustubha-kadan.html#k1-3-10-4">科段 1.3.10.4</a></span></div>
+<div class="mula" id="b41">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-10-4">科段 1.3.10.4</a> <span class="pgref">p.150</span></span>
+  <div class="src deva" lang="sa">मीमांसाम्बुनिधिं प्रमथ्य विविधैर्न्यायोच्चयैर्निर्झरैः । कृत्वा जैमिनिसूत्रमन्दरममुं वेदं तथा वासुकिम् । यद्धालाहलसंज्ञमेवं कलितं ग्रन्थान्तरं सज्जनैः श्रीकृष्णस्य तु भूषणाय स परं यः कौस्तुभाख्यो मणिः ॥</div>
+  <div class="tr"><p>ミーマーンサーの海を、種々の原理の積み重ねという水流によって、Jaimini の経をマンダラ山とし、かのヴェーダを［蛇王］ヴァースキとして攪拌し、「ハーラーハラ（毒）」の名に当たるものとして、ほかの書物が、賢者たちによって集められた。一方、Śrīkṛṣṇa（Viṣṇu）の飾りのために、カウストゥバ（『カウストゥバ』）という名の宝珠、それが、最高のものである。</p></div><div class="exp"><span class="lbl">解説</span><p>乳海攪拌の神話による書名の説明。攪拌によって猛毒ハーラーハラと宝珠カウストゥバが生じ、宝珠は Viṣṇu の胸を飾った。偈は一部の読みが不確かで、大意による（試読）。</p></div>
+</div>
+<div class="mula" id="b42">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-10-4">科段 1.3.10.4</a> <span class="pgref">p.150</span></span>
+  <div class="src deva" lang="sa">श्रीरुद्रदेवसूनोः कृतिरेषा खण्डदेवस्य ।</div>
+  <div class="tr"><p>これは、Rudradeva の息子、Khaṇḍadeva の著作である。</p></div>
+</div>
+<div class="mula" id="b43">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-10-4">科段 1.3.10.4</a> <span class="pgref">p.150</span></span>
+  <div class="src deva" lang="sa">मीमांसाकौस्तुभाख्या प्रथमाध्याये तृतीयोङ्घ्रिः ॥</div>
+  <div class="tr"><p>「ミーマーンサーカウストゥバ」という名の、第一課における、第三章。</p></div>
+</div>
+<div class="mula" id="b44">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-10-4">科段 1.3.10.4</a> <span class="pgref">p.150</span></span>
+  <div class="src deva" lang="sa">इति श्रीपूर्वोत्तरमीमांसापारवारपारीणधुरीणश्रीरुद्रदेवसूनुश्रीखण्डदेवस्य कृतौ मीमांसाकौस्तुभे प्रथमाध्यायस्य तृतीयः पादः ॥</div>
+  <div class="tr"><p>以上、前・後の両ミーマーンサーの海の彼岸に達した者たちの先頭に立つ、Rudradeva の息子 Khaṇḍadeva の著作『ミーマーンサーカウストゥバ』における、第一課の第三章。</p></div>
+</div>
+<div class="mula" id="b45">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-10-4">科段 1.3.10.4</a> <span class="pgref">p.150</span></span>
+  <div class="src deva" lang="sa">शुभमस्तु</div>
+  <div class="tr"><p>吉祥あれ。</p></div>
+</div>
+</section>
+
+<footer class="wrap">
+  <p><strong>テキストについて</strong>　底本：<i>The Mīmāṃsā-Kaustubha by Khaṇḍa Deva</i>, ed. A. Chinnaswami Sastri and Pattabhirama Sastri, Chowkhamba Sanskrit Series, Benares 1933。編者の脚注は省いた。</p>
+  <p>和訳と解説はこのページのためにサンスクリットから作成した。本冊は刊本 pp.140–150。前の冊は pp.123–139。次の冊から第1課第4章（名称の章）。</p>
+</footer>
+</main>
+<p class="bt-nav" style="font-family:'Zen Kaku Gothic New',sans-serif;font-size:.9rem;margin:1rem max(1rem,calc(50% - 23rem));padding:0;display:flex;justify-content:space-between;margin-top:2rem;margin-bottom:2rem"><a href="part18.html">← 第18冊</a><a href="index.html">目次</a><span></span></p>
+</body>
+</html>
