@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mīmāṃsākaustubha 対訳（二十）名称の認識根拠性・Udbhid の論題</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Devanagari:wght@400;600&display=swap">
+<style>
+
+/* Layout: 読み物の1カラム（約44em）。図と表は同じ幅の白いパネル。節はテキストの頁順に並べ、各節の頭に原典の頁番号を置く。 */
+:root{
+  --paper:#F2F4F6; --card:#FFFFFF; --ink:#17212B; --muted:#56616E; --line:#D3D9E0;
+  --accent:#0E6673; --accent-soft:#DCEEF0;
+  --jati:#B0432B; --jati-soft:#F8E2DB;
+  --ans:#2C7A4B; --ans-soft:#DDF0E3;
+  --gold:#8F6400; --gold-soft:#F6EBCF;
+  --band:#E5EAF0; --tz:#6A4C9C;
+  --f-display:"Gentium Book Plus","Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-body:"Gentium Book Plus","Zen Kaku Gothic New","Hiragino Sans","Yu Gothic","Noto Sans JP",serif;
+  --f-ia:"Gentium Book Plus","Noto Serif","Times New Roman",serif;
+  --measure:44em;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; --tz:#B9A2EE; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; --tz:#B9A2EE; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.9;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:var(--measure);margin-inline:auto}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.35;margin:0}
+h2{font-size:clamp(1.5rem,4.2vw,2rem);font-weight:800}
+h3{font-size:1.18rem;font-weight:800;margin-top:2.2em;margin-bottom:.5em}
+p{margin:0 0 1em}
+a{color:var(--accent)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+i,.ia{font-family:var(--f-ia)}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;color:var(--accent);font-weight:700}
+.muted{color:var(--muted)}
+.cap{font-size:.86rem;color:var(--muted);line-height:1.75}
+
+/* nav */
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line);
+  margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));
+  padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:auto;white-space:nowrap}
+nav.toc ol{list-style:none;margin:0 auto;padding:0;display:flex;gap:6px;max-width:var(--measure)}
+nav.toc a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-size:.84rem;
+  padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+nav.toc a b{font-family:var(--f-ia);color:var(--accent);font-weight:700}
+
+/* hero */
+header.hero{padding-block:44px 8px}
+.hero h1{font-size:clamp(2.3rem,8vw,3.6rem);font-weight:800;letter-spacing:.01em;margin-block:.2em .15em;font-family:var(--f-ia)}
+.hero .sub{font-family:var(--f-display);font-size:1.18rem;font-weight:600;margin-bottom:1.1em}
+.sample{display:inline-block;font-size:.8rem;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:6px;padding:2px 10px;margin-bottom:1em}
+
+section{padding-block:48px 8px;border-top:1px solid var(--line);margin-top:36px}
+section.first{border-top:0;margin-top:8px}
+.sec-head{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:baseline;margin-bottom:1em}
+.sec-no{font-family:var(--f-display);font-weight:800;font-size:2.4rem;line-height:1;color:var(--accent)}
+.sec-head .sub{grid-column:1 / -1;color:var(--muted);font-size:.92rem;margin-top:6px}
+.pg{font-family:var(--f-ia);font-size:.8rem;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:1px 7px;margin-right:6px;white-space:nowrap}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:12px;margin:0}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-width:0}
+.facts dt{font-size:.76rem;letter-spacing:.12em;color:var(--accent);font-weight:700}
+.facts dd{margin:4px 0 0;line-height:1.7}
+.facts small{color:var(--muted);font-size:.84rem}
+
+/* source text */
+.mula{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px 10px 10px 4px;padding:12px 16px;margin-block:1.2em}
+.mula .src{font-family:var(--f-ia);font-size:1.08rem;line-height:1.75}
+.mula .tr{font-size:.95rem;margin-top:6px;color:var(--ink)}
+.mula .ref{font-size:.76rem;letter-spacing:.08em;color:var(--muted);font-weight:700;display:block;margin-bottom:2px}
+.mula.sutra{border-left-color:var(--gold)}
+.mula.sutra .src{font-weight:700}
+
+/* tables */
+.tbl{overflow-x:auto;margin-block:1.2em 1.6em;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.65}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+thead th{font-size:.78rem;letter-spacing:.06em;color:var(--muted);background:var(--band);font-weight:700;white-space:nowrap}
+td.k{font-weight:700}
+td.k i{white-space:nowrap}
+td .sm{display:block;font-size:.8rem;color:var(--muted);font-weight:400}
+.tbl.min table{min-width:640px}
+tr.grp td{background:var(--band);font-weight:700;font-size:.8rem;letter-spacing:.04em}
+tr.here td{background:var(--gold-soft)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--f-ia)}
+
+/* pills */
+.pill{display:inline-block;font-size:.74rem;font-weight:700;padding:0 8px;border-radius:999px;white-space:nowrap;line-height:1.8}
+.pill.j{background:var(--jati-soft);color:var(--jati)}
+.pill.a{background:var(--ans-soft);color:var(--ans)}
+.pill.g{background:var(--gold-soft);color:var(--gold)}
+.pill.c{background:var(--accent-soft);color:var(--accent)}
+
+/* dialogue */
+.talk{display:grid;gap:10px;margin-block:1.2em}
+.talk .row{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;align-items:start}
+.talk .who{font-size:.8rem;font-weight:700;padding-top:10px;text-align:right;line-height:1.4}
+.talk .who i{display:block;font-weight:400;font-size:.78rem;color:var(--muted)}
+.talk .say{border-radius:10px;padding:10px 14px;font-size:.94rem;line-height:1.7;min-width:0}
+.talk .v .say{background:var(--accent-soft)} .talk .v .who{color:var(--accent)}
+.talk .j .say{background:var(--jati-soft)} .talk .j .who{color:var(--jati)}
+.talk .u .say{background:var(--ans-soft)} .talk .u .who{color:var(--ans)}
+@media (max-width:560px){.talk .row{grid-template-columns:minmax(0,1fr)}.talk .who{text-align:left;padding-top:0}}
+
+/* chart card */
+.karte{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);margin-block:1.2em}
+.karte div{padding:10px 14px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);min-width:0}
+.karte dt{font-size:.74rem;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.karte dt i{color:var(--accent);font-weight:700;margin-left:4px}
+.karte dd{margin:2px 0 0;font-size:.94rem;line-height:1.6}
+.karte-h{background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:10px 10px 0 0;font-weight:700;font-size:.9rem;margin-top:1.4em}
+.karte-h + .karte{border-radius:0 0 10px 10px;margin-top:0}
+
+/* figures */
+figure{margin:1.6em 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+figure .scroll{overflow-x:auto}
+figcaption{font-size:.86rem;color:var(--muted);margin-top:10px;line-height:1.75}
+figcaption b{color:var(--ink)}
+svg text{font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif}
+svg text.ia{font-family:var(--f-ia)}
+.s-ink{fill:var(--ink)} .s-muted{fill:var(--muted)} .s-acc{fill:var(--accent)} .s-jati{fill:var(--jati)} .s-ans{fill:var(--ans)} .s-gold{fill:var(--gold)}
+.s-card{fill:var(--card)} .s-paper{fill:var(--paper)} .s-accsoft{fill:var(--accent-soft)} .s-jatisoft{fill:var(--jati-soft)} .s-anssoft{fill:var(--ans-soft)} .s-goldsoft{fill:var(--gold-soft)} .s-band{fill:var(--band)}
+.st-line{stroke:var(--line)} .st-ink{stroke:var(--ink)} .st-muted{stroke:var(--muted)} .st-acc{stroke:var(--accent)} .st-jati{stroke:var(--jati)} .st-ans{stroke:var(--ans)} .st-gold{stroke:var(--gold)}
+.nofill{fill:none}
+
+/* callouts */
+.point{background:var(--gold-soft);border-radius:10px;padding:14px 18px;margin-block:1.4em}
+.point .lbl{font-size:.76rem;letter-spacing:.12em;font-weight:700;color:var(--gold);display:block;margin-bottom:2px}
+.point p:last-child{margin:0}
+
+/* quiz */
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-block:10px}
+summary{cursor:pointer;font-weight:700}
+details p{margin:.6em 0 0;font-size:.94rem}
+
+dl.gloss{display:grid;grid-template-columns:minmax(9em,auto) minmax(0,1fr);gap:0;margin:0;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+dl.gloss dt,dl.gloss dd{padding:7px 12px;border-bottom:1px solid var(--line);margin:0}
+dl.gloss dt{font-family:var(--f-ia);font-style:italic;font-weight:700;color:var(--accent)}
+dl.gloss dd{font-size:.93rem}
+@media (max-width:520px){dl.gloss{grid-template-columns:minmax(0,1fr)}dl.gloss dt{border-bottom:0;padding-bottom:0}}
+
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:.84rem;color:var(--muted)}
+footer p{margin-bottom:.6em}
+.vprose{font-weight:400;font-style:normal}
+.vind{display:inline-block;padding-left:2.5em}
+
+
+html,body{margin:0}
+body{overflow-x:clip}
+.mula .src.deva{font-family:"Noto Serif Devanagari","Sanskrit Text","Mangal",serif;font-size:1.12rem;line-height:2.05;overflow-wrap:anywhere}
+.mula.sutra .src.deva{font-weight:600}
+.mula .tr{font-size:.98rem;line-height:1.95;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.mula .exp{margin-top:12px;padding:12px 14px;background:var(--band);border-radius:8px;font-size:.92rem;line-height:1.9}
+.mula .exp .lbl{display:inline-block;font-size:.74rem;letter-spacing:.12em;font-weight:700;color:var(--accent);margin-bottom:4px}
+.mula .exp p{margin:0 0 .7em}
+.mula .exp p:last-child{margin-bottom:0}
+.mula .exp .stk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .stk .lbl{color:var(--gold)}
+.mula .exp .chk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .chk .lbl{color:var(--accent)}
+.mula .nt{font-size:.82rem;color:var(--muted);margin-top:6px;line-height:1.7}
+.mula .nt::before{content:"注　";font-weight:700;color:var(--gold)}
+.mula .ref{font-family:var(--f-ia)}
+.hero .deva-title{font-family:"Noto Serif Devanagari",serif;font-size:clamp(1.4rem,5vw,2rem);color:var(--accent);margin:0}
+.tbl td a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:10px;margin-block:1em}
+.howto div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.9rem;line-height:1.7}
+.howto b{display:block;font-size:.76rem;letter-spacing:.1em;color:var(--accent)}
+
+
+.mula.sutra .src.ia.vi,.mula .src.ia.vi{font-weight:400;font-style:italic;font-size:.98rem;color:var(--muted);line-height:1.7;margin-top:4px;overflow-wrap:anywhere}
+.kno{font-family:var(--f-ia);font-size:.72rem;font-style:normal;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:4px;padding:0 6px;margin:0 4px;white-space:nowrap}
+.mula .tr p,.mula .exp p{margin:0 0 .6em}
+.mula .tr p:last-child{margin-bottom:0}
+.sub-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+h5.sub-h{font-family:var(--f-display);font-size:.95rem;font-weight:700;margin:1.5em 0 .35em;color:var(--ink-2,var(--ink))}
+.kada ol{list-style:none;margin:0;padding-left:1.1em;border-left:1px solid var(--line)}
+.kada > ol{padding-left:0;border-left:0}
+.kada li{margin:.15em 0;line-height:1.6}
+.kada a{color:var(--ink);text-decoration:none}
+.kada a:hover{color:var(--accent);text-decoration:underline}
+.kada .n{font-family:var(--f-ia);font-size:.82rem;font-weight:700;color:var(--accent);margin-right:.5em}
+.kada .s{font-family:var(--f-ia);font-size:.8rem;font-style:italic;color:var(--muted);margin-left:.5em}
+.kada li.l1{margin-top:.7em}
+.kada li.l1 > a{font-weight:700}
+.kada details > summary{cursor:pointer;color:var(--muted);font-size:.9rem;margin-bottom:.4em}
+h4.sub-h{font-family:var(--f-display);font-size:1.02rem;font-weight:800;margin:1.8em 0 .4em;color:var(--ink)}
+.sub-h .snum{font-family:var(--f-ia);font-size:.85rem;font-weight:700;color:var(--accent)}
+.sub-h .sk{font-family:var(--f-ia);font-size:.85rem;font-weight:400;color:var(--muted)}
+.chapter-band{text-align:center;padding-block:64px 24px}
+.chapter-band .ch-title{font-size:clamp(1.9rem,6vw,2.6rem);margin-top:.2em}
+.mula .exp .stk.first{margin-top:0;padding-top:0;border-top:0}
+.point.stk-pt .lbl{color:var(--accent)}
+.mula .exp .stk.pv3 .lbl{color:var(--ans)}
+.mula .exp .stk.pv3 p{margin:0}
+.mula .exp .stk.tz .lbl,.howto b.tzb{color:var(--tz)}
+.mula .exp .stk.tz p{margin:0 0 .5em}
+.mula .exp .stk.tz p:last-child{margin-bottom:0}
+.mula .exp .stk.tz b{color:var(--tz);font-weight:700}
+.tznote{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--tz);border-radius:10px;padding:12px 16px;margin-top:1.2em;font-size:.92rem;line-height:1.85}
+.tznote h3{margin-top:0;color:var(--tz);font-size:1.05rem}
+.tznote ul{margin:.3em 0 0;padding-left:1.2em}
+.tznote li{margin-bottom:.35em}
+nav.toc a.chp{background:var(--accent);color:var(--card);border-color:var(--accent);font-weight:700}
+
+
+/* additions for the Tattvasaṃgraha page */
+.mula .tr blockquote.q{margin:.5em 0 .6em 1.2em;padding:2px 0 2px 12px;border-left:2px solid var(--line);color:var(--ink)}
+.mula .tr blockquote.q p{margin:0 0 .3em}
+.mula .tr p.cl{margin-top:-.3em}
+.mula .tr ol.lab{list-style:none;margin:.4em 0;padding:0 0 0 2.6em}
+.mula .tr ol.lab li{position:relative;margin:.2em 0}
+.mula .tr ol.lab li>.n{position:absolute;left:-2.6em;width:2.4em;text-align:right;color:var(--muted)}
+.mula .tw{overflow-x:auto;max-width:100%;margin:.5em 0}
+.mula .tr,.mula .exp{min-width:0;overflow-wrap:anywhere}
+.mula table.trt{width:auto;font-size:.86rem;border-collapse:collapse}
+.mula table.trt td{padding:2px 10px;border-bottom:0}
+.mula table.trt td.br{border-right:1px solid var(--line)}
+.mula table.trt td.bt{border-top:1px solid var(--line)}
+.mula table.trt td.bl{border-left:1px solid var(--line)}
+.mula table.trt td.ac{text-align:center} .mula table.trt td.ar{text-align:right}
+.mula .exp p{margin:0 0 .4em;line-height:1.85}
+.mula .exp p:last-child{margin-bottom:0}
+.mula :target{background:var(--gold-soft);border-radius:4px}
+.mula .ref a{color:var(--muted)}
+.mula .tr blockquote.trv,.mula .tr .vn{all:unset}
+
+</style>
+</head>
+<body>
+<p class="bt-nav" style="font-family:'Zen Kaku Gothic New',sans-serif;font-size:.9rem;margin:1rem max(1rem,calc(50% - 23rem));padding:0"><a href="index.html">対訳の目次</a>　｜　<a href="../mimamsakaustubha-kadan.html#k1-3-10-4">目次と詳しい科段</a>　｜　<a href="../index.html">資料一覧</a></p>
+<nav class="toc" aria-label="目次">
+  <ol>
+    <li><a href="#intro">入口</a></li><li><a href="#map">全体の地図</a></li><li><a href="#kada">科段</a></li><li><a href="#s1"><b>1</b>名称が認識根拠であることの論題</a></li><li><a href="#s2"><b>2</b>前主張：どの部分にも入らない</a></li><li><a href="#s3"><b>3</b>定説：物体の規定か名称として、…</a></li><li><a href="#s4"><b>4</b>Udbhid の論題前主張：物…</a></li><li><a href="#s5"><b>5</b>Udbhid の論題定説：規定…</a></li><li><a href="#s6"><b>6</b>Udbhid の論題定説：物体…</a></li><li><a href="#s7"><b>7</b>Udbhid の論題定説：語源…</a></li><li><a href="#s8"><b>8</b>Udbhid の論題名称は何の…</a></li>
+  </ol>
+</nav>
+
+<header class="hero wrap">
+  <div class="eyebrow">ミーマーンサーを読む</div>
+  <h1>Mīmāṃsākaustubha 対訳（二十）</h1>
+  <p class="deva-title" lang="sa">मीमांसाकौस्तुभः — नामधेयप्रामाण्य-, उद्भिदधिकरणे</p>
+  <p class="sub">カンダデーヴァ『ミーマーンサー・カウストゥバ』を，原文・和訳でテキスト順に読む</p>
+  <span class="sample">分冊20　名称の認識根拠性・Udbhid の論題（MS 1.4.1–2・刊本 pp.151–172）</span>
+  <p>第4章は「<strong>名称</strong>の章」です。「Udbhid によって祭るべし、家畜を望む者は」の <em>udbhid</em> は、掘る道具のような物体なのか、それとも祭式の名前なのか。Khaṇḍadeva は規定のあり方を軽いものから重いものまで<strong>六段階</strong>に並べ、物体と読むと重い段階に頼ることになり、「〜をもつ」という意味（所有の意味）を補う瑕疵も生じるので、「果報を芽生えさせるもの」という語源による祭式の名称だと結論します。</p>
+  <p>このページでは，経（金色の線）と注を刊本の順に並べ，サンスクリットからの和訳を対照させました。必要に応じて「解説」を付けています。</p>
+</header>
+
+<main>
+<section id="intro" class="first wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">まず30秒で</h2></div>
+  <dl class="facts">
+    <div><dt>経</dt><dd>Jaimini（ジャイミニ）『ミーマーンサー・スートラ』（MS）<br><small>番号は刊本の印刷による。誤植は直し，解説に記した</small></dd></div>
+    <div><dt>注釈</dt><dd>Khaṇḍadeva（カンダデーヴァ）『ミーマーンサー・カウストゥバ』（MK）<br><small>17世紀のバーッタ派の学匠。経に沿って，先行の諸注を新ニヤーヤの術語で吟味する。1.2 から 3.3 までが残る</small></dd></div>
+    <div><dt>底本</dt><dd>Chowkhamba Sanskrit Series, Benares 1933 の刊本<br><small>OCR を刊本の画像と照合して整えたテキスト。明らかな誤植は文脈によって正し，意味にかかわるものは解説に記した。推定の読みは「試読」とした</small></dd></div>
+    <div><dt>省いたもの</dt><dd>編者の脚注<br><small>異読と典拠の注。必要なものだけ解説で触れた（「脚注」とあるもの）。本文中の注番号も省いた</small></dd></div>
+    <div><dt>和訳</dt><dd>このページのためにサンスクリットから訳したもの<br><small>［　］は訳者の補い，（　）は言い換え・原語。【問】【答】は対論の話者の区別</small></dd></div>
+    <div><dt>この対訳</dt><dd>78のブロック<br><small>経ごとに分け，注は論の切れ目でまとめた。本文は省略していない</small></dd></div>
+  </dl>
+
+  <h3>このページの読み方</h3>
+  <div class="howto">
+    <div><b>番号</b>各ブロック左上の <span class="ia">MS 1.2.1</span> は経，<span class="ia">MK</span> は注釈。<span class="pg">p.14</span> は刊本のページ。「科段」は<a href="../mimamsakaustubha-kadan.html">詳しい科段</a>の同じ箇所へのリンク</div>
+    <div><b>原文</b>デーヴァナーガリー。経は金色の線のブロック。注釈は青緑の線</div>
+    <div><b>和訳</b>サンスクリットからの訳。注釈の中の引用は「　」で示した</div>
+    <div><b>解説</b>灰色の欄。論の流れ，術語，論敵，典拠を短く説明した</div>
+  </div>
+</section>
+
+<section id="map" class="wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">全体の地図</h2><span class="sub">経の順にしたがって分けた。右の列はその節の小見出し</span></div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>節</th><th>見出し</th><th>経</th><th>刊本</th><th>小見出し</th></tr></thead>
+      <tbody><tr><td class="num">1</td><td class="k"><a href="#s1">名称が認識根拠であることの論題</a></td><td class="num">経1.4.1</td><td class="num">pp.151–153</td><td class="sm">『バーシュヤ』と『ヴァールッティカ』の論題の立て方・関連</td></tr><tr><td class="num">2</td><td class="k"><a href="#s2">前主張：どの部分にも入らない</a></td><td class="num">—</td><td class="num">pp.153–156</td><td class="sm">規定に入らない・祭祀との結びつきでも果たせない・意義説明にもマントラにも入らない</td></tr><tr><td class="num">3</td><td class="k"><a href="#s3">定説：物体の規定か名称として、規定に入る</a></td><td class="num">—</td><td class="num">pp.157–158</td><td class="sm">—</td></tr><tr><td class="num">4</td><td class="k"><a href="#s4">Udbhid の論題（1）前主張：物体の規定である</a></td><td class="num">経1.4.2</td><td class="num">pp.158–162</td><td class="sm">所有の意味の間接表示は起こらない・ほかの二つの案</td></tr><tr><td class="num">5</td><td class="k"><a href="#s5">Udbhid の論題（2）定説：規定のあり方の六段階</a></td><td class="num">—</td><td class="num">pp.162–164</td><td class="sm">—</td></tr><tr><td class="num">6</td><td class="k"><a href="#s6">Udbhid の論題（3）定説：物体の規定とした場合の瑕疵</a></td><td class="num">—</td><td class="num">pp.164–167</td><td class="sm">限定された祭祀の規定なら（第六）・所有の意味の間接表示の形・祭祀を指し直して従属要素を規定するなら（第三）・従属要素と果報との結びつきの規定なら（第四）</td></tr><tr><td class="num">7</td><td class="k"><a href="#s7">Udbhid の論題（4）定説：語源による祭式の名称である</a></td><td class="num">—</td><td class="num">pp.168–171</td><td class="sm">「結合と慣用」の語ではない・名称の意味に限定されても、規定は重くならない・「名そのものが限定要素」という別説</td></tr><tr><td class="num">8</td><td class="k"><a href="#s8">Udbhid の論題（5）名称は何の役に立つか</a></td><td class="num">—</td><td class="num">pp.171–172</td><td class="sm">—</td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="kada" class="wrap kada">
+  <div class="sec-head"><h2 style="grid-column:1/-1">この冊の科段</h2><span class="sub">このページのために立てた見出しを階層順に並べた。項目をクリックすると本文のその箇所へ移る</span></div>
+  <details open><summary>科段を開く／閉じる</summary>
+  <ol><li class="l1"><a href="#s1"><span class="n">1</span>名称が認識根拠であることの論題</a><span class="s" lang="sa">नामधेयप्रामाण्याधिकरणम्</span><ol><li class="l2"><a href="#h1-1"><span class="n">1.1</span>『バーシュヤ』と『ヴァールッティカ』の論題の立て方</a><span class="s" lang="sa">अधिकरणरचना</span></li><li class="l2"><a href="#h1-2"><span class="n">1.2</span>関連</a><span class="s" lang="sa">सङ्गतिः</span></li></ol></li><li class="l1"><a href="#s2"><span class="n">2</span>前主張：どの部分にも入らない</a><span class="s" lang="sa">अनन्तर्भावपूर्वपक्षः</span><ol><li class="l2"><a href="#h2-1"><span class="n">2.1</span>規定に入らない</a><span class="s" lang="sa">विध्यनन्तर्भावः</span></li><li class="l2"><a href="#h2-2"><span class="n">2.2</span>祭祀との結びつきでも果たせない</a><span class="s" lang="sa">धात्वर्थसम्बन्धानुपपत्तिः</span></li><li class="l2"><a href="#h2-3"><span class="n">2.3</span>意義説明にもマントラにも入らない</a><span class="s" lang="sa">अर्थवादमन्त्रानन्तर्भावः</span></li></ol></li><li class="l1"><a href="#s3"><span class="n">3</span>定説：物体の規定か名称として、規定に入る</a><span class="s" lang="sa">विध्यन्तर्भावसिद्धान्तः</span></li><li class="l1"><a href="#s4"><span class="n">4</span>Udbhid の論題（1）前主張：物体の規定である</a><span class="s" lang="sa">उद्भिदधिकरणम्</span><ol><li class="l2"><a href="#h4-1"><span class="n">4.1</span>所有の意味の間接表示は起こらない</a><span class="s" lang="sa">मत्वर्थलक्षणापरिहारः</span></li><li class="l2"><a href="#h4-2"><span class="n">4.2</span>ほかの二つの案</a><span class="s" lang="sa">पक्षान्तरद्वयम्</span></li></ol></li><li class="l1"><a href="#s5"><span class="n">5</span>Udbhid の論題（2）定説：規定のあり方の六段階</a><span class="s" lang="sa">षड्विधविधिप्रकाराः</span></li><li class="l1"><a href="#s6"><span class="n">6</span>Udbhid の論題（3）定説：物体の規定とした場合の瑕疵</a><span class="s" lang="sa">गुणविधिपक्षदोषाः</span><ol><li class="l2"><a href="#h6-1"><span class="n">6.1</span>限定された祭祀の規定なら（第六）</a><span class="s" lang="sa">विशिष्टविधिपक्षः</span></li><li class="l2"><a href="#h6-2"><span class="n">6.2</span>所有の意味の間接表示の形</a><span class="s" lang="sa">मत्वर्थलक्षणाप्रकारः</span></li><li class="l2"><a href="#h6-3"><span class="n">6.3</span>祭祀を指し直して従属要素を規定するなら（第三）</a><span class="s" lang="sa">यागानुवादपक्षः</span></li><li class="l2"><a href="#h6-4"><span class="n">6.4</span>従属要素と果報との結びつきの規定なら（第四）</a><span class="s" lang="sa">गुणफलपक्षः</span></li></ol></li><li class="l1"><a href="#s7"><span class="n">7</span>Udbhid の論題（4）定説：語源による祭式の名称である</a><span class="s" lang="sa">यौगिकनामधेयत्वम्</span><ol><li class="l2"><a href="#h7-1"><span class="n">7.1</span>「結合と慣用」の語ではない</a><span class="s" lang="sa">योगरूढिनिरासः</span></li><li class="l2"><a href="#h7-2"><span class="n">7.2</span>名称の意味に限定されても、規定は重くならない</a><span class="s" lang="sa">नामधेयार्थस्याविधेयत्वम्</span></li><li class="l2"><a href="#h7-3"><span class="n">7.3</span>「名そのものが限定要素」という別説</a><span class="s" lang="sa">संज्ञाविशिष्टशक्तिपक्षः</span></li></ol></li><li class="l1"><a href="#s8"><span class="n">8</span>Udbhid の論題（5）名称は何の役に立つか</a><span class="s" lang="sa">नामधेयप्रयोजनम्</span></li></ol>
+  </details>
+</section>
+
+<section id="s1" class="wrap first">
+  <div class="sec-head"><span class="sec-no">1</span><h2>名称が認識根拠であることの論題</h2><span class="sub"><span class="ia" lang="sa">नामधेयप्रामाण्याधिकरणम्</span> <span class="pg">経1.4.1・pp.151–153</span> <a href="../mimamsakaustubha-kadan.html#k1-3-10-4">科段 1.3.10.4</a></span></div>
+<div class="mula" id="b1">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-10-4">科段 1.3.10.4</a> <span class="pgref">p.151</span></span>
+  <div class="src deva" lang="sa">श्रीः ॥</div>
+  <div class="tr"><p>吉祥。</p></div>
+</div>
+<div class="mula" id="b2">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-10-4">科段 1.3.10.4</a> <span class="pgref">p.151</span></span>
+  <div class="src deva" lang="sa">॥ मीमांसाकौस्तुभः ॥</div>
+  <div class="tr"><p>ミーマーンサーカウストゥバ。</p></div>
+</div>
+<div class="mula" id="b3">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-10-4">科段 1.3.10.4</a> <span class="pgref">p.151</span></span>
+  <div class="src deva" lang="sa">प्रथमाध्यायस्य चतुर्थः पादः ॥ (नामधेयपादः)</div>
+  <div class="tr"><p>第一課の第四章（名称の章）。</p></div>
+</div>
+<div class="mula sutra" id="b4">
+  <span class="ref">MS 1.4.1 <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-1">科段 1.4.1</a> <span class="pgref">p.151</span></span>
+  <div class="src deva" lang="sa">उक्तं समाम्नायैदमर्थ्यं तस्मात्सर्वं तदर्थं स्यात् ॥ १-४-१. ॥</div>
+  <div class="tr"><p>伝承（ヴェーダ）は、そのこと（祭式の知）を目的とすると述べられた。だから、すべては、それを目的とするであろう。（定説）</p></div>
+</div>
+<h3 class="sub-h" id="h1-1"><span class="snum">1.1</span>『バーシュヤ』と『ヴァールッティカ』の論題の立て方<span class="sk" lang="sa">अधिकरणरचना</span></h3>
+<div class="mula" id="b5">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-1-1">科段 1.4.1.1</a> <span class="pgref">p.151</span></span>
+  <div class="src deva" lang="sa">अत्र भाष्यकारेण ‘उद्भिदा यजते पशुकामः’, ‘बलभिदा यजेत’, ‘विश्वजिता यजेत’, इत्याद्युदाहृत्य किमुद्भिदादिशब्दा गुणविधयः? कर्मनामधेयानि वा? इति संदिह्य ‘उक्तं समाम्नायैदमर्थ्यं’ मिति सूत्रेण गुणविधिपूर्वपक्षं कृत्वा ‘अपि वा नामधेयं स्यात्’ इत्यग्रिमसूत्रेण नामधेयत्वं सिद्धान्तितम् । तद्यदि उद्भिदादिपदानां धर्मप्रमित्युपयोगसिद्ध्यर्थं ततोऽर्थवादाधिकरणे नामधेयानां सामान्योपयोगानभिधानेऽपि अर्थवादवदेव अध्ययनविधिवशादेव गुणविधित्वेन नामधेयत्वेन च उभयथाप्युपयोगसिद्धेरनर्थकम् । न हि गुणविधित्वेन सम्मतानां सामादिपदानामानर्थक्यं सम्भवति ।</div>
+  <div class="tr"><p>ここで、『バーシュヤ』の作者は、「Udbhid によって祭るべし、家畜を望む者は」「Balabhid によって祭るべし」「Viśvajit によって祭るべし」などを例に挙げて、「udbhid などの語は、従属要素の規定（guṇavidhi）なのか、それとも、祭式の名称なのか」と疑い、「伝承は、そのことを目的とすると述べられた」という経によって、従属要素の規定であるとする前主張を立て、「むしろ、名称であろう」という次の経によって、名称であると定説を立てた。</p><p>もしそれが、「udbhid などの語が、ダルマの正しい認識に役立つことを成り立たせるため」であるなら、意義説明の論題（1.2.1）で、名称について、一般的な役立ちが述べられていないとしても、意義説明とまったく同じように、［ヴェーダの］学習の規定の力だけによって、従属要素の規定としても、名称としても、両方の仕方で役立つことが成り立つので、無意味である。というのも、従属要素の規定であると認められている、soma などの語が、無意味であることは、ありえない。</p></div><div class="exp"><span class="lbl">解説</span><p>「従属要素（guṇa）」は、ここでは供物の物体などをいう。「凝乳で献供する」の「凝乳」がその例。udbhid（「上へ・裂くもの」）が鋤のような道具を指すなら「従属要素の規定」、祭式を指すなら「名称」。</p></div>
+</div>
+<div class="mula" id="b6">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-1-1">科段 1.4.1.1</a> <span class="pgref">p.151</span></span>
+  <div class="src deva" lang="sa">अथ उभयथा प्रामाण्योपपत्तावपि व्याख्यानरूपेणैवायं विचारः, ततः वाक्यशेषसामर्थ्ययोः प्रामाण्यस्याद्याप्यनुक्तत्वात् अपरिसमाप्यैव प्रामाण्यलक्षणं एतत्करणे असङ्गतिः । यद्यपि चार्थवादाधिकरणोक्तरीत्या सामान्योपयोगे सिद्धे कोष्ठशोधनिकार्थत्वेन विशेषविचारो नासङ्गतः । तथाप्येतत्सूत्रस्य नामत्वविरोधिगुणविधित्वहेतुपरत्वाभावात् ऐकाधिकरण्यानुपपत्तिः । अतो वार्तिककारेण सूत्रद्वयेनाप्यधिकरणद्वयं उत्सूत्रपूर्वपक्षं रचितम् ।</div>
+  <div class="tr"><p>【問】それでは、どちらの仕方でも認識根拠であることが成り立つとしても、［これは］説明の形だけで、この考察がある。</p><p>【答】そのときは、文の残りと能力とが認識根拠であること（1.4.19–20）が、いまもなお述べられていないので、認識根拠の課を終えないうちに、これを行うことは、関連がない。</p><p>たしかに、意義説明の論題で述べられた仕方で、一般的な役立ちが成り立ったとき、［意味の］倉を掃除するため（細部を整理するため）のものとして、特殊なものの考察は、関連がないのではない。しかしそれでも、この［第一の］経は、名称であることと矛盾する、従属要素の規定であることの理由を意味するのではないので、［第二の経と］同じ論題をなすことが成り立たない。</p><p>だから、『ヴァールッティカ』の作者は、二つの経によって、経にない前主張をもつ、二つの論題をも、構成した。</p></div>
+</div>
+<div class="mula" id="b7">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-1-1">科段 1.4.1.1</a> <span class="pgref">p.152</span></span>
+  <div class="src deva" lang="sa">तत्राद्येऽधिकरणे—यद्यप्यध्ययनविधिबलेन अर्थवादवदेव प्रयोजनवत्वसिद्धेरानर्थक्येन पूर्वपक्षो नोत्तिष्ठतीति टुप्टीकायामुक्तम् । तथाप्यध्ययनविधिसिद्धप्रयोजनवत्वानामप्युद्भिदादिपदानां द्वारविशेषासम्भवेन प्रयोजनवत्वमाक्षिप्य गुणविधित्वनामधेयत्वान्यतरद्वारविशेषसम्भवेन प्रामाण्यं तावत्सम्भवतीत्युक्तं तत्पर्यवसानाय उत्तराधिकरणेषु नामधेयत्वं वा गुणविधित्वं वेति विषयविवेकः क्रियते । अत एव आद्येऽधिकरणे सोमाग्नेयादिपदानि तथा देशकालपदान्यप्युदाहरणम् । तेष्वपि द्वारापेक्षितत्वस्य समानत्वात् ।</div>
+  <div class="tr"><p>そのうち、第一の論題では［次のことが考えられる］。たしかに、「学習の規定の力によって、意義説明とまったく同じように、目的をもつことが成り立つから、無意味であることによる前主張は、起こらない」と、『トゥプティーカー』に述べられている。しかしそれでも、学習の規定によって目的をもつことが成り立っている、udbhid などの語についても、特定の［役立ちの］経路がありえないことによって、目的をもつことに異論を出して、従属要素の規定であることか、名称であることかの、どちらかの特定の経路がありうることによって、認識根拠であることが、まず、ありうる、と述べられたとき、それを仕上げるために、後の諸論題で、「名称であるのか、従属要素の規定であるのか」と、対象の振り分けがなされる。</p><p>だからこそ、第一の論題では、「soma」「āgneya」などの語も、同じように、場所や時の語も、例である。それらについても、経路が必要とされることは、同じだからである。</p></div>
+</div>
+<div class="mula" id="b8">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-1-1-1">科段 1.4.1.1.1</a> <span class="pgref">p.152</span></span>
+  <div class="src deva" lang="sa">न्यायसुधाकृता तु याज्ञियप्रसिद्ध्यैव उद्भिदादिशब्दानां नामधेयत्वं सिद्धं, ‘स एष यज्ञः पञ्चविधः—अग्निहोत्रं दर्शपूर्णमासौ चातुर्मास्यानि पशुः सोमः’ इत्यादिलिङ्गदर्शनैश्च । अतः तदविचारितसिद्धमेवाङ्गीकृत्य नामधेयत्वस्य धर्मप्रामाण्यप्रकारता अस्ति नवेति प्रथमाधिकरणे विचार्य उत्तरेषु चतुर्ष्वधिकरणेषु लौकिकप्रसिद्ध्या गुणविधित्वेनैव धर्मप्रमोपयोगित्वसिद्धेः नामधेयत्वानुपपत्तिमाशङ्क्य याज्ञिकप्रसिद्धिसिद्धं नामधेयत्वं दृढीक्रियते इत्युक्तम् तत् पुनः नामधेयत्वस्य याज्ञिकप्रसिद्धिगम्यत्वे लौकिकप्रसिद्ध्यपेक्षया यववराहाधिकरणन्यायेन शास्त्रस्थयाज्ञिकप्रसिद्धेः बलवत्वावगमेन उद्भिदधिकरणे गुणविधित्वशङ्कानुपपत्तेरयुक्तम् ।</div>
+  <div class="tr"><p>一方、『ニヤーヤスダー』の作者は、次のように述べている。「udbhid などの語が名称であることは、祭官たちの周知だけによって成り立っており、また、『この祭祀は、五種である。アグニホートラ、新満月祭、四か月祭、獣［の祭式］、Soma［祭］』などの徴証が見られることからも［成り立っている］。だから、それを、考察なしに成り立っているとだけ認めて、『名称であることは、ダルマについての認識根拠のあり方として、あるのか、ないのか』と、第一の論題で考察する。後の四つの論題では、世俗の周知によって、従属要素の規定としてだけ、ダルマの正しい認識に役立つことが成り立つので、名称であることは成り立たない、と疑って、祭官の周知によって成り立っている、名称であることが、固められる」と。</p><p>しかしそれは、名称であることが、祭官の周知から知られるなら、大麦と猪の論題の原理によって、教えにある祭官の周知のほうが、世俗の周知に比べて強いと知られるから、Udbhid の論題で、従属要素の規定であるという疑いが成り立たないので、適さない。</p></div>
+</div>
+<div class="mula" id="b9">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-1-1-2">科段 1.4.1.1.2</a> <span class="pgref">p.152</span></span>
+  <div class="src deva" lang="sa">किञ्चैवं आकृत्यधिकरणवदेव याज्ञिकप्रयोगरूपाचारप्रामाण्याक्षेपसमाधानार्थत्वेन गुणविधिनामधेयविचारोपपत्तेः यथाभाष्यमेवाधिकरणं सङ्गतं स्यात् । आग्नेयादिपदानां च याज्ञिकप्रसिद्ध्यभावेन नामधेयत्वशङ्कानुपपत्तेः तदधिकरणे नामधेयत्वोद्भावनानुपपत्तिः । अथ याज्ञिकप्रसिद्ध्यविषयत्वेऽपि आग्नेयादिपदानां कल्पितयाजिसामानाधिकरण्यादिनैव नामधेयत्वमाशङ्क्येत तत उद्भिदादिपदानामपि तेनैव नामधेयत्वोपपत्तेः याज्ञिकप्रसिद्धेरपि तन्मूलत्वमेव वक्तुं शक्यम् ।</div>
+  <div class="tr"><p>さらに、そうであれば、普遍の論題とまったく同じように、祭官の用法という形の慣行が、認識根拠であることへの、異論と解決とのためのものとして、従属要素の規定か名称かの考察が成り立つので、まさに『バーシュヤ』のとおりに、論題は関連をもつであろう。</p><p>また、「āgneya」などの語は、祭官の周知がないので、名称であるという疑いが成り立たないから、それの論題（1.4.9）で、名称であることを持ち出すことが、成り立たない。</p><p>【問】それでは、祭官の周知の対象でなくても、「āgneya」などの語は、想定された「祭る」と同じものを指していることなどだけによって、名称であることが疑われる。</p><p>【答】それなら、udbhid などの語についても、まさにそれによって、名称であることが成り立つから、祭官の周知のほうも、それを根とすると、言うことができる。</p></div>
+</div>
+<div class="mula" id="b10">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-1-1-2">科段 1.4.1.1.2</a> <span class="pgref">p.153</span></span>
+  <div class="src deva" lang="sa">किञ्च नामधेयत्वस्य प्रामाण्यप्रकारो गुणफलोपबन्धादिरूपः नैव वार्त्तिककृता आद्येऽधिकरण उक्तः प्रत्युत द्वितीयाधिकरण एवेति न किञ्चिदेतत् । अतः पूर्वोक्तप्रकारेणैव अधिकरणद्वयविषयो वर्णनीयः ।</div>
+  <div class="tr"><p>さらに、名称が認識根拠であるあり方は、従属要素や果報と結びつくことなどの形をとるが、それは、『ヴァールッティカ』の作者によって、第一の論題では、まったく述べられておらず、むしろ、第二の論題でだけ［述べられている］。だから、これは、何でもない。だから、前に述べたあり方だけによって、二つの論題の対象を、説明すべきである。</p></div>
+</div>
+<h3 class="sub-h" id="h1-2"><span class="snum">1.2</span>関連<span class="sk" lang="sa">सङ्गतिः</span></h3>
+<div class="mula" id="b11">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-1-1-3">科段 1.4.1.1.3</a> <span class="pgref">p.153</span></span>
+  <div class="src deva" lang="sa">तत्र च नामधेयादिरूपधर्मप्रमाणनिरूपणात् अध्यायसङ्गतिस्तावत् सुलभैव । पादसङ्गतिस्तु पदप्रामाण्यनिरूपणस्य पादार्थत्वादवगन्तव्या । पूर्वत्र चरणत्रये विध्यादिवाक्यप्रामाण्यमेव निरूपितम्, न तु पदप्रामाण्यम् । अत्र तु उद्भिदादिपदानामेव प्रामाण्यनिरूपणात् वाक्यशेषाधिकरणेऽपि च घृतपदस्यैव निर्णायकत्वेन प्रामाण्याभिधानात् सामर्थ्याधिकरणे च सामर्थ्यकल्पितद्रवादिपदस्यैव स्वार्थोपस्थापनद्वारा निर्णायकत्वोपपत्तेः युक्ता पदप्रामाण्यनिरूपणस्य पादार्थता । अनन्तरसङ्गतिस्तु पूर्वाधिकरणे अवघातादिक्रियान्वयस्य जातिव्यक्त्योरर्थतासम्भवासम्भवे उपपादिते । उद्भिदादिशब्दार्थस्य क्रियान्वयः नोभयथापि सम्भवतीत्याक्षेपात् द्रष्टव्या ।</div>
+  <div class="tr"><p>そこでは、名称などの形の、ダルマの認識根拠を究明するので、課との関連は、まず、まさに容易に得られる。</p><p>一方、章との関連は、語が認識根拠であることの究明が、この章の主題であることから、知るべきである。というのも、前の三つの章では、規定などの文が認識根拠であることだけが究明され、語が認識根拠であることは、そうではない。一方、ここでは、udbhid などの語だけの、認識根拠であることを究明するから、また、文の残りの論題（1.4.19）でも、「ghṛta（溶かしバター）」の語だけが、決定するものとして、認識根拠であると述べられるから、また、能力の論題（1.4.20）でも、能力によって想定された、「液体」などの語だけが、自らの意味を心に現れさせることを通じて、決定するものであることが成り立つから、語が認識根拠であることの究明が、章の主題であることは、正しい。</p><p>一方、直前［の論題］との関連は、前の論題で、搗くことなどの行為との連関が、類と個物とについて、意味によってありうるか、ありえないかが、根拠づけられたので、「udbhid などの語の意味の、行為との連関は、どちらの仕方でもありえない」と異論を出すことから、見るべきである。</p></div>
+</div>
+</section>
+<section id="s2" class="wrap">
+  <div class="sec-head"><span class="sec-no">2</span><h2>前主張：どの部分にも入らない</h2><span class="sub"><span class="ia" lang="sa">अनन्तर्भावपूर्वपक्षः</span> <span class="pg">pp.153–156</span> <a href="../mimamsakaustubha-kadan.html#k1-4-1-2">科段 1.4.1.2</a></span></div>
+<div class="mula" id="b12">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-1-2">科段 1.4.1.2</a> <span class="pgref">p.153</span></span>
+  <div class="src deva" lang="sa">तत्र अध्ययनविधिवशेनोद्भिदादिपदानां प्रयोजनवत्त्वावगमेऽपि प्रयोजनविशेषानवधारणात् न तावत् पर्यवसानम् । तथा हि—</div>
+  <div class="tr"><p>（前主張）</p><p>そこで、学習の規定の力によって、udbhid などの語が目的をもつことが知られるとしても、特定の目的が確定されないので、まず、完結しない。すなわち、</p></div>
+</div>
+<h3 class="sub-h" id="h2-1"><span class="snum">2.1</span>規定に入らない<span class="sk" lang="sa">विध्यनन्तर्भावः</span></h3>
+<div class="mula" id="b13">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-1-2-1">科段 1.4.1.2.1</a> <span class="pgref">p.153</span></span>
+  <div class="src deva" lang="sa">न तावदेतेषां विध्यन्तर्भावः । स हि न तावत् फलप्रतिपादकत्वेन । कामशब्दयोगाभावेन तृतीयान्तत्वेन च फलप्रतिपादकत्वानुपपत्तेः । नापि करणप्रतिपादकत्वेन । भावनायां समानपदवार्त्तिनः धातोरेव करणप्रतिपादकत्वेन उद्भिच्छब्दार्थस्य यागस्य खनित्रस्य वा करणत्वानुपपत्त्या उद्भिच्छब्दस्य तत्प्रतिपादकत्वानुपपत्तेः । न च इतिकर्तव्यताप्रतिपादकत्वेन । इतिकर्तव्यता हि किमुद्भिच्छब्दार्थः यागो वा स्यात्? खनित्रं वा? । नाद्यः; यागस्य करणत्वेन स्वस्यैव स्वोपकारकत्वायोगात् । नान्त्यः; खनित्रादेरुद्भिच्छब्दवाच्यत्वेनाप्रसिद्धेः । यथाकथञ्चित् प्रसिद्ध्यङ्गीकारेऽपि वा सिद्धरूपत्वेन भावनायां इतिकर्तव्यतात्वेनान्वयानुपपत्तेः ।</div>
+  <div class="tr"><p>まず、これらは、規定に含まれるのではない。</p><p>というのも、それは、まず、果報を説くものとしてではない。「望む（kāma）」の語との結びつきがなく、また、具格で終わるので、果報を説くものであることは、成り立たないからである。</p><p>手段を説くものとしてでもない。生じさせる働きについては、同じ語の中にある語根だけが、手段を説くものなので、「udbhid」の語の意味である、祭祀、あるいは掘る道具（khanitra）が、手段であることは成り立たないから、「udbhid」の語が、それを説くものであることは、成り立たないからである。</p><p>「どのように」を説くものとしてでもない。というのも、「どのように」は、「udbhid」の語の意味である祭祀であろうか、それとも、掘る道具であろうか。前者ではない。祭祀は手段なので、まさに自らが、自らを助けることは、適さないからである。後者でもない。掘る道具などは、「udbhid」の語の表示対象としては、周知でないからである。どうにかして、周知であると認めるとしても、できあがった形のものなので、生じさせる働きに、「どのように」として連関することは、成り立たないからである。</p></div><div class="exp"><span class="lbl">解説</span><p>「規定」の内容は、生じさせる働きの三要素（何を・何によって・どのように）で尽きる、というのが前提。</p></div>
+</div>
+<div class="mula" id="b14">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-1-2-1">科段 1.4.1.2.1</a> <span class="pgref">p.154</span></span>
+  <div class="src deva" lang="sa">तथा हि—</div>
+  <div class="tr"><p>すなわち、</p></div>
+</div>
+<div class="mula" id="b15">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-1-2-1">科段 1.4.1.2.1</a> <span class="pgref">p.154</span></span>
+  <div class="src deva" lang="sa">यस्य मते तावद्व्यापारत्वमेवान्योत्पादकवृत्तिभावनात्वं तदा तस्य व्यापारसामान्यस्य विशेषापेक्षैव इतिकर्तव्यताकाङ्क्षा । तस्यां चाकाङ्क्षायां व्यापारविशेष एव प्रयाजादिरूपः अन्वेतुं योग्यः । न त्वव्यापाररूपं द्रव्यगुणादि ।</div>
+  <div class="tr"><p>まず、「働き（vyāpāra）であることだけが、ほかのものを生み出す働き、すなわち生じさせる働きであることである」という説をとる者にとっては、その働き一般が、特殊なものを必要とすることだけが、「どのように」への期待である。そしてその期待については、Prayāja などの形の、特定の働きだけが、連関するのにふさわしく、働きの形をとらない、物体や属性などは、そうではない。</p></div>
+</div>
+<div class="mula" id="b16">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-1-2-1">科段 1.4.1.2.1</a> <span class="pgref">p.154</span></span>
+  <div class="src deva" lang="sa">वस्तुतस्तु फलोद्देश्यको धात्वर्थानुकूलो यत्न एव भावनेति यद्यपि भावार्थाधिकरणे वक्ष्यते, तथापि धात्वर्थस्य भावनाफलकरणत्वेन भावनाकरणत्वात् करणस्य च सहकारिकारणेनाननुगृहीतस्य करणत्वायोगात् सहकारिकारणरूपेतिकर्तव्यतापेक्षायां निर्व्यापारस्य द्रव्यगुणादेः करणत्वायोगात् व्यापाररूपं प्रयाजाद्येवेतिकर्तव्यतात्वेनान्वेति, न तु व्यापारान्तरानाविष्टं स्वयमव्यापाररूपं द्रव्यगुणादि ।</div>
+  <div class="tr"><p>［しかし］じつのところは、果報を目指す、語根の意味にふさわしい、意志的努力（yatna）だけが、生じさせる働きである、と、動詞の意味の論題（2.1.1）で述べられるであろう。しかしそれでも、語根の意味は、生じさせる働きの果報の手段なので、生じさせる働きの手段であるから、また、補助原因に助けられない手段は、手段であることが適さないから、補助原因の形の「どのように」が必要とされるとき、働きをもたない物体や属性などは、手段であることが適さないので、働きの形をとる、Prayāja などだけが、「どのように」として連関するのであって、ほかの働きを帯びず、自らも働きの形をとらない、物体や属性などは、そうではない。</p></div>
+</div>
+<h3 class="sub-h" id="h2-2"><span class="snum">2.2</span>祭祀との結びつきでも果たせない<span class="sk" lang="sa">धात्वर्थसम्बन्धानुपपत्तिः</span></h3>
+<div class="mula" id="b17">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-1-2-1-1">科段 1.4.1.2.1.1</a> <span class="pgref">p.154</span></span>
+  <div class="src deva" lang="sa">यदि तु तस्य व्यापारसम्बन्धसिद्ध्यर्थं प्रथमतो भावनासम्बन्धं परित्यज्य धात्वर्थसम्बन्ध एव स्वीक्रियते ततो यदि तावत्करणादिकारकत्वेन धात्वर्थसम्बन्धः ततः धात्वर्थस्यापि वाजपेयाद्यधिकरणन्यायेन कारकत्वात् कारकस्य च करोतेर्धातोर्ण्वुल्प्रत्यये कृते व्युत्पन्नत्वात् भावनारूपक्रियासम्बन्धित्वं विना कारकत्वायोगात् न कारकाणामन्योन्यसम्बन्धसिद्धिः ।</div>
+  <div class="tr"><p>もし、それ（物体など）が、働きと結びつくことを成り立たせるために、最初に生じさせる働きと結びつくことを捨てて、まさに語根の意味（祭祀）との結びつきが、受け入れられるなら、［それについて言う］。</p><p>もし、まず、手段などの行為参与者として、語根の意味と結びつくなら、語根の意味も、Vājapeya などの論題（1.4.6）の原理によって、行為参与者（kāraka）であるから、また、「kāraka」は、語根 kṛ（なす）に ṇvul 接辞がつけられて派生したものなので、生じさせる働きの形の行為と結びつくことなしには、行為参与者であることが適さないから、行為参与者どうしの、互いの結びつきは、成り立たない。</p></div>
+</div>
+<div class="mula" id="b18">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-1-2-1-1">科段 1.4.1.2.1.1</a> <span class="pgref">pp.154–155</span></span>
+  <div class="src deva" lang="sa">अथ तु कारकत्वमुद्भिच्छब्दार्थस्य परित्यज्य मत्वर्थलक्षणायां सम्बन्धसामान्येन धात्वर्थसम्बन्ध उच्यते ततः अकारकत्वेन भावनासम्बन्धाभावेन अविवक्षापत्तिः । परम्परासम्बन्धेन भावनासम्बन्धाङ्गीकारे तु पशुना यजेतेत्यत्रापि एकत्वस्य पदश्रुत्या पशुसम्बन्धाङ्गीकारेऽपि एकत्वविशिष्टपेशोरेव करणत्वेन भावनासम्बन्धात् परम्परया एकत्वस्यापि भावनासम्बन्धोपपत्तेः विवक्षापत्तिः । तत्र यच्चतुर्थे पूर्वपक्षे पशुसम्बन्धाङ्गीकारेण एकत्वाविवक्षाभिधानं सिद्धान्ते च समानाभिधानश्रुत्या कारकान्वयमङ्गीकृत्य विवक्षाभिधानं तदनुपपन्नमेव स्यात् । युक्तं चैतत्—यथा एकत्वविशिष्टस्य ग्रहस्य उद्देश्यत्वेन विधेयत्वेन वा भावनाकारकत्वाभावात् अविवक्षा, तथैव एकत्वविशिष्टस्य पुशोः द्रव्यादिविशिष्टस्य वा यागस्य विधेयत्वेऽपि विशेषणीभूतैकत्वद्रव्यादेः भावनाकारकत्वाभावात् अविवक्षेति । तस्मात् इतिकर्तव्यतात्वेनापि भावनासम्बन्धायोगात् चतुर्थप्रकारस्य च भावनानपेक्षितत्वात् अपेक्षितत्वे वा भावनायाः त्र्यंशित्वसिद्धान्तभङ्गापत्तेः प्रकारान्तरस्य निरूपयितुमशक्यत्वाच्च न भावनासम्बन्धिप्रतिपादकत्वेनोद्भिदादिशब्दानां प्रामाण्यम् ।</div>
+  <div class="tr"><p>一方、もし、「udbhid」の語の意味が行為参与者であることを捨てて、所有の意味の間接表示（matvarthalakṣaṇā）によって、結びつき一般として、語根の意味との結びつきが述べられるなら、そのときは、行為参与者でないものとして、生じさせる働きとの結びつきがないので、意図されないものになってしまう。</p><p>一方、間をおいた結びつきによって、生じさせる働きとの結びつきを認めるなら、「獣によって祭るべし」というここでも、［単数の］「一つであること」は、語による明言によって、獣との結びつきを認めても、「一つであることに限定された獣」だけが、手段として、生じさせる働きと結びつくから、間をおいて、「一つであること」も、生じさせる働きとの結びつきが成り立つので、意図されるものになってしまう。そうであれば、第四［課］（4.1.11 以下）で、前主張では、獣との結びつきを認めることによって、「一つであること」が意図されないことを述べ、定説では、同じ［語尾］が表示するという明言によって、行為参与者との連関を認めて、意図されることを述べるが、それが、まさに成り立たないことになろう。</p><p>また、これは正しい。「一つであることに限定された杯」は、指示されるものとしても、規定されるものとしても、生じさせる働きの行為参与者ではないので、［一つであることは］意図されない。それとまったく同じように、「一つであることに限定された獣」、あるいは「物体などに限定された祭祀」が、規定されるものであるとしても、限定となった、「一つであること」や物体などは、生じさせる働きの行為参与者ではないので、意図されない、と。</p><p>だから、「どのように」としても、生じさせる働きとの結びつきは適さず、また、第四のあり方は、生じさせる働きが必要としないので、あるいは、必要とするなら、「生じさせる働きは三部分からなる」という定説が破れてしまうので、また、別のあり方は、究明することができないので、udbhid などの語は、生じさせる働きと結びつくものを説くものとしては、認識根拠ではない。</p></div><div class="exp"><span class="lbl">解説</span><p>所有の意味の間接表示とは、「soma によって祭る」を「soma をもつ祭祀によって」と読むこと。この章の議論を通じて鍵になる。</p></div>
+</div>
+<h3 class="sub-h" id="h2-3"><span class="snum">2.3</span>意義説明にもマントラにも入らない<span class="sk" lang="sa">अर्थवादमन्त्रानन्तर्भावः</span></h3>
+<div class="mula" id="b19">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-1-2-2">科段 1.4.1.2.2</a> <span class="pgref">p.155</span></span>
+  <div class="src deva" lang="sa">नाप्यर्थभावनाप्रतिपादकत्वेन; तस्यास्तिङ्व्यतिरिक्तशब्दानभिधेयत्वस्य द्वितीये वक्ष्यमाणत्वात् । एवं विधेरपि लिङादिव्यतिरिक्तशब्दाप्रतिपाद्यत्वात् तत्प्रतिपादकत्वेनापि प्रामाण्यं निराकर्तव्यम् । नाप्यर्थवादान्तर्भावः । उत्पूर्वेण भिदा फलाद्युद्भेदनलक्षणस्य गुणस्य क्विपा च गुणिनः यागादेरुपादानेन गुणगुणिसम्बन्धात्मिकायाः स्तुस्तेः सहस्राक्षपद इव उद्भित्पदादुत्पत्तावपि सहस्राक्षादिपदे इन्द्र इव गुणिविशेषस्याप्रतीतेः । खनित्रादेश्च अविहितत्वेन स्तुत्यनर्हत्वात् । यजिसामानाधिकरण्येन नामत्वं परिकल्प्य तत्स्तुत्यङ्गीकारेऽपि च फलोद्भेदनकर्त्ताऽयं इत्येवं प्रातिपदिकार्थप्राधान्यं विना स्तुत्यप्रतीतेः । प्रातिपदिकार्थप्राधान्ये तृतीयानुपपत्तेः स्तावकत्वासम्भवात् ।</div>
+  <div class="tr"><p>また、目的としての生じさせる働き（ārthabhāvanā）を説くものとしてでもない。それは、定動詞語尾以外の語の表示対象ではないことが、第二［課］で述べられるであろうからである。同じように、規定［の働き］も、願望法など以外の語によっては説かれないので、それを説くものとしても、認識根拠であることを、退けるべきである。</p><p>また、意義説明に含まれるのでもない。</p><p>「ud（上へ）」を前にもつ「bhid（裂く）」によって、果報などを芽生えさせること（udbhedana）を特徴とする属性を取り上げ、kvip［接辞］によって、属性をもつもの、すなわち祭祀などを取り上げるので、属性と、属性をもつものとの結びつきを本質とする称賛が、「千の目をもつ者（sahasrākṣa）」の語と同じように、「udbhid」の語から生じるとしても、「千の目をもつ者」などの語におけるインドラのようには、特定の、属性をもつものが、理解されないからである。また、掘る道具などは、規定されていないので、称賛に値しないからである。</p><p>また、「祭る」と同じものを指すことによって、名称であると想定して、それの称賛を認めるとしても、「これは、果報を芽生えさせる者である」と、このように、語幹の意味が主となることなしには、称賛は理解されないからである。語幹の意味が主となるなら、具格が成り立たないので、称賛するものであることは、ありえないからである。</p></div>
+</div>
+<div class="mula" id="b20">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-1-2-3">科段 1.4.1.2.3</a> <span class="pgref">p.155</span></span>
+  <div class="src deva" lang="sa">नापि मन्त्रान्तर्भावेन मन्त्रत्वम् । तद्धि मुख्यं वा स्यात्? गौणं वा? । न तावदाद्यम् । मन्त्र इत्येवंविधाध्येतृप्रसिद्धिविषयस्य मुख्यस्य मन्त्रलक्षणस्य अस्यन्तत्वान्तत्वरूपस्य वा अव्यापकलक्षणस्याभावेन मुख्यमन्त्रत्वानुपपत्तेः ।</div>
+  <div class="tr"><p>また、マントラに含まれるものとして、マントラであるのでもない。というのも、それは、主要な［マントラ］であろうか、それとも、派生的なものか。</p><p>まず、前者ではない。「マントラ」という、このような、学習者たちの周知の対象である、主要なマントラの定義、あるいは、「asi（あなたは〜である）」で終わること、「tvā（あなたを）」で終わることの形の、［全体に］及ばない定義がないので、主要なマントラであることは、成り立たないからである。</p></div>
+</div>
+<div class="mula" id="b21">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-1-2-3">科段 1.4.1.2.3</a> <span class="pgref">pp.155–156</span></span>
+  <div class="src deva" lang="sa">नाप्यूहप्रवरनामधेयानामिव मुख्यमन्त्रत्वाभावेऽपि अनुष्ठेयार्थस्मारकत्वेन मन्त्रकार्यकारित्वात् गौणमन्त्रत्वोपपत्तिः । अनुष्ठेयार्थस्मारकत्वं हि ब्राह्मणवाक्यैकवाक्यतया वा स्यात्? ततः पृथग्भूततया वा? । नाद्यः; ‘यजेन पशुकाम’ इत्यादेः ब्राह्मणवाक्यस्य विधायकत्वेन कर्मकाले अप्रयोजकत्वात् एकवाक्यतापन्नस्यास्य स्मारकत्वानुपपत्तेः । नान्त्यः; पृथग्भूतत्वे एतदभिधेयस्य खनित्रादेः कर्मण्यविधानादेव प्रकाशनानर्हत्वात्, धातुसामानाधिकरण्याभावेन च तदेकगम्यस्य नामधेयत्वस्यैवासिद्धेः कर्मप्रकाशनस्य कर्तुमशक्यत्वाच्च । न च उपांशुयाजवदेव सन्निधानावगतयागाङ्गत्वनिर्वाहाय मान्त्रवर्णिकद्रव्यविधिकल्पनया स्मारकत्वोपपत्तिः । द्रव्यस्य पूर्वोक्तविधया भावनायां यागे वा अन्वयासम्भवेन द्रव्यविधिकल्पनाया एवानुपपत्तेः ।</div>
+  <div class="tr"><p>また、変更された語・［祖先の聖仙の］選び（pravara）・［祭主の］名のように、主要なマントラではなくても、実行すべき意味を想起させるものとして、マントラの仕事をするので、派生的なマントラであることが成り立つのでもない。</p><p>というのも、実行すべき意味を想起させるものであることは、ブラーフマナの文と一文をなすものとしてか、それとも、それとは別のものとしてか。</p><p>前者ではない。「祭るべし、家畜を望む者は」などのブラーフマナの文は、規定するものなので、祭式の時には用いられないから、それと一文をなしたこれが、想起させるものであることは、成り立たないからである。</p><p>後者でもない。別であるなら、これの表示対象である掘る道具などは、祭式に規定されていないことだけから、［想起によって］照らし出されるに値しないからである。また、語根と同じものを指すことがないので、それだけから知られる名称であることが、成り立たないから、祭式を照らし出すことが、できないからでもある。</p><p>【問】小声の祭祀（Upāṃśuyāja）とまったく同じように、近くにあることによって知られる、祭祀の補助要素であることを全うするために、マントラの文言から知られる、物体の規定を想定することによって、想起させるものであることが、成り立つ。</p><p>【答】そうではない。物体は、前に述べた仕方で、生じさせる働きにも、祭祀にも、連関がありえないので、物体の規定を想定することだけが、成り立たないからである。</p></div>
+</div>
+<div class="mula" id="b22">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-1-2-3">科段 1.4.1.2.3</a> <span class="pgref">p.156</span></span>
+  <div class="src deva" lang="sa">न च यागानुवादेन कल्प्यविधौ द्रव्यस्य विधानात् तत्र च यागकर्मकभावनायां द्रव्यस्य करणाकाङ्क्षयैवान्वयोपपत्तिरिति वाच्यम् । यागकरणकभावनापेक्षया यागकर्मकभावनाया भेदाभावेन तस्याः करणत्वाकाङ्क्षायां समानपदोपात्तेन यागेनैव अवरोधात् द्रव्यान्वयानुपपत्तेः । या तु यागजनकापेक्षा सा अर्थाक्षिप्तेन द्रव्येन निवर्तते इति तद्बलेन भावनाया आकाङ्क्षान्तरकल्पनमन्याय्यमेव । अतो न मन्त्रान्तर्भावः ।</div>
+  <div class="tr"><p>【問】想定されるべき規定では、祭祀を指し直して、物体が規定されるので、そこでは、祭祀を対象（目的語）とする生じさせる働きについて、物体が、手段への期待だけによって連関することが、成り立つ。</p><p>【答】そう言うことはできない。祭祀を手段とする生じさせる働きに対して、祭祀を対象とする生じさせる働きは、違いがないので、それが手段を期待するとき、同じ語で取り上げられた祭祀だけによって塞がれているから、物体の連関は、成り立たないからである。一方、祭祀を生み出すものへの必要、それは、意味によって引き込まれた物体によって収まる。だから、それの力によって、生じさせる働きに、別の期待を想定することは、まさに理に合わない。だから、マントラに含まれるのではない。</p></div>
+</div>
+<div class="mula" id="b23">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-1-2-4">科段 1.4.1.2.4</a> <span class="pgref">p.156</span></span>
+  <div class="src deva" lang="sa">चतुर्थप्रकारस्तु निर्वचनासम्भवादेवानाशङ्कनीयः । अतो द्वारविशेषाभावादप्रमाणमुद्भिदादिशब्दाः । नचैवं प्रसाधिताध्ययनविधिदृष्टार्थत्वभङ्गः । तस्य पारायणाद्युपयोगिप्रयोगप्राशुभावरूपदृष्टजनकत्वेनापि दृष्टार्थत्वोपपत्तेः अर्थवादेष्वपि च सम्भवत्यपि पारायणाद्युपयोगित्वेन दृष्टार्थत्वे सम्भवतो विध्यपेक्षितार्थपरत्वस्यापि त्यागे प्रमाणाभावेन फलमुखलक्षणादिरूपगौरवाद्यङ्गीकरणमपि नायुक्तम् । प्रकृते तु कथमप्यर्थपरत्वासम्भवादध्ययनविधेश्च पारायणाद्युपयोगित्वेन दृष्टार्थत्वोपपत्तेः आम्नायस्य क्रियार्थत्वादिति पूर्वोक्तरीत्या अप्रामाण्यमेवेति—पूर्वपक्षः ।</div>
+  <div class="tr"><p>一方、第四のあり方は、言い表すことがありえないことだけから、疑うことができない。だから、特定の経路がないので、udbhid などの語は、認識根拠ではない。</p><p>【問】そうであれば、確立された、「学習の規定は、見られる目的をもつ」ということが、破れてしまう。</p><p>【答】そうではない。それは、通読などに役立つ、使用の敏捷さという形の、見られるものを生み出すものとしても、見られる目的をもつことが成り立つからである。また、意義説明については、通読などに役立つものとして、見られる目的をもつことがありうるとしても、ありうる、「規定が必要とする意味を目的とすること」をも捨てることに、根拠がないので、果報に向かう、間接表示などの形の煩雑さを認めることも、理に合わないのではない。</p><p>一方、いまの場合は、どうしても意味を目的とすることがありえないので、また、学習の規定は、通読などに役立つものとして、見られる目的をもつことが成り立つので、「伝承は、行為を目的とするから」（1.2.1）という、前に述べた仕方で、まさに認識根拠ではない。以上が前主張である。</p></div>
+</div>
+</section>
+<section id="s3" class="wrap">
+  <div class="sec-head"><span class="sec-no">3</span><h2>定説：物体の規定か名称として、規定に入る</h2><span class="sub"><span class="ia" lang="sa">विध्यन्तर्भावसिद्धान्तः</span> <span class="pg">pp.157–158</span> <a href="../mimamsakaustubha-kadan.html#k1-4-1-3">科段 1.4.1.3</a></span></div>
+<div class="mula" id="b24">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-1-3">科段 1.4.1.3</a> <span class="pgref">p.157</span></span>
+  <div class="src deva" lang="sa">सिद्धान्तस्तु—समाम्नायस्य बौद्धस्य ऐदमर्थ्यकारणमुक्तमध्ययनविधिसामर्थ्यलक्षणम् । तस्मात्सर्वं उद्भिदाद्यपि । यत्पूर्वमनुक्तोपयोगं तत्तदर्थप्रकारविशेषोन्नयनेन प्रयोजनवदर्थपरमेव स्यात् । उन्नयनप्रकारश्चायम्—सत्यमर्थवादमन्त्रान्तर्गतिः न सम्भवति, न वा प्रकारन्तरमपि सम्भवन्निर्वचनम् । तथापि विध्यन्तर्गतिस्तावत् प्रत्यक्षसिद्धैव । तत्रापि फलादिप्रतिपादकत्वं यद्यपि न सम्भवति तथापि गुणविधित्वनामधेयत्वान्यतरप्रकारो दुरपह्नवः ।</div>
+  <div class="tr"><p>（定説）</p><p>「伝承」、すなわち［学習によって］理解されるものが、「そのことを目的とする」原因として、学習の規定の能力という特徴が述べられた。「だから、すべて」、udbhid なども［それを目的とする］。前に役立ちが述べられなかったもの、それは、それぞれの意味の、特定のあり方を引き出すことによって、目的をもつ意味だけを目的とするであろう。</p><p>そして、引き出すあり方は、次のとおりである。たしかに、意義説明やマントラに含まれることは、ありえず、別のあり方も、言い表すことはできない。それでも、規定に含まれることは、まず、まさに知覚によって成り立っている。そこでも、果報などを説くものであることは、たしかにありえないが、それでも、従属要素の規定であることか、名称であることか、どちらかのあり方は、否みがたい。</p></div>
+</div>
+<div class="mula" id="b25">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-1-3-1">科段 1.4.1.3.1</a> <span class="pgref">p.157</span></span>
+  <div class="src deva" lang="sa">तथा हि— यद्यपि कारकाणां प्रथमत एव भावनान्वयं विना यागान्वये उच्यमाने अविवक्षा प्रसज्येत तथापि भावनायामेव प्रथमतः सर्वाणि कारकाणि फलयागादिकारकवदेव सम्बध्यन्ते । भवति हि ‘यागेन स्वर्गं कुर्या’दित्युक्ते भावनायाः कः कस्मिन्नित्यपेक्षा, अत एव कारकाणां तत्र तत्र अधिकरणादौ श्रौतो विनियोगोऽप्युच्यमानः सङ्गच्छते । अन्यथा प्रथमत एव मत्वर्थलक्षणया यागसम्बन्धे कथ्यमाने वाक्यविनियोगापत्तेः श्रौतत्वानुपपत्तिः । अत एव सप्तमे आघाराग्निहोत्राधिकरणादौ च सोमादीनामपि साक्षाद्भावनान्वयः, पश्चादरुणैकहायनीवत् धात्वर्थसम्बन्ध इत्युक्तम् । वाजपेयाधिकरणादौ च सकलकारकान्वयसहत्वं भावनाया उपपादितम् ।</div>
+  <div class="tr"><p>すなわち、もし、行為参与者が、まさに最初から、生じさせる働きとの連関なしに、祭祀と連関すると言われるなら、たしかに、意図されないことに陥るであろう。しかしそれでも、すべての行為参与者は、果報や祭祀などの行為参与者とまったく同じように、まさに生じさせる働きに、最初に結びつけられる。</p><p>というのも、「祭祀によって、天界を生じさせるべし」と言われたとき、生じさせる働きは、「誰が」「どこで」という必要をもつ。だからこそ、それぞれの論題で、行為参与者について、明言による配属が述べられることも、つじつまが合う。そうでなければ、まさに最初から、所有の意味の間接表示によって、祭祀との結びつきが語られるなら、文による配属になってしまうので、明言によるものであることが、成り立たない。</p><p>だからこそ、第七［課］の Āghāra とアグニホートラの論題（2.2.13 以下）などで、「soma なども、直接に生じさせる働きと連関し、後に、［「赤い一歳の牛によって買う」の］赤い色と一歳の牛とのように、語根の意味と結びつく」と述べられている。また、Vājapeya の論題などで、生じさせる働きは、すべての行為参与者との連関に耐えることが、根拠づけられている。</p></div><div class="exp"><span class="lbl">解説</span><p>「第七」は印刷のまま。該当する箇所は未確認（試読）。</p></div>
+</div>
+<div class="mula" id="b26">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-1-3-2">科段 1.4.1.3.2</a> <span class="pgref">pp.157–158</span></span>
+  <div class="src deva" lang="sa">न च भावनायां कारकान्तरस्य अधिकरणादेः अन्वयेऽपि समानपदोपात्तधात्वर्थस्य करणत्वेनान्वयात् तदवरुद्धायां कथं करणत्वेनान्वयोपपत्तिः । व्यापरभेदेन एकस्यामपि द्वयोः करणयोरन्वये बाधकाभावात् । अत एव पशुनेत्यत्र समानाभिधानश्रुत्या एकत्वे करणत्वं प्रत्यन्वितेऽपि दुर्बलपदश्रुत्युपात्तं पशुत्वमपि व्यापारभेदादन्वीयत एव । अतश्च यागस्य फलनिष्पादनद्वारा भावनाकरणत्वेऽपि सोमादेः करणान्तरस्य समादेर्वा अधिकरणादिकारकान्तरस्य यागनिष्पादनद्वारा भावनासम्बन्धे नानुपपत्तिः । एवं च यथैव यागस्य फलसम्बन्धः पार्ष्ठिकान्वयलभ्योऽपि प्रथमावगतभावनासम्बन्धनिर्वाहाय कल्प्यमानः अरुणैकहायनीवत् न विरुध्यते तथैव सोमादेः पार्ष्ठिकान्वयलभ्ययागसम्बन्धः प्रथमावगतभावनासम्बन्धनिर्वाहार्थमेव कल्प्यत इति सिध्यति । औत्तरकालिकं यागसंम्बन्धमादाय भावनासम्बन्धः प्राथमिक इति नाविवक्षाप्रसङ्गः । यत्तु भावनायां सिद्धरूपस्य सोमादेः सम्बन्धे अंशत्रयबहिर्भूतत्वात् भावनात्र्यंशित्वसिद्धान्तभङ्गापत्तिरित्युक्तम्, तत् प्रथमतो भावनान्वयवेलायामितिकर्तव्यतात्वानवगमेऽपि पार्ष्ठिकान्वयलभ्यव्यापारावेशप्रतीत्युत्तरकालं इतिकर्तव्यतात्वबोधोपपत्तेः त्र्यंशित्वाविघातादकिञ्चित्करम् । अतश्च उद्भिदादिपदानां गुणविधित्वे तावत् भावनासम्बन्धः सिद्ध एव । नामधेयत्वे भावनासम्बन्धस्तु उद्भिदधिकरणे उपपादयिष्यते । अतश्च गुणविधिनामधेयत्वान्यतरद्वारविशेषसम्भवात् प्रामाण्यं तावदुद्भिदादिशब्दानां निर्विवादमिति सिद्धम् ॥</div>
+  <div class="tr"><p>【問】生じさせる働きに、場所など、ほかの行為参与者が連関するとしても、同じ語で取り上げられた、語根の意味が、手段として連関するから、それによって塞がれたとき、［物体が］手段として連関することは、どうして成り立つのか。</p><p>【答】そうではない。働きが異なるので、一つのものにも、二つの手段が連関することに、妨げるものはないからである。だからこそ、「獣によって（paśunā）」というここで、同じ［語尾］が表示するという明言によって、「一つであること」が、手段であることに連関していても、弱い、語による明言によって取り上げられた「獣であること」も、働きが異なるので、まさに連関する。</p><p>だから、祭祀が、果報を生み出すことを通じて、生じさせる働きの手段であるとしても、soma などの別の手段が、あるいは、平らな［場所］などの、場所などの別の行為参与者が、祭祀を生み出すことを通じて、生じさせる働きと結びつくことに、成り立たないことはない。</p><p>そしてこのように、祭祀と果報との結びつきは、背後の連関によって得られるものであっても、最初に知られた、生じさせる働きとの結びつきを全うするために想定されるので、赤い色と一歳の牛とのように、矛盾しない。それとまったく同じように、soma などの、背後の連関によって得られる、祭祀との結びつきは、最初に知られた、生じさせる働きとの結びつきを全うするためだけに、想定される、ということが成り立つ。後の時の、祭祀との結びつきを取り上げて、生じさせる働きとの結びつきが、最初のものであるから、意図されないことには陥らない。</p><p>ところで、「できあがった形をとる soma などが、生じさせる働きと結びつくなら、三部分の外にあるので、『生じさせる働きは三部分からなる』という定説が破れてしまう」と言われた。それは、最初に生じさせる働きと連関する時には、「どのように」であることが知られなくても、背後の連関によって得られる、働きを帯びることの理解の後の時に、「どのように」であることの理解が成り立つので、三部分からなることは損なわれないから、何にもならない。</p><p>だから、udbhid などの語が、従属要素の規定であるなら、まず、生じさせる働きとの結びつきは、まさに成り立っている。一方、名称であるなら、生じさせる働きとの結びつきは、Udbhid の論題で根拠づけるであろう。だから、従属要素の規定か名称かの、どちらかの特定の経路がありうるので、udbhid などの語は、まず、異論の余地なく認識根拠である、ということが成り立った。</p></div>
+</div>
+<div class="mula" id="b27">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-1-3-2">科段 1.4.1.3.2</a> <span class="pgref">p.158</span></span>
+  <div class="src deva" lang="sa">इति नामधेयप्रामाण्याधिकरणम् ॥</div>
+  <div class="tr"><p>以上、名称が認識根拠であることの論題。</p></div>
+</div>
+</section>
+<section id="s4" class="wrap">
+  <div class="sec-head"><span class="sec-no">4</span><h2>Udbhid の論題（1）前主張：物体の規定である</h2><span class="sub"><span class="ia" lang="sa">उद्भिदधिकरणम्</span> <span class="pg">経1.4.2・pp.158–162</span> <a href="../mimamsakaustubha-kadan.html#k1-4-2">科段 1.4.2</a></span></div>
+<div class="mula" id="b28">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-2">科段 1.4.2</a> <span class="pgref">p.158</span></span>
+  <div class="src deva" lang="sa"> उद्भिदधिकरणम् ॥</div>
+  <div class="tr"><p>（2）Udbhid の論題。</p></div>
+</div>
+<div class="mula sutra" id="b29">
+  <span class="ref">MS 1.4.2 <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-2">科段 1.4.2</a> <span class="pgref">p.158</span></span>
+  <div class="src deva" lang="sa">अपि वा नामधेयं स्यात् यदुत्पत्तावपूर्वमविधायकत्वात् ॥ १-४-२. ॥</div>
+  <div class="tr"><p>むしろ、［それは］名称であろう。［聞いて］生じた［その時に］、［ほかの意味が］先にないものは。［従属要素を］規定するものではないから。</p></div>
+</div>
+<div class="mula" id="b30">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-2-1">科段 1.4.2.1</a> <span class="pgref">pp.158–159</span></span>
+  <div class="src deva" lang="sa">(सि०) अतः क्व गुणविधित्वं क्व नामधेयत्वमिति कोष्ठशोधनिकार्थं विचार आरभ्यते । तत्रास्मिन्नधिकरणे गुणे कर्मणि च येऽवयवयोगेनैव सम्भवद्वृत्तयः अथ च तत्प्रख्यशास्त्रान्तररहिताः, यथा—‘उद्भिदा यजेत’ इत्यादौ उद्भिदादयः शब्दाः, तानुदाहृत्य गुणविधयः कर्मनामधेयमिति विचारः । अत्र च गुणशब्दः अङ्गापरपर्यायः । पादाध्यायसङ्गती स्पष्टे । अनिर्धारिते द्वारविशेषे उक्ते तन्निर्धारणार्थं द्वारविशेषविचारे कर्तव्ये निरूढेषु चित्रादिशब्देषु लोकप्रसिद्धिबाधेन नामधेयत्वस्य दुरुपपादत्वात् सुखोपपाद्यनामधेयत्वस्य यौगिकपदस्य सूचीकटाहन्यायेन बुद्धिस्थत्वात् प्रसङ्गसङ्गतिरूपा ।</div>
+  <div class="tr"><p>（定説の経。主題・関連）</p><p>だから、「どこでは従属要素の規定であり、どこでは名称であるのか」と、倉を掃除するための考察が、始められる。</p><p>そのうち、この論題では、従属要素についても、祭式についても、部分の結びつき（語源）だけによって働きがありうるもので、かつ、「それを告げる」ほかの教え（1.4.4）を欠くもの、たとえば「Udbhid によって祭るべし」などにおける、udbhid などの語、それらを例に挙げて、「従属要素の規定か、祭式の名称か」という考察がある。ここで「従属要素（guṇa）」の語は、「補助要素（aṅga）」の別名である。</p><p>章と課との関連は、明らかである。特定の経路が確定されないままに述べられたとき、それを確定するために、特定の経路の考察がなされるべきであるとき、慣用の確立した citrā などの語は、世俗の周知を取り消して名称であることが、根拠づけにくいので、名称であることが容易に根拠づけられる、語源による語が、針と釜の原理によって、［先に］心にあるから、付随という形の関連がある。</p></div><div class="exp"><span class="lbl">解説</span><p>「針と釜の原理」：針と釜の両方の注文を受けた鍛冶屋は、簡単な針を先につくる。</p></div>
+</div>
+<div class="mula" id="b31">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-2-2">科段 1.4.2.2</a> <span class="pgref">p.159</span></span>
+  <div class="src deva" lang="sa">तत्र यद्यपि व्रीह्यादिवत् समुदायरूपेण ते क्वचिदपि न निरूढाः तथापि ‘भिदिर् विदारणे’ इति स्मृत्या उत्पूर्वकिवन्तस्य भिदेस्तावत् ऊर्ध्वविदारणसमर्थद्रव्यवाचित्वावगमात् अवयवप्रसिद्धिबलेन ऊर्ध्वविदारणसमर्थखनित्रादि उद्भिच्छब्देनावगम्यते, न तु कर्म । तस्य ऊर्ध्वविदारकत्वासम्भवात् । न च तस्य ऊर्ध्वविदारकत्वासम्भवेऽपि फलोद्भेदनसमर्थत्वेनावयवप्रसिध्युपपत्तिः, उद्भेदने भिदेर्लोकव्याकरणयोः अप्रयोगेनावयवप्रसिद्धेरसम्भवात् ।</div>
+  <div class="tr"><p>（前主張）</p><p>そこで、たしかに、「米（vrīhi）」などのようには、全体の形では、それら（udbhid などの語）は、どこにも慣用が確立していない。しかしそれでも、「bhidir は、裂くことについて」という［語根表の］スムリティによって、「ud」を前にもち、kvip で終わる「bhid」は、まず、上へ裂くことのできる物体を表示すると知られるので、部分の周知の力によって、「udbhid」の語からは、上へ裂くことのできる、掘る道具などが知られるのであって、祭式ではない。それ（祭式）は、上へ裂くものであることが、ありえないからである。</p><p>【問】それ（祭式）は、上へ裂くものであることがありえなくても、果報を芽生えさせることのできるものとして、部分の周知が成り立つ。</p><p>【答】そうではない。芽生えさせることについては、「bhid」は、世間でも文法学でも用いられないので、部分の周知が、ありえないからである。</p></div>
+</div>
+<div class="mula" id="b32">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-2-2-1">科段 1.4.2.2.1</a> <span class="pgref">p.159</span></span>
+  <div class="src deva" lang="sa">किञ्चैवं सर्वकर्मणामपि एवंविधफलोद्भेदकत्वदर्शनात् उद्भिच्छब्दवाच्यत्वापत्तिः । अथ तत्रातिप्रसङ्गनिवृत्त्यर्थं पङ्कजशब्दवत् कर्मविशेषे रूढिरपि कल्प्यते, ततः क्लृप्तयावयवशक्त्यैवार्थप्रतीत्युपपत्तौ व्यतिरिक्तशक्तिकल्पनायां प्रमाणाभावः ।</div>
+  <div class="tr"><p>さらに、そうであれば、すべての祭式についても、このような、果報を芽生えさせるものであることが見られるから、「udbhid」の語の表示対象になってしまう。</p><p>【問】それでは、そこで広がりすぎることを退けるために、「paṅkaja（泥に生じるもの＝蓮）」の語のように、特定の祭式についての慣用も、想定される。</p><p>【答】それなら、成り立っている、部分の表示能力だけによって、意味の理解が成り立つのに、それを超える表示能力を想定することに、根拠がない。</p></div>
+</div>
+<div class="mula" id="b33">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-2-2-2">科段 1.4.2.2.2</a> <span class="pgref">p.159</span></span>
+  <div class="src deva" lang="sa">किञ्च तृतीयया उद्भिच्छब्दार्थस्य करणत्वावगमात् तद्रव्यस्य च व्यापारसापेक्षस्यापि स्वयं सिद्धरूपत्वेन झटित्येव करणत्वबोधोपपत्तेः कर्मणस्तु विधिसामर्थ्येन करणत्वावगमेऽपि स्वयमसिद्धत्वेन अर्थाक्षिप्तकर्मत्वावगमं विना झटिति करणत्वपर्यवसानाभावात् तृतीयानुरोधेनाप्युद्भिच्छब्दस्य द्रव्यवाचित्वनियमः । अतश्च सत्यपि यजिसामानाधिकरण्ये घटः पटः इतिवत् न नामधेयत्वसम्भवः ।</div>
+  <div class="tr"><p>さらに、具格によって、「udbhid」の語の意味は、手段であると知られるが、物体は、働きを必要とするとしても、自らができあがった形なので、ただちに、手段であることの理解が成り立つからである。一方、祭式は、規定の能力によって、手段であることが知られるとしても、自らができあがっていないので、意味によって引き込まれた、対象であることの理解がなければ、ただちには手段であることに行き着かないからである。だから、具格に従うことによっても、「udbhid」の語は、物体を表示すると決まる。</p><p>だから、「祭る」と同じものを指すとしても、「壺」「布」というのと同じように、名称であることは、ありえない。</p></div>
+</div>
+<div class="mula" id="b34">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-2-2-3">科段 1.4.2.2.3</a> <span class="pgref">pp.159–160</span></span>
+  <div class="src deva" lang="sa">किञ्च नामधेयत्वे वैयर्थ्यमपि । तथा हि—न तावद्यागविशेषावधारणं तस्य फलम्, तस्य विधिबलादेव सिद्धेः । न च नाम्नापि विशेषावधारणम् । नामधेयं हि धातुवाच्यायाः यागत्वजातेः स्यात्? तदवच्छिन्नव्यक्तिसामान्यस्य वा? तल्लक्षितव्यक्तिविशेषस्य वा? आद्ये पक्षद्वये विशेषावधारणासिद्धिः । अन्त्ये नामधेयवैयर्थ्यम् । गुणविधिपक्षे तु यागभावनापेक्षितद्रव्यसमर्पकत्वादर्थवत्वमिति विशेषः ।</div>
+  <div class="tr"><p>さらに、名称であるなら、無駄でもある。すなわち、まず、特定の祭祀を確定することは、それの果報ではない。それは、規定の力だけから成り立つからである。また、名称によっても、特定のものの確定はない。</p><p>というのも、名称は、語根の表示対象である、祭祀であることという類の［名称］であろうか、それとも、それに限定された個物一般の［名称］か、それとも、それによって間接表示された、特定の個物の［名称］か。最初の二つの主張では、特定のものの確定は、成り立たない。最後では、名称が無駄である。</p><p>一方、従属要素の規定であるという主張では、祭祀の生じさせる働きが必要とする物体を提供するものなので、意味をもつ、という違いがある。</p></div>
+</div>
+<div class="mula" id="b35">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-2-2-3">科段 1.4.2.2.3</a> <span class="pgref">p.160</span></span>
+  <div class="src deva" lang="sa">किञ्चैवं द्रव्यविशिष्टक्रियाविशेषप्रवृत्त्यनुकूलव्यापाराभिधापकस्य लिङादेः द्रव्यविशिष्टक्रियानुष्ठानेन च पुरुषस्य प्रवृत्तौ विशेषकरत्वं सम्भवति । तस्मात् प्रसिद्ध्यादिभिः विधेयगुणसमर्पक एव उद्भिच्छब्दः ।</div>
+  <div class="tr"><p>さらに、そうであれば、「物体に限定された、特定の行為へと発動させるのにふさわしい働き」を表示する願望法などに、また、物体に限定された行為の実行によって、人の発動にも、特殊さをもたらすことが、ありうる。だから、周知などによって、「udbhid」の語は、規定されるべき従属要素を提供するものにほかならない。</p></div>
+</div>
+<h3 class="sub-h" id="h4-1"><span class="snum">4.1</span>所有の意味の間接表示は起こらない<span class="sk" lang="sa">मत्वर्थलक्षणापरिहारः</span></h3>
+<div class="mula" id="b36">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-2-2-4">科段 1.4.2.2.4</a> <span class="pgref">p.160</span></span>
+  <div class="src deva" lang="sa">नचैवं गुणविशिष्टयागविधाने कारकाणां स्वरूपेण वैशिष्ट्यायोगात् उद्भिद्वता यागेनेति मत्वर्थलक्षणापत्तिः । पूर्वोक्तरीत्या पार्ष्ठिकान्वयलभ्ययागसम्बन्धमुररीकृत्य सकलकारकविशिष्टभावनाविधानाङ्गीकारेण मत्वर्थलक्षणानापत्तेः । न च पार्ष्ठिकान्वयवेलायामेव अश्रुतमत्वर्थाध्याहारकल्पनापत्तिः । तस्यामवस्थायां श्रुतेन करणत्वेनैव गुणस्य यागं प्रत्यन्वयोपपत्तेः । न हि तदानीं यागस्य करणत्वमस्ति, अर्थाक्षेपेण कर्मत्वावगमात् । अतश्च यथैवारुण्यस्य पार्ष्ठिकैकहायनीसम्बन्धे न मत्वर्थलक्षणा तथैव खनित्रस्यापि पार्ष्ठिके यागसम्बन्धेऽपीति न किञ्चिदनुपपन्नम् ।</div>
+  <div class="tr"><p>【問】そうであれば、従属要素に限定された祭祀を規定するとき、行為参与者は、それ自体の形で限定することが適さないので、「udbhid をもつ祭祀によって」と、所有の意味の間接表示になってしまう。</p><p>【答】そうではない。前に述べた仕方で、背後の連関によって得られる、祭祀との結びつきを受け入れて、すべての行為参与者に限定された、生じさせる働きの規定を認めることによって、所有の意味の間接表示にはならないからである。</p><p>【問】背後の連関の時にこそ、聞かれていない所有の意味を補うという想定になってしまう。</p><p>【答】そうではない。その状態では、聞かれた、手段であることだけによって、従属要素が、祭祀に対して連関することが成り立つからである。というのも、その時は、祭祀は、手段ではない。意味による引き込みによって、対象であると知られるからである。だから、赤い色が、一歳の牛と背後で結びつくとき、所有の意味の間接表示がないのとまったく同じように、掘る道具も、祭祀と背後で結びつくとき［それがない］。だから、何も成り立たないことはない。</p></div>
+</div>
+<div class="mula" id="b37">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-2-2-4">科段 1.4.2.2.4</a> <span class="pgref">pp.160–161</span></span>
+  <div class="src deva" lang="sa">अस्तु वा विशिष्टविधौ मत्वर्थलक्षणा । तथाप्यत्र यागानुवादेन गुणविधानादेव तदभावः । तथा हि—प्रापकविधौ यद्यपि करणत्वस्याप्यवगमात् तदनुवादेनात्र गुणविधाने पुनर्मत्वर्थलक्षणादोषतादवस्थ्यम्, तथापि असाधितस्य करणत्वानुपपत्तेः अर्थाक्षिप्तसाध्यस्याप्यवगमेन तदनुवादेनात्र गुणविधानात् दध्ना जुहोतीत्यादिवत् न मत्वर्थलक्षणाप्रसङ्गः । न च प्रापकविधावपि उपपदस्यावश्यकत्वात्तस्यापि गुणविधित्वेन मत्वर्थलक्षणादोषतादवस्थ्यम् । यत्रोपपदस्य गुणे निरूढत्वं कर्मणि च योगेनाप्यसम्भवद्वृत्तिता तादृशस्थल एव प्रापकविधित्वाङ्गीकारात् । अत्र हि शक्त्यन्तरकल्पनापादकनामधेयत्वापेक्षया मत्वर्थलक्षणामात्राङ्गीकरणं गुण एव । यत्र हि गुणे कर्मणि वा प्रसिद्धितौल्यं तत्र हि सामानाधिकरण्येन नामधेयत्वोपपत्तौ गुणविशिष्टयागविध्यङ्गीकारे मत्वर्थलक्षणादोषः ।</div>
+  <div class="tr"><p>あるいは、限定されたものの規定では、所有の意味の間接表示があるとしよう。それでも、ここでは、祭祀を指し直して、従属要素だけを規定するので、それはない。</p><p>すなわち、もたらす規定（prāpakavidhi）では、たしかに［祭祀が］手段であることも知られるので、それを指し直して、ここで従属要素を規定するなら、また、所有の意味の間接表示の瑕疵が、そのまま残る。しかしそれでも、実現されていないものは、手段であることが成り立たないので、意味によって引き込まれた、実現されるべきものも知られるから、それを指し直して、ここで従属要素を規定するので、「凝乳によって献供する」などと同じように、所有の意味の間接表示には陥らない。</p><p>【問】もたらす規定にも、限定の語が不可欠なので、それも、従属要素の規定であるなら、所有の意味の間接表示の瑕疵が、そのまま残る。</p><p>【答】そうではない。限定の語が、従属要素について慣用が確立しており、祭式については、語源によっても働きがありえない、そのような場合にだけ、もたらす規定であると認めるからである。というのも、ここでは、別の表示能力を想定させる、名称であることに比べて、所有の意味の間接表示だけを認めることが、まさに長所である。というのも、従属要素についても、祭式についても、周知が等しいところ、そこでは、同じものを指すことによって、名称であることが成り立つので、従属要素に限定された祭祀の規定を認めるなら、所有の意味の間接表示が、瑕疵である。</p></div>
+</div>
+<div class="mula" id="b38">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-2-2-4-1">科段 1.4.2.2.4.1</a> <span class="pgref">p.161</span></span>
+  <div class="src deva" lang="sa">अतश्च सोमेन यजेतेत्यत्र सोमपदस्य रूढत्वेन नामत्वानुपपत्तेः सोमविशिष्टयागविधानस्यावश्यकत्वात् तदनुवादेन खनित्रादिरूपगुणविधिः । न च उत्पत्तिशिष्टसोमावरोधे उत्पन्नशिष्टखनित्रनिवेशानुपपत्तिः, विशिष्टकर्मोत्पत्तावपि आर्थिकविशेषणविधिवत् आर्थिकविशेष्यविधेरप्यङ्गीकारात् । तदनङ्गीकारेऽपि च ‘उद्भिदा यजेते’त्यत्र कर्मस्वरूपमात्रं यजिना निष्कृष्य तस्य च वस्तुगत्या नैराकाङ्क्ष्येऽपि आभिधानिकीमाकाङ्क्षामुत्थाप्य विहितस्य गुणस्य उत्पत्तिशिष्टादविशेषेण विकल्पापादकत्वोपपत्तेः ।</div>
+  <div class="tr"><p>だから、「soma によって祭るべし」というここでは、「soma」の語は、慣用によるので、名称であることが成り立たないから、soma に限定された祭祀の規定が不可欠なので、それを指し直して、掘る道具などの形の従属要素の規定がある。</p><p>【問】発生［の規定］で教示された soma によって塞がれているので、発生した後に教示された掘る道具が入ることは、成り立たない。</p><p>【答】そうではない。限定された祭式の発生［の規定］でも、意味による、限定の規定と同じように、意味による、限定されるものの規定も、認めるからである。それを認めないとしても、「Udbhid によって祭るべし」というここで、「祭る」によって、祭式そのものだけを抜き出して、それは、事実としては期待をもたなくても、表示による期待を起こして規定された従属要素は、発生［の規定］で教示されたものと違いがないので、任意選択をもたらすことが、成り立つからである。</p></div>
+</div>
+<div class="mula" id="b39">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-2-2-4-1">科段 1.4.2.2.4.1</a> <span class="pgref">p.161</span></span>
+  <div class="src deva" lang="sa">अथ वा पशुकामपदवैयर्थ्यापत्तेः पशुकामपदेन पशुफलसाधनीभूतप्रकृतसोमयागलक्षणया ‘हीषिति वृष्टिकामाय निधनं कुर्यात्’ इत्यादौ वृष्टिकामपदेन वृष्टिसाधनसौभरलक्षणया तदुद्देशेन हीषादिनियमविधिवत् खनित्रविधानात् तस्य च विशेषविषयत्वेन सामान्यविहितसोमबाधकत्वोपपत्तिः । अस्ति हि ज्योतिष्टोमस्यापि पशुफलसाधनत्वं ‘सर्वेभ्यः कामेभ्यो ज्योतिष्टोम’ इति वचनात् । अतश्च ‘उद्भिदा यजेते’त्ययं यजिरपि साधुत्वार्थमनूद्यते । इन्द्रियकामवाक्य इव जुहोतिः ।</div>
+  <div class="tr"><p>あるいは、「家畜を望む者」の語が無駄になってしまうので、「家畜を望む者」の語によって、家畜という果報の実現手段となった、進行中の Soma 祭を間接表示することによって［規定する］。「『hīṣ』と、雨を望む者のために、終唱（nidhana）をなすべし」（『ターンディヤ・ブラーフマナ』8.8.19）などで、「雨を望む者」の語によって、雨の実現手段である Saubhara［唱］を間接表示して、それを指して、「hīṣ」などの制限が規定されるのと同じように、掘る道具が規定されるからである。また、それは、特殊なものを対象とするので、一般的に規定された soma を取り消すものであることが、成り立つからである。</p><p>というのも、ジョーティシュトーマも、家畜という果報の実現手段である。「すべての望みのために、ジョーティシュトーマがある」という言葉があるからである。だから、「Udbhid によって祭るべし」というこの「祭る」も、［文の］正しさのために、指し直される。「感官を望む者」の文における、「献供する」のように。</p></div>
+</div>
+<h3 class="sub-h" id="h4-2"><span class="snum">4.2</span>ほかの二つの案<span class="sk" lang="sa">पक्षान्तरद्वयम्</span></h3>
+<div class="mula" id="b40">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-2-2-5">科段 1.4.2.2.5</a> <span class="pgref">pp.161–162</span></span>
+  <div class="src deva" lang="sa">अथ वा ‘ज्योतिष्टोमेन स्वर्गकामो यजेते’त्ययं कर्मप्रापको विधिः । अत्र हि स्वर्गसम्बन्धस्य सार्वकाम्यवाक्यादेव प्राप्तत्वात् ज्योतिष्टोमशब्दस्य अगत्या नामधेयत्वाङ्गीकारात् कर्ममात्रं विधीयते । अतश्च तदनुवादेन अत्र खनित्रविधानात् ‘सोमेन यजेते’त्यनेन च सोमस्यापि विधानात् उभयोरुत्पत्तिशिष्टत्वात् विकल्पोपपत्तिः । न चोद्भिज्ज्योतिष्टोमपदयोः यौगिकत्वाविशेषे अर्थवत्वादिवशेन उभयोर्गुणविधित्वप्रसक्तौ एकस्य अगतिकनामधेयत्वाङ्गीकरणे विनिगमनाविरहः । कर्मविधिपरिचायकस्य द्रव्यदेवताद्यङ्गविधिबाहुल्यसन्निधानस्य ज्योतिष्टोमवाक्ये विनिगमकस्य सत्वात् । अतः सिद्धं यागानुवादेन गुणविधिरिति ।</div>
+  <div class="tr"><p>あるいは、「ジョーティシュトーマによって、天界を望む者は祭るべし」というこれは、祭式をもたらす規定である。というのも、ここでは、天界との結びつきは、「すべての望み」の文だけから得られているので、「ジョーティシュトーマ」の語は、道がないことによって、名称であると認めるから、祭式だけが規定される。だから、それを指し直して、ここで掘る道具を規定し、また、「soma によって祭るべし」というこれによって、soma も規定するので、両方とも、発生［の規定］で教示されたものではないから、任意選択が成り立つ。</p><p>【問】「Udbhid」と「Jyotiṣṭoma」の語とは、語源によるものであることに違いがないので、意味をもつことなどの力によって、両方が従属要素の規定であることになりそうなとき、一方だけを、道のない名称であると認めることに、決め手がない。</p><p>【答】そうではない。祭式の規定を知らせる、物体・神格などの補助要素の規定が、多く近くにあることが、「ジョーティシュトーマ」の文に、決め手としてあるからである。だから、祭祀を指し直して、従属要素の規定がある、ということが成り立った。</p></div><div class="exp"><span class="lbl">解説</span><p>原文は「ubhayor utpattiziSTatvAt」（両方とも発生の規定で教示されたので）とも読める。文脈から大意を取った（試読）。</p></div>
+</div>
+<div class="mula" id="b41">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-2-2-6">科段 1.4.2.2.6</a> <span class="pgref">p.162</span></span>
+  <div class="src deva" lang="sa">अथ वा अस्तु पश्वाख्यफलसाधनतयैव खनित्ररूपगुणविधिः । न चाश्रयाभावः । प्रकृतसोमयागस्यैवाश्रयत्वोपपत्तेः । यत्त्वत्र भवदेवेन प्रकरणमेव नास्तीत्युक्तं, तत् ताण्ड्यके ज्योतिष्टोमानन्तरमेव आम्नानस्य न्यायसुधाकृतैवोक्तत्वात् उपेक्षणीयम् । अस्मिंश्च पक्षे काम्यत्वात् नित्यसोमबाधकत्वं सुलभमेव । तस्मात् गुणविधिरिति प्राप्ते—</div>
+  <div class="tr"><p>あるいは、家畜という名の果報の実現手段としてだけ、掘る道具という形の従属要素の規定がある、としよう。拠り所がないこともない。進行中の Soma 祭だけが、拠り所であることが成り立つからである。</p><p>ところで、Bhavadeva が、「ここには、まさに文脈がない」と述べているのは、「『ターンディヤ』で、ジョーティシュトーマのまさに直後に伝えられている」と、『ニヤーヤスダー』の作者自身が述べているので、無視すべきである。</p><p>そしてこの主張では、望みによるものなので、常の soma を取り消すものであることは、まさに容易に得られる。だから、従属要素の規定である。以上が得られたとき、</p></div><div class="exp"><span class="lbl">解説</span><p>編者の脚注は、『ターンディヤ・ブラーフマナ』の章立て（ジョーティシュトーマは第6章、Udbhid・Balabhid は第19章）を挙げて、文脈は途切れているとする Bhavadeva のほうが正しいと評する。</p></div>
+</div>
+</section>
+<section id="s5" class="wrap">
+  <div class="sec-head"><span class="sec-no">5</span><h2>Udbhid の論題（2）定説：規定のあり方の六段階</h2><span class="sub"><span class="ia" lang="sa">षड्विधविधिप्रकाराः</span> <span class="pg">pp.162–164</span> <a href="../mimamsakaustubha-kadan.html#k1-4-2-3">科段 1.4.2.3</a></span></div>
+<div class="mula" id="b42">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-2-3">科段 1.4.2.3</a> <span class="pgref">pp.162–163</span></span>
+  <div class="src deva" lang="sa">अभिधीयते—नायं गुणविधिः । तथा हि सर्वत्रैव तावत् यद्यपि विधिः भावनामेव विधत्ते, तथापि तस्याः निरंशाया अनुष्ठातुमशक्यत्वेन विधानायोगात् धात्वर्थादिकमपि तद्विशेषणतया विधिना विधीयते ।</div>
+  <div class="tr"><p>（定説）</p><p>述べる。これは、従属要素の規定ではない。</p><p>すなわち、すべての場合に、まず、規定は、たしかに、生じさせる働きだけを規定する。しかしそれでも、部分をもたないそれは、実行することができないので、規定することが適さないから、語根の意味なども、それの限定として、規定によって規定される。</p></div>
+</div>
+<div class="mula" id="b43">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-2-3-1-1">科段 1.4.2.3.1.1</a> <span class="pgref">p.163</span></span>
+  <div class="src deva" lang="sa">तत्रायं क्रमः— शुद्धधात्वर्थकरणकभावनाविधिराद्यः । यथा—अग्निहोत्रं जुहोतीति । अत्र हि यद्यपि इष्टसामान्यं भावनाभाव्यत्वेनान्वेत्येव तथापि तस्मिन् विधिव्यापाराभावात् शुद्धत्वोपपत्तिः ।</div>
+  <div class="tr"><p>そこで、順序は次のとおりである。</p><p>［第一］純粋な語根の意味を手段とする、生じさせる働きの規定が、最初である。たとえば、「アグニホートラを献ずる」というように。というのも、ここでは、たしかに、望ましいもの一般が、生じさせる働きの対象として、まさに連関するが、それでも、それについては、規定の働きがないので、純粋であることが成り立つ。</p></div>
+</div>
+<div class="mula" id="b44">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-2-3-1-2">科段 1.4.2.3.1.2</a> <span class="pgref">p.163</span></span>
+  <div class="src deva" lang="sa">अन्योद्देशेन धात्वर्थकरणकभावनाविधिः द्वितीयः । यथा—अग्निहोत्रं जुहुयात् स्वर्गकामः, ‘व्रीहीन् प्रोक्षति’इति च । एतस्य च पूर्वापेक्षया पदान्तरोपस्थितिसापेक्षत्वेन विप्रकर्षादौर्बल्यम् । पदान्तरसापेक्षत्वेऽपि तत्रातात्पर्यान्न गौरवम् । इष्टसामान्यस्य तु विधिपदोदवोपस्थितेः पदान्तरानपेक्षत्वम् ।</div>
+  <div class="tr"><p>［第二］ほかのものを指して、語根の意味を手段とする、生じさせる働きの規定が、第二である。たとえば、「アグニホートラを献ずるべし、天界を望む者は」「米に水をふりかける」というように。</p><p>そしてこれは、前のものに比べて、ほかの語によって心に現れることを必要とするので、遠いから、弱い。［第一で］ほかの語を必要とするとしても、それには趣旨がないので、煩雑さはない。一方、望ましいもの一般は、規定の語だけから心に現れるので、ほかの語を必要としない。</p></div>
+</div>
+<div class="mula" id="b45">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-2-3-1-3">科段 1.4.2.3.1.3</a> <span class="pgref">p.163</span></span>
+  <div class="src deva" lang="sa">धात्वर्थान्यकरणकभावनाविधिस्तृतीयः । यथा—दध्ना जुहोतीत्यत्र अग्निहोत्रहोमानुवादेन दधिविधानात् । अत्र च पदान्तरसापेक्षत्वाविशेषेऽपि विधिव्यापारस्य कर्त्तव्यताविषयकाज्ञातज्ञापनरूपस्य धात्वर्थनिष्ठत्वाभावात् पूर्वापेक्षयापि दौर्बल्यम् । पूर्वत्र हि धात्वर्थस्वरूपस्य उत्पत्तिवाक्येन प्राप्तत्वेऽपि कर्त्तव्यतया अधिकारवाक्य एव विधिः । प्रकृते तु धात्वर्थस्य स्वविधानार्थं अनुच्चारणात् पारार्थ्यापत्तेः विप्रकृष्टपदान्तरर्थाविधानाच्च दौर्बल्यमिति विशेषः ।</div>
+  <div class="tr"><p>［第三］語根の意味［を指して］、ほかのものを手段とする、生じさせる働きの規定が、第三である。たとえば、「凝乳によって献供する」というここで、アグニホートラの献供を指し直して、凝乳を規定するから。</p><p>そしてここでは、ほかの語を必要とすることに違いがないとしても、なすべきことについて、知られていないものを知らせることの形をとる、規定の働きが、語根の意味にはないので、前のものに比べても、弱い。というのも、前の［第二の］場合には、語根の意味そのものは、発生の文によって得られているとしても、なすべきものとしては、資格の文にだけ、規定がある。一方、いまの場合は、語根の意味は、自らを規定するために発せられていないので、ほかのもののためのものになってしまうから、また、遠いほかの語の意味を規定するから、弱い、という違いがある。</p></div>
+</div>
+<div class="mula" id="b46">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-2-3-1-4">科段 1.4.2.3.1.4</a> <span class="pgref">p.163</span></span>
+  <div class="src deva" lang="sa">धात्वर्थं साधुत्वार्थमनूद्यापि अन्योद्देशेनान्यकरणकभावनाविधिश्चतुर्थः । यथा—‘दध्नेन्द्रियकामस्य जुहुया’दिति । अत्र धात्वर्थस्य उद्देश्यत्वेनाप्यसम्बन्धात् पूर्वापेक्षया दौर्बल्यम् ।</div>
+  <div class="tr"><p>［第四］語根の意味を、［文の］正しさのために指し直すだけで、ほかのものを指して、ほかのものを手段とする、生じさせる働きの規定が、第四である。たとえば、「凝乳によって、感官を望む者のために献供すべし」というように。ここでは、語根の意味は、指示されるものとしても結びつかないので、前のものに比べて、弱い。</p></div>
+</div>
+<div class="mula" id="b47">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-2-3-1-5">科段 1.4.2.3.1.5</a> <span class="pgref">p.163</span></span>
+  <div class="src deva" lang="sa">गुणविशिष्टधात्वर्थकरणकभावनाविधिः पञ्चमः । यथा—सोमेन यजेतेति । अत्रापि च विधेः श्रुत्यर्थाभ्यामुभयत्र व्यापारकल्पनात् सन्निकृष्टार्थविध्यसम्भवकृतत्वाच्च विप्रकृष्टार्थविधेः एकत्रैव युगपत् सम्भवासम्भवविरोधापत्तेः पूर्वापेक्षया दौर्बल्यम् ।</div>
+  <div class="tr"><p>［第五］従属要素に限定された語根の意味を手段とする、生じさせる働きの規定が、第五である。たとえば、「soma によって祭るべし」というように。</p><p>ここでも、規定は、明言と含意とによって、両方に働きを想定するから、また、近い意味の規定がありえないことによって、遠い意味の規定があるので、まさに一つのものに、同時に、ありうることとありえないこととの矛盾になってしまうから、前のものに比べて、弱い。</p></div>
+</div>
+<div class="mula" id="b48">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-2-3-1-6">科段 1.4.2.3.1.6</a> <span class="pgref">pp.163–164</span></span>
+  <div class="src deva" lang="sa">अन्यत्र गुणविशिष्टधात्वर्थकरणकभावनाविधिः षष्ठः । यथा— ‘सौर्यं चरुं निर्वपेत् ब्रह्मवर्चसकाम’ इति । अत्रापि पदान्तरोपस्थितिसापेक्षत्वेन पूर्वापेक्षया दौर्बल्यं द्रष्टव्यम् ।</div>
+  <div class="tr"><p>［第六］ほかのものについて、従属要素に限定された語根の意味を手段とする、生じさせる働きの規定が、第六である。たとえば、「Sūrya に捧げる粥を取り出すべし、梵の威光を望む者は」というように。ここでも、ほかの語によって心に現れることを必要とするので、前のものに比べて、弱い、と見るべきである。</p></div><div class="exp"><span class="lbl">解説</span><p>番号の若いほど規定として軽く、優先される。以下、この尺度で「Udbhid」の文の四つの読み方を比べる。</p></div>
+</div>
+</section>
+<section id="s6" class="wrap">
+  <div class="sec-head"><span class="sec-no">6</span><h2>Udbhid の論題（3）定説：物体の規定とした場合の瑕疵</h2><span class="sub"><span class="ia" lang="sa">गुणविधिपक्षदोषाः</span> <span class="pg">pp.164–167</span> <a href="../mimamsakaustubha-kadan.html#k1-4-2-3-2">科段 1.4.2.3.2</a></span></div>
+<h3 class="sub-h" id="h6-1"><span class="snum">6.1</span>限定された祭祀の規定なら（第六）<span class="sk" lang="sa">विशिष्टविधिपक्षः</span></h3>
+<div class="mula" id="b49">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-2-3-2">科段 1.4.2.3.2</a> <span class="pgref">p.164</span></span>
+  <div class="src deva" lang="sa">तदेवं षट्सु विधिप्रकारेषु ‘उद्भिदा यजेते’त्यत्र यदि तावत् गुणविशिष्टस्य धात्वर्थस्य फलोद्देशेन विधानं ततः षष्ठविधिप्रकाराङ्गीकरणात् अत्यन्तजघन्यपक्षाश्रयणं तावदेको दोषः । कर्मान्तरत्वापादकप्रमाणाभाव एव च कर्मान्तरत्वकल्पनमपरः । तथा हि न तावदभ्यासः प्रमाणम् । विधेः फलसम्बन्धादिपरत्वेन अनन्यपरविधिपुनःश्रवणाभावात् । नापि गुणः पूर्वकर्मण्यसम्भवन्निवेशः समस्ति । ‘दध्नेन्द्रियकामस्य जुहुया’दित्यादिवत् पूर्वकर्माश्रितस्यैव खनित्रादिरूपगुणस्य फलोद्देशेन विध्यङ्गीकारात् पूर्वकर्मण्येव निवेशोपपत्तेः । नापि संज्ञा; तस्यास्त्वयाऽनङ्गीकारात् । अतः प्रमाणाभावादपि न गुणविशिष्टकर्मान्तरविधिसम्भवः ।</div>
+  <div class="tr"><p>だから、このように、六つの規定のあり方があるとき、「Udbhid によって祭るべし」というここで、もし、まず、従属要素に限定された語根の意味を、果報を指して規定するなら、第六の規定のあり方を認めるので、まず、はなはだ劣った主張に拠ることが、一つの瑕疵である。</p><p>また、別の祭式であることをもたらす認識根拠がないのに、別の祭式であると想定することが、もう一つの［瑕疵］である。すなわち、まず、反復（abhyāsa）は、［別であることの］認識根拠ではない。規定は、果報との結びつきなどを目的とするので、「ほかの目的をもたない規定が、再び聞かれること」がないからである。</p><p>また、前の祭式に入ることのありえない従属要素（guṇa）も、ない。「凝乳によって、感官を望む者のために献供すべし」などと同じように、前の祭式を拠り所とする、まさに掘る道具などの形の従属要素を、果報を指して規定すると認めることによって、前の祭式だけに入ることが、成り立つからである。</p><p>また、名称（saṃjñā）でもない。それは、あなたが認めないからである。だから、認識根拠がないことからも、従属要素に限定された、別の祭式の規定は、ありえない。</p></div><div class="exp"><span class="lbl">解説</span><p>祭式の区別を知らせる認識根拠（別の語・反復・数・名称・従属要素・文脈の違い）は第2課第2章の主題。</p></div>
+</div>
+<div class="mula" id="b50">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-2-3-3">科段 1.4.2.3.3</a> <span class="pgref">pp.164–165</span></span>
+  <div class="src deva" lang="sa">किञ्च विशिष्टविधिपक्षे मत्वर्थलक्षणापि प्रसज्येत । यद्यपि तावत् सर्वेषां कारकाणां प्रथमतो भावनयैव सम्बन्धः प्रतीयते तथापि निर्विषयकृतिसम्बन्धायोगात् यथैव सोमादीनां व्यापारापेक्षोपजायते, तथैव फलकर्मत्वस्य यागकरणत्वस्य च निरूपकापेक्षा प्युपजायत एव । तस्यां च अपेक्षायां फलनिरूपितकरणत्वं यागस्यैव प्रतीयते न तु यागवदेव प्रथमावगतभावनासम्बन्धानामपि सोमादीनाम् । समानपदश्रुत्युपनीतस्य यागस्यैव भावनया शीघ्रं फलं प्रत्युपनयात् । ततश्च पार्ष्ठिके यागफलयोः सम्बन्धे प्रतीयमाने तस्यामवस्थायां यागस्य करणत्वेन प्रतीयमानस्य कर्मत्वेनाप्रतीयमानत्वात् न तस्मिन् श्रुतस्य खनित्रादेः कारकान्तरस्य वा करणत्वादिनैव निवेशः सम्भवतीति अवश्यं भिन्नार्थयोः सामानाधिकरण्यानुपपत्त्या सम्बन्धसामान्येनान्वयार्थमश्रुतमत्वर्थकल्पनया भवितव्यम् । पश्चाच्चासाधितस्य यागस्य फलकरणत्वानुपपत्त्या कर्मत्वबोधे सति खनित्रादिकारकान्तरस्य भावनासम्बन्धवेलायां श्रुतेन करणत्वादिनैव विशेषणविधिकाले ऽन्वयो भवति ।</div>
+  <div class="tr"><p>さらに、限定されたものの規定であるという主張では、所有の意味の間接表示にも、陥るであろう。</p><p>まず、たしかに、すべての行為参与者は、最初に、生じさせる働きだけとの結びつきが理解される。しかしそれでも、対象のない意志的努力と結びつくことは適さないので、soma などが働きを必要とすることが起こる。それとまったく同じように、果報が対象であることと、祭祀が手段であることとも、［何についてのものかという］規定項を必要とすることが、まさに起こる。</p><p>そしてその必要については、果報について規定された手段であることは、祭祀だけにあると理解されるのであって、祭祀とまったく同じように最初に生じさせる働きとの結びつきが知られた、soma などに［あるの］ではない。同じ語による明言が運んだ祭祀だけを、生じさせる働きが、すばやく、果報に運ぶからである。</p><p>だから、祭祀と果報との、背後の結びつきが理解されているとき、その状態では、祭祀は、手段として理解されており、対象としては理解されていないので、それに、聞かれた掘る道具などが、あるいはほかの行為参与者が、手段であることなどだけによって入ることは、ありえない。だから、異なる意味をもつ二つが、同じものを指すことは成り立たないので、結びつき一般として連関するために、聞かれていない所有の意味の想定が、必ずなければならない。</p><p>一方、後に、実現されていない祭祀は、果報の手段であることが成り立たないので、対象であることの理解があるとき、掘る道具などの、ほかの行為参与者は、生じさせる働きと結びつく時に聞かれた、手段であることなどだけによって、限定の規定の時に、連関する。</p></div>
+</div>
+<div class="mula" id="b51">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-2-3-3-1">科段 1.4.2.3.3.1</a> <span class="pgref">p.165</span></span>
+  <div class="src deva" lang="sa">न चैवं विशिष्टविधिवेलायां खनित्रादेरन्वयानङ्गीकारात् न मत्वर्थलक्षणापत्तिः । तथात्वे खनित्रादेः सामान्यतो यागसम्बन्धानवगमेन आनर्थक्यप्रतिहतन्यायेन श्रुतभावनासम्बन्धनिर्वाहार्थं यागवदेव फलसम्बन्धकल्पनापत्तेः अवश्यं विशिष्टविधिकालेऽपि आनर्थक्यनिराकरणार्थं मत्वर्थलक्षणया यागसम्बन्धोऽप्यङ्गीकर्तव्यः ।</div>
+  <div class="tr"><p>【問】それなら、限定されたものの規定の時には、掘る道具などの連関を認めないから、所有の意味の間接表示にはならない。</p><p>【答】そうではない。そうであれば、掘る道具などは、一般的にも、祭祀との結びつきが知られないので、「無意味であることによって打たれた」という原理によって、聞かれた、生じさせる働きとの結びつきを全うするために、祭祀とまったく同じように、果報との結びつきを想定することになってしまうから、必ず、限定されたものの規定の時にも、無意味であることを退けるために、所有の意味の間接表示によって、祭祀との結びつきも、認めるべきである。</p></div>
+</div>
+<h3 class="sub-h" id="h6-2"><span class="snum">6.2</span>所有の意味の間接表示の形<span class="sk" lang="sa">मत्वर्थलक्षणाप्रकारः</span></h3>
+<div class="mula" id="b52">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-2-3-3-1">科段 1.4.2.3.3.1</a> <span class="pgref">p.165</span></span>
+  <div class="src deva" lang="sa">तत्र त्वयं प्रकारः—सोमेनेत्यादौ सोमवता यागेनेति विशिष्टविधिवाक्यकल्पनम्, न तु सोमकरणकयागनेति । तथात्वे सामानाधिकरण्यार्थं करणत्वान्तरस्यापि कल्पनापत्तेः । न चैवं प्रातिपदिकार्थलक्षणायां सोमस्य वाक्यविनियोगापत्तिः, पूर्वं भावनासम्बन्धस्य श्रौतत्वात् । यैर्हि भावनासम्बन्धवेलायामेव तन्निर्वाहार्थं मत्वर्थलक्षणया यागसन्धोऽभ्युपगम्यते तेषामयं दोष आपद्येत । येषां तु सर्वकारकाणां पूर्वमन्योन्यसम्बन्धानादरेण श्रुत्यैव भावनान्वयः, पश्चाच्च फलयागयोः पार्ष्ठिकान्वयवेलायां सर्वकारकाणां मत्वर्थलक्षणया यागसम्बन्धाश्रयणं तदा वाक्यीयत्वोपालम्भः प्रमादकृत एव ।</div>
+  <div class="tr"><p>そこで、［補う］あり方は、次のとおりである。「soma によって」などでは、「soma をもつ祭祀によって」という、限定されたものの規定の文が想定されるのであって、「soma を手段とする祭祀によって」とではない。もしそうなら、同じものを指すために、別の、手段であることも、想定することになってしまうからである。</p><p>【問】このように、語幹の意味の間接表示であるなら、soma は、文による配属になってしまう。</p><p>【答】そうではない。前に、生じさせる働きとの結びつきは、明言によるからである。</p><p>というのも、まさに生じさせる働きとの結びつきの時に、それを全うするために、所有の意味の間接表示によって、祭祀との結びつきを認める人々、その人々には、この瑕疵が生じるであろう。一方、すべての行為参与者は、前に、互いの結びつきを顧みず、まさに明言によって、生じさせる働きと連関し、その後、果報と祭祀との背後の連関の時に、すべての行為参与者が、所有の意味の間接表示によって、祭祀との結びつきに拠るとする人々には、そのときは、文によるという非難は、まさに不注意によってなされたものである。</p></div>
+</div>
+<div class="mula" id="b53">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-2-3-3-1">科段 1.4.2.3.3.1</a> <span class="pgref">p.165</span></span>
+  <div class="src deva" lang="sa">न चैवं सोमादिगतस्य करणत्वाधिकरणत्वादेः भावनान्वयवेलायां अधिगतस्य यागान्वयवेलायामन्वयानापत्तिः, तस्य मतुबुक्तत्वेन अनन्वयाभावात् । यत्र त्वधिकरणत्वादिकारकादौ प्रातिपदिकेन मत्वर्थलक्षणायां मत्वर्थयागस्य करणत्वात् सप्तम्यादिविभक्त्यर्थानन्वयः तत्र अगत्या विभक्त्यैव मत्वर्थं लक्षयित्वा पुनः सामानाधिकरण्यार्थं मत्वर्थलक्षणोपगम्यते । यथा—‘पदे जुहोती’त्यादौ पदाधिकरणकहोमेनेति ।</div>
+  <div class="tr"><p>【問】そうであれば、生じさせる働きとの連関の時に知られた、soma などにある、手段であることや場所であることなどは、祭祀との連関の時には、連関しないことになってしまう。</p><p>【答】そうではない。それは、［所有の接辞］matup によって述べられているので、連関しないことはないからである。</p><p>一方、場所であることなどの行為参与者などについて、語幹によって所有の意味を間接表示するなら、所有の意味をもつ祭祀が手段なので、処格などの語尾の意味が連関しないところ、そこでは、道がないことによって、まさに語尾によって所有の意味を間接表示して、さらに、同じものを指すために、所有の意味の間接表示が認められる。たとえば、「足跡に献供する」などで、「足跡を場所とする献供によって」というように。</p></div>
+</div>
+<div class="mula" id="b54">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-2-3-3-1">科段 1.4.2.3.3.1</a> <span class="pgref">p.165</span></span>
+  <div class="src deva" lang="sa">वस्तुतस्तु सोमकरणकयागेनेति समस्तवाक्यकल्पने तृतीयान्तरकल्पनानापत्तेः नावश्यं सोमवतेत्येव विशिष्टविधिकल्पनमित्यवधेयम् ।</div>
+  <div class="tr"><p>［しかし］じつのところは、「soma を手段とする祭祀によって」という、複合語をもつ文を想定するなら、別の具格を想定することにはならないので、必ずしも「soma をもつ」とだけ、限定されたものの規定を想定するのではない、と心得るべきである。</p></div>
+</div>
+<div class="mula" id="b55">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-2-3-3-2">科段 1.4.2.3.3.2</a> <span class="pgref">pp.165–166</span></span>
+  <div class="src deva" lang="sa">यत्तूक्तं यथैव आरुण्यस्यैकहायन्या सह पार्ष्ठिकसम्बन्धे कल्प्यमाने न मत्वर्थलक्षणा तथा अत्रापीति, तत् आरुण्यस्यापि या अरुणा सा एकहायनीत्येवं लुप्तमतुबन्तवाक्यकल्पनया पार्ष्ठिकान्वयकरणात् अप्रयोजकम् । अतः सिद्धः विशिष्टकर्मान्तरविधिपक्षे मत्वर्थलक्षणादोषः ।</div>
+  <div class="tr"><p>ところで、「赤い色が、一歳の牛と背後で結びつくと想定されるとき、所有の意味の間接表示がないのとまったく同じように、ここでも［ない］」と言われた。</p><p>それは、赤い色も、「赤いところのもの、それが一歳の牛である」と、このように、matup の消えた文を想定することによって、背後の連関をなすので、［反論を］もたらすものではない。だから、限定された、別の祭式の規定であるという主張では、所有の意味の間接表示の瑕疵がある、ということが成り立った。</p></div>
+</div>
+<h3 class="sub-h" id="h6-3"><span class="snum">6.3</span>祭祀を指し直して従属要素を規定するなら（第三）<span class="sk" lang="sa">यागानुवादपक्षः</span></h3>
+<div class="mula" id="b56">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-2-3-4">科段 1.4.2.3.4</a> <span class="pgref">p.166</span></span>
+  <div class="src deva" lang="sa">यागानुवादेन गुणमात्रविधिपक्षेऽपि धातुपारार्थ्याद्यापादकतृतीयविधिप्रकाराङ्गीकरणात् जघन्यपक्षाश्रयणं तावत् तदवस्थमेव । फलपदानर्थक्यं, पशुफलसाधनीभूतप्रकृतज्योतिष्टोमलक्षणा च अपरौ दोषौ । अभ्युपेत्यापि फलपदानर्थक्यं यागानुवादेन गुणे विधीयमाने उत्पत्तिशिष्टसोमावरुद्धे उत्पन्नशिष्टखनित्रादिनिवेशायोगात् गुणात् कर्मान्तरत्वापत्तिः । निष्कृष्य विधानेऽपि च वस्तुतो निराकाङ्क्षत्वात् आकाङ्क्षाकल्पनेऽपि च क्लृप्तोभयाकाङ्क्षाहेतुकसम्बन्धेन सामादिना विरोधे कल्प्याकाङ्क्षाहेतुकसम्बन्धस्य खनित्रादेरन्वयायोगात् । पशुपदेन पशुसाधनीभूतयागलक्षणायां तु स एव दोषः । ज्योतिष्टोमपदस्य एकस्यैव नामधेयत्वाङ्गीकारेण तद्वाक्यविहितकर्मानुवादेनात्र गुणविधित्वशङ्का तु विनिगमनाविरहादेव परिहर्तव्या, न हि प्रकरणविशेषे सति इतिकर्त्तव्यताविधिसन्निधिमात्रस्य नियामकत्वं सम्भवति । ‘आन्नतर्यमचोदने’ ति न्यायेन प्रकरणस्य प्राबल्यात्, अन्यथा यस्यैव पाठतोऽत्यन्तसन्निधिः तस्यैव राजसूयपदेन विधानं फलसम्बन्धश्च स्यात् । अतोऽस्मिन् पक्षे विनिगमनाविरहः फलपदानर्थक्यं च तदवस्थमेव ।</div>
+  <div class="tr"><p>祭祀を指し直して、従属要素だけを規定するという主張でも、語根がほかのもののためであることなどをもたらす、第三の規定のあり方を認めるので、劣った主張に拠ることは、まず、そのまま残る。また、果報の語が無意味であることと、家畜という果報の実現手段となった、進行中のジョーティシュトーマを間接表示することとが、［それぞれの読み方の］もう二つの瑕疵である。</p><p>果報の語が無意味であることを認めるとしても、祭祀を指し直して従属要素が規定されるなら、発生［の規定］で教示された soma によって塞がれているところに、発生した後に教示された掘る道具などが入ることは、適さないから、従属要素によって、別の祭式になってしまうからである。抜き出して規定するとしても、［祭祀は］事実として期待をもたないからである。期待を想定するとしても、成り立っている両方の期待を原因とする結びつきをもつ、soma などと矛盾するとき、想定されるべき期待を原因とする結びつきをもつ、掘る道具などの連関は、適さないからである。一方、「家畜」の語によって、家畜の実現手段となった祭祀を間接表示するなら、まさにその瑕疵がある。</p><p>一方、「ジョーティシュトーマ」の語という一つだけが、名称であると認めることによって、「その文に規定された祭式を指し直して、ここに従属要素の規定がある」という疑いは、決め手がないことだけから、解消すべきである。というのも、特定の文脈があるとき、「どのように」の規定が近くにあることだけが、決めるものであることは、ありえない。「直後にあることは、教令ではないもの［に対しては弱い］」（3.1.24）という原理によって、文脈のほうが強いからである。そうでなければ、読誦の上で、最も近くにあるもの、それだけが、「Rājasūya」の語によって規定され、果報との結びつきをもつことになろう。だから、この主張では、決め手のないことと、果報の語が無意味であることとが、そのまま残る。</p></div>
+</div>
+<div class="mula" id="b57">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-2-3-4-1">科段 1.4.2.3.4.1</a> <span class="pgref">p.166</span></span>
+  <div class="src deva" lang="sa">या तु न्यायसुधाकृता अस्मिन्नपि पक्षे मत्वर्थलक्षणा आपादिता, तथा हि—उद्भिद्गुणस्य यागानुवादेन विधानेऽपि यागस्वरूपे आनर्थक्यात् अपूर्वसाधनयागलक्षणायां यत् यागेनापूर्वं साधयेत् तत् खनित्रवता इति यागस्यापूर्वं प्रति करणत्वप्रतीतेरावश्यकत्वात् गुणस्य तदन्वयार्थं मत्वर्थलक्षणाप्यावश्यकी । अत एव वार्तिककारेणापि ‘विधाने वानुवादे वा यागः करणमिष्यते’ इत्युक्तम् ।</div>
+  <div class="tr"><p>ところで、『ニヤーヤスダー』の作者は、この主張でも、所有の意味の間接表示になると迫っている。すなわち、「udbhid という従属要素を、祭祀を指し直して規定するとしても、祭祀そのものについては無意味なので、新得力の実現手段である祭祀を間接表示するとき、『祭祀によって新得力を実現すべし、それは、掘る道具をもつものによって』と、祭祀が、新得力に対して手段であることの理解が不可欠なので、従属要素が、それと連関するために、所有の意味の間接表示も、不可欠である。だからこそ、『ヴァールッティカ』の作者も、『規定においても、指し直しにおいても、祭祀は、手段であると認められる』（『タントラヴァールッティカ』284頁）と述べている。</p></div>
+</div>
+<div class="mula" id="b58">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-2-3-4-1">科段 1.4.2.3.4.1</a> <span class="pgref">p.167</span></span>
+  <div class="src deva" lang="sa">अतोऽस्मिन्नपि पक्षे भवत्येवायं दोष इति ।</div>
+  <div class="tr"><p>だから、この主張でも、この瑕疵は、まさにある」と。</p></div>
+</div>
+<div class="mula" id="b59">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-2-3-4-2">科段 1.4.2.3.4.2</a> <span class="pgref">p.167</span></span>
+  <div class="src deva" lang="sa">तन्न; यजिपदेनोपसर्जनीभूतापूर्वसाधनत्वोपहितस्वार्थलक्षणया यागानुवादात् तस्य चोत्पत्तिवाक्ये करणत्वेनाधिगतस्यापि असाधितस्य करणत्वानुपपत्तेः अर्थात् कर्मत्वेनावगतत्वात् तदनुवादेन गुणविधानेऽपि मत्वर्थलक्षणानापत्तेः ।</div>
+  <div class="tr"><p>それは正しくない。「祭る」の語は、従属的になった、新得力の実現手段であることを帯びた、自らの意味を間接表示することによって、祭祀を指し直すから、また、それは、発生の文で手段として知られていても、実現されていないものは手段であることが成り立たないので、意味から、対象であると知られるから、それを指し直して従属要素を規定するとしても、所有の意味の間接表示にはならないからである。</p></div>
+</div>
+<div class="mula" id="b60">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-2-3-4-2">科段 1.4.2.3.4.2</a> <span class="pgref">p.167</span></span>
+  <div class="src deva" lang="sa">अत एव ‘व्रीहिभिर्यजेते’ त्यत्र करणत्वेनावगतानामपि व्रीहीणां कर्तृव्यापारव्याप्यत्वरूपकर्मत्वं विना करणत्वानुपपत्तेः कर्मत्वस्यापि सद्भावात् ‘व्रीहीन् प्रोक्षति’ इत्यादौ कर्मत्वेनानुवादोऽवकल्पते । अतश्च तत्र यथैवोपसर्जनीभूतापूर्वसाधनत्वोपहितस्वार्थलक्षणया तदनुवादेन प्रोक्षणादिविधिः—अपूर्वसाधनीभूतान् प्रोक्षणेन संस्कुर्यादिति, तथात्रापि यजिपदेनापूर्वसाधनीभूतयागं साध्यत्वेन लक्षयित्वा तदनुवादेन खनित्रविधानोपपत्तौ मत्वर्थलक्षणापादने प्रमाणाभावात् ।</div>
+  <div class="tr"><p>だからこそ、「米によって祭るべし」というここで、手段として知られた米も、「行為者の働きによって及ばれるべきこと」という形の、対象であることなしには、手段であることが成り立たないので、対象であることもあるから、「米に水をふりかける」などで、対象として指し直すことが、ふさわしい。</p><p>だから、そこでは、従属的になった、新得力の実現手段であることを帯びた、自らの意味を間接表示することによって、それを指し直して、水をふりかけることなどの規定がある。「新得力の実現手段となった［米］を、水をふりかけることによって浄化すべし」と。それとまったく同じように、ここでも、「祭る」の語によって、新得力の実現手段となった祭祀を、実現されるべきものとして間接表示して、それを指し直して掘る道具を規定することが成り立つので、所有の意味の間接表示になると迫ることに、根拠がないからである。</p></div>
+</div>
+<div class="mula" id="b61">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-2-3-4-2">科段 1.4.2.3.4.2</a> <span class="pgref">p.167</span></span>
+  <div class="src deva" lang="sa">न च धातुना करणत्वमेव लक्ष्यते, न तु कर्मत्वमित्यत्र नियामकमस्ति, पचति पाकं करोतीत्यादिवत् धात्वर्थस्येप्सितत्वावगमं समानपदश्रुत्या तस्यैव साध्यत्वौचित्यात् ईप्सितत्वानवगम एव हि परं विधिसार्थक्यात् करणत्वावगमः । अत एव वार्तिककारेणापि विशिष्टविधिपक्ष एव मत्वर्थलक्षणादोष उक्तः ।</div>
+  <div class="tr"><p>また、「語根によっては、手段であることだけが間接表示され、対象であることは、そうではない」ということに、決めるものはない。「pacati（料理する）」は「料理をなす」である、などと同じように、語根の意味が望まれるものであると知られ、同じ語による明言によって、まさにそれが実現されるべきものであることが適切だから、望まれるものであることが知られないときにだけ、規定が意味をもつことから、手段であることが知られる。</p><p>だからこそ、『ヴァールッティカ』の作者も、限定されたものの規定であるという主張だけに、所有の意味の間接表示の瑕疵を述べている。</p></div>
+</div>
+<div class="mula" id="b62">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-2-3-4-2">科段 1.4.2.3.4.2</a> <span class="pgref">p.167</span></span>
+  <div class="src deva" lang="sa">यत्तु ‘विधाने वानुवादे वे’ति वार्तिकम्, तत् ‘तत्समीपे तृतीयान्तस्तद्वाचित्वं न मुञ्चती’त्युत्तरार्धानुसारात् ‘समे दर्शपूर्णमासाभ्यां यजेते’त्यादौ यत्र तृतीयान्तनामधेयसामानाधिकरण्यं तत्रोत्पत्तिवाक्यावगतकरणत्वस्यैवानुवादः न त्वर्थाक्षिप्तसाध्यत्वस्येत्येवं परम् । अतो यागानुवादेन गुणविधिपक्षे मत्वर्थलक्षणाया अभावात् पूर्वोक्तदोषैरेवायं पक्षो निराकर्तव्यः ।</div>
+  <div class="tr"><p>ところで、「規定においても、指し直しにおいても」という『ヴァールッティカ』の言葉、それは、「それの近くにある、具格で終わる［名称］は、それを表示することを捨てない」という後半に従って、「平らな［場所］で、新満月祭によって祭るべし」などで、具格で終わる名称と同じものを指すところ、そこでは、発生の文で知られた、手段であることだけの指し直しがあるのであって、意味によって引き込まれた、実現されるべきことの［指し直し］ではない、と、このようなことを意味する。</p><p>だから、祭祀を指し直して従属要素を規定するという主張では、所有の意味の間接表示はないので、前に述べた瑕疵だけによって、この主張を退けるべきである。</p></div>
+</div>
+<h3 class="sub-h" id="h6-4"><span class="snum">6.4</span>従属要素と果報との結びつきの規定なら（第四）<span class="sk" lang="sa">गुणफलपक्षः</span></h3>
+<div class="mula" id="b63">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-2-3-5">科段 1.4.2.3.5</a> <span class="pgref">p.167</span></span>
+  <div class="src deva" lang="sa">एवं गुणफलसम्बन्धविधिपक्षेऽपि धात्वर्थस्याविवक्षा, विप्रकृष्टार्थसम्बन्धाविधानापादाकचतुर्थविधिप्रकाराङ्गीकरणं सम्भवति नामधेयत्वमङ्गीकृत्य द्वितीयविधिप्रकारे अन्याय्यमेव ।</div>
+  <div class="tr"><p>同じように、従属要素と果報との結びつきの規定であるという主張でも、語根の意味が意図されず、遠い意味の結びつきの規定をもたらす、第四の規定のあり方を認めることは、名称であると認めて、第二の規定のあり方がありうるときに、まさに理に合わない。</p></div>
+</div>
+</section>
+<section id="s7" class="wrap">
+  <div class="sec-head"><span class="sec-no">7</span><h2>Udbhid の論題（4）定説：語源による祭式の名称である</h2><span class="sub"><span class="ia" lang="sa">यौगिकनामधेयत्वम्</span> <span class="pg">pp.168–171</span> <a href="../mimamsakaustubha-kadan.html#k1-4-2-3-6">科段 1.4.2.3.6</a></span></div>
+<div class="mula" id="b64">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-2-3-6">科段 1.4.2.3.6</a> <span class="pgref">p.168</span></span>
+  <div class="src deva" lang="sa">नचैवं ‘सोमेन यजेत’ ‘दध्ना जुहोति’ ‘दध्नेन्द्रियकामस्य जुहुया’दित्यादावपि जघन्यविधिप्रकाराङ्गीकरणं न स्यादिति वाच्यम् । सोमादिपदानां अर्थान्तरे अत्यन्तरूढत्वेन नामधेयत्वासम्भवात् मुख्यविधिप्रकारासम्भवेन अगत्या तदङ्गीकरणात् । सर्वत्र हि अज्ञातार्थकं सन्दिग्धार्थकं वा पदं प्रसिद्धपदसामानाधिकरण्येन निर्णीयते । न त्वर्थान्तरे निर्णीतशक्तिकम्, घटः पटः इत्यादौ सत्यपि शाब्दसामानाधिकरण्ये घटपदस्य पटवाचकत्वानङ्गीकारात् । अतश्च सोमादिपदानामर्थान्तरे अत्यन्तनिरूढत्वात् वरं मत्वर्थलक्षणाद्याश्रित्य जघन्यविधिप्रकाराङ्गीकरणम्, न तु शक्त्यन्तरकल्पनापादकनामधेयत्वमाश्रयितुं युक्तम् । उद्भिदादीनां तु खनित्रादौ समुदायशक्तेरभावात् अवयवयोगेनापि तत्र पाचकादिशब्दवत् लोके प्रयोगाभावात् अज्ञातार्थकत्वं पिकादिशब्दवत् । प्रयोगाभावेऽपि अवयवार्थयोगेन खनित्रवत् यागेऽपि प्रवृत्त्युपपत्तेः अक्षादिपदवत् सन्दिग्धत्वम् । यद्यपि भिदिर् विदारणे इति स्मृत्यनुसारेण ऊर्ध्वविदारणसमर्थत्वमुद्भित्पदप्रवृत्तिनिमित्तमवगम्यते, तथापि धातूनामनेकार्थत्वस्मरणात् अपूर्वे च वस्तुनि केनचिदुद्भादिते इदमनेनोद्भिन्नमिति लोके ‘वैडूर्यभूमिर्नवमेघशब्दादुद्भिन्नया रत्नशलाकयेव’ इत्यादिकाव्येषुच प्रयोगदर्शनात् फलोद्भेदनसमर्थत्वमप्युद्भिच्छब्दप्रवृत्तिनिमित्तमित्यवगम्यते । अतश्च भू सत्तायामित्यनुशासने सत्यपि भुवः यथैवोत्पत्तावपि प्रयोगादुभयार्थत्वं तथा भिदेर्विदारणार्थत्वेऽपि उत्पादकत्वे च प्रयोगादुभयत्र योगोपपत्तिः । अतोऽनिर्णीतार्थकमुद्भिदादिपदं प्रसिद्धार्थकयजिसमभिव्याहारादेव तदर्थकत्वेन निर्णीयते ।</div>
+  <div class="tr"><p>【問】そうであれば、「soma によって祭るべし」「凝乳によって献供する」「凝乳によって、感官を望む者のために献供すべし」などでも、劣った規定のあり方を認めることは、ないことになろう。</p><p>【答】そう言うことはできない。soma などの語は、ほかの意味に、はなはだ慣用が確立しているので、名称であることがありえないから、主要な規定のあり方がありえないことによって、道がないので、それを認めるからである。</p><p>というのも、すべての場合に、意味の知られない、あるいは意味の疑わしい語が、周知の語と同じものを指すことによって、決定される。一方、ほかの意味について、表示能力の決定された［語］は、そうではない。「壺」「布」などで、語が同じものを指すとしても、「壺」の語が布を表示することは、認めないからである。だから、soma などの語は、ほかの意味に、はなはだ慣用が確立しているので、所有の意味の間接表示などに拠って、劣った規定のあり方を認めるほうがよく、別の表示能力を想定させる、名称であることに拠るのは、正しくない。</p><p>一方、udbhid などは、掘る道具などについて、全体の表示能力がなく、また、部分の結びつきによっても、「pācaka（料理人）」などの語のように、それについて世間で用いられることがないので、「pika」などの語のように、意味が知られない。用いられることがないとしても、部分の意味の結びつきによって、掘る道具と同じように、祭祀についても働くことが成り立つので、akṣa などの語のように、疑わしい。</p><p>たしかに、「bhidir は、裂くことについて」というスムリティに従えば、上へ裂くことができることが、「udbhid」の語が働く機縁として知られる。しかしそれでも、語根は多くの意味をもつとスムリティに述べられているから、また、前になかった事物が誰かによって現し出されたとき、「これは、この人によって芽生えさせられた（udbhinna）」という、世間での［用法が見られるから］、また、「新しい雲の音によって芽生えた宝石の芽をもつ、ヴァイドゥーリヤの地のように」（『クマーラサンバヴァ』1.24）などの詩でも、用法が見られるから、果報を芽生えさせることができることも、「udbhid」の語が働く機縁である、と知られる。</p><p>だから、「bhū は、あることについて」という教えがあるとしても、「bhū」は、「生じること」についても用いられるので、両方の意味をもつ。それとまったく同じように、「bhid」は、裂くことを意味するとしても、生み出すものであることについても用いられるので、両方に、結びつき（語源）が成り立つ。だから、意味の決定されない、udbhid などの語は、周知の意味をもつ「祭る」と共に述べられることだけから、それを意味するものとして、決定される。</p></div>
+</div>
+<div class="mula" id="b65">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-2-3-6">科段 1.4.2.3.6</a> <span class="pgref">pp.168–169</span></span>
+  <div class="src deva" lang="sa">न च ‘असुराणां वै बलस्तमसा प्रावृतोऽश्मापिधान आसीत्, तस्मिन् गव्यं वस्त्वन्तरासीत्, तद्देवा नाशक्नुवन् भेत्तुम्, ते बृहस्पतिमब्रुवन् —इमान्न उत्सृजेति, स उद्भिदैव बलं व्यच्यावयन्’ इत्यार्थवादिकान्वाख्यानबलेन गोयुक्तविवरापरपर्यायबलच्यावनद्वारकस्य विदारणस्यैव कर्मण्यप्युद्भिच्छब्दप्रवृत्तिनिमित्तत्वावगतेः किमर्थमतिप्रसक्तस्य फलोद्भेदनसमर्थत्वस्य प्रवृत्तिनिमित्तत्वमाश्रीयते इति वाच्यम् । अर्थवादस्यान्यपरत्वेन तादृशविदारणसद्भावे प्रमाणाभावात् । अतः पशुकामपदावगतं फलोत्पादनसमर्थत्वमेवोद्भिच्छब्दस्य कर्मणि प्रवृत्तिनिमित्तम् । न चातिप्रसङ्गः, अन्यत्र ज्योतिष्टोमादौ उद्भिच्छब्दस्य याज्ञिकानां प्रयोगाभावेन प्रयोगाविषयीभूतमात्रवृत्तिज्योतिष्टोमत्वादिसमानाधिकरणफलोत्पादकत्वस्य उद्भिच्छब्दप्रवृत्तिनिमित्तत्वाकल्पनात् । अतः उक्तविधज्योतिष्टोमत्वादिसामानाधिकरण्यभानप्रतिबन्धकत्वमात्रकल्पनेन प्रतिबन्धकाभावे सति फलोत्पादकत्वस्यैव लोके इदमनेनोद्भिन्नमित्यादौ उद्भिच्छब्दप्रवृत्तौ निमित्तत्वकल्पनात् प्रकृतेऽपि कर्मान्तरत्वानवगमेऽपि एतद्विध्यनुष्ठापितत्वाकारेण याज्ञिकानामुद्भिच्छब्दप्रयोगदर्शनेन प्रतिबन्धकाभावसत्त्वात् भानोपपत्तिः ।</div>
+  <div class="tr"><p>【問】「じつに、阿修羅たちの［洞窟］Vala は、闇に覆われ、石で蓋をされていた。その中に、牛という財があった。神々は、それを破ることができなかった。彼らは Bṛhaspati に言った。『これらを、我々のために放て』と。彼は、まさに Udbhid によって、Vala を押し開いた」（『ターンディヤ・ブラーフマナ』19.7.1）という、意義説明の説明の力によって、牛をもつ穴の別名である Vala を押し開くことを通じた、まさに裂くことが、祭式についても、「udbhid」の語が働く機縁であると知られる。それなのに、どうして、広がりすぎる、「果報を芽生えさせることができること」が、働く機縁として拠られるのか。</p><p>【答】そう言うことはできない。意義説明は、ほかのことを目的とするので、そのような裂くことがあることに、根拠がないからである。だから、「家畜を望む者」の語から知られる、果報を生み出すことができることだけが、「udbhid」の語が祭式について働く機縁である。</p><p>また、広がりすぎることもない。ほかのところ、すなわちジョーティシュトーマなどでは、「udbhid」の語を祭官たちが用いないので、「用いられる対象ではないもの一般にある、ジョーティシュトーマであることなどと、同じ基体にある、果報を生み出すものであること」は、「udbhid」の語が働く機縁としては、想定されないからである。</p><p>だから、述べた種類の、「ジョーティシュトーマであることなどと、同じ基体にあることが現れること」が、妨げるものである、とだけ想定することによって、妨げるものがないとき、世間で、「これは、この人によって芽生えさせられた」などにおける、「udbhid」の語の働きについて、果報を生み出すものであることだけが、機縁であると想定するから、いまの場合も、［まだ］別の祭式であると知られていないとしても、「この規定によって実行させられるもの」という形で、祭官たちが「udbhid」の語を用いるのが見られることによって、妨げるものがないので、［その機縁が］現れることが成り立つ。</p></div>
+</div>
+<div class="mula" id="b66">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-2-3-6-1">科段 1.4.2.3.6.1</a> <span class="pgref">p.169</span></span>
+  <div class="src deva" lang="sa">अथवा लोकेऽतिप्रसङ्गनिराकरणार्थं अभियुक्तप्रयोगस्य सहकारिकारणत्वं कल्प्यते, अतिप्रसक्तावयवार्थजन्यशाब्दबोधे पङ्कजादिविशेष्यकबुध्युद्देश्यकप्राचीनप्रयोगविषयसंसर्गेण तदानुपूर्वीज्ञानं कारणमित्यर्थः । अतश्च सहकारिसत्त्वे योगमात्रादेवोद्भिच्छब्दार्थभानोपपत्तिः ।</div>
+  <div class="tr"><p>あるいは、世間で広がりすぎることを退けるために、精通した人々の用法が、補助原因であることが想定される。すなわち、「広がりすぎる、部分の意味から生じる、言葉による理解については、『paṅkaja』などを限定されるものとする認識を目指す、昔からの用法の対象であることという関係による、その［音の］連なりの知が、原因である」という意味である。だから、補助［原因］があるとき、語源だけから、「udbhid」の語の意味が現れることが、成り立つ。</p></div>
+</div>
+<h3 class="sub-h" id="h7-1"><span class="snum">7.1</span>「結合と慣用」の語ではない<span class="sk" lang="sa">योगरूढिनिरासः</span></h3>
+<div class="mula" id="b67">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-2-3-6-2">科段 1.4.2.3.6.2</a> <span class="pgref">pp.169–170</span></span>
+  <div class="src deva" lang="sa">यत्त्वत्र न्यायसुधायां अन्यैरपि पङ्कजादिशब्दवदुद्भिच्छब्दस्य योगरूढत्वं परिकल्प्य रूढ्यवच्छेदकपद्मत्ववत् विधिसामर्थ्येनावगतविजातीययागत्वमित्युक्तम् । तन्न, पद्मत्वस्य हि प्रमाणान्तरेण सिद्धौ अस्तु नाम तदवच्छदेन पङ्कजपदस्य रूढिकल्पना, विजातीययागत्वस्य उद्भित्संज्ञैकप्रमाणकत्वेन संज्ञाभावे प्रकृतसोमयागस्यैव विधिना पशुसम्बन्धकरणेन विधिसामर्थ्यासिद्धेर्वक्ष्यमाणत्वात् रूढ्यवच्छेदकत्वाभावे योगरूढिकल्पनानुपपत्तेः । यत्र हि—‘समिधो यजती’ त्यादौ संज्ञाभावे विधेयान्तराभावात् अभ्यासात् वैजात्यासिद्धिः, तत्र भवतु नाम योगरूढिः, न तु प्रकृते ।</div>
+  <div class="tr"><p>ところで、ここで、『ニヤーヤスダー』と、ほかの人々とは、「paṅkaja（蓮）」などの語と同じように、「udbhid」の語が、結合と慣用をあわせたもの（yogarūḍhi）であると想定して、慣用の［意味の］限定者は、蓮であることと同じように、規定の能力によって知られた、異なる種類の祭祀であることである、と述べている。</p><p>それは正しくない。というのも、蓮であることは、ほかの認識根拠によって成り立つので、それを限定者とする、「paṅkaja」の語の慣用の想定が、あってもよい。一方、「異なる種類の祭祀であること」は、「udbhid」という名称だけを、認識根拠とする。だから、名称がなければ、規定は、進行中の Soma 祭だけを、家畜と結びつけるので、規定の能力によって成り立つのではないことが、述べられるであろうから、［それは］慣用の限定者ではないので、結合と慣用をあわせたものという想定は、成り立たないからである。</p><p>というのも、「samidh［という Prayāja］を祭る」などで、名称がなくても、ほかの規定されるべきものがないので、反復から、異なる種類であることが成り立つところ、そこでは、結合と慣用をあわせたものであってもよいが、いまの場合は、そうではない。</p></div>
+</div>
+<div class="mula" id="b68">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-2-3-6-2">科段 1.4.2.3.6.2</a> <span class="pgref">p.170</span></span>
+  <div class="src deva" lang="sa">किञ्च यदि मत्वर्थलक्षणाभयादतिरिक्ता रूढिः क्लृप्तावयवशक्तिकेऽप्युद्भित्पदे कल्प्येत ततः अर्थान्तरे क्लृप्तशक्तिकस्यापि सोमादिपदस्य मत्वर्थलक्षणाभयादेव योगेऽपि स्वतन्त्रशक्तिकल्पनमापद्येत, अस्मन्मते तु सहकारिकारणस्य लोकादावतिप्रसङ्गनिराकरणार्थं कल्पितत्वात् नास्मिन् वाक्ये कस्यचिदतिरिक्तस्य कल्पनेत्यस्मदुक्तप्रकार एव युक्तः । एवञ्च यज्युद्भित्पदयोः प्रवृत्तिनिमित्तभेदात् नीलोत्पलपदयोरिव भिन्नप्रवृत्तिनिमित्तत्वे सति एकार्थवृत्तित्वलक्षणस्यार्थसामानाधिकरण्यस्याप्युपपत्तिः ।</div>
+  <div class="tr"><p>さらに、もし、所有の意味の間接表示を恐れることから、部分の表示能力の成り立っている「udbhid」の語についても、それを超える慣用が想定されるなら、そのときは、ほかの意味について、表示能力の成り立っている soma などの語についても、所有の意味の間接表示を恐れることだけから、［それの］結びつきがあっても、独立した表示能力を想定することになってしまう。</p><p>一方、我々の説では、補助原因は、世間などで広がりすぎることを退けるために想定されたものなので、この文では、何も余分なものを想定することはないから、我々の述べたあり方だけが、正しい。</p><p>そしてこのように、「祭る」と「udbhid」との語は、働く機縁が異なるから、「青い」と「蓮」との語と同じように、「異なる働く機縁をもちながら、一つの意味について働くこと」を特徴とする、意味において同じものを指すことも、成り立つ。</p></div>
+</div>
+<div class="mula" id="b69">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-2-3-7">科段 1.4.2.3.7</a> <span class="pgref">p.170</span></span>
+  <div class="src deva" lang="sa">न चोद्भित्पदशक्यतावच्छेदकस्य फलोत्पादकत्वस्य पशुकामपदादेव सिद्धेः पशून् भावयेदिति नामधेयानर्थक्यमिति वाच्यम् । पशुकामपदावगतस्य फलोद्भेदनहेतुत्वस्य नामधेयेनानुवादात् । तत्फलञ्च इतरव्यावृत्तिसङ्कल्पादिकमनुपदमेव वक्ष्यामः । अतश्च यथैव वाक्यान्तरसिद्धाग्निदेवताकत्वानुवादोऽग्निहोत्रपदेन सङ्कल्पादिफलको न विरुध्यते, तथैव स्ववाक्यगतपशुकामपदावगतफलहेतुत्वानुवादोऽपि नानुपपन्नः ।</div>
+  <div class="tr"><p>【問】「udbhid」の語の、表示対象であることの限定者である、果報を生み出すものであることは、「家畜を望む者」の語だけから成り立つので、「家畜を生じさせるべし」と［なるから］、名称は、無意味である。</p><p>【答】そう言うことはできない。「家畜を望む者」の語から知られた、果報を芽生えさせる原因であることを、名称によって指し直すからである。そしてそれの果報、すなわち、ほかのものから区別することや、［祭りの］決意［の言葉］などを、すぐ後で、まさに述べるであろう。</p><p>だから、ほかの文によって成り立っている、アグニを神格とすることの指し直しが、「アグニホートラ」の語によって、決意などを果報とするものとして、矛盾しない。それとまったく同じように、自らの文にある、「家畜を望む者」の語から知られた、果報の原因であることの指し直しも、成り立たないのではない。</p></div>
+</div>
+<h3 class="sub-h" id="h7-2"><span class="snum">7.2</span>名称の意味に限定されても、規定は重くならない<span class="sk" lang="sa">नामधेयार्थस्याविधेयत्वम्</span></h3>
+<div class="mula" id="b70">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-2-3-7">科段 1.4.2.3.7</a> <span class="pgref">p.170</span></span>
+  <div class="src deva" lang="sa">नचैवं सिद्धान्तेऽपि नामधेयार्थविशिष्टधात्वर्थस्य फलोद्देशेन विधानात् उद्भिदा यागेनेति सामानाधिकरण्योपपत्तेः मत्वर्थलक्षणाभावेऽपि जघन्यविधिप्रकाराश्रयणं तदवस्थमेवेति वाच्यम्, प्रथमतो विशिष्टविधिरूपत्वेऽपि नामधेयार्थस्य प्रमाणान्तरावगतत्वेन विधेस्तदंशे विशेषणविधिकल्पकत्वाभावेन विशेष्यमात्रे व्यापारात् लघुतरविधिप्रकारतुल्यत्वोपपत्तेः ।</div>
+  <div class="tr"><p>【問】そうであれば、定説でも、名称の意味に限定された語根の意味を、果報を指して規定するから、「udbhid［である］祭祀によって」と同じものを指すことが成り立つので、所有の意味の間接表示はないとしても、劣った規定のあり方に拠ることは、そのまま残る。</p><p>【答】そう言うことはできない。最初は、限定されたものの規定の形であっても、名称の意味は、ほかの認識根拠から知られているので、規定は、その部分について、限定の規定を想定させるものではないから、限定されるものだけに働くので、より軽い規定のあり方と等しいことが、成り立つからである。</p></div>
+</div>
+<div class="mula" id="b71">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-2-3-7">科段 1.4.2.3.7</a> <span class="pgref">pp.170–171</span></span>
+  <div class="src deva" lang="sa">गुणविधिपक्षे तु गुणांशेऽप्यप्राप्तत्वेन विशेषणविधिकल्पकत्वात् प्रत्युत गुणगतलिङ्गसंख्याकारकाणामपि अप्राप्तत्वेन विधेयत्वात् गुरुत्वमिति विशेषः । नामधेयत्वे तु प्रातिपदिकार्थस्य सत्यपि धात्वर्थतावच्छेदकत्वेन विधेयत्वे स्वरूपेण यागसम्बन्धित्वेन च प्राप्तत्वात् लिङ्गसंख्याकारकाणाञ्चाश्रयगतानामेवानुवादात् न विशेषणविधिकल्पकत्वमिति लाघवम् ।</div>
+  <div class="tr"><p>一方、従属要素の規定であるという主張では、従属要素の部分も、得られていないので、限定の規定を想定させるものであるから、むしろ、従属要素にある性・数・行為参与者も、得られていないので、規定されるべきものであるから、重い、という違いがある。</p><p>一方、名称であるなら、語幹の意味は、語根の意味の限定者として規定されるべきものであるとしても、それ自体の形でも、また、祭祀に結びつくものとしても、得られているから、また、性・数・行為参与者は、拠り所（祭祀）にあるものだけを指し直すから、限定の規定を想定させるものではないので、簡潔さがある。</p></div>
+</div>
+<h3 class="sub-h" id="h7-3"><span class="snum">7.3</span>「名そのものが限定要素」という別説<span class="sk" lang="sa">संज्ञाविशिष्टशक्तिपक्षः</span></h3>
+<div class="mula" id="b72">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-2-3-8">科段 1.4.2.3.8</a> <span class="pgref">p.171</span></span>
+  <div class="src deva" lang="sa">यत्तु वार्त्तिके पक्षान्तरमुक्तम्—उद्भित्पदस्योद्भित्संज्ञाविशिष्टे विजातीययागे शक्तिः, तस्य च यजिपदेन सहाभेदेन वा विशेषणविशेष्यभावेन वा अन्वयः; न चैवं विशेषणभूतोद्भित्पदस्यापि वाच्यत्वापत्तिः । श्रौतोपस्थितस्यैव तस्य वाचकत्वसम्बन्धेन विशेषणत्वोपपत्तेः । यत्र हि विशेषणस्य प्रमाणान्तरेण पूर्वमुपस्थितिर्न नियता, तत्रैव तदभिधानं आकृत्यधिकरणे निरूपितम्; न तु प्रमाणान्तरेणोपस्थिते उद्भित्पदेऽपि । अतश्चोद्भित्पदमेव वाचकत्वसम्बन्धेन विशेषणम् । योगेन तु फलोद्भेदनकारित्वरूपस्तदर्थः, उद्भित्पदस्य च श्रौतादेवोपस्थितत्वात् तदंशे विशेषणविधिकल्पनाभावेन नामधेयत्वपक्षे लाघवमिति । तत् पदजन्यपदार्थोपस्थितिर्वाक्यार्थे कारणमित्यस्य नियमस्य भङ्गापत्तौ अर्थाध्याहारादिप्रसङ्गापत्तेः यागगतवैजात्यबोधस्य च उद्भित्संज्ञाधीनत्वेन शक्यतावच्छेदकबोधाभावे शक्तिग्रहस्यैवानुपपत्तेः क्लृप्तावयवयोगेनाप्युपपत्तौ अतिरिक्तशक्तिकल्पनायां च सोमादिपदानामपि तदापत्तेरुपेक्षितम् ।</div>
+  <div class="tr"><p>ところで、『ヴァールッティカ』に、別の主張が述べられている。「『udbhid』の語は、『udbhid』という名称に限定された、異なる種類の祭祀について、表示能力をもつ。そして、それは、『祭る』の語と共に、違いのないこととして、あるいは、限定と限定されるものの関係として、連関する。</p><p>【問】そうであれば、限定となった、『udbhid』の語も、表示対象になってしまう。</p><p>【答】そうではない。まさに耳によって心に現れたそれが、表示するものであることという結びつきによって、限定であることが、成り立つからである。</p><p>というのも、限定が、ほかの認識根拠によって、前に心に現れることが決まっていないところ、そこでだけ、それの表示が、普遍の論題で究明されたのであって、『udbhid』の語のように、ほかの認識根拠によって心に現れたものについても、ではない。だから、『udbhid』の語だけが、表示するものであることという結びつきによって、限定である。一方、語源によって、果報を芽生えさせるものであることが、それの意味である。そして、『udbhid』の語は、耳だけから心に現れるので、その部分について、限定の規定を想定することがないから、名称であるという主張には、簡潔さがある」と。</p><p>それは、「語から生じた、語の意味が心に現れることが、文の意味の原因である」という、この制限が破れることになるとき、意味を補うことなどに陥るから、また、祭祀にある、異なる種類であることの理解は、「udbhid」という名称に依存するので、表示対象であることの限定者の理解がなければ、表示能力の把握だけが、成り立たないから、また、成り立っている部分の結びつきによっても成り立つので、それを超える表示能力を想定するなら、soma などの語についても、それになってしまうから、無視された。</p></div>
+</div>
+<div class="mula" id="b73">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-2-3-8">科段 1.4.2.3.8</a> <span class="pgref">p.171</span></span>
+  <div class="src deva" lang="sa">न्यायसुधाकारस्य तु अत्र स्वमतत्वप्रमितौ बीजं न विद्यः । अतो नामधेयार्थ एव प्रमाणान्तरावगतोऽप्यवच्छेदकः, न तु नामधेयम् ।</div>
+  <div class="tr"><p>一方、『ニヤーヤスダー』の作者が、これを、自らの説であると認識したことについては、その種を、我々は知らない。だから、名称の意味だけが、ほかの認識根拠から知られているとしても、限定者であって、名称が［限定者であるの］ではない。</p></div>
+</div>
+</section>
+<section id="s8" class="wrap">
+  <div class="sec-head"><span class="sec-no">8</span><h2>Udbhid の論題（5）名称は何の役に立つか</h2><span class="sub"><span class="ia" lang="sa">नामधेयप्रयोजनम्</span> <span class="pg">pp.171–172</span> <a href="../mimamsakaustubha-kadan.html#k1-4-2-3-9">科段 1.4.2.3.9</a></span></div>
+<div class="mula" id="b74">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-2-3-9">科段 1.4.2.3.9</a> <span class="pgref">p.171</span></span>
+  <div class="src deva" lang="sa">न चैवं विशिष्टविधिवेलायां नामधेयार्थस्य धात्वर्थावच्छेदकत्वाङ्गीकारात् नामधेयस्य विध्यन्तर्भावोपपत्तावपि तदर्थस्य प्रमाणान्तरसिद्धत्वेनानूद्यमानत्वात् नामधेयस्यानधिगतार्थगन्तृत्वाभावेन कथं प्रामाण्योपपत्तिः, स्वार्थानुवादत्वेऽपि अनधिगतभेदादिज्ञापकत्वेन प्रामाण्योपपत्तेः ।</div>
+  <div class="tr"><p>【問】このように、限定されたものの規定の時には、名称の意味が、語根の意味の限定者であると認めるので、名称が規定に含まれることは成り立つとしても、それの意味は、ほかの認識根拠によって成り立っているものとして、指し直されるので、名称は、知られていない意味に至るものではないから、どうして、認識根拠であることが成り立つのか。</p><p>【答】そうではない。自らの意味の指し直しであるとしても、知られていない、［祭式の］区別などを知らせるものとして、認識根拠であることが、成り立つからである。</p></div>
+</div>
+<div class="mula" id="b75">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-2-3-9">科段 1.4.2.3.9</a> <span class="pgref">pp.171–172</span></span>
+  <div class="src deva" lang="sa">तथा हि—प्रतिबन्धकाभावे सति अवयवयोगेन एतद्विध्यनुष्ठायस्य यागस्योद्भित्संज्ञकत्वे सामानाधिकरण्येनावधारिते प्रकृतस्य ज्योतिष्टोमस्यैव पश्वर्थमनेन विधिना अनुष्ठापकत्वे च तत्र प्रतिबन्धकसत्वेन उद्भित्संज्ञकत्वायोगात् कथञ्चित् योगेऽपि वा एकस्यानेकसंज्ञकत्वायोगेन उद्भित्संज्ञायाश्च क्लृप्तप्रवृत्तिनिमित्तज्योतिष्टोमसंज्ञावरुद्धे पूर्वकर्मणि निवेशासम्भवात् उद्भित्संज्ञककर्मान्तरस्यैवानेन विधिना अनुष्ठापनावगमात् नामधेयस्यानधिगतभेदज्ञापकत्वेन प्रामाण्यम् । अन्यथा हि नामधेयस्याभावे प्रकृतस्यैव यागस्य फलसम्बन्धः प्रकृतयागाश्रितगुणस्यैव वा फलसम्बन्धः सिध्येत्, न तु कर्मान्तरत्वमिति भेदस्यानधिगतत्वम् ।</div>
+  <div class="tr"><p>すなわち、妨げるものがないとき、部分の結びつきによって、「この規定によって実行されるべき祭祀が、『Udbhid』という名称をもつ」と、同じものを指すことによって確定されたとき、もし、この規定が、進行中のジョーティシュトーマだけを、家畜のために実行させるものであるなら、そこには、妨げるものがあるので、「Udbhid」という名称をもつことは適さない。あるいは、どうにかして適するとしても、一つのものが、多くの名称をもつことは適さず、また、「Udbhid」という名称は、働く機縁の成り立っている「ジョーティシュトーマ」という名称によって塞がれた、前の祭式に入ることがありえないから、「Udbhid」という名称をもつ、別の祭式だけを、この規定が実行させると知られる。だから、名称は、知られていない区別を知らせるものとして、認識根拠である。</p><p>というのも、そうでなければ、名称がないとき、進行中の祭祀だけが、果報と結びつくか、あるいは、進行中の祭祀を拠り所とする従属要素だけが、果報と結びつくことが、成り立つであろうが、別の祭式であることは、そうではない。だから、区別は、知られていないものである。</p></div>
+</div>
+<div class="mula" id="b76">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-2-3-10">科段 1.4.2.3.10</a> <span class="pgref">p.172</span></span>
+  <div class="src deva" lang="sa">यत्र तु नामधेयाभावेऽपि अनन्यपरविधिपुनश्श्रवणरूपाभ्यासादेव भेदसिद्धिः । तत्रापि ‘तनूनपातं यजती’त्यादौ निर्धारितरूपविशेषप्रतिपत्तिः नामधेयाधीनैव । तत्फलं च अनुष्ठानकाले व्यवहारसौकर्यमेव प्रयोगविध्यवगतलघ्वाख्यानोपायरूपम् । अन्यच्च नामधेयप्रयोजनं क्वचित् गुणसम्बन्धः फलसम्बन्धश्च यथासम्भवं द्रष्टव्यः । ‘संस्थाप्य पौर्णमासीं वैमृधमनुनिर्वपति, दर्शपूर्णमासाभ्यां स्वर्गकामो यजेत’ इत्यादौ नामधेयाभावे अमावास्याप्रयाजादीनामपि वैमृधरूपगुणसम्बन्धः फलसम्बन्धश्च स्यात् । नामधेयत्वे तु पौर्णमास्यङ्गत्वं वैमृधस्य, फलसम्बन्धश्च षण्णामिति चतुर्थे वक्ष्यते । अतश्च नामधेयस्यार्थवत्वात् तत्कृतप्रवृत्तिविशेषेण च विधिपुरुषयोरपि प्रवृत्तिकरत्वोपपत्तेर्युक्तं प्रमाण्यमिति नामधेयत्वमेव युक्तम् ।</div>
+  <div class="tr"><p>一方、名称がなくても、「ほかの目的をもたない規定が、再び聞かれること」の形の反復だけから、区別が成り立つところ、そこでも、「Tanūnapāt を祭る」などで、確定された形の、特定のものの理解は、まさに名称に依存する。そしてそれの果報は、実行の時に、言葉のやりとりが容易であることだけであり、［それは］執行の規定から知られる、軽い言及の手段という形をとる。</p><p>また、名称の、もう一つの目的は、場合に応じて、あるところでは従属要素との結びつき、［あるところでは］果報との結びつきである、と見るべきである。「満月祭を終えてから、Vaimṛdha［祭］を続けて取り出す」「新満月祭によって、天界を望む者は祭るべし」などで、名称がなければ、新月祭や Prayāja なども、Vaimṛdha の形の従属要素との結びつきをもち、また、果報との結びつきをもつことになろう。一方、名称であるなら、Vaimṛdha は、満月祭の補助要素であり、果報との結びつきは、六つ［の主要な祭祀］のものである、と、第四［課］で述べられるであろう。</p><p>だから、名称は、意味をもつので、また、それによる発動の特殊さによって、規定と人とについても、発動をもたらすものであることが成り立つから、認識根拠であることは正しいので、名称であることだけが、正しい。</p></div>
+</div>
+<div class="mula" id="b77">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-2-4">科段 1.4.2.4</a> <span class="pgref">p.172</span></span>
+  <div class="src deva" lang="sa">सूत्रं तु यत् उत्पत्तौ प्रथमत एव पदार्थान्तरवाचकत्वेन निरूढं न भवति, तत् नामधेयं स्यात् गुणविधायकत्वस्य पूर्वोक्तदोषैरसम्भवादिति व्याख्येयम् ।</div>
+  <div class="tr"><p>一方、経は、「［聞いて］生じた［その時に］、すなわちまさに最初から、ほかの事柄を表示するものとして、慣用が確立していないもの、それは、名称であろう。従属要素を規定するものであることが、前に述べた瑕疵によって、ありえないから」と、説明すべきである。</p></div>
+</div>
+<div class="mula" id="b78">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-4-2-4">科段 1.4.2.4</a> <span class="pgref">p.172</span></span>
+  <div class="src deva" lang="sa">इति द्वितीयमुद्भिदधिकरणम् ॥</div>
+  <div class="tr"><p>以上、第二の、Udbhid の論題。</p></div>
+</div>
+</section>
+
+<footer class="wrap">
+  <p><strong>テキストについて</strong>　底本：<i>The Mīmāṃsā-Kaustubha by Khaṇḍa Deva</i>, ed. A. Chinnaswami Sastri and Pattabhirama Sastri, Chowkhamba Sanskrit Series, Benares 1933。編者の脚注は省いた。</p>
+  <p>和訳と解説はこのページのためにサンスクリットから作成した。本冊は刊本 pp.151–172。前の冊は 1.3 の終わり。1.4 は頁付けが p.151 から続く。次の冊は Citrā の論題（経1.4.3）から。</p>
+</footer>
+</main>
+<p class="bt-nav" style="font-family:'Zen Kaku Gothic New',sans-serif;font-size:.9rem;margin:1rem max(1rem,calc(50% - 23rem));padding:0;display:flex;justify-content:space-between;margin-top:2rem;margin-bottom:2rem"><a href="part19.html">← 第19冊</a><a href="index.html">目次</a><a href="part21.html">第21冊 →</a></p>
+</body>
+</html>
