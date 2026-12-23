@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mīmāṃsākaustubha 対訳（四十一）補助要素とは何か：定義、対象、そして「それらは目的によって」</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Devanagari:wght@400;600&display=swap">
+<style>
+
+/* Layout: 読み物の1カラム（約44em）。図と表は同じ幅の白いパネル。節はテキストの頁順に並べ、各節の頭に原典の頁番号を置く。 */
+:root{
+  --paper:#F2F4F6; --card:#FFFFFF; --ink:#17212B; --muted:#56616E; --line:#D3D9E0;
+  --accent:#0E6673; --accent-soft:#DCEEF0;
+  --jati:#B0432B; --jati-soft:#F8E2DB;
+  --ans:#2C7A4B; --ans-soft:#DDF0E3;
+  --gold:#8F6400; --gold-soft:#F6EBCF;
+  --band:#E5EAF0; --tz:#6A4C9C;
+  --f-display:"Gentium Book Plus","Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-body:"Gentium Book Plus","Zen Kaku Gothic New","Hiragino Sans","Yu Gothic","Noto Sans JP",serif;
+  --f-ia:"Gentium Book Plus","Noto Serif","Times New Roman",serif;
+  --measure:44em;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; --tz:#B9A2EE; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; --tz:#B9A2EE; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.9;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:var(--measure);margin-inline:auto}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.35;margin:0}
+h2{font-size:clamp(1.5rem,4.2vw,2rem);font-weight:800}
+h3{font-size:1.18rem;font-weight:800;margin-top:2.2em;margin-bottom:.5em}
+p{margin:0 0 1em}
+a{color:var(--accent)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+i,.ia{font-family:var(--f-ia)}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;color:var(--accent);font-weight:700}
+.muted{color:var(--muted)}
+.cap{font-size:.86rem;color:var(--muted);line-height:1.75}
+
+/* nav */
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line);
+  margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));
+  padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:auto;white-space:nowrap}
+nav.toc ol{list-style:none;margin:0 auto;padding:0;display:flex;gap:6px;max-width:var(--measure)}
+nav.toc a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-size:.84rem;
+  padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+nav.toc a b{font-family:var(--f-ia);color:var(--accent);font-weight:700}
+
+/* hero */
+header.hero{padding-block:44px 8px}
+.hero h1{font-size:clamp(2.3rem,8vw,3.6rem);font-weight:800;letter-spacing:.01em;margin-block:.2em .15em;font-family:var(--f-ia)}
+.hero .sub{font-family:var(--f-display);font-size:1.18rem;font-weight:600;margin-bottom:1.1em}
+.sample{display:inline-block;font-size:.8rem;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:6px;padding:2px 10px;margin-bottom:1em}
+
+section{padding-block:48px 8px;border-top:1px solid var(--line);margin-top:36px}
+section.first{border-top:0;margin-top:8px}
+.sec-head{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:baseline;margin-bottom:1em}
+.sec-no{font-family:var(--f-display);font-weight:800;font-size:2.4rem;line-height:1;color:var(--accent)}
+.sec-head .sub{grid-column:1 / -1;color:var(--muted);font-size:.92rem;margin-top:6px}
+.pg{font-family:var(--f-ia);font-size:.8rem;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:1px 7px;margin-right:6px;white-space:nowrap}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:12px;margin:0}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-width:0}
+.facts dt{font-size:.76rem;letter-spacing:.12em;color:var(--accent);font-weight:700}
+.facts dd{margin:4px 0 0;line-height:1.7}
+.facts small{color:var(--muted);font-size:.84rem}
+
+/* source text */
+.mula{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px 10px 10px 4px;padding:12px 16px;margin-block:1.2em}
+.mula .src{font-family:var(--f-ia);font-size:1.08rem;line-height:1.75}
+.mula .tr{font-size:.95rem;margin-top:6px;color:var(--ink)}
+.mula .ref{font-size:.76rem;letter-spacing:.08em;color:var(--muted);font-weight:700;display:block;margin-bottom:2px}
+.mula.sutra{border-left-color:var(--gold)}
+.mula.sutra .src{font-weight:700}
+
+/* tables */
+.tbl{overflow-x:auto;margin-block:1.2em 1.6em;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.65}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+thead th{font-size:.78rem;letter-spacing:.06em;color:var(--muted);background:var(--band);font-weight:700;white-space:nowrap}
+td.k{font-weight:700}
+td.k i{white-space:nowrap}
+td .sm{display:block;font-size:.8rem;color:var(--muted);font-weight:400}
+.tbl.min table{min-width:640px}
+tr.grp td{background:var(--band);font-weight:700;font-size:.8rem;letter-spacing:.04em}
+tr.here td{background:var(--gold-soft)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--f-ia)}
+
+/* pills */
+.pill{display:inline-block;font-size:.74rem;font-weight:700;padding:0 8px;border-radius:999px;white-space:nowrap;line-height:1.8}
+.pill.j{background:var(--jati-soft);color:var(--jati)}
+.pill.a{background:var(--ans-soft);color:var(--ans)}
+.pill.g{background:var(--gold-soft);color:var(--gold)}
+.pill.c{background:var(--accent-soft);color:var(--accent)}
+
+/* dialogue */
+.talk{display:grid;gap:10px;margin-block:1.2em}
+.talk .row{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;align-items:start}
+.talk .who{font-size:.8rem;font-weight:700;padding-top:10px;text-align:right;line-height:1.4}
+.talk .who i{display:block;font-weight:400;font-size:.78rem;color:var(--muted)}
+.talk .say{border-radius:10px;padding:10px 14px;font-size:.94rem;line-height:1.7;min-width:0}
+.talk .v .say{background:var(--accent-soft)} .talk .v .who{color:var(--accent)}
+.talk .j .say{background:var(--jati-soft)} .talk .j .who{color:var(--jati)}
+.talk .u .say{background:var(--ans-soft)} .talk .u .who{color:var(--ans)}
+@media (max-width:560px){.talk .row{grid-template-columns:minmax(0,1fr)}.talk .who{text-align:left;padding-top:0}}
+
+/* chart card */
+.karte{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);margin-block:1.2em}
+.karte div{padding:10px 14px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);min-width:0}
+.karte dt{font-size:.74rem;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.karte dt i{color:var(--accent);font-weight:700;margin-left:4px}
+.karte dd{margin:2px 0 0;font-size:.94rem;line-height:1.6}
+.karte-h{background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:10px 10px 0 0;font-weight:700;font-size:.9rem;margin-top:1.4em}
+.karte-h + .karte{border-radius:0 0 10px 10px;margin-top:0}
+
+/* figures */
+figure{margin:1.6em 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+figure .scroll{overflow-x:auto}
+figcaption{font-size:.86rem;color:var(--muted);margin-top:10px;line-height:1.75}
+figcaption b{color:var(--ink)}
+svg text{font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif}
+svg text.ia{font-family:var(--f-ia)}
+.s-ink{fill:var(--ink)} .s-muted{fill:var(--muted)} .s-acc{fill:var(--accent)} .s-jati{fill:var(--jati)} .s-ans{fill:var(--ans)} .s-gold{fill:var(--gold)}
+.s-card{fill:var(--card)} .s-paper{fill:var(--paper)} .s-accsoft{fill:var(--accent-soft)} .s-jatisoft{fill:var(--jati-soft)} .s-anssoft{fill:var(--ans-soft)} .s-goldsoft{fill:var(--gold-soft)} .s-band{fill:var(--band)}
+.st-line{stroke:var(--line)} .st-ink{stroke:var(--ink)} .st-muted{stroke:var(--muted)} .st-acc{stroke:var(--accent)} .st-jati{stroke:var(--jati)} .st-ans{stroke:var(--ans)} .st-gold{stroke:var(--gold)}
+.nofill{fill:none}
+
+/* callouts */
+.point{background:var(--gold-soft);border-radius:10px;padding:14px 18px;margin-block:1.4em}
+.point .lbl{font-size:.76rem;letter-spacing:.12em;font-weight:700;color:var(--gold);display:block;margin-bottom:2px}
+.point p:last-child{margin:0}
+
+/* quiz */
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-block:10px}
+summary{cursor:pointer;font-weight:700}
+details p{margin:.6em 0 0;font-size:.94rem}
+
+dl.gloss{display:grid;grid-template-columns:minmax(9em,auto) minmax(0,1fr);gap:0;margin:0;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+dl.gloss dt,dl.gloss dd{padding:7px 12px;border-bottom:1px solid var(--line);margin:0}
+dl.gloss dt{font-family:var(--f-ia);font-style:italic;font-weight:700;color:var(--accent)}
+dl.gloss dd{font-size:.93rem}
+@media (max-width:520px){dl.gloss{grid-template-columns:minmax(0,1fr)}dl.gloss dt{border-bottom:0;padding-bottom:0}}
+
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:.84rem;color:var(--muted)}
+footer p{margin-bottom:.6em}
+.vprose{font-weight:400;font-style:normal}
+.vind{display:inline-block;padding-left:2.5em}
+
+
+html,body{margin:0}
+body{overflow-x:clip}
+.mula .src.deva{font-family:"Noto Serif Devanagari","Sanskrit Text","Mangal",serif;font-size:1.12rem;line-height:2.05;overflow-wrap:anywhere}
+.mula.sutra .src.deva{font-weight:600}
+.mula .tr{font-size:.98rem;line-height:1.95;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.mula .exp{margin-top:12px;padding:12px 14px;background:var(--band);border-radius:8px;font-size:.92rem;line-height:1.9}
+.mula .exp .lbl{display:inline-block;font-size:.74rem;letter-spacing:.12em;font-weight:700;color:var(--accent);margin-bottom:4px}
+.mula .exp p{margin:0 0 .7em}
+.mula .exp p:last-child{margin-bottom:0}
+.mula .exp .stk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .stk .lbl{color:var(--gold)}
+.mula .exp .chk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .chk .lbl{color:var(--accent)}
+.mula .nt{font-size:.82rem;color:var(--muted);margin-top:6px;line-height:1.7}
+.mula .nt::before{content:"注　";font-weight:700;color:var(--gold)}
+.mula .ref{font-family:var(--f-ia)}
+.hero .deva-title{font-family:"Noto Serif Devanagari",serif;font-size:clamp(1.4rem,5vw,2rem);color:var(--accent);margin:0}
+.tbl td a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:10px;margin-block:1em}
+.howto div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.9rem;line-height:1.7}
+.howto b{display:block;font-size:.76rem;letter-spacing:.1em;color:var(--accent)}
+
+
+.mula.sutra .src.ia.vi,.mula .src.ia.vi{font-weight:400;font-style:italic;font-size:.98rem;color:var(--muted);line-height:1.7;margin-top:4px;overflow-wrap:anywhere}
+.kno{font-family:var(--f-ia);font-size:.72rem;font-style:normal;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:4px;padding:0 6px;margin:0 4px;white-space:nowrap}
+.mula .tr p,.mula .exp p{margin:0 0 .6em}
+.mula .tr p:last-child{margin-bottom:0}
+.sub-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+h5.sub-h{font-family:var(--f-display);font-size:.95rem;font-weight:700;margin:1.5em 0 .35em;color:var(--ink-2,var(--ink))}
+.kada ol{list-style:none;margin:0;padding-left:1.1em;border-left:1px solid var(--line)}
+.kada > ol{padding-left:0;border-left:0}
+.kada li{margin:.15em 0;line-height:1.6}
+.kada a{color:var(--ink);text-decoration:none}
+.kada a:hover{color:var(--accent);text-decoration:underline}
+.kada .n{font-family:var(--f-ia);font-size:.82rem;font-weight:700;color:var(--accent);margin-right:.5em}
+.kada .s{font-family:var(--f-ia);font-size:.8rem;font-style:italic;color:var(--muted);margin-left:.5em}
+.kada li.l1{margin-top:.7em}
+.kada li.l1 > a{font-weight:700}
+.kada details > summary{cursor:pointer;color:var(--muted);font-size:.9rem;margin-bottom:.4em}
+h4.sub-h{font-family:var(--f-display);font-size:1.02rem;font-weight:800;margin:1.8em 0 .4em;color:var(--ink)}
+.sub-h .snum{font-family:var(--f-ia);font-size:.85rem;font-weight:700;color:var(--accent)}
+.sub-h .sk{font-family:var(--f-ia);font-size:.85rem;font-weight:400;color:var(--muted)}
+.chapter-band{text-align:center;padding-block:64px 24px}
+.chapter-band .ch-title{font-size:clamp(1.9rem,6vw,2.6rem);margin-top:.2em}
+.mula .exp .stk.first{margin-top:0;padding-top:0;border-top:0}
+.point.stk-pt .lbl{color:var(--accent)}
+.mula .exp .stk.pv3 .lbl{color:var(--ans)}
+.mula .exp .stk.pv3 p{margin:0}
+.mula .exp .stk.tz .lbl,.howto b.tzb{color:var(--tz)}
+.mula .exp .stk.tz p{margin:0 0 .5em}
+.mula .exp .stk.tz p:last-child{margin-bottom:0}
+.mula .exp .stk.tz b{color:var(--tz);font-weight:700}
+.tznote{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--tz);border-radius:10px;padding:12px 16px;margin-top:1.2em;font-size:.92rem;line-height:1.85}
+.tznote h3{margin-top:0;color:var(--tz);font-size:1.05rem}
+.tznote ul{margin:.3em 0 0;padding-left:1.2em}
+.tznote li{margin-bottom:.35em}
+nav.toc a.chp{background:var(--accent);color:var(--card);border-color:var(--accent);font-weight:700}
+
+
+/* additions for the Tattvasaṃgraha page */
+.mula .tr blockquote.q{margin:.5em 0 .6em 1.2em;padding:2px 0 2px 12px;border-left:2px solid var(--line);color:var(--ink)}
+.mula .tr blockquote.q p{margin:0 0 .3em}
+.mula .tr p.cl{margin-top:-.3em}
+.mula .tr ol.lab{list-style:none;margin:.4em 0;padding:0 0 0 2.6em}
+.mula .tr ol.lab li{position:relative;margin:.2em 0}
+.mula .tr ol.lab li>.n{position:absolute;left:-2.6em;width:2.4em;text-align:right;color:var(--muted)}
+.mula .tw{overflow-x:auto;max-width:100%;margin:.5em 0}
+.mula .tr,.mula .exp{min-width:0;overflow-wrap:anywhere}
+.mula table.trt{width:auto;font-size:.86rem;border-collapse:collapse}
+.mula table.trt td{padding:2px 10px;border-bottom:0}
+.mula table.trt td.br{border-right:1px solid var(--line)}
+.mula table.trt td.bt{border-top:1px solid var(--line)}
+.mula table.trt td.bl{border-left:1px solid var(--line)}
+.mula table.trt td.ac{text-align:center} .mula table.trt td.ar{text-align:right}
+.mula .exp p{margin:0 0 .4em;line-height:1.85}
+.mula .exp p:last-child{margin-bottom:0}
+.mula :target{background:var(--gold-soft);border-radius:4px}
+.mula .ref a{color:var(--muted)}
+.mula .tr blockquote.trv,.mula .tr .vn{all:unset}
+
+</style>
+</head>
+<body>
+<p class="bt-nav" style="font-family:'Zen Kaku Gothic New',sans-serif;font-size:.9rem;margin:1rem max(1rem,calc(50% - 23rem));padding:0"><a href="index.html">対訳の目次</a>　｜　<a href="../mimamsakaustubha-kadan.html#k2-4-3-1">目次と詳しい科段</a>　｜　<a href="../index.html">資料一覧</a></p>
+<nav class="toc" aria-label="目次">
+  <ol>
+    <li><a href="#intro">入口</a></li><li><a href="#map">全体の地図</a></li><li><a href="#kada">科段</a></li><li><a href="#s1"><b>1</b>第三課・第一章</a></li><li><a href="#s2"><b>2</b>主題提示の論題</a></li><li><a href="#s3"><b>3</b>補助要素の定義の論題</a></li><li><a href="#s4"><b>4</b>補助要素となるものの論題</a></li><li><a href="#s5"><b>5</b>「それらは目的によって」の論題</a></li><li><a href="#s6"><b>6</b>木剣の論題</a></li>
+  </ol>
+</nav>
+
+<header class="hero wrap">
+  <div class="eyebrow">ミーマーンサーを読む</div>
+  <h1>Mīmāṃsākaustubha 対訳（四十一）</h1>
+  <p class="deva-title" lang="sa">मीमांसाकौस्तुभः — प्रतिज्ञा- -- शेषलक्षण- -- बादरि- -- तेषामर्थ- -- स्फ्याधिकरणानि</p>
+  <p class="sub">カンダデーヴァ『ミーマーンサー・カウストゥバ』を，原文・和訳でテキスト順に読む</p>
+  <span class="sample">分冊41　補助要素とは何か：定義、対象、そして「それらは目的によって」（MS 3.1.1–11・刊本 pp.133–155）</span>
+  <p>第三課「補助要素」の始まり。補助要素（śeṣa）とは「<strong>ほかのためのもの</strong>」、すなわち、ほかを目指して働く努力の行為参与者として規定に連関するものである、と定義します。つづいて、米を搗くことなどの清めが、すべての物ではなく、<strong>目に見える目的のある物</strong>にだけ及ぶことを、「米」の語の間接表示の分析によって論証します。</p>
+  <p>このページでは，経（金色の線）と注を刊本の順に並べ，サンスクリットからの和訳を対照させました。必要に応じて「解説」を付けています。</p>
+</header>
+
+<main>
+<section id="intro" class="first wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">まず30秒で</h2></div>
+  <dl class="facts">
+    <div><dt>経</dt><dd>Jaimini（ジャイミニ）『ミーマーンサー・スートラ』（MS）<br><small>番号は刊本の印刷による。誤植は直し，解説に記した</small></dd></div>
+    <div><dt>注釈</dt><dd>Khaṇḍadeva（カンダデーヴァ）『ミーマーンサー・カウストゥバ』（MK）<br><small>17世紀のバーッタ派の学匠。経に沿って，先行の諸注を新ニヤーヤの術語で吟味する。1.2 から 3.3 までが残る</small></dd></div>
+    <div><dt>底本</dt><dd>Chowkhamba Sanskrit Series, Benares 1933 の刊本<br><small>OCR を刊本の画像と照合して整えたテキスト。明らかな誤植は文脈によって正し，意味にかかわるものは解説に記した。推定の読みは「試読」とした</small></dd></div>
+    <div><dt>省いたもの</dt><dd>編者の脚注<br><small>異読と典拠の注。必要なものだけ解説で触れた（「脚注」とあるもの）。本文中の注番号も省いた</small></dd></div>
+    <div><dt>和訳</dt><dd>このページのためにサンスクリットから訳したもの<br><small>［　］は訳者の補い，（　）は言い換え・原語。【問】【答】は対論の話者の区別</small></dd></div>
+    <div><dt>この対訳</dt><dd>97のブロック<br><small>経ごとに分け，注は論の切れ目でまとめた。本文は省略していない</small></dd></div>
+  </dl>
+
+  <h3>このページの読み方</h3>
+  <div class="howto">
+    <div><b>番号</b>各ブロック左上の <span class="ia">MS 1.2.1</span> は経，<span class="ia">MK</span> は注釈。<span class="pg">p.14</span> は刊本のページ。「科段」は<a href="../mimamsakaustubha-kadan.html">詳しい科段</a>の同じ箇所へのリンク</div>
+    <div><b>原文</b>デーヴァナーガリー。経は金色の線のブロック。注釈は青緑の線</div>
+    <div><b>和訳</b>サンスクリットからの訳。注釈の中の引用は「　」で示した</div>
+    <div><b>解説</b>灰色の欄。論の流れ，術語，論敵，典拠を短く説明した</div>
+  </div>
+</section>
+
+<section id="map" class="wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">全体の地図</h2><span class="sub">経の順にしたがって分けた。右の列はその節の小見出し</span></div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>節</th><th>見出し</th><th>経</th><th>刊本</th><th>小見出し</th></tr></thead>
+      <tbody><tr><td class="num">1</td><td class="k"><a href="#s1">第三課・第一章</a></td><td class="num">—</td><td class="num">p.133</td><td class="sm">—</td></tr><tr><td class="num">2</td><td class="k"><a href="#s2">主題提示の論題</a></td><td class="num">経3.1.1</td><td class="num">pp.133–134</td><td class="sm">—</td></tr><tr><td class="num">3</td><td class="k"><a href="#s3">補助要素の定義の論題</a></td><td class="num">経3.1.2</td><td class="num">pp.134–138</td><td class="sm">—</td></tr><tr><td class="num">4</td><td class="k"><a href="#s4">補助要素となるもの（Bādari）の論題</a></td><td class="num">経3.1.3–6</td><td class="num">pp.138–141</td><td class="sm">—</td></tr><tr><td class="num">5</td><td class="k"><a href="#s5">「それらは目的によって」の論題</a></td><td class="num">経3.1.7–10</td><td class="num">pp.141–152</td><td class="sm">—</td></tr><tr><td class="num">6</td><td class="k"><a href="#s6">木剣の論題</a></td><td class="num">経3.1.11</td><td class="num">pp.153–155</td><td class="sm">—</td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="kada" class="wrap kada">
+  <div class="sec-head"><h2 style="grid-column:1/-1">この冊の科段</h2><span class="sub">このページのために立てた見出しを階層順に並べた。項目をクリックすると本文のその箇所へ移る</span></div>
+  <details open><summary>科段を開く／閉じる</summary>
+  <ol><li class="l1"><a href="#s1"><span class="n">1</span>第三課・第一章</a><span class="s" lang="sa">तृतीयाध्यायस्य प्रथमः पादः</span></li><li class="l1"><a href="#s2"><span class="n">2</span>主題提示の論題</a><span class="s" lang="sa">प्रतिज्ञाधिकरणम्</span></li><li class="l1"><a href="#s3"><span class="n">3</span>補助要素の定義の論題</a><span class="s" lang="sa">शेषलक्षणाधिकरणम्</span></li><li class="l1"><a href="#s4"><span class="n">4</span>補助要素となるもの（Bādari）の論題</a><span class="s" lang="sa">बादर्यधिकरणम्</span></li><li class="l1"><a href="#s5"><span class="n">5</span>「それらは目的によって」の論題</a><span class="s" lang="sa">तेषामर्थाधिकरणम्</span></li><li class="l1"><a href="#s6"><span class="n">6</span>木剣の論題</a><span class="s" lang="sa">स्फ्याधिकरणम्</span></li></ol>
+  </details>
+</section>
+
+<section id="s1" class="wrap first">
+  <div class="sec-head"><span class="sec-no">1</span><h2>第三課・第一章</h2><span class="sub"><span class="ia" lang="sa">तृतीयाध्यायस्य प्रथमः पादः</span> <span class="pg">p.133</span> <a href="../mimamsakaustubha-kadan.html#k2-4-3-1">科段 2.4.3.1</a></span></div>
+<div class="mula" id="b1">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k2-4-3-1">科段 2.4.3.1</a> <span class="pgref">p.133</span></span>
+  <div class="src deva" lang="sa">* श्रीः * — मीमांसाकौस्तुभः —</div>
+  <div class="tr"><p>シュリー。</p><p>『ミーマーンサーカウストゥバ』</p></div>
+</div>
+<div class="mula" id="b2">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k2-4-3-1">科段 2.4.3.1</a> <span class="pgref">p.133</span></span>
+  <div class="src deva" lang="sa">तृतीयाध्यायस्य प्रथमः पादः । (श्रुतिपादः)</div>
+  <div class="tr"><p>第三課の、第一章（明言の章）。</p></div>
+</div>
+</section>
+<section id="s2" class="wrap">
+  <div class="sec-head"><span class="sec-no">2</span><h2>主題提示の論題</h2><span class="sub"><span class="ia" lang="sa">प्रतिज्ञाधिकरणम्</span> <span class="pg">経3.1.1・pp.133–134</span> <a href="../mimamsakaustubha-kadan.html#k3-1-1">科段 3.1.1</a></span></div>
+<div class="mula" id="b3">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-1">科段 3.1.1</a> <span class="pgref">p.133</span></span>
+  <div class="src deva" lang="sa">प्रतिज्ञाधिकरणम् ॥</div>
+  <div class="tr"><p>主題提示の論題。</p></div>
+</div>
+<div class="mula sutra" id="b4">
+  <span class="ref">MS 3.1.1 <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-1">科段 3.1.1</a> <span class="pgref">p.133</span></span>
+  <div class="src deva" lang="sa">अथातश्शेषलक्षणम् ॥ ३-१-१ ॥</div>
+  <div class="tr"><p>さて、それゆえ、補助要素の特徴［の考察がなされる］。</p></div>
+</div>
+<div class="mula" id="b5">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-1-1">科段 3.1.1.1</a> <span class="pgref">p.133</span></span>
+  <div class="src deva" lang="sa">एवं सिद्धे कर्मभेदे शेषत्वमिदानीं निरूप्यते । भेदे हि शेषिनिरूपितशेषत्वं संभवति, नाभेद इति भेदनिरूपणस्य तन्निरूपणं प्रति हेतुता । यद्यपि च कर्मनिरूपितकर्मवृत्तिशेषत्वनिरूपणं प्रत्येव पूर्वोक्ताभ्यासादिप्रमाणस्य हेतुता । न तु द्रव्यकर्मणामन्योन्यनिरूपितान्योन्यवृत्तिशेषत्वनिरूपणं प्रति । तद्भेदस्य लोकसिद्धत्वेन द्वितीये अप्रतिपाद्यमानत्वात् । तथापि उक्तनिरूपणस्यैव हेतुतासंभवेन सङ्गतौ सिद्धायां निरूपणान्तरस्य शेषत्वप्रसङ्गात् सङ्गत्युपपत्तिः ।</div>
+  <div class="tr"><p>このように、祭式の違いが成り立ったとき、今や、補助要素であること（śeṣatva）が、考察される。</p><p>というのも、違いがあるとき、「主となるもの（śeṣin）によって規定された、補助要素であること」が、ありうるのであって、違わないときは、そうでない、というわけで、「違いの考察」は、それの考察に対する、原因である。</p><p>また、たしかに、「前に述べた、反復などの認識根拠」は、「祭式によって規定された、祭式にある補助要素であること」の考察に対してだけ、原因であって、「物体と祭式との、互いによって規定された、互いにある補助要素であること」の考察に対しては、そうではない。それらの違いは、世間で成り立っているので、第二［課］で、教えられていないからである。</p><p>しかしそれでも、「述べた考察」だけが、原因であることが、ありうることによって、関連が成り立ったとき、「ほかの考察」は、「補助要素であること」への付随から、関連が、成り立つ。</p></div>
+</div>
+<div class="mula" id="b6">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-1-2">科段 3.1.1.2</a> <span class="pgref">pp.133–134</span></span>
+  <div class="src deva" lang="sa">सत्यपि प्रयोजकत्वादिनिरूपितप्रयोज्यत्वादिं प्रत्यपि भेदस्य हेतुत्वे शेषत्वस्यापि क्वचित् तत्सत्त्वात् तन्निरूपणस्य पूर्वता । अत्र च श्रुत्यादिषट्प्रमाणकं शेषत्वमेवाध्यायार्थः । न तु शेषित्वमपि । तस्य निरूपकतया शेषसम्बन्धित्वरूपस्यार्थादेव सिद्धेः, वक्ष्यमाणरीत्या द्वितीयादेरपि श्रुत्यादिषट्कस्य शेषत्व एव प्रमाणत्वाच्च । अतस्तन्निरूपणप्रतिज्ञार्थमिदं सूत्रम् । तत्र ‘अथ’ शब्दः अधिकारार्थः । प्रथमसूत्रे हि प्रारब्धव्यानुपादानात् जिज्ञासापदाभिधेययोश्च ज्ञानेच्छयोः प्रमाणवस्तुपरतन्त्रत्वेन अकृतिसाध्ययोः अनारब्धव्यत्वात्, विचारलक्षणायां च प्रमाणाभावात् अधिकारार्थत्वं अथशब्दस्य नाश्रितम्; किन्तु अध्ययनानन्तर्यार्थत्वमेवोक्तम् । प्रकृते तु लक्षणापदाभिधेयस्य अध्यायस्य तदर्थस्य वा न्यायसन्दर्भरूपस्य प्रारब्धव्यस्योपात्तत्वात् अधिकारार्थत्वमेव युक्तम् ।</div>
+  <div class="tr"><p>また、「引き起こすものなどによって規定された、引き起こされるものであることなど」に対しても、違いは原因であるとしても、「補助要素であること」も、ある所では、それについて［原因で］あるから、それの考察が、先である。</p><p>また、ここで、「明言などの六つの認識根拠をもつ、まさに補助要素であること」が、課の主題であって、「主となるものであること」も、ではない。それは、「規定するものとして、補助要素と結びつくこと」の形のものだから、まさに意味から成り立つからであり、また、述べられるであろう仕方によって、第二格なども、「明言などの六つ」は、まさに「補助要素であること」についての、認識根拠だからでもある。だから、それの考察を提示するための、これは、経である。</p><p>そこで、「さて（atha）」の語は、始まり（adhikāra）を意味する。というのも、第一の経では、「始められるべきもの」が取り上げられていないから、また、「『知ろうと欲すること（jijñāsā）』の語の表示対象である、知と、欲求と」は、認識根拠と事物とに依るものなので、努力によって成し遂げられるべきものではないから、始められるべきものではないから、また、「考察を間接表示すること」には、認識根拠がないから、「さて」の語が、「始まりを意味すること」は、拠り所とされず、そうではなく、「学習の直後であること」を意味することだけが、述べられた。</p><p>一方、当面の［場合］には、「『特徴（lakṣaṇa）』の語の表示対象である、課、あるいは、それの主題——諸原理の配列の形の、始められるべきもの——」が、取り上げられているから、「始まりを意味すること」だけが、正しい。</p></div>
+</div>
+<div class="mula" id="b7">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-1-2">科段 3.1.1.2</a> <span class="pgref">p.134</span></span>
+  <div class="src deva" lang="sa">‘अतः’ शब्दः उक्तविधहेत्वादिसङ्गत्यभिधानार्थः । शेषत्वं चानेकप्रकारमत्र निरूप्यते—लक्षणं, शेषपदशक्यतावच्छेदकं, श्रुत्यादीनि षट् अङ्गत्वबोधे प्रमाणानि, तयोः विरोधे बलाबलं, विरोधश्च क्वास्ति क्वनास्ति—इत्यादि । एवं च अतिदेशस्यापि अङ्गत्वप्रमाणत्वे इहानिरूपणेऽपि न क्षतिः ॥</div>
+  <div class="tr"><p>「それゆえ（ataḥ）」の語は、「述べた種類の、原因などの関連」を、述べるためである。</p><p>また、「補助要素であること」は、ここで、多くの種類によって、考察される。——定義、「『補助要素（śeṣa）』の語の、表示対象であることの限定者」、「補助要素であること」を知らせることについての、明言などの六つの認識根拠、その［うちの］二つの矛盾があるときの、強弱、また、矛盾は、どこにあり、どこにないのか、などである。</p><p>またこのようであれば、類推適用も、「補助要素であることの認識根拠」であるとしても、ここで考察されないことに、損なわれることはない。</p></div>
+</div>
+<div class="mula" id="b8">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-1-3">科段 3.1.1.3</a> <span class="pgref">p.134</span></span>
+  <div class="src deva" lang="sa">इति प्रथमं प्रतिज्ञाधिकरणम् ।</div>
+  <div class="tr"><p>以上、第一の、主題提示の論題。</p></div>
+</div>
+</section>
+<section id="s3" class="wrap">
+  <div class="sec-head"><span class="sec-no">3</span><h2>補助要素の定義の論題</h2><span class="sub"><span class="ia" lang="sa">शेषलक्षणाधिकरणम्</span> <span class="pg">経3.1.2・pp.134–138</span> <a href="../mimamsakaustubha-kadan.html#k3-1-2">科段 3.1.2</a></span></div>
+<div class="mula" id="b9">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-2">科段 3.1.2</a> <span class="pgref">p.134</span></span>
+  <div class="src deva" lang="sa">अथ द्वितीयं शेषलक्षणाधिकरणम् ।</div>
+  <div class="tr"><p>さて、第二の、補助要素の定義の論題。</p></div>
+</div>
+<div class="mula sutra" id="b10">
+  <span class="ref">MS 3.1.2 <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-2">科段 3.1.2</a> <span class="pgref">p.134</span></span>
+  <div class="src deva" lang="sa">शेषः परार्थत्वात् ॥ ३-१-२ ॥</div>
+  <div class="tr"><p>補助要素とは、［それが］ほかのためのものだからである。</p></div>
+</div>
+<div class="mula" id="b11">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-2-1">科段 3.1.2.1</a> <span class="pgref">p.134</span></span>
+  <div class="src deva" lang="sa">इह शक्यतावच्छेदकं, लक्षणं, च श्रुत्यर्थाभ्यामुच्यते । प्रयाजादौ शेषपदवाच्यतानुमाने हि परार्थत्वं पञ्चम्या हेतुरुच्यते । अतस्तच्छेषपदशक्यतावच्छेदकम् । अर्थाच्च लक्षणमपि ।</div>
+  <div class="tr"><p>ここで、「表示対象であることの限定者」と「定義」とは、明言（言葉）と意味とによって、述べられる。</p><p>というのも、「Prayāja などが、『補助要素』の語の、表示対象であること」の推論において、「ほかのためのものであること（parārthatva）」が、第五格によって、理由として述べられる。だから、それが、「『補助要素』の語の、表示対象であることの限定者」である。また、意味から、定義でもある。</p></div>
+</div>
+<div class="mula" id="b12">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-2-2">科段 3.1.2.2</a> <span class="pgref">p.134</span></span>
+  <div class="src deva" lang="sa">अनेन च उपकारकत्वं शेषत्वमिति बादरिमतं परास्तम् । पश्वङ्गभूतानामपि प्रयाजगोदोहनादीनां पुरोडाशप्रणयनाद्युपकारकत्वेन तत्वापत्तेः, आमिक्षादिप्रयुक्तदध्यानयनादेः वाजिनाद्यङ्गत्वापत्तेश्च, अग्न्यादिस्वरूपमात्रपर्यवसायिनां आधानादीनां क्रत्वङ्गत्वापत्तेश्च ।</div>
+  <div class="tr"><p>またこれによって、「助けるものであることが、補助要素であることである」という、Bādari の考えは、退けられた。</p><p>「獣［祭］の補助要素となったもの」も、Prayāja・牛の乳搾り桶などは、「［獣祭の］祭餅・［水を］運び出すことなど」を助けるものなので、それ（それらの補助要素）になってしまうからであり、また、「āmikṣā などによって引き起こされた、凝乳を運ぶことなど」が、vājina などの補助要素になってしまうからでもあり、また、「祭火などそれ自身の形だけに終わる、設火など」が、祭祀の補助要素でないことに、なってしまうからでもある。</p></div><div class="exp"><span class="lbl">解説</span><p>底本「kratvaGgatvApattezca」は「祭祀の補助要素になってしまうから」とも読め、そのほうが字面に沿う（設火などは祭式の補助要素ではないのに、助けるのでそうなってしまう、の意）。どちらをとっても Bādari 説への難点となる（試読）。</p></div>
+</div>
+<div class="mula" id="b13">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-2-3">科段 3.1.2.3</a> <span class="pgref">pp.134–135</span></span>
+  <div class="src deva" lang="sa">अथ अनन्यार्थस्य अन्योपकारकत्वं तदिति भवदेवोक्तं न युक्तम् । अनन्यार्थत्वं हि अनन्योपकारकत्वं अभिप्रेतं वा? उत पारार्थ्यं वा? नाद्यः, पुरोडाशाद्युपकारकाणां पूर्वोक्तानां पश्वङ्गत्वाद्यनापत्तेः । नान्त्यः, पारार्थ्यस्य त्वया अनङ्गीकारेण तद्धटितलक्षणस्यायोगात् । पक्षद्वयेऽपि पुरोडाशार्थकपालस्य तुषोपवापाङ्गत्वायोगाच्च । न च कपालस्य रूपान्तरेण तुषोपवापोपकारकत्वेऽपि पुरोडाश इव आधारतया अनुपकारकत्वात् न क्षतिरिति वाच्यम् । प्रकृत्यर्थानामङ्गानां तेनैव रूपेण उपकारकत्वस्य विकृताविष्टत्वात् एकरूपप्रवेशानुपपत्तेः । अतो लक्षणान्तरासंभवात् पारार्थ्यमेव शेषत्वं जैमिनिराह ।</div>
+  <div class="tr"><p>一方、「『ほかでないもののため（ananyārtha）のもの』が、ほかを助けるものであること」が、それ（補助要素であること）である、という Bhavadeva の述べたことは、正しくない。</p><p>というのも、「ほかでないもののためであること」とは、「ほかでないものを、助けるものであること」が、意図されているのか、それとも、「ほかのためのものであること（pārārthya）」か。</p><p>第一ではない。「祭餅などを助けるもの」である、前に述べたものが、獣［祭］の補助要素であることなどに、及ばないからである。</p><p>最後ではない。「ほかのためのものであること」は、あなたによって、認められないので、「それによって構成された定義」は、適さないからである。また、二つの主張とも、「祭餅のための皿」が、「籾殻をのせること（tuṣopavāpa）の、補助要素であること」は、適さないからでもある。</p><p>また、「皿は、別の形によって、籾殻をのせることを助けるものであるとしても、祭餅に対してのように、『支えるものとして』は、助けるものではないから、損なわれることはない」と、言うべきでもない。「［接辞の前の］語幹の意味である、諸々の補助要素」が、まさにその形によって、助けるものであることは、変化したもの（個々の場合）に入り込んだものなので、［定義に］一つの形を入れることが、成り立たないからである。</p><p>だから、「ほかの定義」が、ありえないから、「ほかのためのものであること」だけが、補助要素であることである、と、Jaimini は述べた。</p></div><div class="exp"><span class="lbl">解説</span><p>「na yuktam」の「na」は底本にないが、後の論難から補った。後半「vikRtAviSTatvAt」は意味が取りにくく、試読。</p></div>
+</div>
+<div class="mula" id="b14">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-2-4">科段 3.1.2.4</a> <span class="pgref">p.135</span></span>
+  <div class="src deva" lang="sa">ननु—किमिदं पारार्थ्यम् परोदेशप्रवृत्तकृतिसमवायित्वमिति चेत्—अचेतनयागादावव्याप्तेः । उक्तकृतिसाध्यत्वमिति चेत्—कर्त्रादावव्याप्तेः । सम्बन्धित्वमिति चेत्—निमित्ते अतिव्याप्तेः । अतः पारार्थ्यमपि अशक्यनिर्वचनमिति चेत्—</div>
+  <div class="tr"><p>【問】この、「ほかのためのものであること」とは、何か。</p><p>もし、「ほかを目指して働いた努力に、内属するものであること」であるなら、「意識をもたない、祭祀など」に、及ばないからである。</p><p>もし、「述べた努力によって、成し遂げられるべきものであること」であるなら、「行為主体など」に、及ばないからである。</p><p>もし、「［努力と］結びつくものであること」であるなら、機縁に、及びすぎるからである。</p><p>だから、「ほかのためのものであること」も、語釈することができない。</p></div>
+</div>
+<div class="mula" id="b15">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-2-5">科段 3.1.2.5</a> <span class="pgref">p.135</span></span>
+  <div class="src deva" lang="sa">परोदेशप्रवृत्तकृतिकारकत्वेन विध्यन्वयित्वस्यैव तत्त्वात् । अस्ति हि स्वर्गोद्देशेन प्रवृत्तस्य पुरुषस्य या कृतिः यागानुकूला तस्यां कारकत्वेन विध्यन्वयो यागे । अतस्स्वर्गाङ्गं यागः ।</div>
+  <div class="tr"><p>【答】「ほかを目指して働いた努力の、行為参与者として、規定に連関するものであること」だけが、それだからである。</p><p>というのも、天界を目指して働いた人の、「祭祀に都合のよい努力」があり、それについて、「行為参与者」としての、「規定への連関」が、祭祀に、ある。だから、祭祀は、天界の補助要素である。</p></div>
+</div>
+<div class="mula" id="b16">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-2-5-1">科段 3.1.2.5.1</a> <span class="pgref">pp.135–136</span></span>
+  <div class="src deva" lang="sa">प्रयाजादीनां च प्रकरणात् अपूर्वसाधनप्रधानयागोद्देशेन प्रवृत्तपुरुषकृतौ प्रधानानुकूलायां स्वानुकूलायामेव वा कारकीभूतानां विधानात् युक्ता प्रधानाङ्गता, न तु स्वर्गाङ्गता । तदुद्देशेन विधानस्य भावार्थाधिकरणसप्तमाद्ययोः निराकरणात् । कृतिसाध्यत्वाभावेऽपि द्रव्यगुणकर्तृकालादौ उक्तविधकृतिकारकत्वेन विध्यन्वयस्य सत्त्वात् नाव्याप्तिः । अस्ति च द्रव्यस्य क्रियानिर्वाहकत्वेन गुणस्य द्रव्यपरिच्छेदकत्वेन कर्तृकालादेश्च तत्कर्तृत्वाधिकरणत्वादिना यागानुकूलकृतिकारकत्वं, विध्यन्वयश्च । यत्रापि षष्ठ्यन्तस्थले सम्बन्धसामान्येन विध्यन्वयः तत्रापि कारकविशेषण एव पर्यवसानान्न क्षतिः ।</div>
+  <div class="tr"><p>また、Prayāja などは、文脈から、「新得力の実現手段である、主要な祭祀」を目指すことによって働いた人の努力——主要なものに都合のよい［努力］、あるいは、自らに都合のよい［努力］——について、「行為参与者となったもの」として、規定されるから、「主要なものの補助要素」であることが、正しい。しかし、天界の補助要素であることは、ない。それ（天界）を目指すことによる規定は、「bhāvārtha（『生じさせる働き』の意味）の論題（2.1.1）」と、第七［課］の最初［の論題］とで、退けられるからである。</p><p>「努力によって成し遂げられるべきもの」でないとしても、「物体・属性・行為主体・時など」には、「述べた種類の努力の、行為参与者として、規定への連関」があるから、［定義が］及ばないことはない。</p><p>また、物体は、「行為を果たすもの」として、属性は、「物体を限定するもの」として、また、行為主体・時などは、「それの行為主体であること・基体であることなど」によって、「祭祀に都合のよい努力の、行為参与者」であり、また、規定への連関がある。</p><p>また、「第六格で終わるもの」の場合に、「結びつき一般」によって、規定への連関があるところ、そこでも、「行為参与者を限定するもの」にだけ、終結するから、損なわれることはない。</p></div>
+</div>
+<div class="mula" id="b17">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-2-5-2">科段 3.1.2.5.2</a> <span class="pgref">p.136</span></span>
+  <div class="src deva" lang="sa">अत एव क्रमस्यापि पदार्थपरिच्छेदकत्वेन गुणवत् कारकत्वादङ्गत्वम् । निमित्तस्य च क्रियोपलक्षणत्वेन क्रियान्वयिनोऽपि अकारकत्वात् नाङ्गत्वापत्तिः । निमित्तोदेशप्रवृत्तकृतिकारकत्वेऽपि यागस्य न निमित्ताङ्गत्वम्, लक्षणे ईप्सितत्वाख्याया एव उद्देश्यतायाः विवक्षितत्वात् । निमित्ते च अनुष्ठापकत्वरूपोद्देश्यतासत्त्वेऽपि ईप्सितत्वाख्यायाः अभावात् ।</div>
+  <div class="tr"><p>だからこそ、順序も、「語の意味（諸項目）を限定するもの」として、属性のように、行為参与者だから、補助要素である。</p><p>また、機縁は、「行為を、付帯的に指し示すもの」なので、行為に連関するとしても、行為参与者ではないから、補助要素になってしまわない。</p><p>祭祀は、「機縁を目指して働いた努力の、行為参与者」であるとしても、機縁の補助要素ではない。定義においては、「『［行為主体が］得ようとするもの（īpsita）であること』という名の、目指されるべきものであること」だけが、意図されているからである。また、機縁には、「『実行させるものであること』の形の、目指されるべきものであること」があるとしても、「『得ようとするものであること』という名の［それ］」がないからである。</p></div>
+</div>
+<div class="mula" id="b18">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-2-5-2">科段 3.1.2.5.2</a> <span class="pgref">pp.136–137</span></span>
+  <div class="src deva" lang="sa">अस्ति चेदं पशौ प्रयाजादीनाम् । न तु पशुपुरोडाशादीन् प्रति । तत्र पदार्थांशे अतिदेशाकल्पनेन पुरोडाशप्रवृत्तकृतिकारकत्वेन विधानाभावात् । एतेन दध्यानयनादेः वाजिनादि प्रति अङ्गत्वं व्याख्यातम् । पुरोडाशकपालस्य तुषोपवापोद्देशप्रवृत्तकृतौ तुषोपवापानुकूलायां कारकत्वेन विधानात् अङ्गत्वोपपत्तिः । नचैतावता तुषोपवापप्रयोज्यत्वापत्तिः । जनकतासम्बन्धेन तुषोपवापोद्देशप्रवृत्तकृतिकारकत्वरूपाङ्गत्वसत्त्वेऽपि उक्तकृतिव्याप्यजन्यत्वरूपप्रयोज्यत्वाभावात् । पुरोडाशं प्रति तु उपादानादिरूपक्रियाव्याप्यत्वात् प्रयोज्यत्वमिति विशेषः । अत्र च कृतिकारकत्वमित्येवेत्युक्ते फलस्यापि कर्मतासम्बन्धेन तत्त्वात् फलाङ्गत्वापत्तिः । अतः परेत्याद्युक्तम् । अतश्च भोक्तृद्देशप्रवृत्तपुरुषकृतौ कर्मतया फलस्य विध्यन्वयात् परं भोक्तृङ्गत्वम्, न तु फलाङ्गत्वम् । स्वस्यैव स्वं प्रति परत्वाभावात् । अपूर्वस्यापि फलोद्देशप्रवृत्तकृतौ कारकत्वेनान्वयात् फलाङ्गत्वोपपत्तिः । कृष्यादेरपि च यागोद्देशप्रवृत्तकृतिकारकत्वात् अङ्गत्वापत्तिरिति विध्यन्वयित्वविशेषणम् । तस्याक्षेपलभ्यत्वेन विध्यन्वयाभावात् । एवं च यागादेः भावनां प्रति, तस्याश्च फलं प्रति, शब्दभावनायाश्च अर्थभावनां प्रति, पश्वादेश्च कारकं प्रति, कारकत्वस्य च क्रियां प्रति, अङ्गत्वव्यवहारश्शास्त्रे भाक्तः विशेषणत्वमात्रविवक्षया द्रष्टव्यः । कृतेः कृत्यन्तराभावात्, कारकस्य च कारकान्तराभावात् ।</div>
+  <div class="tr"><p>また、これは、獣［祭］に対して、Prayāja などに、ある。しかし、獣［祭］の祭餅などに対しては、ない。そこでは、「語の意味の部分」について、類推適用が想定されないので、「祭餅［を目指して］働いた努力の、行為参与者」として、規定されないからである。</p><p>これによって、「凝乳を運ぶことなどが、vājina などに対して、補助要素で［ない］こと」も、説明された。</p><p>「祭餅の皿」は、「籾殻をのせることを目指して働いた、籾殻をのせることに都合のよい努力」について、行為参与者として、規定されるから、補助要素であることが、成り立つ。また、「これだけによって、籾殻をのせることによって、引き起こされるものになってしまう」のでもない。「『生み出すものであること』の結びつきによって、『籾殻をのせることを目指して働いた努力の、行為参与者であること』の形の、補助要素であること」があるとしても、「『述べた努力によって及ばれるべきものによって、生じさせられるべきものであること』の形の、引き起こされるものであること」が、ないからである。一方、祭餅に対しては、「『取得などの形の行為』によって及ばれるべきもの」だから、引き起こされるものである、という違いがある。</p><p>また、ここで、「努力の、行為参与者であること」とだけ述べられるなら、果報も、「『対象であること』の結びつき」によって、それだから、「果報の補助要素」になってしまう。だから、「ほか（para）」などが、述べられた。</p><p>だから、「享受者を目指して働いた、人の努力」に、「対象」として、果報が、規定に連関するから、ただ、「享受者の補助要素」であって、果報の補助要素ではない。まさに自らが、自らに対して、「ほか」であることは、ないからである。</p><p>新得力も、「果報を目指して働いた努力」に、行為参与者として連関するから、果報の補助要素であることが、成り立つ。</p><p>また、耕作なども、「祭祀を目指して働いた努力の、行為参与者」だから、補助要素になってしまう、というわけで、「規定に連関するものであること」という、限定がある。それ（耕作）は、引き込みによって得られるものなので、規定に連関しないからである。</p><p>またこのようであれば、祭祀などは、「生じさせる働き」に対して、また、それは、果報に対して、また、「語による、生じさせる働き」は、「意味による、生じさせる働き」に対して、また、獣などは、行為参与者に対して、また、行為参与者であることは、行為に対して、補助要素であるという、聖典における言い習わしは、「『限定するものであること』だけを意図することによる、派生的なもの」であると、見るべきである。努力には、ほかの努力がないから、また、行為参与者には、ほかの行為参与者がないからである。</p></div><div class="exp"><span class="lbl">解説</span><p>冒頭の「eatena … vyAkhyAtam」は、直前の獣祭の祭餅の例と並べて「補助要素ではないこと」が説明されたと取った（試読）。</p></div>
+</div>
+<div class="mula" id="b19">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-2-5-3">科段 3.1.2.5.3</a> <span class="pgref">p.137</span></span>
+  <div class="src deva" lang="sa">केचित्तु—इष्टोद्देश्यकप्रवर्तनाप्रयोज्यत्वं इष्टं प्रत्यङ्गत्वम् । प्रयोज्यत्वं कार्यतत्कार्यसाधारणम् । प्रवर्तनाकार्यं हि प्रवृत्तिः । तत्कार्यं च यागादिस्वस्वेष्टं प्रत्यङ्गम् । अतश्च भावनायाः फलाङ्गत्वव्यवहारः सर्वोऽप्युपपन्नः । द्रव्यदेशकालकर्त्रादिरपि करणत्वाधिकरणत्वकर्तृत्वादिप्रवृत्तिद्वारा प्रवर्तनयैव जन्यत इति तस्यापि स्वेष्टं प्रत्यङ्गत्वोपपत्तिरित्याहुः ।</div>
+  <div class="tr"><p>一方、ある人々は、［次のように］言う。「『「望まれるものを目指す働きかけ（pravartanā）」によって、引き起こされるべきものであること』が、望まれるものに対する、補助要素であることである。『引き起こされるべきものであること』は、結果と、それの結果とに、共通である。というのも、働きかけの結果は、［人の］発動であり、また、それの結果は、祭祀などであって、それぞれの望まれるものに対する、補助要素である。</p><p>だから、『生じさせる働き』が果報の補助要素であるという言い習わしも、すべて、成り立っている。</p><p>物体・場所・時・行為主体なども、『手段であること・基体であること・行為主体であることなど、の発動』を通して、まさに働きかけによって、生じさせられる、というわけで、それも、自らの望まれるものに対して、補助要素であることが、成り立つ」と。</p></div>
+</div>
+<div class="mula" id="b20">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-2-5-3">科段 3.1.2.5.3</a> <span class="pgref">p.137</span></span>
+  <div class="src deva" lang="sa">तन्न; एवमपि शब्दभावनाया अर्थभावनाङ्गत्वस्य दुरुपपादत्वात् । राहूपरागादिवृत्तिनिमित्तत्वस्यापि प्रवृत्तिद्वारा प्रवर्तनाजन्यत्वेन तस्या अप्यङ्गत्वापत्तेश्च ।</div>
+  <div class="tr"><p>それは、そうではない。そのようであっても、「語による、生じさせる働き」が、「意味による、生じさせる働き」の補助要素であることは、根拠づけ難いからである。</p><p>また、「［日月］食などにある、機縁であること」も、発動を通して、働きかけによって生じさせられるべきものなので、それも、補助要素になってしまうからでもある。</p></div>
+</div>
+<div class="mula" id="b21">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-2-5-4">科段 3.1.2.5.4</a> <span class="pgref">p.137</span></span>
+  <div class="src deva" lang="sa">यत्तु न्यायरत्नमालायां वैधेष्टसाधनत्वं इत्येवं लक्षणं तस्यापि अस्मदुक्तप्रकार एव तात्पर्यम् । यथाश्रुतत्वे गुणस्यापि आश्रयाङ्गत्वापत्तेः । अत्र च अङ्गत्वलक्षणे सकलप्रयाजादिवृत्तिलक्ष्यतावच्छेदकाननुगमेऽपि न दोषः । अनङ्गभेदसाध्यकानुमाने अङ्गपदाभिधेयसाध्यकानुमाने वा उक्तविधाङ्गत्वहेतोरेव पक्षतावच्छेदकत्वोपपत्तेः ।</div>
+  <div class="tr"><p>一方、『ニヤーヤラトナマーラー』における、「『規定による、望まれるものの実現手段であること』という、このような定義」、それも、「我々の述べた種類」だけを、趣旨とする。聞かれたとおりであるなら、属性も、「拠り所」の補助要素になってしまうからである。</p><p>また、ここで、「補助要素であることの定義」において、「『Prayāja など、すべてにある、定義されるべきものであることの、限定者』が、一貫しない」としても、瑕疵はない。「『補助要素でないものとの違い』を、論証されるべきものとする推論」において、あるいは、「『補助要素』の語によって表示されるべきことを、論証されるべきものとする推論」において、「述べた種類の、補助要素であること」という、まさに［その］理由が、「主題であることの、限定者」であることが、成り立つからである。</p></div>
+</div>
+<div class="mula" id="b22">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-2-5-4">科段 3.1.2.5.4</a> <span class="pgref">p.137</span></span>
+  <div class="src deva" lang="sa">वस्तुतस्तु व्यापारभेदेन कारकाणां भेदात् तद्धटिताङ्गत्वस्यापि प्रतिपदार्थं भेदावगमेन तत्तदङ्गत्वं प्रति प्रयाजत्वादेरेव लक्ष्यतावच्छेदकत्वोपपत्तिः ।</div>
+  <div class="tr"><p>［しかし］じつのところは、「働きの違い」によって、諸々の行為参与者が異なるから、「それによって構成された、補助要素であること」も、項目ごとに異なると理解されるので、「それぞれの、補助要素であること」に対して、まさに「Prayāja であること」などが、「定義されるべきものであることの、限定者」であることが、成り立つ。</p></div>
+</div>
+<div class="mula" id="b23">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-2-6">科段 3.1.2.6</a> <span class="pgref">pp.137–138</span></span>
+  <div class="src deva" lang="sa">यद्यपि च नेदृशमङ्गत्वं श्रुत्यादिप्रमाणगम्यम् । कारकमात्राभिधायित्वात् द्वितीयादेः । तथापि, परं तावत् स्वर्गादिपदात्, तदुद्देश्यकत्वं संसर्गादिना, कृतिराख्यातात्, कारकत्वं द्वितीयादेः, विध्यन्वयित्वं विधिपदसमभिव्याहारात् । विधिर्हि विशिष्टभावनां विदधत् अर्थात् विशेषणान्यपि विधत्ते इति सर्वेषामुद्देश्यत्वेन विधेयत्वेन वा विध्यन्वयित्वोपपत्तेः ।</div>
+  <div class="tr"><p>また、たしかに、「このような、補助要素であること」は、明言などの認識根拠によっては、理解されない。第二格などは、行為参与者だけを、述べるものだからである。</p><p>しかしそれでも、まず、「ほか」は、「天界」などの語から、「それを、目指されるべきものとすること」は、「結びつき」などによって、「努力」は、定動詞［の接辞］から、「行為参与者であること」は、第二格などから、「規定に連関するものであること」は、「規定の語と共に述べられること」から、［理解される］。</p><p>というのも、規定は、「限定された、生じさせる働き」を規定しつつ、意味から、諸々の限定するものをも、規定する、というわけで、すべてのものが、「目指されるべきもの」として、あるいは、「規定されるべきもの」として、規定に連関することが、成り立つからである。</p></div>
+</div>
+<div class="mula" id="b24">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-2-6">科段 3.1.2.6</a> <span class="pgref">p.138</span></span>
+  <div class="src deva" lang="sa">यत्रापि ‘विश्वजिता यजेते’त्यादौ स्वर्गादिपदश्रवणाभावः, तत्रापि इष्टसाधनत्वाक्षेपकविधिपदोन्नीतस्वर्गादिपदेनैव परोद्देश्यत्वादिप्रतीतिर्द्रष्टव्या । श्रुत्यादीनां अङ्गत्वघटकीभूतपरोद्देश्यताकृतिकारकत्वबोधकत्वात् अङ्गत्वप्रामाण्यव्यवहारः । अङ्गित्वं तु अङ्गत्वघटकीभूतोद्देश्यताशालित्वरूपमर्थसिद्धमिति सूत्रकृता नोक्तम् । प्रमाणं विना च पारार्थ्यस्य वक्तुमशक्यत्वात् श्रुत्यादीन्यपि प्रमाणान्यत्रैवोपक्षिप्तानीति ध्येयम् ॥ २ ॥</div>
+  <div class="tr"><p>「Viśvajit によって、祭るべし」などで、「天界」などの語が聞かれないところ、そこでも、「『望まれるものの実現手段であること』を引き込む、規定の語によって推し量られた、まさに『天界』などの語」によって、「ほかが、目指されるべきものであること」などの認識があると、見るべきである。</p><p>明言などは、「補助要素であることの構成要素となった、『ほかが、目指されるべきものであること』と『努力の、行為参与者であること』と」を、知らせるものだから、「補助要素であることについての認識根拠」という言い習わしがある。</p><p>一方、「主となるものであること（aṅgitva）」は、「『補助要素であることの構成要素となった、目指されるべきものであること』をもつこと」の形で、意味から成り立っている、というわけで、経の作者によっては、述べられなかった。</p><p>また、認識根拠なしには、「ほかのためのものであること」を、述べることができないから、「明言など、認識根拠」も、まさにここで、示唆されている、と考えるべきである。</p></div>
+</div>
+<div class="mula" id="b25">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-2-6">科段 3.1.2.6</a> <span class="pgref">p.138</span></span>
+  <div class="src deva" lang="sa">इति द्वितीयं शेषलक्षणाधिकरणम् ॥</div>
+  <div class="tr"><p>以上、第二の、補助要素の定義の論題。</p></div>
+</div>
+</section>
+<section id="s4" class="wrap">
+  <div class="sec-head"><span class="sec-no">4</span><h2>補助要素となるもの（Bādari）の論題</h2><span class="sub"><span class="ia" lang="sa">बादर्यधिकरणम्</span> <span class="pg">経3.1.3–6・pp.138–141</span> <a href="../mimamsakaustubha-kadan.html#k3-1-3">科段 3.1.3</a></span></div>
+<div class="mula" id="b26">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-3">科段 3.1.3</a> <span class="pgref">p.138</span></span>
+  <div class="src deva" lang="sa">अथ तृतीयं शेषलक्ष्याधिकरणम् ॥ (बादर्यधिकरणम्)</div>
+  <div class="tr"><p>さて、第三の、「補助要素」と定義されるべきものの論題（3）（Bādari の論題）。</p></div>
+</div>
+<div class="mula sutra" id="b27">
+  <span class="ref">MS 3.1.3 <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-3-1">科段 3.1.3.1</a> <span class="pgref">p.138</span></span>
+  <div class="src deva" lang="sa">द्रव्यगुणसंस्कारेषु बादरिः ॥ ३-१-३ ॥</div>
+  <div class="tr"><p>物体・属性・清めについて、と、Bādari は［言う］。（前主張）</p></div>
+</div>
+<div class="mula" id="b28">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-3-1">科段 3.1.3.1</a> <span class="pgref">p.138</span></span>
+  <div class="src deva" lang="sa">अत्र पूर्वमुक्तस्य शेषत्वस्य लक्ष्याण्युच्यन्ते । तत्र बादरिस्तावत् द्रव्यगुणसंस्कारा एव लक्ष्या इत्याह । तथाहि—उपकारकत्वरूपं पारार्थ्यरूपं वा शेषत्वं तेष्वेव सुवचम् । व्रीह्यादेर्हि द्रव्यस्य, आरुण्यादेर्वा गुणस्य, अवघातादेर्वा संस्कारस्य यागाद्युपकारकत्वं प्रत्यक्षसिद्धम् । परोद्देशप्रवृत्तकृतिकारकत्वेन वा तृतीयादिभिरुक्तानां विध्यन्वयात् पारार्थ्यमपि सुप्रसिद्धम् । अत एव यत्र ‘व्रीहीन् प्रोक्षती’त्यत्र न प्रत्यक्ष उपकारः तत्र द्वितीयया अदृष्टरूपातिशयलक्षणफलस्य उक्तत्वादुपकारकत्वसिद्धिः । पारार्थ्यघटकीभूतपरोद्देश्यतायाः उक्तत्वाद्वा तत्सिद्धिरपि ।</div>
+  <div class="tr"><p>ここで、「前に述べた、補助要素であること」の、定義されるべきもの（lakṣya）が、述べられる。</p><p>そこで、Bādari は、まず、「物体・属性・清めだけが、定義されるべきものである」と言う。すなわち、「助けるものであること」の形の、あるいは、「ほかのためのものであること」の形の、補助要素であることは、まさにそれらについて、容易に述べられる。</p><p>というのも、「米などの、物体」、あるいは、「赤さなどの、属性」、あるいは、「搗くことなどの、清め」が、「祭祀などを助けるもの」であることは、直接知覚によって成り立っている。あるいは、「ほかを目指して働いた努力の、行為参与者」として、第三格などによって述べられたものは、規定に連関するから、「ほかのためのものであること」も、極めてよく成り立っている。</p><p>だからこそ、「米に、水をふりかける」という、助けが直接知覚されないところ、そこでは、第二格によって、「『目に見えない勝れた点』を特徴とする、果報」が述べられているから、「助けるものであること」が、成り立つ。あるいは、「『ほかのためのものであること』の構成要素となった、ほかが目指されるべきものであること」が述べられているから、それが成り立つことも、ある。</p></div>
+</div>
+<div class="mula" id="b29">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-3-1-1">科段 3.1.3.1.1</a> <span class="pgref">pp.138–139</span></span>
+  <div class="src deva" lang="sa">त्रितयातिरिक्तेषु तु यागप्रयाजादिषु द्विविधमपि शेषत्वं दुर्वचम् । उपकारकत्वं तावत् न प्रत्यक्षसिद्धम् । न वा कल्प्यं, द्वितीयाभावात् । नापि पारार्थ्यं, तद्बोधकाभावात् । तथा हि—योग्यतया प्रवृत्त्यनुकूलत्वमेव लिङर्थः । न फलोपहितप्रवृत्त्यनुकूलत्वं, येन प्रवृत्तिविषयस्य यागादेः इष्टोद्देश्यककृतिकारकत्वमाक्षिपेत् । काम्ये कर्मणि कामनायां सत्यामपि विधिशतश्रवणेऽपि कदाचित् प्रवृत्त्यजननात् । अतश्च—प्रवृत्तिजनने योग्यत्वमात्रस्य विधेः स्वविषये इष्टोद्देश्यककृतिकारकत्वानाक्षेपकत्वात् न यागादेः पारार्थ्यसिद्धिः ।</div>
+  <div class="tr"><p>一方、三つ以外の、祭祀・Prayāja などについては、二種類の「補助要素であること」とも、述べ難い。</p><p>まず、「助けるものであること」は、直接知覚によっては、成り立っていない。あるいは、想定されるべきものでもない。第二格がないからである。</p><p>また、「ほかのためのものであること」も、ない。それを知らせるものが、ないからである。すなわち、「適性として、発動に都合のよいものであること」だけが、liṅ の意味であって、「結果を伴った、発動に都合のよいものであること」ではない——それによって、「発動の対象である、祭祀など」が、「望まれるものを目指す努力の、行為参与者であること」を、引き込もう——。「望みによる祭式」では、望みがあるとしても、「規定が、百回聞かれること」があっても、ある時には、発動が、生じないからである。</p><p>だから、「発動を生じさせることについての、適性だけをもつ、規定」は、「自らの対象について、『望まれるものを目指す努力の、行為参与者であること』を、引き込むもの」ではないから、祭祀などが、「ほかのためのもの」であることは、成り立たない。</p></div>
+</div>
+<div class="mula" id="b30">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-3-1-1">科段 3.1.3.1.1</a> <span class="pgref">p.139</span></span>
+  <div class="src deva" lang="sa">न च कामपदेन स्वर्गोद्देश्यकत्वाद्यवगमः । ‘परस्त्रीकामः प्रायश्चित्तं कुर्यादि’त्यादौ कामशब्दस्य फलप्रतिपादकत्वाभावेन व्यभिचारात् । अत एव समानपदश्रुत्या यागस्य भाव्यत्वेनैवान्वयो भावनायां, स्वर्गकामस्य कर्तृत्वेन । अत एव फलभावनाभावात् न तस्य पुरुषाङ्गत्वम् । पुरुषस्य तु कर्तृत्वेन द्रव्यत्वात् यागाङ्गत्वमिष्टमेव । विस्तरेण चायमर्थः यागस्य फलसाधकत्वाभावः षष्ठाद्याधिकरणपूर्वपक्षे उपपादयिष्यते । नचैवं तदधिकरणेनास्य पौनरुक्त्यम् । तदधिकरणसिद्धेष्टसाधनत्वमङ्गीकृत्य इह यागादेः लक्ष्यत्वमात्रनिरूपणात् । अत एव भावार्थाधिकरणेनास्य न पौनरुक्त्यम् । तदधिकरणस्य पौनरुक्त्यं तु तेन इष्टसाधनत्वे भावनायां प्रतिपादिते तत्साधनं याग एव न सोमादिरिति भावार्थाधिकरणे तत्प्रतिपादनात् परिहर्तव्यम् ।</div>
+  <div class="tr"><p>また、「『望み』の語によって、『天界を、目指されるべきものとすること』などの理解がある」のでもない。「他人の妻を望む者は、償いを、なすべし」などでは、「望み」の語は、「果報を述べ伝えるもの」ではないので、逸脱するからである。</p><p>だからこそ、「同じ語という明言」によって、祭祀は、まさに「生じさせられるべきもの」として、「生じさせる働き」に連関し、「天界を望む者」は、行為主体として、［連関する］。</p><p>だからこそ、「果報の、生じさせる働き」がないから、それ（果報）は、人の補助要素ではない。一方、人は、行為主体として、物体だから、「祭祀の補助要素」であることは、まさに望まれる。</p><p>また、この意味、すなわち、「祭祀が、果報を実現するものではないこと」は、「第六［課］の、最初の論題の、前主張」で、詳しく、［我々が］根拠づけるであろう。</p><p>また、「そうであれば、その論題とこれとは、重複する」のでもない。「その論題によって成り立った、望まれるものの実現手段であること」を認めて、ここで、「祭祀などが、定義されるべきものであること」だけが、考察されるからである。</p><p>だからこそ、「bhāvārtha の論題」とこれとは、重複しない。一方、「その論題（第六課の論題）」の重複は、「それ（第六課）によって、『生じさせる働き』が、望まれるものの実現手段であることが、教えられたとき、『それの実現手段は、まさに祭祀であって、ソーマなどではない』という、このことが、『bhāvārtha の論題』で、教えられるから」と、避けられるべきである。</p></div>
+</div>
+<div class="mula sutra" id="b31">
+  <span class="ref">MS 3.1.4 <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-3-2">科段 3.1.3.2</a> <span class="pgref">p.139</span></span>
+  <div class="src deva" lang="sa">कर्माण्यपि जैमिनिः फलार्थत्वात् ॥ ३-१-४ ॥</div>
+  <div class="tr"><p>祭式も、と、Jaimini は［言う］。果報のためのものだから。</p></div>
+</div>
+<div class="mula" id="b32">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-3-2">科段 3.1.3.2</a> <span class="pgref">pp.139–140</span></span>
+  <div class="src deva" lang="sa">न द्रव्यगुणसंस्कारा एव लक्ष्याः । अपि तु कर्माण्यपि यागप्रयाजादीनि । तेषामपि स्वर्गक्रतूपकारादि प्रति पारार्थ्यस्य विधिसहकृतेन वाक्यप्रकरणादिना बुद्धत्वात् । विधिर्हि यद्यपि स्वरूपयोग्यतयैव प्रवृत्त्यनुकूलः । तथापि नित्यस्य स्वरूपयोग्यस्य फलावश्यम्भावनियमात् कदाचिदवश्यं प्रवृत्त्याख्यफलेन भवितव्यम् । तथा च स्वविषयस्य इष्टसाधनतावगमं विना तस्मिन् चेतनप्रवृत्त्ययोगात् तस्य स्वतः प्रमाणत्वेन बाधकाभावे प्रमारूपत्वावगतेः, प्रमायाश्च स्वविषयसत्ताक्षेपकत्वात् प्रवृत्तिविषये यागादाववश्यप्रवृत्तिसाधनत्वमाक्षेप्तव्यम् । इष्टविशेषश्च योग्यपदान्तरसमभिव्याहारात्, अध्याहारात्, प्रकरणाद्वा अवगम्यते । स्वर्गकामपदं ह्याकांक्षितत्वात् लक्षणया विशेषणप्रधानं सत् स्वर्गस्य साध्यत्वं गमयति । न तु तत्कामस्य कर्तृत्वम् । अतस्सिद्धं कर्मणामपि तु पारार्थ्यम् ॥</div>
+  <div class="tr"><p>物体・属性・清めだけが、定義されるべきものであるのではなく、「祭祀・Prayāja などの、祭式」も、［そう］である。それらも、天界・祭祀への助けなどに対して、「ほかのためのもの」であることが、「規定を伴った、文・文脈など」によって、知られているからである。</p><p>というのも、規定は、たしかに、「それ自身の形の適性」だけによって、発動に都合のよいものである。しかしそれでも、「常にある、それ自身の形の適性」には、「結果が、不可欠であること」の制限があるから、いつか、必ず、「『発動』という名の結果」が、あるべきである。</p><p>またそうであれば、「自らの対象が、望まれるものの実現手段であること」の理解なしには、それについて、意識をもつ者の発動は、適さないから、また、それ（規定）は、おのずから認識根拠なので、「取り消すもの」がないとき、「正しい認識の形のもの」であると理解されるから、また、正しい認識は、「自らの対象の存在」を引き込むものだから、「発動の対象である、祭祀など」に、不可欠な、「発動の［目的の］実現手段であること」が、引き込まれるべきである。</p><p>また、「特定の望まれるもの」は、「適合する別の語と、共に述べられること」から、補うことから、あるいは、文脈から、理解される。</p><p>というのも、「天界を望む者」の語は、期待されているので、間接表示によって、「限定するものを主とするもの」でありつつ、「天界が、成し遂げられるべきものであること」を、理解させるのであって、「それを望む者が、行為主体であること」を、ではない。</p><p>だから、祭式も、「ほかのためのもの」であることが、成り立った。</p></div>
+</div>
+<div class="mula sutra" id="b33">
+  <span class="ref">MS 3.1.5 <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-3-3">科段 3.1.3.3</a> <span class="pgref">p.140</span></span>
+  <div class="src deva" lang="sa">फलं च पुरुषार्थत्वात् ॥ ३-१-५ ॥</div>
+  <div class="tr"><p>また、果報も、人のためのものだから。</p></div>
+</div>
+<div class="mula" id="b34">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-3-3">科段 3.1.3.3</a> <span class="pgref">p.140</span></span>
+  <div class="src deva" lang="sa">एवं फलस्यापि भोक्तृपुरुषाङ्गत्वेन पारार्थ्यात् लक्ष्यत्वम् । भोक्ता चोत्सर्गतः विधिवशात् कामनावशात् आत्मनेपदवशाच्च कर्तैव । क्वचिदेव तु प्रमाणान्तरे सत्यन्यः ॥</div>
+  <div class="tr"><p>同じように、果報も、「享受者である人の、補助要素」として、「ほかのためのもの」だから、定義されるべきものである。</p><p>また、享受者は、一般則としては、「規定の力から、望みの力から、また、ātmanepada の力から」、まさに行為主体である。一方、ある所でだけ、ほかの認識根拠があるとき、ほかの者である。</p></div>
+</div>
+<div class="mula sutra" id="b35">
+  <span class="ref">MS 3.1.6 <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-3-4">科段 3.1.3.4</a> <span class="pgref">p.140</span></span>
+  <div class="src deva" lang="sa">पुरुषश्च कर्मार्थत्वात् ॥ ३-१-६ ॥</div>
+  <div class="tr"><p>また、人も、祭式のためのものだから。</p></div>
+</div>
+<div class="mula" id="b36">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-3-4">科段 3.1.3.4</a> <span class="pgref">pp.140–141</span></span>
+  <div class="src deva" lang="sa">पुरुषः पुनः कर्तृत्वेन कर्मार्थत्वात् लक्ष्य इति त्वयैवोक्तम् । स्वर्गकामपदस्य कर्तृपरत्वाभावात् आख्याताक्षिप्तस्याशाब्दत्वेन शाब्दविध्यनन्वयात् न पारार्थ्यं सम्भवतीति शङ्कानिरासार्थमिदं सूत्रम् । आक्षिप्तस्यापि लक्षणया शाब्दत्वोपपत्तेः अङ्गत्वोपपत्तिः । क्वचित् पुनः व्यापारान्तरेणापि पुरुषः अङ्गम् । यथा औदुम्बरीसम्मानादिषु यजमानस्साधनत्वेन । इदं चाधिकाशङ्काभावात् द्रव्यपदेनैव सङ्ग्रहोपपत्तेः सूत्रकारानभिप्रेतमेव भाष्यकारेणोक्तम् ॥ ३ ॥</div>
+  <div class="tr"><p>一方、人は、行為主体として、祭式のためのものだから、定義されるべきものである、と、まさにあなたによって、述べられた。</p><p>「『天界を望む者』の語は、『行為主体を趣旨とするもの』ではないから、『定動詞によって引き込まれたもの』は、語によるものではないので、『語による規定』に連関しないから、『ほかのためのもの』であることは、ありえない」という、疑いを退けるための、これは、経である。「引き込まれたもの」も、間接表示によって、語によるものであることが、成り立つから、補助要素であることが、成り立つからである。</p><p>一方、ある所では、別の働きによっても、人は、補助要素である。たとえば、「udumbara 製の［柱］を、［背丈で］計ること」などでは、祭主が、［計る］手段として。</p><p>また、これは、「さらなる疑い」がないから、「物体」の語だけによって、取り込むことが、成り立つから、経の作者の意図しないことだけが、『バーシュヤ』の作者によって、述べられた。</p></div>
+</div>
+<div class="mula" id="b37">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-3-4">科段 3.1.3.4</a> <span class="pgref">p.141</span></span>
+  <div class="src deva" lang="sa">इति तृतीयं बादर्यधिकरणम् ॥</div>
+  <div class="tr"><p>以上、第三の、Bādari の論題。</p></div>
+</div>
+</section>
+<section id="s5" class="wrap">
+  <div class="sec-head"><span class="sec-no">5</span><h2>「それらは目的によって」の論題</h2><span class="sub"><span class="ia" lang="sa">तेषामर्थाधिकरणम्</span> <span class="pg">経3.1.7–10・pp.141–152</span> <a href="../mimamsakaustubha-kadan.html#k3-1-4">科段 3.1.4</a></span></div>
+<div class="mula" id="b38">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-4">科段 3.1.4</a> <span class="pgref">p.141</span></span>
+  <div class="src deva" lang="sa">अथ चतुर्थं तेषामर्थाधिकरणम् । </div>
+  <div class="tr"><p>さて、第四の、「それらは、目的によって」の論題（4）。</p></div>
+</div>
+<div class="mula sutra" id="b39">
+  <span class="ref">MS 3.1.7 <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-4-1">科段 3.1.4.1</a> <span class="pgref">p.141</span></span>
+  <div class="src deva" lang="sa">तेषामर्थेन सम्बन्धः ॥ ३-१-७ ॥</div>
+  <div class="tr"><p>それら（清め）は、目的によって、結びつく。（定説）</p></div>
+</div>
+<div class="mula" id="b40">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-4-1">科段 3.1.4.1</a> <span class="pgref">p.141</span></span>
+  <div class="src deva" lang="sa">द्वितीयसूत्रे प्रमाणं विना पारार्थ्यस्य लक्षणत्वेन वक्तुमशक्यत्वात् श्रुत्यादीन्यपि षट् प्रमाणानि अङ्गत्वे उपक्षिप्तानीत्युक्तम् । तत्र श्रुत्यादित्रिकस्य अङ्गत्वबोधकतायाः स्पष्टत्वात् तद्भूताधिकरणे श्रुतिवाक्ययोः सामर्थ्याधिकरणे लिङ्गस्य क्रियान्वयबोधकत्वव्युत्पादनाच्च इहाक्षेपसमाधानाद्यकृत्वा तत्प्रामाण्योपयोगिविशेषविचार एव करिष्यते । प्रकरणादित्रिकस्य तु आक्षेपसमाधानादिना प्रामाण्यमुपपाद्य विशेषविचार इति विवेकः । अत्र श्रुतिप्रमाणकविनियोगोपयोगिनिरूपणं प्रथमपादार्थः । श्रुतिश्च अङ्गत्वघटकीभूतपरोद्देश्यताकृतिकारकत्वयोः अन्यतरस्य प्राधान्येन वाचकशब्दः । स च द्वितीयातृतीयादिविभक्तिरूपः । न तु कृदन्तो निष्ठातृजादिः । तस्य स्वपद एवान्योपसर्जनीभूतकारकत्ववाचित्वेन प्राधान्येन तदवाचकत्वात् । अत एव तादृशस्थले षष्ठ्यादौ च भाक्त एव श्रुतित्वव्यवहारः । एवं समानपदश्रुत्यादिष्वपि द्रष्टव्यम् । तत्र द्वितीया ब्रीह्यादीनां उद्देश्यतापरा सती प्रोक्षणादेरङ्गत्वे हेतुः ।</div>
+  <div class="tr"><p>第二の経で、「認識根拠なしには、『ほかのためのものであること』を、定義として述べることができないから、『明言など、六つの認識根拠』も、補助要素であることについて、示唆されている」と、述べられた。</p><p>そこで、「明言など、三つ組」は、「補助要素であることを、知らせるものであること」が、明らかだから、また、「『それとなったもの（tadbhūta）』の論題（1.1.25）」で、明言と文とが、また、「能力（sāmarthya）の論題（1.4.30）」で、徴証が、「行為への連関を、知らせるもの」であると、確立されたから、ここで、疑難と解決などをなさずに、「それらが認識根拠であることに役立つ、特定の考察」だけが、なされるであろう。</p><p>一方、「文脈など、三つ組」については、疑難と解決などによって、認識根拠であることを根拠づけてから、特定の考察が［なされる］、という区別がある。</p><p>ここで、「『明言』を認識根拠とする配属に、役立つこと」の考察が、第一章の主題である。</p><p>また、明言とは、「『補助要素であることの構成要素となった、ほかが目指されるべきものであること、と、努力の行為参与者であること、との、どちらか』を、主要なものとして、表示する語」である。</p><p>また、それは、「第二格・第三格などの、格語尾」の形のものである。しかし、「niṣṭhā・tṛc などの、kṛt［の接辞］で終わるもの」ではない。それは、まさに自らの語において、「『ほかに従属した、行為参与者であること』を表示するもの」なので、「主要なものとして、それを表示するもの」ではないからである。</p><p>だからこそ、そのような場合に、また、第六格などについて、「明言」という言い習わしは、まさに派生的なものである。同じように、「同じ語という明言」などについても、見るべきである。</p><p>そこで、第二格は、「米など」が、「目指されるべきものであることを趣旨とするもの」でありつつ、「水をふりかけることなど」が補助要素であることについての、理由である。</p></div>
+</div>
+<div class="mula" id="b41">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-4-1-1">科段 3.1.4.1.1</a> <span class="pgref">p.141</span></span>
+  <div class="src deva" lang="sa">यद्यपि च नोद्देश्यत्वं द्वितीयार्थः । तस्याः साध्यत्वमात्राभिधायित्वात् ।</div>
+  <div class="tr"><p>また、たしかに、「目指されるべきものであること」は、第二格の意味ではない。それは、「成し遂げられるべきものであること」だけを、述べるものだからである。</p></div>
+</div>
+<div class="mula" id="b42">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-4-1-1">科段 3.1.4.1.1</a> <span class="pgref">p.142</span></span>
+  <div class="src deva" lang="sa">तथापि घटमानयेत्यादौ चैत्रघटे लक्षणां विनैवानयनान्वयवत् साध्यत्वमात्राभिधानेऽपि तद्विशेषस्य ईप्सितत्वस्य लक्षणां विनैव बोधोपपत्तिः ।</div>
+  <div class="tr"><p>しかしそれでも、「瓶を、運べ」などで、「Caitra の瓶」に、間接表示なしにだけ、「運ぶこと」が連関するように、「成し遂げられるべきものであること」だけを述べるとしても、それの特定の［種類］である、「得ようとするもの（īpsita）であること」は、間接表示なしにだけ、知らせることが、成り立つ。</p></div>
+</div>
+<div class="mula" id="b43">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-4-1-1">科段 3.1.4.1.1</a> <span class="pgref">p.142</span></span>
+  <div class="src deva" lang="sa">वस्तुतस्तु एतादृशविषये तत्त्वेन बोधार्थं लक्षणाया आवश्यकत्वात् अन्यथा षष्ठीस्थले तदनापत्तेः द्वितीयास्थलेऽपि भाक्त एव श्रुतित्वव्यवहारः । ईप्सिततमत्वं हि ‘कर्तुरीप्सिततमं कर्म’त्यानुशासनिकनिरूढलक्षणागम्यत्वात् शक्यतावच्छेदकावच्छिन्नान्तःपाताच्च शक्यतुल्यमिति भाक्तत्वोपपत्तिः । लक्षणे उद्देश्यपददानं तु ईप्सिततमत्वमेव द्वितीयार्थः इत्येतन्मताभिप्रायेण । एवं च पादार्थोऽपि गौणमुख्यसाधारणश्रुतिप्रमाणविनियोगोपयोगिचिन्तनरूपो द्रष्टव्यः ।</div>
+  <div class="tr"><p>［しかし］じつのところは、「このような対象」について、「それとして知らせるための、間接表示」は、不可欠だから、そうでなければ、第六格の場合に、それに及ばないから、第二格の場合にも、「明言」という言い習わしは、まさに派生的なものである。</p><p>というのも、「最も得ようとするものであること」は、「行為主体が、最も得ようとするものが、対象（karman）である」（Pāṇini 1.4.49）という、「教示による、慣用化した間接表示」によって理解されるから、また、「表示対象であることの限定者に、限定されたもの」の内に、落ちるから、「表示対象に等しいもの」である、というわけで、派生的であることが、成り立つ。</p><p>一方、［補助要素の］定義で、「目指されるべきもの」の語を与えることは、「『最も得ようとするものであること』だけが、第二格の意味である」という、この考えの意図による。</p><p>またこのようであれば、章の主題も、「派生的なものと、主要なものとに共通な、『明言という認識根拠による配属に役立つこと』の考察」の形であると、見るべきである。</p></div>
+</div>
+<div class="mula" id="b44">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-4-2">科段 3.1.4.2</a> <span class="pgref">p.142</span></span>
+  <div class="src deva" lang="sa">(संशयः)</div>
+  <div class="tr"><p>（疑い）</p></div>
+</div>
+<div class="mula" id="b45">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-4-2">科段 3.1.4.2</a> <span class="pgref">p.142</span></span>
+  <div class="src deva" lang="sa">तदिह दर्शपूर्णमासप्रकरणे ब्रीहिसम्बन्धित्वेन श्रुतानामवघातप्रोक्षणादीनां आज्यसम्बन्धित्वेन च उत्पवनादीनां, सान्नाय्यसम्बन्धित्वेन च दोहादीनां किं सर्वाङ्गत्वम्? किं वा ब्रीहित्वादिसमानाधिकरणसाधनतावच्छिन्नाङ्गत्वमिति विचारः ।</div>
+  <div class="tr"><p>そこで、ここで、満月祭・新月祭の文脈で、「米と結びつくもの」として聞かれる、「搗くこと・水をふりかけることなど」、また、「バターと結びつくもの」として［聞かれる］、「清めること（utpavana）など」、また、「sānnāyya と結びつくもの」として［聞かれる］、「搾ることなど」は、「すべてのものの補助要素」であるのか、それとも、「『米であることなどと、同じ基体をもつ、実現手段であること』に限定されたものの、補助要素」であるのか、と、考察される。</p></div>
+</div>
+<div class="mula" id="b46">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-4-2">科段 3.1.4.2</a> <span class="pgref">p.142</span></span>
+  <div class="src deva" lang="sa">(सङ्गतिः)</div>
+  <div class="tr"><p>（関連）</p></div>
+</div>
+<div class="mula" id="b47">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-4-2">科段 3.1.4.2</a> <span class="pgref">p.142</span></span>
+  <div class="src deva" lang="sa">अङ्गितावच्छेदकनिरूपणाच्च नाप्रतिज्ञातार्थकत्वम् । पादाध्यायसङ्गतिस्तु स्पष्टा । लक्ष्यलक्षणाभ्यामङ्गत्वे निरूपिते तस्याङ्गिनिरूपणाधीननिरूपणीयत्वात् अङ्गित्वस्य चावच्छेदकनिरूपणं विना निरूपणाशक्तेः तन्निरूपणस्यानन्तरसङ्गतिरपि ।</div>
+  <div class="tr"><p>また、「主となるもの（aṅgin）の限定者」が考察されるから、「提示されていない主題をもつもの」ではない。</p><p>一方、章と課との関連は、明らかである。「定義されるべきものと、定義と」によって、補助要素であることが考察されたとき、それは、「主となるものの考察」に依って考察されるべきものだから、また、「主となるものであること」は、「限定者の考察」なしには、考察することができないから、それの考察には、直前［の論題との］関連もある。</p></div>
+</div>
+<div class="mula" id="b48">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-4-3">科段 3.1.4.3</a> <span class="pgref">p.142</span></span>
+  <div class="src deva" lang="sa">(सिद्धान्तः)</div>
+  <div class="tr"><p>（定説）</p></div>
+</div>
+<div class="mula" id="b49">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-4-3">科段 3.1.4.3</a> <span class="pgref">p.142</span></span>
+  <div class="src deva" lang="sa">तत्रावहन्तीत्येतावन्मात्रश्रवणेऽपि कैमर्थ्यापेक्षायां दृष्टार्थत्वलाभाय वैतुष्यादिरूपार्थसंपादकत्वावगमात् नाज्यादिष्ववघातप्रसङ्गः ।</div>
+  <div class="tr"><p>そこで、「搗く」という、これだけが聞かれるとしても、「何のためか」が必要とされるとき、「目に見える目的をもつこと」を得るために、「『殻を除くことなどの形の目的』を、もたらすもの」であると理解されるから、バターなどに、搗くことが、及ぶことはない。</p></div>
+</div>
+<div class="mula" id="b50">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-4-3">科段 3.1.4.3</a> <span class="pgref">p.143</span></span>
+  <div class="src deva" lang="sa">किमुत यदा व्रीहिरूपार्थसम्बन्धेनैव श्रवणं, कः प्रसङ्गोऽन्याङ्गत्व इति सिद्धान्तेनोपक्रमः ॥</div>
+  <div class="tr"><p>まして、「米の形のものとの結びつき」だけによって聞かれるとき、ほかのものの補助要素であることに、どんな余地があろうか、と、定説によって、始められる。</p></div>
+</div>
+<div class="mula sutra" id="b51">
+  <span class="ref">MS 3.1.8 <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-4-3">科段 3.1.4.3</a> <span class="pgref">p.143</span></span>
+  <div class="src deva" lang="sa">विहितस्तु सर्वधर्मस्स्यात् संयोगतोऽविशेषात् प्रकरणाविशेषाच्च ॥ . ३-१-८ ॥</div>
+  <div class="tr"><p>しかし、規定されたものは、すべてのものの属性であろう。結びつきからも、異ならないから。また、文脈が異ならないから。（前主張）</p></div>
+</div>
+<div class="mula" id="b52">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-4-4">科段 3.1.4.4</a> <span class="pgref">p.143</span></span>
+  <div class="src deva" lang="sa">(पूर्वपक्षः)</div>
+  <div class="tr"><p>（前主張）</p></div>
+</div>
+<div class="mula" id="b53">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-4-4-1">科段 3.1.4.4.1</a> <span class="pgref">p.143</span></span>
+  <div class="src deva" lang="sa">न दृष्टार्थत्वानुरोधेन धर्मव्यवस्था; प्रोक्षणावेक्षणादिषु अव्यापकत्वात्, प्रकृतौ प्रयोजनकल्पितस्य विध्यनुसारवृत्तित्वेन विधेरविशेषतः प्रवृत्तौ सङ्कोचकत्वानुपपत्तेश्च । न हि विधिश्रुतिः व्रीह्यादिविषयस्तवेष्टः; यवादिष्वनापत्तेः, व्रीह्यादिविषयत्वे आनर्थक्यापत्तेश्च । न हि व्रीहिस्वरूपं तत्कार्यं वा पुरोडाशनिष्पत्तिः, यागो वा अवघातं तन्नियमं तज्जन्यादृष्टं विना न जायते ।</div>
+  <div class="tr"><p>「目に見える目的をもつこと」に従うことによって、諸属性の、振り分けがあるのではない。水をふりかけること・見つめることなどには、［それは］行きわたらないからであり、また、元来の祭式で、目的の想定は、規定に従って起こるので、規定が、区別なしに働いているとき、［目的が］狭めるものであることは、成り立たないからでもある。</p><p>というのも、「規定の明言が、米などを対象とすること」は、あなたにも、望まれない。麦などに、及ばなくなるからであり、また、米などを対象とするなら、無意味であることに、なってしまうからでもある。</p><p>というのも、「米それ自身の形」、あるいは、「それの結果である、祭餅の完成」、あるいは、「祭祀」は、「搗くこと、それの制限、それから生じる、目に見えないもの（adṛṣṭa）」なしには、生じない、のではない。</p></div>
+</div>
+<div class="mula" id="b54">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-4-4-1">科段 3.1.4.4.1</a> <span class="pgref">p.143</span></span>
+  <div class="src deva" lang="sa">न च फलजनकतासिद्धवैजात्यावच्छिन्नयागोद्देशेन विधानात् संस्काराणामपि तदवच्छिन्नसाधनोद्देशेनैव विधानावगतेः विजातीययागत्वावच्छिन्नस्य च द्रव्यतत्संस्कारादिमन्तरेण उपपत्तौ प्रमाणाभावात् न तत्स्वरूपे आनर्थक्यमिति वाच्यम् । विजातीययागव्यक्तीनामपि व्यापकीभूतयागत्वावच्छिन्नव्यक्त्यन्तर्गत्वात्, तदवच्छिन्नं प्रति च द्रव्यत्वाद्यवच्छिन्नस्य लोकत एव कारणत्वावगतेः सामग्रीवशेन व्रीह्यादिद्रव्यं विनापि द्रव्यान्तरेण विजातीययागोत्पत्तौ बाधकाभावेनानर्थक्यस्य तदवस्थत्वात् ।</div>
+  <div class="tr"><p>また、「『「果報を生み出すものであること」によって成り立った、種類の異なりに限定された、祭祀』を目指すことによって、規定されるから、諸々の清めも、『それに限定されたものの、実現手段』を目指すことだけによって、規定されると理解されるから、また、『「種類の異なる祭祀であること」に限定されたもの』が、『物体・それの清めなど』なしに、成り立つことに、認識根拠がないから、それ自身の形について、無意味ではない」と、言うべきでもない。</p><p>「種類の異なる祭祀の諸個物」も、「『［それを］遍充する、祭祀であること』に限定された、諸個物」の内に含まれるから、また、「それに限定されたもの」に対して、「物体であることなどに限定されたもの」が、原因であることは、まさに世間から理解されるから、「諸条件の全体（sāmagrī）」の力によって、「米などの物体」なしにも、ほかの物体によって、「種類の異なる祭祀」が発生することに、妨げるものがないので、無意味であることは、もとのままだからである。</p></div>
+</div>
+<div class="mula" id="b55">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-4-4-1">科段 3.1.4.4.1</a> <span class="pgref">pp.143–144</span></span>
+  <div class="src deva" lang="sa">अनयैव रीत्या पक्षप्राप्तिमुपपाद्य फलतो नियमं विधित्वं द्रव्यादिविधीनां उपपादनीयम् । अतो द्रव्यतत्संस्कारादिविधयस्सर्वे अपूर्वसाधनीभूतविषया एव । तथा च विशेषणीभूताऽपूर्वं प्रत्यपि अर्थात् जनकत्वावगमात् तस्य च श्रुतद्रव्यतत्संस्काराभावे उत्पत्तौ प्रमाणाभावात् नानर्थक्यापत्तिः । अतश्च नवमाद्यन्यायेन आनर्थक्यापत्तेः अपूर्वसाधनत्वलक्षणाया आवश्यकत्वात् तस्य च प्रदेयघटितत्वेन अपूर्वसाधनत्वरूपस्य उद्देश्यतावच्छेदकस्य प्रकृतेषु यवेष्विव आज्यादिष्वप्यविशेषात् दृष्टविधया अदृष्टविधया वा सर्वशेषत्वम् ।</div>
+  <div class="tr"><p>まさにこの仕方によって、「ある場合だけの獲得（pakṣaprāpti）」を根拠づけて、「結果から、物体などの諸規定が、制限の規定であること」が、根拠づけられるべきである。</p><p>だから、「物体・それの清めなどの規定」は、すべて、「新得力の実現手段となったもの」だけを、対象とする。またそうであれば、「限定するものとなった新得力」に対しても、意味から、「生み出すもの」であると理解されるから、また、それ（新得力）が、「聞かれた物体・それの清め」がないとき、発生することに、認識根拠がないから、無意味であることには、なってしまわない。</p><p>だから、「第九［課］の最初の原理」によって、無意味であることになってしまうから、「新得力の実現手段であること」の間接表示が、不可欠だから、また、それは、「捧げられるべきもの（pradeya）によって構成されること」によって、「『新得力の実現手段であること』の形の、目指されるべきものであることの、限定者」が、主題となっているものでは、麦についてと同じように、バターなどについても、異ならないから、「目に見える仕方」によって、あるいは、「目に見えない仕方」によって、すべてのものの補助要素である。</p></div>
+</div>
+<div class="mula" id="b56">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-4-4-2">科段 3.1.4.4.2</a> <span class="pgref">p.144</span></span>
+  <div class="src deva" lang="sa">न चापूर्वसाधनत्वलक्षणायामपि श्रुतव्रीहित्वादेः त्यागे प्रमाणाभावात् तस्य च शक्त्युपस्थापितस्य युगपद्वृत्तिद्वयविरोधापत्तेः उद्देश्यतावच्छेदकघटकत्वायोगेऽपि विशिष्टलक्षणया तत्त्वोपपत्तेरपूर्वसाधनीभूतव्रीहित्वादिरूपस्य तस्य आज्यादिष्वभावात् कथं सर्वशेषत्वमिति वाच्यम् । एवमपि यवेष्वप्रसङ्गस्य तदवस्थत्वात् । गङ्गात्वस्येव स्वव्यापारकापूर्वसाधनत्वलक्षणोपायत्वेन उपक्षीणस्य व्रीहित्वादेः लक्ष्यतावच्छेदकप्रवेशे गौरवापत्तेश्च । नचैवमपि व्रीहिपदेन प्रत्यासत्तेराग्नेयापूर्वसाधनत्वस्यैव उक्तसम्बन्धेन लक्षणात् आज्यादिष्वप्राप्तिरिति वाच्यम् । प्रत्यासत्तेरग्नीषोमीयैन्द्राग्नयोरविशिष्टत्वेन तदपूर्वसाधनत्वस्यापि लक्षणीयत्वात् त्रितयवृत्त्येकानुगतधर्माभावेनावान्तरापूर्वविशेषसाधनत्वलक्षणानुपपत्तेः ।</div>
+  <div class="tr"><p>また、「『新得力の実現手段であること』の間接表示があるとしても、『聞かれた、米であることなど』を捨てることに、認識根拠がないから、また、それが、『表示能力によって現れたもの』として、『同時に二つの働きがある』という矛盾になってしまうから、『目指されるべきものであることの限定者の、構成要素』であることは、適さないとしても、『限定されたものの間接表示』によって、それが、成り立つから、『新得力の実現手段となった、米であること』などの形のそれは、バターなどにないから、どうして、すべてのものの補助要素なのか」と、言うべきでもない。</p><p>そのようであっても、「麦に、及ばないこと」は、もとのままだからである。また、「ガンガーであること」のように、「『自らの働きをもつ、新得力の実現手段であること』の間接表示の、方法」として、役目を終えた、「米であること」などが、「間接表示されるべきものであることの、限定者」に入るなら、煩雑さに、なってしまうからでもある。</p><p>また、「そうであっても、『米』の語によって、近接（pratyāsatti）から、『Āgneya の新得力の、実現手段であること』だけが、述べた結びつきによって、間接表示されるから、バターなどに、及ばない」と、言うべきでもない。近接は、「Agni と Soma との、また、Indra と Agni との［祭餅］」についても、異ならないので、「それらの新得力の、実現手段であること」も、間接表示されるべきものだから、「三つにある、一つの、一貫した属性」がないので、「『特定の、下位の新得力の実現手段であること』の間接表示」は、成り立たないからである。</p></div>
+</div>
+<div class="mula" id="b57">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-4-4-3">科段 3.1.4.4.3</a> <span class="pgref">p.144</span></span>
+  <div class="src deva" lang="sa">अतो वरं फलजनकीभूतापूर्वसाधनत्वमेवैकं सर्वानुगतं लक्षयित्वा युक्तं सर्वधर्मत्वमाश्रयितुम् । प्रधानत्वाच्चारादुपकारकेषु क्लृप्तप्रयोजकताशक्तेः परमापूर्वस्यैव उद्देश्यतावच्छेदकघटकत्वं युक्तम्, नावान्तरापूर्वाणाम् ।</div>
+  <div class="tr"><p>だから、「『果報を生み出すものとなった新得力』の実現手段であることだけの一つ、すべてに一貫したもの」を間接表示して、「すべてのものの属性であること」を拠り所とするのが、むしろ正しい。</p><p>また、［それが］主要なものであることから、また、「近接補助者（ārādupakāraka）」について、「引き起こすものであること」の能力が定められているから、まさに「究極の新得力」が、「目指されるべきものであることの限定者の、構成要素」であることが、正しいのであって、諸々の「下位の新得力」が、ではない。</p></div>
+</div>
+<div class="mula" id="b58">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-4-4-4">科段 3.1.4.4.4</a> <span class="pgref">pp.144–145</span></span>
+  <div class="src deva" lang="sa">न चात्र दीक्षणीयावाङ्नियमन्यायः । दीक्षणीया हि सन्निपत्योपकारकत्वेऽपि न ज्योतिष्टोमोत्पत्त्यपूर्वजनिका । तथात्वे ज्योतिष्टोमतुल्यत्वेन प्राधान्यापत्तेः । किन्तु स्वापूर्वद्वारेण उत्पत्त्यपूर्वसम्पादनानुकूलज्योतिष्टोमवृत्तियोग्यतासम्पादनार्थेत्युक्तम् । अतश्च दीक्षणीयापदे स्वापूर्वादिद्वारा ज्योतिष्टोमोत्पत्त्यपूर्वप्रयोजकत्वस्य कारणकारणत्वापरपर्यायस्य लक्षणायां लक्षितलक्षणाद्यापत्तेः सा नाश्रिता । प्रकृते तु यागस्य स्वर्गसाधनत्वान्यथानुपपत्त्या द्वारत्वेन कल्पितमुत्पत्त्यपूर्वं प्रतीव परमापूर्वं प्रत्यपि साधनत्वाविशेषात् उत्पत्त्यपूर्वमतन्त्रीकृत्य प्रधानत्वेन फलापूर्वसाधनत्वलक्षणायां बाधकाभावात् ।</div>
+  <div class="tr"><p>また、ここに、「Dīkṣaṇīyā における、言葉の制限（vāṅniyama）の原理」があるのでもない。というのも、Dīkṣaṇīyā は、「近接して助けるもの（内的補助者）」であるとしても、「ジョーティシュトーマの、発生の新得力」を、生み出すものではない。そうであるなら、ジョーティシュトーマと等しいので、主要なものになってしまうからである。そうではなく、「自らの新得力を通して、『発生の新得力を備えることに都合のよい、ジョーティシュトーマにある適性』を備えさせるため」である、と述べられた。</p><p>だから、「Dīkṣaṇīyā」の語に、「『自らの新得力などを通して、ジョーティシュトーマの発生の新得力を、引き起こすもの』であること」——「原因の原因であること」を別名とするもの——の間接表示があるなら、「間接表示されたものの間接表示」などに、なってしまうから、それは、拠り所とされなかった。</p><p>一方、当面の［場合］には、「『天界の実現手段であること』が、ほかの仕方では成り立たないこと」によって、入口として想定された「発生の新得力」に対してと同じように、究極の新得力に対しても、祭祀が実現手段であることは、異ならないから、「発生の新得力」を考慮に入れずに、主要なものであることによって、「『果報の新得力の実現手段であること』の間接表示」に、妨げるものがないからである。</p></div>
+</div>
+<div class="mula" id="b59">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-4-4-4">科段 3.1.4.4.4</a> <span class="pgref">p.145</span></span>
+  <div class="src deva" lang="sa">न चैवमपि एतदधिकरणसिद्धान्तरीत्या अवान्तरापूर्वप्रयुक्तत्वे सिद्धे तदधिकरणपूर्वपक्षानुत्थानमिति वाच्यम् । आग्नेयोत्पत्त्यपूर्वस्य प्रधानजन्यत्वेन प्रयोजकत्वशक्तियुक्तत्वेऽपि दीक्षणीयोत्पत्त्यपूर्वस्याङ्गजन्यत्वेन तदभावशङ्कोपपत्तेः । अतः प्रकृते प्रदेयघटकत्वसम्बन्धेन परमापूर्वसाधनत्वस्यैव इह लक्ष्यतावच्छेदकस्य उद्देश्यतावच्छेदकत्वात् सर्वशेषत्वोपपत्तिः । न च एकापूर्वसाधनत्वेऽपि प्रतिनियतनिर्देशात् सम्मीलनादिधर्मविधौ बृहद्रथन्तरादिविवक्षावत् व्रीह्यादिविवक्षोपपत्तिः । व्रीह्यादिविवक्षायां विकृतौ नीवारेष्ववघातप्राप्त्यनापत्तेः । सम्मीलनादिविधिष्वपि न बृहद्रथन्तरत्वादिविवक्षा । तथात्वे कण्वरथन्तरे तत्प्राप्त्यनापत्तेः । किन्तु तत्तत्पृष्ठस्तोत्रारम्भकीभूतगुणाभिधानजन्यावान्तरापूर्वसाधनत्वविवक्षैवेत्युक्तं मन्त्राधिकरणे । अतस्सर्वशेषत्वमेव युक्तम् ।</div>
+  <div class="tr"><p>また、「そうであっても、『この論題の定説の仕方』によって、『下位の新得力によって引き起こされたもの』であることが成り立ったとき、その論題（9.1.4?）の前主張が、起こらない」と、言うべきでもない。「Āgneya の、発生の新得力」は、「主要なものによって生じさせられるべきもの」なので、「引き起こすものであることの能力」と結びついているとしても、「Dīkṣaṇīyā の、発生の新得力」は、「補助要素によって生じさせられるべきもの」なので、それがない、という疑いが、成り立つからである。</p><p>だから、当面の［場合］には、「『捧げられるべきものを構成するものであること』の結びつき」によって、「究極の新得力の、実現手段であること」だけが、ここで、「間接表示されるべきものであることの、限定者」であって、「目指されるべきものであることの、限定者」だから、すべてのものの補助要素であることが、成り立つ。</p><p>また、「一つの新得力の実現手段であるとしても、それぞれに定まった示しがあるから、『目をつぶることなどの属性の規定』における、bṛhat と rathantara となどの意図のように、『米など』の意図が、成り立つ」のでもない。「米など」が意図されるなら、変化した祭式で、「野生の米」に、「搗くこと」が得られることに、及ばないからである。</p><p>「目をつぶることなどの諸規定」でも、「bṛhat であること・rathantara であることなど」の意図があるのではない。そうであるなら、「Kaṇva-rathantara」に、それが得られることに、及ばないからである。そうではなく、「『それぞれの Pṛṣṭha の讃歌を始めるものとなった、［神格の］属性を述べること』から生じるべき、下位の新得力の、実現手段であること」の意図だけがある、と、「マントラの論題」で、述べられた。</p><p>だから、「すべてのものの補助要素であること」だけが、正しい。</p></div>
+</div>
+<div class="mula sutra" id="b60">
+  <span class="ref">MS 3.1.9 <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-4-5">科段 3.1.4.5</a> <span class="pgref">p.146</span></span>
+  <div class="src deva" lang="sa">अर्थलोपादकर्म स्यात् ॥ ३-१-९ ॥</div>
+  <div class="tr"><p>目的が欠けるから、なさないことがあろう。</p></div>
+</div>
+<div class="mula" id="b61">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-4-5-1">科段 3.1.4.5.1</a> <span class="pgref">p.146</span></span>
+  <div class="src deva" lang="sa">दृष्टार्थलोपात् अवघातादीनां आज्यादिषु अकर्म स्यात् । अन्यथा एकस्यैव अवघातविधेः व्रीह्याद्यंशे नियमविधित्वं अन्यत्रापूर्वविधित्वमिति वैरूप्यापत्तेः ।</div>
+  <div class="tr"><p>「目に見える目的」が欠けるから、搗くことなどは、バターなどについては、なさないことがあろう。そうでなければ、まさに一つの、「搗くことの規定」が、「米などの部分については、制限の規定であり、ほかについては、新規の規定である」という、不均一になってしまうからである。</p></div>
+</div>
+<div class="mula" id="b62">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-4-5-1">科段 3.1.4.5.1</a> <span class="pgref">p.146</span></span>
+  <div class="src deva" lang="sa">अथाविशेषप्रवृत्तविध्यनुरोधेन वैरूप्याङ्गीकरणं, सर्वत्रैव वादृष्टार्थत्वाङ्गीकरणं, तत्राह—</div>
+  <div class="tr"><p>もし、「『区別なしに働いた規定』に従うことによって、不均一を認めること、あるいは、まさにどこでも、『目に見えない目的をもつこと』を認めること」であるなら、それについて、［経作者は］述べる。</p></div>
+</div>
+<div class="mula sutra" id="b63">
+  <span class="ref">MS 3.1.10 <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-4-5-2">科段 3.1.4.5.2</a> <span class="pgref">p.146</span></span>
+  <div class="src deva" lang="sa">फलं तु सह चेष्टया शब्दार्थोऽभावात् विप्रयोगे स्यात् ॥ ३-१-१० ॥</div>
+  <div class="tr"><p>しかし、果報は、動作と共にある。語の意味は、［果報が］ないから、［それと］離れているとき、［目に見えないものが］あろう。</p></div>
+</div>
+<div class="mula" id="b64">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-4-5-3">科段 3.1.4.5.3</a> <span class="pgref">pp.146–147</span></span>
+  <div class="src deva" lang="sa">यद्यपि च विधिरविशेषप्रवृत्तस्त्यात् । तथापि यत्रैव एकत्र दृष्टफललाभः तत्रैव क्षीणार्थापत्तिकस्सन् नान्यत्रादृष्टं कल्पयेत् । परं तदनुरोधेन संकोचमपि सहेत । अयं पुनर्विशेषप्रवृत्त एव । व्रीह्यादिपदेन प्रत्यासत्त्या आग्नेयाद्यपूर्वसाधनत्वस्यैव लक्षितत्वात् । यद्यपि परमापूर्वं प्रत्यपि अस्त्येवाग्नेयस्य कारणता । तथापि न निरपेक्षस्य कारणता साक्षात्, अपि तूत्पत्त्यपूर्वद्वारा अग्नीषोमीयादिसापेक्षस्य । अतश्चोत्पत्त्यपूर्वस्य साक्षादन्यनैरपेक्ष्येण चाग्नेयजन्यत्वादतिक्रमकारणाभावेन तत्साधनत्वमेव लक्ष्यते । न च साक्षात्फलसाधनत्वाभावादतिक्रमः । परम्परया तत्साधनत्वेऽपि अनिर्ज्ञातप्रकारत्वेन धर्मप्रयोजकत्वोपपत्तेः । न हि व्रीहितण्डुलपिष्टपुरोडाशयागेष्विव तस्मिन्नानर्थक्यम् । तस्य तद्विना जनने प्रमाणाभावात् । अत एव यत्र सप्तदशारब्रित्वादिव्यतिरेकेणापि प्रकृतौ यूपसिद्धिः, पश्वपूर्वसिद्धिर्वावधारिता तत्र तदतिक्रमेणापि परम्परया वाजपेयापूर्वप्रयोजकत्वलक्षणेष्टैव । प्रकृते तु तदभावात् प्रत्यासत्त्या शक्यसम्बन्धानुरोधेन ब्रीहित्वसमानाधिकरणाग्नेयाद्युत्पत्त्यपूर्वसाधनसम्बन्धिप्रदेयघटकतण्डुलनिष्पत्तिरूपव्यापारकसाधनताश्रयत्वमेव लाघवात् लक्ष्यते । न तु परमापूर्वस्य प्रयोजकत्वम् । अत्र च सर्वत्र तत्तद्व्यापारकसाधनतामात्रमेव लाघवात् विवक्ष्यते । न तु तदवच्छेदकमपि यागत्वपुरोडाशत्वब्रीहित्वादि । तावतापि ब्रीहित्वसमानाधिकरणधर्मलाभेनानर्थक्यपरिहारोपपत्तेः । एवं च स्रुवादिष्वपि उक्तव्यापारकसाधनत्वाभावात् तद्व्यावृत्तिः । चरुनीवारादिषु च वैकृतेषु पुरोडाशत्वब्रीहित्वाद्यभावेऽपि तत्संपत्तिरविकला भवति । यस्तु प्रकृतौ यवेषूक्तविधसाधनताश्रयत्वादतिप्रसङ्गस्स इष्ट एव ।</div>
+  <div class="tr"><p>また、たしかに、「規定は、区別なしに働いたもの」であるとしよう。しかしそれでも、「まさにある一つのところで、目に見える果報が得られる」とき、まさにそこで、「［それが］ほかの仕方では成り立たないこと」が尽きたものとなるから、別のところで、目に見えないものを、想定させないであろう。ただ、それに従うことによって、狭めることさえも、耐えよう。</p><p>しかし、これは、まさに「特に働いたもの」である。「米」などの語によって、近接によって、「Āgneya などの新得力の、実現手段であること」だけが、間接表示されたからである。</p><p>たしかに、究極の新得力に対しても、Āgneya は、まさに原因である。しかしそれでも、「［ほかを］必要としないもの」として、直接に、原因であるのではなく、「発生の新得力を通して」、「Agni と Soma との［祭祀］など」を必要とするものとして、である。</p><p>だから、「発生の新得力」は、直接に、また、ほかを必要とせずに、「Āgneya によって生じさせられるべきもの」だから、［それを］越える原因がないので、「それの実現手段であること」だけが、間接表示される。</p><p>また、「直接に、果報の実現手段ではないから、越える」のでもない。間接的に、それの実現手段であるとしても、「種類が知られていないもの」なので、「諸属性を引き起こすもの」であることが、成り立つからである。</p><p>というのも、「米・米粒・粉・祭餅・祭祀」についてのように、それについて、［諸属性が］無意味であるのではない。それが、それなしに生み出されることに、認識根拠がないからである。</p><p>だからこそ、「十七腕尺であること」などがなくても、「元来の祭式での、祭柱の成立」が、あるいは、「獣［祭］の新得力の成立」が、確定されているところ、そこでは、それを越えることによっても、間接的に、「『Vājapeya の新得力を、引き起こすものであること』の間接表示」が、まさに望まれる。</p><p>一方、当面の［場合］には、それがないから、近接によって、「表示対象との結びつき」に従うことによって、「『米であること』と同じ基体をもつ、『Āgneya などの、発生の新得力の実現手段と結びついた、捧げられるべきものを構成する、米粒の完成』の形の、働きをもつ、実現手段であることの、拠り所であること」だけが、簡潔さから、間接表示される。しかし、「究極の新得力の、引き起こすものであること」が、ではない。</p><p>また、ここで、どこでも、簡潔さから、「それぞれの働きをもつ、実現手段であること」だけが、意図されるのであって、「それの限定者である、『祭祀であること・祭餅であること・米であること』など」も、ではない。それだけによっても、「『米であること』と同じ基体をもつ諸属性」が得られることによって、無意味であることを避けることが、成り立つからである。</p><p>またこのようであれば、「匙（sruva）など」についても、「述べた働きをもつ、実現手段であること」がないから、それが、除かれる。また、「粥・野生の米など、変化した祭式のもの」では、「祭餅であること・米であること」などがないとしても、それを備えることは、欠けるところがない。</p><p>一方、「元来の祭式での、麦に、『述べた種類の、実現手段であることの、拠り所であること』があるから、及びすぎること」、それは、まさに望まれる。</p></div>
+</div>
+<div class="mula" id="b65">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-4-5-3-1">科段 3.1.4.5.3.1</a> <span class="pgref">p.147</span></span>
+  <div class="src deva" lang="sa">ननु न यवेषु धर्मप्राप्तिस्सम्भवति । ब्रीहिनिष्ठसाधनतायाः तेष्वसम्भवात् । न हि तयोरेका साधनता । साधनतावच्छेदकभेदेन तद्भेदस्यावश्यकत्वात् । ‘ब्रीहिभिर्यजेत,’ ‘यवैर्यजेते’त्यादौ एकप्रकृत्यर्थावरुद्धकारणतायां प्रकृत्यर्थान्तरस्य निवेशायोगेन शब्दान्तराद्गुणाद्वा भेदोपपत्तेश्च । यत्र हि प्राकृतद्रव्यबाधेन विकृतौ द्रव्यान्तरविधिः तत्रास्तु नाम प्रकृतकारणत्वानुवादेन प्रकृत्यर्थमात्रविधानात् करणतैक्यम् ।</div>
+  <div class="tr"><p>【問】麦には、諸属性の獲得は、ありえない。「米にある、実現手段であること」は、それらには、ありえないからである。というのも、その二つの、「実現手段であること」は、一つではない。「実現手段であることの、限定者」の違いによって、それの違いは、不可欠だからである。</p><p>また、「米によって、祭るべし」「麦によって、祭るべし」などでは、「『一つの、語幹の意味』によって塞がれた、原因であること」に、「別の、語幹の意味」が入ることは、適さないので、「別の語」から、あるいは、従属要素から、違いが、成り立つからでもある。</p><p>というのも、「元来の祭式の物体を取り消すこと」によって、変化した祭式で、別の物体の規定があるところ、そこでは、「『元来の、原因であること』の指し直し」によって、「語幹の意味だけ」を規定するから、「手段であることが、一つであること」が、たしかに、あってもよい。</p></div>
+</div>
+<div class="mula" id="b66">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-4-5-3-1">科段 3.1.4.5.3.1</a> <span class="pgref">p.147</span></span>
+  <div class="src deva" lang="sa">न च तत्राप्येकप्रसरताभङ्गापत्तेः करणताभेदावश्यम्भावः । करणत्वस्य अनुवादत्वेऽपि प्रकृत्यर्थविधेयताघटकत्वेन भावनावदुद्देश्यत्वात् । अतश्च यथैव ‘दध्ना जुहोती’त्यादौ प्राप्तापि भावना दधिनिष्ठविधेयताघटकत्वात् दधिविशिष्टा विधीयमाना नोद्देश्यतां प्रतिपद्यते । न वा भिद्यते । तथैव करणत्वमपि । ‘वषट्कर्तुः प्रथमभक्ष’ इत्यादौ भक्षस्तु भावनाकारकभिन्नत्वेन पदार्थान्तरगतविधेयताघटकत्वाभावात् स्वयमेवोद्देश्यतां प्रतिपद्यत इति एकप्रसरताभङ्गभिया भिद्यते । आस्तां वा तत्रापि भिन्ना करणता । ब्रीहियवादौ सा निर्विवादैव ।</div>
+  <div class="tr"><p>また、「そこでも、『一つの広がりをもつこと（ekaprasaratā）』の破れになってしまうから、手段であることの違いが、不可欠である」のでもない。「手段であること」は、指し直しであるとしても、「語幹の意味が規定されるべきものであることの、構成要素」なので、「生じさせる働き」のように、「目指されるべきもの」では［ない］からである。</p><p>だから、「凝乳によって、献ずる」などで、「得られている、生じさせる働き」も、「凝乳にある、規定されるべきものであることの、構成要素」だから、「凝乳に限定されたもの」として規定されつつ、「目指されるべきものであること」に、至らず、あるいは、異ならないのと、まさに同じように、「手段であること」も、そのようである。</p><p>一方、「vaṣaṭ を唱える者の、最初の食」などの、「食」は、「生じさせる働き・行為参与者」とは別のものなので、「別の語の意味にある、規定されるべきものであること」の構成要素ではないから、まさにおのずから、「目指されるべきものであること」に至る、というわけで、「一つの広がりをもつことの、破れ」の恐れによって、異なる。</p><p>あるいは、そこでも、異なる「手段であること」があってもよい。［しかし］「米・麦など」については、それ（違い）は、まさに論争の余地がない。</p></div><div class="exp"><span class="lbl">解説</span><p>底本「bhAvanAvaduddezyatvAt」は、文意から「uddezyatvAbhAvAt（目指されるべきものではないから）」と取った（試読）。</p></div>
+</div>
+<div class="mula" id="b67">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-4-5-3-1">科段 3.1.4.5.3.1</a> <span class="pgref">p.148</span></span>
+  <div class="src deva" lang="sa">नचैवं समुच्चयापत्तिः । द्वयोः करणतयोरेकव्यापारकत्वेन विकल्पोपपत्तेः । सा च ब्रीह्यादिनिष्ठकरणता अपूर्वसाधनीभूताग्नेयादीनि तत्त्वेन यजिपदेन उद्दिश्य विधीयते ।</div>
+  <div class="tr"><p>また、「そうであれば、併合になってしまう」のでもない。二つの「手段であること」は、「一つの働きをもつもの」なので、任意選択が、成り立つからである。</p><p>また、その「米などにある、手段であること」は、「『新得力の実現手段となった、Āgneya など』を、それとして、『yaj』の語によって目指して」、規定される。</p></div>
+</div>
+<div class="mula" id="b68">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-4-5-3-1">科段 3.1.4.5.3.1</a> <span class="pgref">p.148</span></span>
+  <div class="src deva" lang="sa">यद्यपि च नेदमुद्देश्यतावच्छेदकम् । अतिप्रसक्तत्वात् ब्रीहिनिष्ठकरणतानिरूपितकार्यतावच्छेदकं भवितुमीष्टे । तथापि अपूर्वसाधनीभूताग्नेयत्वादिसामानाधिकरण्येन ब्रीह्यादिकरणत्वेऽभिहिते पश्चाद्व्यभिचारपरिहारार्थं कार्यकारणभावकल्पनायां ‘यजेत स्वर्गकाम’ इतिवत् आग्नेयत्वादिव्याप्यस्य वैजात्यस्य कार्यतावच्छेदकत्वं कल्प्यते इति न विरोधः ।</div>
+  <div class="tr"><p>また、たしかに、これが、「目指されるべきものであることの、限定者」であって、及びすぎるものなので、「『米にある、原因であること』によって規定された、結果であることの、限定者」であることは、できない。しかしそれでも、「『新得力の実現手段となった、Āgneya であること』などと、同じ基体をもつもの」として、「米などが、手段であること」が述べられたとき、後に、逸脱を避けるために、「結果と原因との関係」を想定するとき、「天界を望む者は、祭るべし」のように、「『Āgneya であることなどに遍充される、種類の異なり』が、結果であることの限定者であること」が、想定される、というわけで、矛盾はない。</p></div>
+</div>
+<div class="mula" id="b69">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-4-5-3-2">科段 3.1.4.5.3.2</a> <span class="pgref">p.148</span></span>
+  <div class="src deva" lang="sa">नन्वेवं तत्तद्व्याप्यधर्मावच्छिन्नस्यैवापूर्वं प्रति कारणत्वे व्यभिचारपरिहारार्थं अपूर्वेऽपि वैजात्यापत्तिः । इष्टापत्तौ तद्वदेव स्वर्गेऽपि वैजात्यापत्तिः । तत्रापि इष्टापत्तौ अग्न्यङ्गान्तरानुरोधेन आग्नेयत्वादिरूपव्यापकधर्माणामपि अपूर्वस्वर्गादिनिरूपितकार्यकारणभावकल्पनावश्यम्भावेन व्याप्यव्यापकधर्मभेदेनानन्तकार्यकारणभावकल्पनापत्तिरिति चेत्—</div>
+  <div class="tr"><p>【問】そうであれば、「それぞれの、遍充される属性に限定されたもの」だけが、新得力に対する原因であるなら、逸脱を避けるために、新得力にも、種類の異なりになってしまう。</p><p>［それが］望ましいというなら、まさにそれのように、天界にも、種類の異なりになってしまう。</p><p>そこでも、望ましいというなら、「祭火・ほかの補助要素」に従うことによって、「『Āgneya であること』などの形の、遍充する諸属性」も、「新得力・天界などによって規定された、結果と原因との関係」の想定が、不可欠なので、「遍充されるものと、遍充するものとの、属性の違い」によって、「無限の、結果と原因との関係」の想定に、なってしまう。</p></div>
+</div>
+<div class="mula" id="b70">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-4-5-3-2">科段 3.1.4.5.3.2</a> <span class="pgref">pp.148–149</span></span>
+  <div class="src deva" lang="sa">ब्रीहिनिष्ठकारणतानिरूपितकार्यतायामेव व्याप्यधर्मस्य अवच्छेदकत्वकल्पनात् । न तु तस्याप्यपूर्वस्वर्गादीन् प्रति कारणतावच्छेदकत्वमपि । आग्नेयत्वादिरूपव्यापकधर्मावच्छिन्नस्यैव स्वर्गत्वापूर्वत्वादिरूपव्यापकधर्मावच्छिन्नं प्रत्येव कारणत्वोपपत्तेः । नचैवं ब्रीहियवव्यतिरेकेण गोधूमादिप्रकृतिकपुरोडाशादिघटितसामग्रीवशेनाग्नेयत्वादिरूपव्यापकधर्मावच्छिन्नोत्पत्तौ बाधकाभावेन वैगुण्यानापत्तिरिति वाच्यम् । ब्रीह्यादिनियमविध्यनुरोधेन ब्रीहियवेतरगोधूमादिप्रकृतिकत्वस्य व्यापकधर्मावच्छिन्नाग्नेयोत्पत्तौ तादृशापूर्वोत्पत्तौ वा प्रतिबन्धकत्वकल्पनात् । ब्रीहियवयोस्तु अपूर्वसाधनतावच्छेदकीभूताग्नेयत्वादिव्याप्यधर्मावच्छिन्नकार्यतानिरूपितकारणताश्रयत्वादेवापूर्वोपयोग इति न किंचिदनुपपन्नम् ।</div>
+  <div class="tr"><p>【答】［そうではない。］「『米にある、原因であること』によって規定された、結果であること」についてだけ、「遍充される属性が、限定者であること」が、想定されるのであって、それが、「新得力・天界などに対する、原因であることの、限定者であること」も、ではないからである。「『Āgneya であること』などの形の、遍充する属性に限定されたもの」だけが、「『天界であること・新得力であること』などの形の、遍充する属性に限定されたもの」に対してだけ、原因であることが、成り立つからである。</p><p>また、「そうであれば、『米と麦と』なしに、『小麦などを元とする祭餅などによって構成された、諸条件の全体』の力によって、『「Āgneya であること」などの形の、遍充する属性に限定されたもの』が発生することに、妨げるものがないので、欠けに、及ばない」と、言うべきでもない。</p><p>「米などの、制限の規定」に従うことによって、「『米と麦と以外の、小麦などを元とすること』が、『遍充する属性に限定された、Āgneya』の発生について、あるいは、『そのような新得力』の発生について、妨げるもの」であると、想定されるからである。</p><p>一方、米と麦とは、「『新得力の実現手段であることの限定者となった、Āgneya であること、などに遍充される属性に限定された、結果であること』によって規定された、原因であることの、拠り所」であることだけから、新得力に役立つ、というわけで、成り立たないことは、何もない。</p></div>
+</div>
+<div class="mula" id="b71">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-4-5-3-2">科段 3.1.4.5.3.2</a> <span class="pgref">p.149</span></span>
+  <div class="src deva" lang="sa">तस्मात् सिद्धो ब्रीहियवादौ कारणताभेदः ।</div>
+  <div class="tr"><p>だから、米と麦となどについて、「原因であること」の違いが、成り立った。</p></div>
+</div>
+<div class="mula" id="b72">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-4-5-3-2">科段 3.1.4.5.3.2</a> <span class="pgref">p.149</span></span>
+  <div class="src deva" lang="sa">संस्कारवाक्येषु तु तण्डुलनिष्पत्तिव्यापारकसाधनताविशेषस्यैव ब्रीहिगतस्य लक्ष्यत्वात् विकृतौ नीवारकारणतायाः प्राकृतकार्यापत्त्या धर्मलाभेऽपि प्रकृतौ न यवेषु धर्मप्राप्तिस्सम्भवतीति चेत्—</div>
+  <div class="tr"><p>一方、清めの諸文では、「『米粒の完成を働きとする、特定の、実現手段であること』だけが、米にあるもの」として、間接表示されるべきだから、変化した祭式では、「野生の米が、原因であること」は、「元来のものの役目に就くこと」によって、諸属性が得られるとしても、元来の祭式では、麦に、諸属性の獲得は、ありえない。</p></div>
+</div>
+<div class="mula" id="b73">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-4-5-3-3">科段 3.1.4.5.3.3</a> <span class="pgref">p.149</span></span>
+  <div class="src deva" lang="sa">न । तत्तद्व्यापारकसाधनतामात्रविवक्षणेन साधनतावच्छेदकाविवक्षावत् साधनविशेषस्यापि लाघवेनाविवक्षणात् । तदविवक्षायामपि ब्रीहित्वसमानाधिकरणधर्मलाभेनानर्थक्यपरिहारोपपत्तेस्तुल्यत्वात् । अत एव तस्य शक्यसम्बन्धविधया प्रवेशेऽपि लक्ष्यतावच्छेदके उद्देश्यतावच्छेदके वा अप्रवेशः, गौरवात् । अतश्च युक्ता यवेष्वनुवृत्तिः स्रुवादिभ्यश्च व्यावृत्तिर्धर्माणाम् । नन्वेवमपि ब्रीहीणामस्त्यपूर्वं प्रति अनेककारणत्वघटितः परम्परासम्बन्धः । अस्ति च कारणतत्कारणाद्यनुगतः कुलालपित्रादिष्विव अन्यथासिद्धिचतुष्टयराहित्यविशिष्टनियतपूर्ववृत्तिताऽपरपर्यायः प्रयोजकत्वाख्यः । स च साक्षात् कारणत्वादपि अन्यथासिद्धिपञ्चकराहित्यघटिताद्यत्र लघुः तत्र परम्परासम्बन्धात् लघुरित्यविवादमेव ।</div>
+  <div class="tr"><p>【答】そうではない。「それぞれの働きをもつ、実現手段であること」だけが意図されることによって、「実現手段であることの、限定者」が意図されないように、「特定の、実現手段」も、簡潔さによって、意図されないからである。それが意図されないとしても、「『米であること』と同じ基体をもつ諸属性」が得られることによって、「無意味であることを避けること」が、成り立つことは、等しいからである。</p><p>だからこそ、それは、「表示対象との結びつきの仕方」によって、入るとしても、「間接表示されるべきものであることの、限定者」に、あるいは、「目指されるべきものであることの、限定者」に、入らない。煩雑さからである。</p><p>だから、麦には、続いて及ぶこと、また、匙などからは、除かれることが、諸属性について、正しい。</p><p>【問】そうであっても、米には、新得力に対して、「多くの、原因であることによって構成された、間接的な結びつき」がある。また、「原因と、それの原因となどに一貫した、『引き起こすものであること（prayojakatva）』という名のもの」——「陶工の父などについてのように、『四つの、ほかの仕方で成り立つこと（anyathāsiddhi）』を欠くことに限定された、必ず前にあること」を別名とするもの——がある。</p><p>また、それは、「直接に、原因であること」——「五つの、ほかの仕方で成り立つことを欠くこと」によって構成されたもの——よりも、簡潔であるところ、そこでは、「間接的な結びつき」よりも簡潔である、というのは、まさに論争の余地がない。</p></div>
+</div>
+<div class="mula" id="b74">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-4-5-3-3">科段 3.1.4.5.3.3</a> <span class="pgref">pp.149–150</span></span>
+  <div class="src deva" lang="sa">अतश्च यदि ब्रीहित्वसमानाधिकरणधर्ममात्रविवक्षा ततः प्रयोज्यत्वशक्यसम्बन्धेन उपस्थितापूर्वप्रयोजकत्वमात्र एव विवक्षापत्तेः स्रुवपुरोडाशाज्यादिव्यावृत्त्यासिद्धिः । अथ तु अतिप्रसङ्गभिया परम्परासम्बन्धोऽपि विवक्ष्येत । ततः ब्रीहिमात्रनिष्ठसाधनत्वविशेषविवक्षापत्तेः यवानुवृत्त्यसिद्धिः इति चेत्, न, प्रयोजकत्वसम्बन्धस्य लघुभूतत्वेऽपि अपूर्ववृत्तिसत्तासमवायाश्रयत्ववच्छाब्दबोधे नियमेनोपस्थित्यभावात् विवक्षानुपपत्तेः ।</div>
+  <div class="tr"><p>だから、もし、「『米であること』と同じ基体をもつ、属性だけ」が意図されるなら、それから、「『引き起こされるものであること』という、表示対象との結びつき」によって現れた、「新得力の、引き起こすものであること」だけの意図に、なってしまうから、「匙・祭餅［の皿］・バターなどを、除くこと」が、成り立たない。</p><p>一方、もし、及びすぎることの恐れによって、「間接的な結びつき」も、意図されるなら、それから、「米だけにある、特定の、実現手段であること」の意図に、なってしまうから、「麦に、続いて及ぶこと」が、成り立たない。</p><p>【答】そうではない。「『引き起こすものであること』の結びつき」は、簡潔なものであるとしても、「新得力にある、存在性（sattā）の、内属の、拠り所であること」のように、語による認識において、必ず現れるものではないから、意図することが、成り立たないからである。</p></div>
+</div>
+<div class="mula" id="b75">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-4-5-4">科段 3.1.4.5.4</a> <span class="pgref">p.150</span></span>
+  <div class="src deva" lang="sa">अतश्च गुरुभूतोऽपि परम्परासम्बन्ध एव तत्तद्वाक्यैर्नियमेनोपस्थितत्वात् विवक्षित इति न किञ्चिदनुपपन्नम् । अत एवापूर्वनिष्ठकार्यतानिरूपितयागादिनिष्ठकारणतासमानाधिकरणकार्यतानिरूपितकारणतासामान्यमेव तत्तद्व्यापारकं व्रीह्यादिपदैः लक्ष्यते । अत्र च यागनिष्ठत्वं परिचायकमात्रम् । न तु तेन रूपेण लक्षणा । गौरवापत्तेः । व्यापारश्च स्वप्रदेयप्रकृतिभूतास्तण्डुलाः । स्वपदं यागपरं, न तु पिष्टमपि । तस्य प्रदेयपुरोडाशप्रकृतित्वाभावात् । यथैव ह्यामिक्षा न पयसो द्रव्यान्तरं, किन्तु घनीभावापन्नं पय एव । यथा वा सक्तव एव सक्तुपिण्डः, न त्वर्थान्तरम् । जलसंयोगादिकं च पिण्डभावं निमित्तकारणमात्रम् । तथैव जलाग्न्यादिसंयोगस्य पिण्डभावं प्रति निमित्तकारणत्वेऽपि न पिष्टादर्थान्तरं पुरोडाशः । किन्तु तस्यैव पिण्डावस्थामात्रम् । अतस्तण्डुलप्रकृतिक एवेति न पिष्टस्य पृथग्व्यापारमध्ये प्रवेशः । अत एव चरौ पुरोडाशस्थानापन्ने पिष्टप्रकृतिकत्वाभावेऽपि तण्डुलप्रकृतिकत्वादेव धर्मप्राप्त्यविघातः । नचैवं पिष्टस्यैव यत्र प्रदेयता, तत्रापि धर्मप्राप्त्यापत्तिरिति वाच्यम् । तत्र तण्डुलप्रकृतिकत्वे प्रमाणाभावेन व्रीहितद्धर्माणां प्राप्त्यभावात् ।</div>
+  <div class="tr"><p>だから、煩雑なものであるとしても、「間接的な結びつき」だけが、「それぞれの文によって、必ず現れるもの」だから、意図されている、というわけで、成り立たないことは、何もない。</p><p>だからこそ、「『「新得力にある、結果であること」によって規定された、祭祀などにある、原因であること』と、同じ基体をもつ、結果であること」によって規定された、原因であること一般だけが、それぞれの働きをもつものとして、「米」などの語によって、間接表示される。</p><p>また、ここで、「祭祀にあること」は、［それを］知らせるものであるだけで、その形によって、間接表示があるのではない。煩雑さに、なってしまうからである。</p><p>また、働きとは、「自らの、捧げられるべきものの、元（質料）となった、米粒」である。「自ら」の語は、祭祀を趣旨とする。しかし、粉は、そうではない。それは、「捧げられるべき、祭餅の、元」ではないからである。</p><p>というのも、「āmikṣā は、乳とは別の物体ではなく、固まった状態に至った、まさに乳である」のと、まさに同じように、あるいは、「ひき割り粉（saktu）だけが、ひき割り粉の団子であって、別のものではない。また、水との結びつきなどは、団子であることについて、機縁となる原因にすぎない」ように、「水と火となどとの結びつき」が、団子であることに対して、機縁となる原因であるとしても、祭餅は、粉とは別のものではない。そうではなく、「それの、団子の状態」だけである。</p><p>だから、［祭餅は］まさに「米粒を元とするもの」である、というわけで、粉は、別に、働きの中に、入らない。</p><p>だからこそ、「祭餅の地位に就いた、粥」では、「粉を元とすること」がないとしても、「米粒を元とすること」だけから、諸属性の獲得は、損なわれない。</p><p>また、「そうであれば、まさに粉が、捧げられるべきものであるところ、そこでも、諸属性の獲得に、なってしまう」と、言うべきでもない。そこでは、「米粒を元とすること」に、認識根拠がないので、「米と、それの諸属性と」の獲得が、ないからである。</p></div>
+</div>
+<div class="mula" id="b76">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-4-5-4">科段 3.1.4.5.4</a> <span class="pgref">pp.150–151</span></span>
+  <div class="src deva" lang="sa">तथा हि—सर्वत्र, ‘अनो ददाति, वासो ददाति’ इतिवत्सिद्धस्यैव च पुरोडाशादेः ग्रहणे प्रसक्ते प्रयोगान्तःपातिश्रपणविध्यन्यथानुपपत्त्या प्रयोगमध्ये यत्र सम्पादनावश्यकता तत्रैव प्रकृतिद्रव्यस्यैव उपादाने तन्नियमविधिः, तद्धर्मप्राप्तिश्च । यत्र तु पिष्टतण्डुलादौ प्रदेयत्वेन श्रपणप्राप्तिः । पुरोडाशादिपदवाच्यपक्वपिण्डादिघटकपाकप्रयोजनकस्य तदभावे पेषणवत् लोपौचित्यात् तत्र अनोवास_आदिन्यायेन सिद्धस्यैव पिष्टस्य उपादानात् । तण्डुलेष्विव पिष्टेऽपि प्रयोगमध्ये न तण्डुलोपादानम् । न वा ब्रीहिप्रकृतिकत्वनियमः, न वा तद्धर्मप्राप्तिरिति नवमे वक्ष्यते ।</div>
+  <div class="tr"><p>すなわち、どこでも、「荷車を、与える」「衣を、与える」のように、「まさに出来上がった、祭餅など」を取ることが、問題となるとき、「執行の内に落ちる、煮ることの規定」が、ほかの仕方では成り立たないことによって、「執行の中で、［それを］備えることが、不可欠である」ところ、まさにそこでだけ、「元となる物体」だけを取り上げるとき、「それの制限の規定」があり、また、それの諸属性の獲得がある。</p><p>一方、「粉・米粒など」について、捧げられるべきものであることによって、煮ることの獲得［がなく］——「『「祭餅」などの語によって表示されるべき、煮られた団子など、を構成する、煮ることを目的とするもの』は、それがないとき、挽くことのように、欠けることが、適切だから」——［であるところ］、そこでは、「荷車・衣など」の原理によって、「まさに出来上がった粉」が取り上げられるから、「米粒についてのように、粉についても、執行の中で、米粒を取り上げること」は、ない。あるいは、「米を元とすることの、制限」も、あるいは、「それの諸属性の獲得」も、ない、と、第九［課］で、述べられるであろう。</p></div><div class="exp"><span class="lbl">解説</span><p>「yatra tu piSTataNDulAdau …」の文は構文が乱れており、大意を取った（試読）。</p></div>
+</div>
+<div class="mula" id="b77">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-4-5-4">科段 3.1.4.5.4</a> <span class="pgref">p.151</span></span>
+  <div class="src deva" lang="sa">तत्सिद्धं स्वप्रदेयप्रकृतिभूततण्डुलव्यापारककारणतासामान्यमेव संस्कारवाक्यगतब्रीह्यादिपदैर्लक्ष्यते । ‘ब्रीहिभिर्यजेते’ति वाक्ये च स्वप्रदेयप्रकृतिभूततण्डुलानामेव व्यापारत्वेन विवक्षितत्वात् तादृशव्यापारद्वारा अपूर्वसाधनीभूतयागोद्देशेन ब्रीह्यादिकरणता विधीयत इति । वस्तुतस्तु तण्डुलेषु प्रदेयप्रकृतित्ववत् अस्ति प्रदेयघटकपाकप्रयोजनकश्रपणविध्याक्षिप्तोपादानकत्वमपि । तस्य धर्मस्य प्रदेयप्रकृतित्वादिरूपधर्मापेक्षया प्रथमोपस्थितत्वम् । श्रपणविध्यभावे सिद्धस्यैव पुरोडाशस्य उपादानेन तण्डुलप्रकृतिकत्वस्य नियमेनानुपस्थितेः । अतश्च ब्रीहिभिर्यजेतेत्यादौ स्वप्रदेयघटकपाकप्रयोजनकश्रपणविध्याक्षिप्तोपादानकतण्डुलव्यापारकैव ब्रीह्यादिकरणता विधीयते । संस्कारवाक्येषु च उक्तविधव्यापारककारणतासामान्यमेव लक्ष्यते ।</div>
+  <div class="tr"><p>それゆえ、「自らの、捧げられるべきものの、元となった、米粒を働きとする、原因であること一般」だけが、「清めの文にある、『米』などの語」によって、間接表示される、ということが成り立った。</p><p>また、「米によって、祭るべし」という文では、「自らの、捧げられるべきものの、元となった、米粒」だけが、働きとして意図されているから、「そのような働きを通して、新得力の実現手段となった、祭祀」を目指すことによって、「米などが、手段であること」が、規定される。</p><p>［しかし］じつのところは、諸々の米粒には、「捧げられるべきものの、元であること」のように、「『捧げられるべきものを構成する、煮ることを目的とする、煮ることの規定』によって引き込まれた、取り上げられること」も、ある。その属性は、「『捧げられるべきものの、元であること』などの形の属性」に比べて、先に現れる。煮ることの規定がないとき、「まさに出来上がった祭餅」が取り上げられることによって、「米粒を元とすること」は、必ずしも、現れないからである。</p><p>だから、「米によって、祭るべし」などでは、「自らの捧げられるべきものを構成する、煮ることを目的とする、煮ることの規定によって引き込まれた、取り上げられることをもつ、まさに米粒を働きとする、『米などが、手段であること』」が、規定される。また、清めの諸文では、「述べた種類の働きをもつ、原因であること一般」だけが、間接表示される。</p></div>
+</div>
+<div class="mula" id="b78">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-4-5-5">科段 3.1.4.5.5</a> <span class="pgref">p.151</span></span>
+  <div class="src deva" lang="sa">अत एव धानानामुक्तविधया तण्डुलभिन्नत्वेऽपि उक्तविधरूपसत्त्वात् तत्प्रकृतिभूतयवादिष्ववघातप्रोक्षणादिप्राप्त्यविघातः ।</div>
+  <div class="tr"><p>だからこそ、「炒り麦（dhānā）」は、述べた仕方によって、「米粒」とは別のものであるとしても、「述べた種類の形」があるから、それの元となった麦などに、「搗くこと・水をふりかけることなど」の獲得は、損なわれない。</p></div>
+</div>
+<div class="mula" id="b79">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-4-5-5">科段 3.1.4.5.5</a> <span class="pgref">pp.151–152</span></span>
+  <div class="src deva" lang="sa">यद्यपि च तण्डुलानामिव पिष्टस्यापि प्रकृतौ श्रपणविध्याक्षिप्तोपादानकत्वाविशेषात् व्यापारकोटिप्रवेशापत्तेः धानासु च तदभावात् नावघातप्राप्तिर्भवेत् । तथापि ब्रीह्यादिनियमविधौ अव्यवधानेन तण्डुलानामेव द्वारत्वात् तेष्वपि च निरुक्तोपादानकत्वस्य सत्त्वात् सत्यपि पिष्टस्याऽऽन्तरालिकत्वे तस्य द्वारत्वप्रवेशे गौरवापत्तेः । न च स्वरूपेण तण्डुलानामेव तद्वारत्वावगतेः धानासु अवघातादिप्राप्तिर्नासुलभा । एवं करम्भपदवाच्यसक्तुष्वपि ।</div>
+  <div class="tr"><p>また、たしかに、「米粒のように、粉も、元来の祭式で、『煮ることの規定によって引き込まれた、取り上げられること』をもつこと」は、異ならないから、「働きの側に入ること」に、なってしまい、また、炒り麦には、それがないから、搗くことの獲得は、ないであろう。</p><p>しかしそれでも、「米などの、制限の規定」において、「隔てられないもの」として、米粒だけが、入口だから、また、それらにも、「述べた、取り上げられることをもつこと」があるから、「粉が、間にあるもの」であるとしても、それが入口に入るなら、煩雑さに、なってしまうからである。</p><p>また、「それ自身の形で、米粒だけが、それの入口である」と理解されるから、炒り麦に、「搗くことなどの獲得」が、得難いのではない。「『karambha』の語によって表示されるべき、ひき割り粉」についても、同じである。</p></div>
+</div>
+<div class="mula" id="b80">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-4-5-5">科段 3.1.4.5.5</a> <span class="pgref">p.152</span></span>
+  <div class="src deva" lang="sa">परिवापपदवाच्यलाजेषु तु व्रीह्यवस्थायां श्रपणद्वाराभावेनैव न व्रीहिणामातिदेशिकत्वम् । न वा तत्र धर्मप्राप्तिः । लाजत्वान्यथानुपपत्त्यैव तु व्रीहिग्रहणम् । मौद्गे च चरौ मुद्गानां तण्डुलस्थानापन्नत्वेन व्रीहिस्थानापन्नत्वाभावात् नावघातप्रोक्षणादि । कृष्णले चैवम् । वितुषीभावरूपप्रयोजनाभावात् नावघात इत्यभिधानन्तु व्रीहिस्थानापन्नत्वं कृत्वा चिन्तया युक्त्यन्तरत्वसूचनार्थमिति द्रष्टव्यम् । न चैवं तण्डुलव्यापारककारणत्वस्य कारणतावच्छेदकीभूतव्रीहित्वसमव्याप्तस्य प्रतिव्रीहि भिन्नत्वात् हिरण्यशकलाधिकरणपूर्वपक्षन्यायेन प्रतिव्रीहि प्रोक्षणापत्तिरिति वाच्यम् । न्यायतस्तथा प्राप्तावपि अग्नये वो जुष्टं प्रोक्षामीति तन्मन्त्रे बहुवचनश्रवणेन सकृत् प्रोक्षणप्रतीतेः । अत एव तद्वाक्यस्थव्रीहिपदे कारणताकूटलक्षणेति सर्वमनवद्यम् ।</div>
+  <div class="tr"><p>一方、「『parivāpa』の語によって表示されるべき、煎り米（lāja）」では、「米（籾）の状態で、煮ることが入口であること」がないことだけによって、「米が、類推適用によるものであること」はない。あるいは、そこで、諸属性の獲得も、ない。一方、「煎り米であることが、ほかの仕方では成り立たないこと」だけによって、米が取られる。</p><p>また、「緑豆（mudga）の粥」では、緑豆は、「米粒の地位に就いたもの」なので、「米（籾）の地位に就いたもの」ではないから、搗くこと・水をふりかけることなどはない。「kṛṣṇala（金の粒）」でも、同じである。</p><p>一方、「『殻を除くこと』の形の目的がないから、搗くことはない」という言明は、「米の地位に就いたものであることを、［仮に］認めた上での考察」によって、「ほかの論拠であること」を示唆するためである、と見るべきである。</p><p>また、「そうであれば、『米粒を働きとする、原因であること』は、『原因であることの限定者となった、米であること』と、等しく遍充されるものだから、米ごとに異なるので、『金の小片の論題（9.?）』の前主張の原理によって、米ごとに、水をふりかけることに、なってしまう」と、言うべきでもない。原理からは、そのように得られるとしても、「Agni のために、好ましい、お前たちに、私は、水をふりかける」という、それのマントラにおける、複数［形］が聞かれることによって、「一度、水をふりかけること」が、理解されるからである。</p><p>だからこそ、「その文にある、『米』の語」には、「『原因であること』の集まり」の間接表示がある、というわけで、すべて、非難の余地がない。</p></div>
+</div>
+<div class="mula" id="b81">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-4-5-6">科段 3.1.4.5.6</a> <span class="pgref">p.152</span></span>
+  <div class="src deva" lang="sa">यत्तु व्रीहिपदेन आग्नेयाद्युत्पत्त्यपूर्वत्रयसम्बन्धित्वलक्षणायां उद्देश्यतावच्छेदकाननुगमः इत्युक्तम् । तदननुगमेऽपि ‘सर्वेभ्यो दर्शपूर्णमासावि’त्यादिवत् व्रीहित्वरूपैकोपलक्षणसत्त्वेन उद्देश्यानेकत्वनिमित्तकवाक्यभेदाभावात् अकिञ्चित्करम् । तस्मात् न सर्वधर्मत्वम् । प्रयोजनं स्पष्टम् ।</div>
+  <div class="tr"><p>一方、「『米』の語によって、『Āgneya などの、三つの、発生の新得力と、結びつくこと』の間接表示があるなら、『目指されるべきものであることの、限定者』が、一貫しない」と述べられた、それは、「それが、一貫しない」としても、「すべて［の望み］のために、満月祭・新月祭がある」などのように、「『米であること』の形の、一つの、付帯的に指し示すもの」があることによって、「目指されるべきものが多いことを機縁とする、文分裂」がないから、何もなさない。</p><p>だから、「すべてのものの属性であること」は、ない。目的は、明らかである。</p></div>
+</div>
+<div class="mula" id="b82">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-4-5-6">科段 3.1.4.5.6</a> <span class="pgref">p.152</span></span>
+  <div class="src deva" lang="sa">सूत्रन्तु यत्र दृष्टं फलं चेष्टमात्रेण दृश्यते तत्रैवावघातादिविधिः प्रवर्तते । दृष्टफलविप्रयोगे हि सर्वौषधावघातादौ तदभावप्रमाणकादृष्टकल्पना स्यात् । न हि तदा तां विना शब्दार्थोऽनुष्ठातुं योग्य इति व्याख्येयम् ।</div>
+  <div class="tr"><p>一方、経は、「『目に見える果報』が、動作だけによって、見られるところ、まさにそこで、搗くことなどの規定が、働く。というのも、目に見える果報から離れているとき、『すべての薬草を、搗くこと』などでは、それがないから、『認識根拠のない、目に見えないもの』の想定が、あろう。というのも、そのときは、それ（想定）なしには、語の意味は、実行されるに、適しない」と、説明すべきである。</p></div>
+</div>
+<div class="mula" id="b83">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-4-5-6">科段 3.1.4.5.6</a> <span class="pgref">p.152</span></span>
+  <div class="src deva" lang="sa">इति चतुर्थं तेषामर्थाधिकरणम् ।</div>
+  <div class="tr"><p>以上、第四の、「それらは、目的によって」の論題。</p></div>
+</div>
+</section>
+<section id="s6" class="wrap">
+  <div class="sec-head"><span class="sec-no">6</span><h2>木剣の論題</h2><span class="sub"><span class="ia" lang="sa">स्फ्याधिकरणम्</span> <span class="pg">経3.1.11・pp.153–155</span> <a href="../mimamsakaustubha-kadan.html#k3-1-5">科段 3.1.5</a></span></div>
+<div class="mula" id="b84">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-5">科段 3.1.5</a> <span class="pgref">p.153</span></span>
+  <div class="src deva" lang="sa">अथ पञ्चमं स्फ्याधिकरणम् । </div>
+  <div class="tr"><p>さて、第五の、木剣（sphya）の論題（5）。</p></div>
+</div>
+<div class="mula sutra" id="b85">
+  <span class="ref">MS 3.1.11 <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-5">科段 3.1.5</a> <span class="pgref">p.153</span></span>
+  <div class="src deva" lang="sa">द्रव्यं चोत्पत्तिसंयोगात्तदर्थमेव चोद्येत ॥ ३-१-११ ॥</div>
+  <div class="tr"><p>また、物体は、発生において結びつくから、まさにそれのためのものとして、命じられよう。（定説）</p></div>
+</div>
+<div class="mula" id="b86">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-5-1">科段 3.1.5.1</a> <span class="pgref">p.153</span></span>
+  <div class="src deva" lang="sa">(विषयः)</div>
+  <div class="tr"><p>（主題）</p></div>
+</div>
+<div class="mula" id="b87">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-5-1">科段 3.1.5.1</a> <span class="pgref">p.153</span></span>
+  <div class="src deva" lang="sa">दर्शपूर्णमासयोः ‘स्फ्यश्च कपालानि च’ इति दश द्रव्याण्यनुक्रम्य ‘एतानि वै दश यज्ञायुधानि’ इति श्रुतम् । ‘स्फ्येनोद्धन्ती’ति दशानामपि विशिष्य विनियोगा अपि श्रुताः ।</div>
+  <div class="tr"><p>満月祭・新月祭で、「木剣と、諸々の皿と……」と、十の物体を、順に挙げてから、「じつに、これらは、祭の、十の武器（道具）である」と聞かれる。「木剣によって、掘り起こす」という、十のもの［それぞれ］の、特定の配属も、聞かれる。</p></div>
+</div>
+<div class="mula" id="b88">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-5-1">科段 3.1.5.1</a> <span class="pgref">p.153</span></span>
+  <div class="src deva" lang="sa">(संशयः)</div>
+  <div class="tr"><p>（疑い）</p></div>
+</div>
+<div class="mula" id="b89">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-5-1">科段 3.1.5.1</a> <span class="pgref">p.153</span></span>
+  <div class="src deva" lang="sa">तत्र किं स्फ्यादीनां अपूर्वसाधनीभूतसाकाङ्क्षशक्याक्रियामात्रे विनियोगः? अथ वा उद्धननादितत्तद्वाक्यप्रमितक्रियाविशेषजन्यव्यापारकापूर्वसाधनीभूताश्रय इति विचारः ।</div>
+  <div class="tr"><p>そこで、「木剣などは、『新得力の実現手段となった、［物体を］期待する、［それらによって］可能な行為』だけについて、配属されるのか、それとも、『「掘り起こすことなど、それぞれの文によって認識された、特定の行為」だけによって生じさせられるべき働きをもつ、新得力の実現手段となった、拠り所』について［配属される］のか」と、考察される。</p></div>
+</div>
+<div class="mula" id="b90">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-5-1">科段 3.1.5.1</a> <span class="pgref">p.153</span></span>
+  <div class="src deva" lang="sa">(सङ्गतिः)</div>
+  <div class="tr"><p>（関連）</p></div>
+</div>
+<div class="mula" id="b91">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-5-1">科段 3.1.5.1</a> <span class="pgref">p.153</span></span>
+  <div class="src deva" lang="sa">तृतीयायाः करणत्वरूपकारकवाचित्वेन मुख्यश्रुतित्वात् तदुपयोगिनिरूपणस्य पादाध्यायसङ्गती पूर्ववत् । अनन्तरा सङ्गतिः—पूर्वत्र अतिप्रसक्तलक्षणायां प्रमाणाभावेन व्रीहिमात्रजन्यव्यापारकसाधनत्वलक्षणा युक्ता । प्रकृते तु यज्ञायुधवाक्यस्य तात्पर्यग्राहकस्य सत्त्वादतिप्रसक्तलक्षणैव युक्ता इति पूर्वपक्षोत्थानात्—द्रष्टव्या ।</div>
+  <div class="tr"><p>第三格は、「『手段であること』の形の、行為参与者」を表示するものなので、主要な明言だから、それに役立つ考察には、章と課との関連が、前のように、ある。</p><p>直前［の論題との関連］は、「前の［論題］では、『及びすぎるものの間接表示』に、認識根拠がないことによって、『米だけによって生じさせられるべき働きをもつ、実現手段であること』の間接表示が、正しい。一方、当面のものでは、『祭の武器の文』が、『趣旨を把握させるもの』としてあるから、『及びすぎるものの間接表示』だけが、正しい」と、前主張が起こるから、見るべきである。</p></div>
+</div>
+<div class="mula" id="b92">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-5-2">科段 3.1.5.2</a> <span class="pgref">p.153</span></span>
+  <div class="src deva" lang="sa">(पूर्वपक्षः)</div>
+  <div class="tr"><p>（前主張）</p></div>
+</div>
+<div class="mula" id="b93">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-5-2">科段 3.1.5.2</a> <span class="pgref">pp.153–154</span></span>
+  <div class="src deva" lang="sa">तत्र यद्यपि ‘स्फ्येनोद्धन्ती’त्यादयः विधय एव, तथापि तृतीयया विनियुक्तस्य स्फ्यादेरुद्धननादिस्वरूपे आनर्थक्यात् उद्धननत्वसमानाधिकरणप्रकृतापूर्वसाधनीभूतद्रव्यसाकाङ्क्षशक्यक्रियात्वमेव लक्ष्यते । न तूद्धननादिमात्रजन्यव्यापारकसाधनताश्रयत्वम् । यज्ञायुधवाक्येन यज्ञसाधनतया स्फ्यादीनि विनियुञ्जानेन उत्पत्तिशिष्टपुरोडाशाद्यवरुद्धत्वात् साक्षात्प्रधानाङ्गत्वेनाविनियोगात् आनर्थक्यतदङ्गन्यायेन प्रकृतापूर्वसाधनीभूतद्रव्यसाकाङ्क्षक्रियामात्रे विनियोजकेन तात्पर्यग्रहणात् । अत एव अस्यार्थस्याप्राप्तत्वात् वैशब्दोपबद्धमपि यज्ञायुधवाक्यं कर्तव्यतावाचिपदाध्याहारेण विधिरेव । आवश्यकेनानेनैव वा विवक्षितार्थसिद्धेः, ‘स्फ्येनोद्धन्ती’त्यादीन्यवयुत्यानुवादा उपलक्षणार्थानि वा इत्यपि वक्तुं शक्यम् ।</div>
+  <div class="tr"><p>そこで、たしかに、「木剣によって、掘り起こす」などは、まさに規定である。しかしそれでも、「第三格によって配属された、木剣など」は、「掘り起こすことなど、それ自身の形」については、無意味だから、「『掘り起こすことであること』と同じ基体をもつ、『主題となっている新得力の実現手段となった、物体を期待する、可能な行為であること』」だけが、間接表示されるのであって、「『掘り起こすことだけによって生じさせられるべき働き』をもつ、実現手段であることの、拠り所であること」が、ではない。</p><p>「祭の武器の文」は、「祭の実現手段」として、木剣などを配属しつつ、［祭は］「発生において教えられた、祭餅など」によって塞がれているから、「直接に、主要なものの補助要素」としては、配属しないので、「無意味であるとき、それの補助要素に［及ぶ］」という原理（3.1.18）によって、「『主題となっている新得力の実現手段となった、物体を期待する、行為だけ』について、配属するもの」として、趣旨を把握させるからである。</p><p>だからこそ、この意味は、得られていないので、「『じつに（vai）』の語と結ばれていても、祭の武器の文」は、「『なされるべきものであることを表示する語』を補うこと」によって、まさに規定である。</p><p>あるいは、「不可欠な、まさにこれ」によって、意図された意味が成り立つから、「木剣によって、掘り起こす」などは、「一部を取り出す、指し直し（avayutyānuvāda）」である、あるいは、「付帯的に指し示すため」である、とも、述べることができる。</p></div>
+</div>
+<div class="mula" id="b94">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-5-2">科段 3.1.5.2</a> <span class="pgref">p.154</span></span>
+  <div class="src deva" lang="sa">वस्तुतस्तु उद्धननादिविधीनां बहूनां अनन्यशेषाणामानर्थक्यापत्तेः विधित्वमेव युक्तम् । यज्ञायुधवाक्यस्य तु ‘यज्ञायुधानि सम्भरती’ति सम्भरणविध्येकवाक्यतापन्नत्वेन अर्थवादस्यापि उद्धननादिवाक्ये विवक्षितलक्षणायां तात्पर्यग्राहकत्वोपपत्तेः । अतश्च तस्यातिप्रसक्तत्वात् यवानामिव क्रियान्तराणामप्युद्देश्यत्वोपपत्तेः सर्वशेषत्वमिति प्राप्ते—</div>
+  <div class="tr"><p>［しかし］じつのところは、「掘り起こすことなどの、多くの、ほかの残りではない規定」が、無意味になってしまうから、［それらが］規定であることだけが、正しい。</p><p>一方、「祭の武器の文」は、「祭の武器を、集める」という、「集めることの規定」と一つの文となったものとして、意義説明であるとしても、「掘り起こすことなどの文」での、意図された間接表示について、「趣旨を把握させるもの」であることが、成り立つからである。</p><p>だから、それ（間接表示されたもの）は、及びすぎるものだから、麦のように、別の諸行為も、「目指されるべきもの」であることが、成り立つので、「すべてのものの補助要素であること」がある。</p><p>と、このように［前主張が］得られたとき、</p></div>
+</div>
+<div class="mula" id="b95">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-5-3">科段 3.1.5.3</a> <span class="pgref">p.154</span></span>
+  <div class="src deva" lang="sa">(सिद्धान्तः)</div>
+  <div class="tr"><p>（定説）</p></div>
+</div>
+<div class="mula" id="b96">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-5-3">科段 3.1.5.3</a> <span class="pgref">pp.154–155</span></span>
+  <div class="src deva" lang="sa">अभिधीयते—न तावद्यज्ञायुधवाक्यमेव विधिः । वैशब्दोपबन्धात्, यज्ञोद्देशेन साधनविधाने एकप्रसरताभङ्गापत्तेश्च । आयुधशब्दस्य युद्धसाधनवाचिनः यज्ञसाधनलक्षणायां विधौ लक्षणापत्तेश्च । उद्धननादिवाक्यानां अनन्यशेषाणां प्रत्यक्षविधिकानां चानुवादत्वे वैयर्थ्यापत्तेश्च । नापि सर्वेषामेव विधित्वं, अस्य सम्भरणविध्येकवाक्यतापन्नत्वेन पृथग्विधित्वे प्रमाणाभावात् । अभ्युपेत्यापि विधित्वं उद्धननादिविधिना उपसंहारापत्तेश्च । वाक्यप्रमाणकल्प्यविनियोगविध्यनुरोधेन श्रुतिप्रमाणकक्लृप्तविनियोगविधेरुपलक्षणत्वानुपपत्तेश्च । अत एव न यज्ञायुधवाक्यस्यार्थवादस्य सत एव लक्षणातात्पर्यग्राहकत्वम् । उद्धननमात्रसम्बन्धेन प्राप्तयज्ञसाधनत्वानुवादोपपत्तेः । अतश्च अतिप्रसक्तलक्षणायां प्रमाणाभावात् उद्धननमात्रजन्यव्यापारकसाधनताश्रयत्वलक्षणया उद्धननशेषत्वमेव युक्तम् । प्रयोजनं सिद्धान्तसूत्रं च स्पष्टम् ।</div>
+  <div class="tr"><p>述べられる。まず、「祭の武器の文」だけが、規定であるのではない。「じつに」の語と結ばれているからであり、また、「祭を目指すこと」によって、実現手段を規定するなら、「一つの広がりをもつことの、破れ」に、なってしまうからでもある。また、「『武器』の語は、戦いの手段を表示するもの」なので、「祭の実現手段」の間接表示があるなら、「規定における、間接表示」に、なってしまうからでもある。また、「掘り起こすことなどの諸文」が、ほかの残りではなく、直接知覚される規定をもつものなので、指し直しであるなら、無意味になってしまうからでもある。</p><p>また、すべてのものが、規定であるのでもない。これ（祭の武器の文）は、「集めることの規定」と一つの文となったものなので、別に、規定であることに、認識根拠がないからである。また、規定であると認めるとしても、「掘り起こすことなどの規定」によって、取りまとめに、なってしまうからでもある。また、「文を認識根拠とする、想定されるべき、配属の規定」に従うことによって、「明言を認識根拠とする、定められた、配属の規定」が、「付帯的に指し示すもの」であることは、成り立たないからでもある。</p><p>だからこそ、「祭の武器の文」が、まさに意義説明でありつつ、「間接表示の趣旨を、把握させるもの」であるのでもない。「掘り起こすことだけとの結びつき」によって得られた、「祭の実現手段であること」の指し直しとしても、成り立つからである。</p><p>だから、「及びすぎるものの間接表示」に、認識根拠がないから、「『掘り起こすことだけによって生じさせられるべき働き』をもつ、実現手段であることの、拠り所であること」の間接表示によって、「掘り起こすことの、補助要素であること」だけが、正しい。目的と、定説の経とは、明らかである。</p></div>
+</div>
+<div class="mula" id="b97">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k3-1-5-3">科段 3.1.5.3</a> <span class="pgref">p.155</span></span>
+  <div class="src deva" lang="sa">इति पञ्चमं स्फ्याधिकरणम् ।</div>
+  <div class="tr"><p>以上、第五の、木剣の論題。</p></div>
+</div>
+</section>
+
+<footer class="wrap">
+  <p><strong>テキストについて</strong>　底本：<i>The Mīmāṃsā-Kaustubha by Khaṇḍa Deva</i>, ed. A. Chinnaswami Sastri and Pattabhirama Sastri, Chowkhamba Sanskrit Series, Benares 1933。編者の脚注は省いた。</p>
+  <p>和訳と解説はこのページのためにサンスクリットから作成した。本冊は刊本 pp.133–155。前の冊で第二課が終わりました。次の冊は「赤い」雌牛の論題（3.1.12）。</p>
+</footer>
+</main>
+<p class="bt-nav" style="font-family:'Zen Kaku Gothic New',sans-serif;font-size:.9rem;margin:1rem max(1rem,calc(50% - 23rem));padding:0;display:flex;justify-content:space-between;margin-top:2rem;margin-bottom:2rem"><a href="part40.html">← 第40冊</a><a href="index.html">目次</a><a href="part42.html">第42冊 →</a></p>
+</body>
+</html>
