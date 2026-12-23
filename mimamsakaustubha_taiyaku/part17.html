@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mīmāṃsākaustubha 対訳（十七）文法学の論題（1）前主張</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Devanagari:wght@400;600&display=swap">
+<style>
+
+/* Layout: 読み物の1カラム（約44em）。図と表は同じ幅の白いパネル。節はテキストの頁順に並べ、各節の頭に原典の頁番号を置く。 */
+:root{
+  --paper:#F2F4F6; --card:#FFFFFF; --ink:#17212B; --muted:#56616E; --line:#D3D9E0;
+  --accent:#0E6673; --accent-soft:#DCEEF0;
+  --jati:#B0432B; --jati-soft:#F8E2DB;
+  --ans:#2C7A4B; --ans-soft:#DDF0E3;
+  --gold:#8F6400; --gold-soft:#F6EBCF;
+  --band:#E5EAF0; --tz:#6A4C9C;
+  --f-display:"Gentium Book Plus","Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-body:"Gentium Book Plus","Zen Kaku Gothic New","Hiragino Sans","Yu Gothic","Noto Sans JP",serif;
+  --f-ia:"Gentium Book Plus","Noto Serif","Times New Roman",serif;
+  --measure:44em;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; --tz:#B9A2EE; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; --tz:#B9A2EE; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.9;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:var(--measure);margin-inline:auto}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.35;margin:0}
+h2{font-size:clamp(1.5rem,4.2vw,2rem);font-weight:800}
+h3{font-size:1.18rem;font-weight:800;margin-top:2.2em;margin-bottom:.5em}
+p{margin:0 0 1em}
+a{color:var(--accent)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+i,.ia{font-family:var(--f-ia)}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;color:var(--accent);font-weight:700}
+.muted{color:var(--muted)}
+.cap{font-size:.86rem;color:var(--muted);line-height:1.75}
+
+/* nav */
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line);
+  margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));
+  padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:auto;white-space:nowrap}
+nav.toc ol{list-style:none;margin:0 auto;padding:0;display:flex;gap:6px;max-width:var(--measure)}
+nav.toc a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-size:.84rem;
+  padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+nav.toc a b{font-family:var(--f-ia);color:var(--accent);font-weight:700}
+
+/* hero */
+header.hero{padding-block:44px 8px}
+.hero h1{font-size:clamp(2.3rem,8vw,3.6rem);font-weight:800;letter-spacing:.01em;margin-block:.2em .15em;font-family:var(--f-ia)}
+.hero .sub{font-family:var(--f-display);font-size:1.18rem;font-weight:600;margin-bottom:1.1em}
+.sample{display:inline-block;font-size:.8rem;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:6px;padding:2px 10px;margin-bottom:1em}
+
+section{padding-block:48px 8px;border-top:1px solid var(--line);margin-top:36px}
+section.first{border-top:0;margin-top:8px}
+.sec-head{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:baseline;margin-bottom:1em}
+.sec-no{font-family:var(--f-display);font-weight:800;font-size:2.4rem;line-height:1;color:var(--accent)}
+.sec-head .sub{grid-column:1 / -1;color:var(--muted);font-size:.92rem;margin-top:6px}
+.pg{font-family:var(--f-ia);font-size:.8rem;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:1px 7px;margin-right:6px;white-space:nowrap}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:12px;margin:0}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-width:0}
+.facts dt{font-size:.76rem;letter-spacing:.12em;color:var(--accent);font-weight:700}
+.facts dd{margin:4px 0 0;line-height:1.7}
+.facts small{color:var(--muted);font-size:.84rem}
+
+/* source text */
+.mula{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px 10px 10px 4px;padding:12px 16px;margin-block:1.2em}
+.mula .src{font-family:var(--f-ia);font-size:1.08rem;line-height:1.75}
+.mula .tr{font-size:.95rem;margin-top:6px;color:var(--ink)}
+.mula .ref{font-size:.76rem;letter-spacing:.08em;color:var(--muted);font-weight:700;display:block;margin-bottom:2px}
+.mula.sutra{border-left-color:var(--gold)}
+.mula.sutra .src{font-weight:700}
+
+/* tables */
+.tbl{overflow-x:auto;margin-block:1.2em 1.6em;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.65}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+thead th{font-size:.78rem;letter-spacing:.06em;color:var(--muted);background:var(--band);font-weight:700;white-space:nowrap}
+td.k{font-weight:700}
+td.k i{white-space:nowrap}
+td .sm{display:block;font-size:.8rem;color:var(--muted);font-weight:400}
+.tbl.min table{min-width:640px}
+tr.grp td{background:var(--band);font-weight:700;font-size:.8rem;letter-spacing:.04em}
+tr.here td{background:var(--gold-soft)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--f-ia)}
+
+/* pills */
+.pill{display:inline-block;font-size:.74rem;font-weight:700;padding:0 8px;border-radius:999px;white-space:nowrap;line-height:1.8}
+.pill.j{background:var(--jati-soft);color:var(--jati)}
+.pill.a{background:var(--ans-soft);color:var(--ans)}
+.pill.g{background:var(--gold-soft);color:var(--gold)}
+.pill.c{background:var(--accent-soft);color:var(--accent)}
+
+/* dialogue */
+.talk{display:grid;gap:10px;margin-block:1.2em}
+.talk .row{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;align-items:start}
+.talk .who{font-size:.8rem;font-weight:700;padding-top:10px;text-align:right;line-height:1.4}
+.talk .who i{display:block;font-weight:400;font-size:.78rem;color:var(--muted)}
+.talk .say{border-radius:10px;padding:10px 14px;font-size:.94rem;line-height:1.7;min-width:0}
+.talk .v .say{background:var(--accent-soft)} .talk .v .who{color:var(--accent)}
+.talk .j .say{background:var(--jati-soft)} .talk .j .who{color:var(--jati)}
+.talk .u .say{background:var(--ans-soft)} .talk .u .who{color:var(--ans)}
+@media (max-width:560px){.talk .row{grid-template-columns:minmax(0,1fr)}.talk .who{text-align:left;padding-top:0}}
+
+/* chart card */
+.karte{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);margin-block:1.2em}
+.karte div{padding:10px 14px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);min-width:0}
+.karte dt{font-size:.74rem;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.karte dt i{color:var(--accent);font-weight:700;margin-left:4px}
+.karte dd{margin:2px 0 0;font-size:.94rem;line-height:1.6}
+.karte-h{background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:10px 10px 0 0;font-weight:700;font-size:.9rem;margin-top:1.4em}
+.karte-h + .karte{border-radius:0 0 10px 10px;margin-top:0}
+
+/* figures */
+figure{margin:1.6em 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+figure .scroll{overflow-x:auto}
+figcaption{font-size:.86rem;color:var(--muted);margin-top:10px;line-height:1.75}
+figcaption b{color:var(--ink)}
+svg text{font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif}
+svg text.ia{font-family:var(--f-ia)}
+.s-ink{fill:var(--ink)} .s-muted{fill:var(--muted)} .s-acc{fill:var(--accent)} .s-jati{fill:var(--jati)} .s-ans{fill:var(--ans)} .s-gold{fill:var(--gold)}
+.s-card{fill:var(--card)} .s-paper{fill:var(--paper)} .s-accsoft{fill:var(--accent-soft)} .s-jatisoft{fill:var(--jati-soft)} .s-anssoft{fill:var(--ans-soft)} .s-goldsoft{fill:var(--gold-soft)} .s-band{fill:var(--band)}
+.st-line{stroke:var(--line)} .st-ink{stroke:var(--ink)} .st-muted{stroke:var(--muted)} .st-acc{stroke:var(--accent)} .st-jati{stroke:var(--jati)} .st-ans{stroke:var(--ans)} .st-gold{stroke:var(--gold)}
+.nofill{fill:none}
+
+/* callouts */
+.point{background:var(--gold-soft);border-radius:10px;padding:14px 18px;margin-block:1.4em}
+.point .lbl{font-size:.76rem;letter-spacing:.12em;font-weight:700;color:var(--gold);display:block;margin-bottom:2px}
+.point p:last-child{margin:0}
+
+/* quiz */
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-block:10px}
+summary{cursor:pointer;font-weight:700}
+details p{margin:.6em 0 0;font-size:.94rem}
+
+dl.gloss{display:grid;grid-template-columns:minmax(9em,auto) minmax(0,1fr);gap:0;margin:0;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+dl.gloss dt,dl.gloss dd{padding:7px 12px;border-bottom:1px solid var(--line);margin:0}
+dl.gloss dt{font-family:var(--f-ia);font-style:italic;font-weight:700;color:var(--accent)}
+dl.gloss dd{font-size:.93rem}
+@media (max-width:520px){dl.gloss{grid-template-columns:minmax(0,1fr)}dl.gloss dt{border-bottom:0;padding-bottom:0}}
+
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:.84rem;color:var(--muted)}
+footer p{margin-bottom:.6em}
+.vprose{font-weight:400;font-style:normal}
+.vind{display:inline-block;padding-left:2.5em}
+
+
+html,body{margin:0}
+body{overflow-x:clip}
+.mula .src.deva{font-family:"Noto Serif Devanagari","Sanskrit Text","Mangal",serif;font-size:1.12rem;line-height:2.05;overflow-wrap:anywhere}
+.mula.sutra .src.deva{font-weight:600}
+.mula .tr{font-size:.98rem;line-height:1.95;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.mula .exp{margin-top:12px;padding:12px 14px;background:var(--band);border-radius:8px;font-size:.92rem;line-height:1.9}
+.mula .exp .lbl{display:inline-block;font-size:.74rem;letter-spacing:.12em;font-weight:700;color:var(--accent);margin-bottom:4px}
+.mula .exp p{margin:0 0 .7em}
+.mula .exp p:last-child{margin-bottom:0}
+.mula .exp .stk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .stk .lbl{color:var(--gold)}
+.mula .exp .chk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .chk .lbl{color:var(--accent)}
+.mula .nt{font-size:.82rem;color:var(--muted);margin-top:6px;line-height:1.7}
+.mula .nt::before{content:"注　";font-weight:700;color:var(--gold)}
+.mula .ref{font-family:var(--f-ia)}
+.hero .deva-title{font-family:"Noto Serif Devanagari",serif;font-size:clamp(1.4rem,5vw,2rem);color:var(--accent);margin:0}
+.tbl td a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:10px;margin-block:1em}
+.howto div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.9rem;line-height:1.7}
+.howto b{display:block;font-size:.76rem;letter-spacing:.1em;color:var(--accent)}
+
+
+.mula.sutra .src.ia.vi,.mula .src.ia.vi{font-weight:400;font-style:italic;font-size:.98rem;color:var(--muted);line-height:1.7;margin-top:4px;overflow-wrap:anywhere}
+.kno{font-family:var(--f-ia);font-size:.72rem;font-style:normal;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:4px;padding:0 6px;margin:0 4px;white-space:nowrap}
+.mula .tr p,.mula .exp p{margin:0 0 .6em}
+.mula .tr p:last-child{margin-bottom:0}
+.sub-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+h5.sub-h{font-family:var(--f-display);font-size:.95rem;font-weight:700;margin:1.5em 0 .35em;color:var(--ink-2,var(--ink))}
+.kada ol{list-style:none;margin:0;padding-left:1.1em;border-left:1px solid var(--line)}
+.kada > ol{padding-left:0;border-left:0}
+.kada li{margin:.15em 0;line-height:1.6}
+.kada a{color:var(--ink);text-decoration:none}
+.kada a:hover{color:var(--accent);text-decoration:underline}
+.kada .n{font-family:var(--f-ia);font-size:.82rem;font-weight:700;color:var(--accent);margin-right:.5em}
+.kada .s{font-family:var(--f-ia);font-size:.8rem;font-style:italic;color:var(--muted);margin-left:.5em}
+.kada li.l1{margin-top:.7em}
+.kada li.l1 > a{font-weight:700}
+.kada details > summary{cursor:pointer;color:var(--muted);font-size:.9rem;margin-bottom:.4em}
+h4.sub-h{font-family:var(--f-display);font-size:1.02rem;font-weight:800;margin:1.8em 0 .4em;color:var(--ink)}
+.sub-h .snum{font-family:var(--f-ia);font-size:.85rem;font-weight:700;color:var(--accent)}
+.sub-h .sk{font-family:var(--f-ia);font-size:.85rem;font-weight:400;color:var(--muted)}
+.chapter-band{text-align:center;padding-block:64px 24px}
+.chapter-band .ch-title{font-size:clamp(1.9rem,6vw,2.6rem);margin-top:.2em}
+.mula .exp .stk.first{margin-top:0;padding-top:0;border-top:0}
+.point.stk-pt .lbl{color:var(--accent)}
+.mula .exp .stk.pv3 .lbl{color:var(--ans)}
+.mula .exp .stk.pv3 p{margin:0}
+.mula .exp .stk.tz .lbl,.howto b.tzb{color:var(--tz)}
+.mula .exp .stk.tz p{margin:0 0 .5em}
+.mula .exp .stk.tz p:last-child{margin-bottom:0}
+.mula .exp .stk.tz b{color:var(--tz);font-weight:700}
+.tznote{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--tz);border-radius:10px;padding:12px 16px;margin-top:1.2em;font-size:.92rem;line-height:1.85}
+.tznote h3{margin-top:0;color:var(--tz);font-size:1.05rem}
+.tznote ul{margin:.3em 0 0;padding-left:1.2em}
+.tznote li{margin-bottom:.35em}
+nav.toc a.chp{background:var(--accent);color:var(--card);border-color:var(--accent);font-weight:700}
+
+
+/* additions for the Tattvasaṃgraha page */
+.mula .tr blockquote.q{margin:.5em 0 .6em 1.2em;padding:2px 0 2px 12px;border-left:2px solid var(--line);color:var(--ink)}
+.mula .tr blockquote.q p{margin:0 0 .3em}
+.mula .tr p.cl{margin-top:-.3em}
+.mula .tr ol.lab{list-style:none;margin:.4em 0;padding:0 0 0 2.6em}
+.mula .tr ol.lab li{position:relative;margin:.2em 0}
+.mula .tr ol.lab li>.n{position:absolute;left:-2.6em;width:2.4em;text-align:right;color:var(--muted)}
+.mula .tw{overflow-x:auto;max-width:100%;margin:.5em 0}
+.mula .tr,.mula .exp{min-width:0;overflow-wrap:anywhere}
+.mula table.trt{width:auto;font-size:.86rem;border-collapse:collapse}
+.mula table.trt td{padding:2px 10px;border-bottom:0}
+.mula table.trt td.br{border-right:1px solid var(--line)}
+.mula table.trt td.bt{border-top:1px solid var(--line)}
+.mula table.trt td.bl{border-left:1px solid var(--line)}
+.mula table.trt td.ac{text-align:center} .mula table.trt td.ar{text-align:right}
+.mula .exp p{margin:0 0 .4em;line-height:1.85}
+.mula .exp p:last-child{margin-bottom:0}
+.mula :target{background:var(--gold-soft);border-radius:4px}
+.mula .ref a{color:var(--muted)}
+.mula .tr blockquote.trv,.mula .tr .vn{all:unset}
+
+</style>
+</head>
+<body>
+<p class="bt-nav" style="font-family:'Zen Kaku Gothic New',sans-serif;font-size:.9rem;margin:1rem max(1rem,calc(50% - 23rem));padding:0"><a href="index.html">対訳の目次</a>　｜　<a href="../mimamsakaustubha-kadan.html#k1-3-8">目次と詳しい科段</a>　｜　<a href="../index.html">資料一覧</a></p>
+<nav class="toc" aria-label="目次">
+  <ol>
+    <li><a href="#intro">入口</a></li><li><a href="#map">全体の地図</a></li><li><a href="#kada">科段</a></li><li><a href="#s1"><b>1</b>文法学の論題主題と関連</a></li><li><a href="#s2"><b>2</b>文法学の論題前主張：根となる聖…</a></li><li><a href="#s3"><b>3</b>文法学の論題前主張：文法学には…</a></li><li><a href="#s4"><b>4</b>文法学の論題前主張：ヴェーダや…</a></li><li><a href="#s5"><b>5</b>文法学の論題文の意味はどのよう…</a></li>
+  </ol>
+</nav>
+
+<header class="hero wrap">
+  <div class="eyebrow">ミーマーンサーを読む</div>
+  <h1>Mīmāṃsākaustubha 対訳（十七）</h1>
+  <p class="deva-title" lang="sa">मीमांसाकौस्तुभः — व्याकरणाधिकरणम् (१)</p>
+  <p class="sub">カンダデーヴァ『ミーマーンサー・カウストゥバ』を，原文・和訳でテキスト順に読む</p>
+  <span class="sample">分冊17　文法学の論題（1）前主張（MS 1.3.24・刊本 pp.107–123）</span>
+  <p>「正しい語だけを用いよ」と説く<strong>文法学</strong>は、認識根拠なのでしょうか。この冊はすべて前主張です。go は正しく gāvī は崩れた語だという「正しさ」は定義できず、Pāṇini 自身が自分の規則に反した語を使い、Kātyāyana と Patañjali は文法学の<strong>目的</strong>について争っている、と畳みかけます。後半は、文法家の<strong>「分割できない文」</strong>の理論を批判し、語の意味からどのように文の意味が理解されるかを論じます。</p>
+  <p>このページでは，経（金色の線）と注を刊本の順に並べ，サンスクリットからの和訳を対照させました。必要に応じて「解説」を付けています。</p>
+</header>
+
+<main>
+<section id="intro" class="first wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">まず30秒で</h2></div>
+  <dl class="facts">
+    <div><dt>経</dt><dd>Jaimini（ジャイミニ）『ミーマーンサー・スートラ』（MS）<br><small>番号は刊本の印刷による。誤植は直し，解説に記した</small></dd></div>
+    <div><dt>注釈</dt><dd>Khaṇḍadeva（カンダデーヴァ）『ミーマーンサー・カウストゥバ』（MK）<br><small>17世紀のバーッタ派の学匠。経に沿って，先行の諸注を新ニヤーヤの術語で吟味する。1.2 から 3.3 までが残る</small></dd></div>
+    <div><dt>底本</dt><dd>Chowkhamba Sanskrit Series, Benares 1933 の刊本<br><small>OCR を刊本の画像と照合して整えたテキスト。明らかな誤植は文脈によって正し，意味にかかわるものは解説に記した。推定の読みは「試読」とした</small></dd></div>
+    <div><dt>省いたもの</dt><dd>編者の脚注<br><small>異読と典拠の注。必要なものだけ解説で触れた（「脚注」とあるもの）。本文中の注番号も省いた</small></dd></div>
+    <div><dt>和訳</dt><dd>このページのためにサンスクリットから訳したもの<br><small>［　］は訳者の補い，（　）は言い換え・原語。【問】【答】は対論の話者の区別</small></dd></div>
+    <div><dt>この対訳</dt><dd>52のブロック<br><small>経ごとに分け，注は論の切れ目でまとめた。本文は省略していない</small></dd></div>
+  </dl>
+
+  <h3>このページの読み方</h3>
+  <div class="howto">
+    <div><b>番号</b>各ブロック左上の <span class="ia">MS 1.2.1</span> は経，<span class="ia">MK</span> は注釈。<span class="pg">p.14</span> は刊本のページ。「科段」は<a href="../mimamsakaustubha-kadan.html">詳しい科段</a>の同じ箇所へのリンク</div>
+    <div><b>原文</b>デーヴァナーガリー。経は金色の線のブロック。注釈は青緑の線</div>
+    <div><b>和訳</b>サンスクリットからの訳。注釈の中の引用は「　」で示した</div>
+    <div><b>解説</b>灰色の欄。論の流れ，術語，論敵，典拠を短く説明した</div>
+  </div>
+</section>
+
+<section id="map" class="wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">全体の地図</h2><span class="sub">経の順にしたがって分けた。右の列はその節の小見出し</span></div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>節</th><th>見出し</th><th>経</th><th>刊本</th><th>小見出し</th></tr></thead>
+      <tbody><tr><td class="num">1</td><td class="k"><a href="#s1">文法学の論題（1）主題と関連</a></td><td class="num">経1.3.24</td><td class="num">p.107</td><td class="sm">—</td></tr><tr><td class="num">2</td><td class="k"><a href="#s2">文法学の論題（2）前主張：根となる聖典がない</a></td><td class="num">—</td><td class="num">pp.108–112</td><td class="sm">二つの制限と、用法の制限の無用・根となる聖典を想定できない</td></tr><tr><td class="num">3</td><td class="k"><a href="#s3">文法学の論題（3）前主張：文法学には目的がない</a></td><td class="num">—</td><td class="num">pp.112–118</td><td class="sm">Kātyāyana と Patañjali の不一致・「異民族の言葉を語るな」と、文法家自身の崩れた語・五つの目的の検討：保護・変更・伝承・簡便さと、疑いの除去</td></tr><tr><td class="num">4</td><td class="k"><a href="#s4">文法学の論題（4）前主張：ヴェーダや道理と矛盾する</a></td><td class="num">—</td><td class="num">pp.118–120</td><td class="sm">語の派生がヴェーダと食い違う・文法家の文の理論：文そのものに表示能力がある・分割できない文の退け</td></tr><tr><td class="num">5</td><td class="k"><a href="#s5">文法学の論題（5）文の意味はどのように理解されるか</a></td><td class="num">—</td><td class="num">pp.120–123</td><td class="sm">連関は間接表示でも表せないのではないか・Pārthasārathi の説：趣旨によって言葉のものとなる</td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="kada" class="wrap kada">
+  <div class="sec-head"><h2 style="grid-column:1/-1">この冊の科段</h2><span class="sub">このページのために立てた見出しを階層順に並べた。項目をクリックすると本文のその箇所へ移る</span></div>
+  <details open><summary>科段を開く／閉じる</summary>
+  <ol><li class="l1"><a href="#s1"><span class="n">1</span>文法学の論題（1）主題と関連</a><span class="s" lang="sa">व्याकरणाधिकरणम्</span></li><li class="l1"><a href="#s2"><span class="n">2</span>文法学の論題（2）前主張：根となる聖典がない</a><span class="s" lang="sa">निर्मूलत्वपूर्वपक्षः</span><ol><li class="l2"><a href="#h2-1"><span class="n">2.1</span>二つの制限と、用法の制限の無用</a><span class="s" lang="sa">नियमद्वयम्</span></li><li class="l2"><a href="#h2-2"><span class="n">2.2</span>根となる聖典を想定できない</a><span class="s" lang="sa">श्रुतिकल्पनासम्भवः</span></li></ol></li><li class="l1"><a href="#s3"><span class="n">3</span>文法学の論題（3）前主張：文法学には目的がない</a><span class="s" lang="sa">प्रयोजनाभावपूर्वपक्षः</span><ol><li class="l2"><a href="#h3-1"><span class="n">3.1</span>Kātyāyana と Patañjali の不一致</a><span class="s" lang="sa">वार्तिकभाष्यविवादः</span></li><li class="l2"><a href="#h3-2"><span class="n">3.2</span>「異民族の言葉を語るな」と、文法家自身の崩れた語</a><span class="s" lang="sa">अपशब्दनिषेधविषयः</span></li><li class="l2"><a href="#h3-3"><span class="n">3.3</span>五つの目的の検討：保護・変更・伝承</a><span class="s" lang="sa">रक्षोहागमाः</span></li><li class="l2"><a href="#h3-4"><span class="n">3.4</span>簡便さと、疑いの除去</a><span class="s" lang="sa">लाघवासन्देहौ</span></li></ol></li><li class="l1"><a href="#s4"><span class="n">4</span>文法学の論題（4）前主張：ヴェーダや道理と矛盾する</a><span class="s" lang="sa">वेदन्यायविरोधः</span><ol><li class="l2"><a href="#h4-1"><span class="n">4.1</span>語の派生がヴェーダと食い違う</a><span class="s" lang="sa">वेदविरोधः</span></li><li class="l2"><a href="#h4-2"><span class="n">4.2</span>文法家の文の理論：文そのものに表示能力がある</a><span class="s" lang="sa">वाक्यशक्तिवादः</span></li><li class="l2"><a href="#h4-3"><span class="n">4.3</span>分割できない文の退け</a><span class="s" lang="sa">अखण्डवाक्यनिरासः</span></li></ol></li><li class="l1"><a href="#s5"><span class="n">5</span>文法学の論題（5）文の意味はどのように理解されるか</a><span class="s" lang="sa">वाक्यार्थबोधप्रकारः</span><ol><li class="l2"><a href="#h5-1"><span class="n">5.1</span>連関は間接表示でも表せないのではないか</a><span class="s" lang="sa">संसर्गस्य लक्षणानुपपत्तिः</span></li><li class="l2"><a href="#h5-2"><span class="n">5.2</span>Pārthasārathi の説：趣旨によって言葉のものとなる</a><span class="s" lang="sa">तात्पर्यविषयत्वम्</span></li></ol></li></ol>
+  </details>
+</section>
+
+<section id="s1" class="wrap first">
+  <div class="sec-head"><span class="sec-no">1</span><h2>文法学の論題（1）主題と関連</h2><span class="sub"><span class="ia" lang="sa">व्याकरणाधिकरणम्</span> <span class="pg">経1.3.24・p.107</span> <a href="../mimamsakaustubha-kadan.html#k1-3-8">科段 1.3.8</a></span></div>
+<div class="mula" id="b1">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-8">科段 1.3.8</a> <span class="pgref">p.107</span></span>
+  <div class="src deva" lang="sa"> व्याकरणाधिकरणम् ॥</div>
+  <div class="tr"><p>（8）文法学の論題。</p></div>
+</div>
+<div class="mula sutra" id="b2">
+  <span class="ref">MS 1.3.24 <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-8">科段 1.3.8</a> <span class="pgref">p.107</span></span>
+  <div class="src deva" lang="sa">प्रयोगोत्पत्त्यशास्त्रत्वाच्छब्देषु न व्यवस्था स्यात् ॥ १-३-२४ ॥</div>
+  <div class="tr"><p>語の使用が生じることについて、［文法学は］教えではないから、語には、振り分け（正・不正の区別）はないであろう。（前主張）</p></div>
+</div>
+<div class="mula" id="b3">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-8-1">科段 1.3.8.1</a> <span class="pgref">p.107</span></span>
+  <div class="src deva" lang="sa">एवं तावत्स्मृतीनामाचाराणां च वेदमूलत्वेन प्रामाण्ये साधिते व्याकरणस्यापि स्मृतित्वेन प्रामाण्ये धर्मोपयोगिसाधुत्वं प्रति सिद्धेऽपि ‘साधुभिर्भाषेत’ इति व्याकरणमूलभूतश्रुतौ पूर्वाधिकरणव्युत्पादितव्यक्त्याकृतिवाचिव्यवस्थितकर्तृप्रतिपादकोपपदासम्भववत् व्यक्त्याकृतिवाचिव्यवस्थितकरणप्रतिपादकोपपदासम्भवेनेह प्रामाण्यमाक्षिप्य समाधीयते ।</div>
+  <div class="tr"><p>（主題・関連）</p><p>このように、まず、スムリティと良俗とが、ヴェーダを根とするものとして認識根拠であることが証明されたとき、文法学も、スムリティであるから認識根拠であるので、ダルマに役立つ、［語の］正しさ（sādhutva）について［認識根拠であることは］、成り立っている。</p><p>しかしそれでも、「正しい［語］によって話すべし」という、文法学の根となった聖典において、前の論題で論じられた、「個物や普遍を表示し、定まった行為者を説く、限定の語がありえない」のと同じように、「個物や普遍を表示し、定まった手段（語）を説く、限定の語がありえない」ことによって、ここでは、［文法学が］認識根拠であることに異論を出して、解決する。</p></div>
+</div>
+<div class="mula" id="b4">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-8-1">科段 1.3.8.1</a> <span class="pgref">p.107</span></span>
+  <div class="src deva" lang="sa">तत्र पादाध्यायसङ्गती स्पष्टे एव । अनन्तरा तु पूर्वाधिकरणव्युत्पादितोपपदासम्भवरूपहेतूपजीवनेन पूर्वपक्षोत्थानात् द्रष्टव्या । आक्षेपसमाधानोपयोगितया च किं व्याकरणस्मृतेर्मूलं सम्भवति? उत नेतीत्यपि विचारणीयम् ।</div>
+  <div class="tr"><p>そこで、章と課との関連は、まさに明らかである。一方、直前［の論題との関連］は、前の論題で論じられた、限定の語がありえないという形の理由に依存して、前主張が起こるからである、と見るべきである。</p><p>また、異論と解決とに役立つものとして、「文法学というスムリティの根は、ありうるか、そうでないか」ということも、考察すべきである。</p></div>
+</div>
+<div class="mula" id="b5">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-8-1">科段 1.3.8.1</a> <span class="pgref">p.107</span></span>
+  <div class="src deva" lang="sa">तत्र समूलत्वे तत्प्रामाण्यात्तदनुगता एव गवादयः शब्दा ज्योतिष्टोमादिकर्मणि प्रयोक्तव्याः, न तु तदननुगता गाव्यादयोऽपि । निर्मूलत्वे तु तत्प्रामाण्याभावान्नियामकाभावेन प्रत्यायकत्वाविशेषात्सर्वेषां प्रयोगः सिद्धो भवति ।</div>
+  <div class="tr"><p>そこで、根をもつなら、それは認識根拠なので、それに従う「牛（gauḥ, go）」などの語だけを、ジョーティシュトーマなどの行為で用いるべきであって、それに従わない gāvī などは、そうではない。一方、根がないなら、それは認識根拠でないので、定めるものがなく、［意味を］理解させるものであることに違いがないから、すべての［語の］使用が、成り立つことになる。</p></div>
+</div>
+</section>
+<section id="s2" class="wrap">
+  <div class="sec-head"><span class="sec-no">2</span><h2>文法学の論題（2）前主張：根となる聖典がない</h2><span class="sub"><span class="ia" lang="sa">निर्मूलत्वपूर्वपक्षः</span> <span class="pg">pp.108–112</span> <a href="../mimamsakaustubha-kadan.html#k1-3-8-2">科段 1.3.8.2</a></span></div>
+<h3 class="sub-h" id="h2-1"><span class="snum">2.1</span>二つの制限と、用法の制限の無用<span class="sk" lang="sa">नियमद्वयम्</span></h3>
+<div class="mula" id="b6">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-8-2">科段 1.3.8.2</a> <span class="pgref">p.108</span></span>
+  <div class="src deva" lang="sa">तत्र व्याकरणेन तावन्नियमद्वयं क्रियते । साधूनेव प्रयुञ्जीतेत्येकः प्रयोगनियमः । अपरश्च गवादय एव साधवः न गाव्यादय इति साधुस्वरूपनियमः । तत्र न तावदाद्यो नियमः सम्भवति । स हि प्रयोगस्वरूपार्थो वा स्यात्? तत्कार्यरूपार्थाभिधानार्थो वा? । नोभयथापि सम्भवी । उभयोरपि नियमाभावेऽपि असाधुभ्यो जायमानत्वात् ।</div>
+  <div class="tr"><p>（前主張）</p><p>そこで、文法学によって、まず、二つの制限がなされる。「正しい語だけを用いるべし」という一つは、使用の制限である。もう一つは、「『牛（go）』などだけが正しく、gāvī などは、そうではない」という、正しい語そのものの制限である。</p><p>そのうち、まず、第一の制限は、ありえない。というのも、それは、［語の］使用そのもののためであるか、それとも、それの仕事の形をとる、意味を表示することのためであるか。どちらの仕方でも、ありえない。その二つは、制限がなくても、正しくない語からも生じるからである。</p></div><div class="exp"><span class="lbl">解説</span><p>gāvī・goṇī などは、「牛」を表す正しい語形 go に対する俗語形。</p></div>
+</div>
+<div class="mula" id="b7">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-8-2-1">科段 1.3.8.2.1</a> <span class="pgref">p.108</span></span>
+  <div class="src deva" lang="sa">न च यथाऽवघातादिनियमस्यावघाते तत्कार्ये वा वितुषीभावे उपयोगासम्भवेऽपि तज्जन्ये यागापूर्वे उपयोगसम्भवस्तथाऽत्रापि स्यादिति वाच्यम् । तद्वदिह प्रयोगस्याविहितत्वेनादृष्टार्थत्वाभावात् । अथार्थप्राप्तप्रयोगाश्रितः साधुनियमो धर्माय रागप्राप्तभोजनाश्रितप्राङ्मुखत्वनियमवद्भविष्यति । अत एव महावार्तिककारेणोक्तम्—‘सिद्धे शब्दार्थसम्बन्धे लोकतोऽर्थप्रयुक्ते शब्दप्रयोगे शास्त्रेण धर्मनियमो यथा लौकिकवैदिकेषु’ इति । अस्यार्थः । शब्दश्चार्थश्च तयोः सम्बन्धश्च तस्मिन् लोकत एव सिद्धे शब्दप्रयोगे च ज्ञाप्यार्थप्रयुक्ते अर्थत एव सिद्धे व्याकरणशास्त्रेण परं धर्माय साधुनियमः क्रियते ।</div>
+  <div class="tr"><p>【問】脱穀（杵で搗くこと）などの制限は、搗くこと、あるいは、それの仕事である籾殻を除くことについては、用途がありえないとしても、それから生じる、祭祀の新得力について、用途がありうる。それと同じように、ここでも、そうであろう。</p><p>【答】そう言うことはできない。それとは違って、ここでは、［語の］使用が規定されていないので、未見の目的をもつことがないからである。</p><p>【問】それでは、意味から得られた使用を拠り所とする、正しい語の制限が、ダルマのためにあろう。欲望から得られた食事を拠り所とする、東を向くことの制限のように。だからこそ、［『マハーバーシュヤ』の］大ヴァールッティカの作者は、「語と意味と［両者の］結びつきが成り立っており、世間から、意味によって引き起こされて語の使用があるとき、教えによって、ダルマの制限が［なされる］。世間のものとヴェーダのものとについてと同じように」と述べている。</p><p>これの意味は、次のとおりである。語と意味と、その二つの結びつき、それが、まさに世間から成り立っており、また、語の使用が、知らせるべき意味に引き起こされて、まさに意味から成り立っているとき、文法学の教えによっては、ただ、ダルマのために、正しい語の制限がなされる。</p></div><div class="exp"><span class="lbl">解説</span><p>引用は『マハーバーシュヤ』冒頭（Paspaśāhnika）の Kātyāyana のヴァールッティカ。</p></div>
+</div>
+<div class="mula" id="b8">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-8-2-1">科段 1.3.8.2.1</a> <span class="pgref">p.108</span></span>
+  <div class="src deva" lang="sa">यद्यपि धर्मनियम इत्ययं षष्ठीसमास एव, प्रकृतिविकारभावाभावेन चतुर्थीसमासस्यासम्भवात्, तथापि सम्बन्धसामान्यस्य विशेषापेक्षायां योग्यत्वात्तादर्थ्यलाभसिद्धिः । यथा लोके क्षुत्प्रतिघातार्थमर्थप्राप्त एव भक्षणे भक्ष्याभक्ष्यप्राङ्मुखत्वादिनियमः, वेदे वा ‘पयोव्रतं ब्राह्मणस्य’ इत्यादिनियम इति दृष्टान्तार्थः । अतश्च कथं नियमानुपपत्तिरिति चेत्—</div>
+  <div class="tr"><p>たしかに、「dharma-niyama（ダルマの制限）」というこれは、まさに属格の複合語である。材料と変化物の関係がないので、与格の複合語はありえないからである。しかしそれでも、関係一般が、特殊なものを必要とするとき、適切さから、「［ダルマの］ため」であることを得ることが成り立つ。</p><p>世間では、飢えを退けるための食べることが、まさに意味から得られているときに、「食べてよいもの、食べてはならないもの、東を向くこと」などの制限があり、あるいはヴェーダでは、「バラモンには、乳の誓戒がある」などの制限がある。それと同じように、というのが、たとえの意味である。</p><p>だから、どうして、制限が成り立たないのか。</p></div>
+</div>
+<h3 class="sub-h" id="h2-2"><span class="snum">2.2</span>根となる聖典を想定できない<span class="sk" lang="sa">श्रुतिकल्पनासम्भवः</span></h3>
+<div class="mula" id="b9">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-8-2-2">科段 1.3.8.2.2</a> <span class="pgref">p.108</span></span>
+  <div class="src deva" lang="sa">न; मूलासम्भवात् । न तावदत्र प्रत्यक्षादिकं मूलं सम्भवति । तेषां धर्माधर्माविषयत्वस्य स्थापितत्वात् । वेदवाक्यं पुनः प्रतिशब्दं ‘गोशब्देनाभिदध्यान्न गावीशब्देन’त्येवं कल्प्यते । ‘साधुभिरभिदध्यान्नासाधुभि’रित्येवं</div>
+  <div class="tr"><p>【答】そう言うことはできない。根がありえないからである。</p><p>まず、ここで、知覚などが、根であることはありえない。それらは、ダルマと非ダルマとを対象としないことが、確立されているからである。</p><p>一方、ヴェーダの文は、［正しい］語ごとに、「go の語によって述べるべし、gāvī の語によってではなく」と、このように想定されるのか、それとも、「正しい［語］によって述べるべし、正しくない［語］によってではなく」と、このように［一般的に想定されるの］か。</p></div>
+</div>
+<div class="mula" id="b10">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-8-2-2">科段 1.3.8.2.2</a> <span class="pgref">p.109</span></span>
+  <div class="src deva" lang="sa">वा? न तावदाद्यः; तत्रानन्तश्रुतिवाक्यपाठासम्भवात् । न चापठितानामेव मूलत्वम् । नित्यानुमेयश्रुतिमूलत्वस्य निराकृतत्वात् । एकैकस्यैव साधुशब्दस्य गावीगोण्याद्यनेकापशब्ददर्शनात्तद्विषयप्रतिषेधानां प्रतिपदं कल्पनेऽत्यन्तमेवानन्त्यप्रसङ्गात्पाठानुपपत्तिः । अत एव ‘नाभ्युपेयः पदानां प्रतिपत्तौ प्रतिपदं पाठ’ इति महाभाष्यकारेणैवोक्तम् ।</div>
+  <div class="tr"><p>まず、前者ではない。そこでは、無数の聖典の文を読誦することが、ありえないからである。また、読誦されていないものだけが根であることは、［できない］。つねに推論されるだけの聖典を根とすることは、退けられたからである。まさに一つ一つの正しい語について、gāvī・goṇī などの、多くの崩れた語が見られるので、それを対象とする禁止を、語ごとに想定すれば、はなはだしく無数になることに陥るから、読誦が成り立たない。だからこそ、「語を理解することについて、語ごとに読誦することは、手段ではない」と、『マハーバーシュヤ』の作者自身が述べている。</p></div>
+</div>
+<div class="mula" id="b11">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-8-2-3">科段 1.3.8.2.3</a> <span class="pgref">p.109</span></span>
+  <div class="src deva" lang="sa">द्वितीयपक्षस्तु विधिनिषेधयोर्विधेयनिषेध्यवाच्युपपदासम्भवान्निराकर्तव्यः । तथाहि—साध्वसाधुशब्दावेव खलु तत्रोपपदत्वेन भवदभिप्रेतौ । तयोश्च यदि गवादिशब्दे व्यक्तिवाचित्वं तदा पूर्ववदेवानन्त्यम् । यदि तु जात्याद्येकोपलक्षणवाचित्वं ततः पूर्वाधिकरणवदेव तन्निर्वचनानुपपत्तिः । तथाहि—न तावद्गवादिष्वेवानुवृत्ता गाव्यादिभ्यश्च व्यावृत्ता साधुत्वं नाम जातिः सम्भवति । लोके गवादिशब्दमात्रवृत्तिसाधुशब्दप्रयोगाभावेन तदङ्गीकारे प्रमाणाभावात् । वक्ष्यमाणरीत्याऽभिव्यञ्जकस्य निर्वक्तुमशक्यत्वेन तदयोगाच्च । अत एव गवादय एव साधवो न गाव्यादयः इत्यस्यापि साधुस्वरूपनियमस्य निर्वचनासम्भवादेवासम्भवो द्रष्टव्यः ।</div>
+  <div class="tr"><p>一方、第二の主張は、規定と禁止とについて、規定されるものと禁じられるものとを表示する限定の語が、ありえないので、退けるべきである。</p><p>すなわち、「正しい」「正しくない」という二つの語だけが、じつに、そこで限定の語として、あなたの意図するものである。その二つが、もし、「牛」などの語について、個物を表示するなら、そのときは、前とまったく同じように、無数である。しかし、もし、類などの一つの標識を表示するなら、そのときは、前の論題とまったく同じように、それを示すことが成り立たない。</p><p>すなわち、まず、「牛（go）」などだけに伴い、gāvī などからは退いている、「正しさ」という名の類は、ありえない。世間では、「牛」などの語だけにあるものとして、「正しい語」という語を用いることがないので、それを認めることに、根拠がないからである。また、後に述べる仕方で、［それを］顕わすものを示すことができないので、それは適さないからでもある。だからこそ、「『牛（go）』などだけが正しく、gāvī などは、そうではない」という、正しい語そのものの制限も、示すことがありえないことだけから、ありえない、と見るべきである。</p></div>
+</div>
+<div class="mula" id="b12">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-8-2-3">科段 1.3.8.2.3</a> <span class="pgref">p.109</span></span>
+  <div class="src deva" lang="sa">किञ्च साधुत्वं व्याकरणानुगतशब्दवृत्त्येव जातिः स्वीक्रियते? तदननुगतशब्दवृत्त्यपि वा? । आद्ये वचन्तीत्यस्यापि साधुत्वापत्तिः । तस्य व्याकरणानुगतत्वेऽपि लोके प्रयोगाभावेनासाधुत्वात् । नान्त्यः । गवादिशब्देष्वपि तदापत्तेः । यदि तु यत्र प्रयुज्यमानत्वे सति व्याकरणानुगतत्वं तत्र साधुत्वं जातिरित्यभ्युपगम्येत ततो गवादिपदस्यानेकक्रमिकवर्णसमुदायात्मकत्वेन यौगपद्यासम्भवात् ‘अनारब्धे तु गोशब्दे गोशब्दत्वं कथं भवेत्’ इति न्यायेन पदत्वादिजातिवदेव साधुत्वजातिरपि गवादिपदनिष्ठा निराकर्तव्या । तन्न तावत्साधुत्वं जातिः, नाप्युपाधिः, स हि न तावच्छब्दत्वरूपोऽर्थप्रत्यायकत्वरूपो वा, गाव्यादावपि तदापत्तेः ।</div>
+  <div class="tr"><p>さらに、「正しさ」は、文法学に従う語だけにある類として認められるのか、それとも、それに従わない語にもあるものとしてか。前者なら、「vacanti（彼らは語る）」というこれも、正しいことになってしまう。それは、文法学に従っていても、世間に用法がないので、正しくないからである。後者でもない。gāvī などの語についても、それになってしまうからである。</p><p>一方、もし、「用いられていて、文法学に従うもの、それに、『正しさ』という類がある」と認めるなら、そのときは、「牛」などの語は、順次にあらわれる多くの音素の集まりを本質とするので、同時であることがありえないから、「『牛（go）』の語が［まだ］始まっていないとき、どうして『牛』の語であることがあろう」という原理によって、「語であること」などの類とまったく同じように、「牛」などの語に宿る、「正しさ」という類も、退けるべきである。</p><p>だから、まず、「正しさ」は、類ではない。付帯条件でもない。というのも、それは、まず、語であることの形、あるいは、意味を理解させることの形をとるのではない。gāvī などについても、それになってしまうからである。</p></div>
+</div>
+<div class="mula" id="b13">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-8-2-3">科段 1.3.8.2.3</a> <span class="pgref">pp.109–110</span></span>
+  <div class="src deva" lang="sa">नच शक्त्यार्थप्रत्यायकत्वं साधुत्वम् ‘गङ्गायां घोषः’ ‘अग्निर्माणवक’ इत्यादौ गङ्गाग्निशब्दयोस्तीरमाणवकादिविषये शक्त्यभावेऽपि तत्र साधुत्वप्रसिद्धेः । अथ तत्र प्रवाहादिविषयकयैव शक्त्या तीरादौ साधुत्वं ततो गौणीशब्दस्याप्यावपनविषयशक्तिसद्भावात्सास्नादिमति साधुत्वापत्तिः । देवदत्तादिशब्दानां चादिमत्संकेतेनार्थप्रतिपादकानां अनादिपदनिष्ठशक्त्यभावादसाधुत्वापत्तिः ।</div>
+  <div class="tr"><p>また、表示能力によって意味を理解させることが、「正しさ」であるのでもない。「ガンジス川に牛飼いの村が」「この少年は火だ」などで、「ガンジス川」「火」の語は、岸・少年などを対象として、表示能力がなくても、そこでの正しさが、周知だからである。</p><p>【問】それでは、そこでは、流れなどを対象とする表示能力だけによって、岸などについての正しさがある。</p><p>【答】そうすると、goṇī の語も、袋を対象とする表示能力があるので、喉袋をもつもの（牛）について、正しいことになってしまう。また、「Devadatta」などの語は、始まりのある取り決めによって意味を説くもので、始まりのない、語に宿る表示能力がないので、正しくないことになってしまう。</p></div><div class="exp"><span class="lbl">解説</span><p>goṇī は「袋・穀物袋」の意味では正しい語だが、「牛」の意味では崩れた語とされる。</p></div>
+</div>
+<div class="mula" id="b14">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-8-2-3-1">科段 1.3.8.2.3.1</a> <span class="pgref">p.110</span></span>
+  <div class="src deva" lang="sa">किञ्च शक्त्यार्थप्रतिपादकत्वं गाव्यादिष्वतिप्रसक्तम् । तेष्वपि हि प्रयोगप्रत्ययानुपपत्या शक्तिकल्पनस्यावश्यकत्वात् । न च लक्षणया गौण्या वा तदुपपत्तेर्न तत्कल्पनावश्यकत्वं लक्षणागौण्योस्तत्सिद्धिसूत्रे अर्थान्तरशक्तिपूर्वकत्वस्य वक्ष्यमाणत्वेन गाव्यादिशब्दानां क्वचिदप्यर्थे शक्त्यनङ्गीकारे गौणीलक्षणयोरप्यसम्भवात् । न च शक्तिभ्रमात्प्रयोगप्रत्ययौ; निर्विचिकित्सशक्तत्वप्रत्ययस्य बाधकाभावे भ्रमत्वानुपपत्तेः । न च व्याकरणशास्त्रं बाधकम् । तस्य निर्मूलत्वेनाबाधकत्वात् । न चावधिमत्वं बाधकम् । गवादिशब्दशक्तिग्रहस्येव गाव्यादिपदशक्तिग्रहेऽप्यवध्यस्मरणस्याविशिष्टत्वात् ।</div>
+  <div class="tr"><p>さらに、「表示能力によって意味を説くこと」は、gāvī などに、広く当てはまりすぎる。というのも、それらについても、用法と理解とが［ほかの仕方では］成り立たないので、表示能力を想定することが、避けられないからである。</p><p>【問】間接表示によって、あるいは派生的［用法］によって、それらが成り立つので、それ（表示能力）を想定することは、避けられないのではない。</p><p>【答】そうではない。間接表示と派生的［用法］とは、ほかの意味の表示能力を前提とすることが、「それの成立」の経（1.4.23）で述べられるであろうから、gāvī などの語は、どの意味についても表示能力を認めないなら、派生的［用法］と間接表示とも、ありえないからである。</p><p>【問】表示能力の錯誤から、用法と理解とがある。</p><p>【答】そうではない。疑いのない、「表示能力がある」という理解は、取り消すものがなければ、錯誤であることが成り立たないからである。</p><p>【問】文法学の教えが、取り消すものである。</p><p>【答】そうではない。それは、根がないので、取り消すものではないからである。</p><p>【問】［始まりの］境をもつことが、取り消すものである。</p><p>【答】そうではない。「牛」などの語の表示能力の把握と同じように、gāvī などの語の表示能力の把握についても、境が記憶されていないことは、違いがないからである。</p></div>
+</div>
+<div class="mula" id="b15">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-8-2-3-1">科段 1.3.8.2.3.1</a> <span class="pgref">p.110</span></span>
+  <div class="src deva" lang="sa">न च गोशब्दसादृश्येनैव गावीशब्दस्य तदर्थप्रत्यायकत्वोपपत्तेर्नातिरिक्तशक्तिकल्पनावसर इति वाच्यम् । शालाशब्दस्यापि सादृश्यात् मालाशब्दार्थप्रत्यायकत्वापत्तेः । वैपरीत्यस्यापि सम्भवेन विनिगमनाविरहाच्च ।</div>
+  <div class="tr"><p>【問】「go」の語との類似だけによって、「gāvī」の語が、それの意味を理解させるものであることが成り立つので、余分な表示能力を想定する余地はない。</p><p>【答】そう言うことはできない。「śālā（家）」の語も、類似から、「mālā（花輪）」の語の意味を理解させるものになってしまうからである。また、逆（gāvī に能力があり、go が類似によること）もありうるので、決め手がないからでもある。</p></div>
+</div>
+<div class="mula" id="b16">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-8-2-3-2">科段 1.3.8.2.3.2</a> <span class="pgref">pp.110–111</span></span>
+  <div class="src deva" lang="sa">अत एव यववराहाधिकरणोक्तरीत्या प्रसज्यमानं प्रत्यक्षपठ्यमानानेकशक्तिकल्पना, नियामकाभावेन च व्यवहारानुपपत्तिः, अष्टदोषदुष्टविकल्पस्य चापत्तिः, शब्देनार्थमभिधत्ते इति चैकाभिधानक्रियायां सम्बद्धयोः करणकर्मरूपयोः शब्दार्थयोः पार्ष्ठिकान्वयावगतपरस्परनियमभङ्गापत्तिरित्येतदोषचतुष्टयमक्षादिशब्देष्विव विनिगमनाविरहादेव स्वीक्रियमाणमपि न दोषमावहति । वस्तुतस्तु आद्यदोषविषये अक्षादिवैलक्षण्यमप्यत्र सुवचम् । नह्यत्रैकत्रानेकशक्तिकल्पना, अक्षादिवत् । शक्तेः शब्दाश्रितत्वेन एकस्मिन् शब्दे एकस्या एव शक्तेः कल्पनात् । न हि शक्तिरर्थाश्रिता; येनैकत्रानेकशक्तिकल्पनाप्रसङ्गोऽत्राप्याशङ्क्येत । यत्र हि कारणात्कार्यदर्शनं तत्र शक्तेरस्तित्वं सम्प्रतीयते इति न्यायेन शक्तेः कारणाश्रितत्वेन शब्दमात्रसमवेतत्वात् । युक्तं चैतत् । शक्तिमत्कारणमिति कारणलक्षणात् शक्तेश्च कारणतावच्छेदकत्वस्वीकारादवच्छेदकत्वस्य चान्यूनानतिरिक्तवृत्तित्वस्वाभाव्येनार्थाश्रितत्वे तदभावप्रसङ्गाच्छब्दाश्रितैव शक्तिरिति ।</div>
+  <div class="tr"><p>だからこそ、大麦と猪の論題に述べられた仕方で、生じようとする、多くの表示能力を想定すること、定めるものがないので言葉のやりとりが成り立たないこと、八つの瑕疵に損なわれた任意選択になること、「言葉によって、意味を表示する」と、一つの、表示する行為に結びついた、手段と目的語の形をとる言葉と意味とについて、背後の連関から知られる、互いの制限が破れること、というこの四つの瑕疵は、akṣa などの語と同じように、決め手がないことだけから、受け入れられても、瑕疵をもたらさない。</p><p>［しかし］じつのところは、第一の瑕疵という対象については、akṣa などと事情が同じでないことも、ここでは、容易に言える。というのも、ここでは、akṣa などとは違って、一つのものに多くの表示能力を想定することはない。表示能力は語を拠り所とするので、一つの語に、まさに一つの表示能力を想定するからである。というのも、表示能力は、意味を拠り所とするのではない。もしそうなら、一つのものに多くの表示能力を想定することに陥ると、ここでも、疑われるであろう。</p><p>というのも、「ある原因から、結果が見られるところ、そこに、能力の存在が理解される」という原理によって、能力は、原因を拠り所とするので、語だけに内属するからである。また、これは正しい。「能力をもつものが原因である」というのが、原因の定義であり、また、能力は、原因であることの限定者であると認めるからである。また、限定者であることは、過不足のない範囲にあることを本性とするので、［能力が］意味を拠り所とするなら、それがないことに陥るから、表示能力は、まさに語を拠り所とする、と。</p></div>
+</div>
+<div class="mula" id="b17">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-8-2-3-2">科段 1.3.8.2.3.2</a> <span class="pgref">p.111</span></span>
+  <div class="src deva" lang="sa">न चैवं कारणतावच्छेदकीभूतायाश्शक्तेरर्थज्ञानकारणीभूतशब्दज्ञानमात्रवृत्तित्वापत्तेः शब्दाश्रितत्वानुपपत्तिः । शब्देनार्थमभिधत्त इत्यादिप्रतीत्यनुसारेण शब्दस्यैव ज्ञानव्यापारकस्य कारणत्वाङ्गीकारात् ।</div>
+  <div class="tr"><p>【問】このように、原因であることの限定者となった表示能力は、意味の知の原因となった、語の知だけにあるものになってしまうので、語を拠り所とすることは、成り立たない。</p><p>【答】そうではない。「言葉によって、意味を表示する」などの理解に従って、［語の］知を働き（作用）とする、語だけが、原因であると認めるからである。</p></div>
+</div>
+<div class="mula" id="b18">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-8-2-3-2">科段 1.3.8.2.3.2</a> <span class="pgref">p.111</span></span>
+  <div class="src deva" lang="sa">यत्तु न्यायसुधायां अर्थाश्रितत्वे सर्वशब्दवाच्यत्वमर्थस्यापद्येतेत्युक्तम् । तत् शब्दाश्रितत्वेऽपि सर्वार्थवाचकत्वं शब्दस्यापद्येतेति तुल्यम् । अथ अर्थविशेषावच्छिन्नैव शब्दे शक्तिः कल्प्यत इति न दोषः तदा शब्दविशेषावच्छिन्नैवार्थेऽपीति तुल्यत्वादुपेक्षणीयम् । तस्मादुक्तप्रकारेणैव शब्दनिष्ठत्वं साधनीयम् ।</div>
+  <div class="tr"><p>ところで、『ニヤーヤスダー』に、「［表示能力が］意味を拠り所とするなら、意味が、すべての語の表示対象であることになろう」と述べられている。それは、「語を拠り所とするとしても、語が、すべての意味を表示するものであることになろう」と、等しい。</p><p>【問】それでは、「特定の意味に限定された表示能力だけが、語に想定される」ので、瑕疵はない。</p><p>【答】それなら、「特定の語に限定された［表示能力］だけが、意味にも［想定される］」と、等しいので、無視すべきである。だから、述べた仕方だけによって、語に宿ることを証明すべきである。</p></div>
+</div>
+<div class="mula" id="b19">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-8-2-3-2">科段 1.3.8.2.3.2</a> <span class="pgref">p.111</span></span>
+  <div class="src deva" lang="sa">अतश्चैकत्रानेकशक्तिकल्पनाभावान्नाद्यो दोषः । तस्माद्गाव्यादीनामपि शक्त्यैवार्थप्रतिपादकत्वान्न तावच्छक्त्यार्थप्रतिपादकत्वं साधुत्वम् ।</div>
+  <div class="tr"><p>だから、一つのものに多くの表示能力を想定することがないので、第一の瑕疵はない。だから、gāvī なども、まさに表示能力によって意味を説くものなので、まず、表示能力によって意味を説くことは、「正しさ」ではない。</p></div>
+</div>
+<div class="mula" id="b20">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-8-2-3-2">科段 1.3.8.2.3.2</a> <span class="pgref">p.111</span></span>
+  <div class="src deva" lang="sa">नापि व्याकरणलक्षणानुगतत्वं तत् । वचंतीत्यादावपि तदापत्तेः । नापि व्याकरणानुगतत्वे सति प्रयुज्यमानत्वं ‘कृष्णशं वासः’ इत्यादौ कृष्णशादिशब्दानां व्याकरणेन कृष्णदशत्वादावननुगतानामसाधुत्वापत्तेः ।</div>
+  <div class="tr"><p>また、文法学の規則（lakṣaṇa）に従うこと、それでもない。「vacanti」などについても、それになってしまうからである。</p><p>また、文法学に従うものでありながら用いられること、でもない。「kṛṣṇaśa（縁の黒い）衣」などで、「kṛṣṇaśa」などの語は、文法学によって、「縁が黒い（kṛṣṇadaśa）」などの意味について［説明に］従っていないので、正しくないことになってしまうからである。</p></div>
+</div>
+<div class="mula" id="b21">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-8-2-3-2">科段 1.3.8.2.3.2</a> <span class="pgref">p.112</span></span>
+  <div class="src deva" lang="sa">अत एवोक्तं वार्तिककृता—‘कृष्णशं वास इत्यादेर्व्याकरणशतेनाप्यनवगतोऽर्थोऽध्येतृपम्परयैवावगम्यते’ इति । तेनोभयविधस्यापि नियमस्य मूलत्वासम्भवान्निर्मूलं व्याकरणम् ।</div>
+  <div class="tr"><p>だからこそ、『ヴァールッティカ』の作者は、「『kṛṣṇaśa の衣』などの、百の文法学によっても知られない意味は、学ぶ人々の連なりだけによって知られる」と述べている。</p><p>だから、二種の制限のどちらも、根がありえないので、文法学は、根のないものである。</p></div>
+</div>
+</section>
+<section id="s3" class="wrap">
+  <div class="sec-head"><span class="sec-no">3</span><h2>文法学の論題（3）前主張：文法学には目的がない</h2><span class="sub"><span class="ia" lang="sa">प्रयोजनाभावपूर्वपक्षः</span> <span class="pg">pp.112–118</span> <a href="../mimamsakaustubha-kadan.html#k1-3-8-2-4">科段 1.3.8.2.4</a></span></div>
+<div class="mula" id="b22">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-8-2-4">科段 1.3.8.2.4</a> <span class="pgref">p.112</span></span>
+  <div class="src deva" lang="sa">किञ्च प्रयोजनासम्भवादपि नियमवैयर्थ्यम् । तथाहि—यद्यपि तावत्साधुस्वरूपनियमस्य प्रयोगनियमार्थत्वादेव प्रयोजनवत्वलाभः तथापि प्रयोगनियमस्य प्रयोजनासम्भवाद्वैयर्थ्यम् । अत एव तत्र सूत्रकारेण नोक्तम्, कथं ह्यन्यथा बुद्धिपूर्वकारिशिष्यप्रवृत्त्यर्थं प्रवृत्तः पाणिनिः प्रयोजनमेव नाभिदध्यात् । न च सुज्ञेयत्वादेव नाभिधानम् । एवं हि तस्य सुज्ञेयत्वं यदद्यापि वार्तिककारभाष्यकारादयो विवदन्त एव ।</div>
+  <div class="tr"><p>さらに、目的（効用）がありえないことからも、制限は無駄である。</p><p>すなわち、まず、正しい語そのものの制限は、使用の制限のためであることだけから、目的をもつことが得られる。しかしそれでも、使用の制限には目的がありえないので、無駄である。だからこそ、それを、スートラの作者（Pāṇini）は述べていない。そうでなければ、どうして、思慮をもって行う弟子を発動させるために取りかかった Pāṇini が、目的そのものを述べないことがあろうか。</p><p>また、たやすく知られることだけから、述べないのでもない。というのも、それのたやすく知られることといったら、いまもなお、『ヴァールッティカ』の作者と『バーシュヤ』の作者などが、まさに言い争っているほどなのである。</p></div>
+</div>
+<h3 class="sub-h" id="h3-1"><span class="snum">3.1</span>Kātyāyana と Patañjali の不一致<span class="sk" lang="sa">वार्तिकभाष्यविवादः</span></h3>
+<div class="mula" id="b23">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-8-2-4-1">科段 1.3.8.2.4.1</a> <span class="pgref">p.112</span></span>
+  <div class="src deva" lang="sa">वार्तिककृता हि किं साधुशब्दज्ञानाद्धर्मः उत प्रयोगादिति सन्दिह्य साधुशब्दज्ञानाद्धर्मोऽर्थात्तत्प्रतियोग्यसाधुज्ञानस्याप्यवर्जनीयत्वेन ततो ‘न म्लेच्छभाषां शिक्षेत’ इति निषेधपर्यालोचनयाऽधर्मस्याप्यापत्तेराद्यं पक्षं निरस्य प्रयोगाद्धर्मपक्षे व्याकरणानभिज्ञस्यापि साधुशब्दप्रयोगे धर्मापत्तेः व्याकरणानर्थक्यप्रसङ्गात् द्वितीयं च निरस्य शास्त्रपूर्वकप्रयोगे धर्म इति सिद्धान्तितम् । भाष्यकृता तु तत्सर्वं व्याख्याय ‘अथ वा पुनरस्तु ज्ञाने धर्मः’ इत्यनेनाद्यं पक्षं स्वमतत्वेन प्रतिज्ञाय तत्रोक्तो दोष एवं परिहृतः । नापशब्दज्ञानस्याधर्मसाधनत्वं, तद्बोधकप्रमाणाभावात् । ‘न म्लेच्छभाषां शिक्षेत’ ‘तस्माद्ब्राह्मणेन न म्लेच्छितवै नापभाषितवै’ ‘आहिताग्निरपशब्दं प्रयुज्य सारस्वतीमिष्टिं निर्वपेत्’ इत्यादिवचनानां तु म्लेच्छपदवाच्यत्वेन प्रसिद्धानां बर्बरादीनां या भाषा तन्मात्रज्ञानादिनिषेधकत्वमेव, न त्वार्यावर्तनिवासिभाषाज्ञानादिनिषेधकत्वम् । अत एव ‘म्लेच्छ अव्यक्तायां वाची’ त्यवयवार्थोऽपि तेषु सङ्गच्छते ।</div>
+  <div class="tr"><p>というのも、『ヴァールッティカ』の作者（Kātyāyana）は、「正しい語の知から、ダルマがあるのか、それとも、使用からか」と疑いを出して、「正しい語の知から、ダルマがあるなら、意味から、それの反対である、正しくない語の知も避けられないので、それから、『異民族の言葉を学ぶべきでない』という禁止を考えることによって、非ダルマも生じてしまう」と、第一の主張を退ける。そして、「使用から、ダルマがある」という主張では、文法学を知らない者にも、正しい語を用いれば、ダルマがあることになり、文法学が無意味であることに陥るので、第二［の主張］も退けて、「教えを前提とする使用に、ダルマがある」と定説を立てた。</p><p>一方、『バーシュヤ』の作者（Patañjali）は、そのすべてを解説してから、「あるいはまた、知にダルマがある、としよう」というこれによって、第一の主張を、自らの説として提示し、そこで述べられた瑕疵を、次のように解消した。「崩れた語の知は、非ダルマの実現手段ではない。それを知らせる認識根拠がないからである。一方、『異民族の言葉を学ぶべきでない』『だから、バラモンは、異民族の言葉を語るべきでなく、崩れた語を語るべきでない』『火を設置した者は、崩れた語を用いたなら、Sarasvatī に捧げる iṣṭi を行うべし』などの言葉は、mleccha の語の表示対象として周知である Barbara 人などの言葉、それだけの知などを禁じるものであって、アーリヤーヴァルタの住人の言葉の知などを禁じるものではない。だからこそ、『mleccha は、不明瞭な言葉について』という、［語根の］部分の意味も、それらに合う」と。</p></div>
+</div>
+<div class="mula" id="b24">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-8-2-4-1">科段 1.3.8.2.4.1</a> <span class="pgref">p.113</span></span>
+  <div class="src deva" lang="sa">यद्यपि चासावन्यत्रापि सम्भाव्येत तथापि रूढेर्बलवत्वान्न क्षतिरिति । अन्यदपि परिहारद्वयं यदुक्तं तद्विस्तरभयान्न लिख्यते । अतश्चैवंविधे विवादे सति कथं प्रयोजनस्य सुज्ञेयत्वम्? । न चैतयोर्वार्तिककारभाष्यकारोक्तयोः पक्षयोरन्यतरोऽपि युक्तः । उभयोरपि व्याकरणशास्त्रोत्थज्ञानतत्पूर्वकप्रयोगयोः व्याकरणग्रन्थसापेक्षत्वेन धर्मसाधनत्वबोधकश्रुतिकल्पनानुपपत्तेः । न ह्यनित्यस्य ग्रन्थस्य नित्यवेदप्रतिपाद्यत्वं सम्भवि । न च कल्पादिवत्प्रवाहनित्यत्वकल्पना, कल्पादौ ‘यत्कल्पान्नाराशंसा’निति पूर्वोदाहृतवचनबलेन तत्कल्पनस्य प्रामाणिकत्वात् । न च ‘तस्मादेषा व्याकृता वागुद्यत’ इतिवचनं प्रकृतेऽपि कल्पकं प्रमाणत्वेन शङ्क्यम् । तस्य स्वरवर्णमात्राक्रमैरविप्लुतैर्व्याकृता निरूपिता इत्येवं वैदिकवाग्विषयत्वेनाप्युपपत्तेः ।</div>
+  <div class="tr"><p>たしかに、これは、ほか（アーリヤーヴァルタの崩れた語）にもありえようが、それでも、慣用が強いので、差し支えない、と。ほかの二つの解消も述べられているが、長くなるのを恐れて書かない。</p><p>だから、このような言い争いがあるとき、どうして、目的がたやすく知られようか。</p><p>また、これら、『ヴァールッティカ』の作者と『バーシュヤ』の作者とが述べた二つの主張のうち、どちらも正しくない。文法学の教えから起こる知と、それを前提とする使用との両方とも、文法学の書物を必要とするので、［それが］ダルマの実現手段であることを知らせる聖典を想定することが、成り立たないからである。というのも、無常の書物が、常のヴェーダに説かれることは、ありえない。</p><p>また、祭式綱要などのように、流れとして常住であると想定するのでもない。祭式綱要などについては、「祭式綱要を、Nārāśaṃsī を」という、前に例に挙げた言葉の力によって、それを想定することが、根拠をもつからである。</p><p>また、「だから、この、分析された（vyākṛtā）言葉が語られる」（TS 6.4.7.3）という言葉が、いまの場合にも［流れとしての常住を］想定させる認識根拠である、と疑うべきでもない。それは、「抑揚・音素・音量・順序が、乱れることなく分析され、示された」と、このように、ヴェーダの言葉を対象とするものとしても、成り立つからである。</p></div>
+</div>
+<h3 class="sub-h" id="h3-2"><span class="snum">3.2</span>「異民族の言葉を語るな」と、文法家自身の崩れた語<span class="sk" lang="sa">अपशब्दनिषेधविषयः</span></h3>
+<div class="mula" id="b25">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-8-2-4-2">科段 1.3.8.2.4.2</a> <span class="pgref">p.113</span></span>
+  <div class="src deva" lang="sa">अत एव ‘न म्लेच्छितवै’ ‘आहिताग्निरपशब्दं प्रयुज्य’ इत्यादिवाक्यानामपि वैदिकशब्दविनाशतन्निमित्तप्रायश्चित्तविधानार्थत्वेनाप्युपपत्तिः सुवचा । गाव्यादिरूपापशब्दप्रतिषेधविषयत्वे हि कथं तद्भाषणे शिष्टानां विगीतत्वबुद्धिर्नोपपद्येत । प्रत्युत महर्षीणामेवाविरतमपशब्दप्रयोगो वार्तिके एव प्रपञ्चितः ।</div>
+  <div class="tr"><p>だからこそ、「異民族の言葉を語るべきでない」「火を設置した者は、崩れた語を用いたなら」などの文も、ヴェーダの語を損なうことと、それを機縁とする罪滅ぼしとを規定するためのものとしても成り立つことは、容易に言える。</p><p>というのも、gāvī などの形の、崩れた語の禁止を対象とするなら、それを話すことについて、識者たちが、どうして、非難すべきであるという思いをもたないことが、成り立とうか。むしろ、大聖仙たち自身の、絶え間ない、崩れた語の使用が、『ヴァールッティカ』そのもので、詳しく述べられている。</p></div>
+</div>
+<div class="mula" id="b26">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-8-2-4-3">科段 1.3.8.2.4.3</a> <span class="pgref">p.113</span></span>
+  <div class="src deva" lang="sa">किं बहुना पाणिन्यादीनामप्यपशब्दप्रयोगो गाव्यादिरूपापशब्दप्रतिषेधविषयत्वे उक्तवचनानां कथमवकल्पेत । तथाहि—सूत्रस्यैव तावत् ‘जनिकर्तुः प्रकृतिः’ इति सूत्रे ‘इक्श्तिपौ धातुनिर्देशे’ इति तदुक्तपरिभाषानुसारादेव जनिपदं शब्दपरम्, नत्वर्थपरमित्यायाति । न च तदिष्टं, जननरूपार्थकर्तुरेव प्रकृतेरपादानसंज्ञास्वीकारात् । अत इदं व्याकरणविरुद्धत्वादपशब्द एव ।</div>
+  <div class="tr"><p>多くを言う必要があろうか。Pāṇini などの、崩れた語の使用も、いま述べた言葉が、gāvī などの形の崩れた語の禁止を対象とするなら、どうして、ありえようか。</p><p>すなわち、まず、スートラの作者自身が、「生じること（jani）の行為者の素材は」（Pāṇini 1.4.30）という経で、「i(k) と ti(p) とは、語根を示すことについて」という、それについて述べられた解釈規則に従うだけで、「jani」の語は、語［根］を意味するのであって、意味を意味するのではない、ということになる。しかし、それは望まれない。生じるという形の意味の行為者だけの素材を、奪格の名称で呼ぶことが、認められているからである。だから、これは、文法学と矛盾するので、まさに崩れた語である。</p></div>
+</div>
+<div class="mula" id="b27">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-8-2-4-4">科段 1.3.8.2.4.4</a> <span class="pgref">pp.113–114</span></span>
+  <div class="src deva" lang="sa">तथा कर्तृवाचिभ्यां तृजकाभ्यां योगे ‘कर्तरि च’ इति सूत्रेण षष्ठीसमासनिषेधात्तद्विरुद्धं षष्ठीसमासाश्रयणम् । कात्यायनपतञ्जलिग्रन्थयोरपशब्दलिखनं वार्तिक एव प्रपञ्चितम् । विस्तरभयादत्र न लिख्यते । अतश्च शिष्टविगर्हाभावान्न गाव्यादिरूपापशब्दप्रतिषेधविषयत्वमेषां वचनानाम् । तेन व्याकरणग्रन्थस्य प्रवाहनित्यत्वे प्रमाणाभावात्तद्घटितश्रुतिकल्पनानुपपत्तेः धर्मप्रयोजनत्वानुपपत्तिः ।</div>
+  <div class="tr"><p>同じように、行為者を表示する tṛC と aka との結びつきについて、「行為者についても」（Pāṇini 2.2.15）という経によって、属格の複合語が禁じられているので、［janikartuḥ という］属格の複合語に拠ることは、それと矛盾する。Kātyāyana と Patañjali との書物に、崩れた語が書かれていることは、『ヴァールッティカ』そのもので、詳しく述べられている。長くなるのを恐れて、ここには書かない。</p><p>だから、識者の非難がないので、これらの言葉は、gāvī などの形の崩れた語の禁止を対象とするのではない。それゆえ、文法学の書物が、流れとして常住であることに根拠がないので、それからなる聖典を想定することが成り立たないから、ダルマを目的とすることは成り立たない。</p></div><div class="exp"><span class="lbl">解説</span><p>Pāṇini 自身の経が Pāṇini の規則に反しているという指摘は、『タントラヴァールッティカ』の有名な皮肉。</p></div>
+</div>
+<h3 class="sub-h" id="h3-3"><span class="snum">3.3</span>五つの目的の検討：保護・変更・伝承<span class="sk" lang="sa">रक्षोहागमाः</span></h3>
+<div class="mula" id="b28">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-8-2-4-4">科段 1.3.8.2.4.4</a> <span class="pgref">p.114</span></span>
+  <div class="src deva" lang="sa">नापि रक्षोहादीनि भाष्योक्तानि प्रयोजनानि, तेन हि ‘रक्षोहागमलघ्वसन्देहाः प्रयोजनम्’ इति मुख्यानि पञ्च प्रयोजनान्युक्त्वा त्रयोदशान्यानि गौणान्युक्तानि । तत्र रक्षा तावद्वैदिकानां वा पदानां? लौकिकानां वा? । नाद्यः; वाक्यरक्षणवत् पदरक्षणस्यापि अध्येतृप्रसिद्ध्यैव सिद्धेः । न हि व्याकरणेन वाक्यं व्याक्रियते, अपि तु पदमेव । अतश्च यथैव वाक्यं तेनारक्ष्यमाणमप्यध्येतृप्रसिद्ध्यैव रक्ष्यते तथा पदमपीति न वैदिकपदविनाशभीत्या व्याकरणप्रणयनोपपत्तिः । न द्वितीयः । लोकत एव सिद्धेः । व्याकरणस्यापि लोकप्रसिध्युपजीवित्वाच्च ।</div>
+  <div class="tr"><p>また、『バーシュヤ』に述べられた、「保護・変更（ūha）」などが、目的であるのでもない。というのも、彼は、「保護・変更・伝承・簡便さ・疑いのないことが、目的である」と、主要な五つの目的を述べてから、ほかの十三の二次的なものを述べている。</p><p>そのうち、保護は、まず、ヴェーダの語のか、それとも世俗の［語の］か。前者ではない。文の保護と同じように、語の保護も、学ぶ人々の周知だけによって、成り立つからである。というのも、文法学によって、文が分析されるのではなく、まさに語が［分析される］。だから、文は、それによって保護されなくても、学ぶ人々の周知だけによって保護される。それとまったく同じように、語も［保護される］ので、ヴェーダの語が損なわれることを恐れて、文法学を著すことは、成り立たない。</p><p>後者でもない。まさに世間から、成り立つからである。また、文法学のほうが、世間の周知に依存するからでもある。</p></div>
+</div>
+<div class="mula" id="b29">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-8-2-4-5">科段 1.3.8.2.4.5</a> <span class="pgref">p.114</span></span>
+  <div class="src deva" lang="sa">तथोहस्यापि व्याकरणाधीनत्वं ऊहस्वरूपांशे वा? ऊह्यमानपदस्वरूपांशे वा? नाद्यः; मीमांसाव्युत्पादितन्यायैः मुख्यदृष्टार्थत्वादिभिरेव सिद्धेः । अन्त्यस्तु पूर्वोक्तवदेव लोकतः सिद्ध्या परिहर्तव्यः ।</div>
+  <div class="tr"><p>同じように、変更が文法学に依存することも、変更そのものの部分についてか、それとも、変更される語そのものの部分についてか。前者ではない。ミーマーンサーで論じられた原理である、「本来の、見られる目的をもつこと」などだけによって、成り立つからである。一方、後者は、前に述べたのとまったく同じように、世間から成り立つこととして、解消すべきである。</p></div>
+</div>
+<div class="mula" id="b30">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-8-2-4-6">科段 1.3.8.2.4.6</a> <span class="pgref">pp.114–115</span></span>
+  <div class="src deva" lang="sa">एवमागमोऽपि ‘ब्राह्मणेन निष्कारणो धर्मः षडङ्गो वेदोऽध्येयो ज्ञेयश्च’ इति स्मृतिरूपो न तावत्स्वरूपेणैव व्याकरणाध्ययनप्रयोजनम् । तस्य षडङ्गवेदाध्यापनविधायित्वेन प्रयोजनत्वानुपपत्तेः । नाप्यागमोक्तस्य धर्मज्ञानस्यैव व्याकरणाध्ययनप्रयोजनत्वाभिप्रायेण लक्षणया आगमप्रयोजनत्वोक्तिव्याख्यानाद्व्याकरणस्य धर्मप्रयोजनत्वाशङ्का । धर्मस्य साधुशब्दज्ञानप्रयोगादिरूपस्य तद्भिन्नस्य वा ज्योतिष्टोमादिरूपस्य निर्मूलत्वादिपूर्वोक्तयुक्त्यैव प्रयोजनत्वासम्भवात् । अथ स्वतन्त्रधर्मप्रयोजनत्वासम्भवेऽपि वेदवाक्यार्थरूपधर्मज्ञानोपयोगिपदाद्यन्वाख्यानद्वारा व्याकरणस्य धर्मप्रयोजनकत्वावसायादीदृशधर्मज्ञानप्रयोजनकत्वेनैव चानेनागमेन व्याकरणाध्ययनविधानाल्लक्षणया आगमप्रयोजनोक्तिव्याख्योपपत्तेः व्याकरणस्य धर्मप्रयोजनत्वमाशङ्क्येत ।</div>
+  <div class="tr"><p>同じように、伝承（āgama）も、「バラモンは、理由なしに、ダルマ、すなわち六補助学をともなうヴェーダを、学習すべきであり、また知るべきである」というスムリティの形をとるもので、まず、それ自体で、文法学の学習の目的であるのではない。それは、六補助学をともなうヴェーダの学習を規定するものなので、目的であることが成り立たないからである。</p><p>また、「伝承に述べられたダルマの知だけが、文法学の学習の目的である」という意図によって、間接表示によって、「伝承が目的である」と述べることを説明して、文法学が、ダルマを目的とすると疑うのでもない。正しい語の知や使用などの形のダルマ、あるいは、それとは別の、ジョーティシュトーマなどの形のものは、根がないことなどの、前に述べた道理だけによって、目的であることがありえないからである。</p><p>【問】それでは、独立したダルマを目的とすることはありえないとしても、「ヴェーダの文の意味の形をとるダルマの知に役立つ、語などの説明を通じて、文法学は、ダルマを目的とする」と確定されるから、このようなダルマの知を目的とするものとしてだけ、この伝承によって、文法学の学習が規定される。だから、間接表示によって、「伝承が目的である」と述べることを説明することが成り立つので、文法学は、ダルマを目的とすると疑われる。</p></div>
+</div>
+<div class="mula" id="b31">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-8-2-4-6">科段 1.3.8.2.4.6</a> <span class="pgref">p.115</span></span>
+  <div class="src deva" lang="sa">तत्रैवं तावत्परिहृतं न्यायसुधाकृता—उदाहृतवचने षडङ्गो वेदोऽध्येयो धर्मो ज्ञेयश्चेत्यन्वये सति चशब्दस्वारस्याद्धर्मज्ञानस्यापि क्रत्वनुष्ठानौपयिकत्वेन वेदाध्ययनवद्विधेयत्वावगमान्न तावदत्र धर्मज्ञानस्य षडङ्गवेदाध्ययनप्रयोजनत्वावगमः । न चैवं विधेयानेकत्वनिमित्तो वाक्यभेदः । पौरुषेयत्वेनात्र वाक्यभेदस्यादोषात् । प्रत्युत निष्कारणशब्देनाप्रयोजनत्वाभिधानात् तस्य च श्रेयःसाधनत्ववाचिधर्मपदेनान्वयाद्वेदस्यापि च सप्रयोजनत्वावगमेन तत्रानन्वयात्षडंगेनैवान्वयावगतेः व्याकरणस्यानेनागमेन विपरीतं निष्प्रयोजनत्वमेवावगम्यते । अतश्च सत्यपि वेदवाक्यार्थज्ञानोपयोगिपदान्वाख्यानद्वारा व्याकरणस्य धर्मप्रयोजनकत्वे एतदागमोक्तत्वाभावान्नैतस्य प्रयोजनेषु पाठो युज्यते ।</div>
+  <div class="tr"><p>それについて、まず、『ニヤーヤスダー』の作者は、次のように解消している。</p><p>例に挙げた言葉では、「六補助学をともなうヴェーダを学習すべきであり、また、ダルマを知るべきである」という連関があれば、「また（ca）」の語が自然である。だから、ダルマの知も、祭式の実行の手段なので、ヴェーダの学習と同じように、規定されるものであると知られるから、まず、ここでは、ダルマの知が、六補助学をともなうヴェーダの学習の目的であるとは、知られない。</p><p>【問】そうであれば、規定されるものが複数であることを機縁とする、文分裂がある。</p><p>【答】そうではない。［スムリティは］人の作なので、ここでは、文分裂は瑕疵ではないからである。</p><p>むしろ、「理由なしに（niṣkāraṇa）」の語によって、目的のないことが述べられており、それは、至福の実現手段であることを表示する「ダルマ」の語と連関せず、ヴェーダも、目的をもつことが知られるので、それとも連関しないから、六補助学だけと連関すると知られる。だから、文法学は、この伝承によって、逆に、まさに目的のないことが知られる。だから、ヴェーダの文の意味の知に役立つ、語の説明を通じて、文法学がダルマを目的とするとしても、この伝承に述べられていないので、これを、諸目的の中に挙げることは、適切でない。</p></div>
+</div>
+<div class="mula" id="b32">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-8-2-4-6">科段 1.3.8.2.4.6</a> <span class="pgref">p.115</span></span>
+  <div class="src deva" lang="sa">वस्तुतस्तु प्रातिशाख्यवत्सामस्त्येन पदान्वाख्यानस्याप्यकरणान्न तद्वारापि धर्मप्रयोजनत्वावगम इति ।</div>
+  <div class="tr"><p>［しかし］じつのところは、プラーティシャーキヤとは違って、語の説明も全体としては行っていないので、それを通じても、ダルマを目的とするとは知られない、と。</p></div>
+</div>
+<div class="mula" id="b33">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-8-2-4-6">科段 1.3.8.2.4.6</a> <span class="pgref">p.115</span></span>
+  <div class="src deva" lang="sa">अत्र त्विदं वक्तव्यम्—ज्ञानस्य प्रमाणवस्तुपरतन्त्रत्वेन पुरुषकृत्यसाध्यस्य कथं विधेयत्वोपपत्तिः? । अथ स्वरूपेणाविधेयस्यापि क्रत्वङ्गताबोधनफलक एव विधिरभ्युपगम्यते तथापि सामर्थ्यत एव प्रातिशाख्यवत्क्रतुजननसिद्धेर्विधिवैफल्यम् । न च क्रतोरन्यदुपस्थापकमप्यस्ति, तस्माद्धर्मज्ञानस्याविधेयत्वात्षडंगवेदाध्ययनफलत्वेनैवात्र सङ्कीर्तनम् । न चैवं चशब्दानुपपत्तिः । प्रयोजनप्रयोजनीभूतक्रियाद्वयसमुच्चयार्थत्वेनापि तदुपपत्तेः । निष्कारणशब्दश्चायमपौरुषेयत्ववचनो प्रयोगित्वाद्वेदेन न सम्बध्यते इति न तद्वशेनापि निष्प्रयोजनत्वलाभः ।</div>
+  <div class="tr"><p>これについては、次のように言うべきである。知は、認識根拠と事物とに依存するので、人の作用によって実現されるべきものではないのに、どうして、規定されるものであることが成り立つのか。</p><p>【問】それでは、それ自体としては規定されないものについても、祭式の補助要素であることを知らせることを果報とする、規定だけを認める。</p><p>【答】それでも、能力だけから、プラーティシャーキヤと同じように、祭式を生み出すことが成り立つので、規定は無駄である。また、祭式を心に現れさせるほかのものがあるのでもない。だから、ダルマの知は規定されるものではないので、六補助学をともなうヴェーダの学習の果報としてだけ、ここに言及されている。</p><p>【問】そうであれば、「また」の語が成り立たない。</p><p>【答】そうではない。目的と、目的をもつものとなった、二つの行為を併合することを意味するものとしても、それが成り立つからである。一方、この「理由なしに」の語は、人の作でないことを述べるものであり、適切さから、ヴェーダと結びつくので、それの力によっても、［六補助学に］目的のないことは得られない。</p></div>
+</div>
+<div class="mula" id="b34">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-8-2-4-6">科段 1.3.8.2.4.6</a> <span class="pgref">pp.115–116</span></span>
+  <div class="src deva" lang="sa">अत एवं परिहर्तव्यम्—नात्र षडंगपदेन व्याकरणादिग्रन्थानामुपादानम्, तद्धि यदि पदान्वाख्यानद्वारा धर्मोपयोगफलवत्वज्ञापनार्थं, तदा तस्य लौकिकप्रमाणसिद्धत्वाद्विधिवैयर्थ्यम् । अथोपायान्तरेणापि तत्सिद्धेर्नियमार्थो विधिरित्युच्यते, ततो नियमस्य दृष्टार्थत्वाभावादभ्युदयकारित्वरूपादृष्टार्थत्वस्य च श्रुतिकल्पनं विनाऽनुपपत्तेः । कल्प्यश्रुतेरादिमद्व्याकरणादिविषयत्वेऽनित्यसंयोगः । न च षडङ्गपदान्यथानुपपत्यैव तस्य प्रवाहनित्यत्वकल्पनं, गौरवप्रसङ्गात् । षडङ्गपदं तु श्रुत्यादिविनियोजकप्रमाणषट्कपरं वार्तिक एव व्याख्यातम् । न च तस्य वेदाध्ययनविधिनैव सिद्धेः पृथग्ग्रहणवैयर्थ्यम् । विविक्तश्रुत्यादिस्वरूपतत्प्रामाण्यप्रकारज्ञानपूर्वकमेवाधीताद्वेदादर्थज्ञानस्य कर्माङ्गत्वकल्पनेन तत्सार्थक्योपपत्तेः । तस्मान्नागमोक्तधर्मज्ञानस्य प्रयोजनत्वादागमप्रयोजनकत्वम् । अत एव आगमस्य प्रयोजनत्वासम्भवेऽपि षडङ्गाध्ययनविधायित्वात् व्याकरणप्रयोजनकत्वोपपत्तेः भाष्यस्थं प्रयोजनपदं प्रयोजकत्वपरमिति व्याख्यातॄणां व्याख्याप्यपास्ता । व्याकरणाध्ययनविधायकश्रुतेरनित्यसंयोगप्रसङ्गात् । रक्षादौ प्रयोजनत्वपरस्य सकृदुच्चरितस्य प्रयोजनपदस्य प्रयोजकत्वपरत्वे वैरूप्यप्रसङ्गाच्च ।</div>
+  <div class="tr"><p>だから、次のように解消すべきである。ここでは、「六補助（ṣaḍaṅga）」の語によって、文法学などの書物を取り上げるのではない。というのも、それが、もし、語の説明を通じて、ダルマに役立つという果報をもつことを知らせるためなら、そのときは、それは世俗の認識根拠によって成り立っているので、規定が無駄になってしまう。</p><p>【問】ほかの手段によっても、それが成り立つので、制限のための規定である。</p><p>【答】［そう言うなら］そのときは、制限は、見られる目的をもつことがなく、繁栄をもたらすことの形の、未見の目的をもつことは、聖典を想定することなしには成り立たないからである。そして、想定されるべき聖典が、始まりのある文法学などを対象とするなら、無常のものとの結びつきになる。</p><p>また、「六補助」の語が、ほかの仕方では成り立たないことだけによって、それが流れとして常住であると想定するのでもない。煩雑さに陥るからである。一方、「六補助」の語は、明言をはじめとする、配属する六つの認識根拠を意味する、と『ヴァールッティカ』そのもので説明されている。</p><p>【問】それは、ヴェーダの学習の規定だけによって成り立つので、別に取り上げることは、無駄である。</p><p>【答】そうではない。明言などそのものと、それが認識根拠である仕方とを、分別して知ることを前提としてだけ、学習されたヴェーダから生じる意味の知が、行為の補助要素であると想定することによって、それが意味をもつことが成り立つからである。</p><p>だから、伝承に述べられたダルマの知が、目的であるので、伝承が目的をもつのではない。</p><p>だからこそ、「伝承は、目的であることがありえないとしても、六補助学の学習を規定するものなので、文法学を引き起こすものであることが成り立つから、『バーシュヤ』にある『目的（prayojana）』の語は、『引き起こすもの』を意味する」という、解説者たちの説明も、退けられた。文法学の学習を規定する聖典が、無常のものとの結びつきに陥るからである。また、「保護」などについては「目的」を意味し、一度だけ発せられた「目的」の語が、「引き起こすもの」を意味するなら、［一語の働きの］不均等に陥るからでもある。</p></div>
+</div>
+<h3 class="sub-h" id="h3-4"><span class="snum">3.4</span>簡便さと、疑いの除去<span class="sk" lang="sa">लाघवासन्देहौ</span></h3>
+<div class="mula" id="b35">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-8-2-4-7">科段 1.3.8.2.4.7</a> <span class="pgref">pp.116–117</span></span>
+  <div class="src deva" lang="sa">यदपि लाघवं लक्षणेन शब्दज्ञानस्य प्रयोजनमित्युक्तम्, तदप्यलौकिकसंज्ञापरिभाषादिनिबद्धैर्धातुपाठादिभिः अत्यन्तविषमैश्च भाष्यवार्तिकादिभिः विपरीतगौरवाश्रयणादसम्बद्धम् । यदपि ‘स्थूलपृषतीमनड्वाहीमालभेत’ इति विधौ स्थूला चासौ पृषती चेति कर्मधारयः, स्थूलानि पृषन्ति यस्याः सेति बहुव्रीहिर्वेति सन्देहे व्याकरणविहितस्वरेणैव निश्चयः । तथाहि—कर्मधारयपक्षे ‘अन्त’ इत्यनुवर्तमाने ‘समासस्य’ इति सूत्रेणौत्सर्गिकेऽन्तोदात्तत्वे विहिते ‘अनुदात्तं पदमेकवर्जम्’ इति सूत्रेण पूर्वेषां चतुर्णामपि अचामनुदात्तः स्यात् । तथा च पृषतीशब्देन मत्वर्थलक्षणया गोरेव बिन्दुमत्त्वान्वयात्स्थूलत्वस्यापि च तत्रैवान्वयात् स्थूला बिन्दुमती च गौर्यागसाधनमित्यर्थः सिद्ध्यति ।</div>
+  <div class="tr"><p>また、「簡便さ、すなわち、規則（lakṣaṇa）によって語を知ることが、目的である」と言われた、それも、世俗にない術語や解釈規則などで綴られた、語根表などと、はなはだ難しい『バーシュヤ』『ヴァールッティカ』などとによって、逆に、煩雑さに拠ることになるので、つじつまが合わない。</p><p>また、［次のように述べられている］。「sthūlapṛṣatī（大きな斑の）の牝牛を捕らえるべし」という規定で、「大きくて、斑のある（pṛṣatī）もの」という karmadhāraya［複合語］か、それとも、「大きな斑をもつもの」という bahuvrīhi［複合語］か、という疑いがあるとき、文法学が規定する抑揚だけによって、決定がある。</p><p>すなわち、karmadhāraya の主張では、「末尾が［高い］」という［句］が続いている、「複合語の」（Pāṇini 6.1.223）という経によって、一般則として、末尾が高い抑揚（antodātta）であることが規定されているとき、「一つを除いて、語は低い（anudātta）」（同6.1.158）という経によって、前の四つの母音も、低くなろう。そうであれば、「pṛṣatī」の語によって、所有の意味の間接表示によって、牛だけが「斑をもつ」と連関し、また、「大きいこと」も、そこだけに連関するので、「大きくて、斑をもつ牛が、祭祀の実現手段である」という意味が成り立つ。</p></div><div class="exp"><span class="lbl">解説</span><p>karmadhāraya は「大きな・斑の［牛］」、bahuvrīhi は「大きな斑のある［牛］」。Pāṇini の抑揚規則によって、どちらの複合語かがわかる。</p></div>
+</div>
+<div class="mula" id="b36">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-8-2-4-7">科段 1.3.8.2.4.7</a> <span class="pgref">p.117</span></span>
+  <div class="src deva" lang="sa">बहुव्रीहौ तु ‘बहुव्रीहौ प्रकृत्या पूर्वपदम्’ इति सूत्रेण सामान्यविहितान्तोदात्तत्वबाधेन पूर्वपदस्य प्रकृतिस्वरविधानात् स्थूलशब्दगतलकारोत्तराकारे उदात्तस्वरः प्राप्नोति, तदा च स्थौल्यस्य पृषत्स्वेवान्वयात्स्थूलबिन्दुमती स्वतः स्थूलाऽस्थूला वा गौः यागसाधनमित्यर्थः सिध्यति । तत्र लकारोत्तराकारोदात्तत्वपाठाद्बहुव्रीह्यनुसारिस्वरेणार्थनिश्चय इत्यसंदेहोऽपि व्याकरणप्रयोजनमित्युक्तम् । तदप्ययुक्तम् । यथाहि वाक्यार्थसन्देहो मीमांसान्यायमूलकव्याख्ययैवापनीयते, एवमयं पदार्थसन्देहोऽप्यर्थप्रकरणादिनिर्णयोपायमूलकव्याख्ययैवापनीयते । दृष्टश्च लक्षणसन्देहे वैयाकरणानामपि व्याख्यानतो निर्णयः, ‘व्याख्यानतो विशेषप्रतिपत्तिर्न हि सन्देहादलक्षणम्’ इति महाभाष्योक्तेः । अतश्चार्थप्रकरणादिभिरेव पदार्थनिर्णयस्याप्युपपत्तेर्न व्याकरणावगतस्वरेणार्थनिश्चयः । नचैवं स्वरपाठानर्थक्यम् । ब्रह्मयज्ञजपमन्वपाठाद्यङ्गत्वेनार्थवत्वोपपत्तेः । तस्मान्नासन्देहोऽपि प्रयोजनम् ।</div>
+  <div class="tr"><p>一方、bahuvrīhi では、「bahuvrīhi では、前の語が、本来の［抑揚を保つ］」（同6.2.1）という経によって、一般的に規定された、末尾の高いことを取り消して、前の語に、本来の抑揚が規定されるので、「sthūla」の語にある、l 音の後の a 音に、高い抑揚が得られる。そしてそのとき、「大きいこと」は、斑だけに連関するので、「大きな斑をもつ牛が、自らは大きくても、大きくなくても、祭祀の実現手段である」という意味が成り立つ。そこでは、l 音の後の a 音が高く読まれているので、bahuvrīhi に従う抑揚によって、意味が決定される。だから、疑いのないことも、文法学の目的である、と述べられている。</p><p>それも、正しくない。というのも、文の意味の疑いが、ミーマーンサーの原理を根とする説明だけによって除かれるのと同じように、この語の意味の疑いも、意味や文脈などの決定手段を根とする説明だけによって、除かれるからである。また、規則についての疑いがあるときには、文法家たちにも、説明によって決定することが見られる。「説明によって、特殊なものの理解がある。疑いがあるからといって、規則でないのではない」と、『マハーバーシュヤ』に述べられているからである。</p><p>だから、意味や文脈などだけによって、語の意味の決定も成り立つので、文法学から知られる抑揚によって、意味を決定するのではない。</p><p>【問】そうであれば、抑揚の読誦が無意味である。</p><p>【答】そうではない。梵の祭式・低唱・マントラの読誦などの補助要素として、意味をもつことが成り立つからである。</p><p>だから、疑いのないことも、目的ではない。</p></div>
+</div>
+<div class="mula" id="b37">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-8-2-4-7">科段 1.3.8.2.4.7</a> <span class="pgref">pp.117–118</span></span>
+  <div class="src deva" lang="sa">यत्तु कैश्चिदनड्वाहीपदरहितमेव वाक्यमुदाहृत्य कर्मधारयपक्षे पृषतीति शब्दस्य हरिणीरूपजात्यन्तरवाचित्वमङ्गीकृत्य तेन प्राकृतछागजातिबाधः, बहुव्रीहिपक्षे तु स्थूलबिन्दुमत्तारूपगुणमात्रविधानेन न प्राकृतछागजातिबाध इति सन्देहमुपन्यस्याद्युदात्तस्वरपाठेन निर्णयमभिधायास्मदुक्तरीत्यैव दूषणमभिहितम् । तत्, महाभाष्ये न्यायसुधायां च अनड्वाहीपदयुक्तस्यैव वाक्यस्य पाठात्तेन च गोरूपजात्यंतरविधानेन पक्षद्वयेऽपि प्राकृतछागजातिबाधात् लकारोत्तराकारे चोदात्तस्वरपाठेनाद्युदात्तस्वरपाठाभावान्न केवलं महाभाष्याज्ञाननिबन्धनम्, अपि तु स्वग्रन्थाज्ञाननिबन्धनमपीत्युपेक्षणीयम् ।</div>
+  <div class="tr"><p>ところで、ある人々は、「牝牛（anaḍvāhī）」の語を欠く文だけを例に挙げて、「karmadhāraya の主張では、『pṛṣatī』という語が、［斑のある］雌鹿の形の、別の類を表示すると認めて、それによって、基本祭にある山羊の類が取り消される。一方、bahuvrīhi の主張では、大きな斑をもつことの形の属性だけを規定するので、基本祭にある山羊の類は取り消されない」という疑いを提示して、語頭の高い抑揚の読誦によって決定を述べ、我々が述べたのとまったく同じ仕方で、批判を述べた。</p><p>それは、『マハーバーシュヤ』と『ニヤーヤスダー』とに、「牝牛」の語をもつ文だけが読まれており、それによって、牛の形の別の類が規定されるので、二つの主張のどちらでも、基本祭にある山羊の類は取り消されるから、また、l 音の後の a 音に高い抑揚が読まれているので、語頭の高い抑揚の読誦がないから、ただ『マハーバーシュヤ』を知らないことによるだけでなく、自らの［学派の］書物を知らないことにもよるので、無視すべきである。</p></div>
+</div>
+<div class="mula" id="b38">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-8-2-4-7">科段 1.3.8.2.4.7</a> <span class="pgref">p.118</span></span>
+  <div class="src deva" lang="sa">तदेवं मुख्यपञ्चप्रयोजनासम्भवे आनुषङ्गिकाणां त्रयोदशप्रयोजनानां व्याकरणाध्ययनप्रयोजकत्वस्य कृष्णलेषु मुख्यवितुषीभावासम्भवे आनुषङ्गिकनियमादृष्टस्यावघातप्रयोजकत्ववद्दूरापेतत्वात् । यथाकथंचित्प्रयोजकत्वांगीकारेऽपि वा तद्दूषणं वार्त्तिक एव प्रपञ्च्यते । तत्सिद्धं प्रयोजनासम्भवादपि नियमवैयर्थ्यम् ।</div>
+  <div class="tr"><p>だから、このように、主要な五つの目的がありえないとき、付随的な十三の目的が、文法学の学習を引き起こすものであることは、kṛṣṇala（金の小粒）について、本来の籾殻を除くことがありえないとき、付随的な、制限の未見のものが、搗くことを引き起こすもの［でない］のと同じように、はるかに遠い。あるいは、どうにかして、引き起こすものであると認めるとしても、それの批判は、『ヴァールッティカ』そのもので、詳しく述べられている。</p><p>だから、目的がありえないことからも、制限が無駄であることが成り立った。</p></div>
+</div>
+</section>
+<section id="s4" class="wrap">
+  <div class="sec-head"><span class="sec-no">4</span><h2>文法学の論題（4）前主張：ヴェーダや道理と矛盾する</h2><span class="sub"><span class="ia" lang="sa">वेदन्यायविरोधः</span> <span class="pg">pp.118–120</span> <a href="../mimamsakaustubha-kadan.html#k1-3-8-2-5">科段 1.3.8.2.5</a></span></div>
+<h3 class="sub-h" id="h4-1"><span class="snum">4.1</span>語の派生がヴェーダと食い違う<span class="sk" lang="sa">वेदविरोधः</span></h3>
+<div class="mula" id="b39">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-8-2-5">科段 1.3.8.2.5</a> <span class="pgref">p.118</span></span>
+  <div class="src deva" lang="sa">प्रत्यक्षवेदादिविरोधश्चास्य स्फुटोऽवगम्यते । ‘दृष्टं साम’ इत्यधिकारात् ‘कलेर्ढक्’ ‘वामदेवाड्ड्यड्ड्यौ’ इति सूत्रेण कलिना वामदेवेन वा दृष्टं कालेयं, वामदेव्यं, इति रूपानुगमात् दर्शननिमित्तत्वप्रतीतेर्वेदे च ‘यदकालयत्तत्कालेयस्य कालेयत्वम्’ इत्येतस्मात् ‘आपो वा ऋत्वियमार्छन्, तासां वायुः पृष्ठे व्यवर्तत, ततो वामं वसु समभवत्, तन्मित्रावरुणौ पर्यपश्यतां, तावब्रूतां वामं मर्त्यं इदं देवेभ्योऽजनि तस्माद्वामदेव्यम्’ इत्येतस्माच्चार्थवादात्कालेयशब्दस्यासुरोत्कालनक्रियानिमित्तत्वप्रतीतेः, वामदेव्यशब्दस्य च वामं देवेष्विति समभिव्याहृतपदद्वयोच्चारणक्रियानिमित्तत्वप्रतीतेः वेदविरोधे सति व्याकरणमप्रमाणम् ।</div>
+  <div class="tr"><p>また、これ（文法学）が、知覚できるヴェーダなどと矛盾することは、明らかに知られる。</p><p>「見られた sāman は」（Pāṇini 4.2.7）という部門から、「Kali からは ḍhak が」（4.2.8）「Vāmadeva からは、ḍyat と ḍya とが」（4.2.9）という経によって、「Kali が見た Kāleya」「Vāmadeva が見た Vāmadevya」と、語形を導くので、「見ること」を機縁とすると理解される。</p><p>しかしヴェーダでは、「追い払った（akālayat）こと、それが、Kāleya の Kāleya たるゆえんである」（『ターンディヤ・ブラーフマナ』8.3.1）というこれと、「じつに、水は、時節に至った。それらの背に、風が動いた。それから、うるわしい（vāma）富が生じた。それを、Mitra と Varuṇa とが見た。二人は言った。『うるわしいもの、死すべき者よ、これは神々のために生じた』と。だから Vāmadevya である」（同7.8.1）というこれという、意義説明から、「Kāleya」の語は、阿修羅を追い払う行為を機縁とし、また、「Vāmadevya」の語は、「vāmaṃ deveṣu（うるわしいものが、神々に）」と共に述べられた、二語を発する行為を機縁とすると理解される。だから、ヴェーダとの矛盾があるので、文法学は認識根拠ではない。</p></div>
+</div>
+<h3 class="sub-h" id="h4-2"><span class="snum">4.2</span>文法家の文の理論：文そのものに表示能力がある<span class="sk" lang="sa">वाक्यशक्तिवादः</span></h3>
+<div class="mula" id="b40">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-8-2-5">科段 1.3.8.2.5</a> <span class="pgref">pp.118–119</span></span>
+  <div class="src deva" lang="sa">तथा न्यायविरोधश्च वाक्यस्य वाक्यार्थे शक्त्यङ्गीकारे प्रसज्यते । तथाहि—वैयाकरणास्तावदेवं प्रतिपादयन्ति । यत्र वक्तृवाक्यप्रयोगानन्तरं श्रोतृप्रवृत्तिं दृष्ट्वा व्युत्पित्सुस्तावत्संपूर्णे वाक्ये विशिष्टवाक्यार्थविषयिणीं शक्तिं प्रथमतो निश्चिनोतीत्यविवादम् । पश्चादावापोद्वापाभ्यां प्रत्येकपदनिष्ठैव शक्तिः, न तु तत्पदघटितवाक्यनिष्ठा । तत्पदघटितानां वाक्यानां अनन्तत्वेनानन्तशक्तिकल्पनापत्तिरित्येवं प्रत्येति । अतश्च पश्चाल्लाघवतर्कसहकृततत्पदनिष्ठशक्तिग्रहेण वाक्यशक्तिग्रहो यद्यपि मिथ्येत्याभाति, तथापि तस्य प्रथमोत्पन्नत्वेनासञ्जातविरोधित्वादुपजीव्यत्वाच्च प्रमात्वमेवावधारयति । तत्र च द्वयी गतिः अखण्डमेव वाक्यं वर्णव्यङ्ग्यम् एकः पटः इतिवदेकं वाक्यमित्यबाधितप्रतीतेः सत्त्वात्तदेव च विशिष्टार्थे शक्तं तत्र च पदवर्णादीनामसतामेव वाक्यान्तरावयवसारूप्यमात्रेणावभासः, न तु वस्तुतोऽवस्थानम् । प्रकृतिप्रत्ययादिरूपेण व्याकरणव्याख्यानमपि कल्पितरूपस्यैव पदादेः पारमार्थिकत्वाभावेऽपि न विरुध्यते । अथ वा आनुपूर्वीविशेषविशिष्टानि पदान्येव वाक्यं, तस्यैव वाक्यार्थे शक्तिः, न तु लाघवतर्कसहकृतापि पदार्थे, एवं पदानाम् । अन्यथा ‘दधीदं’ ‘विष्णोऽव’ इत्यादौ ह्रस्वेकारयुक्तस्यैव इदं दधिपदद्वयस्य प्रत्येकं पदार्थे शक्तिग्रहात्संवियुक्तप्रयोगे च ह्रस्वेकारप्रयोगाभावेन पदार्थानुपस्थितौ तत्संसर्गबोधकत्वानुपपत्तेः । एवं ‘विष्णो अव’ इत्यत्र प्रत्येकशक्तिग्रहे ‘विष्णोऽव’ इत्यत्राकारलोपे सति पदार्थानुपस्थितौ तत्संसर्गबोधानुपपत्तिर्द्रष्टव्या । न च तत्रादेशेन स्थानिनमनुमाय तेन पदार्थोपस्थितिः । स्थानिनां व्याकरणभेदेनाननुगतत्वाद्व्यभिचारेण ह्रस्वेकारान्तपदद्वयस्यैव नियमेनानुपपत्तेः । अतस्तत्र तावदवश्यं वाक्यस्यैव वाक्यार्थे शक्तिः कल्प्येति सर्वत्र तथैव स्वीकर्तव्यम् । वाक्यशक्तिग्रहश्च प्रत्येकपदशक्तिग्रहाभावे ‘गामानय’ इत्यतो वाक्यार्थबोधस्याजायमानत्वात् पदशक्तिग्रहसत्त्वे च अपूर्ववाक्यश्रवणे ऽपि झटिति वाक्यार्थबोधस्य जायमानत्वादन्वयव्यतिरेकाभ्यां पदशक्तिग्रहजन्य इत्यध्यवसीयते । अतश्च ‘भू सत्तायाम्’ इत्यादिपदार्थान्वाख्यानमपि कारणीभूतपदशक्तिविषयत्वान्न विरुध्यत इति ।</div>
+  <div class="tr"><p>また、文が文の意味について表示能力をもつと認めるなら、道理との矛盾にも陥る。すなわち、文法家たちは、まず、次のように説く。</p><p>話し手が文を用いた直後に、聞き手の発動を見て、［語を］学ぼうとする者は、まず、完全な文について、限定された文の意味を対象とする表示能力を、最初に決定する。このことに異論はない。その後、［語の］入れ替えによって、「表示能力は、一つ一つの語だけに宿り、その語からなる文に宿るのではない。その語からなる文は無数なので、無数の表示能力を想定することになってしまうから」と、このように理解する。</p><p>だから、後の、簡潔さという吟味に助けられた、それぞれの語に宿る表示能力の把握によって、文の表示能力の把握は、たしかに、誤りであるように見える。しかしそれでも、それは、最初に生じたもので、矛盾がまだ生じておらず、また、［後の把握が］依存するものなので、まさに正しい認識であると確定する。</p><p>そこで、二つの道がある。［第一は］まさに分割できない（akhaṇḍa）文が、音素によって顕わされる。「一つの布」というのと同じように、「一つの文」という、取り消されない理解があるからである。そして、それだけが、限定された意味について表示能力をもち、そこでは、語や音素などは、まさに存在しないのに、ほかの文の部分との相似だけによって現れるのであって、実際に存在するのではない。語幹や接辞などの形による、文法学の説明も、まさに想定された形の、語などが、究極の意味では存在しなくても、矛盾しない。</p><p>あるいは、［第二は］特定の順序に限定された語だけが、文であり、それだけが、文の意味について表示能力をもつのであって、簡潔さという吟味に助けられても、語が語の意味について、［表示能力をもつの］ではない。</p><p>そうでなければ、「dadhīdam（この凝乳は）」「viṣṇo 'va（Viṣṇu よ、守れ）」などで、短い i 音と結びついた「idam」と「dadhi」との二語の、それぞれについてだけ、語の意味についての表示能力を把握するので、連声（saṃhitā）で結びついた用法では、短い i 音が用いられないから、語の意味が心に現れず、それらの連関を知らせるものであることが、成り立たないからである。同じように、「viṣṇo ava」というここで、それぞれの表示能力を把握すれば、「viṣṇo 'va」というここでは、a 音が消えているので、語の意味が心に現れず、それらの連関の理解が成り立たない、と見るべきである。</p><p>【問】そこでは、代わりの音（ādeśa）によって、元の音（sthānin）を推論して、それによって、語の意味が心に現れる。</p><p>【答】そうではない。元の音は、文法書の違いによって一貫しないので、逸脱するから、短い i 音で終わる二語だけが、必ず［推論されること］が、成り立たないからである。</p><p>だから、そこでは、まず、文だけに、文の意味についての表示能力を、必ず想定しなければならないので、すべての場合に、まったく同じように認めるべきである。</p><p>そして、文の表示能力の把握は、一つ一つの語の表示能力の把握がなければ、「牛を連れて来い」というこれから、文の意味の理解が生じず、語の表示能力の把握があれば、新しい文を聞いても、ただちに文の意味の理解が生じるので、随伴と排除とによって、語の表示能力の把握から生じる、と決定される。だから、「bhū は、あることについて」などの、語の意味の説明も、原因となった、語の表示能力を対象とするので、矛盾しない、と。</p></div><div class="exp"><span class="lbl">解説</span><p>Bhartṛhari 以来の「文スポータ（分割できない文）」の理論。第一の道はスポータ説、第二の道は語の並びとしての文に能力を認める説。</p></div>
+</div>
+<h3 class="sub-h" id="h4-3"><span class="snum">4.3</span>分割できない文の退け<span class="sk" lang="sa">अखण्डवाक्यनिरासः</span></h3>
+<div class="mula" id="b41">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-8-2-5-1">科段 1.3.8.2.5.1</a> <span class="pgref">pp.119–120</span></span>
+  <div class="src deva" lang="sa">तदेतत् न्यायमूलत्वात् न्यायस्य चाभासमानरूपतया मूलत्वासम्भवान्निराकर्तव्यम् । तथाहि—न तावदखण्डं वाक्यं वर्णव्यङ्ग्यम्तद्धि शुद्धवर्णव्यङ्ग्यम् । आनुपूर्वीविशिष्टवर्णव्यङ्ग्यं वा? नाद्यः सा रस इत्यादौ वर्णभेदाभावेन अर्थविशेषप्रतीत्यनापत्तेः । नान्त्यः आनुपूर्वीविशेषविशिष्टानामेव वर्णपदादीनां वाक्यत्वोपपत्तौ अखण्डवाक्यस्वीकारे प्रमाणाभावात् । अत एव च पदवर्णादिप्रतीतेः सकलजनानुभवसिद्धायाः भ्रान्तत्वकल्पनया अविद्यमानविषयत्वकल्पनमन्याय्यमेव । न च वाक्यान्तरावयवसारूप्येणासौ भ्रम इत्यपि सुवचम् । वाक्यान्तरावयवस्याप्यसत्यत्वेन तत्सारूप्यस्यानुपपत्तेः । न च लेख्यगवयाद्यवयवानां मुखादिरूपेणासत्यानामपि मुख्यगवयाद्यवयवमुखादिसारूप्यवत्प्रकृतेप्युपपद्येतेति वाच्यम् । लेख्यगवयाद्यवयवानां मुखादिरूपेणासत्यानामपि स्वरूपेण सत्यत्वात्सादृश्योपपत्तेः । प्रकृते तु वर्णपदादीनां स्वरूपेणाप्यसत्यत्वान्न तदुपपत्तिरिति वैषम्यम् । अत एव वैयाकरणैरपि ‘नायं पक्षः पारमार्थिक’ इत्युक्तम् ।</div>
+  <div class="tr"><p>これは、道理を根としており、また、その道理は、見せかけの形をとるので、［文法学の］根であることがありえないから、退けるべきである。</p><p>すなわち、まず、分割できない文が、音素によって顕わされるのではない。というのも、それは、ただの音素によって顕わされるのか、それとも、順序に限定された音素によってか。前者ではない。「sā」「rasaḥ」などで、音素に違いがないので、特定の意味の理解がないことになってしまうからである。後者でもない。特定の順序に限定された、音素や語などだけが、文であることが成り立つとき、分割できない文を認めることに、根拠がないからである。</p><p>だからこそ、語や音素などの、すべての人の経験によって成り立っている理解を、錯誤であると想定することによって、存在しないものを対象とすると想定することは、まさに理に合わない。</p><p>【問】ほかの文の部分との相似によって、この錯誤がある。</p><p>【答】それも、容易に言えない。ほかの文の部分も真実でないので、それとの相似が成り立たないからである。</p><p>【問】描かれた野牛などの部分は、口などの形としては真実でなくても、本物の野牛などの部分である口などとの相似がある。それと同じように、いまの場合も、成り立つであろう。</p><p>【答】そう言うことはできない。描かれた野牛などの部分は、口などの形としては真実でないとしても、それ自体（絵の具の線）としては真実なので、類似が成り立つからである。一方、いまの場合、音素や語などは、それ自体としても真実でないので、それは成り立たないから、事情が同じでない。</p><p>だからこそ、文法家たちも、「この主張は、究極の意味でのものではない」と述べている。</p></div><div class="exp"><span class="lbl">解説</span><p>「sā」「rasaḥ」は同じ音素を含む語の例。印刷のまま訳した（saraḥ「池」と rasaḥ「味」の対比が通例。試読）。</p></div>
+</div>
+</section>
+<section id="s5" class="wrap">
+  <div class="sec-head"><span class="sec-no">5</span><h2>文法学の論題（5）文の意味はどのように理解されるか</h2><span class="sub"><span class="ia" lang="sa">वाक्यार्थबोधप्रकारः</span> <span class="pg">pp.120–123</span> <a href="../mimamsakaustubha-kadan.html#k1-3-8-2-5-2">科段 1.3.8.2.5.2</a></span></div>
+<div class="mula" id="b42">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-8-2-5-2">科段 1.3.8.2.5.2</a> <span class="pgref">pp.120–121</span></span>
+  <div class="src deva" lang="sa">किञ्च पक्षद्वयेऽपि वाक्यशक्त्यङ्गीकारे उक्तयुक्त्या पदशक्तिग्रहस्य कारणत्वमवश्यं वक्तव्यम् । अतश्चावश्यकत्वेन पदशक्तिस्मरणादेव पदार्थोपस्थितिद्वारा वाक्यार्थबोधोपपत्तौ वाक्यशक्तिकल्पनं निष्प्रमाणकम् । न च ‘दधीदं’ ‘विष्णोऽव’ इत्यादौ वाक्यार्थानुपपत्तिरेव वाक्यशक्तिकल्पने प्रमाणमिति वाच्यम् । तवापि तत्र वाक्यार्थबोधानुपपत्तेस्तुल्यत्वात् । तत्रापि हि वाक्यशक्तिग्रहं प्रति अवयवशक्तिग्रहस्य कारणत्वमङ्गीक्रियते? न वा? अन्त्येऽवयवशक्तिग्रहाभावेऽपि वाक्यश्रवणात्तदर्थबोधापत्तिः । आद्ये ह्रस्वेकारान्तपदद्वयश्रवणाभावेन तद्गतशक्तिस्मरणाभावाद्वाक्यशक्तिग्रहानुपपत्तेः, यथाकथं चिच्छक्तिस्मरणाङ्गीकारे वा तदाश्रयपदस्मरणस्याप्युपपत्तेरवयवशक्तिमात्रेण विनैव वाक्यशक्तिं वाक्यार्थबोधोपपत्तिः । अत उभाभ्यामेवं परिहर्तव्यम्—आदेश एवैतादृशविषये स्थानिन उपस्थापकः । अत एवानधीतव्याकरणस्य स्थानिमत्वाज्ञाने दधिशब्दव्युत्पत्तिमतोऽपि दधीदमिति प्रयोगाच्छाब्दबोधो न जायते । न च व्याकरणभेदेन स्थानिनामननुगतत्वाद्व्यभिचारः शङ्क्यः व्यापकाननुगमस्य दोषरूपत्वेऽपि स्मारकाननुगमस्यादोषत्वात् । नह्येकसंबन्धिदर्शनेनापरसंबन्धिस्मरणे प्रतिसंबन्धी अनुगंतुं शक्यते । अपित्वननुगमे ऽपि यद्विषय एव संस्कारोद्बोधः तस्यैव स्मरणं, नान्यस्य । अतश्च यस्य यद्व्याकरणज्ञानं, यद्विषय एव संस्कारोद्बोधस्तस्य तद्विषये एव स्मरणसंभवान्नातिप्रसङ्ग इति सर्वमनवद्यम् । विस्तरेणैवैतन्निरूपितं तद्भूताधिकरणे वार्तिककृता । अतश्च पदानामेव पदार्थेषु शक्तिकल्पनाद्वाक्यार्थस्य च समभिव्याहारादेव लक्षणया भानोपपत्तेर्न तत्र वाक्यस्य शक्तिर्युक्ता ।</div>
+  <div class="tr"><p>さらに、二つの主張のどちらでも、文の表示能力を認めるなら、いま述べた道理によって、語の表示能力の把握が原因であることを、必ず言わなければならない。だから、避けられないものとして、語の表示能力の想起だけから、語の意味が心に現れることを通じて、文の意味の理解が成り立つので、文の表示能力を想定することは、根拠をもたない。</p><p>【問】「dadhīdam」「viṣṇo 'va」などで、文の意味が成り立たないことだけが、文の表示能力を想定することについての認識根拠である。</p><p>【答】そう言うことはできない。あなたにとっても、そこでは、文の意味の理解が成り立たないことが、等しいからである。</p><p>というのも、そこでも、文の表示能力の把握について、部分の表示能力の把握が原因であると認めるのか、認めないのか。後者なら、部分の表示能力の把握がなくても、文を聞くことから、それの意味の理解が生じてしまう。前者なら、短い i 音で終わる二語を聞かないので、それにある表示能力の想起がないから、文の表示能力の把握が、成り立たない。あるいは、どうにかして、表示能力の想起を認めるなら、それの拠り所である語の想起も成り立つので、部分の表示能力だけによって、まさに文の表示能力なしに、文の意味の理解が成り立つ。</p><p>だから、両者とも、次のように解消すべきである。このような対象については、代わりの音だけが、元の音を心に現れさせる。だからこそ、文法学を学んでおらず、元の音であることを知らない者には、「dadhi」の語の意味に通じていても、「dadhīdam」という用法から、言葉による理解は生じない。</p><p>【問】文法書の違いによって、元の音が一貫しないので、逸脱がある。</p><p>【答】そう疑うべきではない。遍充するものが一貫しないことは、瑕疵の形をとるとしても、想起させるものが一貫しないことは、瑕疵ではないからである。というのも、一方の関係項を見ることから、他方の関係項を想起するとき、相手の関係項を一貫させることはできない。しかし、一貫しなくても、あるものを対象とする潜在印象が目覚めること、それだけが想起され、ほかはそうではない。だから、ある人が、ある文法書を知り、それだけを対象とする潜在印象が目覚めるなら、その人には、それだけを対象とする想起がありうるので、広がりすぎることに陥らない。だから、すべて非難の余地がない。</p><p>これは、『ヴァールッティカ』の作者が、「それらとなったもの」の論題（1.1.25）で、まさに詳しく示した。</p><p>だから、語だけが、語の意味について表示能力をもつと想定するので、また、文の意味は、共に述べられることだけから、間接表示によって現れることが成り立つので、そこに、文の表示能力は、適さない。</p></div>
+</div>
+<h3 class="sub-h" id="h5-1"><span class="snum">5.1</span>連関は間接表示でも表せないのではないか<span class="sk" lang="sa">संसर्गस्य लक्षणानुपपत्तिः</span></h3>
+<div class="mula" id="b43">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-8-2-5-3">科段 1.3.8.2.5.3</a> <span class="pgref">p.121</span></span>
+  <div class="src deva" lang="sa">ननु वाक्यार्थः संसर्गः, न च तस्य लक्षणया भानं संभवति । तथाहि—स्वबोध्यसंबन्धो हि लक्षणा, सा च ज्ञातैव कारणं न स्वरूपसती ‘गङ्गायां घोष’ इत्यादौ प्रवाहसंबन्धज्ञानाभावे तीरानुपस्थितेः, तदत्र घटः शुक्ल इत्यादौ जातिगुणयोः तत्तत्पदबोध्ययोर्लक्ष्येणैकार्थसमवायसंबन्धेन यः संबन्धः स्वरूपसंबन्धरूपः, स किं ज्ञातो? न वा? आद्ये संबन्धज्ञानं प्रति संबन्धिज्ञानस्य कारणत्वाल्लक्षणाज्ञानात्पूर्वं एकार्थसमवायसंबन्धस्य ज्ञातत्वाभ्युपगमे तस्यानधिगतत्वाभावात्तत्र शब्दस्य प्रामाण्यानुपपत्तिः । अन्त्ये लक्षणाज्ञानाभावान्न तज्जन्यत्वं संसर्गरूपवाक्यार्थबोधस्य युक्तमिति चेत्—</div>
+  <div class="tr"><p>【問】文の意味は、連関（saṃsarga）である。そして、それが間接表示によって現れることは、ありえない。</p><p>すなわち、間接表示とは、自らによって知らされるものとの結びつきである。そして、それは、知られてこそ原因であって、それ自体としてあるだけでは、そうではない。「ガンジス川に牛飼いの村が」などで、流れとの結びつきの知がなければ、岸が心に現れないからである。</p><p>だから、ここで、「壺は、白い」などで、それぞれの語によって知らされる、類と属性とが、間接表示されるべきものと、「一つの事物に内属すること」という結びつきによって［もつ］、それ自体の結びつきの形をとる結びつき、それは、知られているのか、そうでないのか。前者なら、結びつきの知については、結びつくものの知が原因なので、間接表示の知より前に、「一つの事物に内属すること」という結びつきが知られていると認めれば、それは、［まだ］知られていないものではないから、そこで、言葉が認識根拠であることは成り立たない。後者なら、間接表示の知がないので、連関という形の文の意味の理解が、それから生じることは、適さない。</p></div>
+</div>
+<div class="mula" id="b44">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-8-2-5-4">科段 1.3.8.2.5.4</a> <span class="pgref">p.121</span></span>
+  <div class="src deva" lang="sa">सत्यं लक्षणानुपपत्तिरस्ति । अत एव समभिव्याहारनिमित्ता लाक्षणिकीत्यादिशास्त्रदीपिकाग्रन्था अपि न यथाश्रुता एव नीयन्ते । अपि तु शक्त्यभावेऽपि गम्यमानत्वपरतया । कथं तर्हि शक्तिलक्षणयोरभावे वाक्यार्थबोधः? तदुच्यते—पदानि तावत्पदार्थानेव शक्त्या लक्षणया वा प्रतिपादयन्ति, न तु वाक्यार्थम् । स तु पदजन्यपदार्थज्ञानेनैवाकांक्षायोग्यतासन्निधिज्ञानसहकृतेन ज्ञाप्यते । न तु तत्र शक्तिलक्षणान्यतरवृत्तिरूपपदव्यापारकल्पना, अन्यलभ्यत्वात् ।</div>
+  <div class="tr"><p>【答】たしかに、間接表示は成り立たない。だからこそ、「共に述べられることを機縁とする、間接表示による」などの『シャーストラディーピカー』の本文も、字面のとおりには解されない。そうではなく、表示能力がなくても理解されることを意味するものとして［解される］。</p><p>【問】それなら、表示能力と間接表示とがなければ、どうして、文の意味の理解があるのか。</p><p>【答】それを述べる。まず、語は、表示能力あるいは間接表示によって、語の意味だけを説き、文の意味を［説くの］ではない。一方、それ（文の意味）は、期待・適合・近接の知に助けられた、語から生じる語の意味の知だけによって知らされる。しかし、そこに、表示能力か間接表示かのどちらかの働きの形をとる、語の作用を想定することはない。ほかから得られるからである。</p></div><div class="exp"><span class="lbl">解説</span><p>Kumārila の「語義連関説（abhihitānvayavāda）」：語は語義を示し、語義が文の意味（連関）を理解させる。</p></div>
+</div>
+<h3 class="sub-h" id="h5-2"><span class="snum">5.2</span>Pārthasārathi の説：趣旨によって言葉のものとなる<span class="sk" lang="sa">तात्पर्यविषयत्वम्</span></h3>
+<div class="mula" id="b45">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-8-2-5-5">科段 1.3.8.2.5.5</a> <span class="pgref">p.122</span></span>
+  <div class="src deva" lang="sa">नन्वेवं पदानां पदार्थबोधमात्रेण व्यापारपर्यवसाने वाक्यार्थबोधस्य शब्दजन्यत्वाभावाद्वाक्यार्थस्याशाब्दत्वापत्तिः । अत्र न्यायरत्नाकरे पार्थसारथिः—पदार्थेषु पदानां पदार्थबोधजनकीभूतवृत्तिरूपव्यापारपर्यवसानेऽपि पदार्थबोधमात्रस्य प्रमाणान्तरसिद्धत्वेन निष्फलस्यानुद्देश्यत्वाद्वाक्यार्थबोधस्यैवातज्जन्यत्वेऽपि शब्दप्रयोगोद्देश्यत्वावगतेः शब्दस्य वाक्यार्थे तात्पर्यावगमात्तात्पर्यविषयत्वेन वाक्यार्थस्य शाब्दत्वोपपत्तिरिति ।</div>
+  <div class="tr"><p>【問】このように、語の作用が、語の意味を理解させるだけで完結するなら、文の意味の理解は、言葉から生じるのではないから、文の意味は、言葉によるもの（śābda）でないことになってしまう。</p><p>これについて、『ニヤーヤラトナーカラ』で、Pārthasārathi は［言う］。「語は、語の意味について、語の意味の理解を生み出すものとなった働きの形をとる作用が、完結するとしても、語の意味の理解だけは、ほかの認識根拠によって成り立っているので、果報がなく、目指されるものではない。だから、文の意味の理解だけが、それから生じないとしても、語の使用によって目指されると知られるので、語は、文の意味について趣旨（tātparya）をもつと知られるから、趣旨の対象として、文の意味は、言葉によるものであることが成り立つ」と。</p></div>
+</div>
+<div class="mula" id="b46">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-8-2-5-5">科段 1.3.8.2.5.5</a> <span class="pgref">p.122</span></span>
+  <div class="src deva" lang="sa">नचैतादृशतात्पर्यविषयत्वस्य शाब्दत्वप्रयोजकत्वे पदार्थानामनुद्देश्यत्वेन तदसम्भवादशाब्दत्वापत्तिः । तेषामपि शक्तिलक्षणान्यतरवृत्तिविषयत्वेन शाब्दत्वोपपत्तेः । नचैवं तात्पर्यस्यावृत्तिरूपत्वेन शाब्दत्वप्रयोजकाननुगमः शंक्यः । तात्पर्यस्यापि वृत्तित्वाङ्गीकारात् ।</div>
+  <div class="tr"><p>【問】このような、趣旨の対象であることが、言葉によるものであることをもたらすなら、語の意味は、目指されないので、それがありえないから、言葉によるものでないことになってしまう。</p><p>【答】そうではない。それらも、表示能力か間接表示かのどちらかの働きの対象として、言葉によるものであることが成り立つからである。</p><p>【問】そうであれば、趣旨は［語の］働き（vṛtti）の形をとらないので、言葉によるものであることをもたらすものが、一貫しない。</p><p>【答】そう疑うべきではない。趣旨も、働きであると認めるからである。</p></div>
+</div>
+<div class="mula" id="b47">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-8-2-5-5">科段 1.3.8.2.5.5</a> <span class="pgref">p.122</span></span>
+  <div class="src deva" lang="sa">अत एव न्यायसुधाकृतापि भावार्थाधिकरणादौ कृदन्तशब्दस्थले ऽवाच्यत्वेऽपि भावनायास्तात्पर्यवृत्त्या शाब्दत्वं इत्यादिग्रन्थे तात्पर्यस्यापि वृत्तित्वमङ्गीकृतम् ।</div>
+  <div class="tr"><p>だからこそ、『ニヤーヤスダー』の作者も、動詞の意味の論題（2.1.1）などで、「kṛt［接辞］で終わる語の場合には、生じさせる働きは、表示対象でなくても、趣旨という働きによって、言葉によるものである」などの本文で、趣旨も、働きであると認めている。</p></div>
+</div>
+<div class="mula" id="b48">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-8-2-5-5">科段 1.3.8.2.5.5</a> <span class="pgref">p.122</span></span>
+  <div class="src deva" lang="sa">वस्तुतस्तु उद्देश्यताख्यतात्पर्यस्वीकारे शुकादिवाक्यस्थले वेदोद्देश्यताख्यतात्पर्यासंभवेन वाक्यार्थस्य च शाब्दत्वानापत्तिप्रसंगः ।</div>
+  <div class="tr"><p>［しかし］じつのところは、目指されること（uddeśyatā）という名の趣旨を認めるなら、鸚鵡などの文の場合、また、ヴェーダでは、目指されることという名の趣旨がありえないので、文の意味も、言葉によるものであることが、成り立たないことに陥る。</p></div><div class="exp"><span class="lbl">解説</span><p>原文は「zukAdivAkyasthale vedoddezyatAkhya…」。「ヴェーダでは」と区切って読んだ（試読）。</p></div>
+</div>
+<div class="mula" id="b49">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-8-2-5-5">科段 1.3.8.2.5.5</a> <span class="pgref">p.122</span></span>
+  <div class="src deva" lang="sa">अथोद्देश्यताख्यतात्पर्यानङ्गीकारेऽपि शब्दनिष्ठस्य तात्पर्याख्यधर्मविशेषस्यैव शब्दत्वानुमेयस्य स्वीकारात्तद्विषयत्वमेव शाब्दत्वप्रयोजकमित्युच्येत, ततोऽक्लृप्तधर्मान्तरस्वीकारे प्रमाणाभावाद्वैयाकरणमततुल्यमेव गौरवम् ।</div>
+  <div class="tr"><p>【問】それでは、目指されることという名の趣旨を認めなくても、語に宿る、趣旨という名の特定の属性だけを、語であることから推論されるものとして認めるので、それの対象であることだけが、言葉によるものであることをもたらす、と言おう。</p><p>【答】それなら、成り立っていない別の属性を認めることに、根拠がないので、文法家の説と、まさに等しい煩雑さがある。</p></div>
+</div>
+<div class="mula" id="b50">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-8-2-5-6">科段 1.3.8.2.5.6</a> <span class="pgref">p.122</span></span>
+  <div class="src deva" lang="sa">अतो यथाश्रुतवार्तिकानुसारेणैवं परिहर्तव्यम् वाक्यार्थस्य पदजन्यपदार्थोपस्थितिजन्यज्ञानत्वेन स्वतो ऽशाब्दत्वेऽपि पदार्थानां शक्तिलक्षणागौण्यन्यतमरूपवृत्तिगम्यत्वेन स्वतः शाब्दत्वोपपत्तिः । अत एवोक्तं वार्तिककृता— ‘तन्मात्रावसितेष्वेषु पदार्थेभ्यः स गम्यते । अशाब्देऽपि च वाक्यार्थे न पदार्थेष्वशाब्दता । वाक्यार्थस्येव नैतेषां निमित्तान्तरसम्भवः’ इति ।</div>
+  <div class="tr"><p>だから、字面どおりの『ヴァールッティカ』に従って、次のように解消すべきである。文の意味は、語から生じた、語の意味が心に現れることから生じる知なので、それ自体としては、言葉によるものではない。しかしそれでも、語の意味は、表示能力・間接表示・派生的［用法］のどれかの形の働きによって知られるので、それ自体として、言葉によるものであることが成り立つ。</p><p>だからこそ、『ヴァールッティカ』の作者は、「［語が］それだけに尽きるとき、それ（文の意味）は、これら語の意味から知られる。文の意味が、言葉によるものでないとしても、語の意味が、言葉によるものでないのではない。文の意味のように、これらに、ほかの機縁があることは、ありえないからである」（『シュローカヴァールッティカ』文の章 229 以下）と述べている。</p></div>
+</div>
+<div class="mula" id="b51">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-8-2-5-6">科段 1.3.8.2.5.6</a> <span class="pgref">p.123</span></span>
+  <div class="src deva" lang="sa">एवं संसर्गं शाब्दयामीत्यनुव्यवसायोऽपि शब्दप्रयोज्यत्वाच्छब्दानुपूर्वीज्ञानकारणकत्वाद्वाक्यार्थबोधस्य नानुपपन्नः । अत्र च संसर्गबोधः शक्यपदार्थसंबन्धबोधव्यतिरेकेणैव जायत इति न तत्र लक्षणा अङ्गीकृता । तीरादिबोधस्य तु शक्यसंबन्धबोधव्यतिरेकेणाजायमानत्वाल्लाक्षणिकत्वव्यवहार आनुपूर्वीज्ञानाजन्यत्वादपि वेति वैषम्यम् ॥</div>
+  <div class="tr"><p>このように、「私は、連関を、言葉によって知る」という、後の反省（anuvyavasāya）も、文の意味の理解は、言葉に引き起こされるものであり、言葉の順序の知を原因とするので、成り立たないのではない。</p><p>また、ここでは、連関の理解は、表示対象である語の意味との結びつきの理解なしにだけ、生じるので、そこには、間接表示を認めない。一方、岸などの理解は、表示対象との結びつきの理解なしには生じないので、間接表示によるものと言われ、あるいは、［言葉の］順序の知から生じるのではないからでもある。だから、事情が同じでない。</p></div>
+</div>
+<div class="mula" id="b52">
+  <span class="ref">MK <a class="cx" href="../mimamsakaustubha-kadan.html#k1-3-8-2-5-6">科段 1.3.8.2.5.6</a> <span class="pgref">p.123</span></span>
+  <div class="src deva" lang="sa">एवं च शाब्दत्वप्रयोजकाननुगमोऽप्यापाद्यमानो नातीव दोषमावहतीति सर्वमनवद्यम् । तदेवं वाक्यार्थस्य पदजन्यपदार्थोपस्थितिलभ्यत्वेन तत्र वाक्यशक्त्यनङ्गीकारात्तत्प्रतिपादकं व्याकरणं न्यायविरोधादप्यप्रमाणम् । अतश्च प्रयोगोत्पत्तौ प्रयोगनियमे व्याकरणस्याशास्त्रत्वाच्छब्देषु गोगाव्यादिरूपेषु न व्यवस्था स्यादिति सूत्रार्थः ॥</div>
+  <div class="tr"><p>このように、言葉によるものであることをもたらすものが一貫しない、と迫られても、それほど瑕疵をもたらさないので、すべて非難の余地がない。</p><p>だから、このように、文の意味は、語から生じた、語の意味が心に現れることから得られるので、そこに、文の表示能力を認めないから、それを説く文法学は、道理との矛盾からも、認識根拠ではない。</p><p>だから、「［語の］使用が生じること、すなわち使用の制限について、文法学は教えではないので、go と gāvī などの形の語には、振り分けはないであろう」というのが、経の意味である。</p></div>
+</div>
+</section>
+
+<footer class="wrap">
+  <p><strong>テキストについて</strong>　底本：<i>The Mīmāṃsā-Kaustubha by Khaṇḍa Deva</i>, ed. A. Chinnaswami Sastri and Pattabhirama Sastri, Chowkhamba Sanskrit Series, Benares 1933。編者の脚注は省いた。</p>
+  <p>和訳と解説はこのページのためにサンスクリットから作成した。本冊は刊本 pp.107–123。前の冊は pp.97–107。定説（経1.3.25–29）は次の冊。</p>
+</footer>
+</main>
+<p class="bt-nav" style="font-family:'Zen Kaku Gothic New',sans-serif;font-size:.9rem;margin:1rem max(1rem,calc(50% - 23rem));padding:0;display:flex;justify-content:space-between;margin-top:2rem;margin-bottom:2rem"><a href="part16.html">← 第16冊</a><a href="index.html">目次</a><a href="part18.html">第18冊 →</a></p>
+</body>
+</html>
