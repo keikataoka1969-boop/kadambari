@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tautātitamatatilaka 対訳（二）意義説明の論題（2）定説、規定のように述べる文の論題</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Devanagari:wght@400;600&display=swap">
+<style>
+
+/* Layout: 読み物の1カラム（約44em）。図と表は同じ幅の白いパネル。節はテキストの頁順に並べ、各節の頭に原典の頁番号を置く。 */
+:root{
+  --paper:#F2F4F6; --card:#FFFFFF; --ink:#17212B; --muted:#56616E; --line:#D3D9E0;
+  --accent:#0E6673; --accent-soft:#DCEEF0;
+  --jati:#B0432B; --jati-soft:#F8E2DB;
+  --ans:#2C7A4B; --ans-soft:#DDF0E3;
+  --gold:#8F6400; --gold-soft:#F6EBCF;
+  --band:#E5EAF0; --tz:#6A4C9C;
+  --f-display:"Gentium Book Plus","Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-body:"Gentium Book Plus","Zen Kaku Gothic New","Hiragino Sans","Yu Gothic","Noto Sans JP",serif;
+  --f-ia:"Gentium Book Plus","Noto Serif","Times New Roman",serif;
+  --measure:44em;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; --tz:#B9A2EE; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; --tz:#B9A2EE; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.9;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:var(--measure);margin-inline:auto}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.35;margin:0}
+h2{font-size:clamp(1.5rem,4.2vw,2rem);font-weight:800}
+h3{font-size:1.18rem;font-weight:800;margin-top:2.2em;margin-bottom:.5em}
+p{margin:0 0 1em}
+a{color:var(--accent)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+i,.ia{font-family:var(--f-ia)}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;color:var(--accent);font-weight:700}
+.muted{color:var(--muted)}
+.cap{font-size:.86rem;color:var(--muted);line-height:1.75}
+
+/* nav */
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line);
+  margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));
+  padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:auto;white-space:nowrap}
+nav.toc ol{list-style:none;margin:0 auto;padding:0;display:flex;gap:6px;max-width:var(--measure)}
+nav.toc a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-size:.84rem;
+  padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+nav.toc a b{font-family:var(--f-ia);color:var(--accent);font-weight:700}
+
+/* hero */
+header.hero{padding-block:44px 8px}
+.hero h1{font-size:clamp(2.3rem,8vw,3.6rem);font-weight:800;letter-spacing:.01em;margin-block:.2em .15em;font-family:var(--f-ia)}
+.hero .sub{font-family:var(--f-display);font-size:1.18rem;font-weight:600;margin-bottom:1.1em}
+.sample{display:inline-block;font-size:.8rem;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:6px;padding:2px 10px;margin-bottom:1em}
+
+section{padding-block:48px 8px;border-top:1px solid var(--line);margin-top:36px}
+section.first{border-top:0;margin-top:8px}
+.sec-head{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:baseline;margin-bottom:1em}
+.sec-no{font-family:var(--f-display);font-weight:800;font-size:2.4rem;line-height:1;color:var(--accent)}
+.sec-head .sub{grid-column:1 / -1;color:var(--muted);font-size:.92rem;margin-top:6px}
+.pg{font-family:var(--f-ia);font-size:.8rem;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:1px 7px;margin-right:6px;white-space:nowrap}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:12px;margin:0}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-width:0}
+.facts dt{font-size:.76rem;letter-spacing:.12em;color:var(--accent);font-weight:700}
+.facts dd{margin:4px 0 0;line-height:1.7}
+.facts small{color:var(--muted);font-size:.84rem}
+
+/* source text */
+.mula{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px 10px 10px 4px;padding:12px 16px;margin-block:1.2em}
+.mula .src{font-family:var(--f-ia);font-size:1.08rem;line-height:1.75}
+.mula .tr{font-size:.95rem;margin-top:6px;color:var(--ink)}
+.mula .ref{font-size:.76rem;letter-spacing:.08em;color:var(--muted);font-weight:700;display:block;margin-bottom:2px}
+.mula.sutra{border-left-color:var(--gold)}
+.mula.sutra .src{font-weight:700}
+
+/* tables */
+.tbl{overflow-x:auto;margin-block:1.2em 1.6em;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.65}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+thead th{font-size:.78rem;letter-spacing:.06em;color:var(--muted);background:var(--band);font-weight:700;white-space:nowrap}
+td.k{font-weight:700}
+td.k i{white-space:nowrap}
+td .sm{display:block;font-size:.8rem;color:var(--muted);font-weight:400}
+.tbl.min table{min-width:640px}
+tr.grp td{background:var(--band);font-weight:700;font-size:.8rem;letter-spacing:.04em}
+tr.here td{background:var(--gold-soft)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--f-ia)}
+
+/* pills */
+.pill{display:inline-block;font-size:.74rem;font-weight:700;padding:0 8px;border-radius:999px;white-space:nowrap;line-height:1.8}
+.pill.j{background:var(--jati-soft);color:var(--jati)}
+.pill.a{background:var(--ans-soft);color:var(--ans)}
+.pill.g{background:var(--gold-soft);color:var(--gold)}
+.pill.c{background:var(--accent-soft);color:var(--accent)}
+
+/* dialogue */
+.talk{display:grid;gap:10px;margin-block:1.2em}
+.talk .row{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;align-items:start}
+.talk .who{font-size:.8rem;font-weight:700;padding-top:10px;text-align:right;line-height:1.4}
+.talk .who i{display:block;font-weight:400;font-size:.78rem;color:var(--muted)}
+.talk .say{border-radius:10px;padding:10px 14px;font-size:.94rem;line-height:1.7;min-width:0}
+.talk .v .say{background:var(--accent-soft)} .talk .v .who{color:var(--accent)}
+.talk .j .say{background:var(--jati-soft)} .talk .j .who{color:var(--jati)}
+.talk .u .say{background:var(--ans-soft)} .talk .u .who{color:var(--ans)}
+@media (max-width:560px){.talk .row{grid-template-columns:minmax(0,1fr)}.talk .who{text-align:left;padding-top:0}}
+
+/* chart card */
+.karte{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);margin-block:1.2em}
+.karte div{padding:10px 14px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);min-width:0}
+.karte dt{font-size:.74rem;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.karte dt i{color:var(--accent);font-weight:700;margin-left:4px}
+.karte dd{margin:2px 0 0;font-size:.94rem;line-height:1.6}
+.karte-h{background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:10px 10px 0 0;font-weight:700;font-size:.9rem;margin-top:1.4em}
+.karte-h + .karte{border-radius:0 0 10px 10px;margin-top:0}
+
+/* figures */
+figure{margin:1.6em 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+figure .scroll{overflow-x:auto}
+figcaption{font-size:.86rem;color:var(--muted);margin-top:10px;line-height:1.75}
+figcaption b{color:var(--ink)}
+svg text{font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif}
+svg text.ia{font-family:var(--f-ia)}
+.s-ink{fill:var(--ink)} .s-muted{fill:var(--muted)} .s-acc{fill:var(--accent)} .s-jati{fill:var(--jati)} .s-ans{fill:var(--ans)} .s-gold{fill:var(--gold)}
+.s-card{fill:var(--card)} .s-paper{fill:var(--paper)} .s-accsoft{fill:var(--accent-soft)} .s-jatisoft{fill:var(--jati-soft)} .s-anssoft{fill:var(--ans-soft)} .s-goldsoft{fill:var(--gold-soft)} .s-band{fill:var(--band)}
+.st-line{stroke:var(--line)} .st-ink{stroke:var(--ink)} .st-muted{stroke:var(--muted)} .st-acc{stroke:var(--accent)} .st-jati{stroke:var(--jati)} .st-ans{stroke:var(--ans)} .st-gold{stroke:var(--gold)}
+.nofill{fill:none}
+
+/* callouts */
+.point{background:var(--gold-soft);border-radius:10px;padding:14px 18px;margin-block:1.4em}
+.point .lbl{font-size:.76rem;letter-spacing:.12em;font-weight:700;color:var(--gold);display:block;margin-bottom:2px}
+.point p:last-child{margin:0}
+
+/* quiz */
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-block:10px}
+summary{cursor:pointer;font-weight:700}
+details p{margin:.6em 0 0;font-size:.94rem}
+
+dl.gloss{display:grid;grid-template-columns:minmax(9em,auto) minmax(0,1fr);gap:0;margin:0;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+dl.gloss dt,dl.gloss dd{padding:7px 12px;border-bottom:1px solid var(--line);margin:0}
+dl.gloss dt{font-family:var(--f-ia);font-style:italic;font-weight:700;color:var(--accent)}
+dl.gloss dd{font-size:.93rem}
+@media (max-width:520px){dl.gloss{grid-template-columns:minmax(0,1fr)}dl.gloss dt{border-bottom:0;padding-bottom:0}}
+
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:.84rem;color:var(--muted)}
+footer p{margin-bottom:.6em}
+.vprose{font-weight:400;font-style:normal}
+.vind{display:inline-block;padding-left:2.5em}
+
+
+html,body{margin:0}
+body{overflow-x:clip}
+.mula .src.deva{font-family:"Noto Serif Devanagari","Sanskrit Text","Mangal",serif;font-size:1.12rem;line-height:2.05;overflow-wrap:anywhere}
+.mula.sutra .src.deva{font-weight:600}
+.mula .tr{font-size:.98rem;line-height:1.95;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.mula .exp{margin-top:12px;padding:12px 14px;background:var(--band);border-radius:8px;font-size:.92rem;line-height:1.9}
+.mula .exp .lbl{display:inline-block;font-size:.74rem;letter-spacing:.12em;font-weight:700;color:var(--accent);margin-bottom:4px}
+.mula .exp p{margin:0 0 .7em}
+.mula .exp p:last-child{margin-bottom:0}
+.mula .exp .stk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .stk .lbl{color:var(--gold)}
+.mula .exp .chk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .chk .lbl{color:var(--accent)}
+.mula .nt{font-size:.82rem;color:var(--muted);margin-top:6px;line-height:1.7}
+.mula .nt::before{content:"注　";font-weight:700;color:var(--gold)}
+.mula .ref{font-family:var(--f-ia)}
+.hero .deva-title{font-family:"Noto Serif Devanagari",serif;font-size:clamp(1.4rem,5vw,2rem);color:var(--accent);margin:0}
+.tbl td a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:10px;margin-block:1em}
+.howto div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.9rem;line-height:1.7}
+.howto b{display:block;font-size:.76rem;letter-spacing:.1em;color:var(--accent)}
+
+
+.mula.sutra .src.ia.vi,.mula .src.ia.vi{font-weight:400;font-style:italic;font-size:.98rem;color:var(--muted);line-height:1.7;margin-top:4px;overflow-wrap:anywhere}
+.kno{font-family:var(--f-ia);font-size:.72rem;font-style:normal;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:4px;padding:0 6px;margin:0 4px;white-space:nowrap}
+.mula .tr p,.mula .exp p{margin:0 0 .6em}
+.mula .tr p:last-child{margin-bottom:0}
+.sub-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+h5.sub-h{font-family:var(--f-display);font-size:.95rem;font-weight:700;margin:1.5em 0 .35em;color:var(--ink-2,var(--ink))}
+.kada ol{list-style:none;margin:0;padding-left:1.1em;border-left:1px solid var(--line)}
+.kada > ol{padding-left:0;border-left:0}
+.kada li{margin:.15em 0;line-height:1.6}
+.kada a{color:var(--ink);text-decoration:none}
+.kada a:hover{color:var(--accent);text-decoration:underline}
+.kada .n{font-family:var(--f-ia);font-size:.82rem;font-weight:700;color:var(--accent);margin-right:.5em}
+.kada .s{font-family:var(--f-ia);font-size:.8rem;font-style:italic;color:var(--muted);margin-left:.5em}
+.kada li.l1{margin-top:.7em}
+.kada li.l1 > a{font-weight:700}
+.kada details > summary{cursor:pointer;color:var(--muted);font-size:.9rem;margin-bottom:.4em}
+h4.sub-h{font-family:var(--f-display);font-size:1.02rem;font-weight:800;margin:1.8em 0 .4em;color:var(--ink)}
+.sub-h .snum{font-family:var(--f-ia);font-size:.85rem;font-weight:700;color:var(--accent)}
+.sub-h .sk{font-family:var(--f-ia);font-size:.85rem;font-weight:400;color:var(--muted)}
+.chapter-band{text-align:center;padding-block:64px 24px}
+.chapter-band .ch-title{font-size:clamp(1.9rem,6vw,2.6rem);margin-top:.2em}
+.mula .exp .stk.first{margin-top:0;padding-top:0;border-top:0}
+.point.stk-pt .lbl{color:var(--accent)}
+.mula .exp .stk.pv3 .lbl{color:var(--ans)}
+.mula .exp .stk.pv3 p{margin:0}
+.mula .exp .stk.tz .lbl,.howto b.tzb{color:var(--tz)}
+.mula .exp .stk.tz p{margin:0 0 .5em}
+.mula .exp .stk.tz p:last-child{margin-bottom:0}
+.mula .exp .stk.tz b{color:var(--tz);font-weight:700}
+.tznote{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--tz);border-radius:10px;padding:12px 16px;margin-top:1.2em;font-size:.92rem;line-height:1.85}
+.tznote h3{margin-top:0;color:var(--tz);font-size:1.05rem}
+.tznote ul{margin:.3em 0 0;padding-left:1.2em}
+.tznote li{margin-bottom:.35em}
+nav.toc a.chp{background:var(--accent);color:var(--card);border-color:var(--accent);font-weight:700}
+
+
+/* additions for the Tattvasaṃgraha page */
+.mula .tr blockquote.q{margin:.5em 0 .6em 1.2em;padding:2px 0 2px 12px;border-left:2px solid var(--line);color:var(--ink)}
+.mula .tr blockquote.q p{margin:0 0 .3em}
+.mula .tr p.cl{margin-top:-.3em}
+.mula .tr ol.lab{list-style:none;margin:.4em 0;padding:0 0 0 2.6em}
+.mula .tr ol.lab li{position:relative;margin:.2em 0}
+.mula .tr ol.lab li>.n{position:absolute;left:-2.6em;width:2.4em;text-align:right;color:var(--muted)}
+.mula .tw{overflow-x:auto;max-width:100%;margin:.5em 0}
+.mula .tr,.mula .exp{min-width:0;overflow-wrap:anywhere}
+.mula table.trt{width:auto;font-size:.86rem;border-collapse:collapse}
+.mula table.trt td{padding:2px 10px;border-bottom:0}
+.mula table.trt td.br{border-right:1px solid var(--line)}
+.mula table.trt td.bt{border-top:1px solid var(--line)}
+.mula table.trt td.bl{border-left:1px solid var(--line)}
+.mula table.trt td.ac{text-align:center} .mula table.trt td.ar{text-align:right}
+.mula .exp p{margin:0 0 .4em;line-height:1.85}
+.mula .exp p:last-child{margin-bottom:0}
+.mula :target{background:var(--gold-soft);border-radius:4px}
+.mula .ref a{color:var(--muted)}
+.mula .tr blockquote.trv,.mula .tr .vn{all:unset}
+
+</style><style>.ns{display:block;font-family:"Noto Serif Devanagari",serif;font-size:.86rem;line-height:1.8;color:var(--muted);overflow-wrap:anywhere}.rel{border-left:4px solid var(--gold)}.rel ul{margin:4px 0 0;padding-left:1.2em}.rel li{margin:.25em 0}.rel .kk{font-size:.74rem;font-weight:700;color:var(--gold);margin-right:.5em;white-space:nowrap}.srel{grid-column:1/-1;margin:0 0 18px;padding:10px 14px;background:var(--band);border-left:4px solid var(--gold);border-radius:8px;font-size:.9rem;line-height:1.8}.srel b{color:var(--gold);font-size:.78rem;letter-spacing:.1em;margin-right:.6em}</style>
+<style id="bplk-css">.bplk{margin:12px 0 4px;padding:8px 12px;border:1px solid rgba(128,128,128,.35);border-radius:6px;font-size:.84rem;line-height:1.7}.bplk p{margin:0;opacity:.8;font-size:.78rem;font-weight:700}.bplk a{display:block;overflow-wrap:anywhere}</style>
+<style>.tr .vs{margin:.35em 0 .35em 1.2em;padding-left:.8em;border-left:2px solid rgba(160,130,60,.45)}.tr .sl{font-weight:700}.gap{border:1px dashed rgba(128,128,128,.6);border-radius:6px;padding:10px 14px;margin:14px 0;font-size:.92rem}.sh3{margin:1.6em 0 .4em}</style>
+</head>
+<body>
+<p class="bt-nav" style="font-family:'Zen Kaku Gothic New',sans-serif;font-size:.9rem;margin:1rem max(1rem,calc(50% - 23rem));padding:0"><a href="index.html">対訳の目次</a>　｜　<a href="../tautatitamatatilaka-kadan.html#k1-2-2">目次と詳しい科段</a>　｜　<a href="../tautatitamatatilaka_kaidai/index.html">解題・図解</a>　｜　<a href="../index.html">資料一覧</a></p>
+<nav class="toc" aria-label="目次">
+  <ol>
+    <li><a href="#intro">入口</a></li><li><a href="#map">全体の地図</a></li><li><a href="#kada">科段</a></li><li><a href="#s1"><b>1</b>意義説明の論題（続き）</a></li><li><a href="#s2"><b>2</b>規定のように述べる文の論題</a></li>
+  </ol>
+</nav>
+
+<header class="hero wrap">
+  <div class="eyebrow">ミーマーンサーを読む</div>
+  <h1>Tautātitamatatilaka 対訳（二）</h1>
+  <p class="deva-title" lang="sa">तौतातितमततिलकम्</p>
+  <p class="sub">バヴァデーヴァ『タウターティタマタティラカ』を，原文・和訳でテキスト順に読む</p>
+  <span class="sample">分冊2　意義説明の論題（2）定説、規定のように述べる文の論題（刊本 pp.18–35）</span>
+  <p>Bhaṭṭa 派の定説です。規定は、人を行動させる<strong>言葉による働き</strong>であり、その「どのように」の部分を、意義説明が伝える<strong>すぐれていること</strong>が満たします。そのためには、ヴェーダを学べという規定が、意味の理解を趣旨としていなければなりません。著者はこの点を、語の発声とその趣旨の関係から詳しく論証します。続く論題では、「活力を得るために」のように、果報の規定に見える文も意義説明であることを示します。</p>
+  <p>このページでは，経（金色の線）と本文を刊本の順に並べ，サンスクリットからの和訳を対照させました。必要に応じて「解説」を付けています。</p>
+</header>
+
+<main>
+<section id="intro" class="first wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">まず30秒で</h2></div>
+  <dl class="facts">
+    <div><dt>経</dt><dd>Jaimini（ジャイミニ）『ミーマーンサー・スートラ』（MS）<br><small>番号は刊本の印刷による</small></dd></div>
+    <div><dt>本文</dt><dd>Bhavadeva（バヴァデーヴァ）『タウターティタマタティラカ』（TTT）<br><small>11〜12世紀ごろのバーッタ派の学匠。Kumārila の <i>Tantravārttika</i>（1.2–3.8）の考えを、論題ごとにまとめる。3.4 は写本に欠けている</small></dd></div>
+    <div><dt>底本</dt><dd>Sarasvatī Bhavana 刊本（Chinnaswami Sastri・Pattabhirama Sastri 校訂）<br><small>刊本の文字読み取り（OCR）によるテキスト。機械的に直した明らかな誤りのほかは、刊本の画像とは照合していない。誤りと見た箇所は文脈によって読み替えて訳し、大きなものは解説に記した</small></dd></div>
+    <div><dt>省いたもの</dt><dd>編者の脚注<br><small>必要なものだけ解説で触れた。本文中の「（तं. वा., पृ. …）」などは校訂者が補った典拠</small></dd></div>
+    <div><dt>和訳</dt><dd>このページのためにサンスクリットから訳したもの<br><small>［　］は訳者の補い，（　）は言い換え・原語。【問】【答】は対論の話者の区別</small></dd></div>
+    <div><dt>この対訳</dt><dd>37のブロック<br><small>論の切れ目でまとめた。本文は省略していない</small></dd></div>
+  </dl>
+
+  <h3>このページの読み方</h3>
+  <div class="howto">
+    <div><b>番号</b>各ブロック左上の <span class="ia">MS</span> は経，<span class="ia">TTT</span> は本文。<span class="pg">p.</span> は刊本のページ。「科段」は<a href="../tautatitamatatilaka-kadan.html">詳しい科段</a>の同じ箇所へのリンク</div>
+    <div><b>原文</b>デーヴァナーガリー。経は金色の線のブロック。本文は青緑の線</div>
+    <div><b>和訳</b>サンスクリットからの訳。引用された詩節は、左に線を引いて示した</div>
+    <div><b>解説</b>灰色の欄。論の流れ，術語，論敵，読み替えた箇所を短く説明した</div>
+  </div>
+</section>
+
+<section id="map" class="wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">全体の地図</h2><span class="sub">論題の順にしたがって分けた。右の列はその節の小見出し</span></div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>節</th><th>見出し</th><th>経</th><th>刊本</th><th>小見出し</th></tr></thead>
+      <tbody><tr><td class="num">1</td><td class="k"><a href="#s1">意義説明の論題（続き）</a></td><td class="num">—</td><td class="num">pp.18–27</td><td class="sm">定説：経7：規定と一文になり、称賛によって認識根拠となる・論題の効用：「塗った砂利」を何で塗るかが、意義説明によって決まるか</td></tr><tr><td class="num">2</td><td class="k"><a href="#s2">規定のように述べる文の論題</a></td><td class="num">—</td><td class="num">pp.27–35</td><td class="sm">Prabhākara 派による前主張：規定か称賛か決められないので、認識根拠ではない・Prabhākara 派による定説：一文となる方を採るので、称賛である・論駁：疑いを理由に無効とするなら、すべての論題が無効から始まることになる・<i>Vārttika</i> に従う主題と疑い：果報の規定か、意義説明か・前主張：経19：果報の規定である・定説：経22：称賛である・論題の効用・経の語釈</td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="kada" class="wrap kada">
+  <div class="sec-head"><h2 style="grid-column:1/-1">この冊の科段</h2><span class="sub">項目をクリックすると本文のその箇所へ移る</span></div>
+  <details open><summary>科段を開く／閉じる</summary>
+  <ol><li class="l1"><a href="#s1"><span class="n">1.2.2</span>意義説明の論題（続き）</a><span class="s">arthavādādhikaraṇa</span><ol><li class="l2"><a href="#h1-2-2-7"><span class="n">1.2.2.7</span>定説：経7：規定と一文になり、称賛によって認識根拠となる</a></li><li class="l2"><a href="#h1-2-2-8"><span class="n">1.2.2.8</span>論題の効用：「塗った砂利」を何で塗るかが、意義説明によって決まるか</a></li></ol></li><li class="l1"><a href="#s2"><span class="n">1.2.3</span>規定のように述べる文の論題</a><span class="s">vidhivannigadādhikaraṇa</span><ol><li class="l2"><a href="#h1-2-3-1"><span class="n">1.2.3.1</span>Prabhākara 派による前主張：規定か称賛か決められないので、認識根拠ではない</a></li><li class="l2"><a href="#h1-2-3-2"><span class="n">1.2.3.2</span>Prabhākara 派による定説：一文となる方を採るので、称賛である</a></li><li class="l2"><a href="#h1-2-3-3"><span class="n">1.2.3.3</span>論駁：疑いを理由に無効とするなら、すべての論題が無効から始まることになる</a></li><li class="l2"><a href="#h1-2-3-4"><span class="n">1.2.3.4</span><i>Vārttika</i> に従う主題と疑い：果報の規定か、意義説明か</a></li><li class="l2"><a href="#h1-2-3-5"><span class="n">1.2.3.5</span>前主張：経19：果報の規定である</a></li><li class="l2"><a href="#h1-2-3-6"><span class="n">1.2.3.6</span>定説：経22：称賛である</a></li><li class="l2"><a href="#h1-2-3-7"><span class="n">1.2.3.7</span>論題の効用</a></li><li class="l2"><a href="#h1-2-3-8"><span class="n">1.2.3.8</span>経の語釈</a></li></ol></li></ol>
+  </details>
+</section>
+
+<section id="s1" class="wrap first">
+  <div class="sec-head"><span class="sec-no">1</span><h2>意義説明の論題（続き）</h2><span class="sub"><span class="ia" lang="sa-Latn">arthavādādhikaraṇa</span> <span class="pg">pp.18–27</span> <a href="../tautatitamatatilaka-kadan.html#k1-2-2">科段 1.2.2</a>　<a href="../tautatitamatatilaka_kaidai/zu01.html">図解</a></span></div>
+<h3 class="sh3" id="h1-2-2-7">定説：経7：規定と一文になり、称賛によって認識根拠となる</h3>
+<div class="mula" id="b1">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k1-2-2-7">科段 1.2.2.7</a> <span class="pgref">p.18</span></span>
+  <div class="src deva" lang="sa">(भट्टमतेन सिद्धान्तः)</div>
+  <div class="tr"><p>（Bhaṭṭa 派の説による定説）</p></div>
+</div>
+<div class="mula" id="b2">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k1-2-2-7-1">科段 1.2.2.7.1</a> <span class="pgref">pp.18–19</span></span>
+  <div class="src deva" lang="sa">अयमभिप्रायः —भवेदेतदेवं यदि स्तुतिद्वारेण विधेयक्रियार्थ त्वमर्थवादानां न स्यात् । विधिर्हि शब्दभावना । सा चार्थभावनेव साध्यसाधनेतिकर्त्तव्यताकाङ्क्षिणी । तत्र पुरुषप्रवृत्तिरूपं भाव्यं, सम्बन्धबोधं च. करणमासाद्येतिकर्त्तव्यताकाङ्क्षायां लोकानुसारेण प्रवृत्युत्साहजनकं विषयप्राश- स्त्यज्ञानमेव स्वीकुरुते । दृष्टं च लोके क्रयविक्रयादिव्यवहारे प्रवृत्युत्साहजनकं विषयप्राशस्त्यज्ञानमेव । यथा— इयं गौः क्रेयाऽनष्टप्रजा बहुक्षीरा स्त्र्यपत्या, यथा वा—अयं क्रेतव्यः पुरुषो न पुरुषमात्रं किन्त्वयं मत्तो हस्ती, यथा वा—प्रतिग्रहादिप्रवृत्तौ नाऽयं ब्राह्मणमात्रम्, किन्तु वसिष्ठोऽयमित्यादिषु । तद्यथा लोके सदसदर्थप्रतिपादकस्य पदनिचयस्य लक्षणयाऽपि वृत्या प्राज्ञस्त्यप्रतिपादनेन विध्येकवाक्यत्वम्, तथाऽत्राऽप्यर्थवादानां प्राशस्त्यलक्षणया शब्दभावनेतिकर्त्तव्यतांशपूरणेन विध्युद्देशैकवाक्यत्वेन भवति क्रियार्थत्वम् । न चार्थभावनारूपक्रियायां साध्यसाधनेतिकर्त्तव्यतानामेव परमन्वयः, अनेनैवम्भूतस्य विधेरनन्वयप्रसङ्गात् । विधेश्च सपरिकरस्यैवाऽन्वयात्तत्प्रवेशादेव प्राशस्त्यान्वयो न तु स्वातन्त्र्येणेति नाऽनुपपन्नम् ।</div>
+  <div class="tr"><p>この［定説の］考えは、こうである。もし、称賛を通して、意義説明が、規定される行為を目的とすることがないなら、まさにその通りであろう。</p><p>というのも、規定とは、言葉による［生じさせる］働き（<i>śabdabhāvanā</i>）である。そしてそれは、意味としての［生じさせる］働き（<i>arthabhāvanā</i>）と同じように、成し遂げられるべきもの・手段・「どのように」を求める。そのうち、人の行動という姿の、生じさせられるべきものと、結びつきの知という手段とを得て、「どのように」を求めるとき、世間に従って、行動への気力を生み出す、対象がすぐれていることの知だけを、受け入れる。</p><p>世間でも、売り買いなどのやりとりで、行動への気力を生み出すものは、対象がすぐれていることの知だけであると見られる。たとえば、「この牝牛は買うべきだ。子が死んだことがなく、乳が多く、牝の子を産む」、また、「この者を買うべきだ。ただの人ではない、これは酔象だ」、また、布施を受けることなどの行動について、「この人は、ただのバラモンではない、Vasiṣṭha だ」などのように。</p><p>そこで、世間では、真または偽の意味を伝える語の集まりが、間接表示のはたらきによってであっても、すぐれていることを伝えることによって、規定と一文になる。それと同じように、ここでも、意義説明は、すぐれていることの間接表示によって、言葉による働きの「どのように」の部分を満たすことで、規定の部分と一文になるので、行為を目的とするものとなる。</p><p>また、「意味としての働きという姿の行為には、成し遂げられるべきもの・手段・『どのように』だけが連関する」というのでもない。まさにそれによって、このような規定が、連関しないものになってしまうからである。そして、規定は、付随するものを伴ってこそ連関するのだから、すぐれていることは、それに入り込むことによってこそ連関するのであって、独立にではない。こうして、成り立たないことはない。</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>言葉による働きの三つの部分：何を＝人の行動、何によって＝規定の語（とその結びつき）の知、どのように＝すぐれていることの知。</p></div>
+</div>
+<div class="mula" id="b3">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k1-2-2-7-2-1">科段 1.2.2.7.2.1</a> <span class="pgref">pp.19–20</span></span>
+  <div class="src deva" lang="sa">ननु भवतु लोके पुरुषाभिप्रायवशेनाऽन्यार्थस्याऽपि शब्दस्य लक्षणयाऽन्यपरत्वम् । अपौरुषेये तु वेदे कथमर्थवादशब्दस्य लक्षणयाऽपि प्राशस्त्यपरत्वम् । मैवम्; भवेदेवं यदि वेदे पुरुष स्थानीयोऽध्ययनविधिर्न स्यात् । स हि "स्वाध्यायोऽध्येतव्य" इति श्रूयमाणोऽध्ययनभावनाभाव्यमाकाङ्क्षमाणोऽध्ययनं धात्वर्थतया सन्निहितमप्यपुरुषार्थभूतं भाव्यांशे निरस्य करणांशे निवेशयति । ततश्चाऽध्ययनेन पुरुषः समीहितं भावयेदिति स्थिते दृष्टासम्भवे चाऽदृष्टकल्पनावसरात्, 'यच्छक्यत' इत्युपबन्धाल्लोकावगतशक्त्यनुसारेणाध्ययनस्याऽक्षरग्रहणक्रमेण पुरुषाभिलषितार्थज्ञानहेतुत्वदर्शनात्तदेव भाव्यतयाऽनुमन्यते, न तु स्वर्गादिकमदृष्टम् । न च दृष्टे विध्यानर्थक्यान्नाऽर्थज्ञानं विध्यवरुद्धभावनाभाव्यम् । वेदस्याऽध्ययनविधिमन्तरेण अर्थतात्पर्यावधारणासम्भवात् । गुरूच्चारणाधीनं ह्युच्चारणमध्ययनमित्युच्यते । उच्चारणस्याऽर्थपरत्वे शब्दानामर्थपरत्वं सम्भवति, न तूच्चारणमात्रेण ।</div>
+  <div class="tr"><p>【問】世間では、人の意図の力によって、別の意味をもつ語も、間接表示によって、別の趣旨をもつとしてよい。だが、人の作でないヴェーダでは、意義説明の語が、間接表示によってであっても、どうして、すぐれていることを趣旨とするのか。</p><p>【答】そうではない。もし、ヴェーダに、人の代わりとなる、学習規定がないなら、そうであろう。というのも、「自分の聖典を学ぶべし」と聞かれるその規定は、学習という働きによって生じさせられるべきものを求めるとき、学習を、［それが］語根の意味として近くにあっても、人の目的ではないものなので、生じさせられるべきものの部分からは退けて、手段の部分に入れる。そこで、「学習によって、人は、望むものを生じさせよ」ということが定まると、見えるものがありえないときに、見えないものを想定する機会があるのだから、［「できることを」という］つながりによって、世間から理解される能力に従って、学習が、文字を受け取る順序によって、人の望む意味の知の原因であると見られるので、［規定は］それだけを、生じさせられるべきものとして認めるのであって、天界などの、見えないものを認めるのではない。</p><p>また、「見えるものについては規定が無意味だから、意味の知は、規定に囲まれた働きによって生じさせられるべきものではない」というのでもない。ヴェーダが意味を趣旨とすることは、学習規定なしには、確定できないからである。というのも、師の発声に従った発声が、学習と言われる。そして、発声が意味を趣旨とするときに、語が意味を趣旨とすることがありうるのであって、ただの発声によってではない。</p></div>
+</div>
+<div class="mula" id="b4">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k1-2-2-7-2-2">科段 1.2.2.7.2.2</a> <span class="pgref">p.20</span></span>
+  <div class="src deva" lang="sa">ननु लोकव्युत्पत्तिसिद्धमेव शब्दानामौत्सर्गिकमर्थपरत्वं क्वचित्पुरुषदोषादपोद्यते । वेदे त्वपौरुषेये दोषाभावादुत्सर्गसिद्धमनपोदितमस्त्येव किं विधिना ? मैवम्; द्विविधो हि शब्दानामर्थः- केवलो विशिष्टश्च ।<br>तत्रौत्सर्गिकेऽपि केवलार्थपरत्वे विशिष्टार्थपरत्वं विशिष्टार्थप्रत्ययसमुद्देशतस्समुच्चारणान्नियतसमभिव्याहारकल्पनात् नाऽन्यतः सिध्यति ।</div>
+  <div class="tr"><p>【問】世間の習得によって成り立った、語が原則として意味を趣旨とすることは、あるところでは、人の過失のために例外とされる。だが、人の作でないヴェーダでは、過失がないから、原則として成り立ったものは、例外とされずに、まさにある。規定が何になるのか。</p><p>【答】そうではない。語の意味には二種ある。単独のものと、限定されたものとである。そのうち、単独の意味を趣旨とすることが、原則としてあっても、限定された意味を趣旨とすることは、［限定された意味の認識を目指して一緒に発声すること、つまり］定まった並べ方が想定されることによってであって、ほかからは成り立たない。</p></div>
+</div>
+<div class="mula" id="b5">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k1-2-2-7-2-4">科段 1.2.2.7.2.4</a> <span class="pgref">pp.20–21</span></span>
+  <div class="src deva" lang="sa">तथा हि —'गौरश्वः पुरुषो हस्ती'ति परम्परासम्बद्धार्थेष्वपि पदार्थेषु यदा विशिष्टार्थप्रतीतितात्पर्यकमुच्चारणमुन्नीयते, तदा जघन्यवृत्याश्रयणेनाऽपि 'अयं गौः, 'अश्वो वेगवान्' 'पुरुषोऽप्यनियतचेष्टः' 'हस्ती महाबल' इति विशिष्टार्थबोधो भवति । तथाऽनेकार्थेष्वपि अक्षादिशब्देष्वर्थविशेषावधारणं न शब्दस्वभावकृतम्, अनेकरूपवाक्यार्थावगमप्रसङ्गात् । किन्तूच्चारणतात्पर्यकृतमेव ।</div>
+  <div class="tr"><p>すなわち、「牛、馬、人、象」という、互いに結びつかない意味をもつ語の意味についても、限定された意味を認識させる趣旨をもった発声であると推し量られるとき、二次的なはたらきに依ってでも、「これは［愚かで］牛だ」「馬は足が速い」「人も動作が定まらない」「象は大力だ」と、限定された意味の知が起こる。</p><p>同じように、<i>akṣa</i>（骰子／車軸など）などの、多くの意味をもつ語でも、特定の意味の確定は、語の本性によって作られるのではない。［そうなら］多くの姿の文の意味が理解されることになってしまうからである。そうではなく、発声の趣旨によってこそ作られる。</p></div>
+</div>
+<div class="mula" id="b6">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k1-2-2-7-2-4">科段 1.2.2.7.2.4</a> <span class="pgref">p.21</span></span>
+  <div class="src deva" lang="sa">तथा हि —गौरित्ययमाहेत्युच्चरिते न गोशब्देनाऽर्थप्रत्ययः, किन्तूच्चारणस्य शब्दपरत्वाच्छब्दप्रत्यय एव परं भवति । तेन विशिष्टार्थज्ञानं न शब्दस्वभावकृतम् । नाऽप्युच्चारणस्वभावकृतम्, किन्तु विशिष्टार्थप्रत्ययतात्पर्यकादुच्चारणभेदादेव । तच्चोच्चारणतात्पर्यं यथा लोके पुरुषाभिप्रायवशादुन्नीयते । तथा वेदे विशिष्टार्थज्ञानार्थोच्चारणविधिवशादेव परं प्रतीयत इति दृष्टार्थत्वेऽपि भवत्यध्ययनविधिसाफल्यम् ।</div>
+  <div class="tr"><p>すなわち、「『牛』と、この人は言う」と発せられたとき、「牛」という語から、意味の認識は起こらない。そうではなく、発声が語を趣旨とするから、ただ語の認識だけが起こる。だから、限定された意味の知は、語の本性によって作られるのではない。発声の本性によって作られるのでもない。そうではなく、限定された意味の認識を趣旨とする、特定の発声だけから起こる。</p><p>そして、発声のその趣旨は、世間では、人の意図の力によって推し量られるが、ヴェーダでは、ただ、限定された意味の知のための発声の規定の力だけから認識される。こうして、［意味の知という］見える目的があっても、学習規定は実りをもつ。</p></div>
+</div>
+<div class="mula" id="b7">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k1-2-2-7-2-5">科段 1.2.2.7.2.5</a> <span class="pgref">pp.21–22</span></span>
+  <div class="src deva" lang="sa">ननूच्चारणस्याऽर्थबोधहेतुत्वेऽवगते दृष्टार्थत्वादध्ययनविधेरर्थपरत्वम् । अध्ययनविधौ चाऽर्थपरे उच्चारणादर्थावगतिरित्यन्योन्याश्रयम् । मैवम्; लोकावगतशक्त्यनुसारेण हि दृष्टार्थत्वमङ्गीक्रियते । लोकदृष्ट्या चोच्चारणस्याऽक्षरादिग्रहणक्रमेण समभिव्याहृतपदार्थान्वयज्ञानमुत्पद्यत एव, किन्तु तात्पर्यावधारणप्रमाणाभावादवसीदति । अध्ययनविधेस्तु तात्पर्यावधारणे सति व्यवतिष्ठते । तेनाऽग्रतो लोकानुसारेण शक्त्यवधारणमात्रमध्ययनविधितस्तात्पर्यावधारणमिति नेतरेतराश्रयम् ।</div>
+  <div class="tr"><p>【問】発声が意味の知の原因であると理解されたときに、見える目的があるので、学習規定は意味を趣旨とする。そして、学習規定が意味を趣旨とするときに、発声から意味の理解がある。だから、互いに依存し合う。</p><p>【答】そうではない。というのも、見える目的があることは、世間から理解された能力に従って、承認される。そして、世間で見られるところでは、文字などを受け取る順序によって、発声から、並べて述べられた語の意味の連関の知が、まさに生じる。だが、それは、趣旨を確定する認識根拠がないために、沈み込む（定まらない）。一方、学習規定によって趣旨が確定すれば、定まる。だから、まず初めに、世間に従って能力が確定するだけで、学習規定からは趣旨が確定するのだから、互いに依存し合うことはない。</p></div>
+</div>
+<div class="mula" id="b8">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k1-2-2-7-2-7">科段 1.2.2.7.2.7</a> <span class="pgref">p.22</span></span>
+  <div class="src deva" lang="sa">न च वाच्यम्—चिरवृत्तेऽध्ययने मीमांसादिपरिचयोत्तरकालमर्थज्ञानं भवति, नाऽध्ययनानन्तरम् । अतः कथं दृष्टत्वादर्थज्ञानार्थत्वमध्ययनविधेरिति । यतोऽक्षरादिग्रहणक्रमेण ह्यध्ययनस्याऽर्थज्ञानार्थत्वं, तेन च क्रमेणोत्तरकालमपि स्मृतिसमारूढस्यैव स्वाध्यायस्याऽर्थावबोधहेतुत्वमविरुद्धम् । न हि लोकेऽपि शब्दश्रवणानन्तरमेव विशिष्टार्थावबोधः, किन्तु स्मृतिस्थेष्वेव पदेषु न्यायसम्भावनासम्भावितान्वयेषु । तथेहाऽपीति नाऽनुपपन्नम् ।</div>
+  <div class="tr"><p>また、「学習が終わってから久しく、ミーマーンサーなどに親しんだ後のときに、意味の知があるのであって、学習の直後にではない。だから、どうして、見えるものだからといって、学習規定が意味の知のためであるのか」と言ってはならない。というのも、学習が意味の知のためであるのは、文字などを受け取る順序によってである。そしてその順序によって、後のときにも、記憶に上った自分の聖典こそが、意味の知の原因であることは、矛盾しないからである。世間でも、語を聞いた直後だけに、限定された意味の知があるのではない。そうではなく、語が記憶の中にあって、理の適合によって連関が見込まれたときにこそ、ある。ここでも同じである。こうして、成り立たないことはない。</p></div>
+</div>
+<div class="mula" id="b9">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k1-2-2-7-2-8">科段 1.2.2.7.2.8</a> <span class="pgref">pp.22–23</span></span>
+  <div class="src deva" lang="sa">ननु द्वितीयाविभक्तेः कृत्याच्च स्वाध्यायस्याऽध्ययनसाध्यत्वमवगम्यते । तत्कथमर्थज्ञानस्याऽपि साध्यत्वम् । न ह्येकस्मिन् वाक्ये साध्यद्वयसमावेशस्सम्भवति, वाक्यभेदप्रसङ्गात् । मैवम्; भवेदेवं यदि विधिमेयमुभयसाध्यत्वं भवेत् । अत्र चैवमर्थावबोधस्यैव साध्यत्वं दृष्टत्वान्न तु स्वाध्यायस्याऽपि, तस्याऽर्थावबोधसमुद्देशिसमुच्चारविधेः प्रागनवधारितार्थतात्पर्यस्य कार्यान्तरे च श्रुत्यादिभिरविनियुक्तस्य निष्प्रयोजनतया साध्यत्वायोगात् । विधितस्त्ववधृतेऽध्ययनस्याऽर्थपरत्वे स्वाध्यायस्याऽर्थपरत्वे सिद्धे तद्व्यक्तिफलं समुच्चारणं "यैस्तु द्रव्यं चिकीर्ष्यत" (जै. सू. २. १. ३) इति न्यायात् । वस्तुतः स्वाध्यायसंस्कार एव भवतीत्यर्थसिद्धमेव स्वाध्यायस्य संस्कार्यत्वरूपेण साध्यत्वं द्वितीयया कृत्येन चाऽनूद्यते । तेन विधिमेयमस्य प्रधानकर्मत्वं, अर्थसिद्धं तु गुणकर्मत्वमित्यविरोधः । तदुक्तं बादर्यधिकरणे—(३. १. ३) "इति सिद्धमर्थावबोधार्थमध्ययनं स्वाध्यायसंस्कारश्चे"ति । न च वाच्यम्—यथा प्रथममनवगतोपयोगस्याऽप्यग्नेः "अग्नीनादधीते"ति संस्कारविधानम्, तथा स्वाध्यायस्याऽपि प्रथममनवगतोपयोगस्य संस्कारविधिरेवाऽयं भविष्यति । तदुपलब्धेः पश्चादवबोधोपयोगित्वं लिङ्गतो भविष्यतीति । यतो न शब्दस्य स्वभावकृतमर्थपरत्वम्, नाऽप्युच्चारणस्वभावकृतमिति प्रागेवोक्तम् । अस्य तूच्चारणविधेरुभयतात्पर्ये स्फुट एव वाक्यभेदः । आधानसंस्कृतस्य त्वग्नेः "यदाहवनीये जुहोति" (तै. ब्रा. १. १. १०) इति विध्यन्तरस्य विनियोजकस्य विद्यमानत्वान्नाऽयं दोषः । न चेहाऽपि तथा विध्यन्तरमस्तीति वैषम्यम् ।</div>
+  <div class="tr"><p>【問】［「自分の聖典を（<i>svādhyāyaḥ</i>）学ぶべし（<i>adhyetavyaḥ</i>）」の］第二格の語尾［の意味］と、義務分詞から、自分の聖典が、学習によって成し遂げられるべきものと理解される。それなのに、どうして、意味の知も、成し遂げられるべきものであるのか。一つの文に、二つの、成し遂げられるべきものが入ることは、ありえない。文分裂となってしまうからである。</p><p>【答】そうではない。もし、両方が成し遂げられるべきものであることが、規定から知られるなら、そうであろう。だがここでは、意味の知だけが、見えるものなので、成し遂げられるべきものであって、自分の聖典もそうであるのではない。それは、意味の知を目指した発声の規定より前には、意味の趣旨が確定しておらず、また、ほかの働きには、明言などによって配属されていないから、目的のないものとして、成し遂げられるべきものには適さないからである。</p><p>しかし、規定から、学習が意味を趣旨とすることが確定し、［それによって］自分の聖典が意味を趣旨とすることが成り立つと、それを現し出すという結果をもつ発声は、「それらによって物を作ろうとするもの」（経2.1.8）の理によって、実際には、まさに自分の聖典の浄化になる。だから、意味の上から成り立った、自分の聖典が浄化されるものという姿で成し遂げられるべきものであることが、第二格と義務分詞とによって再言される。だから、規定から知られるのは、これ（学習）が主要な行為であることであり、意味の上から成り立つのは、従属する行為であることである。こうして矛盾はない。そのことは、Bādari の論題（3.1.3）で言われた。「こうして、学習は意味の知のためであり、また自分の聖典の浄化であることが成り立った」と。</p><p>また、次のように言ってはならない。「初めには用途の理解されていない祭火についても、『祭火を設置すべし』という浄化の規定がある。それと同じように、自分の聖典についても、初めには用途が理解されていなくても、これは浄化の規定にほかならないだろう。それを得た後で、［意味の］知に役立つことは、徴証からあるだろう」と。というのも、語が意味を趣旨とすることは、本性によって作られるのではなく、発声の本性によって作られるのでもないと、すでに前に述べたからである。そして、この発声の規定が、両方を趣旨とするなら、明らかに文分裂である。一方、設置によって浄化された祭火には、「<i>āhavanīya</i> 火に献供する」という、配属する別の規定が存在するから、この難点はない。ところがここには、そのような別の規定はないから、［事情が］等しくない。</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>2.1.8（刊本は 2.1.3）は「物を作ろうとする行為は従属する」という経。学習は、意味の知に対しては主要な行為、聖典に対しては浄化となる。</p></div>
+</div>
+<div class="mula" id="b10">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k1-2-2-7-3">科段 1.2.2.7.3</a> <span class="pgref">pp.23–24</span></span>
+  <div class="src deva" lang="sa">एवं तावत्सर्वशब्दानामुच्चारणस्य विशिष्टार्थावबोधनतात्पर्यमन्तरेण न विशिष्टार्थज्ञानव्यवस्थेत्युक्तम् । वेदे त्वध्ययनविधिं विनोच्चारणनियमाभावादुच्चारणविप्लवे सति फलशब्दस्याऽङ्गसम्बन्धितयाऽपि उच्चारणसम्भवान्नाऽङ्गप्रधानव्यवस्था । एवं पाठ क्रमेणाऽप्यनुष्ठानक्रमः प्रयाजादीनां न स्यात् । तथैकस्मिन्नपि वाक्ये "यो होता सोऽध्वर्युः" (तां. ब्रा. २५. ४. ४.) इत्यादौ व्यतिक्रमेणाऽपि.. योऽध्वर्युस्स होतेत्युच्चारणसम्भवान्न प्रथमावगतत्वेन होतृपदार्थस्वीकारादध्वर्युपदस्य कार्यलक्षणापरत्वम् । एवं विकृतावैन्द्रपञ्चशरावे प्राकृतचतुर्मुष्टिनिर्वापे "चतुरो मुष्टीन्निर्वपति" (आप. श्रौ. १. १८. २.) इत्यत्र प्रथमावगतसंख्यानुरोधेन मुष्टिबाधो न भवेत् । एवं सकलवेदार्थविप्लव एवाऽऽपद्येत । नियतोच्चारणविधौ त्वर्थपरे सति नैवमाद्युच्चारणविप्लवकृतोऽन्यथार्थावभानदोषः । तथा सति यथोच्चारितेष्वेवाऽर्थतत्परेषु यथासमभिव्याहृतेष्वेव न्यायसम्पादनवशादाकाङ्क्षाद्युपसंहाराद्भवत्यपेक्षितार्थप्रत्ययो नाऽन्यथेति ।</div>
+  <div class="tr"><p>まず、このようにして、すべての語の発声は、限定された意味を知らせる趣旨なしには、限定された意味の知の定まりはない、と述べた。</p><p>ところがヴェーダでは、学習規定がなければ、発声の決まりがないから、発声が乱れると、果報の語は、補助要素と結びつくものとしても発声されうるので、補助と主要の定めがなくなる。同じように、誦読の順序による、前祭などを行う順序も、なくなるだろう。また、一つの文でも、「Hotṛ である者が Adhvaryu である」などで、入れ替えて「Adhvaryu である者が Hotṛ である」と発声されうるから、初めに理解されたものだからといって Hotṛ の語の意味を受け入れ、Adhvaryu の語が［その］仕事の間接表示を趣旨とする、ということもない。同じように、派生祭の、五つの皿による Indra の［粥］で、基本祭の、四握りを取り分けることが［移ってきて］、「四握りを取り分ける」というところで、初めに理解された数に従って、握りが取り消されることもないだろう。このようにして、ヴェーダの意味の全体の乱れになってしまうだろう。</p><p>ところが、定まった発声の規定が意味を趣旨とするなら、そのような、発声の乱れによる、別の意味が現れるという難点はない。そうであるとき、発声された通りの、意味を趣旨とする、並べて述べられた通りの［語］においてこそ、理を組み立てることによって、求めなどがまとめられるから、求められた意味の認識があるのであって、ほかの仕方ではない。</p></div>
+</div>
+<div class="mula" id="b11">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k1-2-2-7-3-1">科段 1.2.2.7.3.1</a> <span class="pgref">p.24</span></span>
+  <div class="src deva" lang="sa">न चाऽन्यथोच्चारितस्याऽवेदत्वादनादिरेवाऽयमुच्चारणनियमः पदोच्चारणनियमवदिति वाच्यम् । असत्यध्ययनविधौ पुरुषेच्छातन्त्रत्वादर्थाभिधानशक्तितन्त्रत्वाच्चोच्चारणस्य तयोश्चोच्चावचोच्चारणेनाऽपि सम्भवादुच्चारणनियमानुपपत्तेः । पदे त्वन्यथोच्चारितस्याऽप्रतिपादकत्वाद्युक्तो नियमः । वेदशब्दोऽपि तदा नित्यानुमेयवेदवादिन इवाऽभिधानतन्त्रो वेदयतीति वेदः, न तु स्वाध्यायशब्दवदध्ययनपरतन्त्रः । वेदनं च यथातथोच्चारितादपि भवतीति नोच्चारणनियमहेतुस्सम्भवति ।</div>
+  <div class="tr"><p>また、「別の仕方で発声されたものはヴェーダではないから、この発声の決まりは、語［の音］の発声の決まりと同じように、始まりのないものである」と言ってはならない。学習規定がなければ、発声は、人の欲求に従い、また、意味を表示する能力に従うから、そしてその二つは、さまざまな発声によってもありうるから、発声の決まりは成り立たないからである。一方、語では、別の仕方で発声されたものは［意味を］伝えないから、決まりがあるのは正しい。「ヴェーダ」という語も、そのときは、［Prabhākara 派の］「常に推定されるだけのヴェーダ」を説く人の場合のように、表示に従うもの、「知らせる（<i>vedayati</i>）からヴェーダ」ということになって、「自分の聖典（<i>svādhyāya</i>）」という語のように、学習に従うものではない。そして、知らせることは、どのように発声されたものからでもあるから、発声の決まりの原因はありえない。</p></div>
+</div>
+<div class="mula" id="b12">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k1-2-2-7-3-1">科段 1.2.2.7.3.1</a> <span class="pgref">pp.24–25</span></span>
+  <div class="src deva" lang="sa">अर्थज्ञानपरे पुनरध्ययनविधौ सम्भवति गुरूच्चारणाधीनस्यैवोच्चारणस्याऽध्ययनपदार्थत्वात् । अतस्सर्वथा मानान्तराप्राप्तमेवेदमध्ययनस्याऽर्थावबोधकत्वं विधिना ज्ञाप्यत इति । एवञ्च सत्यध्ययनविधिना कृत्स्नस्यैव वेदस्य समीहितार्थावबोधपरत्वे सुस्थितेऽर्थवादानां च मुख्यार्थत्वे तदसम्भवाल्लक्षणाश्रयणम् ।</div>
+  <div class="tr"><p>ところが、学習規定が意味の知を趣旨とするなら、［決まりは］ありうる。師の発声に従った発声だけが、「学習」という語の意味だからである。だから、学習が意味を知らせるものであることは、まったく、ほかの認識根拠からは得られず、規定によって知らされる。</p><p>こうして、学習規定によって、ヴェーダのまさに全体が、望まれる意味の知を趣旨とすることが、しっかり定まると、意義説明については、本来の意味をもつときには、それがありえないから、間接表示に依ることになる。</p></div>
+</div>
+<div class="mula" id="b13">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k1-2-2-7-3-2">科段 1.2.2.7.3.2</a> <span class="pgref">p.25</span></span>
+  <div class="src deva" lang="sa">नन्वक्षरादिग्रहणक्रमेणाऽपेक्षितदृष्टोपयोगमनुसन्धायाऽध्ययनविधेरपेक्षित र्थावबोधार्थत्वम् । अर्थवादभागे चाऽक्षरग्रहणक्रमेणाऽपि नाऽपेक्षितार्थावबाधस्सम्भवति । अध्ययनविधिवशादपेक्षितार्थावबोधे सतीतरेतराश्रयत्वम् । तेन दृष्टार्थावबोधस्याऽव्यापित्वान्न कृत्स्नस्वाध्यायाध्ययनविधेरपेक्षितार्थावबोधार्थत्वं प्रमाणवदिति ।</div>
+  <div class="tr"><p>【問】文字などを受け取る順序による、求められた、見える役立ちを考え合わせて、学習規定は、求められた意味の知のためであるという。ところが、意義説明の部分では、文字を受け取る順序によっても、求められた意味の知は、ありえない。学習規定の力によって求められた意味の知がある、とするなら、互いに依存し合うことになる。だから、見えるものである意味の知は、［全体に］行きわたらないので、自分の聖典全体の学習の規定が、求められた意味の知のためであることは、認識根拠をもたない。</p></div>
+</div>
+<div class="mula" id="b14">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k1-2-2-7-3-3">科段 1.2.2.7.3.3</a> <span class="pgref">p.25</span></span>
+  <div class="src deva" lang="sa">मैवम्; विध्युद्देशस्येवाऽर्थवादभागस्याऽपि लोकानुसारेणाऽग्रत एव विधेयप्राशस्त्यलक्षणाश्रयणादपेक्षितार्थावबोधनपरत्वस्य न्यायसम्पादनोपस्थितत्वात् । अतः सिद्धं प्राशस्त्यप्रतिपादनद्वारेण विध्युद्देशैकवाक्यतया प्रामाण्यमर्थवादानामिति ।</div>
+  <div class="tr"><p>【答】そうではない。規定の部分と同じように、意義説明の部分も、世間に従って、まず初めにこそ、規定されるものがすぐれていることの間接表示に依るから、求められた意味の知を趣旨とすることが、理の組み立てによって現れているからである。それゆえ、「すぐれていることを伝えることを通して、規定の部分と一文になるので、意義説明は認識根拠である」ということが成り立った。</p></div>
+</div>
+<div class="mula" id="b15">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k1-2-2-7-4">科段 1.2.2.7.4</a> <span class="pgref">p.25</span></span>
+  <div class="src deva" lang="sa">तच्च प्राशस्त्यं लक्ष्यमाणं न प्रत्येकं पदैर्लक्ष्यते । एकैकस्मिन् पदे प्राशस्त्यप्रत्ययानुत्पादात् । न हि वायुपदमात्रे प्राशस्त्यावगतिः । किन्तर्हि ? "वायुर्वै क्षेपिष्ठा देवता" (तै. सं. २. १. १.) इति समस्तेषु क्षिप्रफलदातृत्वलक्षणप्राशस्त्यावगतिः ।</div>
+  <div class="tr"><p>そして、間接に表示される、このすぐれていることは、語の一つ一つによって間接に表示されるのではない。一つ一つの語では、すぐれていることの認識が生じないからである。「風」という語だけでは、すぐれていることは理解されない。ではどうか。「まことに、風は最も速い神格である」という［語の］全体において、速やかに果報を与えることを特徴とする、すぐれていることが理解される。</p></div>
+</div>
+<h3 class="sh3" id="h1-2-2-8">論題の効用：「塗った砂利」を何で塗るかが、意義説明によって決まるか</h3>
+<div class="mula" id="b16">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k1-2-2-8">科段 1.2.2.8</a> <span class="pgref">pp.26–27</span></span>
+  <div class="src deva" lang="sa">तौतातितमततिल्के | विधिवन्निगदाधिकरणम् प्रयोजनम्—यद्यर्थवादानामप्रामाण्यम्, तदा "अक्तः शर्करा" (तै. ब्रा. ३. १२. ५) इत्यत्र विशेषोपनायकप्रमाणाभावाद्यत्किञ्चिदञ्जनसाधनद्रव्योपादानम् । अर्थवादप्रामाण्ये तु "तेजो वै घृतम्" (तै. ब्रा. ३. १२. अत्र प्रभाकरेण साक्षात्सङ्गतिलोभेन "औदुम्बरो यूपो भवति उर्जं पशू- नाप्नोती" त्युभयमुदाहृत्य विचारितम् ।</div>
+  <div class="tr"><p>［この論題の］効用。もし意義説明が認識根拠でないなら、そのとき、「塗った砂利を〔置く〕」というところでは、特定のものをもたらす認識根拠がないから、塗る手段となる物なら、何でも用いる。一方、意義説明が認識根拠であるなら、「まことに、酥油は威光である」［という意義説明から、酥油で塗る。］</p><p>（第二の論題）これについて Prabhākara は、［前の論題との］直接の関連を欲張って、「祭柱は Udumbara 製である。活力を、家畜を得る」という両方を例に挙げて、考察した。</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>この段は、読み取ったテキストに乱れがある。刊本 p.26 の終わりから p.27 の初めにかけての、第一の論題の結びと、第二の論題（経1.2.19「あるいは規定であろう。前に知られていないから。というのも、ただ述べるだけでは無意味だから」）の標題・経文にあたる部分が、版面の柱と混ざって失われている。［　］に補った。</p></div>
+</div>
+</section>
+
+<section id="s2" class="wrap">
+  <div class="sec-head"><span class="sec-no">2</span><h2>規定のように述べる文の論題</h2><span class="sub"><span class="ia" lang="sa-Latn">vidhivannigadādhikaraṇa</span> <span class="pg">pp.27–35</span> <a href="../tautatitamatatilaka-kadan.html#k1-2-3">科段 1.2.3</a>　<a href="../tautatitamatatilaka_kaidai/zu01.html">図解</a></span></div>
+<h3 class="sh3" id="h1-2-3-1">Prabhākara 派による前主張：規定か称賛か決められないので、認識根拠ではない</h3>
+<div class="mula" id="b17">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k1-2-3-1">科段 1.2.3.1</a> <span class="pgref">p.27</span></span>
+  <div class="src deva" lang="sa">(प्रभाकरमतेन पूर्वपक्षः)</div>
+  <div class="tr"><p>（Prabhākara 説による前主張）</p></div>
+</div>
+<div class="mula" id="b18">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k1-2-3-1">科段 1.2.3.1</a> <span class="pgref">p.27</span></span>
+  <div class="src deva" lang="sa">अत्राऽयं पूर्वपक्षः — "औदुम्बरो यूपो भवती" ति विधिर्व्यवस्थित एव । "ऊर्जं पशूनाप्नोति" इत्यत्राऽपि विध्यपेक्षितपशुरूपसाध्यदर्शनान्मुख्यार्थत्वे च सम्भवति स्तुत्यर्थत्वायोगात्, प्रयोजनवत्वाच्च विधितात्पर्यं तावत्प्रतिभाति । तथोर्क्छब्दाभिधेयस्यौदुम्बरस्याऽनिर्दिष्टव्यापारस्य पशुसाधनत्वं न सम्भवतीति विधिपक्षेऽपि यूपोत्पत्तिरूपाश्रयलाभायाऽवश्यम्भाविसन्निहितयूपौदुम्बरविधिसापेक्षत्वात् "पशूनाप्नोती" ति वर्त्तमानापदेशप्रतिभातस्य पञ्चमलकारत्वकल्पनादौदुम्बराद्यर्थवादपदानां च सन्निधानाविशेषादावृत्त्याऽपि विधिद्वयशेषत्वकल्पनादोषाद् एकार्थतात्पर्यमपि स्फुरति । अतस्तात्पर्यसन्देहेनाऽनध्यवसायादप्रामाण्यमिति ।</div>
+  <div class="tr"><p>ここでの前主張は、こうである。</p><p>「祭柱は Udumbara 製である」という規定は、まさに定まっている。「活力を、家畜を得る」というところでも、規定が求める、家畜という姿の、成し遂げられるべきものが見られるから、そして、本来の意味がありうるときに称賛を意味するのは適さないから、また、目的をもつものであるから、まず、規定の趣旨［があること］が現れてくる。</p><p>また、「活力」という語が表示する Udumbara は、作用が示されていないから、家畜の手段ではありえない。そこで、規定の立場でも、祭柱の生起という姿の拠り所を得るために、必ずなければならない、近くにある祭柱の Udumbara の規定に、依存する。また、「家畜を得る」という現在形の表現によって現れるものを、第五の <i>lakāra</i>（接続法）と想定しなければならない。さらに、Udumbara などの意義説明の語は、近さに違いがないから、くり返しによって、二つの規定の補助となると想定する難点がある。それゆえ、一つの意味をもつ趣旨［があること］も、閃いてくる。</p><p>だから、趣旨についての疑いのために確定しないから、認識根拠でない。</p></div>
+</div>
+<h3 class="sh3" id="h1-2-3-2">Prabhākara 派による定説：一文となる方を採るので、称賛である</h3>
+<div class="mula" id="b19">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k1-2-3-2">科段 1.2.3.2</a> <span class="pgref">p.27</span></span>
+  <div class="src deva" lang="sa">(प्रभाकरमतेन सिद्धान्तः)</div>
+  <div class="tr"><p>（Prabhākara 説による定説）</p></div>
+</div>
+<div class="mula" id="b20">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k1-2-3-2">科段 1.2.3.2</a> <span class="pgref">pp.27–28</span></span>
+  <div class="src deva" lang="sa">सिद्धान्तस्तु —यद्यपि नियोज्यविशेषणार्थं विध्यपेक्षितसाध्यावभासोऽत्राऽस्ति, तथाऽपि "सम्भवत्येकवाक्यत्वे वाक्यभेदश्च नश्यत" इति न्यायेनैकवाक्यत्वानुग्रहाय यस्मिन् पक्ष एकवाक्यत्व मनुरुद्धं भवति, तदेव स्वीकरणीयमित्यनध्यवसायाभावात्, स्तुत्यर्थत्वमेवेति ।</div>
+  <div class="tr"><p>一方、定説はこうである。たしかに、命じられる者を限定するための、規定の求める、成し遂げられるべきものが、ここには現れている。それでも、「一文であることがありうるとき、文を分けることは消える」という理によって、一文であることを助けるために、一文であることが保たれる立場だけを、受け入れなければならない。こうして、確定しないことはないから、称賛を意味するだけである。</p></div>
+</div>
+<h3 class="sh3" id="h1-2-3-3">論駁：疑いを理由に無効とするなら、すべての論題が無効から始まることになる</h3>
+<div class="mula" id="b21">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k1-2-3-3">科段 1.2.3.3</a> <span class="pgref">p.28</span></span>
+  <div class="src deva" lang="sa">(प्रभाकरमतदूषणम्)</div>
+  <div class="tr"><p>（Prabhākara 説の論難）</p></div>
+</div>
+<div class="mula" id="b22">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k1-2-3-3">科段 1.2.3.3</a> <span class="pgref">p.28</span></span>
+  <div class="src deva" lang="sa">तदेतदविचारितसकलन्यायस्याऽभिधानम् । सर्वत्रैव हि संशयपूर्वो न्यायावतारः । तत्राऽन्यतरपक्षपरित्यागेनाऽन्यतरग्रहणमिति स्थितम् । संशयेन त्वप्रामाण्यमाशङ्क्य सिद्धान्ताभिधाने सर्वत्रैव तथासम्भवात् सकलन्यायेष्वेवाऽप्रामाण्येनैव पूर्वपक्षः प्रसज्येत । तेनाऽत्राऽपि संशये सति विधित्वेन पूर्वपक्षं कृत्वाऽर्थवादत्वं सिद्धान्तयितुमुचितम् । यत्त्वप्रामाण्येन पूर्वपक्षाभिधानं तदसम्बद्धमेव । अतो यथावार्त्तिकमेवेदमधिकरणं वर्णनीयमिति ।</div>
+  <div class="tr"><p>以上は、すべての理（論題）を考察していない人の言うことである。というのも、どこでも、理は、疑いを前提として降り立つ。そこでは、一方の立場を捨てることによって、他方を取る、と定まっている。ところが、「疑いによって認識根拠でない」と疑って定説を述べるなら、どこでもそうなりうるから、すべての理において、認識根拠でないことによってだけ、前主張があることになってしまうだろう。だから、ここでも、疑いがあるとき、規定であるとして前主張をなし、意義説明であることを定説とするのが、ふさわしい。認識根拠でないこととして前主張を述べたことは、まったく当てはまらない。それゆえ、<i>Vārttika</i> の通りに、この論題を説明しなければならない。</p></div>
+</div>
+<h3 class="sh3" id="h1-2-3-4"><i>Vārttika</i> に従う主題と疑い：果報の規定か、意義説明か</h3>
+<div class="mula" id="b23">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k1-2-3-4">科段 1.2.3.4</a> <span class="pgref">p.28</span></span>
+  <div class="src deva" lang="sa">(भाट्टमतेन विषयसंशयौ)</div>
+  <div class="tr"><p>（Bhaṭṭa 派の説による主題と疑い）</p></div>
+</div>
+<div class="mula" id="b24">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k1-2-3-4">科段 1.2.3.4</a> <span class="pgref">p.28</span></span>
+  <div class="src deva" lang="sa">पूर्वत्रानर्थक्यप्रतियोगिनामर्थवादनां विध्येकवाक्यतया प्रामाण्यं प्रतिपादितम् । इदानीं तेषामेव विधिप्रतियोगिनां प्रामाण्यं प्रतिपाद्यते । तत्र "औदुम्बरो यूपो भवति ऊर्जोऽवरुध्या" इत्यत्र सन्देहः – किमयं फलविधिः ? उताऽर्थवादः ? इति ।</div>
+  <div class="tr"><p>前［の論題］では、無意味さと対立する意義説明が、規定と一文になることによって認識根拠であることが説かれた。いまは、同じその［意義説明］が、規定と対立するとき［意義説明として］認識根拠であることが説かれる。</p><p>そこで、「祭柱は Udumbara 製である。活力（<i>ūrj</i>＝食物の力）を得るために」というところに、疑いがある。これは、果報の規定か、それとも意義説明か。</p></div>
+</div>
+<h3 class="sh3" id="h1-2-3-5">前主張：経19：果報の規定である</h3>
+<div class="mula" id="b25">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k1-2-3-5">科段 1.2.3.5</a> <span class="pgref">p.28</span></span>
+  <div class="src deva" lang="sa">(भाट्टमतेन पूर्वपक्षः)</div>
+  <div class="tr"><p>（Bhaṭṭa 派の説による前主張）</p></div>
+</div>
+<div class="mula" id="b26">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k1-2-3-5-1">科段 1.2.3.5.1</a> <span class="pgref">pp.28–29</span></span>
+  <div class="src deva" lang="sa">अयमत्र पूर्वपक्षिणोऽभिसन्धिः – यद्यप्यत्रोर्गवरोधस्य फलत्व प्रतिपादिका कमिश्रुतिर्नाऽस्ति, तथाऽपि "औदुम्बरो यूपो भवति" किमर्थमित्याकाङ्क्षायामूर्क्छब्दाभिधेयस्यैव सन्निहितस्य योग्यतया सम्बन्धः । विशेषतो यथा – 'रन्धनाय स्थाली' 'मूत्राय यवागूः' तथेहाऽपि तादर्थ्यप्रतिपादिका चतुर्थीश्रुतिः कमिश्रुतिसमानार्था समस्ति । तेनाऽत्र समभिव्याहारादेव तृतीयान्तस्याऽप्यौदुम्बरत्वस्य यागस्येव स्वर्गकरणत्वेनैव निवेशः, अन्नप्राप्तेः स्वर्गस्यैव साध्यत्वेन । न च स्तुतित्वेनैवाऽस्याऽन्वयः, फलार्थत्वेन विध्युपयोगे सति स्तुत्यर्थत्वायोगात् । न चाऽत्र विधिरेव नाऽस्ति, "औदुम्बरो यूपो भवती"त्यत्रौदुम्बरयूपस्य स्वयं भवनायोगादप्रतिपाद्यत्वेनौदुम्बरं यूपं भावयेदिति सिद्धान्तेऽप्यवश्यकल्पनीयत्वात् ।</div>
+  <div class="tr"><p>ここでの前主張者の意図は、こうである。</p><p>たしかに、ここには、活力を得ることが果報であると伝える、「望む者」という言葉はない。それでも、「祭柱は Udumbara 製である」が、何のためか、と求められるとき、「活力」という語が表示する、近くにあるものだけが、適合するので結びつく。特に、「煮るために鍋を」「尿［を促す］ために粥を」と同じように、ここでも、「そのため」であることを伝える第四格の明言が、「望む者」という言葉と等しい意味をもって、存在する。</p><p>だから、ここでは、並べて述べられたことだけから、第三格で終わる［ものでなく］ても、Udumbara 製であることが、祭式が天界の［手段である］のと同じように、手段としてこそ入り込み、食物を得ることが、天界と同じように、成し遂げられるべきものとして入り込む。また、これは、称賛として連関するのではない。果報を意味するものとして規定に役立つなら、称賛を意味するのは適さないからである。また、「ここには、規定そのものがない」のでもない。「祭柱は Udumbara 製である」というところで、Udumbara の祭柱が自らそうなることは、適さないので伝えられえないから、「Udumbara の祭柱を生じさせよ」と、定説でも必ず想定しなければならないからである。</p></div>
+</div>
+<div class="mula" id="b27">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k1-2-3-5-2">科段 1.2.3.5.2</a> <span class="pgref">pp.29–30</span></span>
+  <div class="src deva" lang="sa">न च चातुर्थगतपर्णमय्यधिकरणेनाऽस्य गतार्थत्वम् । तस्याऽप्यत्रैव तुल्यन्यायतया सिद्धेऽर्थवादत्वेऽपापश्लोकश्रवणस्य रात्रिसत्रन्यायेन विपरिणामकल्पनया फलत्वमाशङ्क्य "द्रव्यसंस्कारकर्मसु परार्थत्वात् फलश्रुतिरर्थवादः" (जै. सू. ४. ३. १) इत्यनेनाऽन्यार्थस्य द्रव्यादेः फलश्रुतिः फलाकाङ्क्षाभावान्न विपरिणमयितुं शक्यत इत्युक्तम् । इह त्वर्थवादत्वमेव गुणफलसम्बन्धनिरासेन प्रतिपाद्यत इत्यपुनरुक्तिः । नन्वौदुम्बरस्याऽप्यक्रियारूपत्वाद्गुणफलसम्बन्धा वक्तव्यः । न चाऽसौ सम्भवति, यतः क्रियाश्रितो गुणः फलं साधयति, गुणसाध्या च क्रिया गुणाश्रयः । यथा – दध्नो होमः, गोदोहनस्य प्रणयनम् । न चाऽत्र प्रकृतो याग उदुम्बरसाध्यः । न च यूपसम्बन्धोपस्थिता यूपोत्पत्तिः पशुनियोजनं वाऽऽश्रय इति वाच्यम्, यतः फले गुणविधिः प्रकरणे विहितं विपरिवर्त्तमानं कर्माऽऽश्रयति । यथा – दधिगोदोहनविधिः । न च यूपोत्पत्तिः पशुनियोजनं वा विकृतिविहितम्, प्रकृतौ श्रुतत्वात् । किञ्च लोकावगतसम्बन्धो ह्याश्रयो भवति । यथा दधिगोदोहनयोर्होमप्रणयनक्रिये । अत्र तूदुम्बरस्य यूपसम्बन्ध एव नाऽवगतपूर्वः यूपस्याऽलौकिकत्वात् । अतः कथं तद्वारेण यूपोत्पत्तिपशुनियोजनाश्रयत्वम् । अनेनैव वाक्येन यूपसम्बन्धकरणे च वाक्यभेद इति ।</div>
+  <div class="tr"><p>また、第四課にある、「<i>parṇa</i> 木製」の論題によって、これは意味を尽くされているのではない。そこ［の例］も、まさにここで、等しい理によって、意義説明であると成り立っている。そのうえで、「悪い評判を聞かない」ということが、「夜の <i>sattra</i>」の理によって、［語形の］変換を想定して果報であるかと疑い、「物・浄化・行為については、ほかのもののためのものだから、果報を述べる言葉は意義説明である」（経4.3.1）によって、ほかのもののための物などについて果報を述べる言葉は、果報の求めがないから、変換することができない、と言われたのである。ところがここでは、意義説明であることそのものが、性質と果報の結びつきを退けることによって説かれるから、重複はない。</p><p>【問】Udumbara は、行為の姿をしていないから、性質と果報の結びつきとして言わなければならない。だが、それはありえない。というのも、行為に拠る性質が、果報を成し遂げる。そして、性質によって成し遂げられる行為が、性質の拠り所である。たとえば、ヨーグルトの［拠り所は］献供、牛乳桶の［拠り所は］水を運ぶこと。ところがここでは、文脈にある祭式は、Udumbara によって成し遂げられるものではない。</p><p>また、「祭柱との結びつきによって現れた、祭柱の生起、または獣を繋ぐことが、拠り所である」と言ってはならない。というのも、果報についての性質の規定は、文脈の中で規定され、心に巡っている行為に拠る。たとえば、ヨーグルトや牛乳桶の規定のように。ところが、祭柱の生起や獣を繋ぐことは、派生祭で規定されたものではない。基本祭で聞かれるからである。</p><p>さらに、世間で結びつきの理解されているものが、拠り所となる。たとえば、ヨーグルトと牛乳桶についての、献供と、水を運ぶ行為のように。ところがここでは、Udumbara と祭柱との結びつきそのものが、前に理解されていない。祭柱は、世間のものではないからである。だから、どうして、それを通して、祭柱の生起や獣を繋ぐことが拠り所となるのか。そして、まさにこの文によって祭柱と結びつけるなら、文分裂となる。</p></div>
+</div>
+<div class="mula" id="b28">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k1-2-3-5-4">科段 1.2.3.5.4</a> <span class="pgref">pp.30–31</span></span>
+  <div class="src deva" lang="sa">उच्यते – यूपसम्बन्धोपस्थिता यूपोत्पत्तिः पशुनियोजनं वाऽऽश्रयः । प्रकरणश्रुतेनैवाऽऽश्रयेण भवितव्यम्, नाऽतिदिष्टेनेति किमियं राजाज्ञा ? बुद्धिविपरिवृत्तिर्ह्याश्रयत्वे कारणम् । सा च प्रकरणविहितस्येव चोदकप्राप्तस्याऽपि न विशिष्यते । तेन यत्र गोदोहनादौ प्रकरणविहितमेव लभ्यते, तत्र तथाभूतस्यैवाऽऽश्रयत्वम् । यत्र चोदकप्राप्तं लभ्यते, तत्र चोदकप्राप्तस्यैव । नाऽपि यूपस्याऽलौकिकत्वेनौदुम्बरसम्बन्धो नाऽवगतः । यतो, यदि विशेषेण प्रकृतक्रत्यपूर्वीययूपसम्बन्धो नाऽवगतः, तदा गोदोहनस्याऽपि प्रकृतापूर्वीयप्रणयनसम्बन्धः पूर्वं नाऽवगत एव । अथ तत्र सामर्थ्यतः सामान्येन पूर्वमवगतः, तदाऽलौकिकत्वेऽपि यूपस्य काष्ठमयत्वं तावदवगतमेव, औदुम्बरस्याऽपि काष्ठमयत्वात्सामान्यसम्बन्धावगमाऽत्राऽपि विद्यत एवेति न विशेषः । तेन गुणफलसम्बन्धविधिरेवाऽयम् । तथा सत्यपूर्वोऽर्थो विहितो भवति । इतरथा त्वनुवादमात्रमनर्थकमनतिप्रयोजनमित्येवं प्राप्ते – उक्तं तु वाक्यशेषत्वम् ॥</div>
+  <div class="tr"><p>【答】［前主張者によって］言われる。祭柱との結びつきによって現れた、祭柱の生起、または獣を繋ぐことが、拠り所である。「文脈の中で聞かれたものだけが拠り所でなければならず、類推適用されたものではいけない」という、この王の命令は何か。というのも、知の中に巡っていることが、拠り所であることの原因である。そしてそれは、文脈で規定されたものと同じように、移す規定によって得られたものについても、違いはない。だから、牛乳桶などのように、文脈で規定されたものだけが得られるところでは、そのようなものだけが拠り所である。移す規定によって得られたものが得られるところでは、移す規定によって得られたものだけがそうである。</p><p>また、「祭柱は世間のものでないから、Udumbara との結びつきは理解されない」のでもない。というのも、もし、「特定の、いま扱われている祭式の新得力の祭柱との結びつきが理解されていない」と言うなら、そのときは、牛乳桶についても、いま扱われている新得力の水運びとの結びつきは、前には、まさに理解されていない。もし、「そこでは、能力から、一般的に、前に理解されている」と言うなら、そのときは、祭柱は、世間のものでなくても、木製であることは、まさに理解されている。そして Udumbara も木製であるから、一般的な結びつきの理解は、ここにもまさにある。こうして違いはない。</p><p>だから、これは、性質と果報の結びつきの規定にほかならない。そうであれば、前にない意味が規定されたことになる。そうでなければ、再言だけとなって、無意味で、大した目的をもたない。このようになったとき、</p><p class="sl">「しかし、文の補助であることは、〔すでに〕述べられた」（定説の経）</p></div>
+</div>
+<h3 class="sh3" id="h1-2-3-6">定説：経22：称賛である</h3>
+<div class="mula" id="b29">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k1-2-3-6">科段 1.2.3.6</a> <span class="pgref">p.31</span></span>
+  <div class="src deva" lang="sa">(भट्टमतेन सिद्धान्तः)</div>
+  <div class="tr"><p>（Bhaṭṭa 派の説による定説）</p></div>
+</div>
+<div class="mula" id="b30">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k1-2-3-6-1">科段 1.2.3.6.1</a> <span class="pgref">pp.31–32</span></span>
+  <div class="src deva" lang="sa">अभिधीयते; अयमभिप्रायः – भवेदेवं यदि कमिश्रुतिव्यतिरेकेणोर्गवरोधस्य फलत्वं प्रतीयते । न च रात्रिसत्रन्यायेन कमिश्रुतिविरहेऽपि फलत्वम् । यूपसम्बन्धनिराकाङ्क्षस्यौदुम्बरत्वस्य फलाकाङ्क्षाविरहेण विपरिणामाभावस्य वक्ष्यमाणत्वात् । न च तादर्थ्यचतुर्थीवशेन रन्धनाय स्थालीतिवत् फलत्वावगतिः, व्यभिचारात् । न हि 'देवाय पुष्पम्, ब्राह्मणाय दुग्धमि'त्यादिषु फलत्वमवगम्यते । किन्तर्हि? प्रयोजनत्वमात्रम् । तच्च स्तुतिद्वारेणाऽप्यविरुद्धम् । 'रन्धनाय स्थाली'त्यत्र प्रमाणान्तरवशाद्भवतु फलत्वेनैव प्रयोजनविशेष निर्णयः न त्विह तथा प्रमाणान्तरं फलविशेषनिर्णयाय प्रक्रमत इति न फलार्थत्वेनाऽप्युपयोगस्सम्भवति । भवतु वा यथाकथञ्चित्फलत्वावगतिः, तथाऽपि कथमुदुम्बरत्वस्य क्रियामनाश्रितस्य फलसाधनत्वसम्बन्धः । नन्वत्र विकृतौ यूपस्तदुत्पतिस्तत्सम्बद्धं पशुनियोजनं च चोदकप्राप्तमस्ति । अतो यूपद्वारेण तदुत्पत्तिः पशुनियोजनं वाऽऽश्रित्य फलं साधयिष्यति । मैवम्; विकृतौ चोदकप्राप्तस्य गुणफलविधावाश्रयत्वायोगात् । तथा हि – उपकारद्वारेण विकृतौ पदार्थप्राप्तिः । प्राकृतश्चोपकारो यथाभूतैः प्राकृतपदार्थैर्जनितस्तथाभूतैरेवाऽत्र जनयितव्यः । न च प्रकृतावुदुम्बरजातिविशिष्टैः पदार्थैरसावुपकारो जनितः । तेन यदि पुरुषार्थत्वेन श्रुतौदुम्बरता प्राकृततरुजातिबाधेन यूपोत्पत्तिं पशुनियोजनं वाऽऽश्रयते, तदा प्राकृतोप- कारलाभ एव विकृतौ न भवेत् ।</div>
+  <div class="tr"><p>［定説が］言われる。この考えは、こうである。もし、「望む者」という言葉がなくても、活力を得ることが果報であると認識されるなら、そうであろう。また、「夜の <i>sattra</i>」の理によって、「望む者」という言葉がなくても果報であるのでもない。祭柱との結びつきで求めの満たされた Udumbara 製であることには、果報の求めがないので、変換がないことが、［第四課で］言われるからである。</p><p>また、「そのため」を表す第四格の力によって、「煮るために鍋を」のように、果報であると理解されるのでもない。逸脱があるからである。というのも、「神のために花を」「バラモンのために乳を」などでは、果報であるとは理解されない。では何か。ただ目的であるとだけである。そしてそれは、称賛を通してであっても、矛盾しない。「煮るために鍋を」では、ほかの認識根拠の力によって、果報としてこそ、特定の目的が決まってもよい。だがここには、特定の果報を決めるために、そのような、ほかの認識根拠は乗り出してこない。こうして、果報を意味するものとしての役立ちも、ありえない。</p><p>あるいは、なんとかして果報であると理解されるとしてもよい。それでも、どうして、行為に拠らない Udumbara 製であることに、果報の手段としての結びつきがあるのか。</p><p>【問】ここ、派生祭には、祭柱と、その生起と、それと結びついた獣を繋ぐこととが、移す規定によって得られて、ある。だから、祭柱を通して、その生起、または獣を繋ぐことに拠って、果報を成し遂げるだろう。</p><p>【答】そうではない。派生祭で移す規定によって得られたものは、性質と果報の規定において、拠り所となるには適さないからである。すなわち、派生祭では、助けを通して、事柄が得られる。そして、基本祭の助けは、どのような基本祭の事柄によって生み出されたのであれ、まさにそのようなものによって、ここでも生み出されなければならない。ところが、基本祭では、その助けは、Udumbara という種類に限定された事柄によっては、生み出されなかった。だから、もし、人のためのものとして聞かれた Udumbara が、基本祭の木の種類を退けて、祭柱の生起、または獣を繋ぐことを拠り所とするなら、そのとき、基本祭の助けの獲得そのものが、派生祭でなくなるだろう。</p></div>
+</div>
+<div class="mula" id="b31">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k1-2-3-6-2-1">科段 1.2.3.6.2.1</a> <span class="pgref">pp.32–33</span></span>
+  <div class="src deva" lang="sa">यत्र पुनः "शमीमय्यः सुचो भवन्ती"त्यादिषु तत्परशब्द एव प्राकृततरुजातिबाधेन जात्यन्तरं निवेशयति, तत्र तथाभूतस्यैव शब्देन प्राकृतोपकारजनकत्वज्ञानात्तथैव स्वीक्रियते । न चेह तथाभूतोऽन्यः कश्चिच्छब्दोऽस्ति । अस्यैव तु शब्दस्य प्राकृततरुजाति बाधेनोदुम्बरतायाः यूपसम्बन्धप्रतिपादनपरत्वे फलसम्बन्धप्रतिपादनपरत्वे च वाक्यभेदः ।</div>
+  <div class="tr"><p>一方、「匙は <i>śamī</i> 製である」などのように、それを趣旨とする語そのものが、基本祭の木の種類を退けて、別の種類を入れるところでは、そのようなものだけが、語によって、基本祭の助けを生み出すと知られるから、まさにその通りに受け入れられる。ところがここには、そのような、ほかの語は何もない。そして、この同じ語が、基本祭の木の種類を退けて、Udumbara であることが祭柱と結びつくことを伝えるのを趣旨とし、また、果報との結びつきを伝えるのを趣旨とするなら、文分裂となる。</p></div>
+</div>
+<div class="mula" id="b32">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k1-2-3-6-2-2">科段 1.2.3.6.2.2</a> <span class="pgref">p.33</span></span>
+  <div class="src deva" lang="sa">न चैवं सति पुरुषार्थगोदोहनेन क्रत्वर्थचमसबाधान्न दर्शपूर्णमासोपकारसिद्धिरिति वाच्यम् । यतः प्रकृतौ पदार्थपृष्ठभावेन उपकारकल्पना । तत्र चोपकाराकाङ्क्षी विधिः क्रत्वर्थपुरुषार्थोभयपदार्थनिष्पाद्यं प्रणयनं पश्यन् उभयपदार्थनिष्पाद्यप्रणयनसाध्यमेवोपकारं कल्पयति । वैकृतस्तु विधिः खदिरादिप्रकृतिकयूपसाध्यस्यैव पशुनियोजनस्योपकारसाधनत्वेन क्लृप्तस्यैवाऽतिदेशेनेह प्राप्तत्वात्तथाभूतमेव स्वीकुरुते, न त्वन्यथाभूतम् । तस्योपकारजनकत्वेन तत्राऽनवगतत्वात् । तस्मादुदुम्बरविधिरेवाऽयं यूपसम्बन्धेन शमीविधिरिव सुक्सम्बन्धेनेति । "ऊर्गुदुम्बर" इत्यादिपदानां "ऊर्जोऽवरुध्या" इत्यन्तानां तु सर्वेषां स्तुतिपरत्वमेवेति । तस्मादेवंविधानामर्थवादत्वमेव, न तु फलविधित्वमिति सिद्धम् ।</div>
+  <div class="tr"><p>また、「そうだとすると、［基本祭でも］人のための牛乳桶によって、祭式のための木椀が退けられるので、新月満月祭の助けは成り立たない」と言ってはならない。というのも、基本祭では、事柄の後に付いて、助けの想定がある。そこでは、助けを求める規定は、祭式のためのものと人のためのものという、両方の事柄によって果たされる水運びを見て、両方の事柄によって果たされる水運びによって成し遂げられる助けだけを想定する。一方、派生祭の規定は、Khadira などを材とする祭柱によって成し遂げられる、獣を繋ぐことだけが、助けの手段として確立していて、類推適用によってここに得られるので、まさにそのようなものだけを受け入れるのであって、別のようなものを受け入れるのではない。それが助けを生み出すことは、そこでは理解されていないからである。</p><p>だから、これは、祭柱との結びつきによる、Udumbara の規定にほかならない。匙との結びつきによる <i>śamī</i> の規定のように。一方、「Udumbara は活力である」などに始まり、「活力を得るために」に終わる語は、すべて、称賛だけを趣旨とする。だから、このようなものは、意義説明だけであって、果報の規定ではないことが、成り立った。</p></div>
+</div>
+<div class="mula" id="b33">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k1-2-3-6-3">科段 1.2.3.6.3</a> <span class="pgref">pp.33–34</span></span>
+  <div class="src deva" lang="sa">न च "निवृत्तिर्वा कर्मभेदात्" (जै. सू. ८. १. २४.) इत्यष्टमाध्यायगताधिकरणेन विकृतौ गुण फलप्रवृत्तेर्निराकृतत्वादिदमनारभ्यमिति वाच्यम् । यतस्तत्र प्रकृतिश्रुतस्य गोदोहनादेर्गुणस्य पुरुषार्थत्वाद्विकृतावतिदेशो निराकृतः । तदुक्तं दुष्टीकायाम् — "यत्क्रत्वर्थं तदतिदिश्यते । न च गोदोहनादीनां क्रत्वर्थता" (दु. टी. १. १४. पृ. १५९७. पू. सं.) इति । इह तु विकृतिश्रुतस्यैवोदुम्बरादिगुणस्याऽतिदिष्टाश्रयमासाद्य फले विधानं निराक्रियत इति वैषम्यम् ।</div>
+  <div class="tr"><p>また、「『あるいはむしろ止む。行為が別だから』（経8.1.24）という、第八課にある論題によって、派生祭に性質と果報が起こることは退けられているから、これは始めるに及ばない」と言ってはならない。というのも、そこでは、基本祭で聞かれる、牛乳桶などの性質は、人のためのものだから、派生祭への類推適用が退けられた。そのことは『ドゥプ・ティーカー』で言われた。「祭式のためのもの、それが類推適用される。そして牛乳桶などは、祭式のためのものではない」と。ところがここでは、派生祭で聞かれる Udumbara などの性質について、類推適用された拠り所を得て、果報のために規定することが退けられる。こうして、［事情が］等しくない。</p></div>
+</div>
+<div class="mula" id="b34">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k1-2-3-6-4">科段 1.2.3.6.4</a> <span class="pgref">p.34</span></span>
+  <div class="src deva" lang="sa">अत एव यैर्विध्यनुयोगेन पूर्वपक्षं कृत्वा विध्युपयोगेन सिद्धान्तितं तैरतिदिष्टाश्रयो गुणविधिरनिराकृत एव स्यात् । न च विध्युपयोगवर्णनमप्यन्यत्र न कृतम्, तस्यौत्पत्तिकसूत्रविषयत्वेनैव प्रथमपाद एव वर्णितत्त्वात् । तदुक्तं तत्रैव – विधावनाश्रिते साध्यः पुरुषार्थो न लभ्यते ।<br>श्रुतस्वर्गादिबाधेन धात्वर्थः साध्यतां व्रजेत् ॥<br>विधौ त् तमतिक्रम्य स्वगदिः साध्यतेष्यते ।<br>तत्साधनस्य धर्म्मत्वमेवं सति च लभ्यते ॥<br>(श्लो. वा. पृ. २२१ चौ. सं.) तेन पक्षविकल्पमात्रेण यदुक्तं वार्त्तिककृता तदेव विचार्यत्वेन भ्रान्तैरनुमितमिति नाऽऽदरणीयमेवेति ।</div>
+  <div class="tr"><p>だからこそ、規定の適用について前主張をなし、規定の役立ちによって定説とした人々にとっては、類推適用された拠り所をもつ性質の規定は、まったく退けられていないことになろう。</p><p>また、「規定の役立ちの説明も、ほかのところではなされていない」のでもない。それは、「生まれつき」の経（1.1.5）の対象として、まさに第一章で説明されているからである。そのことは、そこで言われた。</p><p class="vs">規定に依らないなら、成し遂げられるべき、人の目的は得られない。聞かれた天界などを退けて、語根の意味が、成し遂げられるべきものとなってしまうだろう。</p><p class="vs">しかし規定があれば、それを越えて、天界などが、成し遂げられるべきものと認められる。そうであるとき、その手段がダルマであることが得られる。</p><p>だから、<i>Vārttika</i> の作者が、立場の選択肢としてだけ述べたことを、考察すべき［論題］であると、混乱した人々が推し量ったのであって、顧みるに及ばない。</p></div>
+</div>
+<h3 class="sh3" id="h1-2-3-7">論題の効用</h3>
+<div class="mula" id="b35">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k1-2-3-7">科段 1.2.3.7</a> <span class="pgref">p.34</span></span>
+  <div class="src deva" lang="sa">प्रयोजनम् – पूर्वपक्षे गुणफलार्थिनैव परमौदुम्बरो यूपः कार्यः । सिद्धान्ते त्वौदुम्बरतायाः प्राकृतजातिबाधेन क्रत्वर्थत्वान्नित्यमेवौदुम्बरौ यूपः कर्त्तव्य इति ।</div>
+  <div class="tr"><p>［この論題の］効用。前主張では、性質の果報を求める者だけが、Udumbara の祭柱を作るべきである。一方、定説では、Udumbara 製であることは、基本祭の種類を退けて、祭式のためのものだから、常に、Udumbara の祭柱を作るべきである。</p></div>
+</div>
+<h3 class="sh3" id="h1-2-3-8">経の語釈</h3>
+<div class="mula" id="b36">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k1-2-3-8">科段 1.2.3.8</a> <span class="pgref">p.35</span></span>
+  <div class="src deva" lang="sa">सूत्रन्तु—एवंविधानां "वाक्यशेषत्वं" अर्थवादाधिकरण एवोक्तमिति ।</div>
+  <div class="tr"><p>経は次の通り。このようなものが「文の補助であること」は、まさに意義説明の論題で「述べられた」、と。</p></div>
+</div>
+<div class="mula" id="b37">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k1-2-3-8">科段 1.2.3.8</a> <span class="pgref">p.35</span></span>
+  <div class="src deva" lang="sa">॥ इति द्वितीयं विधिवन्निगदाधिकरणम् ॥</div>
+  <div class="tr"><p>以上、第二、規定のように述べる文の論題</p></div>
+</div>
+</section>
+
+
+<footer class="wrap">
+  <p><strong>テキストについて</strong>　底本：<i>Tautātitamatatilaka of Bhavadeva</i>, ed. A. Chinnaswami Sastri and Pattabhirama Sastri, Sarasvatī Bhavana Texts, Benares。編者の脚注は省いた。</p>
+  <p>和訳と解説はこのページのためにサンスクリットから作成した。本冊は刊本 pp.18–35。</p>
+</footer>
+</main>
+<p class="bt-nav" style="font-family:'Zen Kaku Gothic New',sans-serif;font-size:.9rem;margin:1rem max(1rem,calc(50% - 23rem));padding:0;display:flex;justify-content:space-between;margin-top:2rem;margin-bottom:2rem"><a href="part01.html">← 第1冊</a><a href="index.html">目次</a><a href="part03.html">第3冊 →</a></p>
+</body>
+</html>
