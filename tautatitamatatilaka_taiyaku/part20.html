@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tautātitamatatilaka 対訳（二十）Āghāra と Agnihotra、獣と Soma の論題</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Devanagari:wght@400;600&display=swap">
+<style>
+
+/* Layout: 読み物の1カラム（約44em）。図と表は同じ幅の白いパネル。節はテキストの頁順に並べ、各節の頭に原典の頁番号を置く。 */
+:root{
+  --paper:#F2F4F6; --card:#FFFFFF; --ink:#17212B; --muted:#56616E; --line:#D3D9E0;
+  --accent:#0E6673; --accent-soft:#DCEEF0;
+  --jati:#B0432B; --jati-soft:#F8E2DB;
+  --ans:#2C7A4B; --ans-soft:#DDF0E3;
+  --gold:#8F6400; --gold-soft:#F6EBCF;
+  --band:#E5EAF0; --tz:#6A4C9C;
+  --f-display:"Gentium Book Plus","Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-body:"Gentium Book Plus","Zen Kaku Gothic New","Hiragino Sans","Yu Gothic","Noto Sans JP",serif;
+  --f-ia:"Gentium Book Plus","Noto Serif","Times New Roman",serif;
+  --measure:44em;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; --tz:#B9A2EE; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; --tz:#B9A2EE; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.9;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:var(--measure);margin-inline:auto}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.35;margin:0}
+h2{font-size:clamp(1.5rem,4.2vw,2rem);font-weight:800}
+h3{font-size:1.18rem;font-weight:800;margin-top:2.2em;margin-bottom:.5em}
+p{margin:0 0 1em}
+a{color:var(--accent)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+i,.ia{font-family:var(--f-ia)}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;color:var(--accent);font-weight:700}
+.muted{color:var(--muted)}
+.cap{font-size:.86rem;color:var(--muted);line-height:1.75}
+
+/* nav */
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line);
+  margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));
+  padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:auto;white-space:nowrap}
+nav.toc ol{list-style:none;margin:0 auto;padding:0;display:flex;gap:6px;max-width:var(--measure)}
+nav.toc a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-size:.84rem;
+  padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+nav.toc a b{font-family:var(--f-ia);color:var(--accent);font-weight:700}
+
+/* hero */
+header.hero{padding-block:44px 8px}
+.hero h1{font-size:clamp(2.3rem,8vw,3.6rem);font-weight:800;letter-spacing:.01em;margin-block:.2em .15em;font-family:var(--f-ia)}
+.hero .sub{font-family:var(--f-display);font-size:1.18rem;font-weight:600;margin-bottom:1.1em}
+.sample{display:inline-block;font-size:.8rem;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:6px;padding:2px 10px;margin-bottom:1em}
+
+section{padding-block:48px 8px;border-top:1px solid var(--line);margin-top:36px}
+section.first{border-top:0;margin-top:8px}
+.sec-head{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:baseline;margin-bottom:1em}
+.sec-no{font-family:var(--f-display);font-weight:800;font-size:2.4rem;line-height:1;color:var(--accent)}
+.sec-head .sub{grid-column:1 / -1;color:var(--muted);font-size:.92rem;margin-top:6px}
+.pg{font-family:var(--f-ia);font-size:.8rem;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:1px 7px;margin-right:6px;white-space:nowrap}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:12px;margin:0}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-width:0}
+.facts dt{font-size:.76rem;letter-spacing:.12em;color:var(--accent);font-weight:700}
+.facts dd{margin:4px 0 0;line-height:1.7}
+.facts small{color:var(--muted);font-size:.84rem}
+
+/* source text */
+.mula{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px 10px 10px 4px;padding:12px 16px;margin-block:1.2em}
+.mula .src{font-family:var(--f-ia);font-size:1.08rem;line-height:1.75}
+.mula .tr{font-size:.95rem;margin-top:6px;color:var(--ink)}
+.mula .ref{font-size:.76rem;letter-spacing:.08em;color:var(--muted);font-weight:700;display:block;margin-bottom:2px}
+.mula.sutra{border-left-color:var(--gold)}
+.mula.sutra .src{font-weight:700}
+
+/* tables */
+.tbl{overflow-x:auto;margin-block:1.2em 1.6em;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.65}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+thead th{font-size:.78rem;letter-spacing:.06em;color:var(--muted);background:var(--band);font-weight:700;white-space:nowrap}
+td.k{font-weight:700}
+td.k i{white-space:nowrap}
+td .sm{display:block;font-size:.8rem;color:var(--muted);font-weight:400}
+.tbl.min table{min-width:640px}
+tr.grp td{background:var(--band);font-weight:700;font-size:.8rem;letter-spacing:.04em}
+tr.here td{background:var(--gold-soft)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--f-ia)}
+
+/* pills */
+.pill{display:inline-block;font-size:.74rem;font-weight:700;padding:0 8px;border-radius:999px;white-space:nowrap;line-height:1.8}
+.pill.j{background:var(--jati-soft);color:var(--jati)}
+.pill.a{background:var(--ans-soft);color:var(--ans)}
+.pill.g{background:var(--gold-soft);color:var(--gold)}
+.pill.c{background:var(--accent-soft);color:var(--accent)}
+
+/* dialogue */
+.talk{display:grid;gap:10px;margin-block:1.2em}
+.talk .row{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;align-items:start}
+.talk .who{font-size:.8rem;font-weight:700;padding-top:10px;text-align:right;line-height:1.4}
+.talk .who i{display:block;font-weight:400;font-size:.78rem;color:var(--muted)}
+.talk .say{border-radius:10px;padding:10px 14px;font-size:.94rem;line-height:1.7;min-width:0}
+.talk .v .say{background:var(--accent-soft)} .talk .v .who{color:var(--accent)}
+.talk .j .say{background:var(--jati-soft)} .talk .j .who{color:var(--jati)}
+.talk .u .say{background:var(--ans-soft)} .talk .u .who{color:var(--ans)}
+@media (max-width:560px){.talk .row{grid-template-columns:minmax(0,1fr)}.talk .who{text-align:left;padding-top:0}}
+
+/* chart card */
+.karte{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);margin-block:1.2em}
+.karte div{padding:10px 14px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);min-width:0}
+.karte dt{font-size:.74rem;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.karte dt i{color:var(--accent);font-weight:700;margin-left:4px}
+.karte dd{margin:2px 0 0;font-size:.94rem;line-height:1.6}
+.karte-h{background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:10px 10px 0 0;font-weight:700;font-size:.9rem;margin-top:1.4em}
+.karte-h + .karte{border-radius:0 0 10px 10px;margin-top:0}
+
+/* figures */
+figure{margin:1.6em 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+figure .scroll{overflow-x:auto}
+figcaption{font-size:.86rem;color:var(--muted);margin-top:10px;line-height:1.75}
+figcaption b{color:var(--ink)}
+svg text{font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif}
+svg text.ia{font-family:var(--f-ia)}
+.s-ink{fill:var(--ink)} .s-muted{fill:var(--muted)} .s-acc{fill:var(--accent)} .s-jati{fill:var(--jati)} .s-ans{fill:var(--ans)} .s-gold{fill:var(--gold)}
+.s-card{fill:var(--card)} .s-paper{fill:var(--paper)} .s-accsoft{fill:var(--accent-soft)} .s-jatisoft{fill:var(--jati-soft)} .s-anssoft{fill:var(--ans-soft)} .s-goldsoft{fill:var(--gold-soft)} .s-band{fill:var(--band)}
+.st-line{stroke:var(--line)} .st-ink{stroke:var(--ink)} .st-muted{stroke:var(--muted)} .st-acc{stroke:var(--accent)} .st-jati{stroke:var(--jati)} .st-ans{stroke:var(--ans)} .st-gold{stroke:var(--gold)}
+.nofill{fill:none}
+
+/* callouts */
+.point{background:var(--gold-soft);border-radius:10px;padding:14px 18px;margin-block:1.4em}
+.point .lbl{font-size:.76rem;letter-spacing:.12em;font-weight:700;color:var(--gold);display:block;margin-bottom:2px}
+.point p:last-child{margin:0}
+
+/* quiz */
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-block:10px}
+summary{cursor:pointer;font-weight:700}
+details p{margin:.6em 0 0;font-size:.94rem}
+
+dl.gloss{display:grid;grid-template-columns:minmax(9em,auto) minmax(0,1fr);gap:0;margin:0;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+dl.gloss dt,dl.gloss dd{padding:7px 12px;border-bottom:1px solid var(--line);margin:0}
+dl.gloss dt{font-family:var(--f-ia);font-style:italic;font-weight:700;color:var(--accent)}
+dl.gloss dd{font-size:.93rem}
+@media (max-width:520px){dl.gloss{grid-template-columns:minmax(0,1fr)}dl.gloss dt{border-bottom:0;padding-bottom:0}}
+
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:.84rem;color:var(--muted)}
+footer p{margin-bottom:.6em}
+.vprose{font-weight:400;font-style:normal}
+.vind{display:inline-block;padding-left:2.5em}
+
+
+html,body{margin:0}
+body{overflow-x:clip}
+.mula .src.deva{font-family:"Noto Serif Devanagari","Sanskrit Text","Mangal",serif;font-size:1.12rem;line-height:2.05;overflow-wrap:anywhere}
+.mula.sutra .src.deva{font-weight:600}
+.mula .tr{font-size:.98rem;line-height:1.95;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.mula .exp{margin-top:12px;padding:12px 14px;background:var(--band);border-radius:8px;font-size:.92rem;line-height:1.9}
+.mula .exp .lbl{display:inline-block;font-size:.74rem;letter-spacing:.12em;font-weight:700;color:var(--accent);margin-bottom:4px}
+.mula .exp p{margin:0 0 .7em}
+.mula .exp p:last-child{margin-bottom:0}
+.mula .exp .stk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .stk .lbl{color:var(--gold)}
+.mula .exp .chk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .chk .lbl{color:var(--accent)}
+.mula .nt{font-size:.82rem;color:var(--muted);margin-top:6px;line-height:1.7}
+.mula .nt::before{content:"注　";font-weight:700;color:var(--gold)}
+.mula .ref{font-family:var(--f-ia)}
+.hero .deva-title{font-family:"Noto Serif Devanagari",serif;font-size:clamp(1.4rem,5vw,2rem);color:var(--accent);margin:0}
+.tbl td a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:10px;margin-block:1em}
+.howto div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.9rem;line-height:1.7}
+.howto b{display:block;font-size:.76rem;letter-spacing:.1em;color:var(--accent)}
+
+
+.mula.sutra .src.ia.vi,.mula .src.ia.vi{font-weight:400;font-style:italic;font-size:.98rem;color:var(--muted);line-height:1.7;margin-top:4px;overflow-wrap:anywhere}
+.kno{font-family:var(--f-ia);font-size:.72rem;font-style:normal;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:4px;padding:0 6px;margin:0 4px;white-space:nowrap}
+.mula .tr p,.mula .exp p{margin:0 0 .6em}
+.mula .tr p:last-child{margin-bottom:0}
+.sub-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+h5.sub-h{font-family:var(--f-display);font-size:.95rem;font-weight:700;margin:1.5em 0 .35em;color:var(--ink-2,var(--ink))}
+.kada ol{list-style:none;margin:0;padding-left:1.1em;border-left:1px solid var(--line)}
+.kada > ol{padding-left:0;border-left:0}
+.kada li{margin:.15em 0;line-height:1.6}
+.kada a{color:var(--ink);text-decoration:none}
+.kada a:hover{color:var(--accent);text-decoration:underline}
+.kada .n{font-family:var(--f-ia);font-size:.82rem;font-weight:700;color:var(--accent);margin-right:.5em}
+.kada .s{font-family:var(--f-ia);font-size:.8rem;font-style:italic;color:var(--muted);margin-left:.5em}
+.kada li.l1{margin-top:.7em}
+.kada li.l1 > a{font-weight:700}
+.kada details > summary{cursor:pointer;color:var(--muted);font-size:.9rem;margin-bottom:.4em}
+h4.sub-h{font-family:var(--f-display);font-size:1.02rem;font-weight:800;margin:1.8em 0 .4em;color:var(--ink)}
+.sub-h .snum{font-family:var(--f-ia);font-size:.85rem;font-weight:700;color:var(--accent)}
+.sub-h .sk{font-family:var(--f-ia);font-size:.85rem;font-weight:400;color:var(--muted)}
+.chapter-band{text-align:center;padding-block:64px 24px}
+.chapter-band .ch-title{font-size:clamp(1.9rem,6vw,2.6rem);margin-top:.2em}
+.mula .exp .stk.first{margin-top:0;padding-top:0;border-top:0}
+.point.stk-pt .lbl{color:var(--accent)}
+.mula .exp .stk.pv3 .lbl{color:var(--ans)}
+.mula .exp .stk.pv3 p{margin:0}
+.mula .exp .stk.tz .lbl,.howto b.tzb{color:var(--tz)}
+.mula .exp .stk.tz p{margin:0 0 .5em}
+.mula .exp .stk.tz p:last-child{margin-bottom:0}
+.mula .exp .stk.tz b{color:var(--tz);font-weight:700}
+.tznote{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--tz);border-radius:10px;padding:12px 16px;margin-top:1.2em;font-size:.92rem;line-height:1.85}
+.tznote h3{margin-top:0;color:var(--tz);font-size:1.05rem}
+.tznote ul{margin:.3em 0 0;padding-left:1.2em}
+.tznote li{margin-bottom:.35em}
+nav.toc a.chp{background:var(--accent);color:var(--card);border-color:var(--accent);font-weight:700}
+
+
+/* additions for the Tattvasaṃgraha page */
+.mula .tr blockquote.q{margin:.5em 0 .6em 1.2em;padding:2px 0 2px 12px;border-left:2px solid var(--line);color:var(--ink)}
+.mula .tr blockquote.q p{margin:0 0 .3em}
+.mula .tr p.cl{margin-top:-.3em}
+.mula .tr ol.lab{list-style:none;margin:.4em 0;padding:0 0 0 2.6em}
+.mula .tr ol.lab li{position:relative;margin:.2em 0}
+.mula .tr ol.lab li>.n{position:absolute;left:-2.6em;width:2.4em;text-align:right;color:var(--muted)}
+.mula .tw{overflow-x:auto;max-width:100%;margin:.5em 0}
+.mula .tr,.mula .exp{min-width:0;overflow-wrap:anywhere}
+.mula table.trt{width:auto;font-size:.86rem;border-collapse:collapse}
+.mula table.trt td{padding:2px 10px;border-bottom:0}
+.mula table.trt td.br{border-right:1px solid var(--line)}
+.mula table.trt td.bt{border-top:1px solid var(--line)}
+.mula table.trt td.bl{border-left:1px solid var(--line)}
+.mula table.trt td.ac{text-align:center} .mula table.trt td.ar{text-align:right}
+.mula .exp p{margin:0 0 .4em;line-height:1.85}
+.mula .exp p:last-child{margin-bottom:0}
+.mula :target{background:var(--gold-soft);border-radius:4px}
+.mula .ref a{color:var(--muted)}
+.mula .tr blockquote.trv,.mula .tr .vn{all:unset}
+
+</style><style>.ns{display:block;font-family:"Noto Serif Devanagari",serif;font-size:.86rem;line-height:1.8;color:var(--muted);overflow-wrap:anywhere}.rel{border-left:4px solid var(--gold)}.rel ul{margin:4px 0 0;padding-left:1.2em}.rel li{margin:.25em 0}.rel .kk{font-size:.74rem;font-weight:700;color:var(--gold);margin-right:.5em;white-space:nowrap}.srel{grid-column:1/-1;margin:0 0 18px;padding:10px 14px;background:var(--band);border-left:4px solid var(--gold);border-radius:8px;font-size:.9rem;line-height:1.8}.srel b{color:var(--gold);font-size:.78rem;letter-spacing:.1em;margin-right:.6em}</style>
+<style id="bplk-css">.bplk{margin:12px 0 4px;padding:8px 12px;border:1px solid rgba(128,128,128,.35);border-radius:6px;font-size:.84rem;line-height:1.7}.bplk p{margin:0;opacity:.8;font-size:.78rem;font-weight:700}.bplk a{display:block;overflow-wrap:anywhere}</style>
+<style>.tr .vs{margin:.35em 0 .35em 1.2em;padding-left:.8em;border-left:2px solid rgba(160,130,60,.45)}.tr .sl{font-weight:700}.gap{border:1px dashed rgba(128,128,128,.6);border-radius:6px;padding:10px 14px;margin:14px 0;font-size:.92rem}.sh3{margin:1.6em 0 .4em}</style>
+</head>
+<body>
+<p class="bt-nav" style="font-family:'Zen Kaku Gothic New',sans-serif;font-size:.9rem;margin:1rem max(1rem,calc(50% - 23rem));padding:0"><a href="index.html">対訳の目次</a>　｜　<a href="../tautatitamatatilaka-kadan.html#k2-2-4">目次と詳しい科段</a>　｜　<a href="../tautatitamatatilaka_kaidai/index.html">解題・図解</a>　｜　<a href="../index.html">資料一覧</a></p>
+<nav class="toc" aria-label="目次">
+  <ol>
+    <li><a href="#intro">入口</a></li><li><a href="#map">全体の地図</a></li><li><a href="#kada">科段</a></li><li><a href="#s1"><b>1</b>Upāṃśuyāja の論題（続き）</a></li><li><a href="#s2"><b>2</b>Āghāra と Agnihotra の論題</a></li><li><a href="#s3"><b>3</b>獣とソーマの論題</a></li>
+  </ol>
+</nav>
+
+<header class="hero wrap">
+  <div class="eyebrow">ミーマーンサーを読む</div>
+  <h1>Tautātitamatatilaka 対訳（二十）</h1>
+  <p class="deva-title" lang="sa">तौतातितमततिलकम्</p>
+  <p class="sub">バヴァデーヴァ『タウターティタマタティラカ』を，原文・和訳でテキスト順に読む</p>
+  <span class="sample">分冊20　<i>Āghāra</i> と <i>Agnihotra</i>、獣と <i>Soma</i> の論題（MS 2.2.13–17・刊本 pp.348–368）</span>
+  <p>まとめの再言か、行為の規定か、という問いが、さらに二つの例で確かめられます。「<i>Āghāra</i> を振りかける」「<i>Agnihotra</i> を献供する」、また「獣を犠牲にする」「<i>Soma</i> によって祭るべし」は、いずれも<strong>行為そのものの規定</strong>です。途中で、「性質だけの規定」とは何をすることなのか、なぜ <i>Soma</i> の祭式では多くの神格が<strong>任意選択にならず併用になる</strong>のかが論じられます。</p>
+  <p>このページでは，経（金色の線）と本文を刊本の順に並べ，サンスクリットからの和訳を対照させました。必要に応じて「解説」を付けています。</p>
+</header>
+
+<main>
+<section id="intro" class="first wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">まず30秒で</h2></div>
+  <dl class="facts">
+    <div><dt>経</dt><dd>Jaimini（ジャイミニ）『ミーマーンサー・スートラ』（MS）<br><small>番号は刊本の印刷による</small></dd></div>
+    <div><dt>本文</dt><dd>Bhavadeva（バヴァデーヴァ）『タウターティタマタティラカ』（TTT）<br><small>11〜12世紀ごろのバーッタ派の学匠。Kumārila の <i>Tantravārttika</i>（1.2–3.8）の考えを、論題ごとにまとめる。3.4 は写本に欠けている</small></dd></div>
+    <div><dt>底本</dt><dd>Sarasvatī Bhavana 刊本（Chinnaswami Sastri・Pattabhirama Sastri 校訂）<br><small>刊本の文字読み取り（OCR）によるテキスト。機械的に直した明らかな誤りのほかは、刊本の画像とは照合していない。誤りと見た箇所は文脈によって読み替えて訳し、大きなものは解説に記した</small></dd></div>
+    <div><dt>省いたもの</dt><dd>編者の脚注<br><small>必要なものだけ解説で触れた。本文中の「（तं. वा., पृ. …）」などは校訂者が補った典拠</small></dd></div>
+    <div><dt>和訳</dt><dd>このページのためにサンスクリットから訳したもの<br><small>［　］は訳者の補い，（　）は言い換え・原語。【問】【答】は対論の話者の区別</small></dd></div>
+    <div><dt>この対訳</dt><dd>50のブロック<br><small>論の切れ目でまとめた。本文は省略していない</small></dd></div>
+  </dl>
+
+  <h3>このページの読み方</h3>
+  <div class="howto">
+    <div><b>番号</b>各ブロック左上の <span class="ia">MS</span> は経，<span class="ia">TTT</span> は本文。<span class="pg">p.</span> は刊本のページ。「科段」は<a href="../tautatitamatatilaka-kadan.html">詳しい科段</a>の同じ箇所へのリンク</div>
+    <div><b>原文</b>デーヴァナーガリー。経は金色の線のブロック。本文は青緑の線</div>
+    <div><b>和訳</b>サンスクリットからの訳。引用された詩節は、左に線を引いて示した</div>
+    <div><b>解説</b>灰色の欄。論の流れ，術語，論敵，読み替えた箇所を短く説明した</div>
+  </div>
+</section>
+
+<section id="map" class="wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">全体の地図</h2><span class="sub">論題の順にしたがって分けた。右の列はその節の小見出し</span></div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>節</th><th>見出し</th><th>経</th><th>刊本</th><th>小見出し</th></tr></thead>
+      <tbody><tr><td class="num">1</td><td class="k"><a href="#s1">Upāṃśuyāja の論題（続き）</a></td><td class="num">—</td><td class="num">p.348</td><td class="sm">—</td></tr><tr><td class="num">2</td><td class="k"><a href="#s2">Āghāra と Agnihotra の論題</a></td><td class="num">2.2.13–16</td><td class="num">pp.349–356</td><td class="sm">主題と疑い・前主張：二つは再言である・定説：二つは行為の規定である・論題の効用と経の語釈</td></tr><tr><td class="num">3</td><td class="k"><a href="#s3">獣とソーマの論題</a></td><td class="num">2.2.17</td><td class="num">pp.357–368</td><td class="sm">主題と疑い・前主張：二つは再言である・定説：二つは祭式の規定である・論題の効用と経の語釈</td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="kada" class="wrap kada">
+  <div class="sec-head"><h2 style="grid-column:1/-1">この冊の科段</h2><span class="sub">項目をクリックすると本文のその箇所へ移る</span></div>
+  <details open><summary>科段を開く／閉じる</summary>
+  <ol><li class="l1"><a href="#s1"><span class="n">2.2.4</span>Upāṃśuyāja の論題（続き）</a><span class="s">upāṃśuyājādhikaraṇa</span></li><li class="l1"><a href="#s2"><span class="n">2.2.5</span>Āghāra と Agnihotra の論題</a><span class="s">āghārāgnihotrādhikaraṇa</span><ol><li class="l2"><a href="#h2-2-5-1"><span class="n">2.2.5.1</span>主題と疑い</a></li><li class="l2"><a href="#h2-2-5-2"><span class="n">2.2.5.2</span>前主張：二つは再言である</a></li><li class="l2"><a href="#h2-2-5-3"><span class="n">2.2.5.3</span>定説：二つは行為の規定である</a></li><li class="l2"><a href="#h2-2-5-4"><span class="n">2.2.5.4</span>論題の効用と経の語釈</a></li></ol></li><li class="l1"><a href="#s3"><span class="n">2.2.6</span>獣とソーマの論題</a><span class="s">paśusomādhikaraṇa</span><ol><li class="l2"><a href="#h2-2-6-1"><span class="n">2.2.6.1</span>主題と疑い</a></li><li class="l2"><a href="#h2-2-6-2"><span class="n">2.2.6.2</span>前主張：二つは再言である</a></li><li class="l2"><a href="#h2-2-6-3"><span class="n">2.2.6.3</span>定説：二つは祭式の規定である</a></li><li class="l2"><a href="#h2-2-6-4"><span class="n">2.2.6.4</span>論題の効用と経の語釈</a></li></ol></li></ol>
+  </details>
+</section>
+
+<section id="s1" class="wrap first">
+  <div class="sec-head"><span class="sec-no">1</span><h2>Upāṃśuyāja の論題（続き）</h2><span class="sub"><span class="ia" lang="sa-Latn">upāṃśuyājādhikaraṇa</span> <span class="pg">p.348</span> <a href="../tautatitamatatilaka-kadan.html#k2-2-4">科段 2.2.4</a>　<a href="../tautatitamatatilaka_kaidai/zu05.html">図解</a></span></div>
+<div class="mula" id="b1">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-2-4-6-1">科段 2.2.4.6.1</a> <span class="pgref">p.348</span></span>
+  <div class="src deva" lang="sa">॥ इति चतुर्थमुपांशुयाजाधिकरणम् ॥ ४ ॥</div>
+  <div class="tr"><p>以上、第四、Upāṃśuyāja の論題</p></div>
+</div>
+</section>
+
+<section id="s2" class="wrap">
+  <div class="sec-head"><span class="sec-no">2</span><h2>Āghāra と Agnihotra の論題</h2><span class="sub"><span class="ia" lang="sa-Latn">āghārāgnihotrādhikaraṇa</span> <span class="pg">経2.2.13–16・pp.349–356</span> <a href="../tautatitamatatilaka-kadan.html#k2-2-5">科段 2.2.5</a>　<a href="../tautatitamatatilaka_kaidai/zu05.html">図解</a></span></div>
+<div class="mula" id="b2">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-2-5">科段 2.2.5</a> <span class="pgref">p.349</span></span>
+  <div class="src deva" lang="sa">॥ अथ पञ्चममाधाराग्निहोत्राधिकरणम् ॥</div>
+  <div class="tr"><p>さて、第五、Āghāra と Agnihotra の論題</p></div>
+</div>
+<div class="mula sutra" id="b3">
+  <span class="ref">MS 2.2.13 <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-2-5">科段 2.2.5</a> <span class="pgref">p.349</span></span>
+  <div class="src deva" lang="sa">आधाराग्निहोत्रमरूपत्वात् ॥ २. २. १३ ॥</div>
+  <div class="tr"><p><i>Āghāra</i> と <i>Agnihotra</i> とは、〔集まりの再言である。〕姿がないから。（前主張、2.2.13）</p></div>
+</div>
+<h3 class="sh3" id="h2-2-5-1">主題と疑い</h3>
+<div class="mula" id="b4">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-2-5-1">科段 2.2.5.1</a> <span class="pgref">p.349</span></span>
+  <div class="src deva" lang="sa">(विषयसंशयसङ्गतयः)</div>
+  <div class="tr"><p>（主題・疑い・関連）</p></div>
+</div>
+<div class="mula" id="b5">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-2-5-1">科段 2.2.5.1</a> <span class="pgref">p.349</span></span>
+  <div class="src deva" lang="sa">"आधारमाधारयति" (तै. ब्रा. ३.३.७.) इति श्रूयते । तथा— "ऊर्द्ध्वमाधारयति, ऋजुमाधारयति, सन्ततमाधारयति" इति । इदञ्च— "अग्निहोत्रं जुहोति" (तै. सं., १.५.९) तथा—"दध्ना जुहोति पयसा जुहोति" इति । तत्र सन्देहः—किमूर्द्ध्वमाधारयति दध्ना जुहोतीत्यादिभिराधारा होमाश्च विहिताः, तेषाम् "अग्निहोत्रं जुहोति, आधारमाधारयति" सन्ततमाधारयति" इत्येतौ समुदायानुवादौ? उतापूर्वयोराधारहोमयोर्विधाताराविति । पूर्वमेव वाक्यत्वानुरोधेन विष्ण्वादियुक्तानामर्थवादत्वेनैवान्वयोपपत्तेरन्तरावाक्यस्यैव विधित्वं न समुदायानुवादकत्वमित्युक्तम् । इह तु तथाभूतहेत्वभावात्पुनः प्रत्यवतिष्ठते ।</div>
+  <div class="tr"><p>「<i>Āghāra</i> を振りかける」と聞かれる。同じように、「上に向けて振りかける」「まっすぐに振りかける」「途切れなく振りかける」と。また、「<i>Agnihotra</i> を献供する」、同じように、「ヨーグルトによって献供する」「乳によって献供する」と。</p><p>そこに疑いがある。「上に向けて振りかける」「ヨーグルトによって献供する」などによって、諸々の <i>Āghāra</i> と諸々の献供とが規定され、「<i>Agnihotra</i> を献供する」「<i>Āghāra</i> を振りかける」というこの二つは、それらの集まりの再言であるのか。それとも、前にない <i>Āghāra</i> と献供とを規定するものであるのか。</p><p>前には、一文であることに従って、Viṣṇu などと結びついた［文］は、まさに意義説明として連関が成り立つから、まさに「その間に」の文が規定であって、集まりを再言するものではない、と述べられた。だがここでは、そのような理由がないから、［前主張者が］再び立ち上がる。</p></div>
+</div>
+<h3 class="sh3" id="h2-2-5-2">前主張：二つは再言である</h3>
+<div class="mula" id="b6">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-2-5-2">科段 2.2.5.2</a> <span class="pgref">p.349</span></span>
+  <div class="src deva" lang="sa">(पूर्वपक्षः)</div>
+  <div class="tr"><p>（前主張）</p></div>
+</div>
+<div class="mula" id="b7">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-2-5-2">科段 2.2.5.2</a> <span class="pgref">pp.349–350</span></span>
+  <div class="src deva" lang="sa">अत्रायं पूर्वपक्षिणोऽभिसंन्धिः—"आधारमाधारयति" इत्यनेन सह "ऊर्द्ध्वमाधारयति" इत्यादीनां न तावदेकवाक्यत्वं प्रतीयते । नापि "अग्निहोत्रं जुहोति" इत्यनेन सह "दध्ना जुहोति" इत्यादीनां तावत्स्तुतिः प्रकाश्यते । अतो नार्थवादत्वम् । तेनोर्द्ध्व दियुक्तवाक्यानामूद्ध्वादिगुणविशिष्टाधारकर्मविधायकत्वम्, दध्यादियुक्तानाञ्च दध्यादिगुणविशिष्टहोमविधायकत्वमिति । तदुक्तम् — न चैषामेकवाक्यत्वं न च स्तुतिपरा श्रुतिः ।</div>
+  <div class="tr"><p>ここでの前主張者の意図は、こうである。「<i>Āghāra</i> を振りかける」というこれと、「上に向けて振りかける」などとが、一文であることは、まず認識されない。「<i>Agnihotra</i> を献供する」というこれと、「ヨーグルトによって献供する」など［とも同じである］。また、［後のものによって、前のものの］称賛が明かされるのでもない。だから、意義説明ではない。ゆえに、「上に向けて」などと結びついた文は、上に向けることなどの性質に限定された、<i>Āghāra</i> の行為を規定するものであり、ヨーグルトなどと結びついた［文］は、ヨーグルトなどの性質に限定された献供を規定するものである。そのことが言われた。</p><p class="vs">また、これらは一文ではない。また、聞かれるものは、称賛を趣旨としない。</p></div>
+</div>
+<div class="mula" id="b8">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-2-5-2">科段 2.2.5.2</a> <span class="pgref">p.350</span></span>
+  <div class="src deva" lang="sa">ऐकान्तिको विधिस्तेन गुणवत्कर्मगोचरः ॥ इति ।</div>
+  <div class="tr"><p class="vs">だから、規定は、必ず、性質をもつ行為を対象とする。</p></div>
+</div>
+<div class="mula" id="b9">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-2-5-2">科段 2.2.5.2</a> <span class="pgref">pp.350–351</span></span>
+  <div class="src deva" lang="sa">(तं. वा., पृ. ४९७) तथा सत्यूद्ध्वादियुक्तवाक्यविहितानामाधारकर्मणां "आधारमाधारयति" इति समुदायानुवादः । मेवम्; केवलस्य गुणविधानासम्भवात् । प्रवर्त्तनात्मको हि विधिः क्रियायामेव पुरुषं प्रवर्त्तयति । गुणश्च न क्रिया । अतः कथं गुणो विधीयते? किञ्च न गुणपदस्थो विधिः श्रूयते, किन्तु आख्यातपदस्थः । स च समानपदस्थधात्वर्थभावनापरित्यागेन न पदान्तरस्थं गुणं विधातुमुत्सहते । न च गुणस्य कारकतया भावनाविशेषणात्वाद्भावनास्थेनापि विधिना गुणो विधास्यत इति वाच्यम् । यतस्तत्रापि किं भावनां विहाय निष्कृष्ट एव गुणः कारकतया विधातव्यः? उत भावनाकारतया वा? न तावत्रिष्कृष्टो गुणो विधातुं शक्यते, विधेः क्रियाश्रयत्वस्योक्तत्वात् । भावनाकारकतया च विधानं भावनामन्तरेण न सम्भवतीति भावनाविशिष्टो विधीयत इत्युपपद्यते । तेन वस्तुतः शब्द तश्च सर्वत्र गुणविशिष्टभावनाविधानमेव वाच्यम् । न तु क्वापि केवलगुणविधानमिति । तदुक्तम् — विधित्वं प्रत्ययोपात्तं न नामपदमृच्छति ।</div>
+  <div class="tr"><p>そうだとすると、「上に向けて」などと結びついた文によって規定された諸々の <i>Āghāra</i> の行為の、「<i>Āghāra</i> を振りかける」は、集まりの再言である。</p><p>【問】［「上に向けて」などは、性質だけの規定ではないのか。］</p><p>【答】そうではない。性質だけの規定は、ありえないからである。というのも、規定は、起こさせることを本質とし、まさに行為について、人を起こさせる。そして、性質は、行為ではない。だから、どうして性質が規定されるのか。さらに、規定は、性質の語にあるものとして聞かれるのではない。そうではなく、動詞の語にある。そしてそれは、同じ語にある、語根の意味や働きを捨てて、ほかの語にある性質を規定することはできない。</p><p>また、「性質は、行為を成り立たせるもの（<i>kāraka</i>）として、働きを限定するものであるから、働きにある規定によっても、性質が規定されるだろう」と言ってはならない。なぜなら、そこでも、働きを離れて、抜き出された性質だけが、［行為を］成り立たせるものとして規定されるべきであるのか、それとも、働きを成り立たせるものとして［規定されるべき］であるのか。まず、抜き出された性質は、規定されることができない。規定は行為を拠り所とすることが、述べられたからである。また、働きを成り立たせるものとしての規定は、働きなしには、ありえないから、［性質に］限定された働きが規定される、ということが成り立つ。だから、実際の上でも、言葉の上でも、どこでも、性質に限定された働きの規定だけを言わなければならない。どこにも、性質だけの規定はない。そのことが言われた。</p><p class="vs">規定であることは、接尾辞によって述べられ、名詞の語には及ばない。</p></div>
+</div>
+<div class="mula" id="b10">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-2-5-2-1">科段 2.2.5.2.1</a> <span class="pgref">p.351</span></span>
+  <div class="src deva" lang="sa">तद्विधिर्भावनातश्चेत्सैव पूर्वं विधीयताम् ॥ इति ।</div>
+  <div class="tr"><p class="vs">もし、それの規定が働きから来るなら、まさにそれ（働き）が、まず規定されるべきである。</p></div>
+</div>
+<div class="mula" id="b11">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-2-5-2-1">科段 2.2.5.2.1</a> <span class="pgref">pp.351–352</span></span>
+  <div class="src deva" lang="sa">(तं. वा. पृ. ४९७) ननूद्ध्वादिवाक्येषु न द्रव्यं नापि देवता समस्ति । दध्यादियुक्तवाक्येषु च द्रव्यसद्भावेऽपि देवता नास्ति । द्रव्यदेवते हि कर्मणो रूपम् । अतः कथमेभिः कर्मविधानम्? कथं वा "आधारमाधारयति" "अग्निहोत्रं जुहोति" इति वाक्यद्वयेन समुदायद्वयानुवाद इति निश्चीयते? न च वाच्यम् — "चतुर्गृहीतं वा एतदभूत्तस्याधारमाधार्य" इत्यनेनाधारेष्वाज्यद्रव्यविधानम् । "इत इन्द्र ऊर्ध्वो अध्वर इत्याधारमाधारमति" इत्यनेन विहितमन्त्रद्वारेण मान्त्रवर्णिकी देवताप्राप्तिः, तथा "यदग्नये च प्रजापतये च सायं जुहोति" "यत्सूर्याय च प्रजापतये च प्रातर्जुहोति" इत्येताभ्यां दध्यादिहोमेषु कालभेदेन देवताविधानमिति । यतो नात्रत्यपूर्वपक्षी केवलगुणविधानं किञ्चिदपि पश्यति । सर्वत्रैव विधेः क्रियाश्रयत्वस्योक्तत्वात् तेन सर्वाण्येवैतानि वाक्यानि गुणविशिष्टविधायकान्येव, न तु वाक्यान्तरस्थक्रियानुवादेन क्वचिद्देवतालक्षणगुणविधायकानि । अतोऽत्र यस्मिन्वाक्ये क्रियापदमस्ति, तत्र सैव क्रिया गुणविशिष्टा विधीयते । यत्र नास्ति तत्राध्यहतैव क्रिया गुणविशिष्टा विधीयते । न चैवं सति विशिष्टविधावपि गुणस्याक्रियारूपत्वेन विधिसंस्पर्शाभावात् कथञ्चिद्विशेषणीभूतगुणोपादानमिति वाच्यम् । यतोऽत्रत्यः पूर्वपक्ष्येवं मन्यते— निष्कृष्टगुणविधानं हि न सम्भवति । यदा तु भावनास्थो विधिरेकेनैव व्यापारेण भवनाविधानं सकलविशेषणविशिष्टमेव विधत्ते, न तु विशिष्टविधिं कल्पयति, तदा न किञ्चदनुपपन्नम् । अतः कथं पूर्वपक्षः ? इति ।</div>
+  <div class="tr"><p>【問】「上に向けて」などの文には、物もなく、神格もない。また、ヨーグルトなどと結びついた文では、物があっても、神格はない。というのも、物と神格とが、行為の姿である。だから、どうして、これらによって行為が規定されるのか。あるいは、どうして、「<i>Āghāra</i> を振りかける」「<i>Agnihotra</i> を献供する」という二つの文によって、二つの集まりが再言されると決定されるのか。</p><p>また、「『これは四度取られたものとなった。それの <i>Āghāra</i> を振りかけて』というこれによって、諸々の <i>Āghāra</i> に、酥油という物が規定され、『「こちらに、Indra は〔力をなし〕、<i>adhvara</i> は上に」と［誦えて］ <i>Āghāra</i> を振りかける』というこれによって規定されたマントラを通して、マントラの文言による神格が得られる。同じように、『Agni のために、また Prajāpati のために、夕べに献供するもの』『太陽のために、また Prajāpati のために、朝に献供するもの』というこの二つによって、ヨーグルトなどの献供に、時の違いによって、神格が規定される」と言ってはならない。なぜなら、ここでの前主張者は、性質だけの規定を、何も見ない。まさにどこでも、規定は行為を拠り所とすることが、述べられたからである。だから、まさにこれらすべての文は、性質に限定されたものを規定するのであって、別の文にある行為を再言して、神格という特徴の性質を規定するものではない。だから、ここで、行為の語がある文では、まさにその行為が、性質に限定されて規定される。ないところでは、まさに補われた行為が、性質に限定されて規定される。</p><p>また、「そうだとすると、限定されたものの規定でも、性質は行為の姿ではないので、規定が触れないから、限定するものとなった性質は、どうにかして取られるのか」と言ってはならない。なぜなら、ここでの前主張者は、このように考える。「抜き出された性質の規定は、ありえない。だが、働きにある規定が、まさに一つの作用によって、すべての限定するものに限定された、まさに働きを規定し、限定する［もの別々の］規定を想定しないとき、そのときには、成り立たないことは何もない」と。だから、どうして前主張があるのか。</p></div>
+</div>
+<div class="mula" id="b12">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-2-5-2-2">科段 2.2.5.2.2</a> <span class="pgref">pp.352–353</span></span>
+  <div class="src deva" lang="sa">उच्यते — सत्यमेवम्, सथाप्याकाङ्क्षावशात्परस्परद्रव्यदेवतानुषङ्गेण सर्वेषामेव वाक्यानां द्रव्यदेवताविशिष्टकर्मविधायकत्वाद्व्यदेवतालाभो नानुपपन्नः । तेन यानि वाक्यान्याधारग्निहोत्रयोर्गुणविधायकत्वेन सिद्धान्तिनोऽभिमतानि तानि सर्वाण्यन्योन्यानुषङ्गद्रव्यदेवताभिधायिपदानि विशिष्टविधायकानि । न चैवं सति आधाराग्निहोत्रवाक्ययोरपि द्रव्यदेवताभिधायिपदानुषङ्गेण कर्मविधायकत्वान्नानुवादकत्वमिति वाच्यम् । यतो वर्त्तमानापदेशरूपमिदं वाक्यद्वयम् । न चावश्यं पञ्चमलकारत्वेन विधित्वाभिव्यञ्जकार्थवादस्समस्ति । न चात्रानुवादानर्हमूद्ध्वादिस्थानीयं दध्यादिस्थानीयं वा गुणान्तरमस्ति । नाम्नश्चानूद्यमानविशेषप्रतिपत्तिहेतुत्वेनाप्युपपत्तेः । तेनोद्ध्वादिवाक्यविहितकर्मसमुदायद्वयानुवादः । एवञ्चाधाराग्निहोत्रवाक्याभ्यामिति निश्चीयते । समुदायद्वयानुवादप्रयोजनन्तु अग्रिहोत्रे एकमुदायापन्नानामेकवचनेन "अग्निहोत्रं जुहुयात् स्वर्गकामः" तथा "यावज्जीवमग्निहोत्रं जुहुयात्" इत्यादिभिः फलनिमित्तयोर्विधानसिद्धिरिति सुष्ठूक्तमेव । आघारेऽग्निहोत्रे "पञ्च प्रयाजान्यजति" इतिवत्संज्ञोपबन्धार्थ एवायं समुदायानुवादः । संज्ञोपबन्धप्रयोजनञ्च सिद्धान्तवदेवेति स्वतः परतश्च कर्मविधित्वापादकरूपोपलम्भाभावादाघाराग्निहोत्रवाक्ययोस्समुदायद्वयार्थवादत्वमिति । एवंप्राप्तेऽभिधीयते — चोदना वा शब्दार्थस्य प्रयोगभूतत्वात्तत्सन्निधेर्गुणार्थेन पुनः श्रुतिः ॥ २. २. १६. ॥</div>
+  <div class="tr"><p>【答】言われる。まさにその通りである。それでも、求めの力によって、互いに、物と神格とが引き継がれることによって、まさにすべての文が、物と神格とに限定された行為を規定するものなので、物と神格とが得られることは、成り立たないことはない。だから、定説者が、<i>Āghāra</i> と <i>Agnihotra</i> との性質を規定するものと認める文、それらすべては、互いに引き継がれた、物と神格とを表示する語をもち、限定されたものを規定する。</p><p>また、「そうだとすると、<i>Āghāra</i> と <i>Agnihotra</i> との文も、物と神格とを表示する語の引き継ぎによって、行為を規定するものなので、再言ではない」と言ってはならない。なぜなら、この二つの文は、現在を述べる姿である。また、必ず、第五の <i>lakāra</i> であるとして、規定であることを現す意義説明が、［ここに］ない。また、ここには、再言に値しない、「上に向けて」などの位置にある、あるいはヨーグルトなどの位置にある、ほかの性質がない。また、名称は、再言されるものの特殊を理解する原因であることによっても、成り立つからである。</p><p>だから、<i>Āghāra</i> と <i>Agnihotra</i> との文によって、「上に向けて」など［とヨーグルトなど］の文によって規定された行為の、二つの集まりが再言される、と決定される。そして、二つの集まりを再言することの効用は、<i>Agnihotra</i> では、一つの集まりとなったものについて、単数形によって、「天界を望む者は、<i>Agnihotra</i> を献供するべし」「生きている限り、<i>Agnihotra</i> を献供するべし」などによって、果報と機縁とについての規定が成り立つことである。だから、［姿がないと］述べられたことは、まさに正しい。<i>Āghāra</i> では、「五つの <i>Prayāja</i> を祭る」のように、この集まりの再言は、まさに名を結びつけるためである。そして、名を結びつけることの効用は、まさに定説と同じである。</p><p>だから、それ自体からも、ほかからも、行為の規定であることをもたらす姿が捉えられないから、<i>Āghāra</i> と <i>Agnihotra</i> との文は、二つの集まりの再言である。このようになったとき、言われる。</p><p class="sl">「あるいは、〔行為の〕教令である。語の意味は執行となったものだから。それが近くにあるから、性質のために再び聞かれる」（定説、2.2.16）</p></div>
+</div>
+<h3 class="sh3" id="h2-2-5-3">定説：二つは行為の規定である</h3>
+<div class="mula" id="b13">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-2-5-3">科段 2.2.5.3</a> <span class="pgref">p.353</span></span>
+  <div class="src deva" lang="sa">(सिद्धान्तः)</div>
+  <div class="tr"><p>（定説）</p></div>
+</div>
+<div class="mula" id="b14">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-2-5-3">科段 2.2.5.3</a> <span class="pgref">pp.353–354</span></span>
+  <div class="src deva" lang="sa">अयमभिप्रायः—भवदेवं यदि "आघारमाघारयति, अग्निहोत्रं जुहोति" इति वाक्यद्वयेन कर्मद्वयं न विधीयेत । ऊद्र्ध्वादिसंयुक्तवाक्यैर्दध्यादिसंयुक्तवाक्यैर्वात्र गुणो विधातुं न शक्यते । तथा हि—आघारग्निहोत्रवाक्याभ्यां तावन्नमावच्छिन्नः कर्मविशेषः प्रतिपाद्यते । नासौ वर्त्तमानापदेशपञ्चमलकारसन्देहान्न विधीयते, प्रयोगवचनोपसङ्ग्रहेणैवास्य पञ्चम-लकारत्वनिर्णयात् । न च पौर्णमासीवद्यच्छब्दाद्युपबन्द्योऽनुवादकारणमस्ति । तेनानन्याक्षिप्तशक्तिरयं विधिः कर्मैव विदधाति नाप्यूद्र्ध्वादिसंयुक्तैर्वाक्यैर्गुणो विधातुं न शक्यते । यतः सर्वत्र भावनास्थ एव विधिर्योग्यमुपपदार्थमीक्षमाणो विशिष्टविधिगौरवात् वाक्यान्तरविहते कर्मणि गुणं विधत्ते । न चात्र वाक्येऽनेकगुणश्रवणमस्ति । न च प्रकृते कर्मणि गुणावरोधोऽस्ति । तेनैषामव्याहतमेव गुणविधित्वम् । न च वाचम्— क्रियाविषयो विधिर्गुणश्च न क्रियेत्युक्तम् । अतः कथं गुणविधानमिति । यतोऽत्रापि क्रियैव विशिष्टा विधीयत इति ब्रूमः । न च प्राप्तत्वान्न विधीयते , गुणविशिष्टभावनाया अप्राप्तत्वात् । ननु प्राप्ते कर्मणि विधिश्चात्र गुणसङ्क्रान्तः, किन्तर्हि गुणविशिष्टकर्मविषयः ? तेनाप्राप्तस्वर्गविधिवत्प्राप्ते कर्मणि विशिष्टविधिन्यायेनैवानेकगुणविधानोपपत्तेः 'चोदिते हि तदर्थत्वात्तस्य तस्योपदिश्येत' ("जै. सू., २. २. ६.) इत्यनर्थकमापद्यते । मैवम्; यदि भावनास्थोऽयं विधिर्भावनास्वरूपं प्रति प्रवृत्तिप्रयोजनत्वेन गृह्यते, तदाक्षिप्तविशेषणविधौ सत्यवाक्यभेदो भवत्येव । यदा तु भावनास्वरूपस्य प्राप्तत्वाद्गुणविशिष्टभावनाविधिस्तदाऽनेकगुणसन्निधानेऽपि यस्यैव गुणस्य भावनया सह विशेषणविशेष्यभावप्रतिपादनपरोऽयं विधिस्तस्यैव प्रतिपादयेत्, नेतरस्यापीति तदर्थं विध्यावृत्तौ वाक्यभेद एवेति । तदुक्तम् — विधित्वे भावनास्थेऽपि तादर्थ्यं प्रविभज्यते ।</div>
+  <div class="tr"><p>この考えは、こうである。もし、「<i>Āghāra</i> を振りかける」「<i>Agnihotra</i> を献供する」という二つの文によって、二つの行為が規定されないなら、あるいは、「上に向けて」などと結びついた文によって、また、ヨーグルトなどと結びついた文によって、ここに性質を規定することができないなら、そうであろう。</p><p>すなわち、<i>Āghāra</i> と <i>Agnihotra</i> との文によって、まず、名称に限定された、特定の行為が伝えられる。それは、「現在を述べるのか、第五の <i>lakāra</i> なのか」という疑いから、規定されない、のではない。執行の言葉にまとめられることだけによって、これは第五の <i>lakāra</i> であると決定されるからである。また、満月祭［の文］のように、<i>yat</i> という語などを伴うことという、再言の原因も、ない。だから、能力がほかのものによって引き寄せられていない、この規定は、まさに行為を規定する。</p><p>また、「上に向けて」などと結びついた文によって、性質を規定することができないのでもない。なぜなら、どこでも、まさに働きにある規定が、適合する傍らの語の意味を見渡して、限定されたものの規定の重さから、別の文によって規定された行為に、性質を規定する。そしてここでは、［一つの］文に多くの性質が聞かれるのではない。また、いま扱う行為が、性質に塞がれているのでもない。だから、これらは、まさに損なわれずに、性質の規定である。</p><p>また、「規定は行為を対象とし、性質は行為ではない、と述べられた。だから、どうして性質が規定されるのか」と言ってはならない。なぜなら、ここでも、まさに［性質に］限定された行為が規定される、とわれわれは言う。また、「すでに得られているから、規定されない」のではない。性質に限定された働きは、得られていないからである。</p><p>【問】すでに得られている行為について、ここでの規定は、性質に移ったのではなく、では何か、性質に限定された行為を対象とする。だから、［まだ］得られていない……の規定のように、すでに得られている行為についても、まさに限定されたものの規定の理によって、多くの性質の規定が成り立つから、「というのも、教令されたとき、それのためであるから、そのそれぞれが教示されるだろう」（2.2.6）というのは、無意味になってしまう。</p><p>【答】そうではない。もし、働きにあるこの規定が、働きそれ自体に対して、起こさせることを目的とするものとして取られるなら、そのときには、［それが］限定するものの規定を引き寄せるとき、文分裂は、まさにない。一方、働きそれ自体はすでに得られているから、性質に限定された働きの規定であるとき、そのときには、多くの性質が近くにあっても、この規定が、まさにある性質と、働きとの、限定するものと限定されるものとの関係を伝えることを趣旨とするなら、まさにその［性質の関係］を伝えるのであって、ほかのものの［関係］をも［伝えるの］ではない。だから、それのために規定をくり返すとき、まさに文分裂がある。そのことが言われた。</p><p class="vs">規定であることが働きにあっても、何のためであるかは分けられる。</p></div>
+</div>
+<div class="mula" id="b15">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-2-5-3-2">科段 2.2.5.3.2</a> <span class="pgref">p.354</span></span>
+  <div class="src deva" lang="sa">विशेषणफले चास्मिन्वाक्यभेदो भविष्यति ॥ इति ।</div>
+  <div class="tr"><p class="vs">そして、これが、限定するものを目的とするとき、文分裂があるだろう。</p></div>
+</div>
+<div class="mula" id="b16">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-2-5-3-2">科段 2.2.5.3.2</a> <span class="pgref">pp.354–356</span></span>
+  <div class="src deva" lang="sa">(तं. वा., ५०३) तेन प्राप्ते कर्मणि तदनुवादेन गुणो विधीयत इति यदेतत् तत्र तत्रोच्यते, तद्भावनास्वरूपस्य प्राप्तत्वात्तद्गतविधितात्पर्याभावेन गुणविशिष्टाया अप्राप्तत्वात्तद्गतैवेति तात्पर्याभिप्रायेणेति मन्तव्यम् । यत्त्वेकस्यैव विधेः विशेष्ये विशेषणे च तात्पर्यमित्युक्तम्, यतो विशेष्यत्वं हि प्रधानत्वं, विशेषणत्वञ्च तद्गुणत्वम् न च सकृच्छ्रुतस्य विधेर्वैरूप्यं सम्भवतीति नैकस्योभयतात्पर्यत्वमिति न च द्रव्यदेवतयोरभावादाधाराग्नि होत्रवाक्ययोर्होमविधानमिति । वाच्यम् । वाक्यान्तरविहितद्रव्यदेवतासद्भावेन होमविधिनिर्वाहात् । तथा हि—आधारे तावत् "चतुर्गृहीतं वा एतदभूत्तस्याधारमाधार्य" इति वचनेन चतुर्गृहीताज्यविधानाद्द्रव्यं प्राप्तमेव । "ऊर्ध्वो अध्वरो दिविस्पृशमहुतो यज्ञो यज्ञपतेरिन्द्रावान्स्वाहा इत्याधारमाधारयति" इति वचनेन मन्त्रविधानान्मान्त्रवर्णिकदेवतालाभः । तथा अग्निहोत्रेऽपि दध्यादिवाक्यैर्द्रव्यविधानं स्फुटमेव । तथा "अग्निर्ज्योतिर्ज्योतिरग्निः स्वाहा इति सायं जुहोति, सूर्यो ज्योतिर्ज्योतिः सूर्यः स्वाहेति प्रातर्जुहोति" इति वचनद्वयविहितमन्त्रद्वयवशेन सायंप्रातर्होमयोर्मान्त्रवर्णिकाग्निसूर्यदेवताप्राप्तिः । तथा "यदग्नये च प्रजापतये च सायं जुहोति, यत्सूर्याय च प्रजापतये च प्रातर्जुहोति" ॥ इति वचनद्वयेन सायंप्रातर्होमयोरेव प्रजापतिदेवतान्वयः । तेन सायं होमेऽग्निश्च प्रजापतिश्च देवता । प्रातर्होमे सूर्यश्च प्रजापतिश्च देवतेति । न च "यदग्नये च प्रजापतये च, यत्सूर्याय च" इइत वचनद्वयेनैवाग्निप्रजापत्योः सूर्यप्रजापत्योश्च सायं प्रातर्होमयोर्विधानमिति वाच्यम् । प्राप्ते कर्मण्येकेन वाक्येन नानेकगुणविधानं सम्भवति । अन्यपरविधाने सति अग्रिसूर्ययोर्मान्त्रवर्णिकप्राप्तिदर्शनेन प्रजापतिमात्रविधानात् । अतो वाक्यद्वये प्रजापतिरेवैको विधीयते । अन्यत्सर्वमनूद्यत इति ।</div>
+  <div class="tr"><p>だから、「すでに得られている行為について、それを再言して、性質が規定される」と、あちこちで言われること、それは、働きそれ自体は得られているから、それについての規定の趣旨がないことによって、また、性質に限定された［働き］は得られていないから、まさにそれについて［趣旨があること］によって、趣旨を意図して［言われた］、と考えるべきである。</p><p>一方、「まさに一つの規定が、限定されるものと限定するものとの両方に趣旨をもつ」と［いうことはない、と］述べられたこと、［その理由は、こうである。］なぜなら、限定されるものであることとは、主要なものであることであり、限定するものであることとは、それの性質（従属するもの）であることである。そして、一度聞かれた規定が、異なる姿をもつことは、ありえないから、一つのものが両方を趣旨とすることはない。</p><p>また、「物と神格とがないから、<i>Āghāra</i> と <i>Agnihotra</i> との文による、献供の規定はない」と言ってはならない。別の文によって規定された物と神格とがあることによって、献供の規定が成し遂げられるからである。すなわち、まず、<i>Āghāra</i> では、「これは四度取られたものとなった。それの <i>Āghāra</i> を振りかけて」という言葉によって、四度取られた酥油が規定されるから、物は、まさに得られている。「『<i>adhvara</i> は上に、天に触れて、……祭式の主の祭式は、Indra をもつ。<i>svāhā</i>』と［誦えて］ <i>Āghāra</i> を振りかける」という言葉によって、マントラが規定されるから、マントラの文言による神格が得られる。</p><p>同じように、<i>Agnihotra</i> でも、ヨーグルトなどの文によって、物の規定は、まさに明らかである。同じように、「『Agni は光、光は Agni。<i>svāhā</i>』と［誦えて］夕べに献供する。『太陽は光、光は太陽。<i>svāhā</i>』と［誦えて］朝に献供する」という二つの言葉によって規定された二つのマントラの力によって、夕べと朝との献供に、マントラの文言による、Agni と太陽という神格が得られる。同じように、「Agni のために、また Prajāpati のために、夕べに献供するもの。太陽のために、また Prajāpati のために、朝に献供するもの」という二つの言葉によって、まさに夕べと朝との献供に、Prajāpati という神格の連関がある。だから、夕べの献供では、Agni と Prajāpati とが神格であり、朝の献供では、太陽と Prajāpati とが神格である。</p><p>また、「『Agni のために、また Prajāpati のために』『太陽のために……』という、まさに二つの言葉によって、Agni と Prajāpati とが、また太陽と Prajāpati とが、夕べと朝との献供に規定される」と言ってはならない。すでに得られている行為について、一つの文によって、多くの性質を規定することは、ありえない。ほかのものを趣旨とする規定であるとき、Agni と太陽とは、マントラの文言によって得られることが見られるので、Prajāpati だけが規定されるからである。だから、二つの文では、まさに一つの Prajāpati が規定される。ほかのものは、すべて再言される。</p></div>
+</div>
+<h3 class="sh3" id="h2-2-5-4">論題の効用と経の語釈</h3>
+<div class="mula" id="b17">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-2-5-4">科段 2.2.5.4</a> <span class="pgref">p.356</span></span>
+  <div class="src deva" lang="sa">प्रयोजनं पूर्वपक्षे – आधाराणां होमानां बहूनामनुष्ठानम्, सिद्धान्ते तु नैवमिति ।</div>
+  <div class="tr"><p>［この論題の］効用。前主張では、多くの <i>Āghāra</i> の献供を執行する。一方、定説では、そうではない。</p></div>
+</div>
+<div class="mula" id="b18">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-2-5-4">科段 2.2.5.4</a> <span class="pgref">p.356</span></span>
+  <div class="src deva" lang="sa">सूत्रन्तु— आधाराग्निहोत्रयोः कर्मचोदना कर्मविधानं भावनारूपस्य शब्दार्थस्य प्रयोगभूतत्वात्तत्सन्निधेः भावनासन्निधानाद्गुणार्थेन गुणविधानार्थेन पुनःश्रुतिर्विधेः पुनरुच्चारणमित्यर्थः ॥</div>
+  <div class="tr"><p>経は次の通り。<i>Āghāra</i> と <i>Agnihotra</i> とには、「行為の教令」、つまり行為の規定がある。働きという姿の「語の意味は、執行となったものだから。それが近くにあるから」、つまり、働きが近くにあるから、「性質のために」、つまり、性質を規定するために、「再び聞かれる」、つまり、規定が再び発せられる、という意味である。</p></div>
+</div>
+<div class="mula" id="b19">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-2-5-4">科段 2.2.5.4</a> <span class="pgref">p.356</span></span>
+  <div class="src deva" lang="sa">॥ इति पञ्चममाधाराग्निहोत्राधिकरणम् ॥ ५ ॥</div>
+  <div class="tr"><p>以上、第五、Āghāra と Agnihotra の論題</p></div>
+</div>
+</section>
+
+<section id="s3" class="wrap">
+  <div class="sec-head"><span class="sec-no">3</span><h2>獣とソーマの論題</h2><span class="sub"><span class="ia" lang="sa-Latn">paśusomādhikaraṇa</span> <span class="pg">経2.2.17・pp.357–368</span> <a href="../tautatitamatatilaka-kadan.html#k2-2-6">科段 2.2.6</a>　<a href="../tautatitamatatilaka_kaidai/zu05.html">図解</a></span></div>
+<div class="mula" id="b20">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-2-6">科段 2.2.6</a> <span class="pgref">p.357</span></span>
+  <div class="src deva" lang="sa">॥ अथ षष्ठं पशुसोमाधिकरणम् ॥</div>
+  <div class="tr"><p>さて、第六、獣とソーマの論題</p></div>
+</div>
+<div class="mula sutra" id="b21">
+  <span class="ref">MS 2.2.17 <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-2-6">科段 2.2.6</a> <span class="pgref">p.357</span></span>
+  <div class="src deva" lang="sa">द्रव्यसंयोगाच्चोदना पशुसोमयोः प्रकरणे ह्यनर्थको द्रव्यसंयोगो न हि तस्य गुणार्थेन ॥ २.२.१७॥</div>
+  <div class="tr"><p>物との結びつきから、獣と <i>Soma</i> とには、〔行為の〕教令がある。というのも、文脈において、物との結びつきは無意味になろうから。というのも、それは、性質のためではない。（定説、2.2.17）</p></div>
+</div>
+<h3 class="sh3" id="h2-2-6-1">主題と疑い</h3>
+<div class="mula" id="b22">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-2-6-1">科段 2.2.6.1</a> <span class="pgref">p.357</span></span>
+  <div class="src deva" lang="sa">(विषयसंशयौ)</div>
+  <div class="tr"><p>（主題と疑い）</p></div>
+</div>
+<div class="mula" id="b23">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-2-6-1">科段 2.2.6.1</a> <span class="pgref">p.357</span></span>
+  <div class="src deva" lang="sa">ज्योतिष्टोमे श्रूयते "यो दीक्षितो यदग्नीषोमीयं पशुमालभते" (तै. सं., ६.१.११) इति । तथा "हृदयस्याग्नेऽवद्यत्यथ जिह्वाया अथ वक्षसः" (तै. सं., ६.३.१०.) इति । तथा "सोमेन यजेत"— "ऐन्द्रवायवं गृह्णाति, आश्विनं गृह्णाति" इत्येवमादि । तत्र संशयः किमवद्यतिगृह्णातिचोदितानां कर्मणामिमावालभतियजती समुदायस्यानुवदितारौ ? अथापूर्वयोः कर्मणोर्विधातारौ ? इति । इदानीं पूर्वाधिकरणवैषम्यात्पुनः प्रत्यवतिष्ठते ।</div>
+  <div class="tr"><p><i>Jyotiṣṭoma</i> で聞かれる。「潔斎した者が、Agni と <i>Soma</i> とへの獣を犠牲にする」と。同じように、「まず心臓から切り取り、次に舌から、次に胸から」と。同じように、「<i>Soma</i> によって祭るべし」、「Indra と Vāyu とへの［杯］を取る、Aśvin への［杯］を取る」などと。</p><p>そこに疑いがある。この「犠牲にする」と「祭る」との二つは、「切り取る」と「取る」とによって教令された諸々の行為の、集まりを再言するものであるのか。それとも、前にない二つの行為を規定するものであるのか。いま、前の論題との不均等から、［前主張者が］再び立ち上がる。</p></div>
+</div>
+<h3 class="sh3" id="h2-2-6-2">前主張：二つは再言である</h3>
+<div class="mula" id="b24">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-2-6-2">科段 2.2.6.2</a> <span class="pgref">p.357</span></span>
+  <div class="src deva" lang="sa">(पूर्वपक्षः)</div>
+  <div class="tr"><p>（前主張）</p></div>
+</div>
+<div class="mula" id="b25">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-2-6-2">科段 2.2.6.2</a> <span class="pgref">pp.357–358</span></span>
+  <div class="src deva" lang="sa">अत्रायं पूर्वपक्षिणोऽभिसन्धिः— भवतूद्ध्वादिसंयुक्तदध्यादिसंयुक्तवाक्यानां प्रकृते कर्मणि गुणविधायकत्वेनैवोपपत्तेः कर्मानुवादकत्वम् । इह तु हृदयस्याग्नेऽवधति" इत्यादिवाक्येषु हृदयादिसम्बन्धेनावदानं श्रूयते । तत्र हृदयादीनां वाक्यान्तरविहितत्वेन संस्कारावदानरूपगुणविधानासम्भवात् हृदयादिसाधनकर्मोत्पादकत्वमेव युक्तम् । "ऐन्द्रवायवं गृह्णाति" इत्यादिवाक्येषु रससम्बन्धेन प्रहणं श्रूयते । तत्र रसस्य वाक्यान्तरा विहितत्वेन तत्संस्कारग्रहणरूपगुणविधानासम्भवाद्रससाधनककर्मोत्पादकत्वम् । एवञ्च सति "यो दीक्षितो यदग्नीषोमीयं पशुमालभते" इत्यत्राग्नीषोमदेवताविधानाय पशुशब्देन लक्षणया हृदयादिसमुदायानुवादः ।</div>
+  <div class="tr"><p>ここでの前主張者の意図は、こうである。「上に向けて」などと結びついた、また、ヨーグルトなどと結びついた文は、いま扱う行為に性質を規定することだけによって成り立つから、［<i>Āghāra</i> などの文が］行為を再言するもの［でないの］は、よい。だがここでは、「まず心臓から切り取り」などの文では、心臓などとの結びつきによって、切り取ることが聞かれる。そこで、心臓などは、別の文によって規定され［ていない］ので、［それの］浄化である切り取りという姿の性質の規定は、ありえないから、まさに、心臓などを手段とする行為を生じさせるものであることが、正しい。「Indra と Vāyu とへの［杯］を取る」などの文では、汁との結びつきによって、取ることが聞かれる。そこで、汁は、別の文によって規定されていないので、それの浄化である、取るという姿の性質の規定は、ありえないから、汁を手段とする行為を生じさせるものである。</p><p>そしてこのようであるとき、「潔斎した者が、Agni と <i>Soma</i> とへの獣を犠牲にする」では、Agni と <i>Soma</i> という神格を規定するために、「獣」という語によって、間接表示によって、心臓などの集まりが再言される。</p></div>
+</div>
+<div class="mula" id="b26">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-2-6-2">科段 2.2.6.2</a> <span class="pgref">p.358</span></span>
+  <div class="src deva" lang="sa">द्रव्यदेवतासम्बन्धानुमितेन यजिना आलम्भवाक्ये हृदयादिसाधनकयागानुवादः । तथा "सोमेन यजेत" इत्यत्रापि हविःप्रकृतिसोमलताविधानाय यजिना ऐन्द्रवायवादिवाक्येषु द्रव्यदेवतासम्बन्धानुमितयागसमुदायानुवाद इति । अत्रापि पौर्णमासीवत्समुदायानुवादत्वमेव ।</div>
+  <div class="tr"><p>物と神格との結びつきから推論された「祭る」によって、「犠牲にする」の文では、心臓などを手段とする祭式が再言される。同じように、「<i>Soma</i> によって祭るべし」でも、供物の原料である <i>Soma</i> の蔓草を規定するために、「祭る」によって、「Indra と Vāyu とへの」などの文で、物と神格との結びつきから推論された、祭式の集まりが再言される。だから、ここでも、満月祭［の文］のように、まさに集まりの再言である。</p></div>
+</div>
+<div class="mula" id="b27">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-2-6-2-1">科段 2.2.6.2.1</a> <span class="pgref">p.358</span></span>
+  <div class="src deva" lang="sa">ननु हृदयस्याग्नेऽवद्यति इत्यादिवाक्येषु न तावद्यजिः श्रूयते । नाप्यनुमीयते, द्रव्यदेवतासम्बन्धानवगमात् । हृदयादिसम्बन्धवशादवदानस्य वत्सालम्भवद्यागमन्तरेणापि सम्भवान्न यागानुमापकत्वम् । कथम् ? पशुद्रव्याग्नीषोमदेवताकयागविधानेनैव मुख्यपशुशब्दार्थोपपत्तौ दीक्षितवाक्ये लक्षणया पशुशब्देन हृदयाद्यनुवादः । अतः पशौ तावत्सर्वथा पूर्वपक्षो न सम्भवति ।</div>
+  <div class="tr"><p>【問】「まず心臓から切り取り」などの文では、まず、「祭る」は聞かれない。また、推論もされない。物と神格との結びつきが理解されないからである。心臓などとの結びつきの力によって、切り取ることは、子牛に触れることのように、祭式なしにもありうるから、祭式を推論させるものではない。どうして［再言であるのか］。獣を物とし、Agni と <i>Soma</i> とを神格とする祭式の規定だけによって、「獣」という語の本来の意味が成り立つとき、「潔斎した者が」の文で、間接表示によって、「獣」という語が、心臓などを再言する［ことはない］。だから、まず、獣については、前主張は、どうしても、ありえない。</p></div>
+</div>
+<div class="mula" id="b28">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-2-6-2-1">科段 2.2.6.2.1</a> <span class="pgref">pp.358–360</span></span>
+  <div class="src deva" lang="sa">तथा "सोमेन यजते" इति प्रत्यक्षयागविधौ सति कथमैन्द्रवायवादिवाक्येषु द्रव्यदेवतासम्बन्धानुमितस्य यागस्य विधानम् ? 'प्रत्यक्षविधिसद्भावात् लभ्यते नानुमानिकम्' इति न्यायविरोधात् । ऐन्द्रवायवादिवाक्यानां चेन्द्रवायुदेवताकश्रौतग्रहणविधानेनैवोपपन्नत्वात् नाश्रुतयागविधाना शङ्कोपपद्यते । भवतु वा द्रव्यदेवतासम्बन्धेनैन्द्रवायवादिवाक्येषु यागविधानम्, तथापि "सोमेन यजेत" इत्यत्र सोमद्रव्यकयागविधानोपपत्तेः कथं यजतेर्यच्छब्दाद्युपरागाभावेऽपि यागानुवादकत्वं सम्भवति? अतः कथं सोमेऽपि पूर्वपक्षः ? इति । उच्यते—पशौ तावद्यद्यपि हृदयादिसम्बन्धेनावदानं श्रूयते, तथापि "सान्नाय्यं वा तत्प्रभवत्वात्" (जै. सू, ८. १. हृदयादिपरत्वं वक्तव्यम् । तद्यदि योदीक्षितवाक्ये यागोत्पत्तिः, तदा विधौ लक्षणा, सा चायुक्ता 'न विदौ परः शब्दार्थः' इति न्यायात् । अवद्याति वाक्यानान्तु यागोत्पादकत्वेऽनुवादे लक्षणा, सा न दोषाय । दृष्टा च भाविनीमप्यङ्गप्राप्तिमालोच्योत्पतिव्यवस्या । यथा संख्याधिकारणे भाविनीमातिदेशिकावदानगणप्राप्तिमालोच्य सप्तदशयागोत्पत्तिः । तेन पशुशब्देन हृदयादीन्यनूद्य यजतिना तत्सम्बन्धिना यागाननूद्याग्रीषोमौ देवतात्वेन विधीयेते इति सिद्धम् ।</div>
+  <div class="tr"><p>同じように、「<i>Soma</i> によって祭るべし」と、祭式の直接の規定があるとき、どうして、「Indra と Vāyu とへの」などの文に、物と神格との結びつきから推論された祭式の規定があるのか。「直接の規定があるから、推論によるものは得られない」という理と矛盾するからである。また、「Indra と Vāyu とへの」などの文は、Indra と Vāyu とを神格とする、言葉による「取ること」の規定だけによって成り立つから、聞かれない祭式の規定の疑いは、成り立たない。</p><p>あるいは、物と神格との結びつきによって、「Indra と Vāyu とへの」などの文に祭式の規定があるとしてもよい。それでも、「<i>Soma</i> によって祭るべし」では、<i>Soma</i> を物とする祭式の規定が成り立つから、どうして、<i>yat</i> という語などに染められていないのに、「祭るべし」が祭式の再言でありうるのか。だから、<i>Soma</i> についても、どうして前主張があるのか。</p><p>【答】言われる。まず、獣について、たしかに、心臓などとの結びつきによって、切り取ることが聞かれる。それでも、「あるいは、<i>Sānnāyya</i>〔の派生である〕。それから生じるから」［という理によって……祭式が推論される。また、「獣」という語は］心臓などを趣旨とすると言わなければならない。だから、もし、「潔斎した者が」の文に祭式の生起があるなら、そのときには、規定に間接表示があり、そしてそれは、正しくない。「規定においては、語の意味は、ほかのもの［を趣旨とするもの］ではない」という理によって。一方、「切り取る」の文が祭式を生じさせるものであるなら、再言に間接表示があり、それは難点にならない。</p><p>また、後に得られる補助要素をも見て取って、生起が定まることは、見られる。たとえば、数の論題で、後に類推適用によって得られる、切り取りの集まりを見て取って、十七の祭式の生起が［定まる］。だから、「獣」という語によって心臓などを再言し、「祭る」によって、それと結びつく諸々の祭式を再言して、Agni と <i>Soma</i> とが神格として規定される、と成り立った。</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>底本はこの段の中ほど（刊本 pp. 359–360）で本文が欠けている。［　］の接続は 1327 の要約から補った推定である。</p></div>
+</div>
+<div class="mula" id="b29">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-2-6-2-1-2">科段 2.2.6.2.1.2</a> <span class="pgref">p.360</span></span>
+  <div class="src deva" lang="sa">तथा सोमेऽप्यैन्द्रवायवादिवाक्येषु द्रव्यदेवतासम्बन्धेन तावदवश्यं यागोऽनुमातव्यः । न हि द्रव्यदेवतासम्बन्धप्रतिपादकस्य यागं विना स्वार्थे पर्यवसानमस्ति तदुक्तम्— यथाग्नेयादिवाक्यानां न प्राग्यागानुमानतः ।</div>
+  <div class="tr"><p>同じように、<i>Soma</i> についても、「Indra と Vāyu とへの」などの文では、物と神格との結びつきによって、まず、必ず、祭式が推論されなければならない。というのも、物と神格との結びつきを伝えるものは、祭式なしには、自分の意味において完結しないからである。そのことが言われた。</p><p class="vs">「Agni への」などの文が、祭式の推論よりも前には、</p></div>
+</div>
+<div class="mula" id="b30">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-2-6-2-1-2">科段 2.2.6.2.1.2</a> <span class="pgref">p.360</span></span>
+  <div class="src deva" lang="sa">स्वार्थपर्यवसायित्वं तथा सोमेऽपि दृश्यताम् ॥ इति ।</div>
+  <div class="tr"><p class="vs">自分の意味において完結しないのと同じように、<i>Soma</i> についても見られるべきである。</p></div>
+</div>
+<div class="mula" id="b31">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-2-6-2-1-2">科段 2.2.6.2.1.2</a> <span class="pgref">p.360</span></span>
+  <div class="src deva" lang="sa">(तं. वा., पृ. ५१०) नन्वेवं श्रुतानुमितैकदेशमेवेदं वाक्यं निष्पन्नम्— इन्द्रवायुदैवत्येन द्रव्येण यजेतेति । तथा सति सोमवाक्यविहितयागानुवादेनाग्नीषोमवाक्य इव हृदयाद्यनुवादेन देवताविधानमेवास्तु, किमत्र विशिष्टविधिस्वीकारेण ? मैवम्; सोमवाक्योत्पन्नयागानुवादेनैन्द्रवायवादिवाक्यैर्देवताविधौ एकयागसम्बन्धेन स्वदिरपलाशानामिवैकस्मिन्यागे विकल्पः स्यात् ।</div>
+  <div class="tr"><p>【問】そうだとすると、一部が聞かれ、一部が推論された、まさにこの文ができあがる。「Indra と Vāyu とを神格とする物によって祭るべし」と。そうであれば、<i>Soma</i> の文によって規定された祭式を再言して、Agni と <i>Soma</i> との文で、心臓などを再言して［規定される］ように、神格の規定だけがあるとせよ。ここで、限定されたものの規定を認めて、何になるのか。</p><p>【答】そうではない。<i>Soma</i> の文から生じた祭式を再言して、「Indra と Vāyu とへの」などの文によって神格を規定するとき、一つの祭式と結びつくことによって、<i>khadira</i> と <i>palāśa</i> とのように、一つの祭式に任意選択になるだろう。</p></div>
+</div>
+<div class="mula" id="b32">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-2-6-2-1-3">科段 2.2.6.2.1.3</a> <span class="pgref">p.361</span></span>
+  <div class="src deva" lang="sa">तदुक्तम् — तथैकबन्धनार्थत्वात्पलाशखदिरादयः ।</div>
+  <div class="tr"><p>そのことが言われた。</p><p class="vs"><i>palāśa</i> や <i>khadira</i> などが、一つの繋ぐことを目的とするから、</p></div>
+</div>
+<div class="mula" id="b33">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-2-6-2-1-3">科段 2.2.6.2.1.3</a> <span class="pgref">p.361</span></span>
+  <div class="src deva" lang="sa">तत्सम्बन्धे विकल्प्यन्ते यागेऽस्मिन्देवतास्तथा ॥ इति ।</div>
+  <div class="tr"><p class="vs">それと結びついて任意選択されるのと同じように、この祭式において、神格も、そうである。</p></div>
+</div>
+<div class="mula" id="b34">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-2-6-2-1-3">科段 2.2.6.2.1.3</a> <span class="pgref">p.361</span></span>
+  <div class="src deva" lang="sa">(तं. वा., पृ. ५१२) तथा सति "आश्विनो दशमो गृह्यते तृतीयो हूयते" इति क्रमदर्शनम्, तथा "दशैतानध्वर्युः प्रातस्सवने ग्रहान् गृह्णाति" इति समुच्चयदर्शनञ्च नोपपद्यते । ऐन्द्रवायवादिवाक्यानान्तु यागोत्पादकत्वे भिन्नयागसम्बन्धित्वाद्देवतानां समुच्चये सति क्रमसमुच्चयदर्शनमुपपद्यते । तथा सति रूपाभावेन यागविधानाभावाद्यच्छब्दाद्यभावेऽयैन्द्रवायवादिवाक्यविहितयागसमुदायानुवाद एवायं "सोमेन यजेत" इत्यत्र यजतिशब्दः । सोमशब्द ऐन्द्रवायवादिवाक्यावगतरसप्रकृतिसोमलताविधानार्थ इति । एवं प्राप्ते—</div>
+  <div class="tr"><p>そうだとすると、「Aśvin への［杯］は、十番目に取られ、三番目に献供される」という順序の徴と、「<i>adhvaryu</i> は、朝の <i>Soma</i> しぼりに、この十の杯を取る」という併用の徴とが、成り立たない。一方、「Indra と Vāyu とへの」などの文が、祭式を生じさせるものであるなら、別々の祭式と結びつくから、神格が併用であるとき、順序と併用との徴が成り立つ。</p><p>そうであれば、姿がないので、祭式の規定がないから、<i>yat</i> という語などがなくても、「<i>Soma</i> によって祭るべし」のこの「祭る」という語は、まさに、「Indra と Vāyu とへの」などの文によって規定された、祭式の集まりの再言である。<i>Soma</i> という語は、「Indra と Vāyu とへの」などの文から理解された汁の原料である、<i>Soma</i> の蔓草を規定するためである。このようになったとき、</p></div>
+</div>
+<h3 class="sh3" id="h2-2-6-3">定説：二つは祭式の規定である</h3>
+<div class="mula" id="b35">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-2-6-3">科段 2.2.6.3</a> <span class="pgref">p.361</span></span>
+  <div class="src deva" lang="sa">(सिद्धान्तः)</div>
+  <div class="tr"><p>（定説）</p></div>
+</div>
+<div class="mula" id="b36">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-2-6-3-1">科段 2.2.6.3.1</a> <span class="pgref">p.361</span></span>
+  <div class="src deva" lang="sa">अभिधीयते— भवेदेवं यद्यत्र पौर्णमासीवद्वाक्यान्तरोत्पन्नयागप्रत्यभिज्ञानं भवेत् । सर्वत्र खलु प्रत्यभिज्ञानबलेनानुवादो भवति । पुनरनुवादसिध्यर्थं प्रत्यभिज्ञाकारणं कल्प्यते । न चावद्यतिगृह्णातिवाक्येषु यागः श्रूयते, येनात्र प्रत्यभिज्ञानम् ।</div>
+  <div class="tr"><p>言われる。もし、ここに、満月祭［の文］のように、別の文から生じた祭式の再認があるなら、そうであろう。まことに、どこでも、再認の力によって再言がある。再言を成り立たせるために、逆に再認の原因が想定されるのではない。そして、「切り取る」と「取る」との文には、それによってここに再認があるような、祭式が聞かれない。</p></div>
+</div>
+<div class="mula" id="b37">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-2-6-3-1">科段 2.2.6.3.1</a> <span class="pgref">p.362</span></span>
+  <div class="src deva" lang="sa">तदुक्तम् — प्रकृतप्रत्यभिज्ञानं वाक्ये यत्रोपलभ्यते ।</div>
+  <div class="tr"><p>そのことが言われた。</p><p class="vs">いま扱うものの再認が、文に捉えられるところ、</p></div>
+</div>
+<div class="mula" id="b38">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-2-6-3-1">科段 2.2.6.3.1</a> <span class="pgref">p.362</span></span>
+  <div class="src deva" lang="sa">तत्र स्यादनुवादत्वं न चात्रैवं प्रतीयते ॥ इति ।</div>
+  <div class="tr"><p class="vs">そこには、再言であることがあろう。だがここでは、そのようには認識されない。</p></div>
+</div>
+<div class="mula" id="b39">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-2-6-3-1">科段 2.2.6.3.1</a> <span class="pgref">p.362</span></span>
+  <div class="src deva" lang="sa">(तं. वा., पृ. ५१२) तेन दीक्षितवाक्य एव द्रव्यदेवतासम्बन्धानुमितस्य यागस्य विधानम् । सोमवाक्ये तु प्रत्यक्षसिद्धमेव द्रव्यविशिष्टयागविधानम् । नात्र वाच्यम्— पशुद्रव्यकसोमद्रव्यकयागोत्पत्तौ हृदयादीनां रसस्य चाविनियुक्तत्वातत्सम्बन्धिनोरवदानग्रहणरूपसंस्कारयोर्विधानमनर्थकमेव स्यादिति । न हि पशुसोममात्रप्रतीतिः, यतोऽवद्यतिगृह्णाति वाक्यदर्शनेन यतोरविकृतयोर्देवतोद्देशेन यागविधानात् । किं तर्हि? हृदयादिपर्यन्तो रसपर्यन्तश्च तेन सोमविनियोगेन तदन्तर्गतपशुहृदयसोमरसयोरपि विनियुक्तत्वाद्विनियुक्तगोचरमेव संस्कारविधानम् । यथा—व्रीहिशास्त्रस्य तण्डुलादिपर्यन्तत्वात् "तण्डुलान् पिनष्टि" इत्यादिसंस्कारविधानम् । न चैवं सति विधौ पशुसोमशब्दः संस्कारज्ञापनार्थः । तदुक्तम् — द्रव्येणात्यन्तभिन्नेन सह चिन्त्यं बलाबलम् ।</div>
+  <div class="tr"><p>だから、まさに「潔斎した者が」の文に、物と神格との結びつきから推論された、祭式の規定がある。一方、<i>Soma</i> の文では、物に限定された祭式の規定は、まさに直接に成り立っている。</p><p>ここで、次のように言ってはならない。「獣を物とする祭式と、<i>Soma</i> を物とする祭式とが生じるとき、心臓などと汁とは配属されていないので、それと結びつく、切り取ることと取ることという姿の浄化の規定は、まさに無意味になるだろう」と。というのも、［ここで］獣と <i>Soma</i> だけが認識されるのではない。なぜなら、「切り取る」と「取る」との文が見られることによって、変化していないその二つについて、神格を目指すことによる祭式が規定される［のではない］からである。では何か。心臓などに至るまで、また、汁に至るまでの［ものである］。だから、［獣と］<i>Soma</i> との配属によって、それの中に含まれる、獣の心臓と <i>Soma</i> の汁とも配属されているから、浄化の規定は、まさに配属されたものを対象とする。たとえば、米の教示は、精米などに至るまでであるから、「精米を挽く」などの浄化の規定がある、というように。また、「そうだとすると、規定に、獣と <i>Soma</i> という語の［間接表示がある」のではない］。［後の］浄化が、［それを］知らせるためである。そのことが言われた。</p><p class="vs">まったく別の物とのあいだで、強さと弱さは考えられるべきである。</p></div>
+</div>
+<div class="mula" id="b40">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-2-6-3-2">科段 2.2.6.3.2</a> <span class="pgref">p.362</span></span>
+  <div class="src deva" lang="sa">हृदयादिरसद्वारमङ्गत्वं पशुसोमयोः ॥ इति ।</div>
+  <div class="tr"><p class="vs">獣と <i>Soma</i> とは、心臓など、また汁を通して、補助要素である。</p></div>
+</div>
+<div class="mula" id="b41">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-2-6-3-2">科段 2.2.6.3.2</a> <span class="pgref">pp.362–363</span></span>
+  <div class="src deva" lang="sa">(तं. वा., पृ. ५१६) किञ्च विशेषतः पशूदाहरणे अवद्यतौ यागः सम्भावयितु मपि न शक्यते । यदपि हृदयाद्यवदानस्य सान्नयावदानप्रकृतित्वेन तद्धर्मलाभे सति यागीयद्रव्यसंस्कारत्वाद्यागानुमानमित्युक्तम्, तदप्ययुक्तम्; सान्नाय्यावद्यतेरेव प्रकृतावचोदितत्वेन धर्मसम्बन्धाभावात् । न च "द्विर्हविषोऽवद्यति" इत्येनेन तावदवदानं विधीयते । किन्तर्हि? अर्थप्राप्तानुवादेन द्वित्वमात्रम् । एतच्च सर्वप्रदानाधिकरणे (पू. मी., ३. ४. १८) विस्तरेण वक्ष्यामः । भवतु वा हृदयाद्यवदानस्य तत्प्रकृतित्वं, तथापि न यागसाधनसंस्कारत्वं तस्य । इतिकर्तव्यता चातिदिश्यते, न धर्ममात्रम् । अतो न तद्वशेनापि यागकल्पना । पूतीकाभिषवफलचमसभक्षणयोस्तु यागसाधनद्रव्यसंस्कारयोरेव प्रकृतयोर्वाक्यप्रकरणाभ्यां पूतीकफलचमससम्बन्धेनोपादानमिति वैषम्यम् । यदपि योदीक्षितवाक्ये पशुशब्दस्य लक्षणया हृदयादिपरत्वमापाद्य विधौ लक्षणाभावात् भाविदेवतासम्बन्धनिरीक्षणेनावद्यतिवाक्य एव यागानुमानमित्युक्तम्, तदपि यागविधौ पशुशब्दस्य हृदयादिपर्यन्तत्वेन मुख्यार्थस्योक्तत्वान्निरस्तम् । पशूदाहरणं तावन्निरपवादम् ।</div>
+  <div class="tr"><p>さらに、とくに獣の例では、「切り取る」に祭式を考えることさえ、できない。また、「心臓などの切り取りは、<i>Sānnāyya</i> の切り取りを基本形とするので、それの作法を得るとき、祭式の物の浄化であるから、祭式が推論される」と述べられたこと、それも正しくない。まさに <i>Sānnāyya</i> の「切り取る」が、基本祭で教令されていないので、作法と結びつかないからである。というのも、「供物から二度切り取る」というこれによって、まず、切り取ることが規定されるのではない。では何か。意味の上から得られたものを再言して、二度であることだけが。そしてこれを、「すべてを献じる」の論題で、詳しく述べるだろう。</p><p>あるいは、心臓などの切り取りが、それを基本形とするとしてもよい。それでも、それは、祭式の手段の浄化ではない。また、［類推適用では］「どのように」が類推適用されるのであって、作法だけではない。だから、その力によっても、祭式の想定はない。一方、<i>pūtīka</i> をしぼることと <i>phalacamasa</i> を飲むこととは、いま扱う、まさに祭式の手段である物の浄化が、文と文脈とによって、<i>pūtīka</i> と <i>phalacamasa</i> との結びつきとして取られるから、不均等である。</p><p>また、「『潔斎した者が』の文にある『獣』という語が、間接表示によって心臓などを趣旨とすると導き出し、規定には間接表示がないから、後の神格との結びつきを見渡して、まさに『切り取る』の文で祭式が推論される」と述べられたこと、それも、祭式の規定において、「獣」という語は、心臓などに至るまでのものとして、本来の意味をもつことが述べられたから、斥けられた。まず、獣の例は、非難の余地がない。</p></div>
+</div>
+<div class="mula" id="b42">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-2-6-3-3">科段 2.2.6.3.3</a> <span class="pgref">p.363</span></span>
+  <div class="src deva" lang="sa">एवं "सोमेन यजेत" इति प्रत्यक्षे यजावैन्द्रवायवादिवाक्येषु यागः सम्भावयितुमेव न शक्यते । न चाग्नेयादिवाक्यानामिवैन्द्रवायवादिवाक्येष्वपि न यागमन्तरेण स्वार्थपर्यवसानमस्तीति वाच्यम् ।</div>
+  <div class="tr"><p>同じように、「<i>Soma</i> によって祭るべし」と、「祭る」が直接にあるとき、「Indra と Vāyu とへの」などの文に祭式を考えることは、まさにできない。また、「『Agni への』などの文と同じように、『Indra と Vāyu とへの』などの文も、祭式なしには、自分の意味において完結しない」と言ってはならない。</p></div>
+</div>
+<div class="mula" id="b43">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-2-6-3-3">科段 2.2.6.3.3</a> <span class="pgref">p.364</span></span>
+  <div class="src deva" lang="sa">यत इन्द्रवायुदेवतोद्देशेन द्रव्यग्रहणविधानेनैव वाक्यपर्यवसानात् । आग्नेयादिवाक्येषु तु पुंव्यापारस्य विधिविषयत्वाद्भवत्यर्थस्य चापुंव्यापारत्वादवश्यं कल्पनीये पुंव्यापारे द्रव्यदेवतासम्बन्धेन याग एव कल्प्यत इत्युक्तम् । इह ग्रहणरूपस्य पुंव्यापारस्य श्रुतत्वान्नापर्यवसानं वाक्यस्येति । ननु त्यज्यमानं हविः प्रत्युद्देश्यत्वं देवतात्वम्, न किञ्चिज्जात्या समस्ति । अतः कथं ग्रहणे देवतान्वय? इति । उच्यते— न हीदं ग्रहणमर्थान्तरभूतम्, किन्तर्हि? यागावयवभूतमेवैतत् । न हि देवतोद्देशेन त्यज्यते । न चान्योद्देशेन गृहीतस्यान्योद्देशेन त्यागे यागस्सम्पद्यते । तेन देवतोद्देशेन गृहीतस्यैव हविषस्त्यागो याग इति न यागावयवभूते ग्रहणे देवतोद्देशो विरुध्यत इति । एवञ्च यागापेक्षायां "सोमेन यजेत" इत्ययमेव प्रत्यक्षश्रुतो यागोऽस्तीति नात्र यागकल्पनाप्रयास इति । तथा च सति इयमेव यागेकदेशभूतग्रहणसम्बन्धिनी देवता प्रकृतयागे देवतापेक्षिणि सम्बध्यत इति ।</div>
+  <div class="tr"><p>なぜなら、Indra と Vāyu という神格を目指して物を取ることの規定だけによって、文が完結するからである。一方、「Agni への」などの文では、人の作用が規定の対象であり、「ある」の意味は人の作用ではないから、人の作用が必ず想定されなければならないとき、物と神格との結びつきによって、まさに祭式が想定される、と述べられた。だがここでは、取ることという姿の人の作用が聞かれるから、文が完結しないことはない。</p><p>【問】神格であることとは、捧げられる供物に対して、目指されるものであることである。何ものも、生まれつき［神格］であるのではない。だから、どうして、取ることに神格の連関があるのか。</p><p>【答】言われる。というのも、この、取ることは、別のことではない。では何か。まさに祭式の部分となったものである。というのも、［取らずに］神格を目指して捧げられることはない。また、別のものを目指して取られたものを、別のものを目指して捧げるとき、祭式は成り立たない。だから、まさに神格を目指して取られた供物を捧げることが祭式である、というので、祭式の部分となった、取ることにおいて、神格を目指すことは、矛盾しない。</p><p>そしてこのように、祭式が求められるとき、「<i>Soma</i> によって祭るべし」という、まさにこの、直接に聞かれた祭式があるから、ここに、祭式を想定する努力はない。そうであれば、祭式の一部分となった、取ることと結びつく、まさにこの神格が、神格を求める、いま扱う祭式に結びつく。</p></div>
+</div>
+<div class="mula" id="b44">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-2-6-3-4">科段 2.2.6.3.4</a> <span class="pgref">pp.364–365</span></span>
+  <div class="src deva" lang="sa">न चैवं सति स्वादिरपालाशादीनामिवैकबन्धनार्थत्वे देवतानामप्येकयागार्थत्वे विकल्प इति वाच्यम् । यतो नात्र स्वादिरपालाशादीनामिव बन्धने, देवतानां यागे वाक्येन विधानम्, येन विकल्प आपद्येत । किन्तर्हि ? ग्रहणमुखेन देवतानां यागान्वयः । ग्रह णानि तावद्भिन्नकार्याणि युगपदेव प्रकरणिना गृहीतानि भिन्नकार्यत्वात्समुच्चेतव्यानि । तेन ग्रहणद्वारा देवतानामपि समुच्चयो युक्तः । परमयं विशेषः—ग्रहणत्यागयोरेका देवता, येन यदुद्देशेन गृहीतं तदुद्देशेनैव त्यक्तव्यम् । तेन प्रतिग्रहणं सोमयागस्याभ्यासः । एवञ्च सति त्रिषवणदशग्रहदशचमसादीनां प्रत्यभ्यासं भिन्नो यागः "सोमेन यजेत" इत्यनेन शास्त्रेण सकृदुत्पादित इति मन्तव्यम् । तथा सति "आश्विनो दशमो गृह्यते तृतीयो हूयत" इति क्रमदर्शनम्, तथा "दशैतानध्वर्युः प्रातस्सवने ग्रहान् गृह्णाति" इति समुच्चयदर्शनमुपपन्नं भवतीति सोमोदाहरणमप्यनवद्यम् ।</div>
+  <div class="tr"><p>また、「そうだとすると、<i>khadira</i> や <i>palāśa</i> などが、一つの繋ぐことを目的とするとき［任意選択になる］のと同じように、神格も、一つの祭式のためであるとき、任意選択になる」と言ってはならない。なぜなら、ここでは、繋ぐことについての <i>khadira</i> や <i>palāśa</i> などのように、神格が、文によって祭式に規定されるのではない。［もしそうなら、］それによって任意選択に陥るだろう。では何か。取ることを通して、神格が祭式と連関する。まず、諸々の取ることは、別々の結果をもち、まさに同時に、文脈の主によって取り込まれて、別々の結果をもつから、併用されるべきである。だから、取ることを通して、神格も併用であるのが、正しい。</p><p>ただし、この違いがある。取ることと捧げることとの神格は一つである。それによって、あるものを目指して取られたものは、まさにそれを目指して捧げられなければならない。だから、取ることごとに、<i>Soma</i> 祭がくり返される。そしてこのようであるとき、三度の［<i>Soma</i>］しぼりの、十の杯・十の <i>camasa</i> などの、くり返しごとに別々の祭式が、「<i>Soma</i> によって祭るべし」というこの教示によって、一度に生じさせられた、と考えるべきである。そうであれば、「Aśvin への［杯］は、十番目に取られ、三番目に献供される」という順序の徴と、「<i>adhvaryu</i> は、朝の <i>Soma</i> しぼりに、この十の杯を取る」という併用の徴とが、成り立つ。だから、<i>Soma</i> の例も、非の打ちどころがない。</p></div>
+</div>
+<h3 class="sh3" id="h2-2-6-4">論題の効用と経の語釈</h3>
+<div class="mula" id="b45">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-2-6-4">科段 2.2.6.4</a> <span class="pgref">pp.365–366</span></span>
+  <div class="src deva" lang="sa">प्रयोजनम्— पूर्वपक्षे हृदयादीनामैन्द्रवायवादियागानां पृथक्त्वात्स्वार्थत्वाद्विशेषचोदनालिङ्गात्तद्धर्मातिदेशे सति न सकलधर्मप्राप्तिः । सिद्धान्ते तु पशुयागस्य सोमयागस्यैकत्वात् विकृतौ सकलधर्मापत्तिरिति । सूत्रन्तु—पशुसोमद्रव्यसंयोगात्पशुवाक्ये सोमवाक्ये च यागचोदना यागविधानम्, यस्मात्प्रकृतयागेष्वनर्थको निष्प्रयोजनो द्रव्यसंयोगः । 'न हि तस्य गुणार्थेन' इति सूत्रावयवो भाष्यकारेण सोमोदाहरणे सोमलतायाः प्रदेयत्वेन गुणार्थत्वमाशंक्य श्रौतरसावरोधेन तन्निराकरणपरतया व्याख्यातः । 'न हि तस्य गुणार्थेन' इति सूत्रावयवतात्पर्यमनाकलितं भाष्यकारेण । न हि गुणाधिकरणविरुद्धा प्रदेयत्वेन गुणत्वाशङ्का जैमिनेर्मनसि सम्भाव्यते । व्रीहियववत्प्रदेयप्रकृतित्वेनैव तु सोचिता । तदुक्तम् — यथैवाष्टाकपालादौ श्रौतेऽपि सति वाक्यतः ।</div>
+  <div class="tr"><p>［この論題の］効用。前主張では、心臓など［の祭式］と、「Indra と Vāyu とへの」などの祭式とは、別々であり、それ自身のためであるから、特殊な教令の徴証から、それの作法が類推適用されるとき、すべての作法が得られるのではない。一方、定説では、獣の祭式と <i>Soma</i> 祭とは一つであるから、派生祭で、すべての作法が得られる。</p><p>経は次の通り。獣と <i>Soma</i> という「物との結びつきから」、獣の文と <i>Soma</i> の文とには、「祭式の教令」、つまり祭式の規定がある。なぜなら、いま扱う祭式については、物との結びつきは「無意味」、つまり効用がないからである。「というのも、それは、性質のためではない」という経の部分は、<i>Bhāṣya</i> の作者によって、<i>Soma</i> の例について、<i>Soma</i> の蔓草が、献じられるものとして、性質のためであると疑って、言葉による汁に塞がれていることによって、それを斥けることを趣旨とするものとして説明された。［しかし、］「というのも、それは、性質のためではない」という経の部分の趣旨は、<i>Bhāṣya</i> の作者によって、捉えられていない。というのも、性質の論題と矛盾する、「献じられるものとして性質である」という疑いは、Jaimini の心に考えられない。米と大麦とのように、まさに献じられるものの原料としての［疑い］が、ふさわしい。そのことが言われた。</p><p class="vs">「八つの皿の」など、言葉によるものがあっても、文から、</p></div>
+</div>
+<div class="mula" id="b46">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-2-6-5-1">科段 2.2.6.5.1</a> <span class="pgref">p.366</span></span>
+  <div class="src deva" lang="sa">व्रीह्यादयो विधीयन्ते तथा सोमो विधास्यते ॥ इति ।</div>
+  <div class="tr"><p class="vs">米などが規定されるのと、まさに同じように、<i>Soma</i> も規定されるだろう。</p></div>
+</div>
+<div class="mula" id="b47">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-2-6-5-2">科段 2.2.6.5.2</a> <span class="pgref">p.366</span></span>
+  <div class="src deva" lang="sa">(तं. वा., पृ. ५.१३) अत्रैके समाधानमभिदधति—"आग्नेयोऽष्टाकपालो भवति" इत्यत्राग्निदेवतासम्बन्धपुरोडाशप्रतिपादकवाक्यशेषः सम्भवति । "पुरोडाशं कूर्मं भूतं सर्पन्तमपश्यन् तमब्रुवन् इन्द्राय ध्रियस्व बृहस्पतये ध्रियस्व विश्वेभ्यो देवेभ्यो ध्रियस्व" इत्यादि । अस्य च स्तुतिपरत्वेऽपि स्तुत्यपुरोडाशप्रतिपादनावरोधात्स्ववाक्यस्थपुरोडाश एवाग्नेयतद्धितपर्यवसानम् । तथा सति किंप्रकृतिकः पुरोडाश इति प्रकृति द्रव्यापेक्ष्यायां "व्रीहिभिर्यजेत" इति युक्त प्रकृतितया व्रीहीणां विधिः । अत्र तु "ऐन्द्रवायवं गृह्णाति" इति वाक्यशेषानवगमात्प्रकरणनिरीक्षणेन च "सोम पुनाति" इति सप्रकृतिकस्यैव रसस्य प्रतीतेस्तत्रैव तद्धितपर्यवसानमिति प्रकृतिरूपापेक्षाभावान्न प्रकृतित्वेन "सोमेन यजेत" इति सोमलताविधिः सम्भवति । न च "त्वाष्ट्रं पालीवतमालभेत" इत्यत्र यथालम्भस्यार्थाक्षिप्तालभ्यमात्रे तद्धितपर्यवसानम्, तथा "ऐन्द्रवायवं गृह्णाति" इत्यत्रापि स्वावाक्य एव ग्रहणाक्षिप्तग्रहमात्रे तद्धितपर्यवसानम् ।</div>
+  <div class="tr"><p>ここで、ある人々は、［この <i>Vārttika</i> の難に対する］解決を述べる。「Agni への八つの皿の［祭餅］がある」では、Agni という神格と結びつく祭餅を伝える、文の残りがある。「［神々は、］亀となって這っている祭餅を見た。それに言った。『Indra のために留まれ、Bṛhaspati のために留まれ、すべての神々のために留まれ』と」などである。そしてこれは、称賛を趣旨としても、称賛されるべき祭餅を伝えることに塞がれているから、まさに自分の文にある祭餅において、「<i>āgneya</i>」の <i>taddhita</i> が完結する。そうであれば、「祭餅は、何を原料とするのか」と、原料の物が求められるとき、「米によって祭るべし」と、原料として米が規定されるのは、正しい。</p><p>だがここでは、「Indra と Vāyu とへの［杯］を取る」に、文の残りは理解されないから、また、文脈を見渡すことによって、「<i>Soma</i> を浄める」と、まさに原料を伴う汁が認識されるから、まさにそこで <i>taddhita</i> が完結する。だから、原料の姿の求めがないから、原料として、「<i>Soma</i> によって祭るべし」と、<i>Soma</i> の蔓草を規定することは、ありえない。</p><p>また、「『Tvaṣṭṛ への、<i>Pātnīvata</i>［の獣］を犠牲にするべし』で、『犠牲にする』が意味の上から引き寄せた、犠牲にされるもの一般において <i>taddhita</i> が完結するのと同じように、『Indra と Vāyu とへの［杯］を取る』でも、まさに自分の文で、『取る』が引き寄せた、取られるもの一般において <i>taddhita</i> が完結する」のでもない。</p></div>
+</div>
+<div class="mula" id="b48">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-2-6-5-2-1">科段 2.2.6.5.2.1</a> <span class="pgref">p.367</span></span>
+  <div class="src deva" lang="sa">अव्यवहितश्रुतेश्च "अण्व्या धारया गृह्णाति" इति वाक्ये गौणशब्दस्यैवाव्यभिचारिग्रहणविशेषाभिधायकत्वात्, अव्यभिचरितोपस्थितद्रवद्रव्येणैव तद्धितपर्यवसानमिति वक्तव्यम् । (?) येनान्यपरशब्दोपनीतावप्राप्तेनार्थाक्षिप्तेनार्थेनाभिधानमिति व्युत्पत्तेः, परमते च नित्यं शाब्दाशाब्दयोरसम्बन्धादर्थाक्षिप्तस्यापि तद्वाचकशब्दकल्पनाव्यतिरेकेणान्ययात्प्रकरणे च "सोमं पुनाति" इति अनन्यपरशब्दोपनीतस्य सोमरसस्यैव प्राप्तेस्तत्रैव पर्यवसानम् ।</div>
+  <div class="tr"><p>また、隔てられずに聞かれることからも、「細い流れによって取る」という文で、……、逸脱しない、特定の「取ること」を表示するものであるから、逸脱なく現れる、まさに液体の物によって <i>taddhita</i> が完結する、と言わなければならない。……ほかのものを趣旨とする語によってもたらされ、得られていない、意味の上から引き寄せられた意味によって表示がある、という習得から、また、相手の考えでは、言葉によるものと言葉によらないものとは、常に結びつかないので、意味の上から引き寄せられたものも、それを表す語を想定することなしには連関しないから、そして、文脈には、「<i>Soma</i> を浄める」と、ほかのものを趣旨としない語によってもたらされた、まさに <i>Soma</i> の汁が得られるから、まさにそこで完結する。</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>この段は編者も疑問符（?）を付しており、原文が乱れている。</p></div>
+</div>
+<div class="mula" id="b49">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-2-6-5-2-1">科段 2.2.6.5.2.1</a> <span class="pgref">pp.367–368</span></span>
+  <div class="src deva" lang="sa">न च लतावचनत्वात्सोमशब्दस्य "सोमं पुनाति" इत्यत्र सोमशब्दो न रसपर इति वाच्यम् । द्रवद्रव्य.....पहरणाभिधायकस्योत्पुनातिशब्दस्य लतासमभिव्याहारानुपपत्तौ लाक्षणिकस्वप्रभवरसपरत्वस्यावश्याभ्युपेयत्वात् । न च प्रथमावगतसोमशब्दानुरोधेनोत्पुनातिशब्द एव लक्षणाश्रयणान्न सोमलक्षणार्थत्वं वक्तव्यम् । उत्पुनातिशब्दगतलक्षणायां सोमलतासम्बन्धोचितक्रियाविशेषे विनिगमनाप्रमाणाभावात् । सोमशब्दे तूत्पवनसम्बन्धोचितस्वप्रभवरसस्यैव योग्यत्वादस्ति विनिगमनायां प्रमाणमिति तद्गतैव लक्षणेति । एवं सत्युत्पवनप्रधानकर्मत्वे चोभयथापि सोमशब्दस्य रसपरत्वात्किमैन्द्रवायवमित्यपेक्षायामनुङ्गात्सोमरस एव सम्बध्यते । न च धारावाक्यव्यवधानान्नानुषङ्गः, तत्रापि किं धारया गृह्णातीत्य पेक्षायां सोमरससम्बन्धात् । यथा "या ते अग्ने रजाशया" इत्यनेन सम्बद्धं "तनूः" इति पदं हराशयेत्यत्र न व्यवधीयते, तथेहापि सोमरसस्य न धारावाक्येनैन्द्रावायवसम्बन्धो व्यवधीयत इति । तथा च सति सोमरस एव तद्धितश्रुतेः पर्यवसानात्प्रकृतिद्रव्यापेक्षाभावान्न तत्प्रकृतितया लताविधिस्सम्भवति । तदुक्तम्—'पुरोडाशो ह्यनिरूपितप्रकृतिद्रव्यतयाग्नेयादिषु प्रतीयत इति युक्तं प्रकृतिद्रव्यविधानम् । इह तु निरूपितप्रकृतिकः सोमरस एव गम्यते, न हि भवति सोमरसः किंप्रकृतिक इत्यपेक्षा' इति ।</div>
+  <div class="tr"><p>また、「<i>Soma</i> という語は蔓草を表すから、『<i>Soma</i> を浄める』の <i>Soma</i> という語は、汁を趣旨とするのではない」と言ってはならない。液体の物［の汚れを取り］除くことを表示する「浄める（<i>utpunāti</i>）」という語が、蔓草と並べて述べられることは成り立たないとき、［<i>Soma</i> という語が］間接表示によって、自分から生じた汁を趣旨とすることを、必ず認めなければならないからである。</p><p>また、「最初に理解された <i>Soma</i> という語に従って、まさに『浄める』という語に間接表示を依るから、<i>Soma</i> という語は間接表示の意味をもたない」と言うべきではない。「浄める」という語にある間接表示では、<i>Soma</i> の蔓草との結びつきにふさわしい、特定の行為について、決め手となる認識根拠がないからである。一方、<i>Soma</i> という語では、浄めることとの結びつきにふさわしい、まさに自分から生じた汁が適合するから、決め手となる認識根拠がある。だから、間接表示は、まさにそれ（<i>Soma</i> という語）にある。</p><p>そうだとすると、浄めることが主要な行為であっても［従属する行為であっても］、どちらの仕方でも、<i>Soma</i> という語は汁を趣旨とするから、「何が、Indra と Vāyu とへのものであるのか」と求められるとき、引き継ぎから、まさに <i>Soma</i> の汁が結びつく。また、流れの文によって隔てられるから引き継がれない、のでもない。そこでも、「何を流れによって取るのか」と求められるとき、<i>Soma</i> の汁が結びつくからである。「Agni よ、あなたの、銀に宿る」というこれと結びついた「身体」という語が、「黄金に宿る」というところで隔てられないのと同じように、ここでも、<i>Soma</i> の汁と、Indra と Vāyu とへのもの、との結びつきは、流れの文によって隔てられない。そうであれば、まさに <i>Soma</i> の汁において、<i>taddhita</i> の明言が完結するから、原料の物の求めがないから、それの原料として蔓草を規定することは、ありえない。</p><p>そのことが言われた。「というのも、祭餅は、原料の物が論定されていないものとして、『Agni への』などで認識されるから、原料の物の規定は、正しい。だがここでは、原料の論定された、まさに <i>Soma</i> の汁が理解される。というのも、<i>Soma</i> の汁には、『何を原料とするのか』という求めはない」と。</p></div>
+</div>
+<div class="mula" id="b50">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-2-6-5-3">科段 2.2.6.5.3</a> <span class="pgref">p.368</span></span>
+  <div class="src deva" lang="sa">अत्रोच्यते — भवति सोमरस एव तद्धितश्रुतिपर्यवसानम्, तथापि नियमेन क्रयणाभिषवसंस्कृतसोमप्रभवरसहविष्कयागसिद्ध्यर्थमङ्गतया सोमविधानमर्थवद्भविष्यति । इतरथा त्वनङ्गस्य नियमेनोपादानाभावात् प्रतिग्रहं क्रयणादिस्वरसेनापि यागः क्रियेत । न चानङ्गत्वेऽपि प्रसङ्गादेव क्रीतादभिषुतात्पूतात्तथाभिप्लावितादपि सोमोदुद्भूत एवासौ रस ऐन्द्रवायव इति वक्तव्यम्, विकल्पासहत्वात् । किं क्रयणादीनां संस्कारकर्मत्वमाश्रित्योच्यते ? प्रधानकर्मत्वं वा? न तावदाद्यः कल्पः— तस्य विनियुक्तगोचरत्वेनासम्भवात् । नापि द्वितीयः—तत्रापि (?) यद्यप्सु पानं प्रसङ्गः, तदा क्रीतसोमापचारेऽभिषवादीनां रसापचारे च प्रधानस्य लोप एवेति ।</div>
+  <div class="tr"><p>ここで言われる。まさに <i>Soma</i> の汁において <i>taddhita</i> の明言が完結する、としてよい。それでも、買い入れとしぼることとによって浄化された <i>Soma</i> から生じた汁を供物とする祭式が、制限によって成り立つために、補助要素として <i>Soma</i> を規定することは、目的をもつだろう。そうでなければ、補助要素でないものは、制限によって取られることがないから、杯ごとに、買い入れなど［のない］自然の汁によっても、祭式がなされるだろう。</p><p>また、「補助要素でなくても、まさについでに、買い入れられ、しぼられ、浄められ、また浸された、まさに <i>Soma</i> から生じた、この汁が、Indra と Vāyu とへのものである」と言うべきではない。選択肢に耐えないからである。買い入れなどが、浄化の行為であることに依って言われるのか、それとも、主要な行為であることに［依って］か。まず、最初の案ではない。それ（浄化）は、配属されたものを対象とするので、ありえないからである。第二でもない。そこでも、もし、……ついで［によるもの］であるなら、そのときには、買い入れられた <i>Soma</i> が失われたとき、しぼることなどが［なくなり］、汁が失われたとき、主要なものが、まさに脱落するだろう。</p></div>
+  <div class="exp"><span class="lbl">解説</span><p>最後の文の「……」は、編者が疑問符を付した箇所で、原文（<i>yady apsu pānaṃ prasaṅgaḥ</i>）は意味をなさない。</p></div>
+</div>
+</section>
+
+
+<footer class="wrap">
+  <p><strong>テキストについて</strong>　底本：<i>Tautātitamatatilaka of Bhavadeva</i>, ed. A. Chinnaswami Sastri and Pattabhirama Sastri, Sarasvatī Bhavana Texts, Benares。編者の脚注は省いた。</p>
+  <p>和訳と解説はこのページのためにサンスクリットから作成した。本冊は刊本 pp.348–368。</p>
+</footer>
+</main>
+<p class="bt-nav" style="font-family:'Zen Kaku Gothic New',sans-serif;font-size:.9rem;margin:1rem max(1rem,calc(50% - 23rem));padding:0;display:flex;justify-content:space-between;margin-top:2rem;margin-bottom:2rem"><a href="part19.html">← 第19冊</a><a href="index.html">目次</a><a href="part21.html">第21冊 →</a></p>
+</body>
+</html>
