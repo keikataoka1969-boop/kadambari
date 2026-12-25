@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tautātitamatatilaka 対訳（三十八）矛盾があるのか、ないのか：引き離しの論題群</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Devanagari:wght@400;600&display=swap">
+<style>
+
+/* Layout: 読み物の1カラム（約44em）。図と表は同じ幅の白いパネル。節はテキストの頁順に並べ、各節の頭に原典の頁番号を置く。 */
+:root{
+  --paper:#F2F4F6; --card:#FFFFFF; --ink:#17212B; --muted:#56616E; --line:#D3D9E0;
+  --accent:#0E6673; --accent-soft:#DCEEF0;
+  --jati:#B0432B; --jati-soft:#F8E2DB;
+  --ans:#2C7A4B; --ans-soft:#DDF0E3;
+  --gold:#8F6400; --gold-soft:#F6EBCF;
+  --band:#E5EAF0; --tz:#6A4C9C;
+  --f-display:"Gentium Book Plus","Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-body:"Gentium Book Plus","Zen Kaku Gothic New","Hiragino Sans","Yu Gothic","Noto Sans JP",serif;
+  --f-ia:"Gentium Book Plus","Noto Serif","Times New Roman",serif;
+  --measure:44em;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; --tz:#B9A2EE; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; --tz:#B9A2EE; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.9;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:var(--measure);margin-inline:auto}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.35;margin:0}
+h2{font-size:clamp(1.5rem,4.2vw,2rem);font-weight:800}
+h3{font-size:1.18rem;font-weight:800;margin-top:2.2em;margin-bottom:.5em}
+p{margin:0 0 1em}
+a{color:var(--accent)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+i,.ia{font-family:var(--f-ia)}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;color:var(--accent);font-weight:700}
+.muted{color:var(--muted)}
+.cap{font-size:.86rem;color:var(--muted);line-height:1.75}
+
+/* nav */
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line);
+  margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));
+  padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:auto;white-space:nowrap}
+nav.toc ol{list-style:none;margin:0 auto;padding:0;display:flex;gap:6px;max-width:var(--measure)}
+nav.toc a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-size:.84rem;
+  padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+nav.toc a b{font-family:var(--f-ia);color:var(--accent);font-weight:700}
+
+/* hero */
+header.hero{padding-block:44px 8px}
+.hero h1{font-size:clamp(2.3rem,8vw,3.6rem);font-weight:800;letter-spacing:.01em;margin-block:.2em .15em;font-family:var(--f-ia)}
+.hero .sub{font-family:var(--f-display);font-size:1.18rem;font-weight:600;margin-bottom:1.1em}
+.sample{display:inline-block;font-size:.8rem;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:6px;padding:2px 10px;margin-bottom:1em}
+
+section{padding-block:48px 8px;border-top:1px solid var(--line);margin-top:36px}
+section.first{border-top:0;margin-top:8px}
+.sec-head{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:baseline;margin-bottom:1em}
+.sec-no{font-family:var(--f-display);font-weight:800;font-size:2.4rem;line-height:1;color:var(--accent)}
+.sec-head .sub{grid-column:1 / -1;color:var(--muted);font-size:.92rem;margin-top:6px}
+.pg{font-family:var(--f-ia);font-size:.8rem;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:1px 7px;margin-right:6px;white-space:nowrap}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:12px;margin:0}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-width:0}
+.facts dt{font-size:.76rem;letter-spacing:.12em;color:var(--accent);font-weight:700}
+.facts dd{margin:4px 0 0;line-height:1.7}
+.facts small{color:var(--muted);font-size:.84rem}
+
+/* source text */
+.mula{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px 10px 10px 4px;padding:12px 16px;margin-block:1.2em}
+.mula .src{font-family:var(--f-ia);font-size:1.08rem;line-height:1.75}
+.mula .tr{font-size:.95rem;margin-top:6px;color:var(--ink)}
+.mula .ref{font-size:.76rem;letter-spacing:.08em;color:var(--muted);font-weight:700;display:block;margin-bottom:2px}
+.mula.sutra{border-left-color:var(--gold)}
+.mula.sutra .src{font-weight:700}
+
+/* tables */
+.tbl{overflow-x:auto;margin-block:1.2em 1.6em;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.65}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+thead th{font-size:.78rem;letter-spacing:.06em;color:var(--muted);background:var(--band);font-weight:700;white-space:nowrap}
+td.k{font-weight:700}
+td.k i{white-space:nowrap}
+td .sm{display:block;font-size:.8rem;color:var(--muted);font-weight:400}
+.tbl.min table{min-width:640px}
+tr.grp td{background:var(--band);font-weight:700;font-size:.8rem;letter-spacing:.04em}
+tr.here td{background:var(--gold-soft)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--f-ia)}
+
+/* pills */
+.pill{display:inline-block;font-size:.74rem;font-weight:700;padding:0 8px;border-radius:999px;white-space:nowrap;line-height:1.8}
+.pill.j{background:var(--jati-soft);color:var(--jati)}
+.pill.a{background:var(--ans-soft);color:var(--ans)}
+.pill.g{background:var(--gold-soft);color:var(--gold)}
+.pill.c{background:var(--accent-soft);color:var(--accent)}
+
+/* dialogue */
+.talk{display:grid;gap:10px;margin-block:1.2em}
+.talk .row{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;align-items:start}
+.talk .who{font-size:.8rem;font-weight:700;padding-top:10px;text-align:right;line-height:1.4}
+.talk .who i{display:block;font-weight:400;font-size:.78rem;color:var(--muted)}
+.talk .say{border-radius:10px;padding:10px 14px;font-size:.94rem;line-height:1.7;min-width:0}
+.talk .v .say{background:var(--accent-soft)} .talk .v .who{color:var(--accent)}
+.talk .j .say{background:var(--jati-soft)} .talk .j .who{color:var(--jati)}
+.talk .u .say{background:var(--ans-soft)} .talk .u .who{color:var(--ans)}
+@media (max-width:560px){.talk .row{grid-template-columns:minmax(0,1fr)}.talk .who{text-align:left;padding-top:0}}
+
+/* chart card */
+.karte{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);margin-block:1.2em}
+.karte div{padding:10px 14px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);min-width:0}
+.karte dt{font-size:.74rem;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.karte dt i{color:var(--accent);font-weight:700;margin-left:4px}
+.karte dd{margin:2px 0 0;font-size:.94rem;line-height:1.6}
+.karte-h{background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:10px 10px 0 0;font-weight:700;font-size:.9rem;margin-top:1.4em}
+.karte-h + .karte{border-radius:0 0 10px 10px;margin-top:0}
+
+/* figures */
+figure{margin:1.6em 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+figure .scroll{overflow-x:auto}
+figcaption{font-size:.86rem;color:var(--muted);margin-top:10px;line-height:1.75}
+figcaption b{color:var(--ink)}
+svg text{font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif}
+svg text.ia{font-family:var(--f-ia)}
+.s-ink{fill:var(--ink)} .s-muted{fill:var(--muted)} .s-acc{fill:var(--accent)} .s-jati{fill:var(--jati)} .s-ans{fill:var(--ans)} .s-gold{fill:var(--gold)}
+.s-card{fill:var(--card)} .s-paper{fill:var(--paper)} .s-accsoft{fill:var(--accent-soft)} .s-jatisoft{fill:var(--jati-soft)} .s-anssoft{fill:var(--ans-soft)} .s-goldsoft{fill:var(--gold-soft)} .s-band{fill:var(--band)}
+.st-line{stroke:var(--line)} .st-ink{stroke:var(--ink)} .st-muted{stroke:var(--muted)} .st-acc{stroke:var(--accent)} .st-jati{stroke:var(--jati)} .st-ans{stroke:var(--ans)} .st-gold{stroke:var(--gold)}
+.nofill{fill:none}
+
+/* callouts */
+.point{background:var(--gold-soft);border-radius:10px;padding:14px 18px;margin-block:1.4em}
+.point .lbl{font-size:.76rem;letter-spacing:.12em;font-weight:700;color:var(--gold);display:block;margin-bottom:2px}
+.point p:last-child{margin:0}
+
+/* quiz */
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-block:10px}
+summary{cursor:pointer;font-weight:700}
+details p{margin:.6em 0 0;font-size:.94rem}
+
+dl.gloss{display:grid;grid-template-columns:minmax(9em,auto) minmax(0,1fr);gap:0;margin:0;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+dl.gloss dt,dl.gloss dd{padding:7px 12px;border-bottom:1px solid var(--line);margin:0}
+dl.gloss dt{font-family:var(--f-ia);font-style:italic;font-weight:700;color:var(--accent)}
+dl.gloss dd{font-size:.93rem}
+@media (max-width:520px){dl.gloss{grid-template-columns:minmax(0,1fr)}dl.gloss dt{border-bottom:0;padding-bottom:0}}
+
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:.84rem;color:var(--muted)}
+footer p{margin-bottom:.6em}
+.vprose{font-weight:400;font-style:normal}
+.vind{display:inline-block;padding-left:2.5em}
+
+
+html,body{margin:0}
+body{overflow-x:clip}
+.mula .src.deva{font-family:"Noto Serif Devanagari","Sanskrit Text","Mangal",serif;font-size:1.12rem;line-height:2.05;overflow-wrap:anywhere}
+.mula.sutra .src.deva{font-weight:600}
+.mula .tr{font-size:.98rem;line-height:1.95;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.mula .exp{margin-top:12px;padding:12px 14px;background:var(--band);border-radius:8px;font-size:.92rem;line-height:1.9}
+.mula .exp .lbl{display:inline-block;font-size:.74rem;letter-spacing:.12em;font-weight:700;color:var(--accent);margin-bottom:4px}
+.mula .exp p{margin:0 0 .7em}
+.mula .exp p:last-child{margin-bottom:0}
+.mula .exp .stk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .stk .lbl{color:var(--gold)}
+.mula .exp .chk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .chk .lbl{color:var(--accent)}
+.mula .nt{font-size:.82rem;color:var(--muted);margin-top:6px;line-height:1.7}
+.mula .nt::before{content:"注　";font-weight:700;color:var(--gold)}
+.mula .ref{font-family:var(--f-ia)}
+.hero .deva-title{font-family:"Noto Serif Devanagari",serif;font-size:clamp(1.4rem,5vw,2rem);color:var(--accent);margin:0}
+.tbl td a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:10px;margin-block:1em}
+.howto div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.9rem;line-height:1.7}
+.howto b{display:block;font-size:.76rem;letter-spacing:.1em;color:var(--accent)}
+
+
+.mula.sutra .src.ia.vi,.mula .src.ia.vi{font-weight:400;font-style:italic;font-size:.98rem;color:var(--muted);line-height:1.7;margin-top:4px;overflow-wrap:anywhere}
+.kno{font-family:var(--f-ia);font-size:.72rem;font-style:normal;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:4px;padding:0 6px;margin:0 4px;white-space:nowrap}
+.mula .tr p,.mula .exp p{margin:0 0 .6em}
+.mula .tr p:last-child{margin-bottom:0}
+.sub-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+h5.sub-h{font-family:var(--f-display);font-size:.95rem;font-weight:700;margin:1.5em 0 .35em;color:var(--ink-2,var(--ink))}
+.kada ol{list-style:none;margin:0;padding-left:1.1em;border-left:1px solid var(--line)}
+.kada > ol{padding-left:0;border-left:0}
+.kada li{margin:.15em 0;line-height:1.6}
+.kada a{color:var(--ink);text-decoration:none}
+.kada a:hover{color:var(--accent);text-decoration:underline}
+.kada .n{font-family:var(--f-ia);font-size:.82rem;font-weight:700;color:var(--accent);margin-right:.5em}
+.kada .s{font-family:var(--f-ia);font-size:.8rem;font-style:italic;color:var(--muted);margin-left:.5em}
+.kada li.l1{margin-top:.7em}
+.kada li.l1 > a{font-weight:700}
+.kada details > summary{cursor:pointer;color:var(--muted);font-size:.9rem;margin-bottom:.4em}
+h4.sub-h{font-family:var(--f-display);font-size:1.02rem;font-weight:800;margin:1.8em 0 .4em;color:var(--ink)}
+.sub-h .snum{font-family:var(--f-ia);font-size:.85rem;font-weight:700;color:var(--accent)}
+.sub-h .sk{font-family:var(--f-ia);font-size:.85rem;font-weight:400;color:var(--muted)}
+.chapter-band{text-align:center;padding-block:64px 24px}
+.chapter-band .ch-title{font-size:clamp(1.9rem,6vw,2.6rem);margin-top:.2em}
+.mula .exp .stk.first{margin-top:0;padding-top:0;border-top:0}
+.point.stk-pt .lbl{color:var(--accent)}
+.mula .exp .stk.pv3 .lbl{color:var(--ans)}
+.mula .exp .stk.pv3 p{margin:0}
+.mula .exp .stk.tz .lbl,.howto b.tzb{color:var(--tz)}
+.mula .exp .stk.tz p{margin:0 0 .5em}
+.mula .exp .stk.tz p:last-child{margin-bottom:0}
+.mula .exp .stk.tz b{color:var(--tz);font-weight:700}
+.tznote{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--tz);border-radius:10px;padding:12px 16px;margin-top:1.2em;font-size:.92rem;line-height:1.85}
+.tznote h3{margin-top:0;color:var(--tz);font-size:1.05rem}
+.tznote ul{margin:.3em 0 0;padding-left:1.2em}
+.tznote li{margin-bottom:.35em}
+nav.toc a.chp{background:var(--accent);color:var(--card);border-color:var(--accent);font-weight:700}
+
+
+/* additions for the Tattvasaṃgraha page */
+.mula .tr blockquote.q{margin:.5em 0 .6em 1.2em;padding:2px 0 2px 12px;border-left:2px solid var(--line);color:var(--ink)}
+.mula .tr blockquote.q p{margin:0 0 .3em}
+.mula .tr p.cl{margin-top:-.3em}
+.mula .tr ol.lab{list-style:none;margin:.4em 0;padding:0 0 0 2.6em}
+.mula .tr ol.lab li{position:relative;margin:.2em 0}
+.mula .tr ol.lab li>.n{position:absolute;left:-2.6em;width:2.4em;text-align:right;color:var(--muted)}
+.mula .tw{overflow-x:auto;max-width:100%;margin:.5em 0}
+.mula .tr,.mula .exp{min-width:0;overflow-wrap:anywhere}
+.mula table.trt{width:auto;font-size:.86rem;border-collapse:collapse}
+.mula table.trt td{padding:2px 10px;border-bottom:0}
+.mula table.trt td.br{border-right:1px solid var(--line)}
+.mula table.trt td.bt{border-top:1px solid var(--line)}
+.mula table.trt td.bl{border-left:1px solid var(--line)}
+.mula table.trt td.ac{text-align:center} .mula table.trt td.ar{text-align:right}
+.mula .exp p{margin:0 0 .4em;line-height:1.85}
+.mula .exp p:last-child{margin-bottom:0}
+.mula :target{background:var(--gold-soft);border-radius:4px}
+.mula .ref a{color:var(--muted)}
+.mula .tr blockquote.trv,.mula .tr .vn{all:unset}
+
+</style><style>.ns{display:block;font-family:"Noto Serif Devanagari",serif;font-size:.86rem;line-height:1.8;color:var(--muted);overflow-wrap:anywhere}.rel{border-left:4px solid var(--gold)}.rel ul{margin:4px 0 0;padding-left:1.2em}.rel li{margin:.25em 0}.rel .kk{font-size:.74rem;font-weight:700;color:var(--gold);margin-right:.5em;white-space:nowrap}.srel{grid-column:1/-1;margin:0 0 18px;padding:10px 14px;background:var(--band);border-left:4px solid var(--gold);border-radius:8px;font-size:.9rem;line-height:1.8}.srel b{color:var(--gold);font-size:.78rem;letter-spacing:.1em;margin-right:.6em}</style>
+<style id="bplk-css">.bplk{margin:12px 0 4px;padding:8px 12px;border:1px solid rgba(128,128,128,.35);border-radius:6px;font-size:.84rem;line-height:1.7}.bplk p{margin:0;opacity:.8;font-size:.78rem;font-weight:700}.bplk a{display:block;overflow-wrap:anywhere}</style>
+<style>.tr .vs{margin:.35em 0 .35em 1.2em;padding-left:.8em;border-left:2px solid rgba(160,130,60,.45)}.tr .sl{font-weight:700}.gap{border:1px dashed rgba(128,128,128,.6);border-radius:6px;padding:10px 14px;margin:14px 0;font-size:.92rem}.sh3{margin:1.6em 0 .4em}</style>
+</head>
+<body>
+<p class="bt-nav" style="font-family:'Zen Kaku Gothic New',sans-serif;font-size:.9rem;margin:1rem max(1rem,calc(50% - 23rem));padding:0"><a href="index.html">対訳の目次</a>　｜　<a href="../tautatitamatatilaka-kadan.html#k3-3-7">目次と詳しい科段</a>　｜　<a href="../tautatitamatatilaka_kaidai/index.html">解題・図解</a>　｜　<a href="../index.html">資料一覧</a></p>
+<nav class="toc" aria-label="目次">
+  <ol>
+    <li><a href="#intro">入口</a></li><li><a href="#map">全体の地図</a></li><li><a href="#kada">科段</a></li><li><a href="#s1"><b>1</b>強弱の論題（続き）</a></li><li><a href="#s2"><b>2</b>Ahīna の論題</a></li><li><a href="#s3"><b>3</b>開始の詩節の論題</a></li><li><a href="#s4"><b>4</b>尾の論題</a></li>
+  </ol>
+</nav>
+
+<header class="hero wrap">
+  <div class="eyebrow">ミーマーンサーを読む</div>
+  <h1>Tautātitamatatilaka 対訳（三十八）</h1>
+  <p class="deva-title" lang="sa">तौतातितमततिलकम्</p>
+  <p class="sub">バヴァデーヴァ『タウターティタマタティラカ』を，原文・和訳でテキスト順に読む</p>
+  <span class="sample">分冊38　矛盾があるのか、ないのか：引き離しの論題群（MS 3.3.15–21・刊本 pp.662–672）</span>
+  <p>「強さと弱さ」が定まったあと、個々の例で<strong>矛盾がほんとうにあるのか</strong>が調べられます。「<i>Ahīna</i> には十二の <i>Upasad</i>」や、祭主が二人・多数の場合の開始の詩句は、<i>Jyotiṣṭoma</i> に当てはまらないので<strong>引き離され</strong>ます。一方、「獣の尾によって <i>Patnīsaṃyāja</i> を行なう」は、手段を表す第三格があるので、引き離されずに<strong>文脈の中</strong>にとどまります。</p>
+  <p>このページでは，経（金色の線）と本文を刊本の順に並べ，サンスクリットからの和訳を対照させました。必要に応じて「解説」を付けています。</p>
+</header>
+
+<main>
+<section id="intro" class="first wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">まず30秒で</h2></div>
+  <dl class="facts">
+    <div><dt>経</dt><dd>Jaimini（ジャイミニ）『ミーマーンサー・スートラ』（MS）<br><small>番号は刊本の印刷による</small></dd></div>
+    <div><dt>本文</dt><dd>Bhavadeva（バヴァデーヴァ）『タウターティタマタティラカ』（TTT）<br><small>11〜12世紀ごろのバーッタ派の学匠。Kumārila の <i>Tantravārttika</i>（1.2–3.8）の考えを、論題ごとにまとめる。3.4 は写本に欠けている</small></dd></div>
+    <div><dt>底本</dt><dd>Sarasvatī Bhavana 刊本（Chinnaswami Sastri・Pattabhirama Sastri 校訂）<br><small>刊本の文字読み取り（OCR）によるテキスト。機械的に直した明らかな誤りのほかは、刊本の画像とは照合していない。誤りと見た箇所は文脈によって読み替えて訳し、大きなものは解説に記した</small></dd></div>
+    <div><dt>省いたもの</dt><dd>編者の脚注<br><small>必要なものだけ解説で触れた。本文中の「（तं. वा., पृ. …）」などは校訂者が補った典拠</small></dd></div>
+    <div><dt>和訳</dt><dd>このページのためにサンスクリットから訳したもの<br><small>［　］は訳者の補い，（　）は言い換え・原語。【問】【答】は対論の話者の区別</small></dd></div>
+    <div><dt>この対訳</dt><dd>40のブロック<br><small>論の切れ目でまとめた。本文は省略していない</small></dd></div>
+  </dl>
+
+  <h3>このページの読み方</h3>
+  <div class="howto">
+    <div><b>番号</b>各ブロック左上の <span class="ia">MS</span> は経，<span class="ia">TTT</span> は本文。<span class="pg">p.</span> は刊本のページ。「科段」は<a href="../tautatitamatatilaka-kadan.html">詳しい科段</a>の同じ箇所へのリンク</div>
+    <div><b>原文</b>デーヴァナーガリー。経は金色の線のブロック。本文は青緑の線</div>
+    <div><b>和訳</b>サンスクリットからの訳。引用された詩節は、左に線を引いて示した</div>
+    <div><b>解説</b>灰色の欄。論の流れ，術語，論敵，読み替えた箇所を短く説明した</div>
+  </div>
+</section>
+
+<section id="map" class="wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">全体の地図</h2><span class="sub">論題の順にしたがって分けた。右の列はその節の小見出し</span></div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>節</th><th>見出し</th><th>経</th><th>刊本</th><th>小見出し</th></tr></thead>
+      <tbody><tr><td class="num">1</td><td class="k"><a href="#s1">強弱の論題（続き）</a></td><td class="num">—</td><td class="num">p.662</td><td class="sm">—</td></tr><tr><td class="num">2</td><td class="k"><a href="#s2">Ahīna の論題</a></td><td class="num">3.3.15–16</td><td class="num">pp.662–664</td><td class="sm">主題と疑い・前主張：「欠けるところのない（<i>a-hīna</i>）」Jyotiṣṭoma のことである・定説：数日にわたる祭式へ引き離す</td></tr><tr><td class="num">3</td><td class="k"><a href="#s3">開始の詩節の論題</a></td><td class="num">3.3.17–19</td><td class="num">pp.665–668</td><td class="sm">主題と疑い・前主張：Jyotiṣṭoma のままである・定説：祭主が複数の祭式へ引き離す・論題の効用と経の語釈</td></tr><tr><td class="num">4</td><td class="k"><a href="#s4">尾の論題</a></td><td class="num">3.3.20–21</td><td class="num">pp.669–672</td><td class="sm">主題と疑い・前主張：獣の祭式へ引き離す・定説：引き離さず、尾を祭物として規定する・論題の効用と経の語釈</td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="kada" class="wrap kada">
+  <div class="sec-head"><h2 style="grid-column:1/-1">この冊の科段</h2><span class="sub">項目をクリックすると本文のその箇所へ移る</span></div>
+  <details open><summary>科段を開く／閉じる</summary>
+  <ol><li class="l1"><a href="#s1"><span class="n">3.3.7</span>強弱の論題（続き）</a><span class="s">balābalādhikaraṇa</span></li><li class="l1"><a href="#s2"><span class="n">3.3.8</span>Ahīna の論題</a><span class="s">ahīnādhikaraṇa</span><ol><li class="l2"><a href="#h3-3-8-1"><span class="n">3.3.8.1</span>主題と疑い</a></li><li class="l2"><a href="#h3-3-8-2"><span class="n">3.3.8.2</span>前主張：「欠けるところのない（<i>a-hīna</i>）」Jyotiṣṭoma のことである</a></li><li class="l2"><a href="#h3-3-8-3"><span class="n">3.3.8.3</span>定説：数日にわたる祭式へ引き離す</a></li></ol></li><li class="l1"><a href="#s3"><span class="n">3.3.9</span>開始の詩節の論題</a><span class="s">pratipadadhikaraṇa</span><ol><li class="l2"><a href="#h3-3-9-1"><span class="n">3.3.9.1</span>主題と疑い</a></li><li class="l2"><a href="#h3-3-9-2"><span class="n">3.3.9.2</span>前主張：Jyotiṣṭoma のままである</a></li><li class="l2"><a href="#h3-3-9-3"><span class="n">3.3.9.3</span>定説：祭主が複数の祭式へ引き離す</a></li><li class="l2"><a href="#h3-3-9-4"><span class="n">3.3.9.4</span>論題の効用と経の語釈</a></li></ol></li><li class="l1"><a href="#s4"><span class="n">3.3.10</span>尾の論題</a><span class="s">jāghanyadhikaraṇa</span><ol><li class="l2"><a href="#h3-3-10-1"><span class="n">3.3.10.1</span>主題と疑い</a></li><li class="l2"><a href="#h3-3-10-2"><span class="n">3.3.10.2</span>前主張：獣の祭式へ引き離す</a></li><li class="l2"><a href="#h3-3-10-3"><span class="n">3.3.10.3</span>定説：引き離さず、尾を祭物として規定する</a></li><li class="l2"><a href="#h3-3-10-4"><span class="n">3.3.10.4</span>論題の効用と経の語釈</a></li></ol></li></ol>
+  </details>
+</section>
+
+<section id="s1" class="wrap first">
+  <div class="sec-head"><span class="sec-no">1</span><h2>強弱の論題（続き）</h2><span class="sub"><span class="ia" lang="sa-Latn">balābalādhikaraṇa</span> <span class="pg">p.662</span> <a href="../tautatitamatatilaka-kadan.html#k3-3-7">科段 3.3.7</a>　<a href="../tautatitamatatilaka_kaidai/zu10.html">図解</a></span></div>
+<div class="mula" id="b1">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-3-7-8-3">科段 3.3.7.8.3</a> <span class="pgref">p.662</span></span>
+  <div class="src deva" lang="sa">॥ इति सप्तमं बलाबलाधिकरणम् ॥ ७ ॥</div>
+  <div class="tr"><p>以上、第七、強弱の論題</p></div>
+</div>
+</section>
+
+<section id="s2" class="wrap">
+  <div class="sec-head"><span class="sec-no">2</span><h2>Ahīna の論題</h2><span class="sub"><span class="ia" lang="sa-Latn">ahīnādhikaraṇa</span> <span class="pg">経3.3.15–16・pp.662–664</span> <a href="../tautatitamatatilaka-kadan.html#k3-3-8">科段 3.3.8</a>　<a href="../tautatitamatatilaka_kaidai/zu10.html">図解</a></span></div>
+<div class="mula" id="b2">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-3-8">科段 3.3.8</a> <span class="pgref">p.662</span></span>
+  <div class="src deva" lang="sa">॥ अथाष्टममहीनाधिकरणम् ॥</div>
+  <div class="tr"><p>さて、第八、Ahīna の論題</p></div>
+</div>
+<div class="mula sutra" id="b3">
+  <span class="ref">MS 3.3.15 <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-3-8">科段 3.3.8</a> <span class="pgref">p.662</span></span>
+  <div class="src deva" lang="sa">अहीनो वा प्रकरणाद्गौणः ॥ ३.३.१५ ॥</div>
+  <div class="tr"><p>あるいは、<i>Ahīna</i> は、文脈から、派生的意味である。（前主張、3.3.15）</p></div>
+</div>
+<div class="mula" id="b4">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-3-8">科段 3.3.8</a> <span class="pgref">p.662</span></span>
+  <div class="src deva" lang="sa">(विषयसंशयसङ्गतयः)</div>
+  <div class="tr"><p>（主題・疑い・関連）</p></div>
+</div>
+<h3 class="sh3" id="h3-3-8-1">主題と疑い</h3>
+<div class="mula" id="b5">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-3-8-1">科段 3.3.8.1</a> <span class="pgref">p.662</span></span>
+  <div class="src deva" lang="sa">ज्योतिष्टोमं प्रकृत्य समामनन्ति—"तिस्र एव साह्वस्योपसदः कार्याः, द्वादशहीनस्य यज्ञस्य सवीर्यत्वाय" इति । तत्र सन्देहः—किं द्वादशोपसत्ता ज्योतिष्टोमस्य ? उताहीनस्येति । विरोधे सति श्रुत्यादीनां बलाबलं प्रतिपाद्येदानीं विरोध एव कुत्रास्ति कुत्र नास्तीति विचारावसरे प्रकरणस्य तावच्छुतिलिङ्गवाक्यैः सहेतः प्रभृति पञ्चाधिकरणं यावद्यथासम्भवं विरोधाविरोधौ सम्प्रधार्येते ।</div>
+  <div class="tr"><p><i>Jyotiṣṭoma</i> を扱って、誦え伝えている。「<i>sāhna</i> には、まさに三つの <i>Upasad</i> がなされるべきである。<i>ahīna</i> の祭式には十二、力を備えるために」と。そこに疑いがある。十二の <i>Upasad</i> があることは、<i>Jyotiṣṭoma</i> のものか、それとも、<i>Ahīna</i> のものか。</p><p>矛盾があるときの、明言などの強さと弱さとを説明して、いま、「まさに矛盾は、どこにあり、どこにないのか」を考察する機会に、まず、文脈と、明言・徴証・文との、矛盾と無矛盾とが、ここから始めて五つの論題まで、ありうる通りに考量される。</p></div>
+</div>
+<div class="mula" id="b6">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-3-8-1">科段 3.3.8.1</a> <span class="pgref">p.662</span></span>
+  <div class="src deva" lang="sa">तदुक्तम् — बलाबलविभक्तानां श्रुत्यादीनामतः परम् ।</div>
+  <div class="tr"><p>そのことが言われた。</p><p class="vs">強さと弱さとの分けられた、明言などについて、これより後、</p></div>
+</div>
+<div class="mula" id="b7">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-3-8-1">科段 3.3.8.1</a> <span class="pgref">p.662</span></span>
+  <div class="src deva" lang="sa">विरोधः क्यास्ति नास्तीति विषयः परिशोध्यते ॥ इति ।</div>
+  <div class="tr"><p class="vs">「矛盾は、どこにあり、〔どこに〕ないのか」と、対象が整理される。</p></div>
+</div>
+<div class="mula" id="b8">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-3-8-1">科段 3.3.8.1</a> <span class="pgref">p.662</span></span>
+  <div class="src deva" lang="sa">(तं. वा., पृ. ८६२)</div>
+  <div class="tr"><p>（<i>Tantravārttika</i>、862頁）</p></div>
+</div>
+<h3 class="sh3" id="h3-3-8-2">前主張：「欠けるところのない（<i>a-hīna</i>）」Jyotiṣṭoma のことである</h3>
+<div class="mula" id="b9">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-3-8-2">科段 3.3.8.2</a> <span class="pgref">p.663</span></span>
+  <div class="src deva" lang="sa">(पूर्वपक्षः)</div>
+  <div class="tr"><p>（前主張）</p></div>
+</div>
+<div class="mula" id="b10">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-3-8-2">科段 3.3.8.2</a> <span class="pgref">p.663</span></span>
+  <div class="src deva" lang="sa">अत्रायं पूर्वपक्षः—"तिस्र एव साह्नस्योपसदः कार्याः" इत्यत्र यथा सहाह्ना समाप्यत इति साह्नशब्दाभिहितस्य ज्योतिष्टोमस्यैवोपसन्त्रित्वं प्रकरणानुरोधेनाङ्गीकृतम्, तथा "द्वादशाहीनस्य" इत्यत्र न कुतश्चिद्यज्ञाद्धीन इति व्युत्पत्या अहीनशब्देन ज्योतिष्टोमाभिधायिना सम्भवदुपसद्द्वादशत्वमपि प्रकरणानुग्रहाय ज्योतिष्टोमार्थमेवाङ्गीकर्तुमुचितम् । तेन यद्यपि 'अह्नः खः क्रतुसमूहे' इत्यनुशासनेन समूहसम्बन्धे द्वादशाहक्रतुवचनोऽप्ययं सम्भाव्यते, तथापि प्रकरणाविरोधाय नञ्समासाश्रयणमेव युक्तम् । एवञ्च सति ज्योतिष्टोमे उपसद्द्वादशत्वत्रित्वयोर्विकल्प एव । न च कथं विषमशिष्टो विकल्प इति वाच्यम् । 'एका देया षड्देया द्वादश देयाः' इतिवत्षोडशिग्रहणाग्रहणवच्च फलभूयस्त्वार्थित्वादेवोपपत्तेः । तथा च सति "तिस्र एवोपसदः कार्या" इत्येवकारोऽपि पाक्षिकद्वादशत्वव्यावर्त्तक एव । तेनाहीनशब्दोऽयं प्रकरणानुरोधादहोरूपगुणयोगाद्यौगिकः । स च ज्योतिष्टोमवचनः । अतो द्वादशोपसत्त्वमपि तस्यैव विधीयत इति । एवं प्राप्तेऽभिधीयते— असंयोगात्तु मुख्यस्य तस्मादपकृष्येत ॥ ३.३.१६ ॥</div>
+  <div class="tr"><p>ここでの前主張は、こうである。「<i>sāhna</i> には、まさに三つの <i>Upasad</i> がなされるべきである」では、「一日とともに（<i>saha ahnā</i>）完了する」と、「<i>sāhna</i>」という語によって表示される、まさに <i>Jyotiṣṭoma</i> に、三つの <i>Upasad</i> があることが、文脈に従うことによって認められた。それと同じように、「<i>ahīna</i> には十二」でも、「どの祭式にも劣らない（<i>na hīna</i>）」という習得によって、<i>Jyotiṣṭoma</i> を表示する「<i>ahīna</i>」という語によって、ありうるので、十二の <i>Upasad</i> があることも、文脈を助けるために、まさに <i>Jyotiṣṭoma</i> のためであると認めることが、ふさわしい。</p><p>だから、たしかに、「<i>ahan</i>（日）の後に、<i>kha</i> が、祭式の集まりについて」という教示によって、集まりとの結びつきで、［十二日祭などの］祭式を表すことも、これには考えられる。それでも、文脈と矛盾しないために、まさに、否定の複合語（<i>a-hīna</i>）に依ることが正しい。そしてこのようであるとき、<i>Jyotiṣṭoma</i> に、十二の <i>Upasad</i> があることと、三つの［<i>Upasad</i> があることと］は、まさに任意選択である。</p><p>また、「どうして、不均等に教示された任意選択があるのか」と言ってはならない。「一頭が与えられるべきである、六頭が与えられるべきである、十二頭が与えられるべきである」のように、また、<i>Ṣoḍaśin</i> を取ることと取らないこととのように、まさに、より多くの果報を求めることから、成り立つからである。そしてそうだとすると、「まさに三つの <i>Upasad</i> がなされるべきである」という「まさに（<i>eva</i>）」も、まさに、一方の場合の、十二であることを排除するものである。</p><p>だから、この「<i>ahīna</i>」という語は、文脈に従うことによって、「劣らない」という性質との結びつきから、語源的である。そしてそれは、<i>Jyotiṣṭoma</i> を表す。だから、十二の <i>Upasad</i> があることも、まさにそれに規定される。このようになったとき、言われる。</p><p class="sl">「しかし、主要なものとは結びつかないから、だから、引き離されよう」（定説、3.3.16）</p></div>
+</div>
+<h3 class="sh3" id="h3-3-8-3">定説：数日にわたる祭式へ引き離す</h3>
+<div class="mula" id="b11">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-3-8-3">科段 3.3.8.3</a> <span class="pgref">p.664</span></span>
+  <div class="src deva" lang="sa">(सिद्धान्तः)</div>
+  <div class="tr"><p>（定説）</p></div>
+</div>
+<div class="mula" id="b12">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-3-8-3">科段 3.3.8.3</a> <span class="pgref">p.664</span></span>
+  <div class="src deva" lang="sa">अयमभिप्रायः—भवेदेवं यदि नञ्समासान्तोऽयमहीनशब्दो भवेत् । न त्वेवमस्ति । नञ्समासे हि सति नञोऽव्ययत्वेनोदात्तस्वरत्वम् । अव्ययस्य पूर्वपदस्य प्रकृतिस्वर इत्यनुशासनादहीनपदमाद्युदात्तं प्राप्नोति । मध्योदात्तं चैतत्समाम्ना- यते । तच्च खप्रत्ययान्तत्वे सत्युपपद्यते । खप्रत्ययस्य च 'अह्नः खः क्रतुसमूहे' इत्यह्नः समूहसम्बन्धे क्रतुवचनत्वाज्ज्योतिष्टोमस्य चैकाहसाध्यत्वेनानेवंरूपत्वादहीनस्येति षष्ठीश्रुत्या अहर्गणसम्बन्धावगमात् द्वादशोपसत्त्वस्योत्कर्ष एवेति । किञ्च यदि हि द्वादशोपसत्तापि ज्योतिष्टोमस्यैव तदा प्रकणादेवोपसत्त्रित्वद्वादशत्वयोर्ज्योतिष्टोमार्थत्वसिद्धेः साह्नस्येत्यहीनस्येति च पदद्वयमनर्थकं स्यात् । अहीनपदवशात्त्वहर्गणसम्बन्धे द्वादशोपसत्त्वस्योपसत्त्रित्वस्याप्यनुषङ्गेण द्वादशाहक्रतुसम्बन्धो मा भूदिति भ्रमापनोदार्थं साह्नस्येति ज्योतिष्टोमवाचकं पदमर्थवदिति श्रुतिबलादुत्कर्ष एव । तदुक्तम् — द्वादशत्वमहीनेन षष्ठीश्रुत्यैव सङ्गतम् ।</div>
+  <div class="tr"><p>この考えは、こうである。もし、この「<i>ahīna</i>」という語が、否定の複合語で終わるものであるなら、そうであろう。だが、そうではない。というのも、否定の複合語であるとき、否定辞は不変化詞なので、高いアクセントをもつ。「不変化詞である前の語は、もとのアクセントをもつ」という教示から、「<i>ahīna</i>」という語は、最初の音節に高いアクセントをもつことになる。だが、これは、中の音節に高いアクセントをもつものとして、誦え伝えられている。そしてそれは、<i>kha</i> 接尾辞で終わるとき、成り立つ。</p><p>そして、<i>kha</i> 接尾辞は、「<i>ahan</i> の後に、<i>kha</i> が、祭式の集まりについて」と、日の集まりとの結びつきで、祭式を表すから、そして、<i>Jyotiṣṭoma</i> は、一日で成し遂げられるべきなので、そのような姿でないから、「<i>ahīna</i> には」という第六格の明言によって、日の集まり［の祭式］との結びつきが理解されるから、十二の <i>Upasad</i> があることは、まさに引き離される。</p><p>さらに、というのも、もし、十二の <i>Upasad</i> があることも、まさに <i>Jyotiṣṭoma</i> のものであるなら、そのときには、まさに文脈から、三つの <i>Upasad</i> があることと、十二あることとが、<i>Jyotiṣṭoma</i> のためであることが成り立つから、「<i>sāhna</i> には」と「<i>ahīna</i> には」という二つの語は、無意味であろう。だが、「<i>ahīna</i>」という語の力によって、日の集まりとの結びつきがあるとき、「十二の <i>Upasad</i> があることの［ついでに］、三つの <i>Upasad</i> があることも、引き継ぎによって、十二日祭などの祭式と結びつくことがあってはならない」と、迷いを除くために、「<i>sāhna</i> には」という、<i>Jyotiṣṭoma</i> を表す語は、目的をもつ。だから、まさに明言の力によって、引き離される。そのことが言われた。</p><p class="vs">十二であることは、まさに第六格の明言によって、<i>Ahīna</i> と結びついている。</p></div>
+</div>
+<div class="mula" id="b13">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-3-8-3-2">科段 3.3.8.3.2</a> <span class="pgref">p.664</span></span>
+  <div class="src deva" lang="sa">अहीनोऽहस्समूहश्च ज्योतिष्टोमे हि साह्नता ॥ इति ।</div>
+  <div class="tr"><p class="vs">そして、<i>Ahīna</i> は日の集まりである。というのも、<i>Jyotiṣṭoma</i> には、<i>sāhna</i> であることがあるから。</p></div>
+</div>
+<div class="mula" id="b14">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-3-8-3-2">科段 3.3.8.3.2</a> <span class="pgref">p.664</span></span>
+  <div class="src deva" lang="sa">(तं. वा., पृ. ८६३) प्रयोजनम्—पक्षोक्तम् । सूत्रन्तु—मुख्यस्य ज्योतिष्टोमस्याहीनशब्देनासम्बन्धात्तस्मान्मुख्यज्योतिष्टोमादपकृष्येतेति ।</div>
+  <div class="tr"><p>［この論題の］効用は、［それぞれの］立場に述べられた。経は次の通り。「主要なもの」、つまり <i>Jyotiṣṭoma</i> は、「<i>ahīna</i>」という語と結びつかないから、だから、主要なものである <i>Jyotiṣṭoma</i> から「引き離されよう」、と。</p></div>
+</div>
+<div class="mula" id="b15">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-3-8-4">科段 3.3.8.4</a> <span class="pgref">p.664</span></span>
+  <div class="src deva" lang="sa">॥ इत्यष्टममहीनाधिकरणम् ॥ ८ ॥</div>
+  <div class="tr"><p>さて、第八、Ahīna の論題</p></div>
+</div>
+</section>
+
+<section id="s3" class="wrap">
+  <div class="sec-head"><span class="sec-no">3</span><h2>開始の詩節の論題</h2><span class="sub"><span class="ia" lang="sa-Latn">pratipadadhikaraṇa</span> <span class="pg">経3.3.17–19・pp.665–668</span> <a href="../tautatitamatatilaka-kadan.html#k3-3-9">科段 3.3.9</a>　<a href="../tautatitamatatilaka_kaidai/zu10.html">図解</a></span></div>
+<div class="mula" id="b16">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-3-9">科段 3.3.9</a> <span class="pgref">p.665</span></span>
+  <div class="src deva" lang="sa">॥ अथ नवमं प्रतिपदधिकरणम् ॥</div>
+  <div class="tr"><p>さて、第九、開始の詩節の論題</p></div>
+</div>
+<div class="mula sutra" id="b17">
+  <span class="ref">MS 3.3.17 <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-3-9">科段 3.3.9</a> <span class="pgref">p.665</span></span>
+  <div class="src deva" lang="sa">द्वित्वबहुत्वयुक्तं चोदनात्तस्य ॥ ३.३.१७॥</div>
+  <div class="tr"><p>二つであることや多数であることと結びついたものは、それについて教令されているから。（定説による始め、3.3.17）</p></div>
+</div>
+<h3 class="sh3" id="h3-3-9-1">主題と疑い</h3>
+<div class="mula" id="b18">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-3-9-1">科段 3.3.9.1</a> <span class="pgref">p.665</span></span>
+  <div class="src deva" lang="sa">(विषयसंशयसङ्गतयः)</div>
+  <div class="tr"><p>（主題・疑い・関連）</p></div>
+</div>
+<div class="mula" id="b19">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-3-9-1">科段 3.3.9.1</a> <span class="pgref">p.665</span></span>
+  <div class="src deva" lang="sa">ज्योतिष्टोमे श्रूयते —"युवं हि स्थः स्वर्पती इति द्वयोर्यजमानयोः प्रतिपदं कुर्यात्, एते असृग्रमिन्दव इति बहुभ्यो यमजमानेभ्यः" इति । तत्र सन्देहः—किं ज्योतिष्टोम एव निविशेते प्रतिपदौ ? उत द्वियज्ञेषु द्विरात्रादिषूत्क्रष्टव्यौ ? इति । अत्रापि श्रुतिप्रकरणयोर्विरोधाविरोधसंशयेऽधिकाशङ्कां निवर्तयितुं पूर्वन्यायोऽतिदिश्यते । यथा ज्योतिष्टोमस्याहीनशब्दाभिधेयत्वासम्भवादुपसद्द्वादशत्वविधानमुत्कृष्टं, तथा ज्योतिष्टोमे यजमानद्वित्वबहुत्वाभावात्तद्युक्तं प्रतिपद्विधानमप्युत्कृष्यत इति सिद्धान्तेनोपक्रम्य पूर्वपक्षं गृह्णाति— पक्षेणार्थकृतस्येति चेत् ॥ ३.३.१८ ॥</div>
+  <div class="tr"><p><i>Jyotiṣṭoma</i> で聞かれる。「『というのも、あなたたち二者は、天の主である』と、二人の祭主のために、開始の詩句（<i>pratipad</i>）をなすべし。『これらの滴は、流れ出た』と、多数の祭主のために」と。そこに疑いがある。二つの開始の詩句は、まさに <i>Jyotiṣṭoma</i> に入るのか、それとも、二人の祭式である［<i>Kulāya</i> や］、<i>Dvirātra</i> などに、引き離されるべきか。</p><p>ここでも、明言と文脈との矛盾と無矛盾との疑いにおいて、付け加えられた疑いを斥けるために、前の理が適用される。<i>Jyotiṣṭoma</i> は、「<i>ahīna</i>」という語によって表示されることが、ありえないから、十二の <i>Upasad</i> があることの規定が引き離されるように、<i>Jyotiṣṭoma</i> には、祭主が二人であることや多数であることがないから、それと結びついた開始の詩句の規定も、引き離される。このように、定説によって始めて、前主張を取り上げる。</p><p class="sl">「〔別の〕立場によって、目的によってなされたものにある、というなら」（前主張、3.3.18）</p></div>
+</div>
+<h3 class="sh3" id="h3-3-9-2">前主張：Jyotiṣṭoma のままである</h3>
+<div class="mula" id="b20">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-3-9-2">科段 3.3.9.2</a> <span class="pgref">p.665</span></span>
+  <div class="src deva" lang="sa">(पूर्वपक्षः)</div>
+  <div class="tr"><p>（前主張）</p></div>
+</div>
+<div class="mula" id="b21">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-3-9-2">科段 3.3.9.2</a> <span class="pgref">pp.665–666</span></span>
+  <div class="src deva" lang="sa">अत्रायं पूर्वपक्षः—न तावदत्राहीनशब्दवदप्रकृतयज्ञसबन्धाभिधायकः शब्दोऽस्ति । न च "द्वयोर्यजमानयोः" इत्यनेनैव शब्देन यज्ञान्तरोपस्थितिः शाब्दाशब्दयोः सम्बन्धासम्भवेन लक्षणाप्रसङ्गात् । नापि यजमानवद्द्वित्व शेषत्वेनैव प्रतिपद्विधानम्, विध्यानर्थक्यप्रसङ्गात् । तेन यजमानद्वित्वनिमित्तकं ज्योतिष्टोमप्रकृतियाग एव मन्त्रविशिष्टप्रतिपद्विधानं वक्तव्यम् । न च निमित्तं न सम्भवति, नैमित्तिकावश्यकर्त्तव्यज्योतिष्टोमप्रयोगे एकस्याशक्तौ सत्यामङ्गान्तरवत्कर्त्रैक्यहानेन द्विकर्तृकत्वोपपत्तेः । अथवा "क्षौमे वसानावग्निमादधीयाताम्" इतिवत्पत्न्यभिप्रायेण ज्योतिष्टोमस्यैव द्वियजमानत्वोपपत्तेर्नोत्कर्षः । अतो नैमित्तिकज्योतिष्टोमप्रयोगे एकस्याशक्तौ सत्यां यजमानद्वित्वस्यासम्भवात्प्रकरण एव मन्त्रविशिष्टप्रतिपद्विधानमिति । एवं प्राप्तेऽभिधीयते — न वा प्रकृतेरेकसंयोगात् ॥ ३.३.१९ ॥</div>
+  <div class="tr"><p>ここでの前主張は、こうである。まず、ここには、「<i>ahīna</i>」という語のように、いま扱われていない祭式との結びつきを表示する語はない。また、「二人の祭主の」というまさにこの語によって、別の祭式が現れるのでもない。語によるものと、語によらないものとの結びつきは、ありえないので、間接表示に陥るからである。また、まさに、祭主にある二つであることに従属するものとして、開始の詩句の規定があるのでもない。規定が無意味になってしまうからである。</p><p>だから、祭主が二人であることを機縁とする、まさに <i>Jyotiṣṭoma</i> という、いま扱われている祭式に、マントラに限定された開始の詩句の規定がある、と述べられなければならない。また、機縁が、ありえないのでもない。機縁によるものである、必ずなされるべき <i>Jyotiṣṭoma</i> の執行で、一人に能力がないとき、別の補助要素のように、行為者が一人であることを捨てることによって、二人を行為者とすることが成り立つからである。</p><p>あるいは、「二枚の亜麻布をまとって、［二人は］祭火を設置するべし」のように、妻を意図することによって、まさに <i>Jyotiṣṭoma</i> に、二人の祭主があることが成り立つから、引き離されない。だから、機縁による <i>Jyotiṣṭoma</i> の執行で、一人に能力がないとき、祭主が二人であることが、ありうるから、まさに文脈に、マントラに限定された開始の詩句の規定がある。このようになったとき、言われる。</p><p class="sl">「あるいは、そうではない。いま扱うものは、一人と結びつくから」（定説、3.3.19）</p></div>
+</div>
+<h3 class="sh3" id="h3-3-9-3">定説：祭主が複数の祭式へ引き離す</h3>
+<div class="mula" id="b22">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-3-9-3">科段 3.3.9.3</a> <span class="pgref">p.666</span></span>
+  <div class="src deva" lang="sa">(सिद्धान्तः)</div>
+  <div class="tr"><p>（定説）</p></div>
+</div>
+<div class="mula" id="b23">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-3-9-3">科段 3.3.9.3</a> <span class="pgref">p.666</span></span>
+  <div class="src deva" lang="sa">भवेदेवं यदि यजमानद्वित्वबहुत्वे ज्योतिष्टोमे कथमपि सम्भवतः ।</div>
+  <div class="tr"><p>もし、祭主が二人であることや多数であることが、<i>Jyotiṣṭoma</i> に、どうにかしてでも、ありうるなら、そうであろう。</p></div>
+</div>
+<div class="mula" id="b24">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-3-9-3-1">科段 3.3.9.3.1</a> <span class="pgref">pp.666–668</span></span>
+  <div class="src deva" lang="sa">तथा हि—नैमित्तिककाम्यसाधारणं यजेतेत्याख्यातोपात्तमुपादीयमानकर्तृगतमेकत्वं विवक्षितमत्र प्रतीयते । न च तत्परित्यागकारणं किञ्चिदस्ति । न च नैमित्तिकावश्यकर्तव्यज्योतिष्टोमप्रयोग एकस्यासामर्थ्ये सतीतराङ्गवदेकत्वपरित्यागेनद्विबहुयजमानत्वं भविष्यतीति वाच्यम् । यतः शक्यधीनोपादानं खल्वङ्गमशक्त्या हीयते । न च कर्तुरेकत्वं शक्त्यधीनोपादानाम् । तेन यथैकः शक्नुयात्तथा कुर्यादिति नैमित्तिके शक्त्यधीनमङ्गहीनत्वमितराङ्ग विषयं विज्ञायते । यथा कालाशौचयोरसामर्थ्येऽपि शक्त्याधीनत्वादपरित्यागः, तथा कर्त्रेकत्वस्यापीति । नापि पत्न्यभिप्रायेण यजमानद्वित्वम् । अपत्नीकयागनिषेधे सति पत्नीसहभावस्य नित्यत्वेन निमित्तत्वासम्भवात् । न च "बहुभ्यो यजमानेभ्यः" इत्यत्र द्विपत्न्यभिप्रायेण । निमित्तत्वादंशे 'सरूपाणामेकशेषः' (पा. सू. १.२.६४) इत्यनुशासने विरूपाणामेकशेषनिषेधात् तत्र 'पुमांस्त्रिया' (पा. सू., १.२.६७) इति स्मरणात् भवतु यजमानयोरिति कथञ्चिदंशरूपस्यैकशेषः । यजमानेभ्य इति तु 'पुमांस्त्रिया' इत्येकवचननिर्देशात् लक्षणानुगमाभावेन सम्भवत्येव । किञ्चोभयत्रापि स्वरसतः पुंद्वित्वबहुत्वप्रतीतौ सत्यां स्त्रिया सह द्वित्वप्रतीतिर्लक्षणया वक्तव्या । न च सम्भवन्त्यां गतौ लक्षणाश्रयणमुचितम् । "क्षौमे वसानौ" इत्यत्रागत्या लाक्षणिकमपि द्वित्वमाश्रितम् । न हि तत्र द्विपुरुषकमाधानं क्वचिदभिहितम् । इह तु कुलाययज्ञस्य "एतेन राजपुरोहितौ यजेयाताम्" इति द्वियजमानस्य क्रतोः प्राप्तत्वाद्बहुयजमानानाञ्च त्रित्वादीनां विद्यमानत्वात्तत्सम्बन्धेन मुख्यार्थेनैवोपपत्तौ न लक्षणाकारणमस्तीत्युत्कर्ष एव । किञ्च "उपास्मै गायता नरः इति प्रतिपदं कुर्यात्" इति नित्यभूतमपि प्रतिपदन्तरमत्रास्ति । तद्यद्यपत्नीकयागनिषेधेन नित्यप्राप्तपत्नीसाहित्येऽपि एकपत्नीकप्रयोगस्य नैमित्तिकत्वं, तदा तस्य प्रतिपदन्तरावरुद्धेनापत्नीकप्रयोगाभावात् नित्यभूतप्रतिपदन्तरविधानमप्यनित्यमेव स्यात् । नित्यनैमित्तिकयोर्विषमशिष्टो वा विकल्प आपद्येत । यत्त्वप्रकृतक्रतुसम्बन्धेऽस्य प्रमाणं नास्तीत्युक्तम्, तत्र; प्रतिपच्छब्दादेवाव्यभिचारात् प्रतिपद्युक्तक्रतूपस्थितौ सत्यां यजमानद्वित्वबहुत्ववशेन क्रतुविशेषप्रतीतिसिद्धेर्नात्र प्रकरण एव मन्त्रविशिष्टप्रतिपद्विधानं, किन्तु द्विबहुयजमानकक्रतुगतातिदिष्टप्रतिपदनुवादेनैवोत्कर्षान्मन्त्रयोर्विधानमिति सिद्धम् ।</div>
+  <div class="tr"><p>すなわち、機縁によるものと、望みによるものとに共通の、「祭るべし」という動詞によって述べられた、受用される行為者にある、一つであることが、意図されたものとして、ここで認識される。そして、それを捨てる原因は、何もない。</p><p>また、「機縁によるものである、必ずなされるべき <i>Jyotiṣṭoma</i> の執行で、一人に能力がないとき、ほかの補助要素のように、一つであることを捨てることによって、二人や多数が祭主となるだろう」と言ってはならない。なぜなら、まことに、受用することが能力に依る補助要素は、能力のないことによって捨てられる。だが、行為者が一つであることは、受用することが能力に依るのではない。だから、「一人ができる通りに、そのようになすべし」と、機縁によるものにおいて、能力に依る、補助要素を欠くことは、ほかの補助要素を対象とすると知られる。時と浄らかさとが、能力がなくても、能力に依ら［ない］から、捨てられないように、行為者が一つであることも、同じである。</p><p>また、妻を意図することによって、祭主が二人であるのでもない。妻のない者の祭式が禁じられているとき、妻とともにあることは、常にあるから、機縁であることは、ありえないからである。また、「『多数の祭主のために』は、二人の妻を意図することによる」のでもない。「同じ姿のものの、一つだけが残る」（『パーニニ』1.2.64）という教示では、異なる姿のものの、一つだけが残ることは、禁じられるから、そこでは、「男は女とともに」（『パーニニ』1.2.67）という伝承から、「二人の祭主の」では、どうにかして、一つだけが残るとしてもよい。だが、「［多数の］祭主のために」は、「男は女とともに」と、単数で示されているから、定義に合わないことによって、まさにありえない。</p><p>さらに、どちらでも、おのずから、男が二人であること、多数であることが認識されるとき、女とともに二人であることの認識は、間接表示によって、と述べられなければならない。そして、途がありうるとき、間接表示に依ることは、ふさわしくない。「二枚の亜麻布をまとって」では、途がないので、間接表示による二つであることが依られた。というのも、そこでは、二人の男による設置は、どこにも述べられていない。だがここでは、<i>Kulāya</i> の祭式に、「これによって、王と司祭とが祭るべし」と、二人の祭主をもつ祭式が得られ、三人などの、多数の祭主をもつものもあるから、それとの結びつきによって、まさに本来の意味によって成り立つとき、間接表示の原因はないから、まさに引き離される。</p><p>さらに、「『人々よ、かれのために歌え』と、開始の詩句をなすべし」と、常にあるものである、別の開始の詩句も、ここにある。だから、もし、妻のない者の祭式が禁じられることによって、妻とともにあることが常に得られるときにも、一人の妻をもつ執行が機縁によるものである、というなら、そのときには、それは、別の開始の詩句によって塞がれるので、［それが入る］、妻のない者の執行がないから、常にあるものである、別の開始の詩句の規定も、まさに無常となるだろう。あるいは、常にあるものと機縁によるものとの、不均等に教示された任意選択に陥るだろう。</p><p>一方、「いま扱われていない祭式と、これとの結びつきには、認識根拠がない」と述べられたこと、それはない。逸脱しないから、まさに「開始の詩句」という語から、開始の詩句と結びつく祭式が現れるとき、祭主が二人であることや多数であることの力によって、特定の祭式の認識が成り立つからである。だから、ここでは、まさに文脈に、マントラに限定された開始の詩句の規定があるのではなく、二人や多数の祭主をもつ祭式にある、類推適用された開始の詩句の再言によって、まさに引き離すことによって、二つのマントラの規定がある、と成り立った。</p></div>
+</div>
+<div class="mula" id="b25">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-3-9-3-4">科段 3.3.9.3.4</a> <span class="pgref">p.668</span></span>
+  <div class="src deva" lang="sa">ननु यजमानस्य द्वित्वस्य च नित्यत्वेनानिमित्तत्वान्मृष्यामहे हविषा विशेषणमितिवत् द्वित्वविशिष्टस्यैव यजमानस्य भवतु निमित्तत्वेनोद्देश्यत्वम् । किन्तु प्रतिपदप्यत्र मन्त्रविधानायोद्देष्टव्या । तदत्रोद्देश्यभेदादावृत्तिलक्षणो वाक्यभेदः । इह तु प्रतिपदा मन्त्रः सम्बध्यते । यजमानद्वित्वादीनां निमित्ते कर्त्तव्यता सम्बध्यते । तदयमर्थः—प्रतिपन्मन्त्रस्य कर्त्तव्यता यजमानद्वित्वे निमित्ते प्रत्येतव्येति । भिन्नविषयत्वादुद्देशयोर्न वाक्यभेदः । उद्देश्यत्वञ्च निमित्तस्य । तत्र किञ्चिद्विधानायोपयुज्यते । किन्तर्हि ? समन्त्रैवान्यत्र ? विधीयमानस्याकर्त्तव्यताज्ञानायेति न किञ्चिदनुपपन्नम् ।</div>
+  <div class="tr"><p>【問】祭主と、二つであることとは、常にあるので、機縁でないから、「供物による限定を、われわれは耐える」のように、まさに二つであることに限定された祭主が、機縁として、目指されるものであるとしてもよい。だが、開始の詩句も、ここで、マントラの規定のために、目指されなければならない。だから、ここでは、目指されるものが別であるから、くり返しという特徴の文分裂がある。</p><p>【答】［そうではない。］ここでは、マントラは、開始の詩句と結びつく。祭主が二人であることなどという機縁には、なすべきであることが結びつく。だから、意味は、こうである。「開始の詩句のマントラの、なすべきであることが、祭主が二人であることという機縁において、認識されるべきである」と。二つの目指されるものは、対象が別であるから、文分裂はない。そして、機縁が目指されるものであることは、そこで、何かの規定に役立つのではない。では何か。マントラをもつ、まさに［その規定されるもの］が、ほかの所では、なすべきでないことを知らせるために［役立つ］。だから、成り立たないことは何もない。</p></div>
+</div>
+<h3 class="sh3" id="h3-3-9-4">論題の効用と経の語釈</h3>
+<div class="mula" id="b26">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-3-9-4">科段 3.3.9.4</a> <span class="pgref">p.668</span></span>
+  <div class="src deva" lang="sa">प्रयोजनन्तु—पक्षोक्तम् । सूत्रन्तु—प्रकृते ज्योतिष्टोमे प्रतिपदोर्विधानायोगादिति ।</div>
+  <div class="tr"><p>［この論題の］効用は、［それぞれの］立場に述べられた。経は次の通り。いま扱われている <i>Jyotiṣṭoma</i> には、二つの開始の詩句の規定は、結びつかないから、と。</p></div>
+</div>
+<div class="mula" id="b27">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-3-9-4">科段 3.3.9.4</a> <span class="pgref">p.668</span></span>
+  <div class="src deva" lang="sa">॥ इति नवमं प्रतिपदधिकरणम् ॥ ९ ॥</div>
+  <div class="tr"><p>以上、第九、開始の詩節の論題</p></div>
+</div>
+</section>
+
+<section id="s4" class="wrap">
+  <div class="sec-head"><span class="sec-no">4</span><h2>尾の論題</h2><span class="sub"><span class="ia" lang="sa-Latn">jāghanyadhikaraṇa</span> <span class="pg">経3.3.20–21・pp.669–672</span> <a href="../tautatitamatatilaka-kadan.html#k3-3-10">科段 3.3.10</a>　<a href="../tautatitamatatilaka_kaidai/zu10.html">図解</a></span></div>
+<div class="mula" id="b28">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-3-10">科段 3.3.10</a> <span class="pgref">p.669</span></span>
+  <div class="src deva" lang="sa">॥ अथ दशमं जाघन्यधिकरणम् ॥</div>
+  <div class="tr"><p>さて、第十、尾の論題</p></div>
+</div>
+<div class="mula sutra" id="b29">
+  <span class="ref">MS 3.3.20 <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-3-10">科段 3.3.10</a> <span class="pgref">p.669</span></span>
+  <div class="src deva" lang="sa">जाघनी चैकदेशत्वात् ॥ ३.३.२०. ॥</div>
+  <div class="tr"><p>また、獣の尾は、一部分であるから。（前主張、3.3.20）</p></div>
+</div>
+<h3 class="sh3" id="h3-3-10-1">主題と疑い</h3>
+<div class="mula" id="b30">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-3-10-1">科段 3.3.10.1</a> <span class="pgref">p.669</span></span>
+  <div class="src deva" lang="sa">(विषयसंशयसङ्गतयः)</div>
+  <div class="tr"><p>（主題・疑い・関連）</p></div>
+</div>
+<div class="mula" id="b31">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-3-10-1">科段 3.3.10.1</a> <span class="pgref">p.669</span></span>
+  <div class="src deva" lang="sa">दर्शपूर्णमासयोः श्रूयते—"जाघन्या पत्नीः संयाजयन्ति" इति । तत्र संशयः—किमेतद्विधानं दर्शपूर्णमासयोः ? उत पशाविति । प्रकरणं बाधित्वा श्रुतिबलेनोत्कर्षं प्रतिपाद्येदानीं तदपवादः क्रियते ।</div>
+  <div class="tr"><p>新月満月祭で聞かれる。「獣の尾によって、<i>Patnīsaṃyāja</i> を行なう」と。そこに疑いがある。この規定は、新月満月祭にあるのか、それとも、獣［の祭式］にか。</p><p>文脈を取り消して、明言の力によって引き離されることを説明して、いま、それの例外がなされる。</p></div>
+</div>
+<h3 class="sh3" id="h3-3-10-2">前主張：獣の祭式へ引き離す</h3>
+<div class="mula" id="b32">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-3-10-2">科段 3.3.10.2</a> <span class="pgref">p.669</span></span>
+  <div class="src deva" lang="sa">(पूर्वपक्षः)</div>
+  <div class="tr"><p>（前主張）</p></div>
+</div>
+<div class="mula" id="b33">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-3-10-2">科段 3.3.10.2</a> <span class="pgref">pp.669–670</span></span>
+  <div class="src deva" lang="sa">अत्रायं पूर्वपक्षः—यद्यपि जाघन्येति तृतीयाश्रुत्या जाघन्या गुणभावावगमात्पत्नीसंयाजेष्वेव जाघनी गुणत्वेन विधीयत इत्युचितम्, तथापि दर्शपूर्णमासयोः पत्नीसंयाजानामाज्यद्रव्यावरुद्धत्वात्तेषु च जाघनीविधावष्टदोषदुष्टविकल्पप्रसङ्गात् "प्रयाजशेषेण हवींष्यभिधारयति" इतिवद्विनियोगभङ्गेन जाघनीसंस्कारत्वेनैव पत्नीसंयाजा विधीयन्त इति । सा च लोकस्था निष्प्रयोजनत्वेन न संस्कारार्हा, नापि दर्शपूर्णमासयोः कृतोपयोगपश्वेकदेशभूता संस्कारार्हा जाघनी समस्ति । नापि जाघन्यैव पश्वपेक्षा, एकदेशद्रव्याणामप्रयोजकत्वस्य स्थितत्वात् । तेनाग्नीषोमीयपशुयागगतैव कृतप्रयोजना प्रतिपत्तिरूपसंस्कारसापेक्षा पत्नीसंयाजैः प्रतिपाद्यत इत्युक्तर्ष एव । किञ्चैव सत्यग्नीषोमीयपशावतिदेशप्राप्तानां पत्नीसंयाजानां जाघनीप्रतिपत्यर्थत्वेन दृष्टार्थत्वं सामवायिकत्वञ्च भवति । इतरथा प्रकृताविवादृष्टार्थत्वमारादुपकारकत्वञ्च । अदृष्टार्थत्वाच्च दृष्टार्थत्वम्, आरादुपकारकत्वाच्च सामवायिकत्वं बलीयः । तथा जाघन्या पत्नीसंयाजविधाने सन्निहितस्वपदार्थविषयो विधिर्भवति । पत्नीसंयाजेषु च जाघनीविधाने व्यवहितपरपदार्थविषयो विधिरिति । सन्निहितार्थविधिसम्भवे च न विप्रकृष्टार्थविधानमित्यतोऽप्युत्कर्षः पत्नीसंयाजानाम् । तेषामग्नीषोमीये पशावतिदेशेनैव प्राप्तत्वात्, किन्तु दर्शपूर्णमासयोः श्रुतमिदं वाक्यमग्नीषोमीये पशावतिदेशप्राप्तान्, पत्नीसंयाजान् जाघनीसंस्कारत्वेन विदधातीत्युत्कर्षः । तेन दर्शपूर्णमासयोरदृष्टार्थमेव पत्नीसंयाजा अनुष्ठीयन्ते । अग्नीषोमीये तु प्रतिपत्तित्वेन दृष्टार्थमेव । तस्माज्जाघन्या उत्कर्षकारणमग्नीषोमीय एव तस्याः कृतोपयोगपश्वेकदेशत्वमिति । एवं प्राप्तेऽभिधीयते – चोदना वापूर्वत्वात् ॥ ३.३.२१ ॥</div>
+  <div class="tr"><p>ここでの前主張は、こうである。たしかに、「獣の尾によって」という第三格の明言によって、獣の尾は、従属するものであると理解されるから、まさに <i>Patnīsaṃyāja</i> に、獣の尾が、従属するものとして規定されることが、ふさわしい。それでも、新月満月祭では、<i>Patnīsaṃyāja</i> は、ギーという物に塞がれているから、それに獣の尾を規定するとき、八つの難点をもつ任意選択に陥るから、「<i>Prayāja</i> の残りによって、諸々の供物に注ぎかける」のように、配属を壊すことによって、まさに獣の尾の浄化として、<i>Patnīsaṃyāja</i> が規定される。</p><p>そして、世間にあるそれは、効用がないので、浄化に適しない。また、新月満月祭には、役立つことを終えた獣の一部分となった、浄化に適する獣の尾はない。また、まさに獣の尾によって、獣が求められる（獣を殺すことが執行させられる）のでもない。一部分の物は、［全体を］執行させるものでないことが、定まっているからである。だから、まさに、Agni と <i>Soma</i> とへの獣の祭式にあり、効用を果たし、片付けの姿の浄化を求める［獣の尾］が、<i>Patnīsaṃyāja</i> によって片付けられるから、まさに引き離される。</p><p>さらに、このようであるとき、Agni と <i>Soma</i> とへの獣に、類推適用から得られた <i>Patnīsaṃyāja</i> は、獣の尾の片付けのためであるので、見える目的をもち、また、［供物に］内属するものとなる。そうでなければ、基本祭でのように、見えない目的をもち、また、離れて助けるものとなる。そして、見えない目的をもつことよりも、見える目的をもつことが、また、離れて助けるものであることよりも、内属するものであることが、より強い。</p><p>同じように、獣の尾について <i>Patnīsaṃyāja</i> を規定するとき、規定は、近くにある、自らの語の意味を対象とする。だが、<i>Patnīsaṃyāja</i> に獣の尾を規定するとき、規定は、隔てられた、ほかの語の意味を対象とする。そして、近くにある意味の規定が、ありうるとき、遠い意味の規定はない。だからも、<i>Patnīsaṃyāja</i> は引き離される。</p><p>それらは、Agni と <i>Soma</i> とへの獣に、まさに類推適用によって得られているから、新月満月祭で聞かれるこの文は、Agni と <i>Soma</i> とへの獣に類推適用から得られた <i>Patnīsaṃyāja</i> を、獣の尾の浄化として規定する。だから、引き離される。だから、新月満月祭では、<i>Patnīsaṃyāja</i> は、まさに見えない目的のために執行される。だが、Agni と <i>Soma</i> とへの［獣］では、片付けとして、まさに見える目的のために。だから、獣の尾の引き離しの原因は、それが、まさに Agni と <i>Soma</i> とへの［獣］で、役立つことを終えた獣の一部分であることである。このようになったとき、言われる。</p><p class="sl">「あるいは、〔それの〕教令である。前になかったから」（定説、3.3.21）</p></div>
+</div>
+<h3 class="sh3" id="h3-3-10-3">定説：引き離さず、尾を祭物として規定する</h3>
+<div class="mula" id="b34">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-3-10-3">科段 3.3.10.3</a> <span class="pgref">p.670</span></span>
+  <div class="src deva" lang="sa">(सिद्धान्तः)</div>
+  <div class="tr"><p>（定説）</p></div>
+</div>
+<div class="mula" id="b35">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-3-10-3">科段 3.3.10.3</a> <span class="pgref">pp.670–671</span></span>
+  <div class="src deva" lang="sa">अयमभिप्रायः—भवेदेवं यदि जाघनी पत्नीसंयाजसंस्कार्यत्वेन प्रतीयते । किन्तर्हि ? तृतीयाश्रुत्या पत्नीसंयाजगुणत्वेनैवोपा दीयमाना प्रतीयते । न च प्रयाजशेषवद्द्वितीयार्थे तृतीयेति वक्तव्यम् । कृतप्रयोजनद्रव्यैकदेशत्वानवगमात् । प्रयाजशेषो हि कृतप्रयोजनद्रव्यैकदेशभूत एव प्रयाजशेषशब्दादवगम्यते । तेन तस्य प्रतिपत्तिरूपसंस्कारापेक्षित्वाद्भवतु द्वितीयार्थे तृतीया, जाघनी त्वत्रापूर्वैव विधीयते । तदुक्तम्— जाघन्युद्दिश्यमाना स्यात्संस्कार्योत्कर्षकारणम् ।</div>
+  <div class="tr"><p>この考えは、こうである。もし、獣の尾が、<i>Patnīsaṃyāja</i> によって浄化されるべきものとして認識されるなら、そうであろう。では何か。第三格の明言によって、まさに、<i>Patnīsaṃyāja</i> に従属するものとして受用されるものと認識される。</p><p>また、「<i>Prayāja</i> の残りのように、第二格の意味の第三格である」と述べられるべきではない。効用を果たした物の一部分であることが、理解されないからである。というのも、<i>Prayāja</i> の残りは、まさに、効用を果たした物の一部分となったものとして、「<i>Prayāja</i> の残り」という語から理解される。だから、それは、片付けの姿の浄化を求めるから、第二格の意味の第三格であるとしてもよい。だが、獣の尾は、ここで、まさに、前になかったものとして規定される。そのことが言われた。</p><p class="vs">獣の尾が目指されるなら、浄化されるべきものとして、引き離しの原因であろう。</p></div>
+</div>
+<div class="mula" id="b36">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-3-10-3-2">科段 3.3.10.3.2</a> <span class="pgref">p.671</span></span>
+  <div class="src deva" lang="sa">इहोपादीयतेऽङ्गत्वाद्यागेष्वाज्यवदेव सा ॥ इति ।</div>
+  <div class="tr"><p class="vs">ここでは、補助要素として受用される。それは、祭式において、まさにギーのようである。</p></div>
+</div>
+<div class="mula" id="b37">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-3-10-3-2">科段 3.3.10.3.2</a> <span class="pgref">p.671</span></span>
+  <div class="src deva" lang="sa">(तं. वा., पृ. ८६९) न च प्रकृतावाज्येन सह विकल्पभिया यत्र कृतप्रयोजनद्रव्यैकदेशभूता जाघनी पशुयागे तत्रैवायं विधिरुत्कृष्यत इति वक्तव्यम् । विकल्पस्यापि प्रमाणबलायातस्य विनियोजकभङ्गेनोत्कर्षकारणासम्भवात् । एवञ्च सति प्रमाणबलायांत प्रकृताविव विकृतावप्यदृष्टार्थत्वं पत्नीसंयाजानां न दोषाय । नापि परपदार्थविधानदोषः । सर्वत्रैव विशिष्टविधिगौरवभयात्पदार्थोत्कर्षे सति परपदार्थविधानस्यालङ्कारार्थत्वात् । ननु प्रकरणेऽपि पत्नीकर्तृकयागानुवादेन जाघनीविधाने विशिष्टानुवादाद्वाक्यभेदः प्राप्नोति । मैवम्; शब्दतात्पर्यं विनाप्यधिकारादेव पत्नीसम्बन्धिविशेषितयागप्राप्तेः । तथा च यत्संयाजयति, तज्जाघन्येत्येतावत्येव विधीयमाने पत्नीसंयाजानामेव प्राप्तत्वान्न विशिष्टानुवाददोष इति ।</div>
+  <div class="tr"><p>また、「基本祭での、ギーとの任意選択を恐れて、効用を果たした物の一部分となった獣の尾がある獣の祭式、まさにそこに、この規定が引き離される」と述べられるべきではない。認識根拠の力によって来た任意選択も、配属を壊すことによる引き離しの原因となることは、ありえないからである。そしてこのようであるとき、認識根拠の力によって来た、<i>Patnīsaṃyāja</i> が見えない目的をもつことは、基本祭でのように、派生祭でも、難点とならない。</p><p>また、ほかの語の意味の規定という難点もない。まさにどこでも、限定されたものの規定の重さを恐れて、語の意味が引き離されるとき、ほかの語の意味の規定は、飾りとなるからである。</p><p>【問】文脈においても、「妻」と結びついた祭式の再言によって、獣の尾を規定するとき、限定されたものを再言するから、文分裂に至る。</p><p>【答】そうではない。語の趣旨なしにも、まさに主題から、「妻」と結びつくものとして限定された祭式が得られるからである。そしてそうだとすると、「［<i>Patnī</i>］<i>saṃyāja</i> を行なうとき、それを、獣の尾によって」と、まさにこれだけが規定されるとき、まさに <i>Patnīsaṃyāja</i> が得られているから、限定されたものの再言という難点はない。</p></div>
+</div>
+<div class="mula" id="b38">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-3-10-3-4">科段 3.3.10.3.4</a> <span class="pgref">p.672</span></span>
+  <div class="src deva" lang="sa">इदन्त्विह वक्तव्यम्—कथं सामान्यविहितेनाज्येन विशेषविहिताया जाघन्या विकल्पः ? सर्वत्र सामान्यविशेषशास्त्रयोर्बाध्यबाधकभावाभावप्रसङ्गात् । नैतत्; द्वयोरेव विशेषशास्त्रत्वाविशेषात् । तथा हि—यदि खल्वाज्यविधौ यज्ञायेत्येतावन्मात्रं श्रूयेत अत्र च पत्नीसंयाजरूपो विशेषस्तदा भवत्येव सामान्यविशेषन्यायः । किन्तु "सर्वस्मै वा एतद्यज्ञाय गृह्यते यद्ध्रुवायामाज्यम्" इति यज्ञायेति सामान्यमभिधायापि पुनस्तत्समानाधिकरणसर्वशब्दोच्चारणम् । तेनैतज्ज्ञायते—तदुत्पत्तिशिष्टद्रव्यानवरुद्धप्रकृतसकलयागविषयत्वमेवाध्ययनविध्यभिमतं यज्ञशब्दस्येति । तेन द्वयोरपि विशेषविषयत्वाद्विकल्प इति ।</div>
+  <div class="tr"><p>だが、ここで、これが述べられるべきである。</p><p>【問】一般的に規定されたギーと、特殊的に規定された獣の尾とが、どうして、任意選択であるのか。どこでも、一般と特殊との教示に、取り消されるものと取り消すものとの関係がないことに陥るからである。</p><p>【答】これは［そうでは］ない。まさに両方が、特殊の教示であることに、違いがないからである。すなわち、まことに、もし、ギーの規定に、「祭式のために」と、これだけが聞かれ、ここには <i>Patnīsaṃyāja</i> という姿の特殊が［聞かれる］なら、そのときには、まさに、一般と特殊との理がある。だが、「まことに、<i>dhruvā</i> の匙にあるギー、これは、すべての祭式のために取られる」と、「祭式のために」と一般を述べながら、さらに、それと同じものを指す「すべての」という語が発声される。だから、「それの生起で教示された物によって塞がれていない、いま扱われているすべての祭式を対象とすることが、学習規定の認める、『祭式』という語の［意味］である」と、これが知られる。だから、両方とも、特殊を対象とするから、任意選択である。</p></div>
+</div>
+<h3 class="sh3" id="h3-3-10-4">論題の効用と経の語釈</h3>
+<div class="mula" id="b39">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-3-10-4">科段 3.3.10.4</a> <span class="pgref">p.672</span></span>
+  <div class="src deva" lang="sa">प्रयोजनम्—पूर्वपक्षे केवलाज्यद्रव्यकमेव दर्शपूर्णमासयोः पत्नीसंयाजानुष्ठानम् । सिद्धान्ते तु जाघन्या सह विकल्पेनानुष्ठानमिति । सूत्रन्तु— जाघन्या एव चोदना विधानमपूर्वत्वात् प्रयाजशेषवद्द्रव्यैकदेशत्वेनाप्रतीतपूर्वत्वादित्यर्थः ।</div>
+  <div class="tr"><p>［この論題の］効用。前主張では、新月満月祭の <i>Patnīsaṃyāja</i> の執行は、まさにギーだけを物とする。一方、定説では、獣の尾との任意選択によって執行される。経は次の通り。まさに獣の尾の「教令」、つまり規定である。「前になかったから」、つまり、<i>Prayāja</i> の残りのように、物の一部分として、前に認識されていないから、という意味である。</p></div>
+</div>
+<div class="mula" id="b40">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-3-10-4">科段 3.3.10.4</a> <span class="pgref">p.672</span></span>
+  <div class="src deva" lang="sa">॥ इति दशमं जाघन्यधिकरणम् ॥ १० ॥</div>
+  <div class="tr"><p>以上、第十、尾の論題</p></div>
+</div>
+</section>
+
+
+<footer class="wrap">
+  <p><strong>テキストについて</strong>　底本：<i>Tautātitamatatilaka of Bhavadeva</i>, ed. A. Chinnaswami Sastri and Pattabhirama Sastri, Sarasvatī Bhavana Texts, Benares。編者の脚注は省いた。</p>
+  <p>和訳と解説はこのページのためにサンスクリットから作成した。本冊は刊本 pp.662–672。</p>
+</footer>
+</main>
+<p class="bt-nav" style="font-family:'Zen Kaku Gothic New',sans-serif;font-size:.9rem;margin:1rem max(1rem,calc(50% - 23rem));padding:0;display:flex;justify-content:space-between;margin-top:2rem;margin-bottom:2rem"><a href="part37.html">← 第37冊</a><a href="index.html">目次</a><a href="part39.html">第39冊 →</a></p>
+</body>
+</html>

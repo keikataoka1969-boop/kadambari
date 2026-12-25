@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tautātitamatatilaka 対訳（四十一）残りの処理と、Soma の残りを飲むこと</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Devanagari:wght@400;600&display=swap">
+<style>
+
+/* Layout: 読み物の1カラム（約44em）。図と表は同じ幅の白いパネル。節はテキストの頁順に並べ、各節の頭に原典の頁番号を置く。 */
+:root{
+  --paper:#F2F4F6; --card:#FFFFFF; --ink:#17212B; --muted:#56616E; --line:#D3D9E0;
+  --accent:#0E6673; --accent-soft:#DCEEF0;
+  --jati:#B0432B; --jati-soft:#F8E2DB;
+  --ans:#2C7A4B; --ans-soft:#DDF0E3;
+  --gold:#8F6400; --gold-soft:#F6EBCF;
+  --band:#E5EAF0; --tz:#6A4C9C;
+  --f-display:"Gentium Book Plus","Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-body:"Gentium Book Plus","Zen Kaku Gothic New","Hiragino Sans","Yu Gothic","Noto Sans JP",serif;
+  --f-ia:"Gentium Book Plus","Noto Serif","Times New Roman",serif;
+  --measure:44em;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; --tz:#B9A2EE; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; --tz:#B9A2EE; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.9;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:var(--measure);margin-inline:auto}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.35;margin:0}
+h2{font-size:clamp(1.5rem,4.2vw,2rem);font-weight:800}
+h3{font-size:1.18rem;font-weight:800;margin-top:2.2em;margin-bottom:.5em}
+p{margin:0 0 1em}
+a{color:var(--accent)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+i,.ia{font-family:var(--f-ia)}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;color:var(--accent);font-weight:700}
+.muted{color:var(--muted)}
+.cap{font-size:.86rem;color:var(--muted);line-height:1.75}
+
+/* nav */
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line);
+  margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));
+  padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:auto;white-space:nowrap}
+nav.toc ol{list-style:none;margin:0 auto;padding:0;display:flex;gap:6px;max-width:var(--measure)}
+nav.toc a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-size:.84rem;
+  padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+nav.toc a b{font-family:var(--f-ia);color:var(--accent);font-weight:700}
+
+/* hero */
+header.hero{padding-block:44px 8px}
+.hero h1{font-size:clamp(2.3rem,8vw,3.6rem);font-weight:800;letter-spacing:.01em;margin-block:.2em .15em;font-family:var(--f-ia)}
+.hero .sub{font-family:var(--f-display);font-size:1.18rem;font-weight:600;margin-bottom:1.1em}
+.sample{display:inline-block;font-size:.8rem;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:6px;padding:2px 10px;margin-bottom:1em}
+
+section{padding-block:48px 8px;border-top:1px solid var(--line);margin-top:36px}
+section.first{border-top:0;margin-top:8px}
+.sec-head{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:baseline;margin-bottom:1em}
+.sec-no{font-family:var(--f-display);font-weight:800;font-size:2.4rem;line-height:1;color:var(--accent)}
+.sec-head .sub{grid-column:1 / -1;color:var(--muted);font-size:.92rem;margin-top:6px}
+.pg{font-family:var(--f-ia);font-size:.8rem;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:1px 7px;margin-right:6px;white-space:nowrap}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:12px;margin:0}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-width:0}
+.facts dt{font-size:.76rem;letter-spacing:.12em;color:var(--accent);font-weight:700}
+.facts dd{margin:4px 0 0;line-height:1.7}
+.facts small{color:var(--muted);font-size:.84rem}
+
+/* source text */
+.mula{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px 10px 10px 4px;padding:12px 16px;margin-block:1.2em}
+.mula .src{font-family:var(--f-ia);font-size:1.08rem;line-height:1.75}
+.mula .tr{font-size:.95rem;margin-top:6px;color:var(--ink)}
+.mula .ref{font-size:.76rem;letter-spacing:.08em;color:var(--muted);font-weight:700;display:block;margin-bottom:2px}
+.mula.sutra{border-left-color:var(--gold)}
+.mula.sutra .src{font-weight:700}
+
+/* tables */
+.tbl{overflow-x:auto;margin-block:1.2em 1.6em;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.65}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+thead th{font-size:.78rem;letter-spacing:.06em;color:var(--muted);background:var(--band);font-weight:700;white-space:nowrap}
+td.k{font-weight:700}
+td.k i{white-space:nowrap}
+td .sm{display:block;font-size:.8rem;color:var(--muted);font-weight:400}
+.tbl.min table{min-width:640px}
+tr.grp td{background:var(--band);font-weight:700;font-size:.8rem;letter-spacing:.04em}
+tr.here td{background:var(--gold-soft)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--f-ia)}
+
+/* pills */
+.pill{display:inline-block;font-size:.74rem;font-weight:700;padding:0 8px;border-radius:999px;white-space:nowrap;line-height:1.8}
+.pill.j{background:var(--jati-soft);color:var(--jati)}
+.pill.a{background:var(--ans-soft);color:var(--ans)}
+.pill.g{background:var(--gold-soft);color:var(--gold)}
+.pill.c{background:var(--accent-soft);color:var(--accent)}
+
+/* dialogue */
+.talk{display:grid;gap:10px;margin-block:1.2em}
+.talk .row{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;align-items:start}
+.talk .who{font-size:.8rem;font-weight:700;padding-top:10px;text-align:right;line-height:1.4}
+.talk .who i{display:block;font-weight:400;font-size:.78rem;color:var(--muted)}
+.talk .say{border-radius:10px;padding:10px 14px;font-size:.94rem;line-height:1.7;min-width:0}
+.talk .v .say{background:var(--accent-soft)} .talk .v .who{color:var(--accent)}
+.talk .j .say{background:var(--jati-soft)} .talk .j .who{color:var(--jati)}
+.talk .u .say{background:var(--ans-soft)} .talk .u .who{color:var(--ans)}
+@media (max-width:560px){.talk .row{grid-template-columns:minmax(0,1fr)}.talk .who{text-align:left;padding-top:0}}
+
+/* chart card */
+.karte{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);margin-block:1.2em}
+.karte div{padding:10px 14px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);min-width:0}
+.karte dt{font-size:.74rem;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.karte dt i{color:var(--accent);font-weight:700;margin-left:4px}
+.karte dd{margin:2px 0 0;font-size:.94rem;line-height:1.6}
+.karte-h{background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:10px 10px 0 0;font-weight:700;font-size:.9rem;margin-top:1.4em}
+.karte-h + .karte{border-radius:0 0 10px 10px;margin-top:0}
+
+/* figures */
+figure{margin:1.6em 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+figure .scroll{overflow-x:auto}
+figcaption{font-size:.86rem;color:var(--muted);margin-top:10px;line-height:1.75}
+figcaption b{color:var(--ink)}
+svg text{font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif}
+svg text.ia{font-family:var(--f-ia)}
+.s-ink{fill:var(--ink)} .s-muted{fill:var(--muted)} .s-acc{fill:var(--accent)} .s-jati{fill:var(--jati)} .s-ans{fill:var(--ans)} .s-gold{fill:var(--gold)}
+.s-card{fill:var(--card)} .s-paper{fill:var(--paper)} .s-accsoft{fill:var(--accent-soft)} .s-jatisoft{fill:var(--jati-soft)} .s-anssoft{fill:var(--ans-soft)} .s-goldsoft{fill:var(--gold-soft)} .s-band{fill:var(--band)}
+.st-line{stroke:var(--line)} .st-ink{stroke:var(--ink)} .st-muted{stroke:var(--muted)} .st-acc{stroke:var(--accent)} .st-jati{stroke:var(--jati)} .st-ans{stroke:var(--ans)} .st-gold{stroke:var(--gold)}
+.nofill{fill:none}
+
+/* callouts */
+.point{background:var(--gold-soft);border-radius:10px;padding:14px 18px;margin-block:1.4em}
+.point .lbl{font-size:.76rem;letter-spacing:.12em;font-weight:700;color:var(--gold);display:block;margin-bottom:2px}
+.point p:last-child{margin:0}
+
+/* quiz */
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-block:10px}
+summary{cursor:pointer;font-weight:700}
+details p{margin:.6em 0 0;font-size:.94rem}
+
+dl.gloss{display:grid;grid-template-columns:minmax(9em,auto) minmax(0,1fr);gap:0;margin:0;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+dl.gloss dt,dl.gloss dd{padding:7px 12px;border-bottom:1px solid var(--line);margin:0}
+dl.gloss dt{font-family:var(--f-ia);font-style:italic;font-weight:700;color:var(--accent)}
+dl.gloss dd{font-size:.93rem}
+@media (max-width:520px){dl.gloss{grid-template-columns:minmax(0,1fr)}dl.gloss dt{border-bottom:0;padding-bottom:0}}
+
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:.84rem;color:var(--muted)}
+footer p{margin-bottom:.6em}
+.vprose{font-weight:400;font-style:normal}
+.vind{display:inline-block;padding-left:2.5em}
+
+
+html,body{margin:0}
+body{overflow-x:clip}
+.mula .src.deva{font-family:"Noto Serif Devanagari","Sanskrit Text","Mangal",serif;font-size:1.12rem;line-height:2.05;overflow-wrap:anywhere}
+.mula.sutra .src.deva{font-weight:600}
+.mula .tr{font-size:.98rem;line-height:1.95;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.mula .exp{margin-top:12px;padding:12px 14px;background:var(--band);border-radius:8px;font-size:.92rem;line-height:1.9}
+.mula .exp .lbl{display:inline-block;font-size:.74rem;letter-spacing:.12em;font-weight:700;color:var(--accent);margin-bottom:4px}
+.mula .exp p{margin:0 0 .7em}
+.mula .exp p:last-child{margin-bottom:0}
+.mula .exp .stk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .stk .lbl{color:var(--gold)}
+.mula .exp .chk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .chk .lbl{color:var(--accent)}
+.mula .nt{font-size:.82rem;color:var(--muted);margin-top:6px;line-height:1.7}
+.mula .nt::before{content:"注　";font-weight:700;color:var(--gold)}
+.mula .ref{font-family:var(--f-ia)}
+.hero .deva-title{font-family:"Noto Serif Devanagari",serif;font-size:clamp(1.4rem,5vw,2rem);color:var(--accent);margin:0}
+.tbl td a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:10px;margin-block:1em}
+.howto div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.9rem;line-height:1.7}
+.howto b{display:block;font-size:.76rem;letter-spacing:.1em;color:var(--accent)}
+
+
+.mula.sutra .src.ia.vi,.mula .src.ia.vi{font-weight:400;font-style:italic;font-size:.98rem;color:var(--muted);line-height:1.7;margin-top:4px;overflow-wrap:anywhere}
+.kno{font-family:var(--f-ia);font-size:.72rem;font-style:normal;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:4px;padding:0 6px;margin:0 4px;white-space:nowrap}
+.mula .tr p,.mula .exp p{margin:0 0 .6em}
+.mula .tr p:last-child{margin-bottom:0}
+.sub-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+h5.sub-h{font-family:var(--f-display);font-size:.95rem;font-weight:700;margin:1.5em 0 .35em;color:var(--ink-2,var(--ink))}
+.kada ol{list-style:none;margin:0;padding-left:1.1em;border-left:1px solid var(--line)}
+.kada > ol{padding-left:0;border-left:0}
+.kada li{margin:.15em 0;line-height:1.6}
+.kada a{color:var(--ink);text-decoration:none}
+.kada a:hover{color:var(--accent);text-decoration:underline}
+.kada .n{font-family:var(--f-ia);font-size:.82rem;font-weight:700;color:var(--accent);margin-right:.5em}
+.kada .s{font-family:var(--f-ia);font-size:.8rem;font-style:italic;color:var(--muted);margin-left:.5em}
+.kada li.l1{margin-top:.7em}
+.kada li.l1 > a{font-weight:700}
+.kada details > summary{cursor:pointer;color:var(--muted);font-size:.9rem;margin-bottom:.4em}
+h4.sub-h{font-family:var(--f-display);font-size:1.02rem;font-weight:800;margin:1.8em 0 .4em;color:var(--ink)}
+.sub-h .snum{font-family:var(--f-ia);font-size:.85rem;font-weight:700;color:var(--accent)}
+.sub-h .sk{font-family:var(--f-ia);font-size:.85rem;font-weight:400;color:var(--muted)}
+.chapter-band{text-align:center;padding-block:64px 24px}
+.chapter-band .ch-title{font-size:clamp(1.9rem,6vw,2.6rem);margin-top:.2em}
+.mula .exp .stk.first{margin-top:0;padding-top:0;border-top:0}
+.point.stk-pt .lbl{color:var(--accent)}
+.mula .exp .stk.pv3 .lbl{color:var(--ans)}
+.mula .exp .stk.pv3 p{margin:0}
+.mula .exp .stk.tz .lbl,.howto b.tzb{color:var(--tz)}
+.mula .exp .stk.tz p{margin:0 0 .5em}
+.mula .exp .stk.tz p:last-child{margin-bottom:0}
+.mula .exp .stk.tz b{color:var(--tz);font-weight:700}
+.tznote{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--tz);border-radius:10px;padding:12px 16px;margin-top:1.2em;font-size:.92rem;line-height:1.85}
+.tznote h3{margin-top:0;color:var(--tz);font-size:1.05rem}
+.tznote ul{margin:.3em 0 0;padding-left:1.2em}
+.tznote li{margin-bottom:.35em}
+nav.toc a.chp{background:var(--accent);color:var(--card);border-color:var(--accent);font-weight:700}
+
+
+/* additions for the Tattvasaṃgraha page */
+.mula .tr blockquote.q{margin:.5em 0 .6em 1.2em;padding:2px 0 2px 12px;border-left:2px solid var(--line);color:var(--ink)}
+.mula .tr blockquote.q p{margin:0 0 .3em}
+.mula .tr p.cl{margin-top:-.3em}
+.mula .tr ol.lab{list-style:none;margin:.4em 0;padding:0 0 0 2.6em}
+.mula .tr ol.lab li{position:relative;margin:.2em 0}
+.mula .tr ol.lab li>.n{position:absolute;left:-2.6em;width:2.4em;text-align:right;color:var(--muted)}
+.mula .tw{overflow-x:auto;max-width:100%;margin:.5em 0}
+.mula .tr,.mula .exp{min-width:0;overflow-wrap:anywhere}
+.mula table.trt{width:auto;font-size:.86rem;border-collapse:collapse}
+.mula table.trt td{padding:2px 10px;border-bottom:0}
+.mula table.trt td.br{border-right:1px solid var(--line)}
+.mula table.trt td.bt{border-top:1px solid var(--line)}
+.mula table.trt td.bl{border-left:1px solid var(--line)}
+.mula table.trt td.ac{text-align:center} .mula table.trt td.ar{text-align:right}
+.mula .exp p{margin:0 0 .4em;line-height:1.85}
+.mula .exp p:last-child{margin-bottom:0}
+.mula :target{background:var(--gold-soft);border-radius:4px}
+.mula .ref a{color:var(--muted)}
+.mula .tr blockquote.trv,.mula .tr .vn{all:unset}
+
+</style><style>.ns{display:block;font-family:"Noto Serif Devanagari",serif;font-size:.86rem;line-height:1.8;color:var(--muted);overflow-wrap:anywhere}.rel{border-left:4px solid var(--gold)}.rel ul{margin:4px 0 0;padding-left:1.2em}.rel li{margin:.25em 0}.rel .kk{font-size:.74rem;font-weight:700;color:var(--gold);margin-right:.5em;white-space:nowrap}.srel{grid-column:1/-1;margin:0 0 18px;padding:10px 14px;background:var(--band);border-left:4px solid var(--gold);border-radius:8px;font-size:.9rem;line-height:1.8}.srel b{color:var(--gold);font-size:.78rem;letter-spacing:.1em;margin-right:.6em}</style>
+<style id="bplk-css">.bplk{margin:12px 0 4px;padding:8px 12px;border:1px solid rgba(128,128,128,.35);border-radius:6px;font-size:.84rem;line-height:1.7}.bplk p{margin:0;opacity:.8;font-size:.78rem;font-weight:700}.bplk a{display:block;overflow-wrap:anywhere}</style>
+<style>.tr .vs{margin:.35em 0 .35em 1.2em;padding-left:.8em;border-left:2px solid rgba(160,130,60,.45)}.tr .sl{font-weight:700}.gap{border:1px dashed rgba(128,128,128,.6);border-radius:6px;padding:10px 14px;margin:14px 0;font-size:.92rem}.sh3{margin:1.6em 0 .4em}</style>
+</head>
+<body>
+<p class="bt-nav" style="font-family:'Zen Kaku Gothic New',sans-serif;font-size:.9rem;margin:1rem max(1rem,calc(50% - 23rem));padding:0"><a href="index.html">対訳の目次</a>　｜　<a href="../tautatitamatatilaka-kadan.html#k3-5-3">目次と詳しい科段</a>　｜　<a href="../tautatitamatatilaka_kaidai/index.html">解題・図解</a>　｜　<a href="../index.html">資料一覧</a></p>
+<nav class="toc" aria-label="目次">
+  <ol>
+    <li><a href="#intro">入口</a></li><li><a href="#map">全体の地図</a></li><li><a href="#kada">科段</a></li><li><a href="#s1"><b>1</b>Sautrāmaṇī には残りの処理がないという論題（続き）</a></li><li><a href="#s2"><b>2</b>Sarvapṛṣṭha 祭の論題</a></li><li><a href="#s3"><b>3</b>Indra と風神の杯は二度飲む論題</a></li><li><a href="#s4"><b>4</b>ソーマの残りを飲む論題</a></li><li><a href="#s5"><b>5</b>Udgātṛ 祭官たちが飲む論題</a></li><li><a href="#s6"><b>6</b>Grāvastut がソーマを飲む論題</a></li><li><a href="#s7"><b>7</b>Vaṣaṭ を唱える者の最初の飲用の論題</a></li><li><a href="#s8"><b>8</b>献供と搾りによる飲用の論題</a></li>
+  </ol>
+</nav>
+
+<header class="hero wrap">
+  <div class="eyebrow">ミーマーンサーを読む</div>
+  <h1>Tautātitamatatilaka 対訳（四十一）</h1>
+  <p class="deva-title" lang="sa">तौतातितमततिलकम्</p>
+  <p class="sub">バヴァデーヴァ『タウターティタマタティラカ』を，原文・和訳でテキスト順に読む</p>
+  <span class="sample">分冊41　残りの処理と、<i>Soma</i> の残りを飲むこと（MS 3.5.16–32・刊本 pp.695–712）</span>
+  <p>一つの祭餅が六つの行為に共通であるとき、<i>Sviṣṭakṛt</i> は<strong>一度だけ</strong>行なわれます。続いて、<i>Soma</i> の残りを飲む根拠が一つずつ挙げられます。<strong>木椀の名称</strong>、<strong>言葉</strong>（<i>Grāvastut</i> 祭官）、<strong><i>vaṣaṭ</i> の声をなすこと</strong>、<strong>献供と搾ること</strong>です。木椀の名称「<i>Udgātṛ</i> たちの」が誰を指すかも論じられます。</p>
+  <p>このページでは，経（金色の線）と本文を刊本の順に並べ，サンスクリットからの和訳を対照させました。必要に応じて「解説」を付けています。</p>
+</header>
+
+<main>
+<section id="intro" class="first wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">まず30秒で</h2></div>
+  <dl class="facts">
+    <div><dt>経</dt><dd>Jaimini（ジャイミニ）『ミーマーンサー・スートラ』（MS）<br><small>番号は刊本の印刷による</small></dd></div>
+    <div><dt>本文</dt><dd>Bhavadeva（バヴァデーヴァ）『タウターティタマタティラカ』（TTT）<br><small>11〜12世紀ごろのバーッタ派の学匠。Kumārila の <i>Tantravārttika</i>（1.2–3.8）の考えを、論題ごとにまとめる。3.4 は写本に欠けている</small></dd></div>
+    <div><dt>底本</dt><dd>Sarasvatī Bhavana 刊本（Chinnaswami Sastri・Pattabhirama Sastri 校訂）<br><small>刊本の文字読み取り（OCR）によるテキスト。機械的に直した明らかな誤りのほかは、刊本の画像とは照合していない。誤りと見た箇所は文脈によって読み替えて訳し、大きなものは解説に記した</small></dd></div>
+    <div><dt>省いたもの</dt><dd>編者の脚注<br><small>必要なものだけ解説で触れた。本文中の「（तं. वा., पृ. …）」などは校訂者が補った典拠</small></dd></div>
+    <div><dt>和訳</dt><dd>このページのためにサンスクリットから訳したもの<br><small>［　］は訳者の補い，（　）は言い換え・原語。【問】【答】は対論の話者の区別</small></dd></div>
+    <div><dt>この対訳</dt><dd>72のブロック<br><small>論の切れ目でまとめた。本文は省略していない</small></dd></div>
+  </dl>
+
+  <h3>このページの読み方</h3>
+  <div class="howto">
+    <div><b>番号</b>各ブロック左上の <span class="ia">MS</span> は経，<span class="ia">TTT</span> は本文。<span class="pg">p.</span> は刊本のページ。「科段」は<a href="../tautatitamatatilaka-kadan.html">詳しい科段</a>の同じ箇所へのリンク</div>
+    <div><b>原文</b>デーヴァナーガリー。経は金色の線のブロック。本文は青緑の線</div>
+    <div><b>和訳</b>サンスクリットからの訳。引用された詩節は、左に線を引いて示した</div>
+    <div><b>解説</b>灰色の欄。論の流れ，術語，論敵，読み替えた箇所を短く説明した</div>
+  </div>
+</section>
+
+<section id="map" class="wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">全体の地図</h2><span class="sub">論題の順にしたがって分けた。右の列はその節の小見出し</span></div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>節</th><th>見出し</th><th>経</th><th>刊本</th><th>小見出し</th></tr></thead>
+      <tbody><tr><td class="num">1</td><td class="k"><a href="#s1">Sautrāmaṇī には残りの処理がないという論題（続き）</a></td><td class="num">—</td><td class="num">p.695</td><td class="sm">—</td></tr><tr><td class="num">2</td><td class="k"><a href="#s2">Sarvapṛṣṭha 祭の論題</a></td><td class="num">3.5.16–17</td><td class="num">pp.696–698</td><td class="sm">主題と疑い・前主張：祭式ごとに六度行う・定説：一度だけ行う</td></tr><tr><td class="num">3</td><td class="k"><a href="#s3">Indra と風神の杯は二度飲む論題</a></td><td class="num">3.5.18</td><td class="num">pp.698–700</td><td class="sm">主題と疑い・前主張：一度飲む・定説：明文によって二度飲む・<i>Vārttika</i> の作者は、独立の論題と認めない</td></tr><tr><td class="num">4</td><td class="k"><a href="#s4">ソーマの残りを飲む論題</a></td><td class="num">3.5.19–22</td><td class="num">pp.700–703</td><td class="sm">主題と疑い・前主張：明文のあるところだけで飲む・定説：木椀には、名称による飲用がある・論題の効用と経の語釈</td></tr><tr><td class="num">5</td><td class="k"><a href="#s5">Udgātṛ 祭官たちが飲む論題</a></td><td class="num">3.5.23–26</td><td class="num">pp.703–706</td><td class="sm">主題と疑い・第一の前主張：Udgātṛ 一人が飲む・第三の前主張：歌う三人が飲む・定説（註釈による）：Subrahmaṇya を含む四人が飲む</td></tr><tr><td class="num">6</td><td class="k"><a href="#s6">Grāvastut がソーマを飲む論題</a></td><td class="num">3.5.27–30</td><td class="num">pp.706–708</td><td class="sm">主題と疑い・前主張：飲まない。「全員」は木椀をもつ者に限られる・定説：飲む。「全員」は祭官すべてを指す</td></tr><tr><td class="num">7</td><td class="k"><a href="#s7">Vaṣaṭ を唱える者の最初の飲用の論題</a></td><td class="num">3.5.31</td><td class="num">pp.708–710</td><td class="sm">主題と疑い・前主張：順序だけを規定する・定説：新しい飲用を規定する</td></tr><tr><td class="num">8</td><td class="k"><a href="#s8">献供と搾りによる飲用の論題</a></td><td class="num">3.5.32</td><td class="num">pp.710–712</td><td class="sm">主題と疑い・前主張：<i>sadas</i> という場所を規定する・定説：献供と搾りを機縁とする飲用を規定する・論題の効用と経の語釈</td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="kada" class="wrap kada">
+  <div class="sec-head"><h2 style="grid-column:1/-1">この冊の科段</h2><span class="sub">項目をクリックすると本文のその箇所へ移る</span></div>
+  <details open><summary>科段を開く／閉じる</summary>
+  <ol><li class="l1"><a href="#s1"><span class="n">3.5.3</span>Sautrāmaṇī には残りの処理がないという論題（続き）</a><span class="s">sautrāmaṇyāṃ śeṣakāryābhāvādhikaraṇa</span></li><li class="l1"><a href="#s2"><span class="n">3.5.4</span>Sarvapṛṣṭha 祭の論題</a><span class="s">sarvapṛṣṭheṣṭyadhikaraṇa</span><ol><li class="l2"><a href="#h3-5-4-1"><span class="n">3.5.4.1</span>主題と疑い</a></li><li class="l2"><a href="#h3-5-4-2"><span class="n">3.5.4.2</span>前主張：祭式ごとに六度行う</a></li><li class="l2"><a href="#h3-5-4-3"><span class="n">3.5.4.3</span>定説：一度だけ行う</a></li></ol></li><li class="l1"><a href="#s3"><span class="n">3.5.5</span>Indra と風神の杯は二度飲む論題</a><span class="s">aindravāyave dvirbhakṣaṇādhikaraṇa</span><ol><li class="l2"><a href="#h3-5-5-1"><span class="n">3.5.5.1</span>主題と疑い</a></li><li class="l2"><a href="#h3-5-5-2"><span class="n">3.5.5.2</span>前主張：一度飲む</a></li><li class="l2"><a href="#h3-5-5-3"><span class="n">3.5.5.3</span>定説：明文によって二度飲む</a></li><li class="l2"><a href="#h3-5-5-4"><span class="n">3.5.5.4</span><i>Vārttika</i> の作者は、独立の論題と認めない</a></li></ol></li><li class="l1"><a href="#s4"><span class="n">3.5.6</span>ソーマの残りを飲む論題</a><span class="s">some śeṣabhakṣādhikaraṇa</span><ol><li class="l2"><a href="#h3-5-6-1"><span class="n">3.5.6.1</span>主題と疑い</a></li><li class="l2"><a href="#h3-5-6-2"><span class="n">3.5.6.2</span>前主張：明文のあるところだけで飲む</a></li><li class="l2"><a href="#h3-5-6-3"><span class="n">3.5.6.3</span>定説：木椀には、名称による飲用がある</a></li><li class="l2"><a href="#h3-5-6-4"><span class="n">3.5.6.4</span>論題の効用と経の語釈</a></li></ol></li><li class="l1"><a href="#s5"><span class="n">3.5.7</span>Udgātṛ 祭官たちが飲む論題</a><span class="s">sasubrahmaṇyodgātṛbhakṣādhikaraṇa</span><ol><li class="l2"><a href="#h3-5-7-1"><span class="n">3.5.7.1</span>主題と疑い</a></li><li class="l2"><a href="#h3-5-7-2"><span class="n">3.5.7.2</span>第一の前主張：Udgātṛ 一人が飲む</a></li><li class="l2"><a href="#h3-5-7-4"><span class="n">3.5.7.4</span>第三の前主張：歌う三人が飲む</a></li><li class="l2"><a href="#h3-5-7-5"><span class="n">3.5.7.5</span>定説（註釈による）：Subrahmaṇya を含む四人が飲む</a></li></ol></li><li class="l1"><a href="#s6"><span class="n">3.5.8</span>Grāvastut がソーマを飲む論題</a><span class="s">grāvastutaḥ somabhakṣādhikaraṇa</span><ol><li class="l2"><a href="#h3-5-8-1"><span class="n">3.5.8.1</span>主題と疑い</a></li><li class="l2"><a href="#h3-5-8-2"><span class="n">3.5.8.2</span>前主張：飲まない。「全員」は木椀をもつ者に限られる</a></li><li class="l2"><a href="#h3-5-8-3"><span class="n">3.5.8.3</span>定説：飲む。「全員」は祭官すべてを指す</a></li></ol></li><li class="l1"><a href="#s7"><span class="n">3.5.9</span>Vaṣaṭ を唱える者の最初の飲用の論題</a><span class="s">vaṣaṭkartuḥ prathamabhakṣādhikaraṇa</span><ol><li class="l2"><a href="#h3-5-9-1"><span class="n">3.5.9.1</span>主題と疑い</a></li><li class="l2"><a href="#h3-5-9-2"><span class="n">3.5.9.2</span>前主張：順序だけを規定する</a></li><li class="l2"><a href="#h3-5-9-3"><span class="n">3.5.9.3</span>定説：新しい飲用を規定する</a></li></ol></li><li class="l1"><a href="#s8"><span class="n">3.5.10</span>献供と搾りによる飲用の論題</a><span class="s">homābhiṣavayor bhakṣanimittatvādhikaraṇa</span><ol><li class="l2"><a href="#h3-5-10-1"><span class="n">3.5.10.1</span>主題と疑い</a></li><li class="l2"><a href="#h3-5-10-2"><span class="n">3.5.10.2</span>前主張：<i>sadas</i> という場所を規定する</a></li><li class="l2"><a href="#h3-5-10-3"><span class="n">3.5.10.3</span>定説：献供と搾りを機縁とする飲用を規定する</a></li><li class="l2"><a href="#h3-5-10-4"><span class="n">3.5.10.4</span>論題の効用と経の語釈</a></li></ol></li></ol>
+  </details>
+</section>
+
+<section id="s1" class="wrap first">
+  <div class="sec-head"><span class="sec-no">1</span><h2>Sautrāmaṇī には残りの処理がないという論題（続き）</h2><span class="sub"><span class="ia" lang="sa-Latn">sautrāmaṇyāṃ śeṣakāryābhāvādhikaraṇa</span> <span class="pg">p.695</span> <a href="../tautatitamatatilaka-kadan.html#k3-5-3">科段 3.5.3</a>　<a href="../tautatitamatatilaka_kaidai/zu11.html">図解</a></span></div>
+<div class="mula" id="b1">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-3-4">科段 3.5.3.4</a> <span class="pgref">p.695</span></span>
+  <div class="src deva" lang="sa">॥ इति तृतीयं सौत्रामण्यां शेषकार्याभावाधिकरणम् ॥ ३ ॥</div>
+  <div class="tr"><p>以上、第三、Sautrāmaṇī には残りの処理がないという論題の論題</p></div>
+</div>
+</section>
+
+<section id="s2" class="wrap">
+  <div class="sec-head"><span class="sec-no">2</span><h2>Sarvapṛṣṭha 祭の論題</h2><span class="sub"><span class="ia" lang="sa-Latn">sarvapṛṣṭheṣṭyadhikaraṇa</span> <span class="pg">経3.5.16–17・pp.696–698</span> <a href="../tautatitamatatilaka-kadan.html#k3-5-4">科段 3.5.4</a>　<a href="../tautatitamatatilaka_kaidai/zu11.html">図解</a></span></div>
+<div class="mula" id="b2">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-4">科段 3.5.4</a> <span class="pgref">p.696</span></span>
+  <div class="src deva" lang="sa">॥ अथ चतुर्थं सर्वपृष्ठेष्ट्यधिकरणम् ॥</div>
+  <div class="tr"><p>さて、第四、Sarvapṛṣṭha 祭の論題</p></div>
+</div>
+<div class="mula sutra" id="b3">
+  <span class="ref">MS 3.5.16 <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-4">科段 3.5.4</a> <span class="pgref">p.696</span></span>
+  <div class="src deva" lang="sa">द्रव्यैकत्वे कर्मभेदात्प्रतिकर्म क्रियेरन् ॥ ३.५.१६ ॥</div>
+  <div class="tr"><p>物が一つであるとき、行為が別であるから、行為ごとになされよう。（前主張、3.5.16）</p></div>
+</div>
+<h3 class="sh3" id="h3-5-4-1">主題と疑い</h3>
+<div class="mula" id="b4">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-4-1">科段 3.5.4.1</a> <span class="pgref">p.696</span></span>
+  <div class="src deva" lang="sa">(विषयसंशयसङ्गतयः)</div>
+  <div class="tr"><p>（主題・疑い・関連）</p></div>
+</div>
+<div class="mula" id="b5">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-4-1">科段 3.5.4.1</a> <span class="pgref">pp.696–697</span></span>
+  <div class="src deva" lang="sa">अस्ति सर्वपृष्ठेष्टिः—"इन्द्राय राथन्तराय, इन्द्राय बार्हताय इन्द्राय वैरूपाय इन्द्राय वैराजायेन्द्राय शाक्यराय इन्द्राय रैवताय" इति । तत्र पुरोडाशो बहूनां कर्मणां साधारणः । तत्र सन्देहः—किं प्रतिकर्म स्विष्टकृदिडं कर्त्तव्यम् ? उत सकृदेवेति । पूर्वं शेषकार्यमेव नास्तीति चिन्तितम् । इदानीं सत्सु शेषकार्येषु प्रसङ्गेन तद्विशेषश्चिन्त्यते । अत्रैक एवेन्द्रः श्रूयते तथापि रथन्तरवैरूपादिविशेषणभेदेन देवतातद्गुणादेव षडेव कर्माणि भिन्नानीति व्यवस्थितम् । तत्र येषां शाखिनां प्रतिकर्म षडेव पुरोडाशास्तेषां नायं विचारः । येषान्तु षट्कर्मसाधारण एक एव पुरोडाशो रथचक्रपरिमितः श्रूयते तेषामयं विचारः—कर्मभेदात्प्रतिकर्म शेषकार्यं कर्त्तव्यम् ? उत द्रव्यैकत्वान्नेति । ननु 'एकद्रव्ये च संस्काराणां व्याख्यातमेकत्वम्'. इत्येकादशाधिकरणेनैव गतमिदम् । तत्र ह्यातिथ्योपसदग्नीषोमीयानेककर्मसाधनेऽपि बर्हिषि द्रव्यैकत्वे लवनादिसंस्काराणां तन्त्रत्वमिति निरूपितम्, तद्वदिहाप्यनेककर्मसाधनस्याप्येकस्य पुरोडाशस्य स्विष्टकृदादयः संस्कारास्तन्त्रं भविष्यन्तीति । उच्यते — </div>
+  <div class="tr"><p><i>Sarvapṛṣṭhā</i> という献供祭がある。「<i>Rathantara</i> に結びつく Indra に、<i>Bṛhat</i> に結びつく Indra に、<i>Vairūpa</i> に結びつく Indra に、<i>Vairāja</i> に結びつく Indra に、<i>Śākvara</i> に結びつく Indra に、<i>Raivata</i> に結びつく Indra に」と。そこで、祭餅は、多くの行為に共通である。そこに疑いがある。行為ごとに、<i>Sviṣṭakṛt</i> と <i>Iḍā</i> とがなされるべきか、それとも、まさに一度か。</p><p>前に、「残りの処理は、まさにない」と考察された。いま、残りの処理があるとき、付随して、それの特殊が考察される。ここでは、まさに一つの Indra が聞かれるが、それでも、<i>Rathantara</i> や <i>Vairūpa</i> などの限定するものの違いによって、神格［が異なり］、まさにその性質から、まさに六つの行為が別である、と定まった。</p><p>そこで、ある学派の人々には、行為ごとに、まさに六つの祭餅があり、かれらには、この考察はない。だが、六つの行為に共通の、まさに一つの、車輪の大きさの祭餅が聞かれる人々、かれらには、この考察がある。「行為が別であるから、行為ごとに、残りの処理がなされるべきか、それとも、物が一つであるから、そうでないのか」と。</p><p>【問】「また、一つの物において、浄化が一つであることは、説明された」という、まさに第十一課の論題によって、これは済んでいる。というのも、そこでは、<i>Ātithyā</i> と <i>Upasad</i> と、Agni と <i>Soma</i> とへの［獣］という、多くの行為の手段である敷き草でも、物が一つであるとき、切ることなどの浄化は、共通［に一度なされる］、と論定された。それと同じように、ここでも、多くの行為の手段である、一つの祭餅の、<i>Sviṣṭakṛt</i> などの浄化は、共通［に一度］であるだろう。</p><p>【答】言われる。</p></div>
+</div>
+<h3 class="sh3" id="h3-5-4-2">前主張：祭式ごとに六度行う</h3>
+<div class="mula" id="b6">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-4-2">科段 3.5.4.2</a> <span class="pgref">p.697</span></span>
+  <div class="src deva" lang="sa">(पूर्वपक्षः)</div>
+  <div class="tr"><p>（前主張）</p></div>
+</div>
+<div class="mula" id="b7">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-4-2">科段 3.5.4.2</a> <span class="pgref">p.697</span></span>
+  <div class="src deva" lang="sa">अत्रायं पूर्वपक्षिणोऽभिसन्धिः—साधारणाङ्गगामिनो हि संस्कारे न पुनः संस्कारापेक्षा समस्तीति भवतु तद्गामिनां संस्काराणां विशेषाग्रहणात्तन्त्रत्वम् । इह पुनरेकत्वेऽपि पुरोडाशावयवभेदेनानेककर्मसाधनत्वे सति विशेषग्रहणात्संस्कृतेऽप्येकदेश एकदेशान्तरस्य संस्कारापेक्षा समस्तीति न तन्त्रत्वम् । अतो द्रव्यैकत्वेऽपि कर्मभेदाद् भेदेनैव स्विष्टकृत्संस्कारः कर्त्तव्य इति । एवं प्राप्तेऽभिधीयते— अविभागाच्च शेषस्य सर्वान् प्रत्यविशिष्टत्वात् ॥३.५.१७॥</div>
+  <div class="tr"><p>ここでの前主張者の意図は、こうである。というのも、共通の補助要素に行く浄化では、再びの浄化を求めないから、それに行く浄化は、違いが取られないから、共通［に一度］であるとしてもよい。だがここでは、［祭餅が］一つであっても、祭餅の部分の違いによって、多くの行為の手段であるとき、違いが取られるから、一部分が浄化されても、別の一部分は、浄化を求めるから、共通［に一度］ではない。だから、物が一つであっても、行為が別であるから、まさに別々に、<i>Sviṣṭakṛt</i> の浄化がなされるべきである。このようになったとき、言われる。</p><p class="sl">「あるいは、残りは分けられないから。すべてに対して、違いがないから」（定説、3.5.17）</p></div>
+</div>
+<h3 class="sh3" id="h3-5-4-3">定説：一度だけ行う</h3>
+<div class="mula" id="b8">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-4-3">科段 3.5.4.3</a> <span class="pgref">p.697</span></span>
+  <div class="src deva" lang="sa">(सिद्धान्तः)</div>
+  <div class="tr"><p>（定説）</p></div>
+</div>
+<div class="mula" id="b9">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-4-3">科段 3.5.4.3</a> <span class="pgref">p.697</span></span>
+  <div class="src deva" lang="sa">अयमभिप्रायः—भवेदेवं यद्ययं हूयमानसंस्कारः कर्मसंस्कारो वा भवेत् । तथा हि—अवदानदेशद्वारेण कर्मणा हूयमानस्य च संस्कारादवदानदेशस्य च भिन्नत्वाद्विशेषग्रहणाद्भवत्येवावृत्तिः । न त्वेतदस्ति, अदृष्टार्थत्वप्रसङ्गात् । किन्त्वतिदेशप्राप्तोऽयं प्रकृत्यनुसारेण श्रुतशेषसंस्कारः । एक एव चासौ पुरोडाशः सर्वसाधारणो भवति । तदुक्तम् — न ह्येतत्कर्मसंस्कारो हूयमानस्य चेष्यते ।</div>
+  <div class="tr"><p>この考えは、こうである。もし、これが、献供されるものの浄化、あるいは行為の浄化であるなら、そうであろう。すなわち、切り取る場所を通して、行為と、献供されるものとの浄化であるから、そして、切り取る場所は別であるから、違いが取られるので、まさにくり返しがあるだろう。だが、これはない。見えない目的をもつことに陥るからである。そうではなく、これは、類推適用から得られ、基本祭に従って、献供された残りの浄化である。そしてその祭餅は、まさに一つで、すべてに共通である。そのことが言われた。</p><p class="vs">というのも、これは、行為の浄化でも、献供されるものの浄化でもないと認められる。</p></div>
+</div>
+<div class="mula" id="b10">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-4-3-1">科段 3.5.4.3.1</a> <span class="pgref">p.697</span></span>
+  <div class="src deva" lang="sa">हुतशेषसमानत्वात्तन्त्रत्वं तु प्रतीयते ॥ इति ।</div>
+  <div class="tr"><p class="vs">そうではなく、献供された残りは等しいから、共通〔に一度〕であると認識される。</p></div>
+</div>
+<div class="mula" id="b11">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-4-3-1">科段 3.5.4.3.1</a> <span class="pgref">pp.697–698</span></span>
+  <div class="src deva" lang="sa">(तं. वा., पृ. ९९६) प्रयोजनम्—पक्षोक्तम् । सूत्रन्तु अविभागादेकत्वाच्छेषस्य सर्वान् प्रत्यविशिष्टत्वात् साधारणत्वात् तन्त्रत्वमेव स्विष्टकृदादीनामिति ।</div>
+  <div class="tr"><p>［この論題の］効用は、［それぞれの］立場に述べられた。経は次の通り。残りは「分けられないから」、つまり一つであるから、「すべてに対して、違いがないから」、つまり共通であるから、<i>Sviṣṭakṛt</i> などは、まさに共通［に一度］である、と。</p></div>
+</div>
+<div class="mula" id="b12">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-4-4">科段 3.5.4.4</a> <span class="pgref">p.698</span></span>
+  <div class="src deva" lang="sa">॥ इति चतुर्थं सर्वपृष्ठेष्ट्यधिकरणम् ॥ ४ ॥</div>
+  <div class="tr"><p>以上、第四、Sarvapṛṣṭha 祭の論題</p></div>
+</div>
+</section>
+
+<section id="s3" class="wrap">
+  <div class="sec-head"><span class="sec-no">3</span><h2>Indra と風神の杯は二度飲む論題</h2><span class="sub"><span class="ia" lang="sa-Latn">aindravāyave dvirbhakṣaṇādhikaraṇa</span> <span class="pg">経3.5.18・pp.698–700</span> <a href="../tautatitamatatilaka-kadan.html#k3-5-5">科段 3.5.5</a>　<a href="../tautatitamatatilaka_kaidai/zu11.html">図解</a></span></div>
+<div class="mula" id="b13">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-5">科段 3.5.5</a> <span class="pgref">p.698</span></span>
+  <div class="src deva" lang="sa">॥ अथ पञ्चममैन्द्रवायवे द्विर्भक्षणाधिकरणम् ॥</div>
+  <div class="tr"><p>さて、第五、Indra と風神の杯は二度飲む論題の論題</p></div>
+</div>
+<div class="mula sutra" id="b14">
+  <span class="ref">MS 3.5.18 <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-5">科段 3.5.5</a> <span class="pgref">p.698</span></span>
+  <div class="src deva" lang="sa">ऐन्द्रवायवे तु वचनात् प्रतिकर्म भक्षः स्यात् ॥ ३.५.१८ ॥</div>
+  <div class="tr"><p>しかし、Indra と Vāyu とへの〔杯〕では、言葉から、行為ごとに、飲むことがあるだろう。（3.5.18）</p></div>
+</div>
+<h3 class="sh3" id="h3-5-5-1">主題と疑い</h3>
+<div class="mula" id="b15">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-5-1">科段 3.5.5.1</a> <span class="pgref">p.698</span></span>
+  <div class="src deva" lang="sa">(विषयसंशयसङ्गतयः)</div>
+  <div class="tr"><p>（主題・疑い・関連）</p></div>
+</div>
+<div class="mula" id="b16">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-5-1">科段 3.5.5.1</a> <span class="pgref">p.698</span></span>
+  <div class="src deva" lang="sa">अस्ति ज्योतिष्टोमः—"ज्योतिष्टोमेन स्वर्गकामो यजेत" इति । तत्रैन्द्रवायवग्रहे सन्देहः—किं सकृत् भक्षणम् ? उत द्विरिति । अत्रानन्तराधिकरणप्रतिपाद्यं सोमशेषभक्षणं सिद्धं कृत्वा पूर्वाधिकरणापवादत्वेनानन्तरमिदमारभ्यते ।</div>
+  <div class="tr"><p><i>Jyotiṣṭoma</i> がある。「天界を望む者は、<i>Jyotiṣṭoma</i> によって祭るべし」と。そこで、Indra と Vāyu とへの杯について、疑いがある。一度飲むのか、それとも、二度か。</p><p>ここでは、次の論題で説明されるべき、<i>Soma</i> の残りを飲むことを、成り立っているものとして、前の論題の例外として、これが［それより前に］始められる。</p></div>
+</div>
+<h3 class="sh3" id="h3-5-5-2">前主張：一度飲む</h3>
+<div class="mula" id="b17">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-5-2">科段 3.5.5.2</a> <span class="pgref">p.698</span></span>
+  <div class="src deva" lang="sa">(पूर्वपक्षः)</div>
+  <div class="tr"><p>（前主張）</p></div>
+</div>
+<div class="mula" id="b18">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-5-2">科段 3.5.5.2</a> <span class="pgref">p.698</span></span>
+  <div class="src deva" lang="sa">तत्रायं पूर्वपक्षः—ऐन्द्रवायवे हि द्विरावृत्तो होमो द्रव्यं चैकमेव । तत्र पूर्वाधिकरणन्यायेन सकृद्भक्षणेनैव शेषप्रतिपत्तिसिद्धेः सकृदेव भक्षणमिति । एवं प्राप्ते —</div>
+  <div class="tr"><p>そこでの前主張は、こうである。Indra と Vāyu とへのものでは、献供は二度くり返され、物は、まさに一つである。そこでは、前の論題の理によって、まさに一度飲むことによって、残りの片付けが成り立つから、まさに一度だけ飲む。このようになったとき、</p></div>
+</div>
+<h3 class="sh3" id="h3-5-5-3">定説：明文によって二度飲む</h3>
+<div class="mula" id="b19">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-5-3">科段 3.5.5.3</a> <span class="pgref">p.698</span></span>
+  <div class="src deva" lang="sa">(सिद्धान्तः)</div>
+  <div class="tr"><p>（定説）</p></div>
+</div>
+<div class="mula" id="b20">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-5-3">科段 3.5.5.3</a> <span class="pgref">pp.698–699</span></span>
+  <div class="src deva" lang="sa">अभिधीयते —भवेदेवं यदि भक्षणावृत्तिप्रतिपादकं वचनान्तरं न भवेत् । एवं हि श्रूयते—"द्विरैन्द्रवायवस्य भक्षयति द्विर्ह्येतस्य वषट्करोति" इति । अतो वचनबलाद्भक्षणमप्यावृत्तमिति सिद्धम् ।</div>
+  <div class="tr"><p>言われる。もし、飲むことのくり返しを伝える、別の言葉がないなら、そうであろう。というのも、「Indra と Vāyu とへのものを、二度飲む。というのも、これには、二度、<i>vaṣaṭ</i> の声をなすから」と、このように聞かれる。だから、言葉の力から、飲むことも、くり返される、と成り立った。</p></div>
+</div>
+<h3 class="sh3" id="h3-5-5-4"><i>Vārttika</i> の作者は、独立の論題と認めない</h3>
+<div class="mula" id="b21">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-5-4">科段 3.5.5.4</a> <span class="pgref">p.699</span></span>
+  <div class="src deva" lang="sa">तदेतद्यथाभाष्यमधिकरणं श्रीमद्वार्त्तिककारपादा नानुमन्यन्ते, सन्देहाभावात् । न हि प्रत्यक्षवचने सति सन्देहो भवति । नन्वेवंविधान्यधिकरणानि दृश्यन्त एव, येषु न्यायेन पूर्वपक्षे वचनेन सिद्धान्तः । यथा वार्त्तिककारमते वायव्यपशावतिदेशप्राप्ता "त्वं ह्यग्ने प्रथमो मनोता" इत्याग्नेयी मनोता । तत्र वायुपदोहेन प्रयोक्तव्यमिति न्यायात् पूर्वपक्षं कृत्वा "यद्यप्यन्यदेवत्यः पशुराग्नेय्येव मनोता कार्या" इति वचनात् सिद्धान्तितम्, तथेहापि स्यादिति । नैतत्; तत्रैव तद्भवति यत्र प्रतिपादितो न्यायो वचनाद्बाधितो भवति । वचनाभावे स न स्यात् । यथा मनोतायाम् ।</div>
+  <div class="tr"><p>この、<i>Bhāṣya</i> の通りの論題を、<i>Vārttika</i> の作者の御足は、認めない。疑いがないからである。というのも、直接知られる言葉があるとき、疑いはない。</p><p>【問】このような種類の論題は、まさに見られる。理によって前主張があり、言葉によって定説があるものである。たとえば、<i>Vārttika</i> の作者の考えでは、Vāyu への獣で、「Agni よ、というのも、あなたは、第一の <i>manotā</i> である」という、Agni への <i>manotā</i>［の詩句］が、類推適用から得られる。そこで、「『Vāyu』という語を言い換えることによって、使われるべきである」と、理から前主張を立てて、「たしかに、獣が別の神格をもつとしても、まさに Agni への <i>manotā</i> がなされるべきである」という言葉から、定説が立てられた。それと同じように、ここでもあるだろう。</p><p>【答】これは［そうでは］ない。それがあるのは、まさに、説明された理が、言葉から取り消されるところである。言葉がなければ、それ（定説）は、ないだろう。たとえば、<i>manotā</i> でのように。</p></div>
+</div>
+<div class="mula" id="b22">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-5-4-2">科段 3.5.5.4.2</a> <span class="pgref">pp.699–700</span></span>
+  <div class="src deva" lang="sa">एवं हि तत्र न्यायः—अग्नीषोमीये पशौ यद्यपि समुदितयोर्देवतात्वं मनोता चाग्निमात्रप्रकाशिका, तथाप्यग्नेः समवेतत्वान्मन्त्रस्य च समवेतप्रकाशनेन सर्वत्रार्थवत्वात्प्रकृतौ मन्त्रप्रयोगे सति अग्निरहितायां विकृतावूहः कर्त्तव्य इति । स चैष न्यायो वचनेन बाधितः । यत्र समुदितदेवत्ये प्रकृतौ कर्मण्यन्तरप्रकाशनेन समवेतार्थो मन्त्रो विकृतौ अन्यदेवत्ये कर्मण्यूहेन प्राप्नोति, तत्र फलिष्यति । इह तु पूर्वाधिकरणेनैवास्य न्यायस्य सिद्धत्वात्किमनेनाधिकरणेनेति । सूत्रन्तु पूर्वाधिकरणशेषत्वेनैव व्याख्येयम् । तथाहि— एवं तत्र शङ्कनीयम्—"द्विरैन्द्रवायवस्य भक्षयति द्विर्ह्येतस्य वषट्करोति" इत्यत्र हि वषट्कारोपलक्षितप्रधानभेदादेव भक्षणरूपप्रतिपत्तिभेदं वेद एव प्रतिपादयति । तेन सर्वपृष्ठायां सत्यपि द्रव्यैकत्वे प्रधानभेदात्स्विष्टकृदादिप्रतिपत्तिभेदेन भवितव्यमेवेति । तत्रेदमुपात्तम्—ऐन्द्रवायवे तु वचनात् प्रतिकर्म भक्षः स्यादिति । अस्यार्थः—नात्र प्रधानभेदहेतुकः प्रतिपत्तिहेतुभेदः प्रतिपाद्यते । किन्तर्हि ? वाचनिकं, हेत्वधिकरणे चैवंविधानां हेतुत्वस्य निराकृतत्वादिति । एवञ्च पूर्वाधिकरणशेषत्वे सति सोमभक्षसामान्यविचारमकृत्वा विशेषविचारव्यतिक्रमो न भविष्यतीति ।</div>
+  <div class="tr"><p>というのも、そこでの理は、こうである。Agni と <i>Soma</i> とへの獣では、たしかに、合わせられた二つが神格であり、<i>manotā</i> は、Agni だけを照らす。それでも、Agni は内属するから、そして、マントラは、内属するものを照らすことによって、どこでも目的をもつから、基本祭でマントラが使われるとき、Agni を欠く派生祭では、言い換えがなされるべきである、と。そしてこの理が、言葉によって取り消された。合わせられた神格をもつ基本祭で、一方を照らすことによって、意味の内属するマントラが、別の神格をもつ派生祭の行為に、言い換えによって得られるところ、そこで、［その考察は］実を結ぶだろう。</p><p>だがここでは、まさに前の論題によって、この理が成り立っているから、この論題が、何の役に立つのか。だが、経は、まさに、前の論題の残りとして説明されるべきである。すなわち、そこで、このように疑われるだろう。「『Indra と Vāyu とへのものを、二度飲む。というのも、これには、二度、<i>vaṣaṭ</i> の声をなすから』では、<i>vaṣaṭ</i> の声によってしるされた、まさに主要なものの違いから、飲むことという姿の片付けの違いを、まさにヴェーダが伝えている。だから、<i>Sarvapṛṣṭhā</i> でも、物が一つであっても、主要なものの違いから、<i>Sviṣṭakṛt</i> などの片付けの違いが、まさにあるべきである」と。</p><p>それについて、これが取り上げられた。「しかし、Indra と Vāyu とへの［杯］では、言葉から、行為ごとに、飲むことがあるだろう」と。これの意味は、こうである。ここでは、主要なものの違いを理由とする、片付けの違いが伝えられるのではない。では何か。言葉によるものである。そして、「理由」の論題（1.2.26）で、このような種類のものが理由であることは、斥けられたからである、と。</p><p>そして、このように、前の論題の残りであるとき、<i>Soma</i> を飲むことの一般の考察をなさずに、特殊の考察をするという、順序の乱れも、ないだろう。</p></div>
+</div>
+<div class="mula" id="b23">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-5-4-3">科段 3.5.5.4.3</a> <span class="pgref">p.700</span></span>
+  <div class="src deva" lang="sa">॥ इति पञ्चममैन्द्रवायवे द्विर्भक्षणाधिकरणम् ॥ ५ ॥</div>
+  <div class="tr"><p>以上、第五、Indra と風神の杯は二度飲む論題の論題</p></div>
+</div>
+</section>
+
+<section id="s4" class="wrap">
+  <div class="sec-head"><span class="sec-no">4</span><h2>ソーマの残りを飲む論題</h2><span class="sub"><span class="ia" lang="sa-Latn">some śeṣabhakṣādhikaraṇa</span> <span class="pg">経3.5.19–22・pp.700–703</span> <a href="../tautatitamatatilaka-kadan.html#k3-5-6">科段 3.5.6</a>　<a href="../tautatitamatatilaka_kaidai/zu11.html">図解</a></span></div>
+<div class="mula" id="b24">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-6">科段 3.5.6</a> <span class="pgref">p.700</span></span>
+  <div class="src deva" lang="sa">॥ अथ षष्ठं सोमे शेषभक्षाधिकरणम् ॥</div>
+  <div class="tr"><p>さて、第六、ソーマの残りを飲む論題の論題</p></div>
+</div>
+<div class="mula sutra" id="b25">
+  <span class="ref">MS 3.5.19 <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-6">科段 3.5.6</a> <span class="pgref">p.700</span></span>
+  <div class="src deva" lang="sa">सोमेऽवचनाद्भक्षो न विद्यते ॥ ३.५.१९ ॥</div>
+  <div class="tr"><p><i>Soma</i> では、言葉がないから、飲むことはない。（前主張、3.5.19）</p></div>
+</div>
+<h3 class="sh3" id="h3-5-6-1">主題と疑い</h3>
+<div class="mula" id="b26">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-6-1">科段 3.5.6.1</a> <span class="pgref">p.700</span></span>
+  <div class="src deva" lang="sa">(विषयसंशयसङ्गतयः)</div>
+  <div class="tr"><p>（主題・疑い・関連）</p></div>
+</div>
+<div class="mula" id="b27">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-6-1">科段 3.5.6.1</a> <span class="pgref">p.700</span></span>
+  <div class="src deva" lang="sa">ज्योतिष्टोमे सन्ति सोमाः । तेषु सन्देहः—किं तेषां शेषो भक्षयितव्यः ? उत नेति । दर्शपूर्णमासयोः शेषप्रतिपत्तिं विचार्येदानीं प्रसङ्गेन ज्योतिष्टोमस्य सोमशेषभक्षणरूपा प्रतिपत्तिर्विचार्यते ।</div>
+  <div class="tr"><p><i>Jyotiṣṭoma</i> に、諸々の <i>Soma</i> がある。それらについて、疑いがある。それらの残りは、飲まれるべきか、それとも、そうでないのか。</p><p>新月満月祭の、残りの片付けを考察して、いま、付随して、<i>Jyotiṣṭoma</i> の、<i>Soma</i> の残りを飲むことという姿の片付けが、考察される。</p></div>
+</div>
+<h3 class="sh3" id="h3-5-6-2">前主張：明文のあるところだけで飲む</h3>
+<div class="mula" id="b28">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-6-2">科段 3.5.6.2</a> <span class="pgref">p.701</span></span>
+  <div class="src deva" lang="sa">(पूर्वपक्षः)</div>
+  <div class="tr"><p>（前主張）</p></div>
+</div>
+<div class="mula" id="b29">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-6-2">科段 3.5.6.2</a> <span class="pgref">pp.701–702</span></span>
+  <div class="src deva" lang="sa">अत्रायं पूर्वपक्षः—यद्यपि "अल्पं जुहोति" इति वचनाद्ग्रहचमसयोरस्ति सोमशेषः, तथापि भक्षणरूपप्रतिपत्तिप्रापकोपदेशाभावान्मूलप्रकृतित्वेन चातिदेशासम्भवान्नास्ति भक्षणमिति । ननु चैन्द्रवायवे तावत् "द्विरैन्द्रवायवस्य भक्षयति" इत्युपदेशात् भक्षणं प्राप्नोतीत्युक्तमेव । एवमन्यत्रापि भक्षणप्रतिपादकलिङ्गदर्शनमस्ति—"सर्वतः परिहारमाश्विनं भक्षयति" इति । अत्र प्राप्तभक्षणानुवादेन सर्वतः परिहारलक्षणं भक्षणस्य निःशेषत्वं विधीयते । तथा "भक्षिताप्यायितांश्चमसान्दक्षिणस्यावलम्बे हविर्द्धाने सादयन्ति" इत्यत्रापि प्राप्तभक्षणानुवादेन चमसस्य हविर्द्धानदक्षिणदेशासादनं विधीयते । एकदेशस्थमपि च लिङ्गं स्थालीपुलाकन्यायेन सर्वत्र प्रापकमस्ति । अतोऽस्ति सर्वत्रैव भक्षणमिति । तदुक्तं सूत्रकृता'स्याद्वान्यर्थदर्शनात्' इति । मैवम्; प्रमाणान्तरावगतार्थद्योतकं लिङ्गम्, न तु प्रापकम् । न चात्र प्रमाणान्तरं प्रापकमस्तीति न भक्षणमिति । अथ प्रापकप्रमाणाभावादेव तान्येव वचनान्यङ्गताविशिष्टविधानाद्भक्षणप्रापकाणि, तथापि यथोपदेशमेव भक्षणं न सर्वत्र । तदुक्तं सूत्रकृता —'वचनान्यपूर्वत्वात् तस्माद्यथोपदेशं स्युः' इति । यत्त्वापाततः सिद्धान्तसूत्रत्वेनैवैतत्सूत्रं भाष्ये प्रतिभाति, न तत्तथैव ग्राह्यम् । किन्तु वार्त्तिकानुसारेण भाष्यमप्यवहितैः पूर्वपक्षानुगुणत्वेनैव कार्यमिति । अतो यावद्वचनमेव सोमभक्षणमिति । एवं प्राप्तेऽभिधीयते— चमसेषु समाख्यानात् संयोगस्य तन्निमित्तत्वात् ॥ ३.५.२२ ॥</div>
+  <div class="tr"><p>ここでの前主張は、こうである。たしかに、「少しを献供する」という言葉から、杯と木椀とには、<i>Soma</i> の残りがある。それでも、飲むことの姿の片付けを得させる教示がないから、また、根本の基本祭なので、類推適用も、ありえないから、飲むことはない。</p><p>【問】まず、Indra と Vāyu とへのものでは、「Indra と Vāyu とへのものを、二度飲む」という教示から、飲むことが得られる、と、まさに述べられた。同じように、ほかの所でも、飲むことを伝える徴証が見られる。「<i>Aśvin</i> へのものを、四方に回して飲む」と。ここでは、得られている飲むことの再言によって、四方に回すという特徴の、飲むことの、残りのないことが、規定される。同じように、「飲まれて、満たされた木椀を、南の <i>havirdhāna</i> の車の［轅の］垂れた所に置く」でも、得られている飲むことの再言によって、木椀を、<i>havirdhāna</i> の南の場所に置くことが規定される。そして、一箇所にある徴証も、「釜の飯の一粒」の理によって、どこでも、［飲むことを］得させる。だから、まさにどこでも、飲むことがある。そのことが、経の作者によって言われた。「あるいは、あるだろう。ほかの意味が見られるから」（3.5.20）と。</p><p>【答】そうではない。徴証は、別の認識根拠から理解された意味を示すものであって、得させるものではない。そしてここには、得させる、別の認識根拠はない。だから、飲むことはない。</p><p>もし、「得させる認識根拠がないことこそから、まさにそれらの言葉が、補助要素であることに限定された［飲むこと］の規定によって、飲むことを得させる」というなら、それでも、まさに教示の通りにだけ、飲むことがあり、どこにもではない。そのことが、経の作者によって言われた。「［それらは］言葉である。前になかったから。だから、教示の通りであろう」（3.5.21）と。</p><p>一方、一見すると、<i>Bhāṣya</i> では、まさに定説の経として、この経が見えること、それは、まさにその通りに取られるべきではない。そうではなく、<i>Vārttika</i> に従って、注意深い人々によって、<i>Bhāṣya</i> も、まさに前主張に沿うものとして、解されるべきである。だから、まさに言葉のある限りだけ、<i>Soma</i> を飲む。このようになったとき、言われる。</p><p class="sl">「木椀には〔飲むことがある〕。名称から。〔名称との〕結びつきは、それを機縁とするから」（定説、3.5.22）</p></div>
+</div>
+<h3 class="sh3" id="h3-5-6-3">定説：木椀には、名称による飲用がある</h3>
+<div class="mula" id="b30">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-6-3">科段 3.5.6.3</a> <span class="pgref">p.702</span></span>
+  <div class="src deva" lang="sa">(सिद्धान्तः)</div>
+  <div class="tr"><p>（定説）</p></div>
+</div>
+<div class="mula" id="b31">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-6-3">科段 3.5.6.3</a> <span class="pgref">p.702</span></span>
+  <div class="src deva" lang="sa">अयमभिप्रायः—भवेदेवं यद्यत्र समाख्यादिभेदभिन्नः सर्वत्रैवोपदेशो भक्षणस्य प्रापको न भवेत् । तथा हि—चमसेषु तावत् "प्रैतु होतुः चमसः प्र ब्रह्मणः प्रोद्गातृणां प्रयजमानस्य" इत्येवमादिकाः प्रैषगतास्समाख्याः सन्ति । चमससमाख्याश्चादनार्थस्य चमुधातोः प्रयोगादद्यते अस्मिन्नित्यर्थे भवन्ति । न च प्रैषवैलायां तत्र चमनं भूतं वर्तमानं वोपलभ्यत इति पारिशेष्याद्भविष्यच्चमनप्रतिपादक एवोपदेशोऽनुमीयते । "अल्पं जुहोति" इति दर्शनात् सोमशेषवन्तश्चमसाः प्रेषिता इति तस्यैवापेक्षिता प्रतिपत्तिरिति शेषस्य भक्षणं गम्यते । न च होत्रादीनामेव चमसिनां होत्रादिसम्बन्धेनैव समाख्यादर्शनात् । किञ्च यदि प्र यजमानस्येति समाख्यया यजमानस्य शेषभक्षणं प्राप्यते, तदा "यदि राजन्यं वैश्यं वा याजयेत् स यदि सोमं बिभक्षयिषेत्" इत्यत्र फलचमसविधौ "न सोमम्" इति सोमभक्षणप्रतिषेधसङ्कीर्तनं नावकल्पेत समाख्याव्यतिरिक्तस्य यजमानचमसे भक्षणप्रापकस्याभावात् । तस्मादस्ति चमसेषु समाख्यया भक्षणमिति सिद्धम् ।</div>
+  <div class="tr"><p>この考えは、こうである。もし、ここで、名称などの違いによって分けられた、まさにどこでも、飲むことの教示が、得させるものでないなら、そうであろう。すなわち、まず、木椀には、「<i>Hotṛ</i> の木椀は前へ出よ、<i>Brahman</i> の［木椀は］前へ、<i>Udgātṛ</i> たちの［木椀は］前へ、祭主の［木椀は］前へ」などの、指示にある名称がある。そして、「木椀（<i>camasa</i>）」という名称は、食べることを意味とする <i>cam</i> という語根が使われていることから、「これにおいて食べ［飲み］される」という意味である。そして、指示の時に、そこには、過去の、あるいは現在の、飲むことは、得られないから、残るところによって、まさに、未来の飲むことを伝える教示が、推論される。「少しを献供する」が見られるから、<i>Soma</i> の残りをもつ木椀が、［前へ出るように］指示されたから、まさにそれの片付けが求められる。だから、残りを飲むことが理解される。</p><p>また、［それは、］まさに <i>Hotṛ</i> 祭官などの、木椀をもつ人々のものである。まさに <i>Hotṛ</i> 祭官などとの結びつきによって、名称が見られるからである。</p><p>さらに、もし、「祭主の［木椀は］前へ」という名称によって、祭主に、残りを飲むことが得られるなら、そのときには、「もし、クシャトリヤか、あるいはヴァイシャに祭らせるなら、もし、かれが <i>Soma</i> を飲むことを望むなら」という、果実の木椀の規定において、「<i>Soma</i> を、ではなく」と、<i>Soma</i> を飲むことの禁止を述べることが、成り立たないことは［ない］。名称を離れては、祭主の木椀で、飲むことを得させるものがないからである。だから、木椀には、名称によって、飲むことがある、と成り立った。</p></div>
+</div>
+<h3 class="sh3" id="h3-5-6-4">論題の効用と経の語釈</h3>
+<div class="mula" id="b32">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-6-4">科段 3.5.6.4</a> <span class="pgref">p.703</span></span>
+  <div class="src deva" lang="sa">प्रयोजनम्—पूर्वपक्षे यदि यावद्वचनं भक्षणं तदा न होत्रादीनां चमसेषु भक्षणम् । सिद्धान्ते तु समाख्यया होत्रादीनां भक्षणमिति । सूत्रन्तु—समाख्याबलाच्चमसेष्वस्ति शेषभक्षणं समाख्यया भक्षणं संयोगनिमित्तत्वादिति ।</div>
+  <div class="tr"><p>［この論題の］効用。前主張では、もし、言葉のある限り飲むなら、そのときには、<i>Hotṛ</i> 祭官などは、木椀で飲まない。一方、定説では、名称によって、<i>Hotṛ</i> 祭官などが飲む。経は次の通り。名称の力から、木椀には、残りを飲むことがある。名称によって、飲むことが、結びつきの機縁だからである、と。</p></div>
+</div>
+<div class="mula" id="b33">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-6-4">科段 3.5.6.4</a> <span class="pgref">p.703</span></span>
+  <div class="src deva" lang="sa">॥ इति षष्ठं सोमे शेषभक्षप्रतिपादनाधिकरणम् ॥ ६ ॥</div>
+  <div class="tr"><p>以上、第六、ソーマの残りを飲む論題の論題</p></div>
+</div>
+</section>
+
+<section id="s5" class="wrap">
+  <div class="sec-head"><span class="sec-no">5</span><h2>Udgātṛ 祭官たちが飲む論題</h2><span class="sub"><span class="ia" lang="sa-Latn">sasubrahmaṇyodgātṛbhakṣādhikaraṇa</span> <span class="pg">経3.5.23–26・pp.703–706</span> <a href="../tautatitamatatilaka-kadan.html#k3-5-7">科段 3.5.7</a>　<a href="../tautatitamatatilaka_kaidai/zu11.html">図解</a></span></div>
+<div class="mula" id="b34">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-7">科段 3.5.7</a> <span class="pgref">p.703</span></span>
+  <div class="src deva" lang="sa">॥ अथ सप्तमं ससुब्रह्मण्योद्गातृभक्षाधिकरणम् ॥</div>
+  <div class="tr"><p>さて、第七、Udgātṛ 祭官たちが飲む論題の論題</p></div>
+</div>
+<div class="mula sutra" id="b35">
+  <span class="ref">MS 3.5.23 <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-7">科段 3.5.7</a> <span class="pgref">p.703</span></span>
+  <div class="src deva" lang="sa">उद्गातृचमसमेकः श्रुतिसंयोगात् ॥ ३.५.२३ ॥</div>
+  <div class="tr"><p><i>Udgātṛ</i> の木椀は、一人が〔飲む〕。明言と結びつくから。（前主張一、3.5.23）</p></div>
+</div>
+<h3 class="sh3" id="h3-5-7-1">主題と疑い</h3>
+<div class="mula" id="b36">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-7-1">科段 3.5.7.1</a> <span class="pgref">p.703</span></span>
+  <div class="src deva" lang="sa">(विषयसंशयसङ्गतयः)</div>
+  <div class="tr"><p>（主題・疑い・関連）</p></div>
+</div>
+<div class="mula" id="b37">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-7-1">科段 3.5.7.1</a> <span class="pgref">p.703</span></span>
+  <div class="src deva" lang="sa">अस्ति ज्योतिष्टोमः—"ज्योतिष्टोमेन स्वर्गकामो यजेत" इति । तत्रास्ति प्रैषः—"प्रैतु होतुश्चमसः प्र ब्रह्मणः प्रोद्गातृणाम्" इति । अत्र समाख्यानाद्भक्ष इत्युक्तम् । तत्र सन्देहः— किमेक एव चमसमुद्गोता भक्षयेत् ? उत सर्वे भक्षयेयुः ? अथ वा सुब्रह्मण्यवर्जिताश्छन्दोगा भक्षयेयुः ? अथवा सह सुब्रह्मण्येन ? इति । समाख्यानिमित्तं भक्षणं प्रतिपाद्येदानीं प्रसङ्गात् तद्गतविशेषश्चिन्त्यते । अत्र बहुवचनश्रुतेः प्रकृतिप्रत्ययविसंवादेन सन्देहः । प्रोद्गातृणामित्यस्यैव विचारविषयत्वम् ।</div>
+  <div class="tr"><p><i>Jyotiṣṭoma</i> がある。「天界を望む者は、<i>Jyotiṣṭoma</i> によって祭るべし」と。そこに、指示がある。「<i>Hotṛ</i> の木椀は前へ出よ、<i>Brahman</i> の［木椀は］前へ、<i>Udgātṛ</i> たちの［木椀は］前へ」と。ここで、名称から、飲むことがある、と述べられた。そこに疑いがある。まさに一人の <i>Udgātṛ</i> 祭官が、木椀を飲むべきか。それとも、すべての者が飲むべきか。あるいは、<i>Subrahmaṇya</i> 祭官を除いた、<i>chandoga</i>（『サーマ・ヴェーダ』の祭官）たちが飲むべきか。あるいは、<i>Subrahmaṇya</i> 祭官とともにか。</p><p>名称を機縁とする、飲むことを説明して、いま、付随して、それにある特殊が考察される。ここでは、複数形が聞かれるから、語幹と接尾辞との食い違いによって、疑いがある。まさに「<i>Udgātṛ</i> たちの［木椀は］前へ」というこれが、考察の対象である。</p></div>
+</div>
+<h3 class="sh3" id="h3-5-7-2">第一の前主張：Udgātṛ 一人が飲む</h3>
+<div class="mula" id="b38">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-7-2">科段 3.5.7.2</a> <span class="pgref">p.703</span></span>
+  <div class="src deva" lang="sa">(पूर्वपक्षः)</div>
+  <div class="tr"><p>（前主張）</p></div>
+</div>
+<div class="mula" id="b39">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-7-2">科段 3.5.7.2</a> <span class="pgref">pp.703–704</span></span>
+  <div class="src deva" lang="sa">अत्रायं पूर्वपक्षः—उद्गातृणामिति बहुवचनं श्रूयते । एकश्चोद्गाता, "उद्गातारं वृणीत" इति वचनात् । तत्र प्रकृतिप्रत्यययोरन्यतरार्थपरित्यागेऽवश्यकर्त्तव्ये संख्यायाः संख्येयगुणभूतत्वाद् 'गुणे त्वन्याय्यकल्पनैकदेशत्वात्' इति न्यायेन प्रातिपदिकार्थासम्भविनो बहुत्वस्याविवक्षितत्वादुद्गातृश्रुतिसंयोगादुद्गातृचमसे एक एवोद्गाता भक्षयेदिति । अथवा पाशमन्त्रप्रकरणे बहुत्वं न केनचित्प्रकारेणास्तीत्यविवक्षा युक्ता । इह तु प्रकरणे ऋत्विजो बहवः सन्त्येव । शक्नोति चोद्गातृशब्द एककर्मसम्बन्धद्वारेण तान् भक्षयितुम् । अतो लक्षणायामुपपद्यमानायां नाविवक्षा बहुत्वस्येति उद्गातृशब्दस्य सर्वर्त्विक्संयोगात् सर्व एव भक्षयेयुः । तदुक्तं सूत्रकृता — 'सर्वे वा संयोगात्' (३.५.२४) इति ।</div>
+  <div class="tr"><p>ここでの前主張は、こうである。「<i>Udgātṛ</i> たちの」という複数形が聞かれる。そして、<i>Udgātṛ</i> 祭官は一人である。「<i>Udgātṛ</i> 祭官を選べ」という言葉からである。そこで、語幹と接尾辞との、どちらか一方の意味を捨てることが、必ずなされなければならないとき、数は、数えられるものに従属するから、「しかし、従属するものに、理にかなわない想定がある。一部分であるから」（9.3.15）という理によって、語幹の意味には、ありえない、多数であることは意図されないから、「<i>Udgātṛ</i>」という明言と結びつくから、<i>Udgātṛ</i> の木椀を、まさに一人の <i>Udgātṛ</i> 祭官が飲むべし、と。</p><p>あるいは、縄のマントラの文脈では、多数であることは、どのようにしてもないから、意図されないことは正しい。だがここでは、文脈に、多くの祭官が、まさにいる。そして、「<i>Udgātṛ</i>」という語は、一つの行為との結びつきを通して、かれらを［間接表示する］ことができる。だから、間接表示が成り立つとき、多数であることが意図されないことはない。だから、「<i>Udgātṛ</i>」という語は、すべての祭官と結びつくから、まさにすべての者が飲むべきである。そのことが、経の作者によって言われた。「あるいは、すべての者が。結びつきから」（3.5.24）と。</p></div>
+</div>
+<h3 class="sh3" id="h3-5-7-4">第三の前主張：歌う三人が飲む</h3>
+<div class="mula" id="b40">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-7-4">科段 3.5.7.4</a> <span class="pgref">p.704</span></span>
+  <div class="src deva" lang="sa">अथवा श्रुतिवृत्तौ सम्भवन्त्यां लक्षणाया अयोगात् । सम्भवति चात्रोद्गायन्तीत्युद्गानसंयोगादुद्गानशब्दाभिधेयास्त्रयः—उद्गाता प्रस्तोता प्रतिहर्ता चेति । तेन सुब्रह्मण्यस्य गानयोगाभावात्तद्विवर्जितास्त्रय एव बहुत्वसंयोगाद्भक्षयेयुः । तदुक्तं सूत्रकारेण—'तत्संयोगाद्बहुश्रुतेः' इति । तस्मादसुब्रह्मण्यास्त्रय एव स्तोत्रकारिणो भक्षेयुरिति । एवं प्राप्तेऽभिधीयते — सर्वे तु वेदसंयोगात्कारणादेकदेशः स्यात् ॥ ३.५.२६ ॥</div>
+  <div class="tr"><p>あるいは、明言の働きが、ありうるとき、間接表示は合わないから［、これも正しくない］。そしてここでは、「高く歌う（<i>udgāyanti</i>）」と、高く歌うことと結びつくから、「高く歌う者」という語によって表示されるべき者は、三人が、ありうる。<i>Udgātṛ</i>、<i>Prastotṛ</i>、<i>Pratihartṛ</i> である。だから、<i>Subrahmaṇya</i> 祭官は、歌うことと結びつかないから、それを除いた、まさに三人が、多数であることと結びつくから、飲むべきである。そのことが、経の作者によって言われた。「それとの結びつきから、多数が聞かれるから」（3.5.25）と。だから、<i>Subrahmaṇya</i> 祭官でない、讃歌をなす、まさに三人が飲むべきである。このようになったとき、言われる。</p><p class="sl">「しかし、すべての者が。ヴェーダと結びつくから。原因によって、一部分がある」（定説、3.5.26）</p></div>
+</div>
+<h3 class="sh3" id="h3-5-7-5">定説（註釈による）：Subrahmaṇya を含む四人が飲む</h3>
+<div class="mula" id="b41">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-7-5">科段 3.5.7.5</a> <span class="pgref">pp.704–705</span></span>
+  <div class="src deva" lang="sa">अयमभिप्रायः—भवेदेवं यद्युद्गाननिमित्तोऽयमुद्गातृशब्दस्तेषु वर्तितुमर्हति । तथा हि—एक एवोद्गाता द्वौ गातारौ । गानं हि लोकवेदसाधारणं गीतिमात्रम् । उद्गानन्तु द्वितीया साम्नो भक्तिरुत्पूर्वस्य गायतेरर्थः । तच्चैक एवोद्गाता करोति । गानमात्रं प्रस्तोतृप्रतिहर्तारौ । तेन गानयोगस्याव्यापित्वात्र तत्रिमित्तत्वम् । वेदसंयोगनिमित्त एवायं छन्दोगप्रवचनं ह्यौद्गात्रशब्देनाभिधीयते । तेन ये तस्योद्गातार इति औदमेधिन्यायेनानुमीयन्ते छन्दोगप्रवचनात् सहसुब्रह्मण्याश्चत्वार एवेति, त एव भक्षयन्तीति सिद्धम् ।</div>
+  <div class="tr"><p>この考えは、こうである。もし、この「<i>Udgātṛ</i>」という語が、高く歌うことを機縁として、かれらに働くことができるなら、そうであろう。すなわち、<i>Udgātṛ</i> 祭官は、まさに一人であり、［ほかの］二人は、歌う者である。というのも、「歌うこと」は、世間とヴェーダとに共通の、歌唱だけである。だが、「高く歌うこと（<i>udgāna</i>）」は、<i>sāman</i> の第二の部分であり、<i>ud</i> を前にもつ「歌う」の意味である。そしてそれは、まさに一人の <i>Udgātṛ</i> 祭官がなす。歌うことだけを、<i>Prastotṛ</i> 祭官と <i>Pratihartṛ</i> 祭官とが［なす］。だから、［高く］歌うことの結びつきは、行きわたらないから、それを機縁とするのではない。</p><p>これは、まさに、ヴェーダとの結びつきを機縁とする。というのも、<i>chandoga</i> の聖典が、「<i>Audgātra</i>」という語によって表示される。だから、「それの［学習者である］者たちが、<i>Udgātṛ</i> たちである」と、<i>Audamedhi</i> の理によって推論される者は、<i>chandoga</i> の聖典から、<i>Subrahmaṇya</i> 祭官をともなう、まさに四人である。だから、まさにかれらが飲む、と成り立った。</p></div>
+</div>
+<div class="mula" id="b42">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-7-5-1">科段 3.5.7.5.1</a> <span class="pgref">pp.705–706</span></span>
+  <div class="src deva" lang="sa">प्रयोजनम् – पक्षोक्तम् । सूत्रन्तु—सर्व एव ससुब्रह्मण्याश्छन्दोगाः प्रवचनवेदसंयोगात् भक्षयेयुः । यत्र तु "विनिषद्य उद्गातारः साम्ना स्तुवन्ति" इत्यादौ सुब्रह्मण्यवर्जितानां स्तोत्रकारिणां ग्रहणम्, तत्र सुब्रह्मण्यस्तोत्रसंयोगाभावः कारणम् । स हि सुब्रह्मण्यामृचं कृत्वैव कर्मदेशान्निर्गतः । तदिदमुक्तम्— कारणादेकदेशे स्यादिति । न चैतद्युक्तम् । औदमेधिन्यायस्यावेष्ट्यधिकरण एव—निराकृतत्वात् । तत्र— हि—उदमेधिपीतो उदमेघ इत्यनुशासनाभावेन औदमेध्युदमेघयोः प्रमाणान्तरप्रसिद्धत्वाद्भवतु यथाकथञ्चित् प्रकृत्यनुमानम् । इह चोद्गातृत्वस्याप्रसिद्धत्वाद्यथानुशासनमेव शब्दार्थोऽनुगन्तव्यः । स्मरन्ति चोद्गातुरिदमित्यण्प्रत्ययं, न तु तस्य कर्तेति प्रत्ययलोपम् । अतो न युक्तमेतदित्यन्यथा व्याख्यायते । तथा हि—यथा जातिनिमित्तो राजा तद्योगाद्राज्यम् । तद्योगाद्ब्राह्मणादिषु गौणो राजशब्दः, तथात्रापे वरणनिमित्त एवोद्गाता, तत्संयोगात् प्रवचनमौद्गात्रम् । तद्योगाच्च प्रस्तोत्रादिषु चतुर्ष्वपि गौण एवोद्गातृशब्दः । तत्र चतुर्णामेव भक्षणे प्राप्ते सुब्रह्मणस्य सदपि अन्तर्वेद्याच्च भक्षणकाले सन्निधानाभावात्ताद्व्यतिरिक्ता एव भक्षयेयुः । न चायं कर्तृसंस्कारः, येन यत्र सुब्रह्मण्योऽस्ति तत्रैव नीत्वा दीयेत । शेषसंस्कारो ह्यसौ । तस्य च तदितरभक्षणेनापि सिद्धत्वाद्बहुवचनञ्च कपिञ्जलन्यायेन त्रिष्वेव चरितार्थमिति ।</div>
+  <div class="tr"><p>［この論題の］効用は、［それぞれの］立場に述べられた。経は次の通り。<i>Subrahmaṇya</i> 祭官をともなう、まさにすべての <i>chandoga</i> たちが、聖典であるヴェーダと結びつくから、飲むべきである。一方、「<i>Udgātṛ</i> たちは、坐って、<i>sāman</i> によって称える」などで、<i>Subrahmaṇya</i> 祭官を除いた、讃歌をなす者たちが取られるところ、そこでは、<i>Subrahmaṇya</i> 祭官が、讃歌と結びつかないことが原因である。というのも、かれは、<i>Subrahmaṇyā</i> の詩句をなすと、まさに行為の場所から出て行く。それが、「原因によって、一部分に」と述べられた、と。</p><p>そしてこれは、正しくない。<i>Audamedhi</i> の理は、まさに <i>Aveṣṭi</i> の論題（2.3.3）で、斥けられたからである。というのも、そこでは、「<i>Audamedhi</i> の父が <i>Udamegha</i> である」という［逆の］教示がないことによって、［それでも］<i>Audamedhi</i> と <i>Udamegha</i> とは、別の認識根拠から周知であるから、どうにかして、もとの形の推論があるとしてもよい。だがここでは、「<i>Udgātṛ</i>」であることは周知でないから、まさに［文法の］教示の通りに、語の意味が理解されなければならない。そして、「<i>Udgātṛ</i> の、これ」と、<i>aṇ</i> 接尾辞を伝えるが、「それの行為者」と、接尾辞の脱落を［伝えてい］ない。だから、これは正しくないから、別のしかたで説明される。</p><p>すなわち、王は種類を機縁とし、それとの結びつきから、王権があり、それとの結びつきから、バラモンなどに、派生的意味の「王」という語があるように、ここでも、まさに選ばれることを機縁とする者が <i>Udgātṛ</i> 祭官であり、それとの結びつきから、聖典が「<i>Audgātra</i>」であり、そして、それとの結びつきから、<i>Prastotṛ</i> 祭官など、四人のすべてに、まさに派生的意味の「<i>Udgātṛ</i>」という語がある。</p><p>そこで、まさに四人が飲むことが得られたとき、<i>Subrahmaṇya</i> 祭官は、［権利が］あっても、祭壇の内に……飲む時に、近くにいないから、まさにそれ以外の者たちが、飲むべきである。また、これは、行為者の浄化ではない。それによって、<i>Subrahmaṇya</i> 祭官のいる、まさにその所に［<i>Soma</i> を］もって行って、与えられるような［ことはない］。というのも、それは、残りの浄化である。そして、それは、かれ以外の者が飲むことによっても、成り立つから、また、複数形は、<i>Kapiñjala</i> の理によって、まさに三人で目的を果たすからである。</p></div>
+</div>
+<div class="mula" id="b43">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-7-7-1">科段 3.5.7.7.1</a> <span class="pgref">p.706</span></span>
+  <div class="src deva" lang="sa">सूत्रन्तु— सर्व एवोद्गातृशब्देनाभिधीयन्ते, न स्तोत्रकारिण एव, तेषामप्यसन्निधानात्कारणादेकदेशे सुब्रह्मण्यवर्जितोद्गातृतृतीये भक्षः स्यादिति ।</div>
+  <div class="tr"><p>経は次の通り。まさにすべての者が、「<i>Udgātṛ</i>」という語によって表示され、讃歌をなす者だけではない。［だが、<i>Subrahmaṇya</i> 祭官は］近くにいないという「原因によって」、「一部分に」、つまり、<i>Subrahmaṇya</i> 祭官を除いた、三人の <i>Udgātṛ</i> たちに、飲むことがあるだろう、と。</p></div>
+</div>
+<div class="mula" id="b44">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-7-7-1">科段 3.5.7.7.1</a> <span class="pgref">p.706</span></span>
+  <div class="src deva" lang="sa">॥ इति सप्तमं ससुब्रह्मण्योद्गातृभक्षाधिकरणम् ॥ ७ ॥</div>
+  <div class="tr"><p>以上、第七、Udgātṛ 祭官たちが飲む論題の論題</p></div>
+</div>
+</section>
+
+<section id="s6" class="wrap">
+  <div class="sec-head"><span class="sec-no">6</span><h2>Grāvastut がソーマを飲む論題</h2><span class="sub"><span class="ia" lang="sa-Latn">grāvastutaḥ somabhakṣādhikaraṇa</span> <span class="pg">経3.5.27–30・pp.706–708</span> <a href="../tautatitamatatilaka-kadan.html#k3-5-8">科段 3.5.8</a>　<a href="../tautatitamatatilaka_kaidai/zu11.html">図解</a></span></div>
+<div class="mula" id="b45">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-8">科段 3.5.8</a> <span class="pgref">p.706</span></span>
+  <div class="src deva" lang="sa">॥ अथाष्टमं ग्रावस्तुतस्सोमभक्षाधिकरणम् ॥</div>
+  <div class="tr"><p>さて、第八、Grāvastut がソーマを飲む論題の論題</p></div>
+</div>
+<div class="mula sutra" id="b46">
+  <span class="ref">MS 3.5.27 <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-8">科段 3.5.8</a> <span class="pgref">p.706</span></span>
+  <div class="src deva" lang="sa">ग्रावस्तुतो भक्षो न विद्यतेऽनाम्नानात् ॥ ३.५.२७ ॥</div>
+  <div class="tr"><p><i>Grāvastut</i> 祭官には、飲むことはない。誦え伝えられていないから。（前主張、3.5.27）</p></div>
+</div>
+<h3 class="sh3" id="h3-5-8-1">主題と疑い</h3>
+<div class="mula" id="b47">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-8-1">科段 3.5.8.1</a> <span class="pgref">p.706</span></span>
+  <div class="src deva" lang="sa">ज्योतिष्टोमे ग्रावस्तुत्रामा होतृपुरुषः । तत्र सन्देहः— किं स सोमं भक्षयेदुत नेति । समाख्यानिमित्तं भक्षणं निरूप्येदानीं वाचनिकमेव भक्षणं निरूप्यते ।</div>
+  <div class="tr"><p><i>Jyotiṣṭoma</i> に、<i>Grāvastut</i> という名の、<i>Hotṛ</i> 祭官の［組の］人がいる。そこに疑いがある。かれは、<i>Soma</i> を飲むべきか、それとも、そうでないのか。</p><p>名称を機縁とする、飲むことを論定して、いま、まさに言葉による飲むことが論定される。</p></div>
+</div>
+<h3 class="sh3" id="h3-5-8-2">前主張：飲まない。「全員」は木椀をもつ者に限られる</h3>
+<div class="mula" id="b48">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-8-2">科段 3.5.8.2</a> <span class="pgref">p.706</span></span>
+  <div class="src deva" lang="sa">(पूर्वपक्षः)</div>
+  <div class="tr"><p>（前主張）</p></div>
+</div>
+<div class="mula" id="b49">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-8-2">科段 3.5.8.2</a> <span class="pgref">pp.706–707</span></span>
+  <div class="src deva" lang="sa">अत्रायं पूर्वपक्षः— न तावद् ग्रावस्तुतो भक्षणप्रतिपादकं विशेषवचनमस्ति । नापि "यथाचमसमन्यांश्चमसांश्चमसिनो भक्षयन्ति, अथैतस्य हारियोजनस्य सर्व एव लिप्सन्ते" इति सामान्यवचनेन हारियोजनपात्रे ग्रावस्तुतोऽपि भक्षणप्राप्तिः, तस्य चमसिमात्रभक्षणविधायकत्वात् । तथा हि—एकमिदं वाक्यं प्रतीयते । अस्यार्थः— यथाचमसमन्यांश्चमसानेकैकंचमसिनो भक्षयन्ति, अथैतस्मिन् हारियोजने सर्व एव चमसिनो भक्षयन्तीति । तस्मात् स्ववाक्यावगतचमसिविशेषितत्वात् सर्वशब्दस्य न ऋत्विङ्मात्रविषयत्वम् । अतो नास्ति ग्रावस्तुतो भक्ष इति । एवं प्राप्तेऽभिधीयते— सर्वेषां वा तद्विधित्वात्तदर्था चमसिश्रुतिः ॥ ३.५.३० ॥</div>
+  <div class="tr"><p>ここでの前主張は、こうである。まず、<i>Grāvastut</i> 祭官が飲むことを伝える、特殊の言葉はない。また、「木椀をもつ人々は、ほかの木椀を、［それぞれの］木椀に応じて飲む。そして、この <i>Hāriyojana</i> を、まさにすべての者が得ようとする」という一般の言葉によって、<i>Hāriyojana</i> の器で、<i>Grāvastut</i> 祭官にも、飲むことが得られるのでもない。それは、木椀をもつ人々だけが飲むことを規定するからである。すなわち、これは、一つの文と認識される。これの意味は、こうである。「木椀をもつ人々は、ほかの木椀を、木椀に応じて、一つずつ飲む。そして、この <i>Hāriyojana</i> では、木椀をもつ、まさにすべての人々が飲む」と。</p><p>だから、「すべての」という語は、自らの文から理解された、木椀をもつ人々によって限定されているから、祭官一般を対象としない。だから、<i>Grāvastut</i> 祭官には、飲むことはない。このようになったとき、言われる。</p><p class="sl">「あるいは、すべての者に。それの規定であるから。木椀をもつ者が聞かれるのは、それ〔の称賛〕のためである」（定説、3.5.30）</p></div>
+</div>
+<h3 class="sh3" id="h3-5-8-3">定説：飲む。「全員」は祭官すべてを指す</h3>
+<div class="mula" id="b50">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-8-3">科段 3.5.8.3</a> <span class="pgref">p.707</span></span>
+  <div class="src deva" lang="sa">(सिद्धान्तः)</div>
+  <div class="tr"><p>（定説）</p></div>
+</div>
+<div class="mula" id="b51">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-8-3">科段 3.5.8.3</a> <span class="pgref">pp.707–708</span></span>
+  <div class="src deva" lang="sa">अयमभिप्रायः—भवेदेवं यदि चमसिभिः सर्वशब्दस्यार्थो विशेष्येत । तथा हि—सर्वत्रैवायं सर्वशब्दोऽधिकारविशेषितो न विशेषान्तरमपेक्षते । यथा अस्मिन् भोज्ये सर्वे भुक्तवन्त इति । अधिकृताश्च सर्व एव ऋत्विजः । अतस्तैरेवायं निराकाङ्क्षः सर्वशब्दो न विशेषणान्तरमपेक्षते । न च चमसिपदस्यार्थवत्वाय चमसिभिः सर्वशब्दस्यार्थो विशेष्यत इति वाच्यम् । तस्योभयथापि हारियोजनश्रुत्यर्थतयैवार्थवत्वात्, श्रुतिसङ्कोचप्रसङ्गाच्च । तदयं वचनार्थः—यथाचमसमन्यांश्चममसांश्चमसिनो भक्षयन्ति, हारियोजने पुनः सर्व एवर्त्विजश्चमसिनोऽचमसिनश्च भक्षयन्तीति । अतोऽस्ति हारियोजने ग्रावस्तुतोऽपि भक्ष इति सिद्धम् ।</div>
+  <div class="tr"><p>この考えは、こうである。もし、木椀をもつ人々によって、「すべての」という語の意味が限定されるなら、そうであろう。すなわち、まさにどこでも、この「すべての」という語は、主題によって限定されて、別の限定を求めない。たとえば、「この食事で、すべての者が食べた」のように。そして、資格づけられているのは、まさにすべての祭官である。だから、まさにかれらによって、求めのなくなった、この「すべての」という語は、別の限定するものを求めない。</p><p>また、「『木椀をもつ者』という語が目的をもつために、木椀をもつ人々によって、『すべての』という語の意味が限定される」と言ってはならない。それは、どちらにしても、まさに <i>Hāriyojana</i> の聞かれることの［称賛の］ためであることによって、目的をもつから、また、明言が狭められることに陥るからである。</p><p>だから、言葉の意味は、こうである。「木椀をもつ人々は、ほかの木椀を、木椀に応じて飲む。だが、<i>Hāriyojana</i> では、木椀をもつ者も、木椀をもたない者も、まさにすべての祭官が飲む」と。だから、<i>Hāriyojana</i> では、<i>Grāvastut</i> 祭官にも、飲むことがある、と成り立った。</p></div>
+</div>
+<div class="mula" id="b52">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-8-3">科段 3.5.8.3</a> <span class="pgref">p.708</span></span>
+  <div class="src deva" lang="sa">सूत्रन्तु— सर्वेषामेव ऋत्विजां हारियोजने भक्षविधानादस्ति ग्रावस्तुतोऽपि भक्षः । चमसिश्रुतिस्तु हारियोजनस्तुत्यर्था न तु सर्वशब्दविशेषणार्थेति ।</div>
+  <div class="tr"><p>経は次の通り。まさにすべての祭官に、<i>Hāriyojana</i> で、飲むことが規定されるから、<i>Grāvastut</i> 祭官にも、飲むことがある。だが、木椀をもつ者が聞かれるのは、<i>Hāriyojana</i> の称賛のためであって、「すべての」という語を限定するためではない、と。</p></div>
+</div>
+<div class="mula" id="b53">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-8-3">科段 3.5.8.3</a> <span class="pgref">p.708</span></span>
+  <div class="src deva" lang="sa">॥ इत्यष्टमं ग्रावस्तुतस्सोमभक्षाधिकरणम् ॥ ८ ॥</div>
+  <div class="tr"><p>さて、第八、Grāvastut がソーマを飲む論題の論題</p></div>
+</div>
+</section>
+
+<section id="s7" class="wrap">
+  <div class="sec-head"><span class="sec-no">7</span><h2>Vaṣaṭ を唱える者の最初の飲用の論題</h2><span class="sub"><span class="ia" lang="sa-Latn">vaṣaṭkartuḥ prathamabhakṣādhikaraṇa</span> <span class="pg">経3.5.31・pp.708–710</span> <a href="../tautatitamatatilaka-kadan.html#k3-5-9">科段 3.5.9</a>　<a href="../tautatitamatatilaka_kaidai/zu11.html">図解</a></span></div>
+<div class="mula" id="b54">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-9">科段 3.5.9</a> <span class="pgref">p.708</span></span>
+  <div class="src deva" lang="sa">॥ अथ नवमं वषट्कर्तुः प्रथमभक्षाधिकरणम् ॥</div>
+  <div class="tr"><p>さて、第九、Vaṣaṭ を唱える者の最初の飲用の論題</p></div>
+</div>
+<div class="mula sutra" id="b55">
+  <span class="ref">MS 3.5.31 <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-9">科段 3.5.9</a> <span class="pgref">p.708</span></span>
+  <div class="src deva" lang="sa">वषट्काराच्च भक्षयेत् ॥ ३.५.३१ ॥</div>
+  <div class="tr"><p>また、<i>vaṣaṭ</i> の声からも、飲むべし。（3.5.31）</p></div>
+</div>
+<h3 class="sh3" id="h3-5-9-1">主題と疑い</h3>
+<div class="mula" id="b56">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-9-1">科段 3.5.9.1</a> <span class="pgref">p.708</span></span>
+  <div class="src deva" lang="sa">(विषयसंशयौ)</div>
+  <div class="tr"><p>（主題と疑い）</p></div>
+</div>
+<div class="mula" id="b57">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-9-1">科段 3.5.9.1</a> <span class="pgref">p.708</span></span>
+  <div class="src deva" lang="sa">अथ किं समाख्यैव भक्षणे कारणम् ? नेति ब्रूमः । वषट्काराच्च भक्षयेत् । वषट्काराश्च भक्षणनिमित्तम् । कथम् ? एवं हि श्रूयते— "वषट्कर्तुः प्रथमभक्षः" इति । अत्र प्राप्तभक्षणानुवादेन प्राथम्यमात्रं विधीयते, अथवा वषट्कारनिमित्तकं प्राथम्यविशिष्टं भक्षणान्तरमिति ।</div>
+  <div class="tr"><p>では、まさに名称だけが、飲むことの原因であるのか。「そうではない」と、われわれは言う。「また、<i>vaṣaṭ</i> の声からも、飲むべし」。<i>vaṣaṭ</i> の声も、飲むことの機縁である。どのようにか。というのも、「<i>vaṣaṭ</i> の声をなす者には、最初に飲むことがある」と、このように聞かれる。</p><p>ここで、得られている飲むことの再言によって、最初であることだけが規定されるのか。それとも、<i>vaṣaṭ</i> の声を機縁とし、最初であることに限定された、別の飲むことがか。</p></div>
+</div>
+<h3 class="sh3" id="h3-5-9-2">前主張：順序だけを規定する</h3>
+<div class="mula" id="b58">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-9-2">科段 3.5.9.2</a> <span class="pgref">p.708</span></span>
+  <div class="src deva" lang="sa">(पूर्वपक्षः)</div>
+  <div class="tr"><p>（前主張）</p></div>
+</div>
+<div class="mula" id="b59">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-9-2">科段 3.5.9.2</a> <span class="pgref">pp.708–709</span></span>
+  <div class="src deva" lang="sa">अत्रायं पूर्वपक्षिणोऽभिसन्धिः—सर्वत्र विशिष्टविधिगौरवभये नोपपदसङ्क्षान्तो विधिर्धात्वर्थस्य विलम्बिनीमपि यथाकथञ्चित्प्राप्तिमपेक्षते । अस्ति च होतुर्वषट्कर्त्त्वात् "प्रैतु होतुश्चमसः" इति समाख्यया स्वचमसे भक्षणप्राप्तिः । अतस्तत्रैव समाख्याप्राप्तभक्षणानुवादेन वषट्कारनिमित्तकं प्राथम्यमात्रं विधीयते । तेन वषट्कर्त्तव्यनिमित्तकं भक्षणं कर्त्तव्यमिति । एवं प्राप्ते —</div>
+  <div class="tr"><p>ここでの前主張者の意図は、こうである。どこでも、限定されたものの規定の重さを恐れて、傍らの語に移った規定は、語根の意味が、遅れてでも、どうにかして得られることを求める。そして、<i>Hotṛ</i> 祭官は、<i>vaṣaṭ</i> の声をなす者であるから、「<i>Hotṛ</i> の木椀は前へ出よ」という名称によって、自らの木椀で、飲むことが得られている。だから、まさにそこで、名称から得られた飲むことの再言によって、<i>vaṣaṭ</i> の声を機縁とする、最初であることだけが規定される。だから、<i>vaṣaṭ</i> の声を機縁とする、飲むことは、なされるべきで［ない］。このようになったとき、</p></div>
+</div>
+<h3 class="sh3" id="h3-5-9-3">定説：新しい飲用を規定する</h3>
+<div class="mula" id="b60">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-9-3">科段 3.5.9.3</a> <span class="pgref">p.709</span></span>
+  <div class="src deva" lang="sa">(सिद्धान्तः)</div>
+  <div class="tr"><p>（定説）</p></div>
+</div>
+<div class="mula" id="b61">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-9-3">科段 3.5.9.3</a> <span class="pgref">pp.709–710</span></span>
+  <div class="src deva" lang="sa">अभिधीयते—भवेदेवं यद्यत्र समासान्निकृष्य च भक्षणमनुवदितुं शक्यते । तथा हि—न तावदत्र भक्षणमात्रानुवादेन प्राथम्यं विधीयते, अन्यत्रापि प्रसङ्गात् । किन्तर्हि ? वषट्कर्त्तुर्यो भक्ष इति वषट्कर्त्तृसम्बन्धिभक्षणानुवादेन । तथा सति वषट्कर्त्तृसम्बन्धसापेक्षस्य भक्षणस्य प्राथम्येन सह न समासः सम्भवति, असमर्थत्वात् । अथ प्राथम्येन भक्षणस्य प्राधान्याच्च 'भवति वै प्रधानस्य सापेक्षस्य समासः' इत्यनुशासनाद्वषट्कर्त्तृसम्बन्धसापेक्षमपि भक्षणं प्रथमपदेन समस्यत इत्युच्यते, तथापि प्राथम्यं तावद्भक्षणगुणभूतं, तदपि वषट्कारनिमित्तकत्वाद्वषट्कर्त्तृभक्षणस्य प्राथम्यं न निमित्तान्तरेण । किन्तर्हि ? वषट्कारेणैव । तेन वषट्कर्त्तुरिति सम्बन्धाद्गुणभूतस्यापि प्राथम्यस्य सापेक्षत्वात् स्पष्ट एव समासदोष इति । भक्षणप्राथम्ययोर्निष्कृष्यानुवदितुं विधातुं वाऽशक्यत्वाद् वषट्कर्त्तुः प्राथम्यविशिष्टमपूर्वमेव भक्षणं विधीयत इति । ननु "एकं साम तृचे क्रियते स्तोत्रीयम्" इति समासापेक्षं समासस्थामप्यृचमनूद्य त्रित्वविधानं दृष्टम्, तथा प्राथम्यविधानं भविष्यति । नैतत्; तत्रापि समासार्थस्यैव विधानात्, किन्तु ऋचां सामाव्यभिचारेणैव प्राप्तत्वात् त्रित्वस्य चाप्राप्तत्वात्त्रित्वपरो विधिरित्युच्यते । इह तु यावद्वषट्कारं भक्षणस्याप्राप्तत्वात् समासार्थ एव विधेस्तात्पर्याद्भक्षणमेव विशिष्टं विधीयते । तेन वषट्कारनिमित्तकं भक्षणं होत्रा सर्वत्र कृत्वा समाख्यानिमित्तकं भक्षणं चमसे कर्त्तव्यम् । न तु तस्यैव प्राथम्यमिति सिद्धम् । प्रयोजनम्—पक्षोक्तम् । सूत्रन्तु— न केवलं समाख्यया वषट्कर्त्ता स्वचमस एव भक्षयेत्, किन्तु वषट्कारनिमित्तकं पात्रान्तरेष्वपि भक्षयेदिति ।</div>
+  <div class="tr"><p>言われる。もし、ここで、複合語から抜き出して、飲むことを再言することができるなら、そうであろう。すなわち、まず、ここでは、飲むことだけの再言によって、最初であることが規定されるのではない。ほかの所にも陥るからである。では何か。「<i>vaṣaṭ</i> の声をなす者の、飲むことであるもの」と、<i>vaṣaṭ</i> の声をなす者と結びつく、飲むことの再言によって。そうだとすると、<i>vaṣaṭ</i> の声をなす者との結びつきを求める、飲むことは、「最初」とともに複合されることは、ありえない。［複合の］能力がないからである。</p><p>もし、「最初であることよりも、飲むことが主要であるから、『主要なものは、求めをもっても、複合語となる』という教示から、<i>vaṣaṭ</i> の声をなす者との結びつきを求めても、飲むことは、『最初』という語と複合される」と言うなら、それでも、最初であることは、まず、飲むことに従属するものである。それも、<i>vaṣaṭ</i> の声を機縁とするから……<i>vaṣaṭ</i> の声をなす者の、飲むことの最初であることは、別の機縁によってではない。では何か。まさに <i>vaṣaṭ</i> の声によって。だから、「<i>vaṣaṭ</i> の声をなす者の」という結びつきから、従属するものである、最初であることも、求めをもつから、複合語の難点は、まさに明らかである。</p><p>だから、飲むことと、最初であることとを、抜き出して、再言したり規定したりすることは、できないから、<i>vaṣaṭ</i> の声をなす者に、最初であることに限定された、まさに前になかった、飲むことが規定される。</p><p>【問】「一つの <i>sāman</i> が、三つの詩句（<i>tṛca</i>）になされる、讃歌のために」と、複合語を求める、複合語の中にあっても、詩句（<i>ṛc</i>）を再言して、三つであることの規定が見られる。それと同じように、最初であることの規定があるだろう。</p><p>【答】これは［そうでは］ない。そこでも、まさに複合語の意味が規定されるからである。だが、詩句は、<i>sāman</i> と逸脱しないことによって、まさに得られているから、そして、三つであることは得られていないから、「規定は、三つであることを趣旨とする」と言われる。だがここでは、<i>vaṣaṭ</i> の声のある限りの、飲むことは、得られていないから、まさに複合語の意味に、規定の趣旨があるから、まさに限定された飲むことが規定される。</p><p>だから、<i>Hotṛ</i> 祭官は、<i>vaṣaṭ</i> の声を機縁とする、飲むことを、どこでもなして、［それから、］名称を機縁とする、飲むことを、木椀でなすべきである。だが、まさにそれの、最初であることではない、と成り立った。</p><p>［この論題の］効用は、［それぞれの］立場に述べられた。経は次の通り。<i>vaṣaṭ</i> の声をなす者は、名称によって、まさに自らの木椀だけで飲むべきではなく、<i>vaṣaṭ</i> の声を機縁として、別の器でも飲むべし、と。</p></div>
+</div>
+<div class="mula" id="b62">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-9-3-2">科段 3.5.9.3.2</a> <span class="pgref">p.710</span></span>
+  <div class="src deva" lang="sa">॥ इति नवमं वषट्कर्तुः प्रथमभक्षाधिकरणम् ॥ ९ ॥</div>
+  <div class="tr"><p>以上、第九、Vaṣaṭ を唱える者の最初の飲用の論題</p></div>
+</div>
+</section>
+
+<section id="s8" class="wrap">
+  <div class="sec-head"><span class="sec-no">8</span><h2>献供と搾りによる飲用の論題</h2><span class="sub"><span class="ia" lang="sa-Latn">homābhiṣavayor bhakṣanimittatvādhikaraṇa</span> <span class="pg">経3.5.32・pp.710–712</span> <a href="../tautatitamatatilaka-kadan.html#k3-5-10">科段 3.5.10</a>　<a href="../tautatitamatatilaka_kaidai/zu11.html">図解</a></span></div>
+<div class="mula" id="b63">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-10">科段 3.5.10</a> <span class="pgref">p.710</span></span>
+  <div class="src deva" lang="sa">॥ अथ दशमं होमाभिषवयोर्भक्षनिमित्तत्वाधिकरणम् ॥</div>
+  <div class="tr"><p>さて、第十、献供と搾りによる飲用の論題</p></div>
+</div>
+<div class="mula sutra" id="b64">
+  <span class="ref">MS 3.5.32 <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-10">科段 3.5.10</a> <span class="pgref">p.710</span></span>
+  <div class="src deva" lang="sa">होमाभिषवाभ्यां च ॥ ३.५.३२ ॥</div>
+  <div class="tr"><p>また、献供と搾ることとからも。（3.5.32）</p></div>
+</div>
+<h3 class="sh3" id="h3-5-10-1">主題と疑い</h3>
+<div class="mula" id="b65">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-10-1">科段 3.5.10.1</a> <span class="pgref">p.710</span></span>
+  <div class="src deva" lang="sa">(विषयसंशयसङ्गतयः)</div>
+  <div class="tr"><p>（主題・疑い・関連）</p></div>
+</div>
+<div class="mula" id="b66">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-10-1">科段 3.5.10.1</a> <span class="pgref">pp.710–711</span></span>
+  <div class="src deva" lang="sa">अपरमपि कारणं होमाभिषवौ । "हविर्द्धने ग्रावभिरभिषुत्याहवनीये हुत्वा प्रत्यञ्चः परेत्य सदसि भक्षयान्त" इति । पूर्वं वषट्कारनिमित्तं वाचनिकं भक्षणं प्रतिपाद्येदानीं होमाभिषवनिमित्तकमपि वाचनिकं भक्षणं प्रतिपाद्यते ।</div>
+  <div class="tr"><p>また別の原因が、献供と搾ることとである。「<i>havirdhāna</i> の小屋で、石で搾って、<i>āhavanīya</i> 火に献供して、戻って来て、<i>sadas</i> の小屋で飲む」と。</p><p>前に、<i>vaṣaṭ</i> の声を機縁とする、言葉による飲むことを説明して、いま、献供と搾ることとを機縁とする、言葉による飲むことも、説明される。</p></div>
+</div>
+<h3 class="sh3" id="h3-5-10-2">前主張：<i>sadas</i> という場所を規定する</h3>
+<div class="mula" id="b67">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-10-2">科段 3.5.10.2</a> <span class="pgref">p.711</span></span>
+  <div class="src deva" lang="sa">(पूर्वपक्षः)</div>
+  <div class="tr"><p>（前主張）</p></div>
+</div>
+<div class="mula" id="b68">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-10-2">科段 3.5.10.2</a> <span class="pgref">p.711</span></span>
+  <div class="src deva" lang="sa">अत्रायं पूर्वपक्षः—सर्वत्रोपपदसङ्क्रान्तो विधिर्धात्वर्थं प्राप्तमनूद्योपपदार्थं विधत्ते । अस्ति चात्र समाख्यावषट्काराभ्यां भक्षणप्राप्तिः । अतस्तदनुवादेनोपपदार्थ एव विधातव्यः । तत्र न तावद्धोमाभिषवौ । तयोः साधनयोरेव वचनान्तरप्राप्तत्वात् । नाप्यभिषवाधारत्वेन हविर्धानं, तस्यापि हविःसंस्काराधिकरणत्वेन वचनान्तरप्राप्तत्वात् । न वाभिषवहोमभक्षणानां क्रमोऽभिधीयते, अथदिव प्राप्तत्वात् । न ह्यनभिषुत्य होमः सम्भवति । न चानभिषुतस्य प्रतिपत्तिरूपं भक्षणं सम्भवति । न चाभिषवहोमयोर्निर्ज्ञातप्रयोजनयोर्भक्षणाङ्गत्वेन विधानम् । अतः पारिशेष्याद्भक्षणाधिकरणत्वेन सद एव विधीयते । न च भक्षणस्य तद्देशत्वेन तदधिकरणत्वप्राप्तिः ।</div>
+  <div class="tr"><p>ここでの前主張は、こうである。どこでも、傍らの語に移った規定は、得られている語根の意味を再言して、傍らの語の意味を規定する。そしてここには、名称と <i>vaṣaṭ</i> の声とから、飲むことが得られている。だから、それの再言によって、まさに傍らの語の意味が、規定されるべきである。</p><p>そのうち、まず、献供と搾ることとではない。その二つは、手段として、まさに別の言葉から得られているからである。また、搾ることの拠り所としての、<i>havirdhāna</i> でもない。それも、供物の浄化の拠り所として、別の言葉から得られているからである。また、搾ることと献供と飲むこととの順序が、述べられるのでもない。まさに意味の上から、得られているからである。というのも、搾らずに献供することは、ありえない。また、搾られていないものの、片付けの姿の、飲むことは、ありえない。また、効用の知られた、搾ることと献供との、飲むことの補助要素としての規定もない。</p><p>だから、残るところによって、飲むことの拠り所として、まさに <i>sadas</i> の小屋が規定される。また、飲むことは、その場所のものとして、それが拠り所であることが［すでに］得られているのではない。</p></div>
+</div>
+<div class="mula" id="b69">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-10-2">科段 3.5.10.2</a> <span class="pgref">p.711</span></span>
+  <div class="src deva" lang="sa">नियामकाभावे सतीच्छयान्यत्रापि स्थाने भक्षप्राप्तेः । तेन नियमार्थत्वेन सदोविधानमर्थवदिति । एवं प्राप्ते —</div>
+  <div class="tr"><p>制限するものがないとき、望みによって、別の場所でも、飲むことが得られるからである。だから、制限のためであることによって、<i>sadas</i> の小屋の規定は、目的をもつ。このようになったとき、</p></div>
+</div>
+<h3 class="sh3" id="h3-5-10-3">定説：献供と搾りを機縁とする飲用を規定する</h3>
+<div class="mula" id="b70">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-10-3">科段 3.5.10.3</a> <span class="pgref">p.711</span></span>
+  <div class="src deva" lang="sa">(सिद्धान्तः)</div>
+  <div class="tr"><p>（定説）</p></div>
+</div>
+<div class="mula" id="b71">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-10-3">科段 3.5.10.3</a> <span class="pgref">pp.711–712</span></span>
+  <div class="src deva" lang="sa">अभिधीयते—भवेदेवं यदि होत्रादिनां सदोदेशपरित्यागेन कर्मानुष्ठानं सम्भवति । होत्रादीनां सकलाङ्गानुष्ठानदेशो हि सदः । भक्षणमप्यङ्गमेव । अतः कथमप्यन्यदेशे न क्रियते । अतस्तेषां भक्षनिमित्तसमुच्चयाधि तत्रैव कर्मप्रवृत्तिनियमात् सदसीत्येतदपि प्राप्तमेव । अतो होमाभिषवनिमित्तकं भक्षणान्तरमेवात्र विधीयत इति सिद्धम् ।</div>
+  <div class="tr"><p>言われる。もし、<i>Hotṛ</i> 祭官などが、<i>sadas</i> の小屋という場所を捨てて、行為を執行することが、ありうるなら、そうであろう。というのも、<i>sadas</i> の小屋は、<i>Hotṛ</i> 祭官などが、すべての補助要素を執行する場所である。飲むことも、まさに補助要素である。だから、どうしても、別の場所では、なされない。だから、かれらは、まさにそこで行為に働くことが定まっているから、「<i>sadas</i> の小屋で」という、このことも、まさに得られている。だから、献供と搾ることとを機縁とする、まさに別の飲むことが、ここで規定される、と成り立った。</p></div>
+</div>
+<h3 class="sh3" id="h3-5-10-4">論題の効用と経の語釈</h3>
+<div class="mula" id="b72">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k3-5-10-4">科段 3.5.10.4</a> <span class="pgref">p.712</span></span>
+  <div class="src deva" lang="sa">प्रयोजनम्— पूर्वपक्षे ग्रहेषु वषट्कर्तृभिरेव भक्षयितव्यम् । सिद्धान्ते तु होमाभिषवकर्तृभिरपि ग्रहेषु भक्षयितव्यम् । सूत्रन्तु— होमाभिषवाभ्यामपि निमित्तभूताभ्यां भक्षः स्यादिति ।</div>
+  <div class="tr"><p>［この論題の］効用。前主張では、諸々の杯は、まさに <i>vaṣaṭ</i> の声をなす者たちによって、飲まれるべきである。一方、定説では、献供と搾ることとをなす者たちによっても、諸々の杯は、飲まれるべきである。経は次の通り。機縁となった、献供と搾ることとからも、飲むことがあるだろう、と。</p></div>
+</div>
+</section>
+
+
+<footer class="wrap">
+  <p><strong>テキストについて</strong>　底本：<i>Tautātitamatatilaka of Bhavadeva</i>, ed. A. Chinnaswami Sastri and Pattabhirama Sastri, Sarasvatī Bhavana Texts, Benares。編者の脚注は省いた。</p>
+  <p>和訳と解説はこのページのためにサンスクリットから作成した。本冊は刊本 pp.695–712。</p>
+</footer>
+</main>
+<p class="bt-nav" style="font-family:'Zen Kaku Gothic New',sans-serif;font-size:.9rem;margin:1rem max(1rem,calc(50% - 23rem));padding:0;display:flex;justify-content:space-between;margin-top:2rem;margin-bottom:2rem"><a href="part40.html">← 第40冊</a><a href="index.html">目次</a><a href="part42.html">第42冊 →</a></p>
+</body>
+</html>
