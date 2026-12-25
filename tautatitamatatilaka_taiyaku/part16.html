@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tautātitamatatilaka 対訳（十六）讃歌の定説、マントラとブラーフマナ、ṛc・sāman・yajus の定義</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Devanagari:wght@400;600&display=swap">
+<style>
+
+/* Layout: 読み物の1カラム（約44em）。図と表は同じ幅の白いパネル。節はテキストの頁順に並べ、各節の頭に原典の頁番号を置く。 */
+:root{
+  --paper:#F2F4F6; --card:#FFFFFF; --ink:#17212B; --muted:#56616E; --line:#D3D9E0;
+  --accent:#0E6673; --accent-soft:#DCEEF0;
+  --jati:#B0432B; --jati-soft:#F8E2DB;
+  --ans:#2C7A4B; --ans-soft:#DDF0E3;
+  --gold:#8F6400; --gold-soft:#F6EBCF;
+  --band:#E5EAF0; --tz:#6A4C9C;
+  --f-display:"Gentium Book Plus","Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-body:"Gentium Book Plus","Zen Kaku Gothic New","Hiragino Sans","Yu Gothic","Noto Sans JP",serif;
+  --f-ia:"Gentium Book Plus","Noto Serif","Times New Roman",serif;
+  --measure:44em;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; --tz:#B9A2EE; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; --tz:#B9A2EE; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.9;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:var(--measure);margin-inline:auto}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.35;margin:0}
+h2{font-size:clamp(1.5rem,4.2vw,2rem);font-weight:800}
+h3{font-size:1.18rem;font-weight:800;margin-top:2.2em;margin-bottom:.5em}
+p{margin:0 0 1em}
+a{color:var(--accent)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+i,.ia{font-family:var(--f-ia)}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;color:var(--accent);font-weight:700}
+.muted{color:var(--muted)}
+.cap{font-size:.86rem;color:var(--muted);line-height:1.75}
+
+/* nav */
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line);
+  margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));
+  padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:auto;white-space:nowrap}
+nav.toc ol{list-style:none;margin:0 auto;padding:0;display:flex;gap:6px;max-width:var(--measure)}
+nav.toc a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-size:.84rem;
+  padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+nav.toc a b{font-family:var(--f-ia);color:var(--accent);font-weight:700}
+
+/* hero */
+header.hero{padding-block:44px 8px}
+.hero h1{font-size:clamp(2.3rem,8vw,3.6rem);font-weight:800;letter-spacing:.01em;margin-block:.2em .15em;font-family:var(--f-ia)}
+.hero .sub{font-family:var(--f-display);font-size:1.18rem;font-weight:600;margin-bottom:1.1em}
+.sample{display:inline-block;font-size:.8rem;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:6px;padding:2px 10px;margin-bottom:1em}
+
+section{padding-block:48px 8px;border-top:1px solid var(--line);margin-top:36px}
+section.first{border-top:0;margin-top:8px}
+.sec-head{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:baseline;margin-bottom:1em}
+.sec-no{font-family:var(--f-display);font-weight:800;font-size:2.4rem;line-height:1;color:var(--accent)}
+.sec-head .sub{grid-column:1 / -1;color:var(--muted);font-size:.92rem;margin-top:6px}
+.pg{font-family:var(--f-ia);font-size:.8rem;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:1px 7px;margin-right:6px;white-space:nowrap}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:12px;margin:0}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-width:0}
+.facts dt{font-size:.76rem;letter-spacing:.12em;color:var(--accent);font-weight:700}
+.facts dd{margin:4px 0 0;line-height:1.7}
+.facts small{color:var(--muted);font-size:.84rem}
+
+/* source text */
+.mula{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px 10px 10px 4px;padding:12px 16px;margin-block:1.2em}
+.mula .src{font-family:var(--f-ia);font-size:1.08rem;line-height:1.75}
+.mula .tr{font-size:.95rem;margin-top:6px;color:var(--ink)}
+.mula .ref{font-size:.76rem;letter-spacing:.08em;color:var(--muted);font-weight:700;display:block;margin-bottom:2px}
+.mula.sutra{border-left-color:var(--gold)}
+.mula.sutra .src{font-weight:700}
+
+/* tables */
+.tbl{overflow-x:auto;margin-block:1.2em 1.6em;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.65}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+thead th{font-size:.78rem;letter-spacing:.06em;color:var(--muted);background:var(--band);font-weight:700;white-space:nowrap}
+td.k{font-weight:700}
+td.k i{white-space:nowrap}
+td .sm{display:block;font-size:.8rem;color:var(--muted);font-weight:400}
+.tbl.min table{min-width:640px}
+tr.grp td{background:var(--band);font-weight:700;font-size:.8rem;letter-spacing:.04em}
+tr.here td{background:var(--gold-soft)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--f-ia)}
+
+/* pills */
+.pill{display:inline-block;font-size:.74rem;font-weight:700;padding:0 8px;border-radius:999px;white-space:nowrap;line-height:1.8}
+.pill.j{background:var(--jati-soft);color:var(--jati)}
+.pill.a{background:var(--ans-soft);color:var(--ans)}
+.pill.g{background:var(--gold-soft);color:var(--gold)}
+.pill.c{background:var(--accent-soft);color:var(--accent)}
+
+/* dialogue */
+.talk{display:grid;gap:10px;margin-block:1.2em}
+.talk .row{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;align-items:start}
+.talk .who{font-size:.8rem;font-weight:700;padding-top:10px;text-align:right;line-height:1.4}
+.talk .who i{display:block;font-weight:400;font-size:.78rem;color:var(--muted)}
+.talk .say{border-radius:10px;padding:10px 14px;font-size:.94rem;line-height:1.7;min-width:0}
+.talk .v .say{background:var(--accent-soft)} .talk .v .who{color:var(--accent)}
+.talk .j .say{background:var(--jati-soft)} .talk .j .who{color:var(--jati)}
+.talk .u .say{background:var(--ans-soft)} .talk .u .who{color:var(--ans)}
+@media (max-width:560px){.talk .row{grid-template-columns:minmax(0,1fr)}.talk .who{text-align:left;padding-top:0}}
+
+/* chart card */
+.karte{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);margin-block:1.2em}
+.karte div{padding:10px 14px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);min-width:0}
+.karte dt{font-size:.74rem;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.karte dt i{color:var(--accent);font-weight:700;margin-left:4px}
+.karte dd{margin:2px 0 0;font-size:.94rem;line-height:1.6}
+.karte-h{background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:10px 10px 0 0;font-weight:700;font-size:.9rem;margin-top:1.4em}
+.karte-h + .karte{border-radius:0 0 10px 10px;margin-top:0}
+
+/* figures */
+figure{margin:1.6em 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+figure .scroll{overflow-x:auto}
+figcaption{font-size:.86rem;color:var(--muted);margin-top:10px;line-height:1.75}
+figcaption b{color:var(--ink)}
+svg text{font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif}
+svg text.ia{font-family:var(--f-ia)}
+.s-ink{fill:var(--ink)} .s-muted{fill:var(--muted)} .s-acc{fill:var(--accent)} .s-jati{fill:var(--jati)} .s-ans{fill:var(--ans)} .s-gold{fill:var(--gold)}
+.s-card{fill:var(--card)} .s-paper{fill:var(--paper)} .s-accsoft{fill:var(--accent-soft)} .s-jatisoft{fill:var(--jati-soft)} .s-anssoft{fill:var(--ans-soft)} .s-goldsoft{fill:var(--gold-soft)} .s-band{fill:var(--band)}
+.st-line{stroke:var(--line)} .st-ink{stroke:var(--ink)} .st-muted{stroke:var(--muted)} .st-acc{stroke:var(--accent)} .st-jati{stroke:var(--jati)} .st-ans{stroke:var(--ans)} .st-gold{stroke:var(--gold)}
+.nofill{fill:none}
+
+/* callouts */
+.point{background:var(--gold-soft);border-radius:10px;padding:14px 18px;margin-block:1.4em}
+.point .lbl{font-size:.76rem;letter-spacing:.12em;font-weight:700;color:var(--gold);display:block;margin-bottom:2px}
+.point p:last-child{margin:0}
+
+/* quiz */
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-block:10px}
+summary{cursor:pointer;font-weight:700}
+details p{margin:.6em 0 0;font-size:.94rem}
+
+dl.gloss{display:grid;grid-template-columns:minmax(9em,auto) minmax(0,1fr);gap:0;margin:0;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+dl.gloss dt,dl.gloss dd{padding:7px 12px;border-bottom:1px solid var(--line);margin:0}
+dl.gloss dt{font-family:var(--f-ia);font-style:italic;font-weight:700;color:var(--accent)}
+dl.gloss dd{font-size:.93rem}
+@media (max-width:520px){dl.gloss{grid-template-columns:minmax(0,1fr)}dl.gloss dt{border-bottom:0;padding-bottom:0}}
+
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:.84rem;color:var(--muted)}
+footer p{margin-bottom:.6em}
+.vprose{font-weight:400;font-style:normal}
+.vind{display:inline-block;padding-left:2.5em}
+
+
+html,body{margin:0}
+body{overflow-x:clip}
+.mula .src.deva{font-family:"Noto Serif Devanagari","Sanskrit Text","Mangal",serif;font-size:1.12rem;line-height:2.05;overflow-wrap:anywhere}
+.mula.sutra .src.deva{font-weight:600}
+.mula .tr{font-size:.98rem;line-height:1.95;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.mula .exp{margin-top:12px;padding:12px 14px;background:var(--band);border-radius:8px;font-size:.92rem;line-height:1.9}
+.mula .exp .lbl{display:inline-block;font-size:.74rem;letter-spacing:.12em;font-weight:700;color:var(--accent);margin-bottom:4px}
+.mula .exp p{margin:0 0 .7em}
+.mula .exp p:last-child{margin-bottom:0}
+.mula .exp .stk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .stk .lbl{color:var(--gold)}
+.mula .exp .chk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .chk .lbl{color:var(--accent)}
+.mula .nt{font-size:.82rem;color:var(--muted);margin-top:6px;line-height:1.7}
+.mula .nt::before{content:"注　";font-weight:700;color:var(--gold)}
+.mula .ref{font-family:var(--f-ia)}
+.hero .deva-title{font-family:"Noto Serif Devanagari",serif;font-size:clamp(1.4rem,5vw,2rem);color:var(--accent);margin:0}
+.tbl td a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:10px;margin-block:1em}
+.howto div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.9rem;line-height:1.7}
+.howto b{display:block;font-size:.76rem;letter-spacing:.1em;color:var(--accent)}
+
+
+.mula.sutra .src.ia.vi,.mula .src.ia.vi{font-weight:400;font-style:italic;font-size:.98rem;color:var(--muted);line-height:1.7;margin-top:4px;overflow-wrap:anywhere}
+.kno{font-family:var(--f-ia);font-size:.72rem;font-style:normal;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:4px;padding:0 6px;margin:0 4px;white-space:nowrap}
+.mula .tr p,.mula .exp p{margin:0 0 .6em}
+.mula .tr p:last-child{margin-bottom:0}
+.sub-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+h5.sub-h{font-family:var(--f-display);font-size:.95rem;font-weight:700;margin:1.5em 0 .35em;color:var(--ink-2,var(--ink))}
+.kada ol{list-style:none;margin:0;padding-left:1.1em;border-left:1px solid var(--line)}
+.kada > ol{padding-left:0;border-left:0}
+.kada li{margin:.15em 0;line-height:1.6}
+.kada a{color:var(--ink);text-decoration:none}
+.kada a:hover{color:var(--accent);text-decoration:underline}
+.kada .n{font-family:var(--f-ia);font-size:.82rem;font-weight:700;color:var(--accent);margin-right:.5em}
+.kada .s{font-family:var(--f-ia);font-size:.8rem;font-style:italic;color:var(--muted);margin-left:.5em}
+.kada li.l1{margin-top:.7em}
+.kada li.l1 > a{font-weight:700}
+.kada details > summary{cursor:pointer;color:var(--muted);font-size:.9rem;margin-bottom:.4em}
+h4.sub-h{font-family:var(--f-display);font-size:1.02rem;font-weight:800;margin:1.8em 0 .4em;color:var(--ink)}
+.sub-h .snum{font-family:var(--f-ia);font-size:.85rem;font-weight:700;color:var(--accent)}
+.sub-h .sk{font-family:var(--f-ia);font-size:.85rem;font-weight:400;color:var(--muted)}
+.chapter-band{text-align:center;padding-block:64px 24px}
+.chapter-band .ch-title{font-size:clamp(1.9rem,6vw,2.6rem);margin-top:.2em}
+.mula .exp .stk.first{margin-top:0;padding-top:0;border-top:0}
+.point.stk-pt .lbl{color:var(--accent)}
+.mula .exp .stk.pv3 .lbl{color:var(--ans)}
+.mula .exp .stk.pv3 p{margin:0}
+.mula .exp .stk.tz .lbl,.howto b.tzb{color:var(--tz)}
+.mula .exp .stk.tz p{margin:0 0 .5em}
+.mula .exp .stk.tz p:last-child{margin-bottom:0}
+.mula .exp .stk.tz b{color:var(--tz);font-weight:700}
+.tznote{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--tz);border-radius:10px;padding:12px 16px;margin-top:1.2em;font-size:.92rem;line-height:1.85}
+.tznote h3{margin-top:0;color:var(--tz);font-size:1.05rem}
+.tznote ul{margin:.3em 0 0;padding-left:1.2em}
+.tznote li{margin-bottom:.35em}
+nav.toc a.chp{background:var(--accent);color:var(--card);border-color:var(--accent);font-weight:700}
+
+
+/* additions for the Tattvasaṃgraha page */
+.mula .tr blockquote.q{margin:.5em 0 .6em 1.2em;padding:2px 0 2px 12px;border-left:2px solid var(--line);color:var(--ink)}
+.mula .tr blockquote.q p{margin:0 0 .3em}
+.mula .tr p.cl{margin-top:-.3em}
+.mula .tr ol.lab{list-style:none;margin:.4em 0;padding:0 0 0 2.6em}
+.mula .tr ol.lab li{position:relative;margin:.2em 0}
+.mula .tr ol.lab li>.n{position:absolute;left:-2.6em;width:2.4em;text-align:right;color:var(--muted)}
+.mula .tw{overflow-x:auto;max-width:100%;margin:.5em 0}
+.mula .tr,.mula .exp{min-width:0;overflow-wrap:anywhere}
+.mula table.trt{width:auto;font-size:.86rem;border-collapse:collapse}
+.mula table.trt td{padding:2px 10px;border-bottom:0}
+.mula table.trt td.br{border-right:1px solid var(--line)}
+.mula table.trt td.bt{border-top:1px solid var(--line)}
+.mula table.trt td.bl{border-left:1px solid var(--line)}
+.mula table.trt td.ac{text-align:center} .mula table.trt td.ar{text-align:right}
+.mula .exp p{margin:0 0 .4em;line-height:1.85}
+.mula .exp p:last-child{margin-bottom:0}
+.mula :target{background:var(--gold-soft);border-radius:4px}
+.mula .ref a{color:var(--muted)}
+.mula .tr blockquote.trv,.mula .tr .vn{all:unset}
+
+</style><style>.ns{display:block;font-family:"Noto Serif Devanagari",serif;font-size:.86rem;line-height:1.8;color:var(--muted);overflow-wrap:anywhere}.rel{border-left:4px solid var(--gold)}.rel ul{margin:4px 0 0;padding-left:1.2em}.rel li{margin:.25em 0}.rel .kk{font-size:.74rem;font-weight:700;color:var(--gold);margin-right:.5em;white-space:nowrap}.srel{grid-column:1/-1;margin:0 0 18px;padding:10px 14px;background:var(--band);border-left:4px solid var(--gold);border-radius:8px;font-size:.9rem;line-height:1.8}.srel b{color:var(--gold);font-size:.78rem;letter-spacing:.1em;margin-right:.6em}</style>
+<style id="bplk-css">.bplk{margin:12px 0 4px;padding:8px 12px;border:1px solid rgba(128,128,128,.35);border-radius:6px;font-size:.84rem;line-height:1.7}.bplk p{margin:0;opacity:.8;font-size:.78rem;font-weight:700}.bplk a{display:block;overflow-wrap:anywhere}</style>
+<style>.tr .vs{margin:.35em 0 .35em 1.2em;padding-left:.8em;border-left:2px solid rgba(160,130,60,.45)}.tr .sl{font-weight:700}.gap{border:1px dashed rgba(128,128,128,.6);border-radius:6px;padding:10px 14px;margin:14px 0;font-size:.92rem}.sh3{margin:1.6em 0 .4em}</style>
+</head>
+<body>
+<p class="bt-nav" style="font-family:'Zen Kaku Gothic New',sans-serif;font-size:.9rem;margin:1rem max(1rem,calc(50% - 23rem));padding:0"><a href="index.html">対訳の目次</a>　｜　<a href="../tautatitamatatilaka-kadan.html#k2-1-6">目次と詳しい科段</a>　｜　<a href="../tautatitamatatilaka_kaidai/index.html">解題・図解</a>　｜　<a href="../index.html">資料一覧</a></p>
+<nav class="toc" aria-label="目次">
+  <ol>
+    <li><a href="#intro">入口</a></li><li><a href="#map">全体の地図</a></li><li><a href="#kada">科段</a></li><li><a href="#s1"><b>1</b>讃歌と誦唱の論題（続き）</a></li><li><a href="#s2"><b>2</b>規定とマントラの論題</a></li><li><a href="#s3"><b>3</b>マントラの定義の論題</a></li><li><a href="#s4"><b>4</b>ブラーフマナの定義の論題</a></li><li><a href="#s5"><b>5</b>語の入れ替えなどの論題</a></li><li><a href="#s6"><b>6</b>Ṛc の定義の論題</a></li><li><a href="#s7"><b>7</b>Sāman の定義の論題</a></li><li><a href="#s8"><b>8</b>Yajus の定義の論題</a></li>
+  </ol>
+</nav>
+
+<header class="hero wrap">
+  <div class="eyebrow">ミーマーンサーを読む</div>
+  <h1>Tautātitamatatilaka 対訳（十六）</h1>
+  <p class="deva-title" lang="sa">तौतातितमततिलकम्</p>
+  <p class="sub">バヴァデーヴァ『タウターティタマタティラカ』を，原文・和訳でテキスト順に読む</p>
+  <span class="sample">分冊16　讃歌の定説、マントラとブラーフマナ、<i>ṛc</i>・<i>sāman</i>・<i>yajus</i> の定義（MS 2.1.31–37・刊本 pp.274–293）</span>
+  <p>讃歌と誦唱は、神格を想い起こさせるためでなく、<strong>それ自体が新得力を生む主要な行為</strong>です。続いて、動詞には「規定する」ほかに「ただ表示する」という第三のはたらきがあることが示され、そこから一連の<strong>定義の論題</strong>に入ります。マントラとは何か、ブラーフマナとは何か、詩節（<i>ṛc</i>）・歌（<i>sāman</i>）・祭詞（<i>yajus</i>）とは何か。</p>
+  <p>このページでは，経（金色の線）と本文を刊本の順に並べ，サンスクリットからの和訳を対照させました。必要に応じて「解説」を付けています。</p>
+</header>
+
+<main>
+<section id="intro" class="first wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">まず30秒で</h2></div>
+  <dl class="facts">
+    <div><dt>経</dt><dd>Jaimini（ジャイミニ）『ミーマーンサー・スートラ』（MS）<br><small>番号は刊本の印刷による</small></dd></div>
+    <div><dt>本文</dt><dd>Bhavadeva（バヴァデーヴァ）『タウターティタマタティラカ』（TTT）<br><small>11〜12世紀ごろのバーッタ派の学匠。Kumārila の <i>Tantravārttika</i>（1.2–3.8）の考えを、論題ごとにまとめる。3.4 は写本に欠けている</small></dd></div>
+    <div><dt>底本</dt><dd>Sarasvatī Bhavana 刊本（Chinnaswami Sastri・Pattabhirama Sastri 校訂）<br><small>刊本の文字読み取り（OCR）によるテキスト。機械的に直した明らかな誤りのほかは、刊本の画像とは照合していない。誤りと見た箇所は文脈によって読み替えて訳し、大きなものは解説に記した</small></dd></div>
+    <div><dt>省いたもの</dt><dd>編者の脚注<br><small>必要なものだけ解説で触れた。本文中の「（तं. वा., पृ. …）」などは校訂者が補った典拠</small></dd></div>
+    <div><dt>和訳</dt><dd>このページのためにサンスクリットから訳したもの<br><small>［　］は訳者の補い，（　）は言い換え・原語。【問】【答】は対論の話者の区別</small></dd></div>
+    <div><dt>この対訳</dt><dd>100のブロック<br><small>論の切れ目でまとめた。本文は省略していない</small></dd></div>
+  </dl>
+
+  <h3>このページの読み方</h3>
+  <div class="howto">
+    <div><b>番号</b>各ブロック左上の <span class="ia">MS</span> は経，<span class="ia">TTT</span> は本文。<span class="pg">p.</span> は刊本のページ。「科段」は<a href="../tautatitamatatilaka-kadan.html">詳しい科段</a>の同じ箇所へのリンク</div>
+    <div><b>原文</b>デーヴァナーガリー。経は金色の線のブロック。本文は青緑の線</div>
+    <div><b>和訳</b>サンスクリットからの訳。引用された詩節は、左に線を引いて示した</div>
+    <div><b>解説</b>灰色の欄。論の流れ，術語，論敵，読み替えた箇所を短く説明した</div>
+  </div>
+</section>
+
+<section id="map" class="wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">全体の地図</h2><span class="sub">論題の順にしたがって分けた。右の列はその節の小見出し</span></div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>節</th><th>見出し</th><th>経</th><th>刊本</th><th>小見出し</th></tr></thead>
+      <tbody><tr><td class="num">1</td><td class="k"><a href="#s1">讃歌と誦唱の論題（続き）</a></td><td class="num">—</td><td class="num">pp.274–276</td><td class="sm">定説：主要な行為である・論題の効用と経の語釈</td></tr><tr><td class="num">2</td><td class="k"><a href="#s2">規定とマントラの論題</a></td><td class="num">2.1.31</td><td class="num">pp.276–280</td><td class="sm">主題と疑い：註釈の例の取り方の修正・関連・前主張：すべての動詞は規定する・定説：規定の力が妨げられれば、述べるだけである・論題の効用と経の語釈</td></tr><tr><td class="num">3</td><td class="k"><a href="#s3">マントラの定義の論題</a></td><td class="num">2.1.32</td><td class="num">pp.281–282</td><td class="sm">前主張：共通する定義はない・定説：識者の用法によって決まる・論題の効用と経の語釈</td></tr><tr><td class="num">4</td><td class="k"><a href="#s4">ブラーフマナの定義の論題</a></td><td class="num">2.1.33</td><td class="num">pp.283–284</td><td class="sm">前主張：共通する定義はない・定説：残りがブラーフマナである</td></tr><tr><td class="num">5</td><td class="k"><a href="#s5">語の入れ替えなどの論題</a></td><td class="num">—</td><td class="num">pp.284–288</td><td class="sm">前主張：マントラの中に置かれるので、マントラである・定説：マントラではない・<i>Vārttika</i> の付論：入れ替えると、全体がマントラでなくなるか・論題の効用と経の語釈</td></tr><tr><td class="num">6</td><td class="k"><a href="#s6">Ṛc の定義の論題</a></td><td class="num">2.1.35</td><td class="num">pp.289–290</td><td class="sm">前主張：意味によって句が区切られない <i>ṛc</i> もある・定説：韻律によって区切られるものも含む</td></tr><tr><td class="num">7</td><td class="k"><a href="#s7">Sāman の定義の論題</a></td><td class="num">2.1.36</td><td class="num">pp.290–292</td><td class="sm">前主張：歌われるマントラである・定説：歌の節である</td></tr><tr><td class="num">8</td><td class="k"><a href="#s8">Yajus の定義の論題</a></td><td class="num">2.1.37</td><td class="num">pp.292–293</td><td class="sm">前主張：共通する定義はない・定説：残りが <i>yajus</i> である</td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="kada" class="wrap kada">
+  <div class="sec-head"><h2 style="grid-column:1/-1">この冊の科段</h2><span class="sub">項目をクリックすると本文のその箇所へ移る</span></div>
+  <details open><summary>科段を開く／閉じる</summary>
+  <ol><li class="l1"><a href="#s1"><span class="n">2.1.6</span>讃歌と誦唱の論題（続き）</a><span class="s">stutaśastrādhikaraṇa</span><ol><li class="l2"><a href="#h2-1-6-3"><span class="n">2.1.6.3</span>定説：主要な行為である</a></li><li class="l2"><a href="#h2-1-6-4"><span class="n">2.1.6.4</span>論題の効用と経の語釈</a></li></ol></li><li class="l1"><a href="#s2"><span class="n">2.1.7</span>規定とマントラの論題</a><span class="s">vidhimantrādhikaraṇa</span><ol><li class="l2"><a href="#h2-1-7-1"><span class="n">2.1.7.1</span>主題と疑い：註釈の例の取り方の修正</a></li><li class="l2"><a href="#h2-1-7-2"><span class="n">2.1.7.2</span>関連</a></li><li class="l2"><a href="#h2-1-7-3"><span class="n">2.1.7.3</span>前主張：すべての動詞は規定する</a></li><li class="l2"><a href="#h2-1-7-4"><span class="n">2.1.7.4</span>定説：規定の力が妨げられれば、述べるだけである</a></li><li class="l2"><a href="#h2-1-7-5"><span class="n">2.1.7.5</span>論題の効用と経の語釈</a></li></ol></li><li class="l1"><a href="#s3"><span class="n">2.1.8</span>マントラの定義の論題</a><span class="s">mantralakṣaṇādhikaraṇa</span><ol><li class="l2"><a href="#h2-1-8-1"><span class="n">2.1.8.1</span>前主張：共通する定義はない</a></li><li class="l2"><a href="#h2-1-8-2"><span class="n">2.1.8.2</span>定説：識者の用法によって決まる</a></li><li class="l2"><a href="#h2-1-8-3"><span class="n">2.1.8.3</span>論題の効用と経の語釈</a></li></ol></li><li class="l1"><a href="#s4"><span class="n">2.1.9</span>ブラーフマナの定義の論題</a><span class="s">brāhmaṇalakṣaṇādhikaraṇa</span><ol><li class="l2"><a href="#h2-1-9-1"><span class="n">2.1.9.1</span>前主張：共通する定義はない</a></li><li class="l2"><a href="#h2-1-9-2"><span class="n">2.1.9.2</span>定説：残りがブラーフマナである</a></li></ol></li><li class="l1"><a href="#s5"><span class="n">2.1.10</span>語の入れ替えなどの論題</a><span class="s">ūhādyamantratādhikaraṇa</span><ol><li class="l2"><a href="#h2-1-10-1"><span class="n">2.1.10.1</span>前主張：マントラの中に置かれるので、マントラである</a></li><li class="l2"><a href="#h2-1-10-2"><span class="n">2.1.10.2</span>定説：マントラではない</a></li><li class="l2"><a href="#h2-1-10-3"><span class="n">2.1.10.3</span><i>Vārttika</i> の付論：入れ替えると、全体がマントラでなくなるか</a></li><li class="l2"><a href="#h2-1-10-4"><span class="n">2.1.10.4</span>論題の効用と経の語釈</a></li></ol></li><li class="l1"><a href="#s6"><span class="n">2.1.11</span>Ṛc の定義の論題</a><span class="s">ṛglakṣaṇādhikaraṇa</span><ol><li class="l2"><a href="#h2-1-11-1"><span class="n">2.1.11.1</span>前主張：意味によって句が区切られない <i>ṛc</i> もある</a></li><li class="l2"><a href="#h2-1-11-2"><span class="n">2.1.11.2</span>定説：韻律によって区切られるものも含む</a></li></ol></li><li class="l1"><a href="#s7"><span class="n">2.1.12</span>Sāman の定義の論題</a><span class="s">sāmalakṣaṇādhikaraṇa</span><ol><li class="l2"><a href="#h2-1-12-1"><span class="n">2.1.12.1</span>前主張：歌われるマントラである</a></li><li class="l2"><a href="#h2-1-12-2"><span class="n">2.1.12.2</span>定説：歌の節である</a></li></ol></li><li class="l1"><a href="#s8"><span class="n">2.1.13</span>Yajus の定義の論題</a><span class="s">yajurlakṣaṇādhikaraṇa</span><ol><li class="l2"><a href="#h2-1-13-1"><span class="n">2.1.13.1</span>前主張：共通する定義はない</a></li><li class="l2"><a href="#h2-1-13-2"><span class="n">2.1.13.2</span>定説：残りが <i>yajus</i> である</a></li></ol></li></ol>
+  </details>
+</section>
+
+<section id="s1" class="wrap first">
+  <div class="sec-head"><span class="sec-no">1</span><h2>讃歌と誦唱の論題（続き）</h2><span class="sub"><span class="ia" lang="sa-Latn">stutaśastrādhikaraṇa</span> <span class="pg">pp.274–276</span> <a href="../tautatitamatatilaka-kadan.html#k2-1-6">科段 2.1.6</a>　<a href="../tautatitamatatilaka_kaidai/zu04.html">図解</a></span></div>
+<h3 class="sh3" id="h2-1-6-3">定説：主要な行為である</h3>
+<div class="mula" id="b1">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-6-3">科段 2.1.6.3</a> <span class="pgref">p.274</span></span>
+  <div class="src deva" lang="sa">(सिद्धान्तः)</div>
+  <div class="tr"><p>（定説）</p></div>
+</div>
+<div class="mula" id="b2">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-6-3-1">科段 2.1.6.3.1</a> <span class="pgref">pp.274–275</span></span>
+  <div class="src deva" lang="sa">भवेदेवं यदि स्तुतेर्मन्त्रद्वारेण यागीयदेवताप्रकाशनार्थत्वे सन्निधिक्लृप्तश्रुतिबाधो न भवेत् । तथा हि— माहेन्द्रग्रहयागसन्निधौ "पृष्ठैः स्तुवत" इति पृष्ठनामधेया स्तुतिर्विधीयमाना प्रकरणेन माहेन्द्रग्रहयागसाधनम्, तथा "रथन्तरं भवति" इति श्रुतेर्देवताप्रकाशनार्थत्वेन गुणकर्मत्वम्, तदा स्तुतिसहितस्यैव माहेन्द्रयागादपकर्षे सन्निधिक्लृप्ता श्रुतिर्बाध्येत । यदा तु देवतायाः स्तुत्यर्थत्वेन स्तुतेरेव प्रधानकर्मत्वम्, तदा प्रकरणात् स्तुतेर्ग्रहयागाङ्गत्वं, क्रमाच्च मन्त्रस्य स्तुत्यङ्गत्वमिति श्रुतेरबाध इति ।</div>
+  <div class="tr"><p>もし、称賛が、マントラを通して、祭式の神格を明かすためであるとき、近さによって成り立っている明言の取り消しがないなら、そうであろう。</p><p>すなわち、<i>Māhendra</i> の杯の祭式の近くに、「諸々の <i>Pṛṣṭha</i> によって讃える」と規定される、<i>Pṛṣṭha</i> という名の称賛は、文脈によって、<i>Māhendra</i> の杯の祭式の手段である。同じように、「<i>Rathantara</i> がある」と聞かれるから、［称賛が］神格を明かすためであることによって従属する行為であるなら、そのときには、まさに称賛を伴う［マントラ］が、<i>Māhendra</i> の祭式から引き離されるので、近さによって成り立っている明言が、取り消されるだろう。一方、神格が称賛のためであることによって、まさに称賛が主要な行為であるなら、そのときには、文脈から、称賛は杯の祭式の補助要素であり、順序から、マントラは称賛の補助要素であるので、明言の取り消しはない。</p></div>
+</div>
+<div class="mula" id="b3">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-6-3-2">科段 2.1.6.3.2</a> <span class="pgref">p.275</span></span>
+  <div class="src deva" lang="sa">न च वाच्यम्—पूषाद्यनुमन्त्रणमन्त्रवत्सन्निधिबाधेन लिङ्गाबाधादुत्कर्षो भविष्यतीति । यतः सामर्थ्यरूपं हि लिङ्गम् । तच्च सति सामान्यसम्बन्धे किमनेन कर्तव्यमिति विशेषाकाङ्क्षायां यच्छक्नोति कर्तुं तत्कुर्यादित्येवं विनियुङ्क्ते । न चात्र सामान्यसम्बन्धापादवादकं किञ्चित्प्रमाणमस्ति । पूषाद्यनुमन्त्रणमन्त्राणान्तु समाख्यया सामान्येन लब्धयागसम्बन्धानां तद्विशेषापेक्षायां लिङ्गेनं पूषदेवत्ये यागे विनियोगो युक्त एवेति वैषम्यम् । तदुक्तम् — प्रकृतस्तोत्रशेषांत्वं श्रुत्या सन्निधिक्लृप्तया ।<br>विना सामान्यसम्बन्धाल्लिङ्गं चाविनियोजकम् ॥ इति ।</div>
+  <div class="tr"><p>また、「Pūṣan などへの <i>anumantraṇa</i> のマントラのように、近さを取り消すことによって、徴証を取り消さないために、引き離されるだろう」と言ってはならない。なぜなら、徴証とは能力の姿である。そしてそれは、一般的な結びつきがあるとき、「これによって何をなすべきか」と特殊なものを求めるとき、「なすことのできること、それをなすべし」と、このように配属する。だがここには、一般的な結びつきをもたらす、何の認識根拠もない。</p><p>一方、Pūṣan などへの <i>anumantraṇa</i> のマントラは、名称によって、一般的に、祭式との結びつきが得られているので、それの特殊なものを求めるとき、徴証によって、Pūṣan を神格とする祭式に配属されるのは、まさに正しい。だから、等しくない。そのことが言われた。</p><p class="vs">文脈にある讃歌の従属要素であることは、近さによって成り立つ明言によってある。また、一般的な結びつきなしには、徴証は配属するものではない。</p></div>
+</div>
+<div class="mula" id="b4">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-6-3-3">科段 2.1.6.3.3</a> <span class="pgref">p.275</span></span>
+  <div class="src deva" lang="sa">(तं. वा., पृ. ४२७) तेन यद्यपि मन्त्रस्य समवेतार्थत्वं सम्भवति, तथापि "पृष्ठैः स्तुवते" "आज्यैः स्तुवते" इत्येकवाक्यविहितानां पृष्ठाज्यस्तोत्राणां क्वचिद्गुण-कर्मत्वं क्वचित्प्रधानकर्मत्वमिति वैरूप्यासम्भवात्सर्वत्र स्तुतेः प्रधानकर्मत्वमेवेति । एवञ्च सति "कवतीषु स्तुवते" "इन्द्रस्य नु वीर्याणि प्रवोचं" "प्रउगं शंसति" इति सप्तमीषष्ठीद्वितीयाश्रुतयः, स्तौतिशंसतिश्रुती च स्वार्थवृत्ता भविष्यन्ति । स्तुतेश्च गुणकर्मत्वे अस्वार्थवृत्तय इति ।</div>
+  <div class="tr"><p>だから、たしかに、マントラが含まれる意味をもつことは、ありうる。それでも、「諸々の <i>Pṛṣṭha</i> によって讃える」「諸々の <i>Ājya</i> によって讃える」という一つの文に規定された <i>Pṛṣṭha</i> や <i>Ājya</i> の讃歌が、あるところでは従属する行為であり、あるところでは主要な行為である、という二様の姿は、ありえないから、どこでも、称賛は、まさに主要な行為である。</p><p>そしてそうであれば、「<i>ka</i> という語をもつ［詩節］において（<i>kavatīṣu</i>）讃える」「いま、Indra の雄々しいわざを語ろう」「<i>Praüga</i> を誦唱する」という、第七格・第六格・第二格の明言と、「讃える」「誦唱する」という明言とは、自分の意味にはたらくものとなるだろう。一方、称賛が従属する行為であるなら、自分の意味にはたらかないものとなる。</p></div>
+</div>
+<h3 class="sh3" id="h2-1-6-4">論題の効用と経の語釈</h3>
+<div class="mula" id="b5">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-6-4">科段 2.1.6.4</a> <span class="pgref">p.276</span></span>
+  <div class="src deva" lang="sa">तातातितमतातलक [ विधिमन्त्राधिकरणम् ] प्रयोजनम्—स्तुतशस्त्रयोर्गुणकर्मत्वात्प्रगाथयोरुत्कर्षेणानुष्ठानम् । प्रधानकर्मत्वे त्वनुत्कर्षेणेति ।</div>
+  <div class="tr"><p>［この論題の］効用。讃歌と誦唱とが従属する行為であるなら、［二つの］<i>pragātha</i> を引き離して行う。一方、主要な行為であるなら、引き離さない。</p></div>
+</div>
+<div class="mula" id="b6">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-6-4">科段 2.1.6.4</a> <span class="pgref">p.276</span></span>
+  <div class="src deva" lang="sa">सूत्रन्तु — सन्निधिवल्लृप्तश्रुतिसंयोगात्सप्तम्यादिश्रुतिसंयोगाज्ज्योतिष्टोमप्रकरण एव स्तौतिशंसती द्वे आख्याते प्रधानभूतस्तुतिभावनारूपकर्मोत्पत्तिविधानम् कुरुत इत्यर्थः ॥</div>
+  <div class="tr"><p>経は次の通り。近さによって成り立っている「明言との結びつきから」、また、第七格などの明言との結びつきから、まさに <i>Jyotiṣṭoma</i> の「文脈において」、「讃える」「誦唱する」という二つの動詞は、主要なものである、称賛の働きという姿の行為の「生起を規定する」、という意味である。</p></div>
+</div>
+<div class="mula" id="b7">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-6-4">科段 2.1.6.4</a> <span class="pgref">p.276</span></span>
+  <div class="src deva" lang="sa">॥ इति षष्ठं स्तुतशस्त्राधिकरणम् ॥ ६ ॥</div>
+  <div class="tr"><p>以上、第六、讃歌と誦唱の論題</p></div>
+</div>
+</section>
+
+<section id="s2" class="wrap">
+  <div class="sec-head"><span class="sec-no">2</span><h2>規定とマントラの論題</h2><span class="sub"><span class="ia" lang="sa-Latn">vidhimantrādhikaraṇa</span> <span class="pg">経2.1.31・pp.276–280</span> <a href="../tautatitamatatilaka-kadan.html#k2-1-7">科段 2.1.7</a>　<a href="../tautatitamatatilaka_kaidai/zu04.html">図解</a></span></div>
+<div class="mula" id="b8">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-7">科段 2.1.7</a> <span class="pgref">p.276</span></span>
+  <div class="src deva" lang="sa">॥ अथ सप्तमं विधिमन्त्राधिकरणम् ॥</div>
+  <div class="tr"><p>さて、第七、規定とマントラの論題</p></div>
+</div>
+<div class="mula sutra" id="b9">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-7">科段 2.1.7</a> <span class="pgref">p.276</span></span>
+  <div class="src deva" lang="sa">विधिमन्त्रयोरैकार्थ्यमैकशब्दात् ॥ २.१.३ ०.॥</div>
+  <div class="tr"><p>規定とマントラとでは、［動詞の］意味は一つである。語が一つであるから。（前主張、2.1.30）</p></div>
+</div>
+<h3 class="sh3" id="h2-1-7-1">主題と疑い：註釈の例の取り方の修正</h3>
+<div class="mula" id="b10">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-7-1">科段 2.1.7.1</a> <span class="pgref">p.276</span></span>
+  <div class="src deva" lang="sa">(विषयसंशयौ)</div>
+  <div class="tr"><p>（主題と疑い）</p></div>
+</div>
+<div class="mula" id="b11">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-7-1">科段 2.1.7.1</a> <span class="pgref">p.276</span></span>
+  <div class="src deva" lang="sa">इदमाम्नायते— "न ता नशन्ति न दभाति तस्करः नैना अमित्रो व्यथिरादघर्षति । देवांश्च याभिर्यजते ददाति च ज्योगित्ताभिः सचते गोपतिः सह" (तै. ब्रा., २.४.६.) इति । यजते ददाति जुहोतीत्युदाहरणम् । किं यद्वद्ब्राह्मणशब्दो विधायकस्तद्वन्मन्त्रोऽपि, उत मन्त्रोऽभिधायक इति ।</div>
+  <div class="tr"><p>こう誦え伝えられている。「それら（牛）は滅びず、盗人は損なわない。敵は、これらを悩ませて襲わない。牛の主は、それらによって神々を祭り、また与え、久しくそれらとともにある」と。「祭る」「与える」「献供する」［というような語］が例である。ブラーフマナの語が規定するものであるのと同じように、マントラもそうであるのか、それとも、マントラは表示するものであるのか。</p></div>
+</div>
+<div class="mula" id="b12">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-7-1">科段 2.1.7.1</a> <span class="pgref">pp.276–277</span></span>
+  <div class="src deva" lang="sa">अत्र भाष्यकारेण मन्त्रगतानेव भावशब्दानुदाहृत्य विचारितम् । तदयुक्तम्; यतो न हि मन्त्रे सर्वे भावशब्दा अभिधायकाः । "वसन्ताय कपिञ्जलानालभत" (मै. स., ३.१४.१.) इत्यत्र विधायकस्यापि दर्शनात् । नापि ब्राह्मणे भाव शब्दा सर्वे विधायकाः । "यस्योभयं हविरार्त्तिमार्च्छत्" (तै. ब्रा. ३. ७. १.) "य एवं विद्वा पौर्णमासीं यजत" इत्यादिष्वभिधानमात्रदर्शनात् । तस्मादविशेषेण यथावार्तिकमेवाधिकरणं वर्णनीयम् ।</div>
+  <div class="tr"><p>ここで、<i>Bhāṣya</i> の作者は、マントラにある、働きを表す語だけを例に挙げて考察した。それは正しくない。なぜなら、マントラにおいて、働きを表す語が、すべて表示するものであるのではない。「春に <i>kapiñjala</i> 鳥を犠牲にする」では、規定するものも見られるからである。また、ブラーフマナにおいて、働きを表す語が、すべて規定するものであるのでもない。「両方の供物が損なわれた者は」「このように知って満月祭を祭る者は」などでは、表示だけが見られるからである。だから、違いなく、まさに <i>Vārttika</i> の通りに、論題を説明すべきである。</p></div>
+</div>
+<h3 class="sh3" id="h2-1-7-2">関連</h3>
+<div class="mula" id="b13">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-7-2">科段 2.1.7.2</a> <span class="pgref">p.277</span></span>
+  <div class="src deva" lang="sa">(सङ्गतिः)</div>
+  <div class="tr"><p>（関連）</p></div>
+</div>
+<div class="mula" id="b14">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-7-2">科段 2.1.7.2</a> <span class="pgref">p.277</span></span>
+  <div class="src deva" lang="sa">अध्यायार्थभूतस्य कर्मभेदस्योपोद्घातभूतं भावार्थविचारं सापवादं परिसमाप्येदानीं मन्त्रब्राह्मणगताख्यातशब्दानामुक्तगुणप्रधानरूपद्वैविध्यप्रसङ्गेनेदं विचार्यते —किं सर्वाख्यातशब्दानां गुणप्रधानकर्मविधायकत्वमेव परम्, अस्ति वा तृतीयोऽपि प्रकारः कर्माभिधायकत्वमात्रमेवेति ।</div>
+  <div class="tr"><p>課の意味である、行為の区別の、前置きとなる、働きの意味の考察を、例外とともに終えて、いま、マントラとブラーフマナとにある動詞が、述べられた、従属するものと主要なものという姿の二とおりであることに付随して、これが考察される。すべての動詞は、従属する行為と主要な行為とを規定するものであるだけなのか、それとも、行為を表示するものであるだけという、第三のあり方もあるのか、と。</p></div>
+</div>
+<h3 class="sh3" id="h2-1-7-3">前主張：すべての動詞は規定する</h3>
+<div class="mula" id="b15">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-7-3">科段 2.1.7.3</a> <span class="pgref">p.277</span></span>
+  <div class="src deva" lang="sa">(पूर्वपक्षः)</div>
+  <div class="tr"><p>（前主張）</p></div>
+</div>
+<div class="mula" id="b16">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-7-3">科段 2.1.7.3</a> <span class="pgref">pp.277–278</span></span>
+  <div class="src deva" lang="sa">अत्रायं पूर्वपक्षिणोऽभिसन्धिः — त एव विधिप्रत्ययवन्तो भावशब्दाः क्वचिद्विधायकाः क्वचिच्चाभिधानकर्ममात्रपर्यवसायिन इत्ययुक्तम् । एकरूपत्वेन शब्दशक्त्यविशेषात् । न च यच्छब्दसन्निद्ध्युपघातकर्मत्वेन विधिप्रत्यययोगेऽप्यविधायकत्वादभिधानमात्रपर्यवसायित्वमेवेति वाच्यम् । "यदाग्नेयोऽष्टाकपालो भवति" इत्यादिषु यच्छब्दयुक्तस्यापि विधायकत्वात् । अतः सर्वत्र विध्युद्देशे मन्त्रे च भावशब्दानामेकरूपत्वादेकार्थविध्यर्थत्वम्, विधानस्य द्वैविध्यगुणकर्मप्रधानकर्मविधायकत्वमेव परम्, न तु कर्माभिधायकत्वमात्रमपि तृतीयप्रकारोऽस्तीत्येवं प्राप्ते अभिधीयते — अपि वा प्रयोगसामर्थ्यान्मन्त्रोऽभिधानवाची स्यात् ॥<br>॥ २.१.३१.॥</div>
+  <div class="tr"><p>ここでの前主張者の意図は、こうである。まさに同じ、規定の接尾辞をもつ、働きを表す語が、あるところでは規定するものであり、あるところでは、行為を表示することだけに終わる、というのは正しくない。一様の姿なので、語の能力に違いがないからである。</p><p>また、「『〜する者（<i>yat</i>）』という語の近さによって妨げられるので、規定の接尾辞と結びついていても、規定するものでないから、まさに表示することだけに終わる」と言ってはならない。「Agni への八つの皿の［祭餅］があるとき（<i>yat</i>）」などでは、<i>yat</i> という語と結びついていても、規定するものだからである。だから、どこでも、規定の部分でも、マントラでも、働きを表す語は一様の姿なので、一つの意味をもち、規定のためである。規定には、従属する行為と主要な行為とを規定するという二とおりがあるだけで、行為を表示することだけという、第三のあり方もあるのではない。このようになったとき、言われる。</p><p class="sl">「あるいは、使用の能力から、マントラは、表示を語るものであろう」（定説、2.1.31）</p></div>
+</div>
+<h3 class="sh3" id="h2-1-7-4">定説：規定の力が妨げられれば、述べるだけである</h3>
+<div class="mula" id="b17">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-7-4">科段 2.1.7.4</a> <span class="pgref">p.278</span></span>
+  <div class="src deva" lang="sa">(सिद्धान्तः)</div>
+  <div class="tr"><p>（定説）</p></div>
+</div>
+<div class="mula" id="b18">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-7-4-1">科段 2.1.7.4.1</a> <span class="pgref">p.278</span></span>
+  <div class="src deva" lang="sa">अयमभिप्रायः—भवेदेतदेवं यदि यच्छब्दादिप्रयोगात् केषुचिद्विधिशक्त्युपघातो न भवेत् । तथा हि—सर्वत्र खलु यच्छब्दादियोगादनुवादता परिस्फुरति । तद्यत्र क्रियायोगात् यच्छब्दस्तत्र यच्छब्देन यथावगतां क्रियामनूद्य तद्गतायां पुरुषप्रवृत्तौ विधीयमानायां न विधिशक्तिस्तिरोधीयते । विधेयभूतायाः पुरुषप्रवृत्तेरननुवादात्कर्तृयोगिनि यच्छब्दे यः करोतीति प्रवृत्तेरेवानूदितत्वाद्भवति विधिशक्त्युपघात इति । तेन भवतु "यस्योभयं हविरातिमार्च्छत्" "य एवं विद्वान् पौर्णमासीं यजते" इत्यादिकर्तृयोगित्वाद्यच्छब्दस्य विधिशक्त्युपघातः । "यदाग्नेयोऽष्टाकपाल" इत्यादिषु क्रियायोगित्वाद्यच्छब्दस्य विधिशक्तिरव्याहतैवेति । तदुक्तं पौर्णमास्यधिकरणे — क्रियापदैकयोगित्वे यच्छब्दो न रुजेद्विधिम् ।<br>कर्तृयुक्तः स एवान्यप्रापितार्थानुवादकृत् ॥ इति ।</div>
+  <div class="tr"><p>この考えは、こうである。もし、<i>yat</i> という語などの使用から、いくつかのものにおいて、規定の能力が妨げられないなら、これは、まさにそうであろう。</p><p>すなわち、まことに、どこでも、<i>yat</i> という語などとの結びつきから、再言であることが、はっきりと現れる。だから、行為との結びつきから <i>yat</i> という語があるところ、そこでは、<i>yat</i> という語によって、理解された通りの行為を再言して、それについての人の行動が規定されるから、規定の能力は隠されない。規定されるべきものである人の行動は、再言されていないからである。一方、<i>yat</i> という語が行為者と結びつくとき、「なす者（<i>yaḥ karoti</i>）」と、まさに行動が再言されているから、規定の能力が妨げられる。</p><p>だから、「両方の供物が損なわれた者は」「このように知って満月祭を祭る者は」などでは、<i>yat</i> という語が行為者と結びつくから、規定の能力が妨げられるとしてよい。「Agni への八つの皿の［祭餅］があるとき」などでは、<i>yat</i> という語が行為と結びつくから、規定の能力は、まさに損なわれない。そのことが、<i>Paurṇamāsī</i> の論題で言われた。</p><p class="vs">行為の語だけと結びつくとき、<i>yat</i> という語は、規定を損なわない。行為者と結びついた、まさにそれは、ほかのものによって得られた意味を再言する。</p></div>
+</div>
+<div class="mula" id="b19">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-7-4-1">科段 2.1.7.4.1</a> <span class="pgref">pp.278–279</span></span>
+  <div class="src deva" lang="sa">(तं. वा., पृ. ४८८) स च कर्तृयुक्तयच्छब्दाद्युपबन्धो मन्त्रे ब्राह्मणे वा अविशिष्ट एवेति तद्वशेन विधिशक्त्युपघाते सति कर्माभिधायकत्वमात्रमुभयत्रापीति । तदुक्तम् — येषामाख्यातशब्दानां यच्छब्दाद्युपबन्धनात् ।<br>विधिशक्तिः प्रणश्येत्तु ते सर्वत्राभिधायकाः ॥ इति ।</div>
+  <div class="tr"><p>そして、その、行為者と結びついた <i>yat</i> という語などを伴うことは、マントラでも、ブラーフマナでも、まさに違いがない。だから、それの力によって規定の能力が妨げられるとき、両方において、行為を表示することだけがある。そのことが言われた。</p><p class="vs">しかし、<i>yat</i> という語などを伴うことによって、規定の能力が失われる動詞、それらは、どこでも、表示するものである。</p></div>
+</div>
+<div class="mula" id="b20">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-7-4-1">科段 2.1.7.4.1</a> <span class="pgref">p.279</span></span>
+  <div class="src deva" lang="sa">(तं. वा., पृ. ४३३) अतोऽस्ति तृतीयोऽपि प्रकार इति ।</div>
+  <div class="tr"><p>だから、第三のあり方もある。</p></div>
+</div>
+<div class="mula" id="b21">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-7-4-2">科段 2.1.7.4.2</a> <span class="pgref">pp.279–280</span></span>
+  <div class="src deva" lang="sa">इदन्त्यिह वक्तव्यम् —अत्र यच्छब्दाद्युपबन्धेन मन्त्रब्राह्मणवाक्यगताख्यातशब्दस्याभिधायकत्वमभिमतं पदार्थे ? वाक्यार्थे वा ? न तावत्पदार्थे; अभिधायकवाक्यगतस्याख्यातशब्दस्य पदार्थाभिधायकत्वाविशेषात् । नापि वाक्यार्थे; सर्वत्रैव वाक्यार्थस्य गम्यमानत्वेनानभिधेयत्वात् । अथैतदेव वाक्यार्थाभिधानं यत् स्थलविशेषे विशेषणान्यययोग्यप्रधानीभूतपदार्थाभिधानम्, तदा ब्राह्मणे यच्छब्दाद्युपबन्धस्य ..... विशेषणीभूतार्थप्रतिपादकत्वेन तथाभूतार्थानभिधानेनाभिधायकत्वमिति । सत्यं ते सर्वत्राभिधायका इत्यनेन सर्वत्राभिधायकत्वमभिमतम्, किन्तु अभिधायकत्वेन विशेषार्थप्रतिपादकत्वमात्रम् । तच्च ब्राह्मणे मन्त्रे च समानमेव । तत्र "न ता नशन्ति" इत्यत्र यच्छब्दः, "अहे बुध्य मन्त्रं मे गोपाय" इत्यामन्त्रणविभक्तिः, "दामि, गृह्णामि" इत्युत्तमपुरुषः, "यदि सोम मपहरेयुः" इत्यत्र यदिशब्दः, यदित्येवमादयः । प्रायेण मन्त्रेष्विति सूत्रे मन्तोपन्यासः ।</div>
+  <div class="tr"><p>【問】ここで、これが言われるべきである。ここで、<i>yat</i> という語などを伴うことによって、マントラやブラーフマナの文にある動詞が表示するものであると認められるのは、語の意味についてか、それとも、文の意味についてか。まず、語の意味についてではない。規定する文にある動詞も、語の意味を表示することに、違いがないからである。また、文の意味についてでもない。まさにどこでも、文の意味は、［間接に］理解されるものなので、表示されるものではないからである。もし、「文の意味の表示とは、特定のところで、限定と連関するのに適した、主要となった語の意味を表示すること、まさにこれである」と言うなら、そのときには、ブラーフマナでは、<i>yat</i> という語などを伴うものは、……限定となった意味を伝えるので、そのような意味を表示しないから、表示するものではない。</p><p>【答】その通りである。「それらは、どこでも、表示するものである」というこれによって、どこでも、表示するものであることが認められている。しかし、表示するものであることとは、［規定ではなく］特定の意味を伝えることだけである。そしてそれは、ブラーフマナでも、マントラでも、まさに等しい。</p><p>そのうち、「それらは滅びない」では、［「それらによって」という］<i>yat</i> という語が、「<i>Ahi budhnya</i> よ、わたしのマントラを守れ」では、呼びかけの語尾が、「刈る（<i>dāmi</i>）」「取る（<i>gṛhṇāmi</i>）」では、一人称が、「もし <i>Soma</i> を奪い去るなら」では、「もし（<i>yadi</i>）」という語が、［規定の能力を妨げる］。このようなものである。大部分がマントラにあるから、経ではマントラが挙げられた。</p></div>
+</div>
+<div class="mula" id="b22">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-7-4-3">科段 2.1.7.4.3</a> <span class="pgref">p.280</span></span>
+  <div class="src deva" lang="sa">किन्त्वेतावानत्र विशेषः— ब्राह्मणगतानां स्वरूपमेवोपलभ्य विधित्वनिवृत्तौ सत्त्यां स्वरूपादेव कर्मसुप्रयोगानर्हत्वात् निमित्तादिष्वस्थापनार्थतैव । मन्त्रगतानां तु दामि गृह्णामि निर्वपतीत्येवमादीनां स्वरूपमेवोपलभ्य शक्यमेभिः कर्म कर्तुमिति विनियोगबुद्धिर्भवति । तदुक्तम् — अनुष्ठाने पदार्थानामवश्यंभाविनी स्मृतिः ।<br>अनन्यसाधनानन्यकार्यैर्मन्त्रैर्नियम्यते" ॥ इति ।</div>
+  <div class="tr"><p>しかし、ここで、これだけの違いがある。ブラーフマナにあるものは、それ自体の姿を捉えて、規定であることが止むと、まさにそれ自体の姿から、行為において使うのに値しないから、機縁などを確立することだけを目的とする。一方、マントラにある、「刈る」「取る」「取り分ける」などのようなものは、それ自体の姿を捉えて、「これらによって、行為をなすことができる」という配属の知が生じる。そのことが言われた。</p><p class="vs">執行において、語の意味（物事）の想起は、必ずある。ほかに手段をもたず、ほかに結果をもたないマントラによって、それが制限される。</p></div>
+</div>
+<div class="mula" id="b23">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-7-4-3">科段 2.1.7.4.3</a> <span class="pgref">p.280</span></span>
+  <div class="src deva" lang="sa">(तं. वा., पृ. ४३३) तेन संशयोऽत्र किं प्रधानरूपकर्मविधायकत्वमेव परं सर्वत्र ? अथ विधायकत्वमपि ? कर्मणि प्रतिपादकत्वमपि तृतीयः प्रकारोऽस्तीति मन्तव्यम् ।</div>
+  <div class="tr"><p>だから、ここでの疑いは、［動詞は］どこでも、主要なものなどの行為を規定するものだけであるのか、それとも、規定するものであることとともに、行為を伝えるものであることという第三のあり方もあるのか、と考えるべきである。</p></div>
+</div>
+<h3 class="sh3" id="h2-1-7-5">論題の効用と経の語釈</h3>
+<div class="mula" id="b24">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-7-5">科段 2.1.7.5</a> <span class="pgref">p.280</span></span>
+  <div class="src deva" lang="sa">प्रयोजनं पूर्वपक्षे — विधायकत्वे सर्वत्राख्यातानामभ्यासात्कर्मभेदेऽनुष्ठानभेदः । सिद्धान्ते तु नैवम् ।</div>
+  <div class="tr"><p>［この論題の］効用。前主張では、規定するものであるなら、どこでも、動詞の反復から行為の区別があるので、執行の違いがある。一方、定説では、そうではない。</p></div>
+</div>
+<div class="mula" id="b25">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-7-5">科段 2.1.7.5</a> <span class="pgref">p.280</span></span>
+  <div class="src deva" lang="sa">सूत्रन्तु —यच्छब्दाद्युपबन्धः स्यात् । मन्त्रग्रहणमुपलक्षणार्थम्, तेनायमर्थः—यच्छब्दाद्युपबन्धसहितमाख्यातमभिधानवाचकं विधिशून्यप्रत्यायनमात्रहेतूभूतं प्रयोगसामर्थ्यादिति ॥</div>
+  <div class="tr"><p>経は次の通り。<i>yat</i> という語などを伴う［動詞が、表示するもの］であろう。「マントラ」を挙げたのは、暗示のためである。だから、意味は、こうである。<i>yat</i> という語などを伴う動詞は、「表示を語るもの」、つまり規定を欠き、理解させることだけの原因となる。「使用の能力から」、と。</p></div>
+</div>
+<div class="mula" id="b26">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-7-5">科段 2.1.7.5</a> <span class="pgref">p.280</span></span>
+  <div class="src deva" lang="sa">॥ इति सप्तमं विधिमन्त्राधिकरणम् ॥ ७ ॥</div>
+  <div class="tr"><p>以上、第七、規定とマントラの論題</p></div>
+</div>
+</section>
+
+<section id="s3" class="wrap">
+  <div class="sec-head"><span class="sec-no">3</span><h2>マントラの定義の論題</h2><span class="sub"><span class="ia" lang="sa-Latn">mantralakṣaṇādhikaraṇa</span> <span class="pg">経2.1.32・pp.281–282</span> <a href="../tautatitamatatilaka-kadan.html#k2-1-8">科段 2.1.8</a>　<a href="../tautatitamatatilaka_kaidai/zu04.html">図解</a></span></div>
+<div class="mula" id="b27">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-8">科段 2.1.8</a> <span class="pgref">p.281</span></span>
+  <div class="src deva" lang="sa">॥ अथाष्टमं मन्त्रलक्षणाधिकरणम् ॥</div>
+  <div class="tr"><p>さて、第八、マントラの定義の論題</p></div>
+</div>
+<div class="mula sutra" id="b28">
+  <span class="ref">MS 2.1.32 <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-8">科段 2.1.8</a> <span class="pgref">p.281</span></span>
+  <div class="src deva" lang="sa">तच्चोदकेषु मन्त्राख्या ॥ २. १. ३२ ॥</div>
+  <div class="tr"><p>それ（行うべきこと）を促す［文］に、「マントラ」という名称がある。（2.1.32）</p></div>
+</div>
+<div class="mula" id="b29">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-8">科段 2.1.8</a> <span class="pgref">p.281</span></span>
+  <div class="src deva" lang="sa">(विषयसंशयसङ्गतयः)</div>
+  <div class="tr"><p>（主題・疑い・関連）</p></div>
+</div>
+<div class="mula" id="b30">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-8">科段 2.1.8</a> <span class="pgref">p.281</span></span>
+  <div class="src deva" lang="sa">मन्त्रगतो भावशब्दो विधायको नेति परीक्षितुं कोऽयं मन्त्रो नामेति वेदवाक्यगतभावशब्दानां गुणकर्मप्रधानद्वैविध्येऽवधारिते तत्प्रसङ्गेन कर्मप्रतिपादकत्वरूपं तृतीयं प्रकारं प्रतिपाद्येदानीं प्रसङ्गेनैव वेदवाक्यगतमन्त्रपदस्यार्थो निरूप्यते —कोऽयं मन्त्रो नामेति ।</div>
+  <div class="tr"><p>マントラにある、働きを表す語が、規定するものであるか、ないかを吟味するために、「マントラとは何か」が［問われる］。ヴェーダの文にある、働きを表す語が、従属する行為と主要な行為との二とおりであることを確かめ、それに付随して、行為を伝えるものであることという姿の第三のあり方を説明した上で、いま、付随してだけ、ヴェーダの文にある「マントラ」という語の意味が論じられる。このマントラとは、何であるのか、と。</p></div>
+</div>
+<h3 class="sh3" id="h2-1-8-1">前主張：共通する定義はない</h3>
+<div class="mula" id="b31">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-8-1">科段 2.1.8.1</a> <span class="pgref">p.281</span></span>
+  <div class="src deva" lang="sa">(पूर्वपक्षः)</div>
+  <div class="tr"><p>（前主張）</p></div>
+</div>
+<div class="mula" id="b32">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-8-1">科段 2.1.8.1</a> <span class="pgref">p.281</span></span>
+  <div class="src deva" lang="sa">अत्रायं पूर्वपक्षिणोऽभिसन्धिः— न तावन्मन्त्रसंहितायां पाठो मन्त्रलक्षणम्, ब्राह्मणमध्येऽपि मन्त्रपाठदर्शनात् । नापि ब्राह्मणविनियोज्यत्वलक्षणम्, लिङ्गप्रकरणविनियोज्यानामपि मन्त्रत्वात् । नाप्यस्यन्तादिरूपता मन्त्रलक्षणम्, ब्राह्मणेऽपि तस्य भावात्, मन्त्रेषु च केषुचिदभावात् । तेन सर्वेषामेव तद्व्यभिचारादनेकार्थत्वमेव मन्त्रशब्दस्येत्येवं प्राप्ते —</div>
+  <div class="tr"><p>ここでの前主張者の意図は、こうである。まず、「マントラの本集における誦え」が、マントラの特徴なのではない。ブラーフマナの中にも、マントラの誦えが見られるからである。また、「ブラーフマナによって配属されるべきもの」という特徴でもない。徴証や文脈によって配属されるべきものも、マントラだからである。また、「<i>asi</i>（あなたは…である）で終わるなどの姿」が、マントラの特徴なのでもない。ブラーフマナにもそれがあり、また、いくつかのマントラにはないからである。だから、まさにすべてが、それから逸脱するので、「マントラ」という語は、まさに多くの意味をもつ。このようになったとき、</p></div>
+</div>
+<h3 class="sh3" id="h2-1-8-2">定説：識者の用法によって決まる</h3>
+<div class="mula" id="b33">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-8-2">科段 2.1.8.2</a> <span class="pgref">p.281</span></span>
+  <div class="src deva" lang="sa">(सिद्धान्तः)</div>
+  <div class="tr"><p>（定説）</p></div>
+</div>
+<div class="mula" id="b34">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-8-2">科段 2.1.8.2</a> <span class="pgref">pp.281–282</span></span>
+  <div class="src deva" lang="sa">अभिधीयते—भवेदेवं यद्यत्र वृद्धोपदेशो न स्यात् । तथा हि—येषु वाक्येषु वृद्धाः प्रयुञ्जते—'मन्त्रानधीमहे' 'मन्त्रानध्यापयामः' 'मन्त्रा वर्तन्ते' इति । अभियुक्तमूलञ्च शब्दार्थावधारणम् । तेन मन्त्रसंहितापाठादीनां व्यभिचारेऽप्यव्यापकवृद्धा यत्र मन्त्रशब्दं प्रयुञ्जते, ते मन्त्रा इति भवति व्यवस्था । तदुक्तम् — स्वाध्याये पठ्यमानेषु येषु मन्त्रपदं स्थितम् ।<br>ते मन्त्रा नाभिधानं हि मन्त्राणां लक्षणं स्थितम् ॥ इति ।</div>
+  <div class="tr"><p>言われる。もし、ここで、年長者の教示がないなら、そうであろう。すなわち、年長者たちが、「われわれはマントラを学ぶ」「われわれはマントラを教える」「マントラが行われている」と、使う文がある。そして、語の意味を確かめることは、通じた人々［の使用］を根とする。だから、マントラの本集における誦えなどは、逸脱して、行きわたらないけれども、年長者たちが「マントラ」という語を使うもの、それらがマントラである、という定めがある。そのことが言われた。</p><p class="vs">自分のヴェーダを学ぶとき、誦えられるもののうちで、「マントラ」という語が定まっているもの、それらがマントラである。というのも、〔行うべきことの〕表示が、マントラの特徴として定まっているのではない。</p></div>
+</div>
+<h3 class="sh3" id="h2-1-8-3">論題の効用と経の語釈</h3>
+<div class="mula" id="b35">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-8-3">科段 2.1.8.3</a> <span class="pgref">p.282</span></span>
+  <div class="src deva" lang="sa">(तं. वा., पृ. ४३७) प्रयोजनञ्चात्र लक्षणप्रतिपत्तिलाघवातिरिक्तमन्यत्रास्ति । तदुक्तं भाष्ये — आक्षेपे चापवादे च प्राप्त्यां लक्षणकर्मणि ।<br>प्रयोजनं न वक्तव्यं यच्च कृत्वा प्रवर्त्तते ॥ इति ।</div>
+  <div class="tr"><p>そして、ここでの効用は、特徴を理解するのが容易であることのほかには、ない。そのことが <i>Bhāṣya</i> に言われた。</p><p class="vs">反論において、例外において、〔取り消されたものが再び〕得られること（回復）において、特徴づけるはたらきにおいて、効用は述べられるべきではない。また、仮に立てて始められる〔考察〕においても。</p></div>
+</div>
+<div class="mula" id="b36">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-8-3">科段 2.1.8.3</a> <span class="pgref">p.282</span></span>
+  <div class="src deva" lang="sa">(शा. भा., पृ. ४३५ पू. सं.) सूत्रन्तु —तदनुष्ठीयमानकर्माभिधानं प्रयोजनं येषां वाक्यानां तानि तथोक्तानि । तेषु मन्त्राख्या मन्त्रशब्दप्रयोग इत्यर्थः । एतदपि प्रायिकत्वात्स्वाध्यायकालाध्यापकत्वयोगलक्षणमेवेति ॥</div>
+  <div class="tr"><p>経は次の通り。執行されつつある行為を表示すること、それを目的とする文が、そのように言われる。それらに、「マントラという名称」、つまり「マントラ」という語の使用がある、という意味である。これも、大部分［に当てはまるもの］なので、自分のヴェーダを学ぶ時に、教える人々の［「マントラ」という語との］結びつきが、まさに特徴である。</p></div>
+</div>
+<div class="mula" id="b37">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-8-3">科段 2.1.8.3</a> <span class="pgref">p.282</span></span>
+  <div class="src deva" lang="sa">॥ इत्यष्टमं मन्त्रलक्षणाधिकरणम् ॥ ८ ॥</div>
+  <div class="tr"><p>さて、第八、マントラの定義の論題</p></div>
+</div>
+</section>
+
+<section id="s4" class="wrap">
+  <div class="sec-head"><span class="sec-no">4</span><h2>ブラーフマナの定義の論題</h2><span class="sub"><span class="ia" lang="sa-Latn">brāhmaṇalakṣaṇādhikaraṇa</span> <span class="pg">経2.1.33・pp.283–284</span> <a href="../tautatitamatatilaka-kadan.html#k2-1-9">科段 2.1.9</a>　<a href="../tautatitamatatilaka_kaidai/zu04.html">図解</a></span></div>
+<div class="mula" id="b38">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-9">科段 2.1.9</a> <span class="pgref">p.283</span></span>
+  <div class="src deva" lang="sa">॥ अथ नवमं ब्राह्मणलक्षणाधिकरणम् ॥</div>
+  <div class="tr"><p>さて、第九、ブラーフマナの定義の論題</p></div>
+</div>
+<div class="mula sutra" id="b39">
+  <span class="ref">MS 2.1.33 <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-9">科段 2.1.9</a> <span class="pgref">p.283</span></span>
+  <div class="src deva" lang="sa">शेषे ब्राह्मणशब्दः ॥ २. १. ३३. ॥</div>
+  <div class="tr"><p>残りのものに、「ブラーフマナ」という語がある。（2.1.33）</p></div>
+</div>
+<div class="mula" id="b40">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-9">科段 2.1.9</a> <span class="pgref">p.283</span></span>
+  <div class="src deva" lang="sa">(विषयसंशयसङ्गतयः)</div>
+  <div class="tr"><p>（主題・疑い・関連）</p></div>
+</div>
+<div class="mula" id="b41">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-9">科段 2.1.9</a> <span class="pgref">p.283</span></span>
+  <div class="src deva" lang="sa">अथ किंलक्षणं ब्राह्मणम् । मन्त्राश्च ब्राह्मणम् । मन्त्राश्च ब्राह्मणञ्च वेदः । तत्र मन्त्रलक्षण उक्ते परिशेषसिद्धत्वाद् ब्राह्मलक्षणमवचनीयम्, तल्लक्षणेनैव सिद्धत्वात् । यस्यैतल्लक्षणं नास्ति तद्ब्राह्मणमिति परिशिष्टं ब्राह्मणमिति । वेदवाक्यगतमन्त्रपदस्यार्थं प्रसङ्गेन निरूप्य तत्प्रसङ्गेनैव वेदवाक्यगतस्य ब्राह्मणपदस्यार्थो निरूप्यते ।</div>
+  <div class="tr"><p>では、ブラーフマナは、何を特徴とするのか。マントラとブラーフマナとが、ヴェーダである。そのうち、マントラの特徴が述べられたとき、残りとして成り立つから、ブラーフマナの特徴は、言われるべきではない。まさにそれの特徴によって成り立つからである。この特徴のないもの、それがブラーフマナである。だから、残ったものがブラーフマナである。</p><p>ヴェーダの文にある「マントラ」という語の意味を、付随して論じて、まさにそれに付随して、ヴェーダの文にある「ブラーフマナ」という語の意味が論じられる。</p></div>
+</div>
+<h3 class="sh3" id="h2-1-9-1">前主張：共通する定義はない</h3>
+<div class="mula" id="b42">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-9-1">科段 2.1.9.1</a> <span class="pgref">p.283</span></span>
+  <div class="src deva" lang="sa">(पूर्वपक्षः)</div>
+  <div class="tr"><p>（前主張）</p></div>
+</div>
+<div class="mula" id="b43">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-9-1">科段 2.1.9.1</a> <span class="pgref">p.283</span></span>
+  <div class="src deva" lang="sa">अत्रायं पूर्वपक्षिणोऽभिसन्धिः—"अहे बुध्निय मन्त्रं मे गोपाय" (तै. ब्रा., १. २. १.) इति वेदे श्रूयते । तथा "एतद्ब्राह्मणकान्येतानि यद्ब्राह्मणकानीतराणि" इति वेदवाक्ये ब्राह्मणपदमपि श्रूयते । न चेतिकरणबहुलत्वमाख्यायिकास्वरूपत्वं वा ब्राह्मणलक्षणं भवितुर्महति, मन्त्रेष्वपि गतत्वात् । न च मन्त्रव्यावृत्तमन्यल्लक्षणान्तरमस्ति । अतोऽनेकार्थत्वमेव ब्राह्मणशब्दस्येत्येवं प्राप्ते—</div>
+  <div class="tr"><p>ここでの前主張者の意図は、こうである。「<i>Ahi budhniya</i> よ、わたしのマントラを守れ」と、ヴェーダに聞かれる。同じように、「これらは、ほかのもののブラーフマナと、同じブラーフマナをもつ」というヴェーダの文に、「ブラーフマナ」という語も聞かれる。そして、「『と（<i>iti</i>）』が多いこと」や、「物語の姿であること」は、ブラーフマナの特徴であるに値しない。マントラにもあるからである。また、マントラから排除された、ほかの特徴もない。だから、「ブラーフマナ」という語は、まさに多くの意味をもつ。このようになったとき、</p></div>
+</div>
+<h3 class="sh3" id="h2-1-9-2">定説：残りがブラーフマナである</h3>
+<div class="mula" id="b44">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-9-2">科段 2.1.9.2</a> <span class="pgref">p.284</span></span>
+  <div class="src deva" lang="sa">(सिद्धान्तः)</div>
+  <div class="tr"><p>（定説）</p></div>
+</div>
+<div class="mula" id="b45">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-9-2">科段 2.1.9.2</a> <span class="pgref">p.284</span></span>
+  <div class="src deva" lang="sa">अभिधीयते – मन्त्रब्राह्मणात्मको हि वेदः, तेन मन्त्रलक्षण उक्तेऽर्थात्परिशिष्टो वेदो ब्राह्मणपदस्यार्थ इत्यवधारणात् परिशेषसिद्धं ब्राह्मणलक्षणमवचनीयम् । न चैतावता सूत्रप्रणयनं व्यर्थमिति वाच्यम्, यो हि मन्त्रब्राह्मणात्मको वेद इति न जानाति तस्य तृतीयराशिशङ्कानिरासार्थत्वेन सूत्रप्रणनयस्यार्थवत्वादिति ।</div>
+  <div class="tr"><p>言われる。というのも、ヴェーダは、マントラとブラーフマナとからなる。だから、マントラの特徴が述べられたとき、意味の上から、残ったヴェーダが「ブラーフマナ」という語の意味である、と確かめられるので、残りとして成り立つブラーフマナの特徴は、言われるべきではない。また、「これだけでは、経を作ることが無意味である」と言ってはならない。というのも、ヴェーダがマントラとブラーフマナとからなると知らない人、その人の、第三の部類があるのではないかという疑いを斥けるために、経を作ることは、目的をもつからである。</p></div>
+</div>
+<div class="mula" id="b46">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-9-2">科段 2.1.9.2</a> <span class="pgref">p.284</span></span>
+  <div class="src deva" lang="sa">प्रयोजनम्—पूर्वाधिकरणवदेव प्रतिपत्तिलाघवम् । सूत्रन्तु सुबोधमेवेति ।</div>
+  <div class="tr"><p>［この論題の］効用は、まさに前の論題と同じように、理解の容易さである。経は、まさに理解しやすい。</p></div>
+</div>
+<div class="mula" id="b47">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-9-2">科段 2.1.9.2</a> <span class="pgref">p.284</span></span>
+  <div class="src deva" lang="sa">॥ इति नवमं ब्राह्मणलक्षणाधिकरणम् ॥ ९ ॥</div>
+  <div class="tr"><p>以上、第九、ブラーフマナの定義の論題</p></div>
+</div>
+</section>
+
+<section id="s5" class="wrap">
+  <div class="sec-head"><span class="sec-no">5</span><h2>語の入れ替えなどの論題</h2><span class="sub"><span class="ia" lang="sa-Latn">ūhādyamantratādhikaraṇa</span> <span class="pg">pp.284–288</span> <a href="../tautatitamatatilaka-kadan.html#k2-1-10">科段 2.1.10</a>　<a href="../tautatitamatatilaka_kaidai/zu04.html">図解</a></span></div>
+<div class="mula" id="b48">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-10">科段 2.1.10</a> <span class="pgref">p.284</span></span>
+  <div class="src deva" lang="sa">॥ अथ दशममूहाद्यमन्त्रताधिकरणम् ॥</div>
+  <div class="tr"><p>さて、第十、語の入れ替えなどの論題</p></div>
+</div>
+<div class="mula sutra" id="b49">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-10">科段 2.1.10</a> <span class="pgref">p.284</span></span>
+  <div class="src deva" lang="sa">अनाम्नातेष्वमन्त्रत्वमाम्नातेषु हि विभागस्यात् ॥<br>२. १. ३४. ॥</div>
+  <div class="tr"><p>誦え伝えられていないものは、マントラではない。というのも、誦え伝えられたものについて、［マントラとブラーフマナとの］区分があろう。（2.1.34）</p></div>
+</div>
+<div class="mula" id="b50">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-10">科段 2.1.10</a> <span class="pgref">p.284</span></span>
+  <div class="src deva" lang="sa">(विषयसंशयौ)</div>
+  <div class="tr"><p>（主題と疑い）</p></div>
+</div>
+<div class="mula" id="b51">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-10">科段 2.1.10</a> <span class="pgref">p.284</span></span>
+  <div class="src deva" lang="sa">ऊहप्रवरनामधेयेषु संशयः । मन्त्रब्राह्मणात्मके वेदे निरूपिते ऊहप्रवरनामधेयान्यपि मन्त्रान्तर्गतत्वात् प्रसङ्गेन मन्त्रा नेति विचार्यते ।</div>
+  <div class="tr"><p>言い換え（<i>ūha</i>）・系譜の聖仙（<i>pravara</i>）・［祭主の］名について、疑いがある。マントラとブラーフマナとからなるヴェーダが論じられたとき、言い換え・系譜の聖仙・名も、マントラの中に含まれているので、付随して、マントラであるか、ないか、と考察される。</p></div>
+</div>
+<h3 class="sh3" id="h2-1-10-1">前主張：マントラの中に置かれるので、マントラである</h3>
+<div class="mula" id="b52">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-10-1">科段 2.1.10.1</a> <span class="pgref">p.284</span></span>
+  <div class="src deva" lang="sa">(पूर्वपक्षः)</div>
+  <div class="tr"><p>（前主張）</p></div>
+</div>
+<div class="mula" id="b53">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-10-1">科段 2.1.10.1</a> <span class="pgref">pp.284–285</span></span>
+  <div class="src deva" lang="sa">अत्रायं पूर्वपक्षिणोऽभिसन्धिः—विकृतावतिदिष्टे तु प्रकृतिसमवेतार्थाभिधायिपदोद्धारेण विकृतौ समवेतार्थाभिधायि पदमूह्यते । एवं 'प्रवरयजमानादीन् कीर्तयेत्' इति वचनेन यजमानस्य प्रवरकीर्तनं नामधेयकीर्तनञ्च मन्त्रविहितमस्ति । तत्रोहितपदस्य प्रवरपदस्य नामधेयपदस्य च मन्त्रमध्यपतनात्तत्सहितस्यैव च मन्त्रस्य विहितार्थस्मारकत्वात्तेषामपि मन्त्रत्वमेवेत्येवं प्राप्ते —</div>
+  <div class="tr"><p>ここでの前主張者の意図は、こうである。派生祭に類推適用された［マントラ］では、基本祭に含まれる意味を表示する語を取り除いて、派生祭に含まれる意味を表示する語が、言い換えられる。同じように、「系譜の聖仙や祭主などを唱えるべし」という言葉によって、祭主の系譜の聖仙を唱えることと、名を唱えることとが、マントラに規定されている。そこで、言い換えられた語、系譜の聖仙の語、名の語は、マントラの中に入るから、また、まさにそれを伴うマントラが、規定された意味を想い起こさせるから、それらも、まさにマントラである。このようになったとき、</p></div>
+</div>
+<h3 class="sh3" id="h2-1-10-2">定説：マントラではない</h3>
+<div class="mula" id="b54">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-10-2">科段 2.1.10.2</a> <span class="pgref">p.285</span></span>
+  <div class="src deva" lang="sa">(सिद्धान्तः)</div>
+  <div class="tr"><p>（定説）</p></div>
+</div>
+<div class="mula" id="b55">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-10-2">科段 2.1.10.2</a> <span class="pgref">p.285</span></span>
+  <div class="src deva" lang="sa">अभिधीयते — भवेदेवं यदि मन्त्रमध्यपातो विहितार्थस्मारकत्वं वा मन्त्रलक्षणं ब्रूमः, किन्त्वध्ययनकालेऽभियुक्तमन्त्रपदविषयत्वम् । न चोहप्रवरनामधेयेषु मन्त्रपदप्रयोगविषयत्वमस्ति । तदुक्तम् — 'स्वाध्याये पठ्यमानेषु येषु' इति ।</div>
+  <div class="tr"><p>言われる。もし、「マントラの中に入ること」や「規定された意味を想い起こさせること」が、マントラの特徴である、とわれわれが言うなら、そうであろう。だがそうではなく、学ぶ時に、通じた人々の［使う］「マントラ」という語の対象であることが［特徴である］。そして、言い換え・系譜の聖仙・名には、「マントラ」という語の使用の対象であることがない。「自分のヴェーダを学ぶとき、誦えられるもののうちで」と言われた通りである。</p></div>
+</div>
+<h3 class="sh3" id="h2-1-10-3"><i>Vārttika</i> の付論：入れ替えると、全体がマントラでなくなるか</h3>
+<div class="mula" id="b56">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-10-3">科段 2.1.10.3</a> <span class="pgref">p.285</span></span>
+  <div class="src deva" lang="sa">इदानीं भाष्यकारानभिहितमपि प्रकृतोपयोगितया विचारान्तरमारभ्यते । किमूहप्रवरनामधेयानां निक्षेपे सर्वस्यैवामन्त्रत्वम्, उत निक्षिप्तस्यैवेति ।</div>
+  <div class="tr"><p>いま、<i>Bhāṣya</i> の作者によって述べられていないけれども、いま扱うことに役立つので、別の考察が始められる。言い換え・系譜の聖仙・名が差し込まれるとき、まさに全体がマントラでなくなるのか、それとも、差し込まれたものだけがそうであるのか、と。</p></div>
+</div>
+<div class="mula" id="b57">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-10-3-1">科段 2.1.10.3.1</a> <span class="pgref">p.285</span></span>
+  <div class="src deva" lang="sa">(पूर्वपक्षः)</div>
+  <div class="tr"><p>（前主張）</p></div>
+</div>
+<div class="mula" id="b58">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-10-3-1">科段 2.1.10.3.1</a> <span class="pgref">p.285</span></span>
+  <div class="src deva" lang="sa">अत्रायं पूर्वपक्षिणोऽभिसन्धिः — यथा अधीतस्वरवर्णक्रमप्रत्यभिज्ञाने मन्त्रत्वप्रत्यभिज्ञानं भवति । तदन्यत्वे तु मन्त्रत्वप्रत्यभिज्ञानाभावादमन्त्रत्वमेवेति । तदुक्तम् — स्वरवर्णानुपूर्व्यादिविशिष्टे हि प्रयुज्यते ।<br>मन्त्रशब्दस्ततोऽन्यत्वे न तस्यार्थः प्रतीयते ॥ इति ।</div>
+  <div class="tr"><p>ここでの前主張者の意図は、こうである。学ばれた通りの、アクセント・音・順序が再認されるとき、マントラであることが再認される。一方、それが違うなら、マントラであることが再認されないから、まさにマントラではない。そのことが言われた。</p><p class="vs">というのも、「マントラ」という語は、アクセント・音・順序などに限定されたものに使われる。だから、それが違うとき、それの意味は認識されない。</p></div>
+</div>
+<div class="mula" id="b59">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-10-3-1">科段 2.1.10.3.1</a> <span class="pgref">pp.285–286</span></span>
+  <div class="src deva" lang="sa">(तं. वा., पृ. ४३७) तस्मादैकवर्णापायेऽप्यमन्त्रत्वमेवेत्येवंप्राप्ते—</div>
+  <div class="tr"><p>だから、一つの音が欠けても、まさにマントラではない。このようになったとき、</p></div>
+</div>
+<div class="mula" id="b60">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-10-3-2">科段 2.1.10.3.2</a> <span class="pgref">p.286</span></span>
+  <div class="src deva" lang="sa">(सिद्धान्तः)</div>
+  <div class="tr"><p>（定説）</p></div>
+</div>
+<div class="mula" id="b61">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-10-3-2-1">科段 2.1.10.3.2.1</a> <span class="pgref">p.286</span></span>
+  <div class="src deva" lang="sa">अभिधीयते—भवेदेवं यद्यवयविनः समूहस्य वा एकदेशापायेऽपि प्रत्यभिज्ञायमानं ताद्रूप्यं विहन्येत । न हि गोर्गडुनि जाते विषाणे वा भग्ने गोत्वप्रत्यभिज्ञासिद्धिः । वने वा कतिपयवृक्षोपचयापचयाभ्यां प्रत्याभिज्ञासिद्धेः समूहे प्रत्ययो भवति । तद्वादिहाप्येकावयवाभावेऽपि पदान्तरप्रक्षेपेऽपि प्रत्यक्षेण चाध्ययनकालावगतमन्त्ररूपप्रत्यभिज्ञानात् प्रक्षिप्तपदमात्रस्यैवामन्त्रत्वम्, न तु सर्वस्यैवेति । तदुक्तम् — आकृतीनामभिव्यक्तिर्या कथञ्चिन्निरूपिता ।<br>नासावययदृद्गधिक्यविनाशेषु विनश्यति ॥ इति ।</div>
+  <div class="tr"><p>言われる。もし、［部分をもつ］全体や集まりが、一部が欠けても再認される、同じ姿であることを、失うなら、そうであろう。だが、牛に瘤が出来たり、角が折れたりしたとき、牛であることの再認が成り立たないのではない。また、森について、いくつかの樹が増えたり減ったりしても、再認が成り立つから、集まり［として］の認識がある。それと同じように、ここでも、一つの部分がなくても、別の語が投げ込まれても、学ぶ時に理解されたマントラの姿が、知覚によって再認されるから、投げ込まれた語だけがマントラでないのであって、まさに全体がそうであるのではない。そのことが言われた。</p><p class="vs">形相の現れとして、何とか論じられたもの、それは、部分が増えたり、多すぎたり、失われたりしても、失われない。</p></div>
+</div>
+<div class="mula" id="b62">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-10-3-2-2">科段 2.1.10.3.2.2</a> <span class="pgref">pp.286–287</span></span>
+  <div class="src deva" lang="sa">(तं. वा., पृ. ४३८) अत्र च पदत्ववाक्यत्वयोरनिष्टत्वादाकृतिग्रहणं गोत्वदृष्टान्तार्थमिति । न च "न गिरा गिरेति ब्रूयादैरं कृत्वोद्गेयम्" इत्यत्रापि गिरापदोद्धारेण इरापदस्यामन्त्रत्वप्रसङ्ग इति वाच्यम् । अध्ययनकाल एवालोच्येदमवगतम्— यत् प्रकृतौ गिरापदवानयं मन्त्रः, विकृताविरापदवानिति । तेन वेदप्रति पादितेरापदस्य भवतु मन्त्रत्वम् । सूर्यादिपदानान्तु न्यायगम्यत्वादिति वैषम्यम् । तदुक्तम् — यत्र वैदिकमन्यत्वं तत्र मन्त्रत्वमिष्यते ।<br>न्यायेन कल्प्यमाने तु न शक्यं तन्निरूपणम् ॥ इति ।</div>
+  <div class="tr"><p>そして、ここでは、［普遍としての］「語であること」や「文であること」は認められないので、「形相」を挙げたのは、「牛であること」の喩例のためである。</p><p>また、「『<i>girā girā</i> と言うべからず。<i>aira</i> となして歌うべし』でも、<i>girā</i> という語を取り除くことによって、<i>irā</i> という語が、マントラでないことになってしまう」と言ってはならない。まさに学ぶ時に見渡して、こう理解される。このマントラは、基本祭では <i>girā</i> という語をもつが、派生祭では <i>irā</i> という語をもつ、と。だから、ヴェーダによって伝えられた <i>irā</i> という語は、マントラであるとしてよい。一方、「太陽」などの語（言い換え）は、理によって理解されるべきものだから、等しくない。そのことが言われた。</p><p class="vs">違いがヴェーダによるところ、そこでは、マントラであることが認められる。しかし、理によって想定されるときには、それを論定することはできない。</p></div>
+</div>
+<div class="mula" id="b63">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-10-3-2-2">科段 2.1.10.3.2.2</a> <span class="pgref">p.287</span></span>
+  <div class="src deva" lang="sa">(तं. वा., पृ. ४३८) ननु सर्वशब्दावगम्या चोदना इति न्यायादूहादिकमपि न्यायगम्यश्रुतार्थापत्तिकल्पितवेदगम्यत्वादिरापदतुल्यमेवेति । मैवम्; नियतस्वरक्रमोच्चारितमेव हि वाक्यं वेदः । तच्चाधीयमानमेव परं तथा भवति ।</div>
+  <div class="tr"><p>【問】「教令は、すべての語から理解される」という理によって、言い換えなども、理によって理解されるべき、聖典にもとづく推定によって想定された、ヴェーダから理解されるものなので、<i>irā</i> という語と、まさに等しい。</p><p>【答】そうではない。というのも、一定のアクセントと順序で発せられた文だけが、ヴェーダである。そしてそれは、学ばれているものだけが、そうである。</p></div>
+</div>
+<div class="mula" id="b64">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-10-3-2-3">科段 2.1.10.3.2.3</a> <span class="pgref">p.287</span></span>
+  <div class="src deva" lang="sa">तेन यत्किञ्चिच्छ्रुतार्थापत्त्या वेदे कल्प्यते तत्सर्वं वेदानुमतत्वाद्वेद इत्युच्यते । तेनोहादीनां वेदाप्रतिपादित्वान्नैवेरापदतुल्यत्वम् । नन्वेवमपि "प्रवरनामधेयानिकीर्तयेत्" इति प्रत्यक्षवेदोपदेशात्प्रवरनामधेययोर्मन्त्रत्वप्रसङ्गः, न चैतत्; इरापदस्येव वेदे प्रवरनामधेययोर्मन्त्रत्वप्रयोज्यविशेषरूपेणाम्नानाभावात् । अत्र हि प्रवरशब्देनासितदेवलशाण्डिल्यादिप्रवराभिधायिपदकीर्तनम्, नामधेयशब्देन च यजमानाभिधायिविष्णुशर्मादिनामकीर्तनमभिमतम् ।</div>
+  <div class="tr"><p>だから、聖典にもとづく推定によって、ヴェーダについて想定されるものは何であれ、そのすべてが、ヴェーダに承認されているので「ヴェーダ」と言われる。だから、言い換えなどは、ヴェーダによって［直接に］伝えられていないので、まさに <i>irā</i> という語と等しくない。</p><p>【問】そうであっても、「系譜の聖仙と名とを唱えるべし」と、直接に知られるヴェーダの教示から、系譜の聖仙と名とは、マントラであることになってしまう。</p><p>【答】そうではない。<i>irā</i> という語のように、系譜の聖仙と名とは、マントラであることを引き起こす特定の姿によって、ヴェーダに誦え伝えられていないからである。というのも、ここでは、「系譜の聖仙」という語によって、Asita・Devala・Śāṇḍilya などの系譜の聖仙を表示する語を唱えることが、また、「名」という語によって、祭主を表示する Viṣṇuśarman などの名を唱えることが、認められている。</p></div>
+</div>
+<div class="mula" id="b65">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-10-3-2-3">科段 2.1.10.3.2.3</a> <span class="pgref">pp.287–288</span></span>
+  <div class="src deva" lang="sa">तेषां च वेदेऽनाम्नातत्वान्न मन्त्रत्वमिति । एवं तर्हि यत्र मन्त्रे "असावेष ते पिण्डः, ये चात्र त्वामनु याश्च त्वामनु तस्मै ते स्वधा" इति पठ्यते, तत्रापि सर्वनामस्थाने पितुर्नाम निक्षिप्यते, तस्य स्वरूपाम्नानाभावाद मन्त्रत्वप्रसङ्गः । नैतत्; आम्नानसमर्पितस्य हि मन्त्रत्वम्, तद्यदि सर्वनाम्नां तत्स्थानशब्दान्तरसमर्पकत्वं तदा तेषां मन्त्रत्वम् । अथाम्नातस्य सर्वनाम्न स्तेषां प्रयोगेऽप्रामाण्यम्, ततो न मन्त्रत्वम् । तत्र तावत् सर्वनामपदं 'प्रवरनामधेयानि कीर्त्तयेत्' इतिवत्प्रमाणम् । किन्तु पित्रादिविशेषनाम्नामानन्त्यादाम्नातुमशक्यत्वात् पित्रादिविशेषार्थप्रतिपादनार्थम्, न चास्य स्वतस्तत्प्रतिपादनसामर्थ्यमस्तीति स्वयं प्रयोगानर्हं सद्विशेषशब्दानेव प्रयोगार्हानुपलक्षयति । अतः सर्वनामाम्नानमविवक्षितरूपं पित्राद्यर्थविशेषविषयान् प्रवरशब्दान् मन्त्रवाक्यनिवेशिनो दर्शयत्विति तदर्थमेव सर्वनामपदमध्ययनविधिनाध्यापितमिति निश्चीयते । तस्मात् पित्रादिनाम्नामप्याम्नानप्रायत्वाद् मन्त्रत्वमेवेति ।</div>
+  <div class="tr"><p>そして、それらは、ヴェーダに誦え伝えられていないので、マントラではない。</p><p>【問】それなら、「何某よ、これはあなたの団子である。ここであなたに従う者たち（男）、あなたに従う者たち（女）、その者に、あなたに、<i>svadhā</i>」と誦えられるマントラでも、代名詞の位置に父の名が差し込まれるから、それは、それ自体の姿で誦え伝えられていないので、マントラでないことになってしまう。</p><p>【答】そうではない。というのも、誦え伝えによって渡されたものは、マントラである。だから、もし、代名詞が、その位置にある別の語を渡すものであるなら、そのときには、それらはマントラである。もし、誦え伝えられた代名詞が、それらの使用について認識根拠でないなら、マントラではない。</p><p>そこで、まず、代名詞の語は、「系譜の聖仙と名とを唱えるべし」のように、認識根拠である。しかし、父などの特定の名は無限なので、誦え伝えることができないから、［代名詞は］父などの特定の意味を伝えるためである。そしてこれは、それ自身で、それを伝える能力をもたないから、自らは使用に値せずに、使用に値する特殊な語だけを暗示する。だから、代名詞を誦え伝えることは、［自分の］姿を意図せず、「父などの特定の意味を対象とする［名の］語を、マントラの文に入るものとして示せ」と、まさにそのために、代名詞の語が、学習規定によって学ばせられた、と決定される。だから、父などの名も、誦え伝えられたも同然なので、まさにマントラである。</p></div>
+</div>
+<h3 class="sh3" id="h2-1-10-4">論題の効用と経の語釈</h3>
+<div class="mula" id="b66">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-10-4">科段 2.1.10.4</a> <span class="pgref">p.288</span></span>
+  <div class="src deva" lang="sa">प्रयोजनम्—अमन्त्रत्वे मन्त्रभ्रंशप्रायश्चित्ताभावः, 'इग्रहोर्भश्छन्दसि' इत्यादेच्छान्दसविकाराभावश्च । मन्त्रत्वे द्वयोरपि भाव इति ।</div>
+  <div class="tr"><p>［この論題の］効用。マントラでないなら、マントラを誤ったときの贖罪はなく、また「ヴェーダ語では、<i>i</i> と <i>graha</i> の <i>h</i> が <i>bh</i> になる」などの、ヴェーダ語の変化もない。マントラであるなら、二つともある。</p></div>
+</div>
+<div class="mula" id="b67">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-10-4">科段 2.1.10.4</a> <span class="pgref">p.288</span></span>
+  <div class="src deva" lang="sa">सूत्रन्तु — अनाम्नातेषु ऊहप्रवरनामधेयेष्वमन्त्रत्वम् । अम्नातेषु 'मन्त्रोऽयमिदं ब्राह्मणम्' इत्येष विभाग इति ।</div>
+  <div class="tr"><p>経は次の通り。「誦え伝えられていないもの」、つまり言い換え・系譜の聖仙・名は、「マントラではない」。「誦え伝えられたものについて」、「これはマントラであり、これはブラーフマナである」という、この「区分」がある、と。</p></div>
+</div>
+<div class="mula" id="b68">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-10-4">科段 2.1.10.4</a> <span class="pgref">p.288</span></span>
+  <div class="src deva" lang="sa">॥ इति दशममूहप्रवरनामधेयाधिकरणम् ॥ १० ॥</div>
+  <div class="tr"><p>以上、第十、語の入れ替えなどの論題</p></div>
+</div>
+</section>
+
+<section id="s6" class="wrap">
+  <div class="sec-head"><span class="sec-no">6</span><h2>Ṛc の定義の論題</h2><span class="sub"><span class="ia" lang="sa-Latn">ṛglakṣaṇādhikaraṇa</span> <span class="pg">経2.1.35・pp.289–290</span> <a href="../tautatitamatatilaka-kadan.html#k2-1-11">科段 2.1.11</a>　<a href="../tautatitamatatilaka_kaidai/zu04.html">図解</a></span></div>
+<div class="mula" id="b69">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-11">科段 2.1.11</a> <span class="pgref">p.289</span></span>
+  <div class="src deva" lang="sa">॥ अथैकादशमृग्लक्षणाधिकरणम् ॥</div>
+  <div class="tr"><p>さて、第十一、Ṛc の定義の論題</p></div>
+</div>
+<div class="mula sutra" id="b70">
+  <span class="ref">MS 2.1.35 <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-11">科段 2.1.11</a> <span class="pgref">p.289</span></span>
+  <div class="src deva" lang="sa">तेषामृग्यत्रार्थवशेन पादव्यवस्था ॥ २. १. ३५. ॥</div>
+  <div class="tr"><p>それら（マントラ）のうち、意味の力によって詩脚の区切りがあるもの、それが <i>ṛc</i>（詩節）である。（2.1.35）</p></div>
+</div>
+<div class="mula" id="b71">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-11">科段 2.1.11</a> <span class="pgref">p.289</span></span>
+  <div class="src deva" lang="sa">(विषयसंशयसङ्गतयः)</div>
+  <div class="tr"><p>（主題・疑い・関連）</p></div>
+</div>
+<div class="mula" id="b72">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-11">科段 2.1.11</a> <span class="pgref">p.289</span></span>
+  <div class="src deva" lang="sa">ऋच इत्यस्ति वेदे "अहे बुध्निय मन्त्रं मे गोपाय यमृषस्त्रैविदा विदुः ऋचः सामानि यजूंषि" (तै. ब्रा. १. २. १.) इति । कथंलक्षणिका ऋच इति प्रासङ्गिकमन्त्रविचारं परिसमाप्येदानीं मन्त्रविशेषश्रुतऋग्यजुःसामपदार्थनिरूपणमनुप्रसङ्गेन क्रियते ।</div>
+  <div class="tr"><p>「<i>Ahi budhniya</i> よ、わたしのマントラを守れ。三ヴェーダを知る聖仙たちが知る、<i>ṛc</i>・<i>sāman</i>・<i>yajus</i> を」と、ヴェーダに <i>ṛc</i>［という語］がある。<i>ṛc</i> は、何を特徴とするのか。</p><p>付随する、マントラの考察を終えて、いま、マントラの特殊なものとして聞かれる、<i>ṛc</i>・<i>yajus</i>・<i>sāman</i> という語の意味の論究が、さらに付随してなされる。</p></div>
+</div>
+<h3 class="sh3" id="h2-1-11-1">前主張：意味によって句が区切られない <i>ṛc</i> もある</h3>
+<div class="mula" id="b73">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-11-1">科段 2.1.11.1</a> <span class="pgref">p.289</span></span>
+  <div class="src deva" lang="sa">(पूर्वपक्षः)</div>
+  <div class="tr"><p>（前主張）</p></div>
+</div>
+<div class="mula" id="b74">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-11-1">科段 2.1.11.1</a> <span class="pgref">p.289</span></span>
+  <div class="src deva" lang="sa">अत्रायं पूर्वपक्षिणोऽभिसन्धिः— यत्रार्थेन पादव्यवस्था सा ऋगिति ऋग्लक्षणमुक्तम्, न चैतत्सम्भवति । "अग्निः पूर्वेभिः" इत्यत्र क्रियापदाभावेनार्थावच्छेदनिबन्धनपादव्यवस्थाव्यतिरेकेणापि ऋग्दर्शनात् । अतोऽनिरूपणमेव ऋक्पदार्थस्येत्येवंप्राप्ते—</div>
+  <div class="tr"><p>ここでの前主張者の意図は、こうである。「意味による詩脚の区切りのあるところ、それが <i>ṛc</i> である」と、<i>ṛc</i> の特徴が述べられた。そしてこれは、ありえない。「Agni は、昔の［聖仙たち］によって」では、行為の語がないから、意味の切れ目にもとづく詩脚の区切りがなくても、<i>ṛc</i> が見られるからである。だから、<i>ṛc</i> という語の意味は、まさに論定できない。このようになったとき、</p></div>
+</div>
+<h3 class="sh3" id="h2-1-11-2">定説：韻律によって区切られるものも含む</h3>
+<div class="mula" id="b75">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-11-2">科段 2.1.11.2</a> <span class="pgref">p.289</span></span>
+  <div class="src deva" lang="sa">(सिद्धान्तः)</div>
+  <div class="tr"><p>（定説）</p></div>
+</div>
+<div class="mula" id="b76">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-11-2">科段 2.1.11.2</a> <span class="pgref">pp.289–290</span></span>
+  <div class="src deva" lang="sa">अभिधीयते—भवेदेवं यदि पादबद्धो मन्त्रः ऋक्त्यं व्यभिचरति । तथा हि पादबद्धे मन्त्रे अभियुक्ता ऋक्छब्दं प्रयुञ्जते । न लौकिकपदबन्धमात्रे । अत्र पादबद्धत्वं मन्त्रो पलक्षणार्थमेव । तेन "अग्निः पूर्वभिरृषिभिः" इत्यत्र क्रियापदानुपादानादर्थवशेन पादव्यवस्थाया अभावेऽपि गायत्र्यादिच्छन्दोवशेन पादव्यवस्थायामविरुद्धमृक्त्वमिति ।</div>
+  <div class="tr"><p>言われる。もし、詩脚に組まれたマントラが、<i>ṛc</i> であることから逸脱するなら、そうであろう。すなわち、詩脚に組まれたマントラに、通じた人々は「<i>ṛc</i>」という語を使う。世間の、詩脚に組まれたもの一般には［使わ］ない。ここで、詩脚に組まれていることは、まさにマントラを暗示するためである。だから、「Agni は、昔の聖仙たちによって」では、行為の語を用いないから、意味の力による詩脚の区切りがなくても、<i>Gāyatrī</i> などの韻律の力による詩脚の区切りがあるので、<i>ṛc</i> であることは矛盾しない。</p></div>
+</div>
+<div class="mula" id="b77">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-11-2">科段 2.1.11.2</a> <span class="pgref">p.290</span></span>
+  <div class="src deva" lang="sa">प्रयोजनम्— पूर्ववदेव प्रतिपत्तिलाघवमिति ।</div>
+  <div class="tr"><p>［この論題の］効用は、まさに前と同じように、理解の容易さである。</p></div>
+</div>
+<div class="mula" id="b78">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-11-2">科段 2.1.11.2</a> <span class="pgref">p.290</span></span>
+  <div class="src deva" lang="sa">सूत्रन्त्वर्थवशेनेत्युपलक्षणम् । वृत्तवशेनापि यत्र गायत्र्यादिपादव्यवस्था सा ऋगिति ॥</div>
+  <div class="tr"><p>経は次の通り。「意味の力によって」というのは、暗示である。韻律の力によっても、<i>Gāyatrī</i> などの詩脚の区切りがあるところ、それが <i>ṛc</i> である、と。</p></div>
+</div>
+<div class="mula" id="b79">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-11-2">科段 2.1.11.2</a> <span class="pgref">p.290</span></span>
+  <div class="src deva" lang="sa">॥ इत्येकादशमृग्लक्षणाधिकरणम् ॥ ११ ॥</div>
+  <div class="tr"><p>さて、第十一、Ṛc の定義の論題</p></div>
+</div>
+</section>
+
+<section id="s7" class="wrap">
+  <div class="sec-head"><span class="sec-no">7</span><h2>Sāman の定義の論題</h2><span class="sub"><span class="ia" lang="sa-Latn">sāmalakṣaṇādhikaraṇa</span> <span class="pg">経2.1.36・pp.290–292</span> <a href="../tautatitamatatilaka-kadan.html#k2-1-12">科段 2.1.12</a>　<a href="../tautatitamatatilaka_kaidai/zu04.html">図解</a></span></div>
+<div class="mula" id="b80">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-12">科段 2.1.12</a> <span class="pgref">p.290</span></span>
+  <div class="src deva" lang="sa">॥ अथ द्वादशं सामलक्षणाधिकरणम् ॥</div>
+  <div class="tr"><p>さて、第十二、Sāman の定義の論題</p></div>
+</div>
+<div class="mula sutra" id="b81">
+  <span class="ref">MS 2.1.36 <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-12">科段 2.1.12</a> <span class="pgref">p.290</span></span>
+  <div class="src deva" lang="sa">गीतिषु सामाख्या ॥ २. १. ३६. ॥</div>
+  <div class="tr"><p>歌に、「<i>sāman</i>」という名称がある。（2.1.36）</p></div>
+</div>
+<div class="mula" id="b82">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-12">科段 2.1.12</a> <span class="pgref">p.290</span></span>
+  <div class="src deva" lang="sa">(विषयसंशयौ)</div>
+  <div class="tr"><p>（主題と疑い）</p></div>
+</div>
+<div class="mula" id="b83">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-12">科段 2.1.12</a> <span class="pgref">p.290</span></span>
+  <div class="src deva" lang="sa">अथ साम किं लक्षणम् । इदानीमनुप्रसङ्गेनैव सामशब्दार्थो निरूप्यते ।</div>
+  <div class="tr"><p>では、<i>sāman</i> は、何を特徴とするのか。いま、さらに付随してだけ、「<i>sāman</i>」という語の意味が論じられる。</p></div>
+</div>
+<h3 class="sh3" id="h2-1-12-1">前主張：歌われるマントラである</h3>
+<div class="mula" id="b84">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-12-1">科段 2.1.12.1</a> <span class="pgref">p.290</span></span>
+  <div class="src deva" lang="sa">(पूर्वपक्षः)</div>
+  <div class="tr"><p>（前主張）</p></div>
+</div>
+<div class="mula" id="b85">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-12-1">科段 2.1.12.1</a> <span class="pgref">pp.290–291</span></span>
+  <div class="src deva" lang="sa">अत्रायं पूर्वपक्षिणोऽभिसन्धिः—"अहे बुध्निय मन्त्रं मे गोपाय यमृषयस्त्रैविदा विदुः ऋचः सामानि यजूंषि" इति मन्त्र सामानाधिकरण्यं सामशब्दस्य श्रूयते । मन्त्रश्च वर्णात्मको न तु गानमात्रम् । किं च "साम्ना स्तुवीत" इति श्रूयते । स्तुतिश्च गुणगुणिसम्बन्धकीर्तनम् । न च गानमात्रेण तत्सम्भवति । तथा 'सामान्यध्यापयामः सामान्यधीमह' इति गीयमान एव मन्त्रेऽभियुक्तोपदेशाद्गीयमान एव मन्त्रः सामशब्दाभिधेयः, न तु गीतिमात्रमिति । एवं प्राप्ते —</div>
+  <div class="tr"><p>ここでの前主張者の意図は、こうである。「<i>Ahi budhniya</i> よ、わたしのマントラを守れ。三ヴェーダを知る聖仙たちが知る、<i>ṛc</i>・<i>sāman</i>・<i>yajus</i> を」と、「<i>sāman</i>」という語が、マントラと同じものを指すことが聞かれる。そしてマントラは、音からなるのであって、歌うことだけではない。さらに、「<i>sāman</i> によって讃えるべし」と聞かれる。そして称賛とは、性質と性質をもつものとの結びつきを唱えることである。そしてそれは、歌うことだけによっては、ありえない。同じように、「われわれは <i>sāman</i> を教える」「われわれは <i>sāman</i> を学ぶ」と、まさに歌われるマントラについて、通じた人々の教示があるから、まさに歌われるマントラが、「<i>sāman</i>」という語によって表示されるものであって、歌だけではない。このようになったとき、</p></div>
+</div>
+<h3 class="sh3" id="h2-1-12-2">定説：歌の節である</h3>
+<div class="mula" id="b86">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-12-2">科段 2.1.12.2</a> <span class="pgref">p.291</span></span>
+  <div class="src deva" lang="sa">(सिद्धान्तः)</div>
+  <div class="tr"><p>（定説）</p></div>
+</div>
+<div class="mula" id="b87">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-12-2-1">科段 2.1.12.2.1</a> <span class="pgref">p.291</span></span>
+  <div class="src deva" lang="sa">अभिधीयते—भवेदेवं यद्युभयाभिधानशक्तिगौरवं न स्यात् । तथा हि— गीतिविशिष्टमन्त्राभिधाने विशेषणभूता गीतिस्तावदवश्यमग्रतोऽभिधातव्या । तथा हि "ऋच्यध्यूढं साम गायति" इत्यृगक्षरनियतवर्तित्वाद्गानविशेषस्य तदभिधानादेव मन्त्रप्रतीतिसिद्धेराकृत्यधिकरणन्यायेन गीतिवचनत्वमेव सामशब्दस्य । तदुक्तम् — एकखण्डेन शब्देन विशिष्टो यत्र लभ्यते ।<br>विशेषणस्य वाच्यत्वं तत्र सर्वत्र जायते ॥ इति ।</div>
+  <div class="tr"><p>言われる。もし、両方を表示する能力という重さがないなら、そうであろう。すなわち、歌に限定されたマントラを表示するとき、限定となる歌を、まず、必ず先に表示しなければならない。すなわち、「<i>ṛc</i> に載せて <i>sāman</i> を歌う」と、特定の歌は、一定の <i>ṛc</i> の音節にあるから、それの表示だけからマントラの認識が成り立つので、形相の論題の理によって、「<i>sāman</i>」という語は、まさに歌を表す。そのことが言われた。</p><p class="vs">一つに分かれた語によって、限定されたものが得られるところ、そこでは、どこでも、限定のほうが、表されるものとなる。</p></div>
+</div>
+<div class="mula" id="b88">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-12-2-1">科段 2.1.12.2.1</a> <span class="pgref">p.291</span></span>
+  <div class="src deva" lang="sa">(तं. वा., पृ. ४४१) तत्र यद्यपि सामशब्दाद्गीतिविशिष्टो मन्त्र एव प्रतीयते, तथापि वाचकशक्तिः सामशब्दस्य गोशब्दस्येव विशेषणमात्रविषया ।</div>
+  <div class="tr"><p>そこで、たしかに、「<i>sāman</i>」という語からは、まさに歌に限定されたマントラが認識される。それでも、「<i>sāman</i>」という語の表す能力は、「牛」という語のように、限定だけを対象とする。</p></div>
+</div>
+<div class="mula" id="b89">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-12-2-1">科段 2.1.12.2.1</a> <span class="pgref">pp.291–292</span></span>
+  <div class="src deva" lang="sa">विशेष्यभूतमन्त्रप्रतीतिस्तु व्यक्तिवदेव । अतो "गवा यजेत" इतिवत् "साम्ना स्तुवीत" इति स्वाश्रयभूतं द्वारेणोपपन्न मेव स्तुतिसाधनत्वं गानस्य । मन्त्रशब्दसामानाधिकरण्यञ्च सामशब्दस्य । प्रयोजनम्—पूर्ववत्प्रतिपत्तिलाघवम् ।</div>
+  <div class="tr"><p>一方、限定されるものであるマントラの認識は、まさに個物のようにである。だから、「牛によって祭るべし」のように、「<i>sāman</i> によって讃えるべし」と、自分の拠り所となったものを通して、歌が称賛の手段であることは、まさに成り立つ。「<i>sāman</i>」という語が、「マントラ」という語と同じものを指すことも。</p><p>［この論題の］効用は、前と同じように、理解の容易さである。</p></div>
+</div>
+<div class="mula" id="b90">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-12-2-1">科段 2.1.12.2.1</a> <span class="pgref">p.292</span></span>
+  <div class="src deva" lang="sa">सूत्रन्तु— सामशब्दस्य गाने वाचकशक्तिनिरूपणपरं सुबोधमेवेति ॥</div>
+  <div class="tr"><p>経は次の通り。「<i>sāman</i>」という語の表す能力が、歌にあることの論究を趣旨とし、まさに理解しやすい。</p></div>
+</div>
+<div class="mula" id="b91">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-12-2-1">科段 2.1.12.2.1</a> <span class="pgref">p.292</span></span>
+  <div class="src deva" lang="sa">॥ इति द्वादशं सामलक्षणाधिकरणम् ॥ १२ ॥</div>
+  <div class="tr"><p>以上、第十二、Sāman の定義の論題</p></div>
+</div>
+</section>
+
+<section id="s8" class="wrap">
+  <div class="sec-head"><span class="sec-no">8</span><h2>Yajus の定義の論題</h2><span class="sub"><span class="ia" lang="sa-Latn">yajurlakṣaṇādhikaraṇa</span> <span class="pg">経2.1.37・pp.292–293</span> <a href="../tautatitamatatilaka-kadan.html#k2-1-13">科段 2.1.13</a>　<a href="../tautatitamatatilaka_kaidai/zu04.html">図解</a></span></div>
+<div class="mula" id="b92">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-13">科段 2.1.13</a> <span class="pgref">p.292</span></span>
+  <div class="src deva" lang="sa">॥ अथ त्रयोदशं यजुर्लक्षणाधिकरणम् ॥</div>
+  <div class="tr"><p>さて、第十三、Yajus の定義の論題</p></div>
+</div>
+<div class="mula sutra" id="b93">
+  <span class="ref">MS 2.1.37 <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-13">科段 2.1.13</a> <span class="pgref">p.292</span></span>
+  <div class="src deva" lang="sa">शेषे यजुः शब्दः ॥ २. १. ३७. ॥</div>
+  <div class="tr"><p>残りのものに、「<i>yajus</i>」という語がある。（2.1.37）</p></div>
+</div>
+<div class="mula" id="b94">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-13">科段 2.1.13</a> <span class="pgref">p.292</span></span>
+  <div class="src deva" lang="sa">(विषयसंशयौ)</div>
+  <div class="tr"><p>（主題と疑い）</p></div>
+</div>
+<div class="mula" id="b95">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-13">科段 2.1.13</a> <span class="pgref">p.292</span></span>
+  <div class="src deva" lang="sa">अथ यजुषां किं लक्षणमितीदानीमनुप्रसङ्गेन यजुःशब्दार्थो निरूप्यते ।</div>
+  <div class="tr"><p>では、<i>yajus</i> の特徴は何か、と、いま、さらに付随して、「<i>yajus</i>」という語の意味が論じられる。</p></div>
+</div>
+<h3 class="sh3" id="h2-1-13-1">前主張：共通する定義はない</h3>
+<div class="mula" id="b96">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-13-1">科段 2.1.13.1</a> <span class="pgref">p.292</span></span>
+  <div class="src deva" lang="sa">(पूर्वपक्षः)</div>
+  <div class="tr"><p>（前主張）</p></div>
+</div>
+<div class="mula" id="b97">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-13-1">科段 2.1.13.1</a> <span class="pgref">p.292</span></span>
+  <div class="src deva" lang="sa">अत्रायं पूर्वपक्षिणोऽभिसन्धिः— न तावत् पादसम्बद्धो मन्त्रो यजुशब्दार्थः, तस्यर्क्च्छब्दार्थत्वात् । नापि गीयमानं, तस्य सामशब्दार्थत्वात् । एतद्व्यतिरिक्तस्य च लक्षणस्य सकलयजुशब्दार्थव्यापकस्याप्रतीतेरनेकार्थत्वमेव यजुःशब्दस्येति । एवं प्राप्ते —</div>
+  <div class="tr"><p>ここでの前主張者の意図は、こうである。まず、詩脚に組まれたマントラは、「<i>yajus</i>」という語の意味ではない。それは「<i>ṛc</i>」という語の意味だからである。また、歌われるものでもない。それは「<i>sāman</i>」という語の意味だからである。そして、これらと別の、すべての「<i>yajus</i>」という語の意味に行きわたる特徴は認識されないから、「<i>yajus</i>」という語は、まさに多くの意味をもつ。このようになったとき、</p></div>
+</div>
+<h3 class="sh3" id="h2-1-13-2">定説：残りが <i>yajus</i> である</h3>
+<div class="mula" id="b98">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-13-2">科段 2.1.13.2</a> <span class="pgref">p.293</span></span>
+  <div class="src deva" lang="sa">(सिद्धान्तः)</div>
+  <div class="tr"><p>（定説）</p></div>
+</div>
+<div class="mula" id="b99">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-13-2">科段 2.1.13.2</a> <span class="pgref">p.293</span></span>
+  <div class="src deva" lang="sa">अभिधीयते—भवेदेवं यद्युक्तकर्सामव्यतिरिक्तत्वमेव यजुर्लक्षणं न भवेत् । तेनैतदेव यजुर्लक्षणम्— यत्र पादबद्धं न च गीयमानं तत् प्रश्लिष्टपठितं यजुरिति ।</div>
+  <div class="tr"><p>言われる。もし、述べられた <i>ṛc</i> と <i>sāman</i> とは別のものであることだけが、<i>yajus</i> の特徴であるのでないなら、そうであろう。だから、まさにこれが、<i>yajus</i> の特徴である。詩脚に組まれておらず、歌われもしないもの、その、つながって誦えられるものが、<i>yajus</i> である、と。</p></div>
+</div>
+<div class="mula" id="b100">
+  <span class="ref">TTT <a class="cx" href="../tautatitamatatilaka-kadan.html#k2-1-13-2">科段 2.1.13.2</a> <span class="pgref">p.293</span></span>
+  <div class="src deva" lang="sa">प्रयोजनं पूर्ववत् । सूत्रं सुबोधार्थमिति ॥</div>
+  <div class="tr"><p>［この論題の］効用は、前と同じである。経は、意味が理解しやすい。</p></div>
+</div>
+</section>
+
+
+<footer class="wrap">
+  <p><strong>テキストについて</strong>　底本：<i>Tautātitamatatilaka of Bhavadeva</i>, ed. A. Chinnaswami Sastri and Pattabhirama Sastri, Sarasvatī Bhavana Texts, Benares。編者の脚注は省いた。</p>
+  <p>和訳と解説はこのページのためにサンスクリットから作成した。本冊は刊本 pp.274–293。</p>
+</footer>
+</main>
+<p class="bt-nav" style="font-family:'Zen Kaku Gothic New',sans-serif;font-size:.9rem;margin:1rem max(1rem,calc(50% - 23rem));padding:0;display:flex;justify-content:space-between;margin-top:2rem;margin-bottom:2rem"><a href="part15.html">← 第15冊</a><a href="index.html">目次</a><a href="part17.html">第17冊 →</a></p>
+</body>
+</html>
