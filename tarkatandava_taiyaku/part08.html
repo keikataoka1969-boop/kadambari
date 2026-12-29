@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tarkatāṇḍava 対訳（八）他から知られるなら、最初の推論が始まらない</title>
+<meta name="description" content="ヴィヤーサティールタ『タルカターンダヴァ』第1篇 第8論題（刊本 pp.109–120）の原文・和訳・解説。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Devanagari:wght@400;600&display=swap">
+<style>
+
+/* Layout: 読み物の1カラム（約44em）。図と表は同じ幅の白いパネル。節はテキストの頁順に並べ、各節の頭に原典の頁番号を置く。 */
+:root{
+  --paper:#F2F4F6; --card:#FFFFFF; --ink:#17212B; --muted:#56616E; --line:#D3D9E0;
+  --accent:#0E6673; --accent-soft:#DCEEF0;
+  --jati:#B0432B; --jati-soft:#F8E2DB;
+  --ans:#2C7A4B; --ans-soft:#DDF0E3;
+  --gold:#8F6400; --gold-soft:#F6EBCF;
+  --band:#E5EAF0; --tz:#6A4C9C;
+  --f-display:"Gentium Book Plus","Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-body:"Gentium Book Plus","Zen Kaku Gothic New","Hiragino Sans","Yu Gothic","Noto Sans JP",serif;
+  --f-ia:"Gentium Book Plus","Noto Serif","Times New Roman",serif;
+  --measure:44em;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; --tz:#B9A2EE; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; --tz:#B9A2EE; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.9;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:var(--measure);margin-inline:auto}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.35;margin:0}
+h2{font-size:clamp(1.5rem,4.2vw,2rem);font-weight:800}
+h3{font-size:1.18rem;font-weight:800;margin-top:2.2em;margin-bottom:.5em}
+p{margin:0 0 1em}
+a{color:var(--accent)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+i,.ia{font-family:var(--f-ia)}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;color:var(--accent);font-weight:700}
+.muted{color:var(--muted)}
+.cap{font-size:.86rem;color:var(--muted);line-height:1.75}
+
+/* nav */
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line);
+  margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));
+  padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:auto;white-space:nowrap}
+nav.toc ol{list-style:none;margin:0 auto;padding:0;display:flex;gap:6px;max-width:var(--measure)}
+nav.toc a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-size:.84rem;
+  padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+nav.toc a b{font-family:var(--f-ia);color:var(--accent);font-weight:700}
+
+/* hero */
+header.hero{padding-block:44px 8px}
+.hero h1{font-size:clamp(2.3rem,8vw,3.6rem);font-weight:800;letter-spacing:.01em;margin-block:.2em .15em;font-family:var(--f-ia)}
+.hero .sub{font-family:var(--f-display);font-size:1.18rem;font-weight:600;margin-bottom:1.1em}
+.sample{display:inline-block;font-size:.8rem;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:6px;padding:2px 10px;margin-bottom:1em}
+
+section{padding-block:48px 8px;border-top:1px solid var(--line);margin-top:36px}
+section.first{border-top:0;margin-top:8px}
+.sec-head{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:baseline;margin-bottom:1em}
+.sec-no{font-family:var(--f-display);font-weight:800;font-size:2.4rem;line-height:1;color:var(--accent)}
+.sec-head .sub{grid-column:1 / -1;color:var(--muted);font-size:.92rem;margin-top:6px}
+.pg{font-family:var(--f-ia);font-size:.8rem;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:1px 7px;margin-right:6px;white-space:nowrap}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:12px;margin:0}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-width:0}
+.facts dt{font-size:.76rem;letter-spacing:.12em;color:var(--accent);font-weight:700}
+.facts dd{margin:4px 0 0;line-height:1.7}
+.facts small{color:var(--muted);font-size:.84rem}
+
+/* source text */
+.mula{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px 10px 10px 4px;padding:12px 16px;margin-block:1.2em}
+.mula .src{font-family:var(--f-ia);font-size:1.08rem;line-height:1.75}
+.mula .tr{font-size:.95rem;margin-top:6px;color:var(--ink)}
+.mula .ref{font-size:.76rem;letter-spacing:.08em;color:var(--muted);font-weight:700;display:block;margin-bottom:2px}
+.mula.sutra{border-left-color:var(--gold)}
+.mula.sutra .src{font-weight:700}
+
+/* tables */
+.tbl{overflow-x:auto;margin-block:1.2em 1.6em;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.65}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+thead th{font-size:.78rem;letter-spacing:.06em;color:var(--muted);background:var(--band);font-weight:700;white-space:nowrap}
+td.k{font-weight:700}
+td.k i{white-space:nowrap}
+td .sm{display:block;font-size:.8rem;color:var(--muted);font-weight:400}
+.tbl.min table{min-width:640px}
+tr.grp td{background:var(--band);font-weight:700;font-size:.8rem;letter-spacing:.04em}
+tr.here td{background:var(--gold-soft)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--f-ia)}
+
+/* pills */
+.pill{display:inline-block;font-size:.74rem;font-weight:700;padding:0 8px;border-radius:999px;white-space:nowrap;line-height:1.8}
+.pill.j{background:var(--jati-soft);color:var(--jati)}
+.pill.a{background:var(--ans-soft);color:var(--ans)}
+.pill.g{background:var(--gold-soft);color:var(--gold)}
+.pill.c{background:var(--accent-soft);color:var(--accent)}
+
+/* dialogue */
+.talk{display:grid;gap:10px;margin-block:1.2em}
+.talk .row{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;align-items:start}
+.talk .who{font-size:.8rem;font-weight:700;padding-top:10px;text-align:right;line-height:1.4}
+.talk .who i{display:block;font-weight:400;font-size:.78rem;color:var(--muted)}
+.talk .say{border-radius:10px;padding:10px 14px;font-size:.94rem;line-height:1.7;min-width:0}
+.talk .v .say{background:var(--accent-soft)} .talk .v .who{color:var(--accent)}
+.talk .j .say{background:var(--jati-soft)} .talk .j .who{color:var(--jati)}
+.talk .u .say{background:var(--ans-soft)} .talk .u .who{color:var(--ans)}
+@media (max-width:560px){.talk .row{grid-template-columns:minmax(0,1fr)}.talk .who{text-align:left;padding-top:0}}
+
+/* chart card */
+.karte{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);margin-block:1.2em}
+.karte div{padding:10px 14px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);min-width:0}
+.karte dt{font-size:.74rem;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.karte dt i{color:var(--accent);font-weight:700;margin-left:4px}
+.karte dd{margin:2px 0 0;font-size:.94rem;line-height:1.6}
+.karte-h{background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:10px 10px 0 0;font-weight:700;font-size:.9rem;margin-top:1.4em}
+.karte-h + .karte{border-radius:0 0 10px 10px;margin-top:0}
+
+/* figures */
+figure{margin:1.6em 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+figure .scroll{overflow-x:auto}
+figcaption{font-size:.86rem;color:var(--muted);margin-top:10px;line-height:1.75}
+figcaption b{color:var(--ink)}
+svg text{font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif}
+svg text.ia{font-family:var(--f-ia)}
+.s-ink{fill:var(--ink)} .s-muted{fill:var(--muted)} .s-acc{fill:var(--accent)} .s-jati{fill:var(--jati)} .s-ans{fill:var(--ans)} .s-gold{fill:var(--gold)}
+.s-card{fill:var(--card)} .s-paper{fill:var(--paper)} .s-accsoft{fill:var(--accent-soft)} .s-jatisoft{fill:var(--jati-soft)} .s-anssoft{fill:var(--ans-soft)} .s-goldsoft{fill:var(--gold-soft)} .s-band{fill:var(--band)}
+.st-line{stroke:var(--line)} .st-ink{stroke:var(--ink)} .st-muted{stroke:var(--muted)} .st-acc{stroke:var(--accent)} .st-jati{stroke:var(--jati)} .st-ans{stroke:var(--ans)} .st-gold{stroke:var(--gold)}
+.nofill{fill:none}
+
+/* callouts */
+.point{background:var(--gold-soft);border-radius:10px;padding:14px 18px;margin-block:1.4em}
+.point .lbl{font-size:.76rem;letter-spacing:.12em;font-weight:700;color:var(--gold);display:block;margin-bottom:2px}
+.point p:last-child{margin:0}
+
+/* quiz */
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-block:10px}
+summary{cursor:pointer;font-weight:700}
+details p{margin:.6em 0 0;font-size:.94rem}
+
+dl.gloss{display:grid;grid-template-columns:minmax(9em,auto) minmax(0,1fr);gap:0;margin:0;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+dl.gloss dt,dl.gloss dd{padding:7px 12px;border-bottom:1px solid var(--line);margin:0}
+dl.gloss dt{font-family:var(--f-ia);font-style:italic;font-weight:700;color:var(--accent)}
+dl.gloss dd{font-size:.93rem}
+@media (max-width:520px){dl.gloss{grid-template-columns:minmax(0,1fr)}dl.gloss dt{border-bottom:0;padding-bottom:0}}
+
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:.84rem;color:var(--muted)}
+footer p{margin-bottom:.6em}
+.vprose{font-weight:400;font-style:normal}
+.vind{display:inline-block;padding-left:2.5em}
+
+
+html,body{margin:0}
+body{overflow-x:clip}
+.mula .src.deva{font-family:"Noto Serif Devanagari","Sanskrit Text","Mangal",serif;font-size:1.12rem;line-height:2.05;overflow-wrap:anywhere}
+.mula.sutra .src.deva{font-weight:600}
+.mula .tr{font-size:.98rem;line-height:1.95;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.mula .exp{margin-top:12px;padding:12px 14px;background:var(--band);border-radius:8px;font-size:.92rem;line-height:1.9}
+.mula .exp .lbl{display:inline-block;font-size:.74rem;letter-spacing:.12em;font-weight:700;color:var(--accent);margin-bottom:4px}
+.mula .exp p{margin:0 0 .7em}
+.mula .exp p:last-child{margin-bottom:0}
+.mula .exp .stk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .stk .lbl{color:var(--gold)}
+.mula .exp .chk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .chk .lbl{color:var(--accent)}
+.mula .nt{font-size:.82rem;color:var(--muted);margin-top:6px;line-height:1.7}
+.mula .nt::before{content:"注　";font-weight:700;color:var(--gold)}
+.mula .ref{font-family:var(--f-ia)}
+.hero .deva-title{font-family:"Noto Serif Devanagari",serif;font-size:clamp(1.4rem,5vw,2rem);color:var(--accent);margin:0}
+.tbl td a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:10px;margin-block:1em}
+.howto div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.9rem;line-height:1.7}
+.howto b{display:block;font-size:.76rem;letter-spacing:.1em;color:var(--accent)}
+
+
+.mula.sutra .src.ia.vi,.mula .src.ia.vi{font-weight:400;font-style:italic;font-size:.98rem;color:var(--muted);line-height:1.7;margin-top:4px;overflow-wrap:anywhere}
+.kno{font-family:var(--f-ia);font-size:.72rem;font-style:normal;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:4px;padding:0 6px;margin:0 4px;white-space:nowrap}
+.mula .tr p,.mula .exp p{margin:0 0 .6em}
+.mula .tr p:last-child{margin-bottom:0}
+.sub-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+h5.sub-h{font-family:var(--f-display);font-size:.95rem;font-weight:700;margin:1.5em 0 .35em;color:var(--ink-2,var(--ink))}
+.kada ol{list-style:none;margin:0;padding-left:1.1em;border-left:1px solid var(--line)}
+.kada > ol{padding-left:0;border-left:0}
+.kada li{margin:.15em 0;line-height:1.6}
+.kada a{color:var(--ink);text-decoration:none}
+.kada a:hover{color:var(--accent);text-decoration:underline}
+.kada .n{font-family:var(--f-ia);font-size:.82rem;font-weight:700;color:var(--accent);margin-right:.5em}
+.kada .s{font-family:var(--f-ia);font-size:.8rem;font-style:italic;color:var(--muted);margin-left:.5em}
+.kada li.l1{margin-top:.7em}
+.kada li.l1 > a{font-weight:700}
+.kada details > summary{cursor:pointer;color:var(--muted);font-size:.9rem;margin-bottom:.4em}
+h4.sub-h{font-family:var(--f-display);font-size:1.02rem;font-weight:800;margin:1.8em 0 .4em;color:var(--ink)}
+.sub-h .snum{font-family:var(--f-ia);font-size:.85rem;font-weight:700;color:var(--accent)}
+.sub-h .sk{font-family:var(--f-ia);font-size:.85rem;font-weight:400;color:var(--muted)}
+.chapter-band{text-align:center;padding-block:64px 24px}
+.chapter-band .ch-title{font-size:clamp(1.9rem,6vw,2.6rem);margin-top:.2em}
+.mula .exp .stk.first{margin-top:0;padding-top:0;border-top:0}
+.point.stk-pt .lbl{color:var(--accent)}
+.mula .exp .stk.pv3 .lbl{color:var(--ans)}
+.mula .exp .stk.pv3 p{margin:0}
+.mula .exp .stk.tz .lbl,.howto b.tzb{color:var(--tz)}
+.mula .exp .stk.tz p{margin:0 0 .5em}
+.mula .exp .stk.tz p:last-child{margin-bottom:0}
+.mula .exp .stk.tz b{color:var(--tz);font-weight:700}
+.tznote{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--tz);border-radius:10px;padding:12px 16px;margin-top:1.2em;font-size:.92rem;line-height:1.85}
+.tznote h3{margin-top:0;color:var(--tz);font-size:1.05rem}
+.tznote ul{margin:.3em 0 0;padding-left:1.2em}
+.tznote li{margin-bottom:.35em}
+nav.toc a.chp{background:var(--accent);color:var(--card);border-color:var(--accent);font-weight:700}
+
+
+/* additions for the Tattvasaṃgraha page */
+.mula .tr blockquote.q{margin:.5em 0 .6em 1.2em;padding:2px 0 2px 12px;border-left:2px solid var(--line);color:var(--ink)}
+.mula .tr blockquote.q p{margin:0 0 .3em}
+.mula .tr p.cl{margin-top:-.3em}
+.mula .tr ol.lab{list-style:none;margin:.4em 0;padding:0 0 0 2.6em}
+.mula .tr ol.lab li{position:relative;margin:.2em 0}
+.mula .tr ol.lab li>.n{position:absolute;left:-2.6em;width:2.4em;text-align:right;color:var(--muted)}
+.mula .tw{overflow-x:auto;max-width:100%;margin:.5em 0}
+.mula .tr,.mula .exp{min-width:0;overflow-wrap:anywhere}
+.mula table.trt{width:auto;font-size:.86rem;border-collapse:collapse}
+.mula table.trt td{padding:2px 10px;border-bottom:0}
+.mula table.trt td.br{border-right:1px solid var(--line)}
+.mula table.trt td.bt{border-top:1px solid var(--line)}
+.mula table.trt td.bl{border-left:1px solid var(--line)}
+.mula table.trt td.ac{text-align:center} .mula table.trt td.ar{text-align:right}
+.mula .exp p{margin:0 0 .4em;line-height:1.85}
+.mula .exp p:last-child{margin-bottom:0}
+.mula :target{background:var(--gold-soft);border-radius:4px}
+.mula .ref a{color:var(--muted)}
+.mula .tr blockquote.trv,.mula .tr .vn{all:unset}
+
+
+.rel{border-left:4px solid var(--gold)}.rel ul{margin:4px 0 0;padding-left:1.2em}.rel li{margin:.25em 0}.rel .kk{font-size:.74rem;font-weight:700;color:var(--gold);margin-right:.5em;white-space:nowrap}.srel{grid-column:1/-1;margin:0 0 18px;padding:10px 14px;background:var(--band);border-left:4px solid var(--gold);border-radius:8px;font-size:.9rem;line-height:1.8}.srel b{color:var(--gold);font-size:.78rem;letter-spacing:.1em;margin-right:.6em}
+.nd-comm{margin-top:10px;border-top:1px dashed var(--line);padding-top:6px}.nd-comm summary{cursor:pointer;font-size:.8rem;color:var(--muted);font-weight:700}
+.nd-comm div{font-family:"Noto Serif Devanagari",serif;font-size:.92rem;line-height:1.85;color:var(--muted);margin-top:6px;overflow-wrap:anywhere}
+.nt{font-size:.82rem;color:var(--muted);line-height:1.7;margin:8px 0 0}.nt b{margin-right:.5em}
+.mula .g{font-size:.86rem;font-weight:700;margin:0 0 6px;line-height:1.6}.mula .g .pill{margin-right:6px}
+.mula .src{overflow-wrap:anywhere}.nt i{overflow-wrap:anywhere}
+.sec-head .pill{margin-left:.4em;vertical-align:3px}
+</style>
+</head>
+<body>
+<p class="bt-nav" style="font-family:'Zen Kaku Gothic New',sans-serif;font-size:.9rem;margin:1rem max(1rem,calc(50% - 23rem));padding:0"><a href="index.html">対訳の目次</a>　｜　<a href="../tarkatandava-kadan.html#k1-1-8">目次と詳しい科段</a>　｜　<a href="../tarkatandava_kaidai/index.html">図解</a>　｜　<a href="../index.html">資料一覧</a></p>
+<nav class="toc" aria-label="目次">
+  <ol>
+    <li><a href="#intro">入口</a></li><li><a href="#map">全体の地図</a></li><li><a href="#kada">科段</a></li><li><a href="#s1"><b>1</b>「真」を知らなければ、真は推…</a></li><li><a href="#s2"><b>2</b>まず「偽でない」ことを推論す…</a></li><li><a href="#s3"><b>3</b>真のしるしの候補は、どれも真…</a></li><li><a href="#s4"><b>4</b>偽の知られ方：証人は食い違い…</a></li>
+  </ol>
+</nav>
+
+<header class="hero wrap">
+  <div class="eyebrow">マドヴァ派の論理学を読む</div>
+  <h1>Tarkatāṇḍava 対訳（八）</h1>
+  <p class="deva-title" lang="sa">तर्कताण्डवम् — परतस्त्वे प्रथमप्रामाण्यानुमित्यसम्भवः</p>
+  <p class="sub">ヴィヤーサティールタ『タルカターンダヴァ』を，原文・和訳でテキスト順に読む</p>
+  <span class="sample">分冊8　他から知られるなら、最初の推論が始まらない（第1篇 第8論題・刊本 pp.109–120）</span>
+  <p>無限後退より手前にも、つまずきがある、と著者は言います。真が<strong>推論だけ</strong>で知られるのなら、人は生まれて初めて真を知るとき、どうやって推論するのでしょうか。推論には、「真とは何か」をあらかじめ知り、しるしと結びつけておくことが要ります。ガンゲーシャは、まず「偽でない」ことを推論するなどの道を用意しました。著者は、その道と、しるしの候補を順に検討し、どれも出発点に真の知を必要とすることを示します。</p>
+</header>
+
+<main>
+<section id="intro" class="first wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">まず30秒で</h2></div>
+  <dl class="facts">
+    <div><dt>本文</dt><dd>Vyāsatīrtha（ヴィヤーサティールタ）『タルカターンダヴァ』（TT）<br><small>16世紀前半に没したマドヴァ派（二元論ヴェーダーンタ）の学匠。書名は「論理の乱舞」。新ニヤーヤ学派の体系を、その道具立てを使って論駁する</small></dd></div>
+    <div><dt>注釈</dt><dd>Rāghavendratīrtha（ラーガヴェーンドラティールタ）『ニヤーヤディーパ』<br><small>17世紀。原文は各段の折りたたみに収めた。和訳はせず、要点を解説に取り入れた</small></dd></div>
+    <div><dt>底本</dt><dd>マイソール刊本に基づく GRETIL の電子テキスト<br><small>誤字が多い。本文は、文脈と注釈の引用によって正した。大きな直しは各段の「注」に「試読」として記したが、記していない小さな直しもある。刊本との照合はしていない</small></dd></div>
+    <div><dt>相手方</dt><dd>主に Gaṅgeśa（ガンゲーシャ）『タットヴァ・チンターマニ』<br><small>14世紀。本文では「『マニ』」と呼ばれる。その注釈家たちの説も取り上げられる</small></dd></div>
+    <div><dt>和訳</dt><dd>このページのためにサンスクリットから訳したもの<br><small>［　］は訳者の補い，（　）は言い換え・原語</small></dd></div>
+    <div><dt>この対訳</dt><dd>14のブロック<br><small>論の切れ目で分けた。この範囲で電子テキストにある本文は省略していない</small></dd></div>
+  </dl>
+
+  <h3>このページの読み方</h3>
+  <div class="howto">
+    <div><b>番号</b>各ブロック左上の <span class="ia">TT</span> は本文，<span class="pg">p.14</span> は刊本（第1巻）のページ。「科段」は<a href="../tarkatandava-kadan.html">詳しい科段</a>の同じ箇所へのリンク</div>
+    <div><b>原文</b>デーヴァナーガリー。偈は金色の線のブロック，散文は青緑の線</div>
+    <div><b>色の札</b><span class="pill g">反論</span> は論敵の主張や予想される反論，<span class="pill c">定説</span> は著者の答え</div>
+    <div><b>解説</b>灰色の欄。論の流れ，術語，論敵，注釈の要点を短く説明した</div>
+    <div><b>図解</b>論題の要点を図と表にまとめたものは<a href="../tarkatandava_kaidai/index.html">図解</a>にある</div>
+  </div>
+</section>
+
+<section id="map" class="wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">全体の地図</h2><span class="sub">論の順にしたがって分けた。右の列はその節の小見出し</span></div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>節</th><th>見出し</th><th>刊本</th><th>小見出し</th></tr></thead>
+      <tbody><tr><td class="num">1</td><td class="k"><a href="#s1">「真」を知らなければ、真は推論できない</a></td><td class="num">pp.109–111</td><td class="sm">—</td></tr><tr><td class="num">2</td><td class="k"><a href="#s2">まず「偽でない」ことを推論する、というガンゲーシャの道</a></td><td class="num">pp.111–116</td><td class="sm">—</td></tr><tr><td class="num">3</td><td class="k"><a href="#s3">真のしるしの候補は、どれも真の知を先に要する</a></td><td class="num">pp.116–118</td><td class="sm">—</td></tr><tr><td class="num">4</td><td class="k"><a href="#s4">偽の知られ方：証人は食い違いを通して偽を知る</a></td><td class="num">pp.118–120</td><td class="sm">—</td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="kada" class="wrap kada">
+  <div class="sec-head"><h2 style="grid-column:1/-1">この冊の科段</h2><span class="sub">このページのために立てた見出しを階層順に並べた。項目をクリックすると本文のその箇所へ移る</span></div>
+  <details open><summary>科段を開く／閉じる</summary>
+  <ol><li class="l1"><a href="#s1"><span class="n">1</span>「真」を知らなければ、真は推論できない</a><span class="s" lang="sa">साध्याप्रसिद्धिः</span></li><li class="l1"><a href="#s2"><span class="n">2</span>まず「偽でない」ことを推論する、というガンゲーシャの道</a><span class="s" lang="sa">अप्रामाण्याभावानुमानम्</span></li><li class="l1"><a href="#s3"><span class="n">3</span>真のしるしの候補は、どれも真の知を先に要する</a><span class="s" lang="sa">प्रामाण्यलिङ्गनिरासः</span></li><li class="l1"><a href="#s4"><span class="n">4</span>偽の知られ方：証人は食い違いを通して偽を知る</a><span class="s" lang="sa">अप्रामाण्यग्रहप्रकारः</span></li></ol>
+  </details>
+</section>
+
+<section id="s1" class="wrap first">
+  <div class="sec-head"><span class="sec-no">1</span><h2>「真」を知らなければ、真は推論できない</h2><span class="sub"><span class="ia" lang="sa">साध्याप्रसिद्धिः</span> <span class="pg">pp.109–111</span> <a href="../tarkatandava-kadan.html#k1-1-8-1">科段 1.1.8.1</a></span></div>
+<div class="mula" id="b1">
+  <span class="ref">TT <a class="cx" href="../tarkatandava-kadan.html#k1-1-8-1-1">科段 1.1.8.1.1</a> <span class="pgref">pp.109–110</span></span>
+  <p class="g"><span class="pill c">定説</span>最初の推論は、結論の語が未知なので成り立たない</p>
+  <div class="src deva" lang="sa">किञ्च प्रामाण्यमनुमेयं चेत्कथं प्राथमिकं तज्ज्ञानम् । अप्रसिद्धविशेषणत्वेनानुमानाप्रवृत्तेः । प्रवृत्तिगतसंवादरूपवैचित्र्येण तद्धेतुज्ञाने वैचित्र्यानुमानेऽपि वह्न्यर्थिप्रवृत्तिहेतोर्वह्नित्ववति वह्नित्वप्रकारकत्वादिरूपप्रामाण्यस्य विशिष्यासिद्धेः ।</div>
+  <div class="tr"><p>さらに、もし真が推論されるものなら、<b>最初の</b>真の認識は、どのように［起こるの］か。［論証対象という］限定要素が知られていない（aprasiddhaviśeṣaṇa）ので、推論は働かないからである。</p><p>行動にある、合致という形の違いによって、その原因である認識に［何らかの］違いを推論するとしても、火を求める人の行動の原因である、火であるものについて火であることを規定者とすることなど、という形の真は、<b>それとして</b>は成り立たないからである。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>「山に火がある」と推論できるのは、台所などで火を知っているからです。火を一度も知らない人に、煙から「火がある」とは推論できません。真も同じです。真を推論でしか知りえないのなら、最初の一回は決して始まりません。</p><p>「うまくいった行動には、特別な原因があるはずだ」とまでは推論できます。しかし、その特別さが「火であるものを火と知ること」だとは、そこからは出てきません。</p></div>
+<p class="nt"><b>注</b>「<i class="ia">aprasiddhaviśeṣaṇatvenānānumānāpravṛtteḥ</i>」を「<i class="ia">aprasiddhaviśeṣaṇatvenānumānāpravṛtteḥ</i>」、「<i class="ia">vaucitryeṇa</i>」を「<i class="ia">vaicitryeṇa</i>」と読んだ。</p>
+<details class="nd-comm"><summary>注釈『ニヤーヤディーパ』原文（電子テキストの自動変換・未校正・未訳）</summary><div lang="sa">एवं परस्त्वे अनवस्थाद्वयोक्त्या स्वतस्त्वहेतूनामप्रयोजकत्वं निरस्य विपक्षे ऽनुमित्यसंभवबाधकान्तरादपि नाप्रयोजकाः स्वतस्त्वहेतव इति भावेनाह—<br>किञ्चेति ॥<br>ननुक्तमत्र मणौ “प्रथमं च प्रामाण्यज्ञानं व्यतिरेकिणा” इति तत्राह — अप्रसिद्धेति ॥ साध्याप्रसिद्धौ तन्निरूपितव्याप्त्यज्ञानादिति भावः । ननु संवादप्रवृत्तिहेतुविलक्षणहेतुसाध्या तद्विलक्षणकार्यत्वादित्यनुमानेन सिद्ध्याद्वैसक्षण्यं प्रामाण्यरूपमेव सेत्स्यतीत्यत आह — प्रवृत्तीति ॥ दाहसमर्थविशेष्यप्रवृत्तिप्रकारत्वादिरादिपदार्थः ॥</div></details>
+</div>
+<div class="mula" id="b2">
+  <span class="ref">TT <a class="cx" href="../tarkatandava-kadan.html#k1-1-8-1-2">科段 1.1.8.1.2</a> <span class="pgref">pp.110–111</span></span>
+  <p class="g"><span class="pill g">反論</span><span class="pill c">定説</span>「真をすべて否定すれば自己矛盾になる」という道</p>
+  <div class="src deva" lang="sa">न च प्रामाण्यमात्रनिषेधे व्याघातदण्डभयेन विशेष्यवृत्तिप्रकारकत्वरूपं प्रामाण्यं सामान्यत एव प्रसिद्धं वह्निज्ञाने साध्यमानं पक्षधर्मताबलाद्वह्नित्ववति वह्नित्वप्रकारकत्वादौ पर्यवस्यति । एवं च नाप्रसिद्धविशेषणत्वं नाप्यसाधारण्यमिति वाच्यम् । प्रथमे स्वार्थानुमाने व्याघातानुपस्थितेः । स्वयं निषेधस्य च तद्धीपूर्वकत्वात् ।</div>
+  <div class="tr"><p>また、［次のように］言うべきでもない。「真をすべて否定すれば、<b>自己矛盾</b>（vyāghāta）という罰を受けるので、その恐れによって、被規定者にある性質を規定者とすること、という形の真は、一般的な形では知られている。それを火の認識について論証すれば、主題の性質であることの力によって、火であるものについて火であることを規定者とすることなどに落ち着く。だから、限定要素が知られていないという欠陥も、共通しない理由という欠陥もない」と。</p><p>最初の、<b>自分のための推論</b>には、自己矛盾は現れないからである。また、自分で否定することは、それ（真）を知ることを前提とするからである。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>「正しい認識などない」と言えば、その発言が正しいかどうかで自己矛盾に陥ります。だから誰でも真を認めざるをえない、という論法です。しかしこれは、<b>論争の場で</b>相手に認めさせる手です。一人で初めて真を知ろうとする人の前に、論争相手はいません。</p></div>
+<p class="nt"><b>注</b>「<i class="ia">sādhyajñānaṃ</i>」を「<i class="ia">sādhyamānaṃ</i>」と読んだ。注釈の引用「<i class="ia">sādhyamānamiti</i>」による。</p>
+<details class="nd-comm"><summary>注釈『ニヤーヤディーパ』原文（電子テキストの自動変換・未校正・未訳）</summary><div lang="sa">प्रकारान्तरेणप्रसिद्धिमाशङ्क्य निराह ॥ न चेति — विशेष्यवृत्तिप्रकारकज्ञानं नास्ति, प्रमानास्तीत्यादिनिषेधस्य क्वचित्प्रमाप्रसिद्धि विनानुपपत्तेस्तदर्थं तत्प्रसिद्ध्य भ्युपगमे व्याघातरूपदण्डप्रसङ्गात्तद्भयेन क्वचित्प्रसिद्धेरवश्यवाच्चत्वात् — सामान्यतः सिद्धमित्युक्तम् ॥ साध्यमानमिति — वह्निज्ञानं विशेष्यवृत्तिप्रकारकं समर्थप्रवृत्तिहेतुत्वादिति व्यतिरेकिणा साध्यमनमित्यर्थः ॥<br>नाप्यसाधारण्यमिति — व्यक्तविशेषे साध्यस्यानिश्चयेन सपक्षानिर्णयादिति भावः। ननु स्वार्थानुमाने परकीयव्याघाचानवतारेपि स्वकीयप्रामाण्यनिषेधानुपपत्त्यैव तत्सिद्धिः स्यादित्यत आह ॥ स्वयमिति - तथा च सा धीरेव कथं स्यादिति मृग्यत इति भावः ।</div></details>
+</div>
+<div class="mula" id="b3">
+  <span class="ref">TT <a class="cx" href="../tarkatandava-kadan.html#k1-1-8-1-3">科段 1.1.8.1.3</a> <span class="pgref">p.111</span></span>
+  <p class="g"><span class="pill g">反論</span><span class="pill c">定説</span>前世の印象による想起という道</p>
+  <div class="src deva" lang="sa">न च तत्र प्राग्भवीयसंस्कारजन्या स्मृतिरूपा तत्प्रसिद्धिः । प्रथमप्रामाण्यज्ञानस्य प्रामाण्यस्वतस्त्वेनैवोपपत्तौ तत्कल्पकाभावात् ।</div>
+  <div class="tr"><p>また、「その場合には、前世の潜在印象から生じた想起という形で、それが知られている」というのでもない。最初の真の認識は、<b>真が自ら知られること</b>だけによって説明がつくので、それ（前世の印象）を想定させるものがないからである。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>注釈によれば、これは『マニ』が、伝統を知る人々の説として紹介する見解です。生まれたばかりの子が乳を吸う行動を、前世の印象で説明するのと同じ考え方です。著者は、もっと近くに答えがあると言います。</p></div>
+<details class="nd-comm"><summary>注釈『ニヤーヤディーパ』原文（電子テキストの自動変換・未校正・未訳）</summary><div lang="sa"> “प्राग्भवीयसंस्काराद्विशेष्यावृत्यप्रकारकत्वं तद्वति तत्प्रकारकज्ञानत्वं वा तत्प्रामाण्यं तन्मात्रं स्मृतं वह्निज्ञानादौ साध्यमानं” इत्यादिना मणिगृदुक्तं तत्सम्प्रदायविदां मतमनूद्य निराह ॥ न च तत्रेति — प्रथमप्रामाण्यानुमितिस्थल इत्यर्थः । उपपत्ताविति — तदुपपत्तिप्रकारश्च बाधोद्धारग्रन्थे संशयोपपादनग्रन्थादौचोक्त इति भावः ।</div></details>
+</div>
+</section>
+<section id="s2" class="wrap">
+  <div class="sec-head"><span class="sec-no">2</span><h2>まず「偽でない」ことを推論する、というガンゲーシャの道</h2><span class="sub"><span class="ia" lang="sa">अप्रामाण्याभावानुमानम्</span> <span class="pg">pp.111–116</span> <a href="../tarkatandava-kadan.html#k1-1-8-2">科段 1.1.8.2</a></span></div>
+<div class="mula" id="b4">
+  <span class="ref">TT <a class="cx" href="../tarkatandava-kadan.html#k1-1-8-2-1">科段 1.1.8.2.1</a> <span class="pgref">pp.111–112</span></span>
+  <p class="g"><span class="pill g">反論</span>偽の無を、否定的な推論で証明する</p>
+  <div class="src deva" lang="sa">अथ प्रथमं अयं वह्नित्वेनानुभवो वह्नित्वप्रकारकत्वे सति वह्नित्वाभाववद्विशेष्यको न समर्थप्रवृत्तिजनकत्वात् व्यतिरेकेणाप्रमावदित्यनुमानेनाप्रामाण्याभाव एवानुमेयः । तत एव निष्कम्पप्रवृत्तेः । न च तत्रापि साध्याप्रसिद्धिर्दोषः । अभावसाध्यके व्यतिरेकिणि साध्यप्रसिद्धिं विनैव साध्याभावरूपस्य भावस्य हेत्वभावव्याप्यत्वग्रहात् ।</div>
+  <div class="tr"><p>【反論】最初には、「この、火としての経験は、火であることを規定者としつつ、<b>火でないものを被規定者とするものではない</b>。うまくいく行動を生じさせるからである。否定の例として、誤った認識のように」という推論によって、<b>偽の無</b>だけが推論される。ためらいのない行動は、それだけで起こるからである。</p><p>その場合にも、論証対象が知られていないという欠陥はない。論証対象が無である否定的な推論では、論証対象があらかじめ知られていなくても、論証対象の無という形の［積極的な］もの（すなわち偽）が、理由の無に遍充されることを、把握できるからである。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>ガンゲーシャ自身の答えです。よく考えられています。「真」を知らなくても、「偽」は、失敗によって知っている。「偽の認識はうまくいかない。これはうまくいった。だから偽ではない」と推論できる、というわけです。</p><p>否定的な推論（vyatirekin）では、「結論の否定」と「理由の否定」の結びつきだけを使います。結論が「偽で<b>ない</b>」なら、その否定は「偽である」で、これなら知っています。</p></div>
+<details class="nd-comm"><summary>注釈『ニヤーヤディーパ』原文（電子テキストの自動変換・未校正・未訳）</summary><div lang="sa"> “वयं तु ब्रूमः प्रथमप्रामाण्याभाव एव प्रामाण्यं व्यतिरेकिणासाध्यं” इत्यादिनोक्तं मणिकृदभिमतं पक्षमाशङ्कते — अथेति ॥ भ्रमव्यावृत्यर्थमयामित्युक्तिः । द्रव्यत्वादिना वह्न्यनुभवे ऽबाधाय वह्नित्वेनेत्युक्तिः ।<br> “वह्नित्वाभाववति वह्नित्वप्रकारकोन” इति मण्युक्तसाध्यस्य यज्ञपतिटीकानुरोधेनार्थोक्तिर्वह्नित्वप्रकारकत्वेसतीत्यादिसत्यन्तं न नञर्थभूताभावविशेषणम् । एवं च अत्र वह्नित्वमिति ज्ञाने वह्नित्वाभाववद्वह्नित्वविशेष्यकत्वसत्वेपि विशेषणाभावप्रयुक्तविशिष्टाभावरूपसाध्यसत्वान्न व्यभिचारः । अत एव मणौ<br> “दाहसमर्थविषयकप्रयत्नजनकत्वे सति वह्नित्वप्रकारकत्वादिसमर्थप्रवृत्तिजनकत्वाभावयोः” इत्यग्रे तदीयग्रन्थानुरोधात्समर्थेत्यादिहेतूक्तिः । अन्यथा साध्ये विशेष्यवैयर्थ्यात् । वह्निविषयकेति समर्थप्रवृत्तिर्विशेषणीया । तेन न घटादिज्ञाने व्यभिचारः । एवमप्यत्र वह्नित्वमिति ज्ञाने व्यभिचार इति चेत् । एवं तर्हि वह्नित्वप्रकारकत्वेसतीति विशेषणम् । ननु प्रामाण्यनिश्चयाभावे कथं प्रवृत्तिरित्यत आह — तत एवेति ॥ अप्रामाणण्याभावज्ञायत इत्यर्थः । प्रामाण्यविश्यस्यापि तन्मते तत्रैवोपयोगादिति भावः — अभावसाध्यक इति । व्याप्तिज्ञानार्था हि साध्यसिद्धिः । व्याप्तिश्च साध्याभावहेत्वभावयोरेव ।<br>तथाच तयोरेव ज्ञानमावश्यकम् । तत्र च साध्याभावो ऽप्रामाण्यमेव । तच्चभावरपंसाध्यभूतस्वाभावरूपप्रतियोगिज्ञानं नापेक्षते इति तदप्रसिद्धावपि यत्राप्रामाण्यं तत्र समर्थप्रवृत्तिजनकत्वाभाव इति हेत्वाभावेन व्याप्यत्वग्रहसम्भवा१ दिति भावः ।</div></details>
+</div>
+<div class="mula" id="b5">
+  <span class="ref">TT <a class="cx" href="../tarkatandava-kadan.html#k1-1-8-2-2">科段 1.1.8.2.2</a> <span class="pgref">pp.112–113</span></span>
+  <p class="g"><span class="pill g">反論</span><span class="pill c">定説</span>言い換えた推論と、答え：問いと答えがずれている</p>
+  <div class="src deva" lang="sa">यद्वा वह्नित्वाभाववद्विशेष्यको नेत्येव साध्यम् । पक्षधर्मताबलादप्रामाण्याभावसिद्धिः । न च घटादिरूपात्सपक्षाद्व्यावृत्त्यासाधारण्यम् । तस्यानित्यदोषत्वादिति चेन्मैवम् । प्रथमस्य प्रामाण्यग्रहणस्योपाये पृष्ठेऽप्रामाण्याभावग्रहणोपायकथनस्य व्यधिकरणत्वात् ।</div>
+  <div class="tr"><p>【反論の続き】あるいは、「火でないものを被規定者とするものではない」とだけ論証すればよい。主題の性質であることの力によって、偽の無が成り立つ。また、「壺などの色という同類の例には［理由が］ないので、共通しない理由という欠陥がある」というのでもない。それは、つねに欠陥となるわけではないからである。</p><p>【答】そうではない。最初に<b>真を把握する</b>手段を問われているのに、<b>偽の無を把握する</b>手段を述べるのは、ずれているからである。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>「偽でない」と分かることは、「真である」と分かることではありません。著者の問いは後者でした。注釈は、これを「論点のずれ」という、論争での敗北条件に当たると言います。</p></div>
+<details class="nd-comm"><summary>注釈『ニヤーヤディーパ』原文（電子テキストの自動変換・未校正・未訳）</summary><div lang="sa">वह्नित्वप्रकारकत्वे सतीति विशेषणवैयर्थ्यं मन्वानः पक्षधराद्युक्तसाध्यनिष्कर्षमाह — यद्वेति ॥ कथं तर्हि तदभाववति तत्प्रकारकत्वरीपाप्रामाण्यस्याभावः सिद्ध्येत्यत आह — पक्षेति ॥ उक्तहेतोर्वह्नित्वप्रकारकत्वरूपाप्रामाण्यनिषेधो विशेषणाभावो बाधाद्विशेष्याभावमादायैव विशिष्टनिषेधे पर्यवसतीति तन्मात्राभावसाधने विशिष्टाभावः सिद्ध्यतीर्थः । . अत्रापि पूर्ववद्धेतुविशेषणं ध्येयम् । तेन न प्रगुक्तव्यभिचारः— घटादिरूपात्सपक्षादिति ॥ तस्य निर्विषयकत्वेन तत्र साध्यसत्वनिश्चयादिति भावः — अनित्येति ॥ अनुकूलतर्काभाववेलायामेव दोषत्वादिह च हेतूच्छित्तिरूपविपक्षबाधकस्यानुकूलतर्कस्य सत्वेनादोषत्वादित्यर्थः— व्यधिकरणत्वादिति ॥ अर्थान्तरत्वरूपनिग्रहस्थानापत्तेरिति भावः । इदं प्रमेयमित्यादौ प्रमेयत्वाभावाप्रसिद्ध्य तद्घटिताप्रामाण्याभवानुमानासंभवाच्चेत्यपि ध्येयम् ।</div></details>
+</div>
+<div class="mula" id="b6">
+  <span class="ref">TT <a class="cx" href="../tarkatandava-kadan.html#k1-1-8-2-3">科段 1.1.8.2.3</a> <span class="pgref">pp.113–114</span></span>
+  <p class="g"><span class="pill g">反論</span><span class="pill c">定説</span>「偽でない」から「真である」には、自動では進めない</p>
+  <div class="src deva" lang="sa">न चोक्तव्यतिरेक्येव पक्षधर्मताबलाद्वह्नित्ववद्विशेष्यकत्वरूपं प्रामाण्यं गृह्णातीति वाच्यम् । व्याप्त्या व्यापकतावच्छेदकावच्छिन्नत्वेनोपस्थापितस्यापूर्वस्य व्यक्तिविशेषस्यैव पक्षधर्मतया पक्षसम्बन्धसिद्ध्या तथानुपस्थापितस्योक्तरूपप्रामाण्यस्य पक्षसम्बन्धबोधने तस्या असामर्थ्यात् ।</div>
+  <div class="tr"><p>また、「いま述べた否定的な推論こそが、主題の性質であることの力によって、火であるものを被規定者とすること、という形の真を把握する」と言うべきでもない。主題の性質であることによって主題との関係が成り立つのは、遍充によって、遍充するものであることを特定する性質に限定されたものとして<b>すでに現れている</b>もの、の新しい特定の個体だけである。そのようには現れていない、いま述べた形の真について、主題との関係を知らせる力は、それ（主題の性質であること）にはないからである。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>ガンゲーシャは、「火でも火でないものでもない第三のものはないから、『火でないものについてではない』は『火について』に落ち着く」と論じます。</p><p>著者の答えは、推論の働きの範囲を定めるものです。煙の遍充から「<b>この山の</b>火」という新しい火が知られるのは、「火」という種類がすでに遍充に入っているからです。遍充に入っていない種類のもの、つまり真が、結論に飛び出してくることはありません。</p></div>
+<p class="nt"><b>注</b>「<i class="ia">vyanaktiviśeṣasyaiva</i>」を「<i class="ia">vyaktiviśeṣasyaiva</i>」と読んだ。</p>
+<details class="nd-comm"><summary>注釈『ニヤーヤディーパ』原文（電子テキストの自動変換・未校正・未訳）</summary><div lang="sa">ननु विरुद्धप्रकारद्वये तदभाववद्विशेष्यकत्वाभावे तद्वद्विशेष्यकत्वमादायैव पर्यवसानम् । अन्यथा हेतोः पक्षसंबन्धो न घटत इत्याशयेन “तदभाववति तत्प्रकारकत्वव्यतिरेकत्वव्यतिरेकः सिद्ध्यंस्तद्वति तत्प्रकारकत्वमादाय सिद्ध्यति । तृतीयप्रकाराभावात्” इति मण्युक्तमाशङ्क्य निषेधति - नचेति ॥ व्याप्त्येति ॥ यद्धर्मावच्छिन्ननिरूपितव्याप्तिर्यद्धर्मावच्छिन्नस्य गृहीता तद्धर्मावच्छिन्नस्य पक्षधर्मतया तद्धर्मावच्छिन्नस्यैव सिद्धिः स्यात् । न तु प्रामाण्यस्येत्यर्थः ।<br>न चायं नियमो ऽन्वयिनि हेतौ न व्यतिरेकिणीति शङ्क्यम् । व्यतिरेकसहचारेणान्वयव्याप्तिर्गृहीत इति मताभिप्रामायेण शङ्क्यम् । व्यतिरेकसहचारेणान्वयव्याप्तिर्गृहीत इति मताभीप्रामायेण वा व्यतिरेकिण्यपि हेत्वभावव्यप्याभावविषयत्वनैयत्वनैयत्याभिप्रायेणवैवमुक्तिः— तस्या इति ॥ “इदं</div></details>
+</div>
+<div class="mula" id="b7">
+  <span class="ref">TT <a class="cx" href="../tarkatandava-kadan.html#k1-1-8-2-4">科段 1.1.8.2.4</a> <span class="pgref">pp.114–115</span></span>
+  <p class="g"><span class="pill g">反論</span><span class="pill c">定説</span>第二の否定的推論を重ねる道</p>
+  <div class="src deva" lang="sa">एतेन अप्रामाण्याभावानुमित्यनन्तरं अयं वह्नित्वेनानुभवो वह्नित्ववद्विशेष्यकः अवह्न्यविशेष्यकत्वे सति सविशेष्यकत्वादिति व्यतिरेक्यन्तरेण तत्सिद्धिरिति निरस्तम् । वैशिष्ट्यमनुव्यवसायावेद्यमिति परतःपक्षे साध्याप्रसिद्धेः ।</div>
+  <div class="tr"><p>以上によって、「偽の無を推論したあとで、『この、火としての経験は、火であるものを被規定者とする。火でないものを被規定者としないで、しかも被規定者をもつからである』という、<b>別の否定的な推論</b>によって、それ（真）が成り立つ」という説も退けられた。他律説では、結びつきは追認識によって知られないとされるので、論証対象が［やはり］知られていないからである。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>二段構えにしても、二段めの結論に「火であるものを被規定者とする」が必要です。それを一度も知らないという、はじめの難点がそのまま戻ってきます。</p></div>
+<p class="nt"><b>注</b>「<i class="ia">vahnitvalavadviśeṣyakaḥ</i>」を「<i class="ia">vahnitvavadviśeṣyakaḥ</i>」、「<i class="ia">avanhyaviśeṣyakatve</i>」を「<i class="ia">avahnyaviśeṣyakatve</i>」、「<i class="ia">siviśeṣyakatvāt</i>」を「<i class="ia">saviśeṣyakatvāt</i>」、「<i class="ia">anuvyavasāyavedyam</i>」を「<i class="ia">anuvyavasāyāvedyam</i>」と読んだ（試読）。</p>
+<details class="nd-comm"><summary>注釈『ニヤーヤディーパ』原文（電子テキストの自動変換・未校正・未訳）</summary><div lang="sa">वह्नित्वप्रकारकं ज्ञानं वह्नित्ववद्विषयकं “इत्यादिना मण्युक्तं पक्षान्तरं निराह — एतेनेति ॥ विषयपदं विशेष्यपरमिति तदीय व्याख्यानोक्तर्विशेष्यक इत्युक्तम् ॥<br>साध्याप्रसिद्धेरिति । न च प्राग्भवीयसंस्कारानुसरणाददोष इति शङ्क्यम् । निरस्तत्वात् । आदावेवैवमनुमानसम्भवे प्रथममप्रामाण्याभावानुमानस्य व्यर्थत्वाच्चेत्यपि ध्येयम् । अप्रामाण्यचाभावानुमानेपि व्यतिरे कव्याप्याप्रसिद्ध्या व्याप्त्यसिद्धिरित भावेनाह — किञ्चेति ॥ द्वितीयानुव्यवसाये नाप्रामाण्यं प्रसिद्धमित्याश्ङ्क्ये — यदित्विति ॥ नायं वह्निरितिबाधान्तरमित्यर्थः— स्मृतीति ॥ वह्निभ्रमानुव्यवसायजन्यस्मृतीत्यर्थः — अप्रामाण्यमिति ॥ बाधरूपानुभवजन्यस्मृत्युपनीतमित्यर्थः । प्रामाण्यस्यापि पञ्चमानुव्यवसायवेद्यत्वमस्त्वित्याह —तर्हिति ॥ तथा च पञ्चमानुव्यसायमादाय साध्यप्रसिद्ध्या प्रामाण्यानुमानस्यैव प्राथमिकत्वसंभवे किं प्रामाण्याभावानुमानेनेति भावः । अभ्युपेत्य चेदमुक्तम् । वस्तुतस्तु प्रामाण्वानुमानमेवायुक्तम् ।</div></details>
+</div>
+<div class="mula" id="b8">
+  <span class="ref">TT <a class="cx" href="../tarkatandava-kadan.html#k1-1-8-2-5">科段 1.1.8.2.5</a> <span class="pgref">p.115</span></span>
+  <p class="g"><span class="pill c">定説</span>偽が意によって知られるなら、真も同じように知られる</p>
+  <div class="src deva" lang="sa">किञ्चाप्रामाण्यमपि यद्यनुमेयं तर्हि कथं तत्प्रसिद्धिः । येनाप्रामाण्याभावसाधकहेतौ साध्याभावरूपाप्रामाण्यव्यापकाभावप्रतियोगित्वज्ञानम् । यदि तु बाधानन्तरं स्मृत्युपनीते भ्रमे वह्नित्वाभाववति वह्नित्वेन ज्ञानं मम वृत्तमित्यप्रामाण्यं मनसा परिच्छिद्यते तर्हि प्रवृत्तिसामर्थ्यानन्तरं स्मृत्युपनीते व्यवसाये स्मृत्युपनीतं वह्नित्ववैशिष्ट्यविषयकत्वमेव मनसा परिच्छिद्यताम् । आदावेव वा व्यवसायगतं तदुपनीतवह्नित्ववैशिष्ट्यविषयकत्वमनुव्यवसायेनैव परिच्छिद्यतां किमनया कुसृष्ट्या ।</div>
+  <div class="tr"><p>さらに、もし偽も推論されるものなら、それは［初めに］どのように知られるのか。それを知ってこそ、偽の無を論証する理由について、「論証対象の無という形の偽を遍充するもの、の無の相手方である」と知ることができる［はずな］のに。</p><p>もし、打ち消しのあとで、記憶によってもたらされた迷妄について、「火でないものについて、火として、認識が私に起こっていた」と、偽が<b>意によって</b>確定されるのなら、行動がうまくいったあとで、記憶によってもたらされた決定知について、記憶によってもたらされた、火との結びつきを対象とすることが、意によって確定されてよい。</p><p>あるいは、<b>まさに最初に</b>、決定知にある、それによってもたらされた火との結びつきを対象とすることが、追認識だけによって確定されてよい。この<b>込み入った作り話</b>（kusṛṣṭi）が、何の役に立とうか。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>ガンゲーシャの道は、「偽なら知っている」に頼っていました。では、偽はどう知ったのか。失敗して「火でないものを火だと思っていた」と気づいたのだ、と言えば、それは意が外の事実をとらえることを認めています。それなら、成功して「火を火だと思っていた」と気づくことも、同じ意にできるはずです。</p><p>そこまで認めれば、成功を待つ理由もなくなります。著者は<a href="part04.html#b15">第4論題 p.77</a>と同じ形の論法を、もう一度使っています。</p></div>
+<details class="nd-comm"><summary>注釈『ニヤーヤディーパ』原文（電子テキストの自動変換・未校正・未訳）</summary><div lang="sa">साध्याप्रसिद्धेरिति । न च प्राग्भवीयसंस्कारानुसरणाददोष इति शङ्क्यम् । निरस्तत्वात् । आदावेवैवमनुमानसम्भवे प्रथममप्रामाण्याभावानुमानस्य व्यर्थत्वाच्चेत्यपि ध्येयम् । अप्रामाण्यचाभावानुमानेपि व्यतिरे कव्याप्याप्रसिद्ध्या व्याप्त्यसिद्धिरित भावेनाह — किञ्चेति ॥ द्वितीयानुव्यवसाये नाप्रामाण्यं प्रसिद्धमित्याश्ङ्क्ये — यदित्विति ॥ नायं वह्निरितिबाधान्तरमित्यर्थः— स्मृतीति ॥ वह्निभ्रमानुव्यवसायजन्यस्मृतीत्यर्थः — अप्रामाण्यमिति ॥ बाधरूपानुभवजन्यस्मृत्युपनीतमित्यर्थः । प्रामाण्यस्यापि पञ्चमानुव्यवसायवेद्यत्वमस्त्वित्याह —तर्हिति ॥ तथा च पञ्चमानुव्यसायमादाय साध्यप्रसिद्ध्या प्रामाण्यानुमानस्यैव प्राथमिकत्वसंभवे किं प्रामाण्याभावानुमानेनेति भावः । अभ्युपेत्य चेदमुक्तम् । वस्तुतस्तु प्रामाण्वानुमानमेवायुक्तम् ।<br>स्मृत्युपनीते व्यवसाये स्मृत्युपनीतं वह्नित्ववैशिष्ट्यविषयकत्वमेव मनसा परिच्छिद्यताम् ।आदावेव वा व्यवसायगतं तदुपनीतवह्नित्ववैशिष्ट्यविषयकत्वमनुव्यवसायैनैव परिच्छिद्यताम् किमनया कृसृष्ट्या ॥<br>एतेन वह्नित्ववद्विशेष्यकत्वमिच्छादौ मनसा प्रविद्धमिति निरस्तम् । तथात्वे उक्तरीत्या प्रामाण्यस्यैव मनसा परिच्छेदसम्भवात् ॥<br>किञ्च प्रमासमर्थप्रवृत्योः कार्यकारणभावो नियमगर्भः । नियमश्चानन्त्यव्यभिचाराभ्यां न व्यक्त्योरेव ।<br>पञ्चमानुव्यवसायवेद्यत्वोपगमे च प्रथमानुव्यवसायवेद्यत्वस्य सुतरामुपेयत्वस्योपपादिततत्वादिति भावेनाह — आदावेव वेति ॥ कुसृष्ट्येति ॥ पूर्वमप्रामाण्याभावानुमानं पश्चात्प्रामाण्यानिमानं अप्रामाण्यप्रसिद्ध्यर्थं पञ्चमानु व्यवसायानुसरणामित्यादिरीपाकुसृष्ट्येत्यर्थः ।</div></details>
+</div>
+<div class="mula" id="b9">
+  <span class="ref">TT <a class="cx" href="../tarkatandava-kadan.html#k1-1-8-2-6">科段 1.1.8.2.6</a> <span class="pgref">p.116</span></span>
+  <p class="g"><span class="pill g">反論</span><span class="pill c">定説</span>欲求において真の形を知る、という道</p>
+  <div class="src deva" lang="sa">एतेन वह्नित्ववद्विशेष्यकत्वमिच्छादौ मनसा प्रसिद्धमिति निरस्तम् । तथात्वे उक्तरीत्या प्रामाण्यस्यैव मनसा परिच्छेदसम्भवात् ।</div>
+  <div class="tr"><p>以上によって、「火であるものを被規定者とすることは、欲求などについて、意によって知られている」という説も退けられた。もしそうなら、先に述べた仕方で、真そのものが、意によって確定されうるからである。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>欲求にも「何についての、何としての」という構造があります。「火を火として欲している」と自覚すれば、必要な形が手に入る、という工夫です。しかし、欲求について意にできることは、認識についてもできるはずです。</p></div>
+<p class="nt"><b>注</b>「<i class="ia">manasā praviddham</i>」を「<i class="ia">manasā prasiddham</i>」と読んだ（試読）。</p>
+<details class="nd-comm"><summary>注釈『ニヤーヤディーパ』原文（電子テキストの自動変換・未校正・未訳）</summary><div lang="sa">ननु वह्नित्ववति वह्नित्वेनेच्छावानहामित्यनुव्यवचसायेनेच्छोपनीतं त द्वत्वमिच्छायां गृह्यते । एवं द्वेषादाविति तत्र प्रसिद्धं वह्निज्ञाने साध्यताम् । एवं च नाप्रसिद्धिरित्य आह — एतेनेति ॥ उक्तरीत्येति ॥ बाधोद्धारग्रन्थोक्तरीत्या व्यवसायोपनीतस्येत्यर्थः ।</div></details>
+</div>
+</section>
+<section id="s3" class="wrap">
+  <div class="sec-head"><span class="sec-no">3</span><h2>真のしるしの候補は、どれも真の知を先に要する</h2><span class="sub"><span class="ia" lang="sa">प्रामाण्यलिङ्गनिरासः</span> <span class="pg">pp.116–118</span> <a href="../tarkatandava-kadan.html#k1-1-8-3">科段 1.1.8.3</a></span></div>
+<div class="mula" id="b10">
+  <span class="ref">TT <a class="cx" href="../tarkatandava-kadan.html#k1-1-8-3-1">科段 1.1.8.3.1</a> <span class="pgref">pp.116–117</span></span>
+  <p class="g"><span class="pill c">定説</span>「うまくいく行動の原因である」というしるし</p>
+  <div class="src deva" lang="sa">किञ्च प्रमासमर्थप्रवृत्त्योः कार्यकारणभावो नियमगर्भः । नियमश्चानन्त्यव्यभिचाराभ्यां न व्यक्त्योरेव । किन्तु प्रमात्वावच्छेदेनेति प्रमात्वे ज्ञाते प्रवृत्तिकारणत्वज्ञानं तेनैव च प्रमात्वज्ञानमित्यन्योन्याश्रयः । न च गुणजन्यत्वाद्यवच्छेदेन नियमः । प्रमात्वस्य जन्यतावच्छेदकस्याज्ञाने गुणजन्यत्वस्यैव दुर्ज्ञानत्वात् ।</div>
+  <div class="tr"><p>さらに、正しい認識とうまくいく行動との因果関係は、必ずそうなるという<b>規則</b>（niyama）を含む。そして規則は、［個体が］無数であることと逸脱することのために、個々のもの同士の間にあるのではなく、「<b>正しい認識であること</b>」によって特定される［全体について成り立つ］。だから、正しい認識であることが知られて初めて、行動の原因であることが知られ、それによって初めて、正しい認識であることが知られる、という<b>相互依存</b>になる。</p><p>また、「美質から生じたものであることなどによって特定される規則である」というのでもない。生じるものであることを特定する、正しい認識であることが知られないと、美質から生じたことも、知りがたいからである。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>「正しい認識はうまくいく」という法則を立てるには、多くの認識を「正しい」と分類しておかなければなりません。その分類が、いまこの法則によって行おうとしていることです。</p><p>注釈は、「うまくいく行動を起こした」のほか、「焼く力のあるものについて、火だと確定した」という理由も、同じ仕方で崩れるとします。後者は<a href="part04.html#b13">第4論題 p.75</a>で扱われました。</p></div>
+<details class="nd-comm"><summary>注釈『ニヤーヤディーパ』原文（電子テキストの自動変換・未校正・未訳）</summary><div lang="sa">एवमनुमयत्वपक्षे प्रामाण्यस्याप्रामाण्यस्य चाप्रसिद्ध्युक्त्या तन्निरूपितव्यप्त्यासिद्धिमुक्ता हेतोः प्रमित्यसिद्धिमाह — किञ्चेति ॥ नियमेति ॥ या प्रमा सा समर्थप्रवृत्तिपूर्वभाविनीत्येवंरूपनियमेत्यर्थः— व्यभिचा राभ्यामिति ॥ एतत्प्रमाव्यक्त्यभावेपि व्यक्त्यन्तरेण प्रवृत्तिदर्शनादित्यर्थः ।<br> “नियमश्च न व्यक्त्योरेव व्यभिचारादतिप्रसङ्गाच्च” । इत्युत्पत्तिप्रामाण्ये त्वयैवोक्तिरिति भावः — अन्योन्याश्रय इति ॥ यदि क्वचिन्मनसा प्रामाण्यग्रहोपगमेव तत्र प्रवृत्तिकारणत्वग्रहान्नन्योन्याश्रायस्तर्हि प्रथमेव प्रामाण्यं मनसा गृह्यताम् ।<br>कमनुमानेनेति भावः । एतच्च प्रामाण्य ज्ञानं प्रवृत्तिकिरणमित्युपेत्योक्तम् । अप्रामाण्याभावज्ञानमेव प्रवृत्तिकारणमिति पक्षे प्रमात्वपदमप्रमात्वाभावपरं ज्ञेयम् ।<br>यद्वा “तदभाववति तत्प्रकारकत्वव्यतिरेकः सिध्यंस्तद्धति तत्प्रकारकतामादाय सिध्यति । तृतीयप्रकाराभावेन तेन विना साध्यस्योपसंहर्तुमशक्यत्वात्” इति ग्रन्थेनाप्रामाण्याभावानुमानमेव प्रामाण्यानुमानमित्युक्तत्वात्प्रमात्वपदप्रयोगः ।<br>एतेन दाहसमर्थविषयकप्रयत्नजनकत्वे सति वह्नित्वप्रकारकनिश्चयत्वादित्यपि हेतुः परास्तः । प्रथमं जनकत्वस्य दुर्ज्ञानत्वात् । दाहसमर्थविशेष्यकवह्नित्वप्रकारकनिश्चयत्वादित्यादिरपि दाहसमर्थविशेष्यकत्वस्यादौ दुर्ज्ञानत्व स्य प्रागेवोक्तत्वान्निरस्तप्रायः । दाहसमर्थेत्येवमादिरूपहेतूनां प्रमात्वसामान्या ननुमापकत्वाच्च ।<br>प्रमात्वसमनियतधर्मावच्छेदेनास्तु तद्ग्रह इत्याशङ्क्य निराह— न चेति ॥ आदिपदेन दोषाभावजन्यत्वादुष्टत्वादुष्टकरणजन्यत्वादिग्रहः— प्रमात्वस्येति ॥<br>अनित्यज्ञाननिष्ठस्येत्यर्थः ।</div></details>
+</div>
+<div class="mula" id="b11">
+  <span class="ref">TT <a class="cx" href="../tarkatandava-kadan.html#k1-1-8-3-2">科段 1.1.8.3.2</a> <span class="pgref">p.118</span></span>
+  <p class="g"><span class="pill c">定説</span>七つのしるしの検討（一）：行動の成功</p>
+  <div class="src deva" lang="sa">किञ्च न प्रवृत्तिसामर्थ्येन प्रामाण्यानुमानम् । चन्द्रतारादिज्ञाने तदभावात् । प्रवृत्तेः प्रामाण्यज्ञानाधीनत्वेनान्योन्याश्रयाच्च । मणिप्रभायां मणिभ्रमे व्यभिचाराच्च ।</div>
+  <div class="tr"><p>さらに、<b>行動の成功</b>によって、真が推論されるのでもない。月や星などの認識には、それがないからである。また、行動は真の認識に依存するので、相互依存になるからである。また、<b>宝珠の光</b>を宝珠と見誤る場合に、逸脱するからである。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>三つの反例です。（1）星を見て、手に取る人はいません。それでも星の認識は真です。（2）真だと分かるから行動するのに、行動して初めて真と分かるのでは、順序が回ります。（3）扉の隙間から漏れる宝珠の光を宝珠と思って近づいた人は、光をたどって本物の宝珠を手に入れます。うまくいきましたが、最初の認識は誤りでした。</p><p>宝珠の光の例は、仏教の論理学者ダルマキールティが用いた有名な例です。</p></div>
+<p class="nt"><b>注</b>「<i class="ia">prāmāṇyajñānadhīnatvena</i>」を「<i class="ia">prāmāṇyajñānādhīnatvena</i>」と読んだ。底本は「宝珠の光」の一文を重複して掲げる。</p>
+<details class="nd-comm"><summary>注釈『ニヤーヤディーパ』原文（電子テキストの自動変換・未校正・未訳）</summary><div lang="sa">युक्तिपादीयसुधोक्तदिशा वादावल्युक्तदिशा च प्रामाण्यानुमापकसप्तहेतूनप्रकारोति — किञ्चेति ॥ सामर्थ्येन ॥ विषयलाभरूपेणेत्यर्थः । तदन्यस्यास्तु पक्षतेति वादिनं प्रत्याह — प्रवृत्तेरिति ॥ प्रामाण्यज्ञानाधीनत्वेनेति ॥ साधित्वत्परमतेप्यप्रामाण्य ज्ञानाभावार्थमप्यपेक्षितत्वादिति भावः । मन्मते प्रवृत्तिमात्रं न प्रामाण्यज्ञानाधीनमिति वदन्तं प्रत्याह — मणीति ॥ व्यभिचारादिति ॥ भ्रमान्तरसंवादिभ्रम इति भावः ।</div></details>
+</div>
+<div class="mula" id="b12">
+  <span class="ref">TT <a class="cx" href="../tarkatandava-kadan.html#k1-1-8-3-3">科段 1.1.8.3.3</a> <span class="pgref">p.118</span></span>
+  <p class="g"><span class="pill c">定説</span>七つのしるしの検討（二）：合致・食い違いのなさ・原因の良さ</p>
+  <div class="src deva" lang="sa">नापि संवादेन । ज्ञानान्तरसंवादस्य व्यभिचारात् । प्रमासंवादस्याद्याप्यसिद्धेः । विसंवादाभावस्य चानुपसञ्जातबाधभ्रमेऽपि सत्त्वात् । विसंवादयोग्यत्वाभावस्य च प्रमात्वाज्ञाने दुर्ज्ञानत्वात् । गुणजन्यत्वस्य दोषाभावजन्यत्वस्य दोषाजन्यत्वस्य च प्रमारूपकार्यकल्प्यत्वेन जन्यतावच्छेदकप्रमात्वाज्ञाने गुणजन्यत्वादेर्दुर्ज्ञानत्वेन चान्योन्याश्रयात् ।</div>
+  <div class="tr"><p><b>合致</b>によってでもない。別の認識との合致は、逸脱するからである。<b>正しい</b>認識との合致は、いまだに成り立っていないからである。</p><p>また、<b>食い違いのないこと</b>は、まだ打ち消しの起こっていない迷妄にもあるからである。<b>食い違う可能性のないこと</b>は、正しい認識であることが知られないと、知りがたいからである。</p><p>また、［原因の］<b>美質から生じたこと</b>、<b>欠陥の無から生じたこと</b>、<b>欠陥から生じたのでないこと</b>は、正しい認識という結果から想定されるものなので、また、生じるものであることを特定する、正しい認識であることが知られないと、美質から生じたことなどは知りがたいので、相互依存になるからである。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>候補は七つに尽くされます。行動の成功、合致、食い違いのなさ、食い違う可能性のなさ、美質から生じたこと、欠陥の無から生じたこと、欠陥から生じたのでないこと。</p><p>どれも二種類の失敗のどちらかに当たります。真でないものにもある（逸脱）か、真を先に知らないと確かめられない（相互依存）か。同じ蜃気楼を二人で見ても、二人の認識は「合致」します。</p></div>
+<p class="nt"><b>注</b>「<i class="ia">saṃvaidasya</i>」を「<i class="ia">saṃvādasya</i>」、「<i class="ia">apacchedaka</i>」を「<i class="ia">avacchedaka</i>」と読んだ。</p>
+</div>
+</section>
+<section id="s4" class="wrap">
+  <div class="sec-head"><span class="sec-no">4</span><h2>偽の知られ方：証人は食い違いを通して偽を知る</h2><span class="sub"><span class="ia" lang="sa">अप्रामाण्यग्रहप्रकारः</span> <span class="pg">pp.118–120</span> <a href="../tarkatandava-kadan.html#k1-1-8-4">科段 1.1.8.4</a></span></div>
+<div class="mula" id="b13">
+  <span class="ref">TT <a class="cx" href="../tarkatandava-kadan.html#k1-1-8-4-1">科段 1.1.8.4.1</a> <span class="pgref">pp.118–120</span></span>
+  <p class="g"><span class="pill c">定説</span>自説では、同じ難点は起こらない</p>
+  <div class="src deva" lang="sa">मन्मते तु उत्सर्गतः प्रामाण्यं गृह्णन्नपि साक्षी बाधानन्तरमुक्तरीत्या विसंवादलक्षणादपवादादप्रामाण्यमपि गृह्णाति । उक्तं हि सुधायाम् । साक्षी अपवादकसद्भावेऽप्रामाण्यमपि गृह्णातीति । या तु विष्णुतत्त्वनिर्णयटीकायां “अनुमेयमेवाप्रामाण्यम्” इत्युक्तिः सा साक्षिणोऽप्रामाण्यग्रहणे विसंवादापेक्षा नियतेत्यभिप्रेत्य । अत एव तत्रैव “न पुनर्ज्ञानग्राहकमात्रग्राह्यत्वम्” इत्युक्तम् । वादावल्यां च “अप्रामाण्यस्यानुमेयत्वावसायात्” इत्युक्त्वा “न चाप्रामाण्यं क्वचिदपि निरपेक्षेण साक्षिणा निश्चितचरम्” इत्युक्तम् ।</div>
+  <div class="tr"><p>一方、わたしの説では、証人は、<b>原則として</b>（utsargataḥ）真を把握するものでありながら、打ち消しのあとでは、先に述べた仕方で、食い違いという<b>例外</b>（apavāda）によって、偽をも把握する。『［ニヤーヤ］スダー』に、「証人は、例外をなすものがあるとき、偽をも把握する」と述べられているからである。</p><p>『ヴィシュヌ・タットヴァ・ニルナヤ』の復注に「偽は<b>推論されるもの</b>にほかならない」とあるのは、証人が偽を把握するには必ず食い違いを必要とする、という意図による。まさにそれゆえに、同じ箇所で、「認識を把握するものだけによって把握されるのではない」と述べられている。また『ヴァーダーヴァリー』でも、「偽は推論されるものと決まっているから」と述べたうえで、「偽は、どこにおいても、［何ものにも］依存しない証人によって確定されたことがない」と述べられている。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>「では、あなたの側では、偽を最初にどう知るのか」という返しを、注釈が補っています。著者の答えは、証人が両方を知る、というものです。違いは、真は<b>そのまま</b>、偽は<b>食い違いを助けとして</b>知ることにあります。原則と例外、という文法学の対概念が使われています。</p><p>自派の先行書には「偽は推論される」と書いてあります。著者は、それを「助けが要る」という意味に解して、食い違いを解消します。引かれている三書は、いずれもジャヤティールタの作です。</p></div>
+<p class="nt"><b>注</b>「<i class="ia">vādālyāṃ</i>」を「<i class="ia">vādāvalyāṃ</i>」、「<i class="ia">anumetvāvasāyāt</i>」を「<i class="ia">anumeyatvāvasāyāt</i>」と読んだ。</p>
+<details class="nd-comm"><summary>注釈『ニヤーヤディーパ』原文（電子テキストの自動変換・未校正・未訳）</summary><div lang="sa">ननु भवन्मतेप्यप्रामाण्यस्य परतस्त्वात्साध्याप्रसिद्धिस्तदनुमाने स्यात् ।<br>तत्र जन्मान्तरीय संस्कारानुसरणस्य वा प्रथमं प्रामाण्याभावानुमानद्वारानुसरणस्य वा पञ्चमानुव्यवसायप्रसिद्धत्वानुसरणादेर्वा कार्यत्वे ममापि साम्यदित्यत आह — मन्मते त्विति ॥ उत्सर्गतः ॥ स्वस्वाभावसामर्थ्यत इत्यर्थः । स्वत एवास्तु किं विसंवादेनेत्यत आह — उक्तरीत्येति ॥ “अप्रामाण्यं तु<br>विसंवादाद्यनुसन्धाने सत्येव गृह्यते” इत्यादिना “स्वतो ऽप्रामाण्यग्रहे असामर्थ्यात् इत्यादेः स्वतस्त्वानुमानवादे उक्तत्वात्तत्रोक्तरीत्येत्यर्थः — उक्तं हीति ॥<br>आद्यपादे —<br>प्रत्यक्षवच्च प्रामाण्यं स्वत एवागमस्य हि ।<br>अनवस्थान्यथा हि स्यादप्रामाण्यं तथान्यतः ॥<br>इत्येतद्व्याख्यावसर इत्यर्थः । सुधावाक्यस्यार्थतो नुवादः— साक्षीत्यादि ॥ उक्तिरिति ॥” दुष्टबुद्धीनामेवाप्राणाण्यशङ्का “इत्येतद्व्याख्यावसर इत्यर्थः । नन्वेवमिदमप्रमाणं न वेति सन्देहादिरपि<br>साक्षी किं नेत्याह — अप्रामाण्येति ॥ उक्तं हीति ॥ ज्ञानपदे ॥</div></details>
+</div>
+<div class="mula" id="b14">
+  <span class="ref">TT <a class="cx" href="../tarkatandava-kadan.html#k1-1-8-4-2">科段 1.1.8.4.2</a> <span class="pgref">p.120</span></span>
+  <p class="g"><span class="pill c">定説</span>疑いは意のもの、確定は証人のもの。結び</p>
+  <div class="src deva" lang="sa">अप्रामाण्यशङ्कादिकं तु मानसमेव । उक्तं हि भगवत्पादैः “यत्क्वचिद्व्यभिचारि स्याद्दर्शनं मानसं हि तत्” इति । “सुदृढो निर्णयो यत्र ज्ञेयं तत्साक्षिदर्शनम्” इति च । तस्मात्प्रामाण्यस्य परतस्त्वे प्राथमिकं तज्ज्ञानमेव न सम्भवतीति । एतदप्युक्तं “अन्यथे”त्यादिना । परतस्त्वे प्राथमिकप्रामाण्यानुमितेरेवासम्भवेनेयं प्रमा इयं त्वप्रमेति व्यवस्थित्यसम्भवादित्यर्थः ॥ परतस्त्वे प्रथमप्रामाण्यानुमित्यसम्भवः ॥ ८ ॥</div>
+  <div class="tr"><p>一方、偽の疑いなどは、<b>意によるもの</b>にほかならない。尊師も述べておられる。「どこかで逸脱するような見方があれば、それは意によるものである」と。また、「きわめて堅固な確定があるところ、それは証人の見方であると知るべきである」と。</p><p>それゆえ、真が他から知られるとすれば、<b>最初の</b>真の認識そのものが、ありえない。このことも、「そうでなければ…」という［マドヴァの］句によって述べられている。他から知られるとすれば、最初の真の推論知が、そもそもありえないので、「これは正しい認識、これは誤った認識」という<b>区分の定まり</b>がありえなくなるからである、という意味である。他から知られるとすれば、最初の真の推論知がありえないこと［終わる］。（8）</p></div>
+<div class="exp"><span class="lbl">解説</span><p>マドヴァ派では、内なる働きが二つに分かれます。揺れるのは意、揺れないのは証人です。確信が覆ったなら、それはもともと意によるもので、証人によるものではなかった、と考えます。</p><p>ここまでで、他律説には「始まらない」（第8論題）と「終わらない」（第7論題）という、両端の難点があると示されました。</p></div>
+<details class="nd-comm"><summary>注釈『ニヤーヤディーパ』原文（電子テキストの自動変換・未校正・未訳）</summary><div lang="sa">साक्षी किं नेत्याह — अप्रामाण्येति ॥ उक्तं हीति ॥ ज्ञानपदे ॥<br>परतस्त्वे प्रथमप्रामाण्यानुमित्यसंभवः ॥ ८ ॥</div></details>
+</div>
+</section>
+
+<footer class="wrap">
+  <p><strong>テキストについて</strong>　『タルカターンダヴァ』と『ニヤーヤディーパ』の電子テキスト（GRETIL、CC BY-NC-SA 4.0）による。編者の異読注は省いた。</p>
+  <p>和訳と解説はこのページのためにサンスクリットから作成した。この冊は刊本第1巻 pp.109–120。次の冊は、『マニ』が自律説に向けた帰謬論証を退けること（第9論題）。</p>
+</footer>
+</main>
+<p class="bt-nav" style="font-family:'Zen Kaku Gothic New',sans-serif;font-size:.9rem;margin:1rem max(1rem,calc(50% - 23rem));padding:0;display:flex;justify-content:space-between;margin-top:2rem;margin-bottom:2rem"><a href="part07.html">← 第7冊</a><a href="index.html">目次</a><a href="part09.html">第9冊 →</a></p>
+</body>
+</html>
