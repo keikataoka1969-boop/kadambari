@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tarkatāṇḍava 対訳（二十二）大地には作り手がいる、という推論</title>
+<meta name="description" content="ヴィヤーサティールタ『タルカターンダヴァ』第1篇 第22論題（1/4）（刊本 pp.285–309）の原文・和訳・解説。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Devanagari:wght@400;600&display=swap">
+<style>
+
+/* Layout: 読み物の1カラム（約44em）。図と表は同じ幅の白いパネル。節はテキストの頁順に並べ、各節の頭に原典の頁番号を置く。 */
+:root{
+  --paper:#F2F4F6; --card:#FFFFFF; --ink:#17212B; --muted:#56616E; --line:#D3D9E0;
+  --accent:#0E6673; --accent-soft:#DCEEF0;
+  --jati:#B0432B; --jati-soft:#F8E2DB;
+  --ans:#2C7A4B; --ans-soft:#DDF0E3;
+  --gold:#8F6400; --gold-soft:#F6EBCF;
+  --band:#E5EAF0; --tz:#6A4C9C;
+  --f-display:"Gentium Book Plus","Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-body:"Gentium Book Plus","Zen Kaku Gothic New","Hiragino Sans","Yu Gothic","Noto Sans JP",serif;
+  --f-ia:"Gentium Book Plus","Noto Serif","Times New Roman",serif;
+  --measure:44em;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; --tz:#B9A2EE; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; --tz:#B9A2EE; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.9;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:var(--measure);margin-inline:auto}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.35;margin:0}
+h2{font-size:clamp(1.5rem,4.2vw,2rem);font-weight:800}
+h3{font-size:1.18rem;font-weight:800;margin-top:2.2em;margin-bottom:.5em}
+p{margin:0 0 1em}
+a{color:var(--accent)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+i,.ia{font-family:var(--f-ia)}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;color:var(--accent);font-weight:700}
+.muted{color:var(--muted)}
+.cap{font-size:.86rem;color:var(--muted);line-height:1.75}
+
+/* nav */
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line);
+  margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));
+  padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:auto;white-space:nowrap}
+nav.toc ol{list-style:none;margin:0 auto;padding:0;display:flex;gap:6px;max-width:var(--measure)}
+nav.toc a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-size:.84rem;
+  padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+nav.toc a b{font-family:var(--f-ia);color:var(--accent);font-weight:700}
+
+/* hero */
+header.hero{padding-block:44px 8px}
+.hero h1{font-size:clamp(2.3rem,8vw,3.6rem);font-weight:800;letter-spacing:.01em;margin-block:.2em .15em;font-family:var(--f-ia)}
+.hero .sub{font-family:var(--f-display);font-size:1.18rem;font-weight:600;margin-bottom:1.1em}
+.sample{display:inline-block;font-size:.8rem;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:6px;padding:2px 10px;margin-bottom:1em}
+
+section{padding-block:48px 8px;border-top:1px solid var(--line);margin-top:36px}
+section.first{border-top:0;margin-top:8px}
+.sec-head{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:baseline;margin-bottom:1em}
+.sec-no{font-family:var(--f-display);font-weight:800;font-size:2.4rem;line-height:1;color:var(--accent)}
+.sec-head .sub{grid-column:1 / -1;color:var(--muted);font-size:.92rem;margin-top:6px}
+.pg{font-family:var(--f-ia);font-size:.8rem;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:1px 7px;margin-right:6px;white-space:nowrap}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:12px;margin:0}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-width:0}
+.facts dt{font-size:.76rem;letter-spacing:.12em;color:var(--accent);font-weight:700}
+.facts dd{margin:4px 0 0;line-height:1.7}
+.facts small{color:var(--muted);font-size:.84rem}
+
+/* source text */
+.mula{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px 10px 10px 4px;padding:12px 16px;margin-block:1.2em}
+.mula .src{font-family:var(--f-ia);font-size:1.08rem;line-height:1.75}
+.mula .tr{font-size:.95rem;margin-top:6px;color:var(--ink)}
+.mula .ref{font-size:.76rem;letter-spacing:.08em;color:var(--muted);font-weight:700;display:block;margin-bottom:2px}
+.mula.sutra{border-left-color:var(--gold)}
+.mula.sutra .src{font-weight:700}
+
+/* tables */
+.tbl{overflow-x:auto;margin-block:1.2em 1.6em;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.65}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+thead th{font-size:.78rem;letter-spacing:.06em;color:var(--muted);background:var(--band);font-weight:700;white-space:nowrap}
+td.k{font-weight:700}
+td.k i{white-space:nowrap}
+td .sm{display:block;font-size:.8rem;color:var(--muted);font-weight:400}
+.tbl.min table{min-width:640px}
+tr.grp td{background:var(--band);font-weight:700;font-size:.8rem;letter-spacing:.04em}
+tr.here td{background:var(--gold-soft)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--f-ia)}
+
+/* pills */
+.pill{display:inline-block;font-size:.74rem;font-weight:700;padding:0 8px;border-radius:999px;white-space:nowrap;line-height:1.8}
+.pill.j{background:var(--jati-soft);color:var(--jati)}
+.pill.a{background:var(--ans-soft);color:var(--ans)}
+.pill.g{background:var(--gold-soft);color:var(--gold)}
+.pill.c{background:var(--accent-soft);color:var(--accent)}
+
+/* dialogue */
+.talk{display:grid;gap:10px;margin-block:1.2em}
+.talk .row{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;align-items:start}
+.talk .who{font-size:.8rem;font-weight:700;padding-top:10px;text-align:right;line-height:1.4}
+.talk .who i{display:block;font-weight:400;font-size:.78rem;color:var(--muted)}
+.talk .say{border-radius:10px;padding:10px 14px;font-size:.94rem;line-height:1.7;min-width:0}
+.talk .v .say{background:var(--accent-soft)} .talk .v .who{color:var(--accent)}
+.talk .j .say{background:var(--jati-soft)} .talk .j .who{color:var(--jati)}
+.talk .u .say{background:var(--ans-soft)} .talk .u .who{color:var(--ans)}
+@media (max-width:560px){.talk .row{grid-template-columns:minmax(0,1fr)}.talk .who{text-align:left;padding-top:0}}
+
+/* chart card */
+.karte{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);margin-block:1.2em}
+.karte div{padding:10px 14px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);min-width:0}
+.karte dt{font-size:.74rem;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.karte dt i{color:var(--accent);font-weight:700;margin-left:4px}
+.karte dd{margin:2px 0 0;font-size:.94rem;line-height:1.6}
+.karte-h{background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:10px 10px 0 0;font-weight:700;font-size:.9rem;margin-top:1.4em}
+.karte-h + .karte{border-radius:0 0 10px 10px;margin-top:0}
+
+/* figures */
+figure{margin:1.6em 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+figure .scroll{overflow-x:auto}
+figcaption{font-size:.86rem;color:var(--muted);margin-top:10px;line-height:1.75}
+figcaption b{color:var(--ink)}
+svg text{font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif}
+svg text.ia{font-family:var(--f-ia)}
+.s-ink{fill:var(--ink)} .s-muted{fill:var(--muted)} .s-acc{fill:var(--accent)} .s-jati{fill:var(--jati)} .s-ans{fill:var(--ans)} .s-gold{fill:var(--gold)}
+.s-card{fill:var(--card)} .s-paper{fill:var(--paper)} .s-accsoft{fill:var(--accent-soft)} .s-jatisoft{fill:var(--jati-soft)} .s-anssoft{fill:var(--ans-soft)} .s-goldsoft{fill:var(--gold-soft)} .s-band{fill:var(--band)}
+.st-line{stroke:var(--line)} .st-ink{stroke:var(--ink)} .st-muted{stroke:var(--muted)} .st-acc{stroke:var(--accent)} .st-jati{stroke:var(--jati)} .st-ans{stroke:var(--ans)} .st-gold{stroke:var(--gold)}
+.nofill{fill:none}
+
+/* callouts */
+.point{background:var(--gold-soft);border-radius:10px;padding:14px 18px;margin-block:1.4em}
+.point .lbl{font-size:.76rem;letter-spacing:.12em;font-weight:700;color:var(--gold);display:block;margin-bottom:2px}
+.point p:last-child{margin:0}
+
+/* quiz */
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-block:10px}
+summary{cursor:pointer;font-weight:700}
+details p{margin:.6em 0 0;font-size:.94rem}
+
+dl.gloss{display:grid;grid-template-columns:minmax(9em,auto) minmax(0,1fr);gap:0;margin:0;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+dl.gloss dt,dl.gloss dd{padding:7px 12px;border-bottom:1px solid var(--line);margin:0}
+dl.gloss dt{font-family:var(--f-ia);font-style:italic;font-weight:700;color:var(--accent)}
+dl.gloss dd{font-size:.93rem}
+@media (max-width:520px){dl.gloss{grid-template-columns:minmax(0,1fr)}dl.gloss dt{border-bottom:0;padding-bottom:0}}
+
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:.84rem;color:var(--muted)}
+footer p{margin-bottom:.6em}
+.vprose{font-weight:400;font-style:normal}
+.vind{display:inline-block;padding-left:2.5em}
+
+
+html,body{margin:0}
+body{overflow-x:clip}
+.mula .src.deva{font-family:"Noto Serif Devanagari","Sanskrit Text","Mangal",serif;font-size:1.12rem;line-height:2.05;overflow-wrap:anywhere}
+.mula.sutra .src.deva{font-weight:600}
+.mula .tr{font-size:.98rem;line-height:1.95;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.mula .exp{margin-top:12px;padding:12px 14px;background:var(--band);border-radius:8px;font-size:.92rem;line-height:1.9}
+.mula .exp .lbl{display:inline-block;font-size:.74rem;letter-spacing:.12em;font-weight:700;color:var(--accent);margin-bottom:4px}
+.mula .exp p{margin:0 0 .7em}
+.mula .exp p:last-child{margin-bottom:0}
+.mula .exp .stk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .stk .lbl{color:var(--gold)}
+.mula .exp .chk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .chk .lbl{color:var(--accent)}
+.mula .nt{font-size:.82rem;color:var(--muted);margin-top:6px;line-height:1.7}
+.mula .nt::before{content:"注　";font-weight:700;color:var(--gold)}
+.mula .ref{font-family:var(--f-ia)}
+.hero .deva-title{font-family:"Noto Serif Devanagari",serif;font-size:clamp(1.4rem,5vw,2rem);color:var(--accent);margin:0}
+.tbl td a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:10px;margin-block:1em}
+.howto div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.9rem;line-height:1.7}
+.howto b{display:block;font-size:.76rem;letter-spacing:.1em;color:var(--accent)}
+
+
+.mula.sutra .src.ia.vi,.mula .src.ia.vi{font-weight:400;font-style:italic;font-size:.98rem;color:var(--muted);line-height:1.7;margin-top:4px;overflow-wrap:anywhere}
+.kno{font-family:var(--f-ia);font-size:.72rem;font-style:normal;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:4px;padding:0 6px;margin:0 4px;white-space:nowrap}
+.mula .tr p,.mula .exp p{margin:0 0 .6em}
+.mula .tr p:last-child{margin-bottom:0}
+.sub-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+h5.sub-h{font-family:var(--f-display);font-size:.95rem;font-weight:700;margin:1.5em 0 .35em;color:var(--ink-2,var(--ink))}
+.kada ol{list-style:none;margin:0;padding-left:1.1em;border-left:1px solid var(--line)}
+.kada > ol{padding-left:0;border-left:0}
+.kada li{margin:.15em 0;line-height:1.6}
+.kada a{color:var(--ink);text-decoration:none}
+.kada a:hover{color:var(--accent);text-decoration:underline}
+.kada .n{font-family:var(--f-ia);font-size:.82rem;font-weight:700;color:var(--accent);margin-right:.5em}
+.kada .s{font-family:var(--f-ia);font-size:.8rem;font-style:italic;color:var(--muted);margin-left:.5em}
+.kada li.l1{margin-top:.7em}
+.kada li.l1 > a{font-weight:700}
+.kada details > summary{cursor:pointer;color:var(--muted);font-size:.9rem;margin-bottom:.4em}
+h4.sub-h{font-family:var(--f-display);font-size:1.02rem;font-weight:800;margin:1.8em 0 .4em;color:var(--ink)}
+.sub-h .snum{font-family:var(--f-ia);font-size:.85rem;font-weight:700;color:var(--accent)}
+.sub-h .sk{font-family:var(--f-ia);font-size:.85rem;font-weight:400;color:var(--muted)}
+.chapter-band{text-align:center;padding-block:64px 24px}
+.chapter-band .ch-title{font-size:clamp(1.9rem,6vw,2.6rem);margin-top:.2em}
+.mula .exp .stk.first{margin-top:0;padding-top:0;border-top:0}
+.point.stk-pt .lbl{color:var(--accent)}
+.mula .exp .stk.pv3 .lbl{color:var(--ans)}
+.mula .exp .stk.pv3 p{margin:0}
+.mula .exp .stk.tz .lbl,.howto b.tzb{color:var(--tz)}
+.mula .exp .stk.tz p{margin:0 0 .5em}
+.mula .exp .stk.tz p:last-child{margin-bottom:0}
+.mula .exp .stk.tz b{color:var(--tz);font-weight:700}
+.tznote{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--tz);border-radius:10px;padding:12px 16px;margin-top:1.2em;font-size:.92rem;line-height:1.85}
+.tznote h3{margin-top:0;color:var(--tz);font-size:1.05rem}
+.tznote ul{margin:.3em 0 0;padding-left:1.2em}
+.tznote li{margin-bottom:.35em}
+nav.toc a.chp{background:var(--accent);color:var(--card);border-color:var(--accent);font-weight:700}
+
+
+/* additions for the Tattvasaṃgraha page */
+.mula .tr blockquote.q{margin:.5em 0 .6em 1.2em;padding:2px 0 2px 12px;border-left:2px solid var(--line);color:var(--ink)}
+.mula .tr blockquote.q p{margin:0 0 .3em}
+.mula .tr p.cl{margin-top:-.3em}
+.mula .tr ol.lab{list-style:none;margin:.4em 0;padding:0 0 0 2.6em}
+.mula .tr ol.lab li{position:relative;margin:.2em 0}
+.mula .tr ol.lab li>.n{position:absolute;left:-2.6em;width:2.4em;text-align:right;color:var(--muted)}
+.mula .tw{overflow-x:auto;max-width:100%;margin:.5em 0}
+.mula .tr,.mula .exp{min-width:0;overflow-wrap:anywhere}
+.mula table.trt{width:auto;font-size:.86rem;border-collapse:collapse}
+.mula table.trt td{padding:2px 10px;border-bottom:0}
+.mula table.trt td.br{border-right:1px solid var(--line)}
+.mula table.trt td.bt{border-top:1px solid var(--line)}
+.mula table.trt td.bl{border-left:1px solid var(--line)}
+.mula table.trt td.ac{text-align:center} .mula table.trt td.ar{text-align:right}
+.mula .exp p{margin:0 0 .4em;line-height:1.85}
+.mula .exp p:last-child{margin-bottom:0}
+.mula :target{background:var(--gold-soft);border-radius:4px}
+.mula .ref a{color:var(--muted)}
+.mula .tr blockquote.trv,.mula .tr .vn{all:unset}
+
+
+.rel{border-left:4px solid var(--gold)}.rel ul{margin:4px 0 0;padding-left:1.2em}.rel li{margin:.25em 0}.rel .kk{font-size:.74rem;font-weight:700;color:var(--gold);margin-right:.5em;white-space:nowrap}.srel{grid-column:1/-1;margin:0 0 18px;padding:10px 14px;background:var(--band);border-left:4px solid var(--gold);border-radius:8px;font-size:.9rem;line-height:1.8}.srel b{color:var(--gold);font-size:.78rem;letter-spacing:.1em;margin-right:.6em}
+.nd-comm{margin-top:10px;border-top:1px dashed var(--line);padding-top:6px}.nd-comm summary{cursor:pointer;font-size:.8rem;color:var(--muted);font-weight:700}
+.nd-comm div{font-family:"Noto Serif Devanagari",serif;font-size:.92rem;line-height:1.85;color:var(--muted);margin-top:6px;overflow-wrap:anywhere}
+.nt{font-size:.82rem;color:var(--muted);line-height:1.7;margin:8px 0 0}.nt b{margin-right:.5em}
+.mula .g{font-size:.86rem;font-weight:700;margin:0 0 6px;line-height:1.6}.mula .g .pill{margin-right:6px}
+.mula .src{overflow-wrap:anywhere}.nt i{overflow-wrap:anywhere}
+.sec-head .pill{margin-left:.4em;vertical-align:3px}
+</style>
+</head>
+<body>
+<p class="bt-nav" style="font-family:'Zen Kaku Gothic New',sans-serif;font-size:.9rem;margin:1rem max(1rem,calc(50% - 23rem));padding:0"><a href="index.html">対訳の目次</a>　｜　<a href="../tarkatandava-kadan.html#k1-3-22">目次と詳しい科段</a>　｜　<a href="../tarkatandava_kaidai/index.html">図解</a>　｜　<a href="../index.html">資料一覧</a></p>
+<nav class="toc" aria-label="目次">
+  <ol>
+    <li><a href="#intro">入口</a></li><li><a href="#map">全体の地図</a></li><li><a href="#kada">科段</a></li><li><a href="#s1"><b>1</b>神は推論で知られる、という主…</a></li><li><a href="#s2"><b>2</b>主題の一語一語は、なぜ要るか</a></li><li><a href="#s3"><b>3</b>論証されることの一語一語は、…</a></li><li><a href="#s4"><b>4</b>大地だけを主題にする案</a></li><li><a href="#s5"><b>5</b>結果と努力の因果関係</a></li><li><a href="#s6"><b>6</b>材料を、じかに知っていること</a></li><li><a href="#s7"><b>7</b>神に身体は要るか</a></li><li><a href="#s8"><b>8</b>作り手は一人で、すべてを知る</a></li>
+  </ol>
+</nav>
+
+<header class="hero wrap">
+  <div class="eyebrow">マドヴァ派の論理学を読む</div>
+  <h1>Tarkatāṇḍava 対訳（二十二）</h1>
+  <p class="deva-title" lang="sa">तर्कताण्डवम् — ईश्वरस्यानुमानिकत्वभङ्गः — पूर्वपक्षः</p>
+  <p class="sub">ヴィヤーサティールタ『タルカターンダヴァ』を，原文・和訳でテキスト順に読む</p>
+  <span class="sample">分冊22　大地には作り手がいる、という推論（第1篇 第22論題（1/4）・刊本 pp.285–309）</span>
+  <p>壺には、壺作りがいます。では、大地や若芽にも、作り手がいるのではないか。ニヤーヤ学派は、ここから神を証明しようとします。第22論題は、この証明を92頁かけて吟味する、第1篇でもっとも長い論です。対訳は四冊に分けました。この第1冊目は、著者がまず、論敵の推論を<strong>できるかぎり強い形で</strong>組み立てる部分です。読みどころは、推論の一語一語が、どの反論を防ぐために入っているのか、という説明です。苦行で肌を金色に変えた女性や、足かせをはめられた壺作りまで登場します。</p>
+</header>
+
+<main>
+<section id="intro" class="first wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">まず30秒で</h2></div>
+  <dl class="facts">
+    <div><dt>本文</dt><dd>Vyāsatīrtha（ヴィヤーサティールタ）『タルカターンダヴァ』（TT）<br><small>16世紀前半に没したマドヴァ派（二元論ヴェーダーンタ）の学匠。書名は「論理の乱舞」。新ニヤーヤ学派の体系を、その道具立てを使って論駁する</small></dd></div>
+    <div><dt>注釈</dt><dd>Rāghavendratīrtha（ラーガヴェーンドラティールタ）『ニヤーヤディーパ』<br><small>17世紀。原文は各段の折りたたみに収めた。和訳はせず、要点を解説に取り入れた</small></dd></div>
+    <div><dt>底本</dt><dd>マイソール刊本に基づく GRETIL の電子テキスト<br><small>誤字が多い。本文は、文脈と注釈の引用によって正した。大きな直しは各段の「注」に「試読」として記したが、記していない小さな直しもある。刊本との照合はしていない</small></dd></div>
+    <div><dt>相手方</dt><dd>主に Gaṅgeśa（ガンゲーシャ）『タットヴァ・チンターマニ』<br><small>14世紀。本文では「『マニ』」と呼ばれる。その注釈家たちの説も取り上げられる</small></dd></div>
+    <div><dt>和訳</dt><dd>このページのためにサンスクリットから訳したもの<br><small>［　］は訳者の補い，（　）は言い換え・原語</small></dd></div>
+    <div><dt>この対訳</dt><dd>23のブロック<br><small>論の切れ目で分けた。この範囲で電子テキストにある本文は省略していない</small></dd></div>
+  </dl>
+
+  <h3>このページの読み方</h3>
+  <div class="howto">
+    <div><b>番号</b>各ブロック左上の <span class="ia">TT</span> は本文，<span class="pg">p.14</span> は刊本（第1巻）のページ。「科段」は<a href="../tarkatandava-kadan.html">詳しい科段</a>の同じ箇所へのリンク</div>
+    <div><b>原文</b>デーヴァナーガリー。偈は金色の線のブロック，散文は青緑の線</div>
+    <div><b>色の札</b><span class="pill g">反論</span> は論敵の主張や予想される反論，<span class="pill c">定説</span> は著者の答え</div>
+    <div><b>解説</b>灰色の欄。論の流れ，術語，論敵，注釈の要点を短く説明した</div>
+    <div><b>図解</b>論題の要点を図と表にまとめたものは<a href="../tarkatandava_kaidai/index.html">図解</a>にある</div>
+  </div>
+</section>
+
+<section id="map" class="wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">全体の地図</h2><span class="sub">論の順にしたがって分けた。右の列はその節の小見出し</span></div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>節</th><th>見出し</th><th>刊本</th><th>小見出し</th></tr></thead>
+      <tbody><tr><td class="num">1</td><td class="k"><a href="#s1">神は推論で知られる、という主張</a></td><td class="num">pp.286–288</td><td class="sm">—</td></tr><tr><td class="num">2</td><td class="k"><a href="#s2">主題の一語一語は、なぜ要るか</a></td><td class="num">pp.288–290</td><td class="sm">—</td></tr><tr><td class="num">3</td><td class="k"><a href="#s3">論証されることの一語一語は、なぜ要るか</a></td><td class="num">pp.290–294</td><td class="sm">—</td></tr><tr><td class="num">4</td><td class="k"><a href="#s4">大地だけを主題にする案</a></td><td class="num">pp.295–297</td><td class="sm">—</td></tr><tr><td class="num">5</td><td class="k"><a href="#s5">結果と努力の因果関係</a></td><td class="num">pp.297–301</td><td class="sm">—</td></tr><tr><td class="num">6</td><td class="k"><a href="#s6">材料を、じかに知っていること</a></td><td class="num">pp.301–304</td><td class="sm">—</td></tr><tr><td class="num">7</td><td class="k"><a href="#s7">神に身体は要るか</a></td><td class="num">pp.305–308</td><td class="sm">—</td></tr><tr><td class="num">8</td><td class="k"><a href="#s8">作り手は一人で、すべてを知る</a></td><td class="num">pp.308–309</td><td class="sm">—</td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="kada" class="wrap kada">
+  <div class="sec-head"><h2 style="grid-column:1/-1">この冊の科段</h2><span class="sub">このページのために立てた見出しを階層順に並べた。項目をクリックすると本文のその箇所へ移る</span></div>
+  <details open><summary>科段を開く／閉じる</summary>
+  <ol><li class="l1"><a href="#s1"><span class="n">1</span>神は推論で知られる、という主張</a><span class="s" lang="sa">कार्यत्वानुमानम्</span></li><li class="l1"><a href="#s2"><span class="n">2</span>主題の一語一語は、なぜ要るか</a><span class="s" lang="sa">पक्षविशेषणप्रयोजनम्</span></li><li class="l1"><a href="#s3"><span class="n">3</span>論証されることの一語一語は、なぜ要るか</a><span class="s" lang="sa">साध्यविशेषणप्रयोजनम्</span></li><li class="l1"><a href="#s4"><span class="n">4</span>大地だけを主題にする案</a><span class="s" lang="sa">क्षितिपक्षता</span></li><li class="l1"><a href="#s5"><span class="n">5</span>結果と努力の因果関係</a><span class="s" lang="sa">कृतिकार्ययोः कार्यकारणभावः</span></li><li class="l1"><a href="#s6"><span class="n">6</span>材料を、じかに知っていること</a><span class="s" lang="sa">अपरोक्षज्ञानहेतुत्वम्</span></li><li class="l1"><a href="#s7"><span class="n">7</span>神に身体は要るか</a><span class="s" lang="sa">शरीरानपेक्षा</span></li><li class="l1"><a href="#s8"><span class="n">8</span>作り手は一人で、すべてを知る</a><span class="s" lang="sa">कर्त्रैक्यं सार्वज्ञ्यं च</span></li></ol>
+  </details>
+</section>
+
+<section id="s1" class="wrap first">
+  <div class="sec-head"><span class="sec-no">1</span><h2>神は推論で知られる、という主張<span class="pill g">反論</span></h2><span class="sub"><span class="ia" lang="sa">कार्यत्वानुमानम्</span> <span class="pg">pp.286–288</span> <a href="../tarkatandava-kadan.html#k1-3-22-1">科段 1.3.22.1</a></span></div>
+<div class="mula" id="b1">
+  <span class="ref">TT <a class="cx" href="../tarkatandava-kadan.html#k1-3-22-1-1">科段 1.3.22.1.1</a> <span class="pgref">p.286</span></span>
+  <p class="g"><span class="pill g">反論</span>神の全知は、余計な想定ではない</p>
+  <div class="src deva" lang="sa">ननु यदुक्तमीश्वरस्य सार्वज्ञ्यादिकमप्रामाणिकमेव बहु कल्प्यमिति तन्न । तस्य धर्मिग्राहकमानसिद्धत्वात् ॥</div>
+  <div class="tr"><p>［反論］「［ヴェーダを神の作とすれば、］神の全知など、<b>認識根拠のない多くのこと</b>を想定しなければならない」と［第20論題で］言われたが、そうではない。それらは、<b>神そのものを知らせる認識根拠によって</b>、［神と一緒に］成り立っているからである。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>前の論題で、著者は「ヴェーダに作者がいるとすれば、全知などを余計に想定することになる」と論じました。論敵はここで言い返します。神がいることは推論で証明できる。その推論は、<b>全知の神を</b>証明する。だから、全知は余計な想定ではない、と。</p><p>注釈は、相手方の典拠として、ウダヤナ『ニヤーヤクスマーンジャリ』の偈を引きます。「結果であること、（原子の）結びつけ、支え、語、確信、聖典、文、特別な数から、一切を作る不滅の者が証明される」。この論題は、ここに並ぶ論拠を順に退けていきます。</p></div>
+<details class="nd-comm"><summary>注釈『ニヤーヤディーパ』原文（電子テキストの自動変換・未校正・未訳）</summary><div lang="sa">शास्त्रयोनित्वादिति ब्रह्मसूत्राभिमतमीश्वरस्यानानुमानिकत्वं साधयितुमाह — यदुक्तमिति ॥ वेदापौरुषेयत्वानुमानोक्तप्रस्ताव इत्यर्थः — तस्येति ॥ सार्वज्ञ्यादेरीश्वरधर्मिग्राहकमानेन सिद्धेरित्यर्थः ॥ तेन सार्वज्ञ्यमात्रसिद्धावपि तेनैव विप्रलम्भवसिद्धेरग्रे<br>व्यक्तत्वादेव मुक्तिरिति ज्ञेयम् । तत्र कुसुमाञ्जलौ पञ्जमे परिच्छेदे —<br> “कार्यायोजनधृत्यादेः पदत्प्रत्ययतः श्रूयते ।<br>वाक्यात्सङ्ख्याविशेषाच्च साध्यो विश्वकृदव्ययः” ॥</div></details>
+</div>
+<div class="mula" id="b2">
+  <span class="ref">TT <a class="cx" href="../tarkatandava-kadan.html#k1-3-22-1-2">科段 1.3.22.1.2</a> <span class="pgref">pp.286–287</span></span>
+  <p class="g"><span class="pill g">反論</span>主題と、論証されること</p>
+  <div class="src deva" lang="sa">तथाहि । अदृष्टाद्वारकस्वोपादानगोचरजन्यकृतिजन्यभिन्नानि समवेतानि जन्यानि, समवेतपदस्थाने भावपदं वा प्रयोज्यम् । स्वजन्यादृष्टप्रागभावव्याप्यप्रागभावप्रतियोगिभिन्नोपादानगोचरापरोक्षज्ञानचिकीर्षाकृतिमज्जन्यानि वा । स्वजनकादृष्टोत्तरोपादानगोचरापरोक्षज्ञानचिकीर्षाकृतिमज्जन्यानि वा ।</div>
+  <div class="tr"><p>すなわち、［推論の<b>主題</b>は］「<b>自分の質料に向けられた、生じた努力から、不可見力を介さずに生じたものとは別の、内属する、生じたもの</b>」である。「内属する」の代わりに、「有る（bhāva）」という語を使ってもよい。</p><p>［<b>論証されること</b>の第一案は、次のとおり。それらは］「<b>質料に向けられた、直接の知と意欲と努力とをもつ者から生じた</b>」。ただし、その知などは、「自分から生じる不可見力がまだ無いときには必ずまだ無い」ようなものとは別のものである。</p><p>［第二案は、］「それを生む不可見力よりも後にある、質料に向けられた直接の知と意欲と努力とをもつ者から生じた」。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>長い定義ですが、言いたいことは単純です。「壺や布のように、<b>人の努力でできたもの</b>をのぞいて、残りの生じたもの（大地、山、若芽など）は、だれかが<b>材料を見て、作ろうと思い、力を尽くして</b>作ったものである」。人には大地は作れません。だから、その「だれか」は神だ、ということになります。</p><p><b>不可見力</b>（adṛṣṭa）は、善い行いや悪い行いが残す、目に見えない力です。ニヤーヤ学派では、世界は生きものの不可見力に応じて生じます。<b>内属</b>（samavāya）は、布が糸に、色が壺に宿る、といった切り離せない結びつきです。</p></div>
+<p class="nt"><b>注</b>第一案の「知などの限定」は、第4–6節に説明がある。電子テキストの本文は第二案を欠く。注釈が引く語句（「<i class="ia">svajanaketi</i>」以下）と、後の本文（p.293）によって補った。試読。</p>
+<details class="nd-comm"><summary>注釈『ニヤーヤディーパ』原文（電子テキストの自動変換・未校正・未訳）</summary><div lang="sa">इतीश्वरे धर्मिण्यनेकमानान्युक्तानि । तत्र कार्यत्वरूपं मानमेकं मणौ प्रपञ्चितम् । तत्तावदनुवदति— अदृष्टेति । अत्र जन्यानीत्यन्तं पक्षः । स्वजन्येत्यादीनि त्रीणि साध्यानीति विवेकः । पक्षे स्वपदं जन्येति निर्दिष्टवस्तुपरम् । अदृष्टाद्वारिका या स्वोपादानगोचरा साक्षादेव स्वोपादानगोचरा या जन्या कृतिः तज्जन्यानि घटादीनि तद्भिन्नानि समवायवृत्या स्थितानि पृथिव्यादीनीत्यर्थः ॥<br>अत्र मणौ “अदृष्टाद्वारकोपादानगोचरजन्यकृत्यजन्यानी” त्युक्तावपि यथाश्रुत<br>उपादानपदस्य यत्किञ्चिदुपदानपरत्वे रूपाद्युपादानमृदङ्गोचरास्मदादीकृतिजन्यानां शब्दादीनां पक्षतानापत्तेः क्षित्याद्युपादानपरत्वे तद्गोचरजन्यकृत्यप्रसिध्या तदजन्यत्वाप्रसिद्धेस्तदीयव्याख्यानसूक्तपरिष्कारपूर्वकोयं स्वेत्यनुवादः ।<br>तथा जन्यकृत्यजन्यत्वं हि जन्यकृतिजन्यान्यत्वमिति मणावेवोत्तरत्रोक्तेर्जन्यकृतिजन्य भिन्नेत्यप्यनुवाद इत्यदोषः ॥<br>भावेति ॥ समवेतानि जन्यानीत्यत्र भावकर्याणीति वा प्रयोज्यमित्यर्थः। अदृष्टप्रागभाव व्याप्य प्रागभावप्रतियोगीति साध्यांशस्य परिष्कारपूर्वकमनुवादः — स्वजन्येत्यादि ॥ स्वपदेनोपादानगोचरज्ञानादिकमुच्यते । स्वजन्यं यददृष्टं तत्प्रागभव्याप्यो यः प्रागभावः अदृष्टकारणीभूतज्ञानादिप्रागभावः तत्प्रतियोगि च यत्किञ्चिदुपादानभूतहविरादिगोचरज्ञानादि तद्भिन्नाः स्वजन्यादृष्टजनकभिन्ना इति फलितार्थः । या उपादानगोचरापरोक्षज्ञानचिकीर्षाकृतयः तद्वता जन्यानीत्यर्थः । अत्रापरोक्षज्ञानपदं परोक्षान्यज्ञानार्थकं न त्वपरोक्षत्वजात्याक्रान्तज्ञानपरमित्यग्रे व्यक्तम् ॥<br>स्वजनकेति ॥ स्वस्य कार्यस्य जनकं यददृष्टं तत उत्तरापक्षधरोक्तदिशादृष्टाधिकरणक्षणोत्तरक्षणवर्तिन्यः न तु तदुत्तरक्षणोत्पत्तिमत्यः । तेन न बाधः शङ्क्यः । तादृश्य उपादानगोचरपरोक्षान्यज्ञानचिकीर्षाकृतयस्तद्वता जन्यानीत्यर्थः । ईश्वरज्ञानादेर्नित्यतया क्षित्यादिकार्यजनकादृष्टोत्तरत्वात् कुलालज्ञानादेरपि घटादिजनकादृष्टोत्तरत्वादिति न दृष्टान्तासिद्धिः । अपरोक्षेति बहुव्रीहिः ।</div></details>
+</div>
+<div class="mula" id="b3">
+  <span class="ref">TT <a class="cx" href="../tarkatandava-kadan.html#k1-3-22-1-3">科段 1.3.22.1.3</a> <span class="pgref">p.288</span></span>
+  <p class="g"><span class="pill g">反論</span>第三案、理由、例</p>
+  <div class="src deva" lang="sa">अपरोक्षज्ञानचिकीर्षाप्रयत्नविषयीभवदुपादानानि वा । समवेतत्वे सति प्रागभावप्रतियोगित्वात् भावकार्यत्वाद्वा । घटवत् ॥</div>
+  <div class="tr"><p>［第三案は、］「<b>直接の知と意欲と努力との対象になっている質料をもつ</b>」。</p><p>［<b>理由</b>は］「内属していて、まだ無かったことがあるから」、または「有るもので、結果であるから」。［<b>例</b>は］壺のように。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>理由は、くだいて言えば「生じたものだから」です。「まだ無かったことがある」とは、始まりがある、という意味です。「内属していて」「有るもので」は、<b>滅</b>（壊れて無くなること）をのぞくために付いています。滅も始まりをもちますが、材料からできているわけではありません。</p></div>
+<details class="nd-comm"><summary>注釈『ニヤーヤディーパ』原文（電子テキストの自動変換・未校正・未訳）</summary><div lang="sa">परोक्षान्यज्ञानचिकार्षाप्रयत्नविषयोपादानसमवेतानीत्यर्थः । च्व्यर्थलडर्थौ तु न विवक्षितौ ज्ञेयौ । घटवदिति ॥ स्वपदस्य समभिव्याहृतपरत्वात्तत्र साध्यहेतुसत्वं व्यक्तमिति भावः ॥<br>हेत्वोर्ध्वंसे गगनपिरमाणादौ च व्यभिचारवारकं विशेषणद्वयं विशेष्यद्वयं चेति व्यक्तमित्युपेत्य पक्षसाध्यगतपदकृत्यानि दूषणोक्ति सौकर्याय तदीयव्याख्यानाद्युक्तानि व्यनक्ति — अत्रेति ॥ प्रयोग इत्यर्थः । अंशे बाध इत्युक्तं तद्गोचरज्ञानादिजन्यत्वं व्यनक्ति — तस्योपादानाभावादिति ॥ येन तद्गोचरज्ञानादिजन्यत्वं स्यादिति भावः — अंशे सिद्धसाधनमिति ॥ अदृष्टजनकभिन्नोपादानगोचरकुलालादिनिष्ठज्ञानादिजन्यत्वात् स्वजनकादृष्टोत्तरत्वात् कुलालज्ञानचिकीर्षादेरिति भावः ॥</div></details>
+</div>
+</section>
+<section id="s2" class="wrap">
+  <div class="sec-head"><span class="sec-no">2</span><h2>主題の一語一語は、なぜ要るか<span class="pill g">反論</span></h2><span class="sub"><span class="ia" lang="sa">पक्षविशेषणप्रयोजनम्</span> <span class="pg">pp.288–290</span> <a href="../tarkatandava-kadan.html#k1-3-22-2">科段 1.3.22.2</a></span></div>
+<div class="mula" id="b4">
+  <span class="ref">TT <a class="cx" href="../tarkatandava-kadan.html#k1-3-22-2-1">科段 1.3.22.2.1</a> <span class="pgref">p.288</span></span>
+  <p class="g"><span class="pill g">反論</span>滅・壺・若芽</p>
+  <div class="src deva" lang="sa">अत्र पक्षे जन्यानीत्येवोक्तेः ध्वंसस्यापि पक्षत्वेनांशे बाधः स्यात् । तस्योपादानाभावात् । तन्निवृत्त्यर्थं समवेतानीति ॥ तावत्युक्ते घटादेरपि पक्षत्वेनांशे सिद्धसाधनं स्यात् । तन्निवृत्त्यर्थं जन्यभिन्नानीति -- तावत्युक्ते ऽङ्कुरादेरपि जन्यत्वादाश्रयासिद्धिः । तन्निवृत्त्यर्थं जन्यकृतीति ॥</div>
+  <div class="tr"><p>ここで、主題を「生じたもの」とだけ言えば、滅も主題になるので、一部で打ち消しが起こることになる。滅には質料がないからである。それを避けるために、「<b>内属する</b>」と言う。</p><p>それだけなら、壺なども主題になるので、一部で、すでに成り立っていることの論証になる。それを避けるために、「<b>生じたものとは別の</b>」と言う。それだけなら、若芽なども生じたものなので、主題が成り立たない。それを避けるために、「<b>生じた努力から</b>」と言う。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>主題は、広すぎても狭すぎてもいけません。広すぎて壺が入ると、「壺に作り手がいる」という、だれも争わないことを論証してしまいます。狭すぎると、論じる相手が無くなります。</p></div>
+</div>
+<div class="mula" id="b5">
+  <span class="ref">TT <a class="cx" href="../tarkatandava-kadan.html#k1-3-22-2-2">科段 1.3.22.2.2</a> <span class="pgref">p.289</span></span>
+  <p class="g"><span class="pill g">反論</span>太鼓の音と、息の音</p>
+  <div class="src deva" lang="sa">न चानीश्वरवादिनं प्रति व्यावर्त्याभावेन जन्यपदं व्यर्थम् । तन्मते प्रमेयो घट इतिवत्तदुपरक्तबुद्धेरुद्देश्यत्वात् । उभयसिद्धप्रयोजनवत्त्वं तन्त्रम् । न त्वेकस्यैव प्रयोजनस्योभयसिद्धिः । तावत्युक्ते शब्दफूत्कारादेः पक्षता न स्यात् । तस्य शब्दादिनिमित्तभूतमृदङ्गताल्वादिगोचरास्मदादिनिष्ठजन्यकृतिजन्यत्वात् । तदर्थं स्वोपादानगोचरेति ॥ तज्जनकास्मदादिनिष्ठकृतेर्निमित्तभूतमृदङ्गादिगोचरत्वेऽप्युपादानीभूताकाशादिगोचरत्वाभावात् ।</div>
+  <div class="tr"><p>「神を認めない人に対しては、［努力はみな生じたものなので、］のぞくべきものがなく、［努力に付けた］『生じた』の語は無用だ」と言うべきではない。その人の説では、「知られるものである壺」と言うときのように、<b>その限定を帯びた理解</b>そのものがねらいだからである。大切なのは、［その語に］<b>どちらの側にとっても、何らかの用途がある</b>ことであって、同じ一つの用途を双方が認めることではない。</p><p>それだけなら、［太鼓の］音や息の音などは主題にならないことになる。それらは、音などの<b>機会因</b>である太鼓や口蓋などに向けられた、わたしたちの、生じた努力から生じるからである。そのために、「<b>自分の質料に向けられた</b>」と言う。それらを生むわたしたちの努力は、機会因である太鼓などには向けられているが、<b>質料である虚空などには向けられていない</b>からである。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>太鼓の音は、人が太鼓をたたいて生じます。それでも論敵は、これも神の仕事に数えたい。音の材料は<b>虚空</b>だ、というのがニヤーヤ学派の考えです。太鼓をたたく人は、太鼓に向かって努力していますが、虚空に向かって努力してはいません。だから、音は「人の努力でできたもの」に入りません。</p></div>
+<details class="nd-comm"><summary>注釈『ニヤーヤディーパ』原文（電子テキストの自動変換・未校正・未訳）</summary><div lang="sa">मण्युक्तमेवाह — तन्मत इति ॥ तदुपरक्तेति ॥ तद्विषयकेत्यर्थः । पक्षधराद्युक्तमाह — उभयसिद्धेति ॥ न्यायमते जन्यमात्रस्येश्वरकृतिजन्यतयाऽश्रयासिद्धिवारणरूपप्रयोजनवत्वं अनीश्वरमते च उद्देश्यसिद्ध्यादिरूपप्रयोजनवत्वमित्युभयसिद्धप्रयोजनवत्वमित्यर्थः ॥<br>एवं च शब्दफूत्कारादीनां पक्षतैवेति मण्युक्तं हृदि कृत्वाह — तावत्युक्त इति ॥ जन्यकृतीत्यादावेवोक्त इत्यर्थः । फूत्कारो मुखवायुविशेषः । न स्यादित्युक्तं व्यनक्ति — तस्येति ॥ तदर्थमिति ॥ शब्दादेः पक्षतासिद्ध्यर्थमित्यर्थः । तां व्यनक्ति — तज्जनकेति ॥ मृदङ्गः शब्दस्य निमित्तं ताल्वादि च फूत्कारादेः ॥ पक्षधराद्यक्तमाह - कालीति ॥ काली नाम काचित्तपस्विनीतपसा स्वशरीरे गौरं रूपमुत्पादितवतीति तद्रूपादेरित्यर्थः — तस्येति ॥</div></details>
+</div>
+<div class="mula" id="b6">
+  <span class="ref">TT <a class="cx" href="../tarkatandava-kadan.html#k1-3-22-2-3">科段 1.3.22.2.3</a> <span class="pgref">pp.289–290</span></span>
+  <p class="g"><span class="pill g">反論</span>肌を金色に変えたカーリー</p>
+  <div class="src deva" lang="sa">तावत्युक्ते कालीरूपादेः पक्षता न स्यात् । तस्य स्वोपादानभूतशरीरगोचरतयोक्तरूपकृतिजन्यत्वेन तद्भिन्नत्वाभावात् । भाव्यं च तस्य पक्षतया । अन्यथा पक्षातिरिक्ते तत्र साध्यसन्देहेन सन्दिग्धानैकान्तिकतापत्तेः । तदर्थमदृष्टाद्वारकेति । कालीकृतिस्त्वदृष्टद्वारैव रूपजनिकेति न दोषः ॥</div>
+  <div class="tr"><p>それだけなら、［苦行によって得られた］<b>カーリーの［金色の］肌の色</b>などは主題にならないことになる。その色は、自分の質料である身体に向けられた、いま述べた形の努力から生じたので、それとは別のものではないからである。しかし、それは主題でなければならない。そうでないと、主題の外にあるその色について、論証されることが疑わしいので、［理由が］<b>疑わしい逸脱</b>をもつことになるからである。そのために、「<b>不可見力を介さずに</b>」と言う。カーリーの努力は、不可見力を介してはじめて色を生んだので、難点はない。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>注釈によれば、カーリーという苦行者が、苦行によって自分の体に金色の肌を生み出したといいます。彼女は自分の体に向かって努力しました。しかし、肌を塗ったわけではありません。苦行が功徳を生み、功徳が肌を変えたのです。そこで「不可見力を介さずに」と限れば、この肌の色も神の仕事に入ります。</p></div>
+<p class="nt"><b>注</b>「<i class="ia">bhāṣyaṃ ca</i>」を「<i class="ia">bhāvyaṃ ca</i>」と読んだ。</p>
+<details class="nd-comm"><summary>注釈『ニヤーヤディーパ』原文（電子テキストの自動変換・未校正・未訳）</summary><div lang="sa">कालीशरीरोत्पन्नगौररूपस्येत्यर्थः — सन्दिग्धेति ॥ प्रचीनमतेनेदं दूषणं बोध्यम् । मणिकृन्मते उक्तरूपसन्दिग्धानैकान्त्यं न</div></details>
+</div>
+</section>
+<section id="s3" class="wrap">
+  <div class="sec-head"><span class="sec-no">3</span><h2>論証されることの一語一語は、なぜ要るか<span class="pill g">反論</span></h2><span class="sub"><span class="ia" lang="sa">साध्यविशेषणप्रयोजनम्</span> <span class="pg">pp.290–294</span> <a href="../tarkatandava-kadan.html#k1-3-22-3">科段 1.3.22.3</a></span></div>
+<div class="mula" id="b7">
+  <span class="ref">TT <a class="cx" href="../tarkatandava-kadan.html#k1-3-22-3-1">科段 1.3.22.3.1</a> <span class="pgref">p.290</span></span>
+  <p class="g"><span class="pill g">反論</span>知と意欲と努力の、三つを言う</p>
+  <div class="src deva" lang="sa">साध्ये यद्यपि ज्ञानचिकीर्षाकृतीनां मध्ये एकैकोक्तावपीश्वरसिद्धिः । तथापि यावदभिमतविशेषगुणवत्त्वसिद्ध्यर्थं त्रितयोक्तिः । साध्यविशेषणानामुद्देश्यसिद्धिप्रयोजकत्वात् ॥ अपरोक्षपदं तूपादानज्ञानस्यापरोक्षत्वेनैव हेतुत्वाद्व्यापकतासिद्ध्यर्थम् । साक्षात्कारपदं तु नोपात्तम् । प्राभाकरं प्रति साक्षात्त्वजातेरसिद्धेः । अपरोक्षपदेन तु परोक्षान्यज्ञानस्य विवक्षितत्वाददोषः ।</div>
+  <div class="tr"><p>論証されることの中で、知・意欲・努力のうち、どれか一つだけを言っても、神は成り立つ。それでも、<b>望むかぎりの特別な属性をもつこと</b>を成り立たせるために、三つとも言う。論証されることの限定要素は、ねらったことを成り立たせるために役立つものだからである。</p><p>「<b>直接の</b>」の語は、質料についての知が、まさに直接の知として原因になるので、［論証されることが理由をあまねく］覆うことを成り立たせるためである。「直観（sākṣātkāra）」の語は使わなかった。プラバーカラ派に対しては、「直観であること」という普遍が成り立たないからである。「直接の」の語なら、間接の知とは別の知を意図しているので、難点はない。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>壺作りは、粘土を<b>じかに</b>見たり触ったりしていなければ、壺を作れません。粘土のことを人から聞いて知っているだけでは、手は動きません。だから「直接の知」と言います。この主張は、後で著者にねらわれます。</p></div>
+<details class="nd-comm"><summary>注釈『ニヤーヤディーパ』原文（電子テキストの自動変換・未校正・未訳）</summary><div lang="sa">दोषायेत्यग्रे व्यक्तत्वात् — यावदिति ॥ यावन्तो ऽभिमता विशेषणगुणास्तद्वत्वसिद्ध्यर्थमित्यर्थः — व्यापकतेति ॥ गगनपरमाण्वादिज्ञानस्य शब्दादिकं प्रत्युपादनत्वेपि चीकार्षाकृतिद्वारा शब्दाद्यहेतुत्वाद्भावकार्यत्वादिरूपहेतुव्यापकत्वसिद्ध्यर्थमपरोक्षपदोपादानमित्यर्थः । पक्षधरोक्तमाह — साक्षात्कारेति ॥ असिद्धेरिति ॥ गुणगतजातेरनङ्गीकारात् । इन्द्रियजन्यज्ञाननपरत्वं तु न शङ्कार्हम् । बाधापातादिति भावः— भाष्येति ॥</div></details>
+</div>
+<div class="mula" id="b8">
+  <span class="ref">TT <a class="cx" href="../tarkatandava-kadan.html#k1-3-22-3-2">科段 1.3.22.3.2</a> <span class="pgref">p.291</span></span>
+  <p class="g"><span class="pill g">反論</span>「わたしたちが作った」と言わせないために</p>
+  <div class="src deva" lang="sa">उपादानगोचरपदं तु भाष्यकाराद्युक्तध्वंसव्यावृत्तसकर्तृकत्वसिद्ध्यर्थम् । तावत्युक्ते सिद्धसाधनम् । अङ्कुरादेरपि स्वजनकादृष्टजनकयत्किञ्चिदुपादानभूतहविरादिगोचरज्ञानादिमदस्मदादिजन्यत्वात् । तदर्थमदृष्टेत्यादिभिन्नान्तं ज्ञानादिविशेषणम् । एवं च न सिद्धसाधनम् । कारणप्रागभावस्य कार्यप्रागभावं प्रति व्याप्यत्वेनास्मदादिनिष्ठादृष्टजनकज्ञानादिप्रागभावस्य स्वजन्यादृष्टप्रागभावं प्रति व्याप्यत्वेन तद्भिन्नत्वाभावात् ॥ न चैवं कपालादिरूपोपादानगोचरमदृष्टप्रागभावव्याप्यप्रागभावप्रतियोगिभिन्नं च यज्ज्ञानादि तद्वतास्मदादिनार्थान्तरम् । ज्ञानेच्छाकृतीनां स्वविषयसमवेतकार्यं प्रत्येव जनकत्वेन कपालादिगोचरज्ञानादेः क्षित्याद्यजनकत्वेन बाधात् ॥</div>
+  <div class="tr"><p>「<b>質料に向けられた</b>」の語は、注解者（バーシャカーラ）などが説いた、滅をのぞいた「作り手をもつこと」を成り立たせるためである。それだけなら、すでに成り立っていることの論証になる。若芽なども、<b>わたしたちから生じた</b>と言えるからである。わたしたちは、若芽を生む不可見力を生む、供物など（何かの質料ではある）に向けられた、知などをもっている。そのために、「不可見力」から「別の」までの、知などの限定がある。</p><p>こうすれば、すでに成り立っていることの論証にはならない。原因がまだ無いことは、結果がまだ無いことに覆われる。だから、不可見力を生む、わたしたちの知などがまだ無いことは、そこから生じる不可見力がまだ無いことに覆われる。そこで、［わたしたちの知などは、限定が］のぞいたものとは別のものではないからである。</p><p>「では、陶片などの質料に向けられ、［のぞかれたものとは］別でもある知などをもつ、わたしたちによって、［論証が］的外れになる」と言うべきではない。知・意欲・努力は、<b>自分の対象に内属する結果に対してだけ</b>、それを生む。陶片などに向けられた知などは、大地などを生まないので、打ち消されるからである。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>ここがこの推論の急所です。ニヤーヤ学派自身の説では、若芽は、それを食べる生きものの<b>功徳</b>によって生えます。功徳は、昔だれかが、供物の酥油を見て、祭ろうと思い、祭ったことから生じました。すると、「若芽は、材料（酥油）を見て、意欲し、努力した者から生じた」が、すでに成り立っています。その「者」は、わたしたちです。</p><p>論敵は、これを防ごうとして、「不可見力を生むような知などはのぞく」という限定を加えました。著者は次の冊で、この限定こそが推論をだめにする、と論じます。</p></div>
+<details class="nd-comm"><summary>注釈『ニヤーヤディーパ』原文（電子テキストの自動変換・未校正・未訳）</summary><div lang="sa">गौतमसूत्रभाष्यकारतट्टीकाकारोक्तेरित्यर्थः— अङ्कुरादेरिति ॥ सर्वस्यापि जीवोपभोग्यतया तत्तददृष्टार्जितत्वेन यदङ्कुरादिकं यज्जीवादृष्टजन्यं तददृष्टं<br>तावद्यज्ञादि सत्कार्मजन्यम् । तादृशादृष्टजनकं स्वगतरूपाद्युपादानभूतहिविरादिगोचरं यज्ज्ञानादि तद्वदस्मदादिजीवन्यत्वादित्यर्थः — तदर्थमिति ॥ सिद्धसाधनतानिवृत्यर्थमित्यर्थः — व्याप्यत्वेनेति ॥ यदा ज्ञानादिप्रागभावस्तदा तज्जन्यादृष्टप्रागभाव इति संभवादिति भावः — वक्रोक्तिरिति ॥</div></details>
+</div>
+<div class="mula" id="b9">
+  <span class="ref">TT <a class="cx" href="../tarkatandava-kadan.html#k1-3-22-3-3">科段 1.3.22.3.3</a> <span class="pgref">pp.292–293</span></span>
+  <p class="g"><span class="pill g">反論</span>なぜ、まわりくどく言うのか</p>
+  <div class="src deva" lang="sa">अत्र यद्यप्यदृष्टजनकभिन्नेत्युक्तेऽप्यस्मदादिभिर्न सिद्धसाधनम् । तथापीश्वरज्ञानादेरप्यदृष्टजनकत्वाद्बाधः । स मा भूदिति वक्रोक्तिः । एवं च न बाधः । ईश्वरज्ञानादेरनादित्वेन प्रागभावप्रतियोगित्वस्यैवाभावेन तत्प्रतियोगिभिन्नत्वात् । तावत्युक्ते दृष्टान्तस्य साध्यवैकल्यम् । कुलालनिष्ठस्य घटजनकज्ञानादिप्रागभावस्य तन्निष्ठविहितादिक्रियान्तरोत्पत्स्यमानादृष्टप्रागभावं प्रति व्याप्यत्वात् । तदर्थं स्वजन्यत्वेनादृष्टं विशेषितम् । एवं च न साध्यवैकल्यम् । उत्पत्स्यमानादृष्टस्य घटोपादानादिविषयकज्ञानादिजन्यत्वाभावात् ॥ द्वितीयसाध्ये ऽस्मदादिभिः सिद्धसाधनवारणाय स्वजनकादृष्टोत्तरेति । तृतीये च विषयीभवदिति विशेषणम् ॥</div>
+  <div class="tr"><p>ここで、「不可見力を生むものとは別の」とだけ言っても、わたしたちによって、すでに成り立っていることの論証にはならない。しかし、神の知なども<b>不可見力を生む</b>ので、打ち消しが起こる。それが起こらないように、まわりくどく言う。こうすれば、打ち消しはない。神の知などには<b>始まりがない</b>ので、「まだ無かったこと」がそもそもなく、したがって、「まだ無かったことがあるもの」とは別だからである。</p><p>それだけなら、例［の壺］が、論証されることを欠くことになる。壺作りの、壺を生む知などがまだ無いことは、その人が別に行う、命じられた行いなどから<b>これから生じる不可見力</b>がまだ無いことに、覆われるからである。そのために、不可見力を「<b>自分から生じる</b>」と限定した。こうすれば、［例が］論証されることを欠くことはない。これから生じる不可見力は、壺の質料などに向けられた知などから生じるのではないからである。</p><p>第二の案では、わたしたちによる、すでに成り立っていることの論証を防ぐために、「それを生む不可見力よりも後にある」と言い、第三の案では、「［対象に］なっている」という限定がある。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>限定が限定を呼ぶ様子が分かります。人をのぞこうとすると、神までのぞいてしまう。神を残そうとすると、こんどは例の壺作りがのぞかれてしまう。そこで、もう一語を足します。</p></div>
+<p class="nt"><b>注</b>「<i class="ia">evaṃ ca sādhyavaikalyam</i>」を、文脈により「<i class="ia">evaṃ ca na sādhyavaikalyam</i>」と読んだ。試読。</p>
+<details class="nd-comm"><summary>注釈『ニヤーヤディーパ』原文（電子テキストの自動変換・未校正・未訳）</summary><div lang="sa">अदृष्टजनकभिन्नेत्यर्थ एवादृष्टप्रागभावप्रतियोगिभिन्नेत्युक्तिरित्यर्थः — ज्ञानादीति ॥ घटाद्युपादानकपालादिगोचरज्ञानादीत्यर्थः — तन्निष्ठेति ॥ कुलालिनिष्ठेत्यर्थः । विहितादीति ॥ निषिद्धा करणमादिपदार्थः — क्रियान्तरेति ॥ कपालादिक्रियातो ऽन्यक्रियेत्यर्थः ॥<br>स्वजन्यत्वनादृष्टं विशेषितमिति ॥ यद्यपि पक्षधरादावदृष्टपदं स्वजनकादृष्चटपरं स्वपदं च समभिव्याहृतपक्षदृष्टान्तरूपकार्यपरमित्युक्तं तथापि तस्मिन्पदार्थः क्वचिदृष्टान्त इत्यननुगमः ॥<br>न चात्र ग्रन्धकृदभिमतसामान्यव्याप्तावननुगमो न दोषायेति रुचिदत्तोक्तं युक्तम् । यत्तद्भ्यां सामान्यव्याप्तिर्नानुमानभङ्गमित्यर्थापत्तौ ग्रन्थकृतैव निरासात् ।<br>तथा कुलालकृतेर्घटजनकादृष्टसमानजातीयागाम्यदृष्टप्रागभावव्याप्यप्रागभावप्रतियोगगित्वेनोक्तदोषतादवस्थ्यात् । तदर्थं ठक्कुरोक्तदिशा जनकत्वं फलोपधानरूपं विविक्षिणीयमिति क्लेश इत्युत्तरसाध्यासाङ्कर्याय च स्वजन्येत्येव विविक्षणीयमिति भावः — सिद्धसाधनेति ॥ तत्र स्वपदस्य समभिव्याहृतपक्षदृष्टान्तपरत्वात् अस्मदादिजीवकृतेः क्षित्यादिजनकत्वेप्यदृष्टद्वारैव न साक्षादिति क्षित्यादिजनकादृष्टपूर्वभावितया तदुत्तरभावित्वाभावान्न सिद्धसाधनमिति भावः । ठक्कुरादौ तु कालीरूपादावंशतः<br>सिद्धनाधनवारणाय — स्वजनकादृष्टोत्तरेति विसेषणमित्युक्तम् — तृतीये चेति ॥ सिद्धसाधनवारणायेत्यनुषङ्गः । इति विशेषणमिति ॥ तस्य ज्ञानादिविषयोपादानसमवेतानीत्यर्थत्वेन क्षित्यादोरस्मदादिज्ञानादिविषयसमवेतत्वाभावादिति भावः ॥</div></details>
+</div>
+<div class="mula" id="b10">
+  <span class="ref">TT <a class="cx" href="../tarkatandava-kadan.html#k1-3-22-3-4">科段 1.3.22.3.4</a> <span class="pgref">pp.293–294</span></span>
+  <p class="g"><span class="pill g">反論</span>滅も含めて、作り手がいることを論証する案</p>
+  <div class="src deva" lang="sa">अत्र च भाष्यादौ सकर्तृकत्वनिरुक्तावुपादानपदप्रक्षेपाद्ध्वंसव्यावृत्तसकर्तृकत्वसिद्ध्यर्थं पक्षसाध्यहेतुषु समवेतोपादानभावपदानि प्रयुक्तानि ॥ यदा तु ध्वंससाधारणसकर्तृकत्वमात्रेणेश्वरसिद्धेस्तन्मात्रं सिषाधयिषितं तदा पक्षादौ समवेतादिपदान्यनपेक्षितान्येव । अस्मिंश्च पक्षे अस्मदादिनिष्ठघटादिजनककृतिध्वंसस्य निरुक्तरूपकृतिजन्यत्वेन तद्भिन्नत्वाभावात्तस्य पक्षता न स्यात् । तदर्थं कृतिपदस्थाने सविषयकत्रितयेति वाच्यम् ॥ एवं च कृतिध्वंसस्य प्रतियोगिभूतया कृत्या विरोधिगुणभूतेनोत्तरज्ञानेन च जन्यत्वेऽपि चिकीर्षाजन्यत्वाभावात् । चिकीर्षाध्वंसस्य चोक्तरीत्या चिकीर्षाकृतिजन्यत्वेऽपि ज्ञानजन्यत्वाभावात्तयोरपि पक्षतासिद्धिः ॥</div>
+  <div class="tr"><p>ここで、『バーシャ』などでは、「作り手をもつこと」の説明に「質料」の語が入れてある。そこで、滅をのぞいた「作り手をもつこと」を成り立たせるために、主題・論証されること・理由に、［それぞれ］「内属する」「質料」「有る」の語を使った。</p><p>しかし、<b>滅も含めて</b>「作り手をもつこと」だけでも神は成り立つので、それだけを論証しようとするときには、主題などの「内属する」などの語は要らない。</p><p>この案では、わたしたちの、壺などを生む努力の<b>滅</b>は、いま述べた形の努力から生じるので、それとは別のものではなく、主題にならないことになる。そのために、「努力」の語の代わりに、「対象をもつ三つのもの（知・意欲・努力）」と言うべきである。</p><p>こうすれば、努力の滅は、滅するものである努力と、それに反する属性である後の知とから生じるが、意欲からは生じない。意欲の滅も、いま述べた仕方で、意欲と努力とから生じるが、知からは生じない。だから、この二つも主題になる。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>「壺が壊れること」にも作り手（壊した人、または神）がいる、と言いたい場合の案です。細かい議論ですが、著者は『マニ』の案を一つも省かずに並べています。</p></div>
+<details class="nd-comm"><summary>注釈『ニヤーヤディーパ』原文（電子テキストの自動変換・未校正・未訳）</summary><div lang="sa">प्रागुक्तप्रयोगे ध्वंसस्य सकर्तृकत्वानापत्या सकलजगान्निर्मातृकर्तृसिद्धिर्न स्यादित्यतो यद्वेत्यादिना मणावुक्तं पक्षान्तरं तत्पूर्वोक्तपक्षतात्पर्यविविरणपूर्वमनुवदति — अत्र चेत्यादिना ॥ मात्रेणेति ॥ उपादानादिघटितत्वेन विनेति मात्रपदार्थः — पक्षादाविति ॥<br>पक्षसाध्यहेतुषु समवेतापादानभावपदान्यनपेक्षितानीत्यर्थः । “नन्वदृष्टाद्वारजन्यकृतिजन्यभिन्नानि जन्यानीत्येव पक्षनिर्देशे सति घठजनककृतिध्वंसस्य पक्षता न स्यादित्यतो जन्येच्छाकृतित्यजन्यत्वं विवक्षणीयमित्युक्त्वा कृतिध्वंसादेः पक्षत्वमुपपादितम् । तदाह — अस्मिंश्चेति ॥ सविषयकेति ॥ अदृष्टाद्वारकसविषयकत्रितयजन्यभिन्नानि जन्यानीति वाच्यमित्यर्थः — विरोधीति ॥ उत्तरात्मविशेषगुणभूतयोत्तरकृत्या जन्यत्वादित्यत आह — चिकीर्षेति ॥ ज्ञानेति ॥ तस्य चिकीर्षातः पूर्वभावितया तज्जनकत्वेन तद्ध्वंसाजनकत्वादिति भावः — तयोरपीति ॥<br>कृतिचिर्षाध्वंसयोरपीत्यर्थः ॥</div></details>
+</div>
+</section>
+<section id="s4" class="wrap">
+  <div class="sec-head"><span class="sec-no">4</span><h2>大地だけを主題にする案<span class="pill g">反論</span></h2><span class="sub"><span class="ia" lang="sa">क्षितिपक्षता</span> <span class="pg">pp.295–297</span> <a href="../tarkatandava-kadan.html#k1-3-22-4">科段 1.3.22.4</a></span></div>
+<div class="mula" id="b11">
+  <span class="ref">TT <a class="cx" href="../tarkatandava-kadan.html#k1-3-22-4-1">科段 1.3.22.4.1</a> <span class="pgref">pp.295–296</span></span>
+  <p class="g"><span class="pill g">反論</span>では、若芽はどうなるのか</p>
+  <div class="src deva" lang="sa">यद्वा क्षितिरेव पक्षः ॥ नन्वेवं पक्षादन्यत्राङ्कुरे संदिग्धानैकान्त्यम् । न च निश्चितसाध्याभाववति साधनसंदेह एव दोषो न तु सन्दिग्धसाध्ये साधननिश्चयोऽपीति वाच्यम् । हेतौ साध्याभाववद्गामित्वसंदेहस्य दूषकताबीजस्योभयत्रापि सत्त्वात् । न चैवंविधस्य संदेहस्य पक्षेऽपि सत्त्वादनुमानमात्रोच्छेदः । तदर्थमेव पक्षादन्यत्रेति विशेषितत्वादिति चेन्न । पक्षादित्यत्र पक्षशब्देन प्रयोगविषयविवक्षायां स्वार्थानुमानोच्छेदात् । पक्षलक्षणवद्विवक्षायां चाङ्कुरस्यापि पक्षत्वात् । अत एव तत्र पक्षसमव्यवहारः । अङ्कुरस्यानुपादानं तु क्षितिमात्रोपादानेऽपीष्टसिद्धेः ॥</div>
+  <div class="tr"><p>あるいは、<b>大地だけが主題</b>である。</p><p>〔問い〕それでは、主題の外にある若芽において、［理由に］<b>疑わしい逸脱</b>がある。「論証されることが無いと確かめられた所で、論証手段が疑わしいことだけが難点であり、論証されることが疑わしい所で、論証手段が確かめられていることは難点ではない」と言うべきではない。理由が、論証されることの無い所へ及ぶかもしれないという疑いが、だめにするもとであり、それはどちらにもあるからである。「そういう疑いは主題にもあるので、推論がすべて絶えてしまう」と言うべきでもない。そのためにこそ、「主題の外で」と限ったからである。</p><p>〔答え〕そうではない。「主題の外」と言うときの「主題」が、［他人に向けた］<b>論証式の題目</b>を意図しているなら、自分のための推論が絶えてしまう。主題の定義を満たすものを意図しているなら、<b>若芽も主題</b>だからである。だから、若芽は「主題と同等のもの」と呼ばれる。若芽を［式の中で］挙げないのは、大地だけを挙げても、望むことが成り立つからである。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>「大地には作り手がいる」とだけ言うと、「では若芽はどうか。若芽に作り手がいなければ、理由は外れるではないか」と問われます。論敵の答えは、「若芽も、まだ決着がついていないのだから、主題の仲間だ。反例には数えられない」というものです。</p></div>
+<details class="nd-comm"><summary>注釈『ニヤーヤディーパ』原文（電子テキストの自動変換・未校正・未訳）</summary><div lang="sa">नन्वेवमपि न सर्वध्वंसस्य पक्षता । चरमघटसुखादिध्वंसस्य पक्षबहिर्भावावश्यंभावात् । अन्यथा तस्य भोगतत्साधनेतरतया अदृष्टाजन्यत्वेन स्वजनकादृष्टाप्रसिद्ध्योक्तरूपसाध्यासंभवेन तदंशे बाधापत्तेः । उक्तदिशा अन्योन्याभावस्य पक्षातवच्छेदकतया तस्य तन्मते ऽप्रसिद्ध्या आश्रयासिद्धेश्चेति पक्षधरोक्तरुच्या मणौ “क्षितिरेव वा पक्ष” इत्यदिना पक्षान्तरमुक्त्वोपपादितं तदाह —यद्वेति ॥ पक्ष इति ॥ प्रतिज्ञाविषय इत्यर्थः । संदेहादिरूपपक्षताया अन्यत्रापि भावात् ॥<br>क्षितेरेव पक्षत्वे मण्युक्तबाधकशङ्का तदुत्तरं च निष्कृष्याहि — नन्वित्यादिनेष्टसिद्धेरित्यन्तेन ॥ अनुमानमात्रोच्छेदभयात्पक्षादन्येत्युक्तम् ।<br>पक्षस्वरूपमग्रे वकल्प्ययिष्यते - पक्षलक्षणवदिति ॥ सिषाधयिषाविरहसहकृतसाधकबाधकमानाभावादरूपपलक्षणवदित्यर्थः — अत एव - पक्षलक्षणसत्वेदेव । प्रतिज्ञाविषयत्वाभावत्समपदप्रयोग इति भावः —</div></details>
+</div>
+<div class="mula" id="b12">
+  <span class="ref">TT <a class="cx" href="../tarkatandava-kadan.html#k1-3-22-4-2">科段 1.3.22.4.2</a> <span class="pgref">pp.296–297</span></span>
+  <p class="g"><span class="pill g">反論</span>疑いにも、二種類ある</p>
+  <div class="src deva" lang="sa">नन्वेवं संदिग्धोपाध्याहितः पक्ष एव व्यभिचारसंदेहोऽपि न दोषः स्यात् । न च तत्रानुकूलतर्काभावाद्व्याप्त्यनिश्चयः । अत्र तु कार्यत्वरूपहेतूच्छित्तेरेव बाधकत्वात्तन्निश्चय इति वैषम्यमिति वाच्यम् । पक्षे व्यभिचारसंदेहस्य दूषकत्वे तर्कस्यापि पक्षे व्यभिचारसंदेहेन प्रशिथिलमूलत्वापातादिति चेन्न ॥ विप्रतिपत्त्यादिजन्यस्य पक्षताप्रयोजकस्य संशयस्यानुमित्यनुकूलत्वेनादोषत्वेऽप्युपाध्याहितस्य तस्यातथात्वेन दोषत्वात् ॥</div>
+  <div class="tr"><p>〔問い〕それでは、<b>疑わしい付帯条件</b>がもたらす、主題そのものにおける逸脱の疑いも、難点ではないことになる。「そこでは、支えとなる帰謬論証がないので遍充が確かめられない。こちらでは、［作り手がいなければ］<b>結果であるという理由そのものが無くなる</b>ことが反証になるので、確かめられる。この違いがある」と言うべきではない。主題における逸脱の疑いがだめにするものなら、帰謬論証も、主題における逸脱の疑いによって、根がゆるむことになるからである。</p><p>〔答え〕そうではない。<b>意見の対立などから生じ、主題であることのもとになる疑い</b>は、推論知を助けるので、難点ではない。しかし、<b>付帯条件がもたらす疑い</b>は、そうではないので、難点である。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>推論は、疑いがあるからこそ行われます。「あの山に火があるか」と疑わなければ、煙から火を推論する必要もありません。だから、ふつうの疑いは邪魔になりません。邪魔になるのは、「この理由だけでは足りず、別の条件が要るのではないか」という疑いです。注釈は、「ミトラーの子だから色が黒い」という古典的な例を挙げます。本当の原因は、母の食べた野菜かもしれません。</p></div>
+<details class="nd-comm"><summary>注釈『ニヤーヤディーパ』原文（電子テキストの自動変換・未校正・未訳）</summary><div lang="sa">इष्टसिद्धेरिति । तावतैवेश्वरसिद्धेरिति वा घटादौ निश्चितव्याप्तिकस्य लिङ्गस्य पक्षपक्षसमयोर्दर्शनेनोभयत्राप्यनुमित्यत्पत्तेरिति वार्थः । संदिग्धसाध्यवति हेततुनिश्चयोन दोष इत्यत्र बाधकं वक्ष्यमाणसमाधिमाह — नन्वित्यादिना अदोषत्वादित्यन्तेन ॥ संदिग्धेति ॥ स श्यामो मित्रातनयत्वादित्यष्टमगर्भस्थविषयप्रयोगे शाकपाकजत्वोपाधेः पक्षाद्व्यावृत्तिसंदेहेनाहितसाध्यसंदेहमूलो व्यभिचारसंशयोपीत्यर्थः । तत्र तस्यादोषत्वे व्याप्तिनिश्चयः स्यादिति भावः । तत्र व्याप्त्यनिश्चयो ऽन्यनिमित्तक इत्याशङ्क्याह — न चेति ॥ तर्कस्यापीति ॥ साध्याभावे हेतुर्न स्यादित्येवं रूपतर्कस्यापि आपाद्यापादकयोर्व्याप्तिसंदेहेनेत्यर्थः — विप्रतिपत्यादीति ॥<br>साधारणधर्मादिरादिपदार्थः — अतथात्वेनेति ॥ अनुमित्यननुकूलत्वेनेत्यर्थः । “अथ कृतिकार्ययोर्नान्वयव्यतिरेकाभ्यां व्याप्तिग्रहः” इत्यादिना मण्युक्तमेव दूष्यांशं शङ्कापूर्वमनुवदति — नन्विदमित्यादिना ॥ भावकार्यत्वादिरूपानुमानमित्यर्थः — इदानीमिति ॥ अनुमानात्प्रागित्यर्थः । ईश्वरकृतिव्यतिरेकस्य न्यायमते ऽप्यभावेन प्राधान्यद्व्यतिरेकमात्र</div></details>
+</div>
+</section>
+<section id="s5" class="wrap">
+  <div class="sec-head"><span class="sec-no">5</span><h2>結果と努力の因果関係<span class="pill g">反論</span></h2><span class="sub"><span class="ia" lang="sa">कृतिकार्ययोः कार्यकारणभावः</span> <span class="pg">pp.297–301</span> <a href="../tarkatandava-kadan.html#k1-3-22-5">科段 1.3.22.5</a></span></div>
+<div class="mula" id="b13">
+  <span class="ref">TT <a class="cx" href="../tarkatandava-kadan.html#k1-3-22-5-1">科段 1.3.22.5.1</a> <span class="pgref">pp.297–298</span></span>
+  <p class="g"><span class="pill g">反論</span>神の努力が無い所は見せられない。それでも言えるか</p>
+  <div class="src deva" lang="sa">नन्विदमप्रयोजकं नित्यायाः सर्वविषयायाश्चेश्वरकृतेरिदानीं संदिग्धत्वेन कृतिसामान्यस्य देशतः कालतो वा व्यतिरेकानिश्चयेन कार्यसामान्यं प्रति कारणत्वाग्रहात् । वह्निधूमसामान्ययोस्तु ह्रदादौ व्यतिरेकनिश्चयोऽस्तीति चेन्न ॥ घटकुलालकृतिरूपविशेषयोरेव व्यतिरेकस्य कारणत्वस्य वा ग्रहणेनाबाधे सामान्ययोरपि हेतुत्वसिद्धेः । कथमन्यथाकाशादेः समवायिकारणस्य नित्यत्वाद्विभुत्वाच्च समवायिकारणसामान्यव्यतिरेकानिश्चयाच्छब्दादिसमवायिकारणत्वेनाकाशादिसिद्धिः ॥</div>
+  <div class="tr"><p>〔問い〕この理由は、決め手を欠く。<b>常住で、すべてに向けられた神の努力</b>が、いまは疑わしいので、「およそ努力」が、ある場所やある時に<b>無い</b>ことが確かめられない。だから、「およそ結果」に対して原因だとは知られない。火と煙の場合は、池などで［火が］無いことが確かめられる。</p><p>〔答え〕そうではない。<b>壺と壺作りの努力</b>という個別のものについて、［努力が無ければ壺も無いという］否定的な随伴、または因果関係を知れば、妨げがないかぎり、<b>一般どうしについても</b>［努力が結果の］原因だと成り立つからである。そうでなければ、虚空などの内属因は、常住で遍在するので、「およそ内属因」が無い所が確かめられない。それなのに、どうして、音などの内属因として虚空などが成り立つのか。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>因果関係を知るには、「それが無いときには結果も無い」ことを確かめる必要があります。ところが、神の努力がいつでもどこにでもあるなら、「努力が無い所」はどこにもありません。</p><p>論敵の答えが、「<b>特殊から一般へ</b>」の法則です。個別のものの間に因果関係があれば、妨げがないかぎり、それぞれを含む一般の間にも因果関係がある。壺と壺作りから、「結果」と「努力」へ。この法則が、推論全体の柱です。著者は第23冊で、これを正面から攻めます。</p></div>
+<details class="nd-comm"><summary>注釈『ニヤーヤディーパ』原文（電子テキストの自動変換・未校正・未訳）</summary><div lang="sa">एवाक्षेपसमाध्युक्तरिति ज्ञेयम् । अन्वयाक्षेपस्याप्युपलक्षणं वा । एवं ह्यनुमानमात्रोच्छेद इत्यत आह — वह्नीति<br>॥ घटेति ॥ घटरूपकुलालकृतिरूविशेषयोरित्यर्थः — कारणत्वस्येति ॥ कार्यकारणभवस्येत्यर्थः ।<br>प्रमाणवाक्यत्वेन वक्तृवाक्यार्थप्रमात्वेन कार्यत्वादिकल्पने ऽपि वाक्यसामान्यवक्तृज्ञानसामान्ययोस्तद बाधादबाधन इत्युक्तम् — आकाशादिसिद्धिरिति ॥ तत्र घटकपालादिरूपविशेषणयोरेव व्यतिरेकादिग्रहणेनेत्युक्तरीतेरेवानुसर्तव्यत्वादिति भावः — अहेतुत्वादिति ॥ तथाच कतिमज्जन्यत्वरूपसाध्यं तत्र नेत्यर्थः ॥</div></details>
+</div>
+<div class="mula" id="b14">
+  <span class="ref">TT <a class="cx" href="../tarkatandava-kadan.html#k1-3-22-5-2">科段 1.3.22.5.2</a> <span class="pgref">pp.298–299</span></span>
+  <p class="g"><span class="pill g">反論</span>壺の原因は、努力だけではなく、壺作り自身である</p>
+  <div class="src deva" lang="sa">नन्वेवमपि दृष्टान्तः साध्यविकलः कुलालादिकृतेरेवान्वयव्यतिरेकाभ्यां कारणत्वग्रहणे मानाभावेन कुलालस्याहेतुत्वादिति चेन्न ॥ प्रयत्नवदात्मसंयोगस्य चेष्टाद्वारा घटहेतुतया तद्विशेषणतया प्रयत्नस्येवात्मनोऽपि हेतुत्वात् ॥ संयोगस्य हेतुत्वे मानं तु, चेष्टा प्रयत्नवदात्मसंयोगासमवायिकारणिका स्वव्यधिकरणतदीयगुणव्यतिरेकप्रयुक्तव्यतिरेकप्रतियोगित्वात् । यत्स्वव्यधिकरणतदीयगुणव्यतिरेकप्रयुक्तव्यतिरेकप्रतियोगि तत्तदीयसंयोगासमवायिकारणकम् । यथा स्पर्शवद्वेगवत्पवनाभिघातकारणिका पर्णादिक्रिया पवनसंयोगासमवायिकारणिकेत्यनुमानम् ॥</div>
+  <div class="tr"><p>〔問い〕それでも、例［の壺］は、論証されることを欠く。随伴の有る無しから原因だと知られるのは、壺作りの<b>努力</b>だけである。根拠がないので、<b>壺作り［の自我］</b>は原因ではない。</p><p>〔答え〕そうではない。努力をもつ自我と［身体と］の<b>結びつき</b>が、身体の動きを介して、壺の原因である。その結びつきの限定要素として、努力と同じく、<b>自我も原因</b>だからである。</p><p>結びつきが原因であることの根拠は、次の推論である。「身体の動きは、努力をもつ自我との結びつきを、非内属因としている。自分とは別の所にある、あるものの属性が無いことによって、無くなるものだからである。自分とは別の所にある、あるものの属性が無いことによって無くなるものは、そのものとの結びつきを非内属因としている。触れることができ、勢いのある<b>風</b>に打たれて生じる、<b>木の葉などの動き</b>が、風との結びつきを非内属因とするように」。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>風の勢いは風にあり、動きは葉にあります。離れた所にある勢いが葉を動かせるのは、風が葉に<b>触れる</b>からです。同じく、努力は心（自我）にあり、動きは手にあります。だから、自我が体に触れていることが原因になる。こうして、「努力」から「努力する者」へと橋を架けます。</p><p><b>非内属因</b>とは、材料（内属因）に宿って結果を生む原因です。布にとっての、糸と糸の結びつきがその例です。</p></div>
+<details class="nd-comm"><summary>注釈『ニヤーヤディーパ』原文（電子テキストの自動変換・未校正・未訳）</summary><div lang="sa">मानाभावेनेत्यसिद्धम् । कुलालो घटहेतुः तद्धेतुसंयोगावच्छेदकत्वात् कपालवत् घटहेत्वात्मसंयोगवदेकप्रयत्नवद्वेति मानाभावादिति भावेनाह ॥ प्रयत्नेति ॥ प्रयत्नस्यैवैत्युपलक्षणम् । असमवायिकारणसंयोगाश्रयकपालादेरिवेत्यपि ध्येयम्॥<br>नन्वात्मसंयोगे सति प्रयत्नं विना न चेष्टेति प्रयत्न एव हेतुर्न तु प्रयत्नवदात्मसंयोग इत्यत आह — संयोगस्येति ॥<br>प्रयत्नवदात्मसंयोगस्य घटहेत्वभङ्गचेष्टाहेतुत्वे मानं त्वनुमानमित्यग्रेतनेनान्वयः — चेष्टेति ॥ शरीरस्पन्द इत्यर्थः — प्रयत्नेति ॥ प्रयत्नवत आत्मनः शरीरस्य च यः संयोगः तदसमवायिकारणिकेत्यर्थः । अभिघातकसंयोगेनार्थानतरनिरासाय प्रयत्नवदित्यादिविशेषणम् । हेतौ स्वेति परिस्मन्दः । स्वव्यधिकरणः स्वाधिकरणभिन्नाधिकरणकः तदीयः आत्मीयो गुणः प्रयत्नः तव्द्यतिरेकप्रयुक्तव्यतिरेकप्रतियोगित्वादित्यर्थः । कलालरूपजन्यघटरूपे व्यभिचारनिरासाय तदियेत्युक्तिः । आत्मीयेत्यर्थः ॥<br>यद्वोक्तप्रतियोगिक्रियात्वादिति हेतुर्द्रष्टव्यः । अतो न व्यभिचारः । हेतोरेवाभावात् । एवं च तदियेति तच्छब्दस्य<br>समभिव्याहृतपरत्वेपि न दोषः । स्वव्यधिकरणपदकृत्यमग्रे व्यक्तम् ॥<br>यद्यपि मणौ “या क्रिया व्यधिकरणयदियगुणजन्या” इत्यादिव्याप्त्युक्त्या गुणजन्यत्वादिति हेतुर्वाच्या व्याप्तिश्च तथैव प्रदर्शनीया । तथापि क्रियाया ईश्वर गुणजन्यत्वेपि नेश्वरसंयोगासमवायिकारणकत्वमिति व्यभिचरानिरासाय तट्टीकार्थानुवादो गुणव्यतिरेकप्रयुक्तेत्यादिः ॥<br>यदिति ॥ यत् परिस्मपन्दाख्यं कर्मेत्यर्थः । मणावपि या क्रियेत्येवोक्तिः ।<br>अन्यथा कपालरुपजन्यघटरूपे व्यभिचारापत्तेः — यथेति ॥ यथा पर्णादिक्रियेत्यन्वयः । तत्र हेतुसत्वव्यक्त्यर्थं स्पर्शवदिति । पर्णादक्रिया स्वव्यधिकरणवायवीयेगरूपगुणव्यतिरेकप्रयुक्तव्यतिरेकप्रतियोगिनीत्यर्थः — पतन इति ॥ आम्नफलादिपतन इत्यर्थः । स्वव्यधिकरणयदीयव्यतिरेकप्रयुक्तव्यतिरेकप्रतियोगीत्येतावत्युक्ते आम्नादिवृक्षपतनक्रियायां व्यभिचारः । तस्यां स्वव्यधिकरणो य आम्नादिवृक्षः स्वारम्भकावयवसम्बन्धित्वादवयवी यश्च तद्व्यतिरेकप्रयुक्तव्यतिरेप्रतियोगित्वेपि आम्नावयवसंयोगासमवायिकारणकत्वाभावात् अतो यदीयगुणेत्युक्तम् ॥</div></details>
+</div>
+<div class="mula" id="b15">
+  <span class="ref">TT <a class="cx" href="../tarkatandava-kadan.html#k1-3-22-5-3">科段 1.3.22.5.3</a> <span class="pgref">pp.300–301</span></span>
+  <p class="g"><span class="pill g">反論</span>落ちる果実と、陶片</p>
+  <div class="src deva" lang="sa">गुरुत्वव्यतिरेकप्रयुक्तव्यतिरेकप्रतियोगिनि गुरुत्वसमानाधिकरणे पतने गुरुत्ववद्द्रव्यसंयोगासमवायिकारणकत्वरहिते व्यभिचारनिरासाय हेतौ स्वव्यधिकरणेत्युक्तम् । अन्यथा चेष्टैव नोत्पद्येत । असमवायिकारणाभावात् । कारणप्रत्यासत्त्यभावेन प्रयत्नस्य हेतुत्वानुपपत्तेश्च ॥ न चैवमप्यात्मा हेतुभूतसंयोगावच्छेदक एव न हेतुरिति वाच्यम् । घटकारणीभूतसंयोगाश्रयस्य कपालस्य घटकारणत्वदर्शनात् ॥</div>
+  <div class="tr"><p><b>落下</b>は、重さが無ければ無くなり、重さと同じ所にあって、重さをもつ実体との結びつきを非内属因とはしない。そこでの逸脱をのぞくために、理由に「自分とは別の所にある」と言った。</p><p>そうでなければ、<b>身体の動きそのものが生じない</b>ことになる。非内属因が無いからである。また、原因との接触が無いので、努力が原因であることも説明できないからである。</p><p>「それでも、自我は、原因である結びつきを限定するだけで、原因ではない」と言うべきではない。壺の原因である結びつきの拠り所である<b>陶片</b>が、壺の原因だと見られるからである。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>最後の点は、「二つの陶片の結びつきが壺を生む。陶片はその結びつきの拠り所で、しかも原因である。それなら、自我も同じだ」という論法です。</p></div>
+<details class="nd-comm"><summary>注釈『ニヤーヤディーパ』原文（電子テキストの自動変換・未校正・未訳）</summary><div lang="sa">विपक्ष बाधकरूपं हेतोरनुकूलतर्कमाह — अन्यथेति ॥ उक्तसाध्याभाव इत्यर्थः — कारणेति ॥ अन्यथेत्यनुषङ्गः । कारणीभूतप्रत्यासत्तीत्यर्थः । अप्रत्यासन्नस्य हेतुत्वे ऽतिप्रसङ्ग इति भावः । “असमवायिकारणसंयोगाश्रयस्य तत्कार्यजनकत्वनियमाच्च” इति मण्युक्तमेवोदाहरणनिष्ठतया व्यनक्ति — घटकारणेति ॥<br> “अथ घटकृतिसाध्येष्टसाधनताज्ञानं चिकीर्षाद्वारा हेतुः । तच्च न प्रत्यक्षम्” इत्यादिना मण्युक्तावेव प्रकारन्तरेण साध्यवैकल्यतत्समाधी निष्कृष्यानुवदति — नन्वित्यादिना ॥ साध्येति ॥ उपादानगोचरापरोक्षज्ञानचिकीर्षाकृतिमज्जन्यत्वादिरूपसाध्येत्यर्थः — व्यभिचार इति ॥ यन्निष्ठा या कृतिः सा तद्गोचरापरोक्षपूर्विकेत्यस्य व्यभिचार इत्यर्थः ॥ तमेव व्यनक्ति — समानाधिकरणस्येति ॥ साक्षात्कारादेरित्यादिपदेन</div></details>
+</div>
+</section>
+<section id="s6" class="wrap">
+  <div class="sec-head"><span class="sec-no">6</span><h2>材料を、じかに知っていること<span class="pill g">反論</span></h2><span class="sub"><span class="ia" lang="sa">अपरोक्षज्ञानहेतुत्वम्</span> <span class="pg">pp.301–304</span> <a href="../tarkatandava-kadan.html#k1-3-22-6">科段 1.3.22.6</a></span></div>
+<div class="mula" id="b16">
+  <span class="ref">TT <a class="cx" href="../tarkatandava-kadan.html#k1-3-22-6-1">科段 1.3.22.6.1</a> <span class="pgref">pp.301–302</span></span>
+  <p class="g"><span class="pill g">反論</span>会ったことのない「心」を、どう動かすのか</p>
+  <div class="src deva" lang="sa">ननु घटादौ ज्ञानस्य कृतिद्वारैव हेतुत्वात्कृतिं च प्रतीष्टसाधनत्वानुमितेरेव हेतुत्वात्साक्षात्कारस्याहेतुत्वेन साध्यवैकल्यमिति चेन्न । कृतिर्हि सिद्धवृत्तिरसिद्धविषयिणी । तत्र साध्यांशे घटादाविष्टसाधनत्वानुमितिसत्त्वेऽपि सिद्धांशस्य कपालादेः साक्षात्कारव्यतिरेकेण कृतिव्यतिरेकदर्शनेनोपादानसाक्षात्कारस्यापि हेतुत्वात् ॥ न च मनःक्रियाहेतुमनोविषयककृतौ व्यभिचारः समानाधिकरणस्य सिद्धमनोविषयकसाक्षात्कारादेरभावादिति वाच्यम् । त्वगिन्द्रियगृहीतमनोवहननाडीगोचरकृत्या नाड्यां क्रियोत्पत्तौ वेगवन्नाड्या संयोगविशेषरूपनोदनेन मनसि क्रियोत्पत्तेः ॥</div>
+  <div class="tr"><p>〔問い〕壺などでは、知は努力を介してだけ原因になる。そして、努力の原因は、「それは望むものの手段だ」という<b>推論知</b>だけである。直観は原因ではないので、［例は］論証されることを欠く。</p><p>〔答え〕そうではない。努力は、<b>すでに有るものにはたらき、まだ無いものを目ざす</b>。そのうち、これから作る部分である壺などについては、「望むものの手段だ」という推論知があっても、すでに有る部分である<b>陶片などの直観が無ければ、努力も無い</b>ことが見られる。だから、質料の直観もまた原因である。</p><p>「<b>心（マナス）</b>の動きのもとになる、心に向けた努力において、逸脱がある。［心は感官を超えているので、］努力と同じ所に、すでに有る心の直観などが無いからである」と言うべきではない。触覚で捉えられる、<b>心を運ぶ管（ナーディー）</b>に向けた努力によって、管に動きが生じ、勢いのある管との特別な結びつきである「押し」によって、心に動きが生じるからである。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>ニヤーヤ学派では、心は原子ほどの大きさで、見ることも触ることもできません。それでも、わたしたちは注意を向ける先を変えられます。見えない心を、どうやって動かすのか。論敵の答えは、「心そのものではなく、心の通る<b>管</b>を動かしている」です。</p></div>
+<details class="nd-comm"><summary>注釈『ニヤーヤディーパ』原文（電子テキストの自動変換・未校正・未訳）</summary><div lang="sa">चिकीर्षाग्रहः । मनसो ऽतीन्द्रियत्वादिति भावः — मनोवहनेति ॥<br>मनस आधारभूतेत्यर्थः - मनसि क्रियात्पत्तेरिति । तथा च यत्र कृतिनाड्यां तत्रास्त्यपरोक्षादिपूर्वकत्वम् । यत्र मनसि नास्त्यपरोक्षज्ञानं तत्र न कृतिरिति न व्यभिचार इति भावः ॥</div></details>
+</div>
+<div class="mula" id="b17">
+  <span class="ref">TT <a class="cx" href="../tarkatandava-kadan.html#k1-3-22-6-2">科段 1.3.22.6.2</a> <span class="pgref">p.302</span></span>
+  <p class="g"><span class="pill g">反論</span>神の知は、常住の推論知ではないのか</p>
+  <div class="src deva" lang="sa">यद्यप्युपादानमात्रं सिद्धम् । तथाप्युपादेयवत्त्वेन साध्यत्वात्तत्र चिकीर्षा युक्ता ॥ न च घटे सिद्धविषयकसाक्षात्कारजन्यत्ववदसिद्धविषयकपरोक्षज्ञानजन्यत्वस्यापि दर्शनादीश्वरस्य नित्यप्रत्यक्षवन्नित्यानुमितिः स्यादिति वाच्यम् । सिद्धपरमाण्वादिविषयकपरोक्षज्ञाने सत्यप्यपरोक्षत्वव्यतिरेकेण कृतिव्यतिरेकस्येव साध्यांशज्ञाने सत्यपि परोक्षत्वव्यतिरेकेण कृतिव्यतिरेकस्यादर्शनात् ॥</div>
+  <div class="tr"><p>質料だけなら、すでに有る。それでも、［そこから］<b>作り出されるものをもつもの</b>としては、これから作るべきものなので、それに意欲があることは理にかなう。</p><p>「壺は、すでに有るものの直観から生じ、また、まだ無いものの間接の知からも生じることが見られる。だから、神に常住の知覚があるように、<b>常住の推論知</b>もあることになる」と言うべきではない。すでに有る原子などの間接の知があっても、<b>直接でなければ努力が無い</b>ことは見られる。しかし、作る部分の知があるときに、<b>間接でなければ努力が無い</b>ことは見られないからである。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>わたしたちは原子があることを推論で知っていますが、原子をつかんで動かすことはできません。材料は<b>じかに</b>知っていなければならない。一方、「これから作る壺」については、知ってさえいればよく、それが推論である必要はない。だから、神に推論知を認めなくてもよい、というわけです。</p></div>
+<details class="nd-comm"><summary>注釈『ニヤーヤディーパ』原文（電子テキストの自動変換・未校正・未訳）</summary><div lang="sa">नन्वेवमपि सिद्धे करणेच्छाभावेनोपादाने चिकीर्षायोगात्पुनः साध्यवैकल्यमित्याशङ्कामनूद्य निराह — यद्यपीति ॥ एवमप्रयोजकत्वसाध्यवैकल्ये निरस्य “नन्वेवं घटादावनुमितिजन्यत्वदर्शनादीश्वरे<br>अनुमितिरपि स्यात्” इत्यादिना मण्युक्ततर्कपराहतिशङोत्तरे अनुवदति — नचेत्यादिना ॥ ईश्वरे जन्यज्ञानाभावाल्लिङ्गजन्यज्ञानं कथं स्यादिति आह — प्रत्यक्षस्येन्द्रियजन्यत्वेपि नित्यप्रत्यक्षवदनुमितेर्लिङ्गजन्यत्वेपि नित्यानुमितिः स्यादित्यर्थः । अनुमिते रनित्यत्वे आदिकालीनद्य्वणुकाद्यजननात्तदविनाभूतशरीरेन्द्रिया भावापाताच्चेति भावः अपरोक्षत्वेपि ॥ तस्मिन् ज्ञान इत्यर्थः — कृतीति ॥ परमाणुगोचरकृतीत्यर्थः —साध्यांशेति ॥<br>घटपटादिरूपसाध्यांशस्येष्टसाधनत्वेनानुमितिरूपपरोक्षज्ञाने सति तद्विषयककपालादिनिष्ठकृतेर्दर्शनवत् साध्यांशस्येष्टसाधनत्वेनापरोक्षज्ञाने सति साध्यविषयिण्यास्तद्धेतुनिष्ठायाः कृतेर् व्यतिरेकस्य क्वाप्यदर्शनेन साध्यांश स्येष्टसाधनत्वे ज्ञानत्वमेव वद्धेतुनिष्ठकृतौ प्रयोजकम् लाघवात् न तु तत्र साध्यांशस्येष्टसाधनत्व ज्ञान परोक्षत्वमपि । गौरवात् । एवं चेश्वरस्यापि क्षित्यादिरूपसाध्यांशस्य स्वष्टासाधनताज्ञानमपरोक्षरूपमस्तीति तद्धेतूपादनपरमाण्वादिकृतिर्युक्तेति न नित्यानुमित्यापत्तिदोष इति भावः ॥</div></details>
+</div>
+<div class="mula" id="b18">
+  <span class="ref">TT <a class="cx" href="../tarkatandava-kadan.html#k1-3-22-6-3">科段 1.3.22.6.3</a> <span class="pgref">pp.303–304</span></span>
+  <p class="g"><span class="pill g">反論</span>憎しみから生じる努力</p>
+  <div class="src deva" lang="sa">ननु द्वेषयोनिकृतिसाध्ये चिकीर्षाभावाद्व्यभिचारः । न च तत्रापि भगवतश्चिकीर्षा हेतुत्वेन कल्प्या । एवं हि द्वेषयोनिकृतिसाध्यदृष्टान्तेन क्षित्यादेरपि द्वेषवज्जन्यत्वापातेन नित्यद्वेषापत्तेरिति चेन्न । तत्रापि द्वेष्याभावस्यैवेष्टत्वेन तत्साधनत्वेन ज्ञाने चिकीर्षाया एव संभवेन भिन्नविषयकद्वेषस्याहेतुत्वात् ॥ न चैवं प्रवृत्तियत्नातिरिक्तस्य क्रियाव्यतिरेकानुगुणस्य द्वेषप्रयोज्यस्य निवृत्तियत्नस्याभावाद्द्वेषे मानाभावः । द्वेष्मीत्यबाधितानुभावात् ॥</div>
+  <div class="tr"><p>〔問い〕<b>憎しみから生じる努力</b>がなしとげることには、意欲が無いので、逸脱がある。「そこでも、尊い神の意欲を原因と想定すればよい」と言うべきではない。それなら、憎しみから生じる努力がなしとげることを例にして、大地なども<b>憎しみをもつ者から生じた</b>ことになり、［神に］<b>常住の憎しみ</b>があることになるからである。</p><p>〔答え〕そうではない。そこでも、<b>憎むものが無くなること</b>こそが望まれているので、「それはその手段だ」と知れば、意欲が生じうる。［努力とは］別の対象に向かう憎しみは、原因ではないからである。</p><p>「それでは、行動しないことに見合い、憎しみがもたらす、『やめる努力』というものが、行う努力とは別に有るわけではないので、憎しみがあることの根拠がない」と言うべきではない。「<b>わたしは憎んでいる</b>」という、打ち消されない経験があるからである。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>敵を討つ人は、敵を憎んで動きます。そこに「作りたい」という意欲はあるのか。論敵の答えは、「敵がいなくなることを<b>望んでいる</b>のだから、意欲はある」です。憎しみは敵に向かい、努力は武器に向かう。対象が違うので、憎しみは努力の直接の原因ではない、とも言います。</p></div>
+<details class="nd-comm"><summary>注釈『ニヤーヤディーパ』原文（電子テキストの自動変換・未校正・未訳）</summary><div lang="sa">एवं कृतेरपरोक्षज्ञानपूर्वकत्वे व्यभिचारमुद्धृत्य तत्प्रसङ्गागतमति प्रसङ्गं च निरस्येदानीं कृतेश्चिकीर्षापूर्वकत्वे व्यभिचारचोद्योत्त रे मण्युक्ते एवाह — ननु द्वेषेति ॥ द्वेषकारणकदुःखनिवृत्यनु कूल कृतिसाध्ये दुःखाभावादावित्यर्थः । तत्रेश्वरीयाचिकीर्षाकल्पनेन व्यभिचाराभावे प्यनिष्टप्रसङ्गस्तु स्यादित्याह — एवंहीति ॥ तत्र द्वेषयोनित्वमेव कृतेर्नास्ति<br>येन तदृष्टान्तेन क्षित्यादावपि द्वेषवज्जन्यत्वं स्यादित्याह —तत्रापीति ॥<br>दुःखाभावसाधनेपि तत्साधनत्वेन द्वेष्याभावसाधनत्वेन ज्ञाने सति साधनगोचरचिकीर्षाया एव संभवेनेत्यर्थः — भिन्नेति ॥ शत्रुवषकद्वेषस्य तद्वधसाधनगोचरकृतेश्च भिन्नविषयत्वेन द्वेष्याभावसाधनकृतौ शत्रुविषयकद्वेषस्याहेतुत्वादित्यर्थः ॥<br>यदि द्वेषो न कृतिहेतुस्तर्हि द्वेषो ऽलीक एव भवेदित्याशङ्क्य प्रत्यक्षेणासिद्धिमाह —न चैवमिति ॥ एवं द्वेषस्य प्रवृत्तिरूपसाधनगोचरकृता वहेतुत्वे द्वेषविषये मानाभाव इत्यन्वयः । दुःखसाधनादौ निवृत्तिरूप्रयत्नं प्रति भिन्नविषयस्यापि द्वेषस्यैव हेतुत्वात् द्वेषे निवृत्तिरुपकार्यमेव मानमित्यत उक्तम् — प्रवृत्तीति ॥ प्रवृत्तिरूपप्रयत्नेत्यर्थः —क्रियेति ॥ अङ्गचेष्टादरुपकार्येत्यर्थः — अभावादिति ॥ दुःखादिकार्याभावनुकूल्यस्य दुःखगोचरद्वेषजन्य निवृत्तिरूप्रयत्नस्याभावादित्यर्थः । प्रवृत्तिरूपो निवृत्तिरूपश्चेति यत्नद्वैविध्यं यदि स्यात्तदा प्रवृत्तिप्रयत्नश्चिकार्षाद्वारेष्टसाधनताज्ञानायसाध्यः । निवृत्तियत्नस्तु द्वेषसाध्य इति द्वेषः प्रामाणिकः स्यात् । न चैवम् । प्रवृत्तिरूपप्रयत्नाभावस्यैव निवृत्तित्वात् ॥<br>न च निवृत्तिरूप्रयत्नाभाव एव प्रवृत्तिरिति वैपरीत्यं शङ्क्यम् ।<br>सुषुप्तिदशायां निवृत्तिविरहसत्वेन प्रवृत्तिसाध्यचेष्टादिकार्याद्यापत्तेः ॥<br>न च तदा निवृत्तिविरह एव नेति युक्तम् । तदा दुःखसाधनत्वज्ञानविरहेण तन्निमित्तद्वेषस्य निवृत्तिहेतोरभावेन निवृत्तेरभावात् ॥<br>न चैवं प्रवृत्तियत्नो रागान्नित्तस्तु द्वैषादिति कुसुञ्जल्युक्तिविरोधः । तन्मते तथात्वेपि मणिकृन्मते तदभावात् । अन्यथा “कुतस्तर्हि द्वेषः । शत्रून् द्वेष्मीत्यबाधितप्रत्यक्षा४” दिति मण्युक्तिविरोधात् ॥<br>एतेन यत्तु कुसुमाञ्जलिवाक्यानुरोधेन कुत इत्यादिमणिवाक्यस्य पक्षधरीयं क्लेशनार्थवर्णनं तत्तु मणुकृदभिप्रायाज्ञानमूलमिति विभावितं ध्येयम् ॥</div></details>
+</div>
+</section>
+<section id="s7" class="wrap">
+  <div class="sec-head"><span class="sec-no">7</span><h2>神に身体は要るか<span class="pill g">反論</span></h2><span class="sub"><span class="ia" lang="sa">शरीरानपेक्षा</span> <span class="pg">pp.305–308</span> <a href="../tarkatandava-kadan.html#k1-3-22-7">科段 1.3.22.7</a></span></div>
+<div class="mula" id="b19">
+  <span class="ref">TT <a class="cx" href="../tarkatandava-kadan.html#k1-3-22-7-1">科段 1.3.22.7.1</a> <span class="pgref">pp.305–306</span></span>
+  <p class="g"><span class="pill g">反論</span>足かせをはめられた壺作り</p>
+  <div class="src deva" lang="sa">ननु तथापि घटादौ चेष्टाव्यापारककृतेरेव हेतुत्वावधारणात् क्षित्यादौ च चेष्टाया योग्यानुपलब्धिबाधितत्वात्कृतेरहेतुत्वम् । न चैकस्मिन् घटे पितापुत्रयोरिव चेष्टाकृत्योः स्वातन्त्र्येण हेतुता । घटानुकूलचेष्टाश्रयसन्निहितस्य तदनुकूलकृतिमतो निगडनिश्चलदेहत्वेन चेष्टारहितस्यापि पुंसस्तद्धेतुत्वापत्तेरिति चेन्मैवं ॥</div>
+  <div class="tr"><p>〔問い〕それでも、壺などでは、<b>身体の動きを介した努力</b>だけが原因だと確かめられる。大地などでは、身体の動きは、［あれば知覚されるはずなのに］知覚されないことによって打ち消される。だから、努力は原因ではない。</p><p>「一つの壺に、父と子が［それぞれ］原因になるように、身体の動きと努力とは、独立に原因になる」と言うべきではない。それなら、壺作りにふさわしく体を動かしている人のそばにいて、壺を作ろうと努力してはいるが、<b>足かせで体が動かず</b>、動きの無い人も、その壺の原因になってしまうからである。</p><p>〔答え〕そうではない。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>大地ができるところで、だれかの手が動いているのを見た人はいません。手の動かない努力に、ものが作れるのか。足かせの人の例は、よくできています。どんなに作ろうと力んでも、動けなければ、壺はその人の作ではありません。</p></div>
+<details class="nd-comm"><summary>注釈『ニヤーヤディーパ』原文（電子テキストの自動変換・未校正・未訳）</summary><div lang="sa">एवं कृतेरपरोक्षज्ञानचिकार्षापूर्वकत्वं व्यभिचारनिरासेन समर्थ्य “स्यादेतत् घटादौ कृतिसाध्यता हस्तादिव्यापाराद्वारैव न तु साक्षात् इत्यादिना मण्युक्तबाधशङ्कातत्समाधी आह — ननु तथापीत्यादिना ॥ अप्रयोजकत्वसाध्यवैकल्यव्यभिचारनित्यानुमितिनित्यद्वेषापत्तिरूपतर्कपराहत्यदोषाणामभावेपीत्यर्थः — चेष्टेति ॥ अङ्गचेष्टेत्यर्थः — अहेतुत्वमिति ॥ तथाच कृतिमज्जन्यं बाधितमिति भावः ॥<br>न चेष्टाकृत्योर्द्वारिभावापन्नतया घटादौ हेतुना किन्तु प्रत्येकमेव । न चैवं कृतिचेष्टयोः पौर्वापर्यानुपपत्तिः । पितापुत्रयोः पौर्वापर्ये प्येकत्र घटे द्वयोः स्वातन्त्रेण हेतुत्वपदुपपत्तेः । तथा च यथोक्तसाध्ये न बाध इति भावेनाशङ्क्य निराह — न चेति ॥</div></details>
+</div>
+<div class="mula" id="b20">
+  <span class="ref">TT <a class="cx" href="../tarkatandava-kadan.html#k1-3-22-7-2">科段 1.3.22.7.2</a> <span class="pgref">pp.306–307</span></span>
+  <p class="g"><span class="pill g">反論</span>動きは、一般には要らない</p>
+  <div class="src deva" lang="sa">चेष्टाव्यापारककृतित्वेन कारणता न तावत्कार्यमात्रे क्षित्यादौ, व्यभिचारेण त्वयापि तथानभ्युपगमात् ॥ नापि कृतिजन्यत्वावच्छिन्ने । आत्माश्रयेण कृतिजन्यत्वस्य स्वानवच्छेदकत्वात् । घटादौ कार्यविशेषे तथा कारणत्वे च सामान्यविशेषन्यायेन कार्यसामान्ये कृतित्वेनैव हेतुत्वात् ॥ अत एव चेष्टाजन्यत्वशरीरजन्यत्वादिरूपोपाधिरपि न । गौरवेण चेष्टात्वादिना रूपेणाकारणत्वेनोपाधेरप्रयोजकत्वात् ॥</div>
+  <div class="tr"><p>まず、「<b>結果一般</b>に対して、身体の動きを介した努力として原因である」とは言えない。大地などで逸脱するので、あなたも、そうは認めないからである。「<b>努力から生じたもの</b>に対して、［そうである］」とも言えない。自己依存になり、「努力から生じたこと」が、それ自身の範囲を定めることはできないからである。</p><p>壺などの<b>特定の結果</b>に対して、そのように原因であるなら、特殊から一般への法則によって、<b>結果一般に対しては、努力一般として</b>原因だ、ということになるからである。</p><p>だからこそ、「身体の動きから生じたこと」「身体から生じたこと」などの形の<b>付帯条件</b>も無い。煩雑なので、「身体の動きであること」などの形では原因ではなく、［その］付帯条件は決め手を欠くからである。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>論敵の言い分は、「壺には手の動きが要る。しかし、それは壺が<b>壺だから</b>だ。ただ『生じたもの』であるために要るのは、努力だけだ」です。著者の側は、この「一般」の立て方こそ勝手だ、と後で論じます。</p></div>
+<p class="nt"><b>注</b>「<i class="ia">…kāraṇatvenopādheraprayojakatvam</i>」を、否定を補って「<i class="ia">…rūpeṇākāraṇatvenopādheraprayojakatvāt</i>」と読んだ。</p>
+<details class="nd-comm"><summary>注釈『ニヤーヤディーパ』原文（電子テキストの自動変換・未校正・未訳）</summary><div lang="sa">व्यभिचारान्न प्रत्येकं हेतुरित्याह — घटेति ॥ किं कार्यमात्रे कृतिजन्यकार्यमात्रे वा घटादिकार्यविशेषे वेति हृदि विकल्प्याद्यद्वयं निरस्यान्ते त्विष्टसिद्ध्या न बाध इत्याह — चेष्टेत्यादिना ॥ त्वयापीति ॥ निरीश्वरादिनापि । न केवलमशरीरेश्वरवादिना मयेत्यर्थः — अवच्छिन्न इति ॥ कार्यमात्र इत्यनुकर्षः —सामान्येति ॥ यद्विशेषयोः कार्यकारणाभावः बाधकाभावे तत्समान्योरपीति न्यायेन घाटादिरूपकार्यविशेषत्वेन चेष्टाद्वारककृतित्वेन कार्यकारणभावे व्यभिचाररूपबाधकाभावेन कार्यत्वेन कृतित्वेन कार्यकरणभावकल्पनपक्षेपि केवलकृतेरेव हेतुत्वादित्यर्थः — अत एवेति ॥ कृतित्वेन कृतिजन्यत्वस्य न्यायप्राप्तत्वादेवेत्यर्थः ॥<br>अनित्यज्ञानादिमज्जन्यत्वादिरादिपादार्थः — नेति ॥ न भवतीत्यर्थः — चेष्टात्वादिनेति ॥ शरीरत्वारादिपदार्थः ॥</div></details>
+</div>
+<div class="mula" id="b21">
+  <span class="ref">TT <a class="cx" href="../tarkatandava-kadan.html#k1-3-22-7-3">科段 1.3.22.7.3</a> <span class="pgref">pp.307–308</span></span>
+  <p class="g"><span class="pill g">反論</span>「作り手には必ず身体がある」とは言えない</p>
+  <div class="src deva" lang="sa">नन्वथापि ज्ञानमनित्यमेव कर्ता शरीर्येवेत्यादिव्याप्तिबाध इति चेन्न । ज्ञानत्वादेनित्यत्वादिना कार्यकारणभावादेरभावेन व्याप्तेरेवाभावात् । कार्यकृत्योश्च कार्यकारणभावात् । अन्यथावयवो महानेवेत्यादिव्याप्त्या परमाणुरपि न सिध्येत् ॥ अत एवादृष्टाद्वारकानित्यज्ञानाजन्यत्वादिना सत्प्रतिपक्षत्वमपि निरस्तम् । अप्रयोजकत्वात् । अजन्यत्वस्यैव हेतुत्वसंभवेन व्याप्तिग्रहानौपयिकविशेषणान्तरवैयर्थ्याच्च ॥</div>
+  <div class="tr"><p>〔問い〕それでも、「知は必ず無常である」「作り手は必ず身体をもつ」などの遍充による打ち消しがある。</p><p>〔答え〕そうではない。「知であること」などと「無常であること」などとの間には因果関係などが無いので、<b>そもそも遍充が無い</b>。一方、結果と努力との間には、因果関係がある。そうでなければ、「部分は必ず大きさをもつ」などという遍充によって、<b>原子</b>も成り立たないことになろう。</p><p>だからこそ、「不可見力を介さない、無常の知から生じたのでないから、［大地などに作り手はいない］」などによって<b>対抗推論</b>があるということも、退けられた。決め手を欠くからである。また、「生じたものでないこと」だけで理由になりうるので、遍充を知るのに役立たない、ほかの限定要素は無用だからである。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>わたしたちの見る知は、みな無常です。見る作り手には、みな体があります。だから神はいない、とも言えそうです。論敵は、「いつも一緒に見えることと、因果関係があることは違う」と答えます。わたしたちの見る部分は、みな目に見える大きさをもちますが、だからといって、大きさをもたない原子が無いことにはなりません。</p><p>この切り返しは、両刃の剣です。著者は次の冊から、「壺で一緒に見えただけ」という同じ批判を、<b>論敵の推論そのもの</b>に向けます。</p></div>
+<details class="nd-comm"><summary>注釈『ニヤーヤディーパ』原文（電子テキストの自動変換・未校正・未訳）</summary><div lang="sa">स्यादेतत् कर्ता शरीर्येव ज्ञानमनित्यमेवेत्यादिप्राथमिकव्याप्तिग्रहप्रत्यक्षविरोधात् इत्यादिनोक्तशङ्कोत्तरे निष्कृष्यानुवदति — नन्वित्यादिना ॥ अन्यथेति ॥ व्याप्तिप्रयोजककार्यकारणभावस्य साध्येन विना हेतोरनवस्थितत्वादेरनुकूलतर्कस्याभावेपि व्याप्त्यभ्युपगम इत्यर्थः ॥ व्द्यणुकं स्वन्यूनपरिमाणद्रव्यापब्धं कार्यत्वाद्घटवदित्याद्यनुमानेन परमाणुसिद्धिर्न स्यात् । यो ऽभावः स महान् यथा त्र्यणुकादिः । अवयवश्चायं परमाणुरित्यनेन बाधादिति स्यादित्यर्थः ॥<br>नन्वथापि क्षित्यादिकं नोक्तसाध्यवत् अदृष्टद्वारकानित्यज्ञानाजन्यत्वात् घटवदित सत्प्रतिपक्षत्वम् । असिद्धिनिरासाय हेत्वोरदृष्टद्वारकेत्याद्युक्तिरित्यत आह — अत एवेति ॥ तदेव व्यनक्ति ।<br>अप्रयोजकत्वादिति ॥</div></details>
+</div>
+</section>
+<section id="s8" class="wrap">
+  <div class="sec-head"><span class="sec-no">8</span><h2>作り手は一人で、すべてを知る<span class="pill g">反論</span></h2><span class="sub"><span class="ia" lang="sa">कर्त्रैक्यं सार्वज्ञ्यं च</span> <span class="pg">pp.308–309</span> <a href="../tarkatandava-kadan.html#k1-3-22-8">科段 1.3.22.8</a></span></div>
+<div class="mula" id="b22">
+  <span class="ref">TT <a class="cx" href="../tarkatandava-kadan.html#k1-3-22-8-1">科段 1.3.22.8.1</a> <span class="pgref">p.308</span></span>
+  <p class="g"><span class="pill g">反論</span>「兎に角がある」とは違う</p>
+  <div class="src deva" lang="sa">अत एव शशशृङ्गप्रतिबन्द्यपि निरस्ता । तत्रानुकूलतर्काभावात् । कर्त्रैक्यं तु लाघवात् ॥</div>
+  <div class="tr"><p>だからこそ、「［それなら］<b>兎の角</b>も［証明できる］」という切り返しも、退けられた。そこには、支えとなる帰謬論証が無いからである。</p><p>作り手が<b>一人</b>であることは、簡潔さによる。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>注釈は、「兎には角がある。獣だから。牛のように」という推論を挙げます。見たことのない作り手を証明してよいなら、見たことのない兎の角も証明できてしまう、という切り返しです。論敵は、「結果には努力が要るが、獣に角が要るわけではない」と答えます。</p></div>
+<details class="nd-comm"><summary>注釈『ニヤーヤディーパ』原文（電子テキストの自動変換・未校正・未訳）</summary><div lang="sa">नन्वेवमयोग्यस्य साधने शशो विषाणवान् पशुत्वाद्गोवदिति शशश्रुङ्गसिद्धिरपि स्यादिति आह — अत एवेति ॥ अप्रयोजकत्वादेवेत्यर्थः । तदेव व्यनक्ति — अनुकूलेति ॥</div></details>
+</div>
+<div class="mula" id="b23">
+  <span class="ref">TT <a class="cx" href="../tarkatandava-kadan.html#k1-3-22-8-2">科段 1.3.22.8.2</a> <span class="pgref">pp.308–309</span></span>
+  <p class="g"><span class="pill g">反論</span>一人であり、全知である</p>
+  <div class="src deva" lang="sa">नन्वनुमितेर्व्यापकांशे व्यापकतावच्छेदकमात्रप्रकारकत्वादिहापि व्यापकः कर्ता व्यापकतावच्छेदककर्तृत्वेन ननु सिध्येत् । एकत्वेन कथं सेत्स्यतीति चेन्मैवं । अनुमितिसामग्रीमहिम्ना तथात्वेऽपि लाघवतर्कसहकारिरूपप्रमाणसामग्रीमहिम्नैक्यस्य प्रकारत्वोपपत्तेः ॥ तच्च क्षित्याद्युपादानगोचरं ज्ञानादिकं लाघवादेकं नित्यं चेति विषयसंकोचकाभावात्कपालघटादिगतरूपगुरुत्वादावीश्वरस्यैव कर्तृत्वेन रूपाद्युपादानभूतकपालादिगोचरत्वावश्यंभावाच्च सर्वविषयकमेवेति ॥</div>
+  <div class="tr"><p>〔問い〕推論知は、覆う側については、それが<b>覆う側としてもっている性質</b>だけを捉える。だからここでも、覆う側である作り手は、その性質である「作り手であること」としてだけ成り立つはずである。どうして「一人であること」として成り立つのか。</p><p>〔答え〕そうではない。推論知の原因の全体の力からすればそうであっても、<b>簡潔さという帰謬論証に助けられた認識根拠</b>の力によって、「一人であること」も捉えられうるからである。</p><p>そして、大地などの質料に向けられたその知などは、簡潔さによって、一つであり、<b>常住</b>である。だから、対象をせばめるものが無いので、また、陶片や壺などにある色や重さなども、神だけが作り手なので、色などの質料である陶片などにも必ず向けられているので、［その知は］<b>すべてを対象とする</b>、というのである。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>これで、論敵の神の像が完成しました。体をもたず、常住の知・意欲・努力をもち、一人で、すべてを知る。どの特徴も、聖典ではなく、「壺には壺作りがいる」という一つの観察から引き出されています。次の冊で、著者の答えが始まります。</p></div>
+<p class="nt"><b>注</b>「<i class="ia">vyāpakatāvacchedakakartṛtvena na si dhyete</i>」とある箇所は、文意によって「<i class="ia">nanu sidhyet</i>」と読んだ。試読。</p>
+<details class="nd-comm"><summary>注釈『ニヤーヤディーパ』原文（電子テキストの自動変換・未校正・未訳）</summary><div lang="sa">नन्वेवं कर्तृमात्रसिद्धावपि तदेकत्वं कुतः सिद्धमित्यत आह — कत्रैक्यं त्विति ॥ तदेव शङ्कोत्तराभ्यां व्यनक्ति — नन्वित्यादिना ॥ अस्तु कत्रैकः तद्गतज्ञानादेरेकत्वादिसिद्धिः कथमित्यत आह — तच्चेति ॥ ज्ञानादिकमित्यन्वयः ॥</div></details>
+</div>
+</section>
+
+<footer class="wrap">
+  <p><strong>テキストについて</strong>　『タルカターンダヴァ』と『ニヤーヤディーパ』の電子テキスト（GRETIL、CC BY-NC-SA 4.0）による。編者の異読注は省いた。</p>
+  <p>和訳と解説はこのページのためにサンスクリットから作成した。この冊は刊本第1巻 pp.285–309（第22論題の1/4）。この冊の本文は、ほぼすべてが論敵の主張で、著者自身の説ではない。答えは次の第23冊から始まる。</p>
+</footer>
+</main>
+<p class="bt-nav" style="font-family:'Zen Kaku Gothic New',sans-serif;font-size:.9rem;margin:1rem max(1rem,calc(50% - 23rem));padding:0;display:flex;justify-content:space-between;margin-top:2rem;margin-bottom:2rem"><a href="part21.html">← 第21冊</a><a href="index.html">目次</a><a href="part23.html">第23冊 →</a></p>
+</body>
+</html>
