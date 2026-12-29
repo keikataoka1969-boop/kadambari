@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tarkatāṇḍava 対訳（二十）人の作でないことを支える帰謬論証</title>
+<meta name="description" content="ヴィヤーサティールタ『タルカターンダヴァ』第1篇 第20論題（刊本 pp.251–260）の原文・和訳・解説。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Devanagari:wght@400;600&display=swap">
+<style>
+
+/* Layout: 読み物の1カラム（約44em）。図と表は同じ幅の白いパネル。節はテキストの頁順に並べ、各節の頭に原典の頁番号を置く。 */
+:root{
+  --paper:#F2F4F6; --card:#FFFFFF; --ink:#17212B; --muted:#56616E; --line:#D3D9E0;
+  --accent:#0E6673; --accent-soft:#DCEEF0;
+  --jati:#B0432B; --jati-soft:#F8E2DB;
+  --ans:#2C7A4B; --ans-soft:#DDF0E3;
+  --gold:#8F6400; --gold-soft:#F6EBCF;
+  --band:#E5EAF0; --tz:#6A4C9C;
+  --f-display:"Gentium Book Plus","Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-body:"Gentium Book Plus","Zen Kaku Gothic New","Hiragino Sans","Yu Gothic","Noto Sans JP",serif;
+  --f-ia:"Gentium Book Plus","Noto Serif","Times New Roman",serif;
+  --measure:44em;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; --tz:#B9A2EE; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; --tz:#B9A2EE; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.9;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:var(--measure);margin-inline:auto}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.35;margin:0}
+h2{font-size:clamp(1.5rem,4.2vw,2rem);font-weight:800}
+h3{font-size:1.18rem;font-weight:800;margin-top:2.2em;margin-bottom:.5em}
+p{margin:0 0 1em}
+a{color:var(--accent)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+i,.ia{font-family:var(--f-ia)}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;color:var(--accent);font-weight:700}
+.muted{color:var(--muted)}
+.cap{font-size:.86rem;color:var(--muted);line-height:1.75}
+
+/* nav */
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line);
+  margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));
+  padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:auto;white-space:nowrap}
+nav.toc ol{list-style:none;margin:0 auto;padding:0;display:flex;gap:6px;max-width:var(--measure)}
+nav.toc a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-size:.84rem;
+  padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+nav.toc a b{font-family:var(--f-ia);color:var(--accent);font-weight:700}
+
+/* hero */
+header.hero{padding-block:44px 8px}
+.hero h1{font-size:clamp(2.3rem,8vw,3.6rem);font-weight:800;letter-spacing:.01em;margin-block:.2em .15em;font-family:var(--f-ia)}
+.hero .sub{font-family:var(--f-display);font-size:1.18rem;font-weight:600;margin-bottom:1.1em}
+.sample{display:inline-block;font-size:.8rem;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:6px;padding:2px 10px;margin-bottom:1em}
+
+section{padding-block:48px 8px;border-top:1px solid var(--line);margin-top:36px}
+section.first{border-top:0;margin-top:8px}
+.sec-head{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:baseline;margin-bottom:1em}
+.sec-no{font-family:var(--f-display);font-weight:800;font-size:2.4rem;line-height:1;color:var(--accent)}
+.sec-head .sub{grid-column:1 / -1;color:var(--muted);font-size:.92rem;margin-top:6px}
+.pg{font-family:var(--f-ia);font-size:.8rem;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:1px 7px;margin-right:6px;white-space:nowrap}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:12px;margin:0}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-width:0}
+.facts dt{font-size:.76rem;letter-spacing:.12em;color:var(--accent);font-weight:700}
+.facts dd{margin:4px 0 0;line-height:1.7}
+.facts small{color:var(--muted);font-size:.84rem}
+
+/* source text */
+.mula{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px 10px 10px 4px;padding:12px 16px;margin-block:1.2em}
+.mula .src{font-family:var(--f-ia);font-size:1.08rem;line-height:1.75}
+.mula .tr{font-size:.95rem;margin-top:6px;color:var(--ink)}
+.mula .ref{font-size:.76rem;letter-spacing:.08em;color:var(--muted);font-weight:700;display:block;margin-bottom:2px}
+.mula.sutra{border-left-color:var(--gold)}
+.mula.sutra .src{font-weight:700}
+
+/* tables */
+.tbl{overflow-x:auto;margin-block:1.2em 1.6em;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.65}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+thead th{font-size:.78rem;letter-spacing:.06em;color:var(--muted);background:var(--band);font-weight:700;white-space:nowrap}
+td.k{font-weight:700}
+td.k i{white-space:nowrap}
+td .sm{display:block;font-size:.8rem;color:var(--muted);font-weight:400}
+.tbl.min table{min-width:640px}
+tr.grp td{background:var(--band);font-weight:700;font-size:.8rem;letter-spacing:.04em}
+tr.here td{background:var(--gold-soft)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--f-ia)}
+
+/* pills */
+.pill{display:inline-block;font-size:.74rem;font-weight:700;padding:0 8px;border-radius:999px;white-space:nowrap;line-height:1.8}
+.pill.j{background:var(--jati-soft);color:var(--jati)}
+.pill.a{background:var(--ans-soft);color:var(--ans)}
+.pill.g{background:var(--gold-soft);color:var(--gold)}
+.pill.c{background:var(--accent-soft);color:var(--accent)}
+
+/* dialogue */
+.talk{display:grid;gap:10px;margin-block:1.2em}
+.talk .row{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;align-items:start}
+.talk .who{font-size:.8rem;font-weight:700;padding-top:10px;text-align:right;line-height:1.4}
+.talk .who i{display:block;font-weight:400;font-size:.78rem;color:var(--muted)}
+.talk .say{border-radius:10px;padding:10px 14px;font-size:.94rem;line-height:1.7;min-width:0}
+.talk .v .say{background:var(--accent-soft)} .talk .v .who{color:var(--accent)}
+.talk .j .say{background:var(--jati-soft)} .talk .j .who{color:var(--jati)}
+.talk .u .say{background:var(--ans-soft)} .talk .u .who{color:var(--ans)}
+@media (max-width:560px){.talk .row{grid-template-columns:minmax(0,1fr)}.talk .who{text-align:left;padding-top:0}}
+
+/* chart card */
+.karte{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);margin-block:1.2em}
+.karte div{padding:10px 14px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);min-width:0}
+.karte dt{font-size:.74rem;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.karte dt i{color:var(--accent);font-weight:700;margin-left:4px}
+.karte dd{margin:2px 0 0;font-size:.94rem;line-height:1.6}
+.karte-h{background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:10px 10px 0 0;font-weight:700;font-size:.9rem;margin-top:1.4em}
+.karte-h + .karte{border-radius:0 0 10px 10px;margin-top:0}
+
+/* figures */
+figure{margin:1.6em 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+figure .scroll{overflow-x:auto}
+figcaption{font-size:.86rem;color:var(--muted);margin-top:10px;line-height:1.75}
+figcaption b{color:var(--ink)}
+svg text{font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif}
+svg text.ia{font-family:var(--f-ia)}
+.s-ink{fill:var(--ink)} .s-muted{fill:var(--muted)} .s-acc{fill:var(--accent)} .s-jati{fill:var(--jati)} .s-ans{fill:var(--ans)} .s-gold{fill:var(--gold)}
+.s-card{fill:var(--card)} .s-paper{fill:var(--paper)} .s-accsoft{fill:var(--accent-soft)} .s-jatisoft{fill:var(--jati-soft)} .s-anssoft{fill:var(--ans-soft)} .s-goldsoft{fill:var(--gold-soft)} .s-band{fill:var(--band)}
+.st-line{stroke:var(--line)} .st-ink{stroke:var(--ink)} .st-muted{stroke:var(--muted)} .st-acc{stroke:var(--accent)} .st-jati{stroke:var(--jati)} .st-ans{stroke:var(--ans)} .st-gold{stroke:var(--gold)}
+.nofill{fill:none}
+
+/* callouts */
+.point{background:var(--gold-soft);border-radius:10px;padding:14px 18px;margin-block:1.4em}
+.point .lbl{font-size:.76rem;letter-spacing:.12em;font-weight:700;color:var(--gold);display:block;margin-bottom:2px}
+.point p:last-child{margin:0}
+
+/* quiz */
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-block:10px}
+summary{cursor:pointer;font-weight:700}
+details p{margin:.6em 0 0;font-size:.94rem}
+
+dl.gloss{display:grid;grid-template-columns:minmax(9em,auto) minmax(0,1fr);gap:0;margin:0;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+dl.gloss dt,dl.gloss dd{padding:7px 12px;border-bottom:1px solid var(--line);margin:0}
+dl.gloss dt{font-family:var(--f-ia);font-style:italic;font-weight:700;color:var(--accent)}
+dl.gloss dd{font-size:.93rem}
+@media (max-width:520px){dl.gloss{grid-template-columns:minmax(0,1fr)}dl.gloss dt{border-bottom:0;padding-bottom:0}}
+
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:.84rem;color:var(--muted)}
+footer p{margin-bottom:.6em}
+.vprose{font-weight:400;font-style:normal}
+.vind{display:inline-block;padding-left:2.5em}
+
+
+html,body{margin:0}
+body{overflow-x:clip}
+.mula .src.deva{font-family:"Noto Serif Devanagari","Sanskrit Text","Mangal",serif;font-size:1.12rem;line-height:2.05;overflow-wrap:anywhere}
+.mula.sutra .src.deva{font-weight:600}
+.mula .tr{font-size:.98rem;line-height:1.95;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.mula .exp{margin-top:12px;padding:12px 14px;background:var(--band);border-radius:8px;font-size:.92rem;line-height:1.9}
+.mula .exp .lbl{display:inline-block;font-size:.74rem;letter-spacing:.12em;font-weight:700;color:var(--accent);margin-bottom:4px}
+.mula .exp p{margin:0 0 .7em}
+.mula .exp p:last-child{margin-bottom:0}
+.mula .exp .stk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .stk .lbl{color:var(--gold)}
+.mula .exp .chk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .chk .lbl{color:var(--accent)}
+.mula .nt{font-size:.82rem;color:var(--muted);margin-top:6px;line-height:1.7}
+.mula .nt::before{content:"注　";font-weight:700;color:var(--gold)}
+.mula .ref{font-family:var(--f-ia)}
+.hero .deva-title{font-family:"Noto Serif Devanagari",serif;font-size:clamp(1.4rem,5vw,2rem);color:var(--accent);margin:0}
+.tbl td a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:10px;margin-block:1em}
+.howto div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.9rem;line-height:1.7}
+.howto b{display:block;font-size:.76rem;letter-spacing:.1em;color:var(--accent)}
+
+
+.mula.sutra .src.ia.vi,.mula .src.ia.vi{font-weight:400;font-style:italic;font-size:.98rem;color:var(--muted);line-height:1.7;margin-top:4px;overflow-wrap:anywhere}
+.kno{font-family:var(--f-ia);font-size:.72rem;font-style:normal;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:4px;padding:0 6px;margin:0 4px;white-space:nowrap}
+.mula .tr p,.mula .exp p{margin:0 0 .6em}
+.mula .tr p:last-child{margin-bottom:0}
+.sub-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+h5.sub-h{font-family:var(--f-display);font-size:.95rem;font-weight:700;margin:1.5em 0 .35em;color:var(--ink-2,var(--ink))}
+.kada ol{list-style:none;margin:0;padding-left:1.1em;border-left:1px solid var(--line)}
+.kada > ol{padding-left:0;border-left:0}
+.kada li{margin:.15em 0;line-height:1.6}
+.kada a{color:var(--ink);text-decoration:none}
+.kada a:hover{color:var(--accent);text-decoration:underline}
+.kada .n{font-family:var(--f-ia);font-size:.82rem;font-weight:700;color:var(--accent);margin-right:.5em}
+.kada .s{font-family:var(--f-ia);font-size:.8rem;font-style:italic;color:var(--muted);margin-left:.5em}
+.kada li.l1{margin-top:.7em}
+.kada li.l1 > a{font-weight:700}
+.kada details > summary{cursor:pointer;color:var(--muted);font-size:.9rem;margin-bottom:.4em}
+h4.sub-h{font-family:var(--f-display);font-size:1.02rem;font-weight:800;margin:1.8em 0 .4em;color:var(--ink)}
+.sub-h .snum{font-family:var(--f-ia);font-size:.85rem;font-weight:700;color:var(--accent)}
+.sub-h .sk{font-family:var(--f-ia);font-size:.85rem;font-weight:400;color:var(--muted)}
+.chapter-band{text-align:center;padding-block:64px 24px}
+.chapter-band .ch-title{font-size:clamp(1.9rem,6vw,2.6rem);margin-top:.2em}
+.mula .exp .stk.first{margin-top:0;padding-top:0;border-top:0}
+.point.stk-pt .lbl{color:var(--accent)}
+.mula .exp .stk.pv3 .lbl{color:var(--ans)}
+.mula .exp .stk.pv3 p{margin:0}
+.mula .exp .stk.tz .lbl,.howto b.tzb{color:var(--tz)}
+.mula .exp .stk.tz p{margin:0 0 .5em}
+.mula .exp .stk.tz p:last-child{margin-bottom:0}
+.mula .exp .stk.tz b{color:var(--tz);font-weight:700}
+.tznote{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--tz);border-radius:10px;padding:12px 16px;margin-top:1.2em;font-size:.92rem;line-height:1.85}
+.tznote h3{margin-top:0;color:var(--tz);font-size:1.05rem}
+.tznote ul{margin:.3em 0 0;padding-left:1.2em}
+.tznote li{margin-bottom:.35em}
+nav.toc a.chp{background:var(--accent);color:var(--card);border-color:var(--accent);font-weight:700}
+
+
+/* additions for the Tattvasaṃgraha page */
+.mula .tr blockquote.q{margin:.5em 0 .6em 1.2em;padding:2px 0 2px 12px;border-left:2px solid var(--line);color:var(--ink)}
+.mula .tr blockquote.q p{margin:0 0 .3em}
+.mula .tr p.cl{margin-top:-.3em}
+.mula .tr ol.lab{list-style:none;margin:.4em 0;padding:0 0 0 2.6em}
+.mula .tr ol.lab li{position:relative;margin:.2em 0}
+.mula .tr ol.lab li>.n{position:absolute;left:-2.6em;width:2.4em;text-align:right;color:var(--muted)}
+.mula .tw{overflow-x:auto;max-width:100%;margin:.5em 0}
+.mula .tr,.mula .exp{min-width:0;overflow-wrap:anywhere}
+.mula table.trt{width:auto;font-size:.86rem;border-collapse:collapse}
+.mula table.trt td{padding:2px 10px;border-bottom:0}
+.mula table.trt td.br{border-right:1px solid var(--line)}
+.mula table.trt td.bt{border-top:1px solid var(--line)}
+.mula table.trt td.bl{border-left:1px solid var(--line)}
+.mula table.trt td.ac{text-align:center} .mula table.trt td.ar{text-align:right}
+.mula .exp p{margin:0 0 .4em;line-height:1.85}
+.mula .exp p:last-child{margin-bottom:0}
+.mula :target{background:var(--gold-soft);border-radius:4px}
+.mula .ref a{color:var(--muted)}
+.mula .tr blockquote.trv,.mula .tr .vn{all:unset}
+
+
+.rel{border-left:4px solid var(--gold)}.rel ul{margin:4px 0 0;padding-left:1.2em}.rel li{margin:.25em 0}.rel .kk{font-size:.74rem;font-weight:700;color:var(--gold);margin-right:.5em;white-space:nowrap}.srel{grid-column:1/-1;margin:0 0 18px;padding:10px 14px;background:var(--band);border-left:4px solid var(--gold);border-radius:8px;font-size:.9rem;line-height:1.8}.srel b{color:var(--gold);font-size:.78rem;letter-spacing:.1em;margin-right:.6em}
+.nd-comm{margin-top:10px;border-top:1px dashed var(--line);padding-top:6px}.nd-comm summary{cursor:pointer;font-size:.8rem;color:var(--muted);font-weight:700}
+.nd-comm div{font-family:"Noto Serif Devanagari",serif;font-size:.92rem;line-height:1.85;color:var(--muted);margin-top:6px;overflow-wrap:anywhere}
+.nt{font-size:.82rem;color:var(--muted);line-height:1.7;margin:8px 0 0}.nt b{margin-right:.5em}
+.mula .g{font-size:.86rem;font-weight:700;margin:0 0 6px;line-height:1.6}.mula .g .pill{margin-right:6px}
+.mula .src{overflow-wrap:anywhere}.nt i{overflow-wrap:anywhere}
+.sec-head .pill{margin-left:.4em;vertical-align:3px}
+</style>
+</head>
+<body>
+<p class="bt-nav" style="font-family:'Zen Kaku Gothic New',sans-serif;font-size:.9rem;margin:1rem max(1rem,calc(50% - 23rem));padding:0"><a href="index.html">対訳の目次</a>　｜　<a href="../tarkatandava-kadan.html#k1-2-20">目次と詳しい科段</a>　｜　<a href="../tarkatandava_kaidai/index.html">図解</a>　｜　<a href="../index.html">資料一覧</a></p>
+<nav class="toc" aria-label="目次">
+  <ol>
+    <li><a href="#intro">入口</a></li><li><a href="#map">全体の地図</a></li><li><a href="#kada">科段</a></li><li><a href="#s1"><b>1</b>作者がいたなら</a></li><li><a href="#s2"><b>2</b>想定が煩雑になる</a></li><li><a href="#s3"><b>3</b>仏典と、どこが違うのか</a></li><li><a href="#s4"><b>4</b>聖典と伝承に反する</a></li>
+  </ol>
+</nav>
+
+<header class="hero wrap">
+  <div class="eyebrow">マドヴァ派の論理学を読む</div>
+  <h1>Tarkatāṇḍava 対訳（二十）</h1>
+  <p class="deva-title" lang="sa">तर्कताण्डवम् — अपौरुषेयत्वेऽनुकूलतर्कः</p>
+  <p class="sub">ヴィヤーサティールタ『タルカターンダヴァ』を，原文・和訳でテキスト順に読む</p>
+  <span class="sample">分冊20　人の作でないことを支える帰謬論証（第1篇 第20論題・刊本 pp.251–260）</span>
+  <p>前の冊の推論に、論敵は「決め手がない」と言うかもしれません。ヴェーダに作者がいたら、何か困るのか。この論題は、その「困ること」を五つ数え上げます。作者の名が伝わっていないのはなぜか。同じ祭式の力を、いくつも想定するはめになる。ダルマが知られなくなる。仏典と区別がつかなくなる。そして、聖典自身の言葉に反する。なかでも四つめの、「<strong>多くの立派な人々が受け入れている</strong>」ことは権威の証拠になるか、という吟味は、率直です。</p>
+</header>
+
+<main>
+<section id="intro" class="first wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">まず30秒で</h2></div>
+  <dl class="facts">
+    <div><dt>本文</dt><dd>Vyāsatīrtha（ヴィヤーサティールタ）『タルカターンダヴァ』（TT）<br><small>16世紀前半に没したマドヴァ派（二元論ヴェーダーンタ）の学匠。書名は「論理の乱舞」。新ニヤーヤ学派の体系を、その道具立てを使って論駁する</small></dd></div>
+    <div><dt>注釈</dt><dd>Rāghavendratīrtha（ラーガヴェーンドラティールタ）『ニヤーヤディーパ』<br><small>17世紀。原文は各段の折りたたみに収めた。和訳はせず、要点を解説に取り入れた</small></dd></div>
+    <div><dt>底本</dt><dd>マイソール刊本に基づく GRETIL の電子テキスト<br><small>誤字が多い。本文は、文脈と注釈の引用によって正した。大きな直しは各段の「注」に「試読」として記したが、記していない小さな直しもある。刊本との照合はしていない</small></dd></div>
+    <div><dt>相手方</dt><dd>主に Gaṅgeśa（ガンゲーシャ）『タットヴァ・チンターマニ』<br><small>14世紀。本文では「『マニ』」と呼ばれる。その注釈家たちの説も取り上げられる</small></dd></div>
+    <div><dt>和訳</dt><dd>このページのためにサンスクリットから訳したもの<br><small>［　］は訳者の補い，（　）は言い換え・原語</small></dd></div>
+    <div><dt>この対訳</dt><dd>10のブロック<br><small>論の切れ目で分けた。この範囲で電子テキストにある本文は省略していない</small></dd></div>
+  </dl>
+
+  <h3>このページの読み方</h3>
+  <div class="howto">
+    <div><b>番号</b>各ブロック左上の <span class="ia">TT</span> は本文，<span class="pg">p.14</span> は刊本（第1巻）のページ。「科段」は<a href="../tarkatandava-kadan.html">詳しい科段</a>の同じ箇所へのリンク</div>
+    <div><b>原文</b>デーヴァナーガリー。偈は金色の線のブロック，散文は青緑の線</div>
+    <div><b>色の札</b><span class="pill g">反論</span> は論敵の主張や予想される反論，<span class="pill c">定説</span> は著者の答え</div>
+    <div><b>解説</b>灰色の欄。論の流れ，術語，論敵，注釈の要点を短く説明した</div>
+    <div><b>図解</b>論題の要点を図と表にまとめたものは<a href="../tarkatandava_kaidai/index.html">図解</a>にある</div>
+  </div>
+</section>
+
+<section id="map" class="wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">全体の地図</h2><span class="sub">論の順にしたがって分けた。右の列はその節の小見出し</span></div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>節</th><th>見出し</th><th>刊本</th><th>小見出し</th></tr></thead>
+      <tbody><tr><td class="num">1</td><td class="k"><a href="#s1">作者がいたなら</a></td><td class="num">pp.252–253</td><td class="sm">—</td></tr><tr><td class="num">2</td><td class="k"><a href="#s2">想定が煩雑になる</a></td><td class="num">pp.253–254</td><td class="sm">—</td></tr><tr><td class="num">3</td><td class="k"><a href="#s3">仏典と、どこが違うのか</a></td><td class="num">pp.255–257</td><td class="sm">—</td></tr><tr><td class="num">4</td><td class="k"><a href="#s4">聖典と伝承に反する</a></td><td class="num">pp.258–259</td><td class="sm">—</td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="kada" class="wrap kada">
+  <div class="sec-head"><h2 style="grid-column:1/-1">この冊の科段</h2><span class="sub">このページのために立てた見出しを階層順に並べた。項目をクリックすると本文のその箇所へ移る</span></div>
+  <details open><summary>科段を開く／閉じる</summary>
+  <ol><li class="l1"><a href="#s1"><span class="n">1</span>作者がいたなら</a><span class="s" lang="sa">कर्तृस्मरणाभावः</span></li><li class="l1"><a href="#s2"><span class="n">2</span>想定が煩雑になる</a><span class="s" lang="sa">कल्पनागौरवम्</span></li><li class="l1"><a href="#s3"><span class="n">3</span>仏典と、どこが違うのか</a><span class="s" lang="sa">बुद्धाद्यागमतुल्यता</span></li><li class="l1"><a href="#s4"><span class="n">4</span>聖典と伝承に反する</a><span class="s" lang="sa">श्रुत्यादिविरोधः</span></li></ol>
+  </details>
+</section>
+
+<section id="s1" class="wrap first">
+  <div class="sec-head"><span class="sec-no">1</span><h2>作者がいたなら<span class="pill c">定説</span></h2><span class="sub"><span class="ia" lang="sa">कर्तृस्मरणाभावः</span> <span class="pg">pp.252–253</span> <a href="../tarkatandava-kadan.html#k1-2-20-1">科段 1.2.20.1</a></span></div>
+<div class="mula" id="b1">
+  <span class="ref">TT <a class="cx" href="../tarkatandava-kadan.html#k1-2-20-1-1">科段 1.2.20.1.1</a> <span class="pgref">p.252</span></span>
+  <p class="g"><span class="pill c">定説</span>（一）「神でさえ、見ただけ」と言われるはずがない</p>
+  <div class="src deva" lang="sa">न चोक्तहेतूनामप्रयोजकता । यदि वेदः पौरुषेयः स्यात्तर्हि -- “यतस्ता हरिणा दृष्टाः श्रुता एवाखिलैर्जनैः । श्रुतयो दृष्टयश्चेति तेनोच्यन्ते पुरातनैः” । इत्यादिस्मृतिष्वीश्वरेणापि दृष्टत्वस्यैवोक्तिर्न स्यात् ।</div>
+  <div class="tr"><p>また、上に述べた理由は、決め手を欠くのではない。もしヴェーダが人の作であるなら、「それらは、<b>ハリ（ヴィシュヌ）によって見られ</b>、あらゆる人々によって<b>聞かれただけ</b>であるから、古人たちによって、『聞かれたもの』（シュルティ）とも、『見られたもの』とも呼ばれる」などの伝承に、神によってさえも、「見られた」とだけ述べられることは、なかったであろう。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>ヴェーダをシュルティ（聞かれたもの）と呼ぶのは、だれも「作った」とは言わないからだ、という語源の説明です。神についてさえ、動詞は「作る」ではなく「<b>見る</b>」です。</p></div>
+<details class="nd-comm"><summary>注釈『ニヤーヤディーパ』原文（電子テキストの自動変換・未校正・未訳）</summary><div lang="sa">पौरुषेयत्वरूपविपक्षे बाधकानि विवक्षुस्तत्वनिर्णयोदाहृतब्रह्माण्डस्मृतौ दृष्टत्वोक्तिविरोधं तावदाह — यदीत्यादिना ॥ पौरुषेय इति ॥ ५ स्वतन्त्रपुरुषेणेश्वरेण प्रणीतो यदित्यर्थः । श्रुता एव न तु कृता इत्यर्थः । दृष्टा एवेत्यप्येवकारान्वयमुपेत्याह — दृष्टत्वस्यैवेति ॥ “वेदकर्तृरप्रसिद्धेः” इति तत्वनिर्णयवाक्यसूचितं बाधकमाह — वेदेति ॥ यदीत्याद्यापादकानुवृत्तिः सर्वत्र ज्ञेया ॥</div></details>
+</div>
+<div class="mula" id="b2">
+  <span class="ref">TT <a class="cx" href="../tarkatandava-kadan.html#k1-2-20-1-2">科段 1.2.20.1.2</a> <span class="pgref">pp.252–253</span></span>
+  <p class="g"><span class="pill c">定説</span>（二）作者が記憶されているはずである</p>
+  <div class="src deva" lang="sa">वेदाध्येतॄणां तत्र कर्तृविशेषस्मृतिश्च स्यात् । मुक्तकश्लोकादौ तन्नियमाभावेऽप्यनेककर्तृकाविच्छिन्नाध्ययनधारणादिमत्युरुतरप्रबन्धात्मके भारतादौ तन्नियमात् ॥ एतेन कर्तृस्मरणस्याविध्यर्थत्वादिति निरस्तम् ॥</div>
+  <div class="tr"><p>また、ヴェーダを学ぶ人々に、それについての、<b>特定の作者の記憶</b>が、あるはずである。ばらばらに伝わる詩節などでは、［作者が記憶されるという］決まりはないが、多くの人によって<b>とぎれることなく</b>学ばれ、覚えられてきた、きわめて大きな作品である『マハーバーラタ』などでは、その決まりがあるからである。</p><p>これによって、「作者を記憶することは、儀軌の目的ではないから［忘れられたのだ］」という説も退けられた。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>詠み人知らずの短い詩は、いくらでもあります。しかし、大勢が、代々、一語も落とさずに伝えてきた巨大な作品なら、作者の名も伝わるはずです。『マハーバーラタ』にはヴィヤーサがいます。ヴェーダには、だれもいない。</p><p>論敵の反証は、「カピラやカナーダやゴータマは、ヴェーダに作者がいると今日まで<b>伝えている</b>」。注釈は、彼らは哲学者であって、<b>ヴェーダを伝承してきた師たち</b>ではない、と答えます。</p></div>
+<p class="nt"><b>注</b>「<i class="ia">avicchinnādhyayanadhāraṇādima 4 tyurutara</i>」を「<i class="ia">avicchinnādhyayanadhāraṇādimatyurutara</i>」と読んだ。「<i class="ia">avidhyarthatvāt</i>」の趣旨は、注釈に説明がなく、試読。</p>
+<details class="nd-comm"><summary>注釈『ニヤーヤディーパ』原文（電子テキストの自動変換・未校正・未訳）</summary><div lang="sa">मुक्तश्लोका नाम तत्र तत्र नानाग्रन्थस्थाः ततस्तत उद्धृता इति वा, प्रबन्धेष्वनिबद्धा एव तेनतेन पुरुषेण कृताः सुभाषितश्लोका इत्याहुः ॥<br>अनेकेति ॥ अनेककर्तृकं यदविच्छिन्नमध्ययनं यच्च तादृशं धारणं अविस्मरणेनानुसन्धानं आदिपदोक्तप्रवचनादिकं तद्वतीत्यर्थः ।<br>तथाचाल्पप्रबन्धे तदभावेपि भारतादाविवोक्तविशेषणवत्युरुतरप्रबन्धे वेदे स्यादेव कर्तृस्मृतिरध्यापकानाम् । न च सास्तीति भावः ॥<br>एतेन गूढकर्तृकवाक्ये सत्यापि पौरुषेयत्वे कर्तृस्मृतिर्नेति व्यभिचार इति प्रत्युक्तम्। उक्तविशेषणवत्युरुतरप्रबन्धे तस्यावश्यकत्वादिति ॥<br>एतेन “कपिलकणादगौतमैस्तच्छिष्यैश्चाद्यपर्यन्तं वेदे सकर्तृकत्वस्मृतिरस्ति” इति मणिकुसुमाञ्जल्यादावुक्तं निरस्तम् । अध्यापकानां स्मृतेरसिद्धेः ॥</div></details>
+</div>
+</section>
+<section id="s2" class="wrap">
+  <div class="sec-head"><span class="sec-no">2</span><h2>想定が煩雑になる<span class="pill c">定説</span></h2><span class="sub"><span class="ia" lang="sa">कल्पनागौरवम्</span> <span class="pg">pp.253–254</span> <a href="../tarkatandava-kadan.html#k1-2-20-2">科段 1.2.20.2</a></span></div>
+<div class="mula" id="b3">
+  <span class="ref">TT <a class="cx" href="../tarkatandava-kadan.html#k1-2-20-2-1">科段 1.2.20.2.1</a> <span class="pgref">pp.253–254</span></span>
+  <p class="g"><span class="pill c">定説</span>（三）劫ごとに別の並びなら、力も果報も別に想定することになる</p>
+  <div class="src deva" lang="sa">वेदे प्रतिकल्पमनियतान्यनेकान्यानुपूर्व्याणि तेषां यथावदध्ययनानि चाभ्युदयकारणानि, अन्यथाध्ययनानि च वाग्वज्रतयानर्थकारणानि, अभ्युदयादीनि च विजातीयकारणजन्यत्वात्तार्णाद्यग्निवद्विजातीयानीति कल्प्यत्वात्कल्पनागौरवं च स्यात् । अन्यथेश्वर एकस्मिन्नेव कल्प एकस्मा एकयानुपूर्व्या विशिष्टम् [अन्यस्मा अन्यया] उपदिशतीति स्यात् । एककल्पीयायाः पूर्वस्या आनुपूर्व्या अपि स्मरणान्न तत्त्याग इति चेत्तत्किमीश्वरः कल्पान्तरीयां पूर्वामानुपूर्वीं व्यस्मार्षीत् ॥</div>
+  <div class="tr"><p>また、［人の作であれば、］（1）ヴェーダには、劫ごとに、定まらない多くの並びがあり、（2）それらを正しく学ぶことが、それぞれ幸いの原因であり、（3）誤って学ぶことが、それぞれ「言葉の金剛杵」となって災いの原因であり、（4）幸いなども、種類の違う原因から生じるので、草の火などのように、種類が違う、と想定しなければならないので、<b>想定が煩雑</b>になろう。</p><p>［それを難点と認めない］なら、神は、同じ一つの劫のなかでも、ある人には、ある並びをもつものを、［別の人には、別の並びをもつものを］教える、ということにもなろう。「同じ劫のなかでは、前の並びも覚えているから、それを捨てない」と言うのなら、では、神は、<b>別の劫の、前の並びを、忘れてしまった</b>のか。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>注釈は、「言葉の金剛杵」の典拠を引きます。呪文は、抑揚や音を誤ると、意図した意味を表さず、唱えた祭主を打つ。「インドラの敵」という語の<b>アクセントを誤った</b>ために、敵ではなくインドラの方が勝ったという、よく知られた話です。並びや抑揚が、それほど大事なら、世界ごとに変わってよいはずがありません。</p><p>最後の一句は皮肉です。全知のはずの神が、前の世界のヴェーダを忘れて、新しく作り直すのか。覚えているなら、変える理由がありません。</p></div>
+<p class="nt"><b>注</b>「<i class="ia">abhyudayādīni ca vijātīyakāraṇajanyatvāttārṇādyagnivadvitīyānīti</i>」を、注釈の「<i class="ia">tārṇa…vaijātyam</i>」によって「<i class="ia">vijātīyānīti</i>」と読んだ。「<i class="ia">anyasmā anyayā</i>」は、注釈に引かれた『スダー』の「<i class="ia">ekasmai śiṣyāyopadiśati tamevānyasmā upadiśati vedāntaraṃ vā</i>」によって補った（試読）。</p>
+<details class="nd-comm"><summary>注釈『ニヤーヤディーパ』原文（電子テキストの自動変換・未校正・未訳）</summary><div lang="sa">यत्तु सुधायां “किञ्चेश्वरः सर्गादौ यं वेदं निर्मायैकस्मै शिष्यायोपदिशन्ति तमेवान्यस्मा उपदिशति वेदान्तरं वा” इत्यादिनोक्तं तदपि बाधकं स्पष्टं<br>विवृण्वन्नाह — वेद इत्यादिना ॥ आनुपूर्व्याणीत्यस्य कारणान्यनर्थकारणानित्यनयोश्च इति कल्प्यत्वादित्यनेन प्रत्येकमन्वयः — यथावदिति ॥ तस्मिंस्तस्मिन्कल्प इत्यर्थः — वाग्वज्रतयेति ॥ वाग्रूपवज्रतयेत्यर्थः ॥<br> “मन्त्रो हीनः स्वरतो वर्णतो वा मिथ्याप्रयुक्तो न तमर्थमाह । स वाग्वज्रो यजमानं हिनस्ति यथेन्द्रशत्रुः स्वरतोपराधात्” ॥<br>इत्यादेरिति भावः — अभ्युदयादीनि चेति ॥ प्रतिकल्पं जायमानानि स्वर्गादीनीत्यर्थः — विजातीयेति ॥ भिन्नभिन्नानुपूर्वीरूपत्वाद्विजातीयकारणेत्यर्थः — तार्णेति ॥ तृणाजन्याग्नावरणिजन्याग्नितो वैजात्यम् आरणेयाम्नौ च तार्णाद्यग्नितो वैजात्यं यथा त्वन्मते तथेत्यर्थः । एतच्चाग्रे तृणादीनमिकशक्तिसाधनवादे द्वितीयपिच्छेदे व्यक्तम् ॥<br>ननूक्तकल्पनाचतुष्टयमपि न दोषायेत्यतः प्रागुक्तापाद्यस्यानिष्टत्वद्योतनाय विपक्षे बाधकमाह — अन्यथेति ॥<br>उक्तकल्पनाचतुष्टयस्य गोरवतया दोषत्वानभ्युपगम इत्यर्थः — इति स्यदिति ॥ गौरवस्य तवादोषत्वादिति भावः । वैलक्षण्यमाशङ्क्य समं प्रकृतेपीति भावेनाह — एकेत्यादिना ॥</div></details>
+</div>
+<div class="mula" id="b4">
+  <span class="ref">TT <a class="cx" href="../tarkatandava-kadan.html#k1-2-20-2-2">科段 1.2.20.2.2</a> <span class="pgref">p.254</span></span>
+  <p class="g"><span class="pill c">定説</span>（四）ダルマなどが知られなくなる</p>
+  <div class="src deva" lang="sa">धर्मादिसिद्धिश्च न स्यात् । प्रकारान्तरेण तदसिद्धेरुक्तत्वात् ।</div>
+  <div class="tr"><p>また、<b>ダルマなどが証明されなくなろう</b>。ほかの仕方では証明されないことは、すでに述べたからである。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>前の冊の消去法です。注釈は、マドヴァの『アヌバーシュヤ』から「永遠の文がなければ、ダルマなどは、どこにも証明されない」という句を引きます。</p></div>
+<details class="nd-comm"><summary>注釈『ニヤーヤディーパ』原文（電子テキストの自動変換・未校正・未訳）</summary><div lang="sa"> “नहि धर्मादिसिद्धिः स्यान्नित्यवाक्यं विना क्वचित् ।” <br>इत्यनुभाष्याद्युक्तबाधकञ्चाह — धर्मादीति ॥ यदि वेदः पौरुषेयः स्यादित्यनुवृत्तिः — उक्तत्वादिति । न च हेतुत्रयेपि विशेषणासिद्धिरित्यादिग्रन्थेनेत्यर्थः ।</div></details>
+</div>
+</section>
+<section id="s3" class="wrap">
+  <div class="sec-head"><span class="sec-no">3</span><h2>仏典と、どこが違うのか<span class="pill c">定説</span></h2><span class="sub"><span class="ia" lang="sa">बुद्धाद्यागमतुल्यता</span> <span class="pg">pp.255–257</span> <a href="../tarkatandava-kadan.html#k1-2-20-3">科段 1.2.20.3</a></span></div>
+<div class="mula" id="b5">
+  <span class="ref">TT <a class="cx" href="../tarkatandava-kadan.html#k1-2-20-3-1">科段 1.2.20.3.1</a> <span class="pgref">p.255</span></span>
+  <p class="g"><span class="pill c">定説</span>（五）人の作なら、ヴェーダは仏典と同じになる</p>
+  <div class="src deva" lang="sa">वेदस्य पौरुषेयत्वे ईश्वरस्य बुद्धजिनादिना वेदस्य च बुद्धाद्यागमादिना तुल्यताया अपरिहार्यत्वेन वेदप्रामाण्यं च न स्यात् ॥</div>
+  <div class="tr"><p>ヴェーダが人の作であれば、神がブッダやジナなどと、ヴェーダがブッダなどの聖典などと、<b>同じになる</b>ことが避けられないので、ヴェーダが真であることも、なくなろう。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>「全知の人が説いた」という権威の立て方は、どの宗教でも使えます。それを使うかぎり、「うちの全知者は本物だ」という言い合いになります。このあと著者は、ヴェーダだけを特別にしようとする<b>六つの案</b>を、順に退けます。</p></div>
+<details class="nd-comm"><summary>注釈『ニヤーヤディーパ』原文（電子テキストの自動変換・未校正・未訳）</summary><div lang="sa">अन्यत्रादृष्टस्य सर्वज्ञत्वस्य कल्पमित्यत्र तत्वनिर्णयटीकायां तर्हि जिनादावपि तत्स्यादित्यापादितं साम्यमीश्वरवादेपि सममितिभावेनाह — वेदस्य पौरुषेयत्व इति ॥ ईश्वरकृतत्व इत्यर्थः — बुद्ध जिनादिनेति ॥ ईश्वरसार्वज्ञ्यवद्बुद्धादावपि तद्भावस्यापादनसम्भवादिति भावः ॥</div></details>
+</div>
+<div class="mula" id="b6">
+  <span class="ref">TT <a class="cx" href="../tarkatandava-kadan.html#k1-2-20-3-2">科段 1.2.20.3.2</a> <span class="pgref">pp.255–256</span></span>
+  <p class="g"><span class="pill c">定説</span>「立派な人々（大衆）が受け入れている」とは</p>
+  <div class="src deva" lang="sa">न च बौद्धागमाद्वेदे महाजनपरिग्रहो विशेषः । महत्त्वस्य पूज्यत्वरूपत्वे वेदपरिग्रहीतॄणां पूज्यत्वस्याद्याप्यसिद्धेः । सङ्ख्याधिक्यरूपत्वे सन्दिग्धासिद्धेः । तुरुष्कागमादौ व्यभिचाराच्च । सप्तघटिकाभ्यन्तरभोजनादिरूपजीविकादिहेतुदर्शनशून्यत्वरूपत्वे वैदिकेष्वपि केषुचिज्जीविकादिहेतुदर्शनात् । बौद्धादिष्वपि केषुचित्तददर्शनाच्च ।</div>
+  <div class="tr"><p>「<b>マハージャナ（大いなる人々）が受け入れていること</b>が、仏典に対する、ヴェーダの違いである」というのでもない。（1）「大いなる」が、<b>尊敬に値する</b>ことなら、ヴェーダを受け入れる人々が尊敬に値することは、いまのところ、証明されていないからである。（2）<b>数が多い</b>ことなら、そうであるかどうか疑わしく、また、トルコ人（ムスリム）の聖典などにおいて逸脱もあるからである。</p><p>（3）「七ガティカーのうちに食事をとること」などの、<b>暮らしのため</b>などの動機が見られないことなら、ヴェーダに従う人々のなかにも、暮らしなどの動機が見られる者がおり、仏教徒などのなかにも、それの見られない者がいるからである。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>『マニ』は「ヴェーダが真であることは、大いなる人々が受け入れていることから確かめられる」と言います。著者は、「大いなる」の意味を一つずつ試します。立派な人だから？　それはヴェーダが正しいと決まってからの話です。人数が多いから？　イスラームの聖典を受け入れる人も多い。</p><p>（3）は、ウダヤナの『クスマーンジャリ』の説です。「仏教徒は、朝から食事ができるなどの<b>楽な暮らし</b>のために入信するが、ヴェーダの徒にはそういう動機がない」。著者は、どちらにも、そういう人も、そうでない人もいる、と公平に答えます。</p></div>
+<p class="nt"><b>注</b>「<i class="ia">saṅkhyādikyarūpatve</i>」を「<i class="ia">saṅkhyādhikyarūpatve</i>」と読んだ。七ガティカーは、約2時間50分。</p>
+<details class="nd-comm"><summary>注釈『ニヤーヤディーパ』原文（電子テキストの自動変換・未校正・未訳）</summary><div lang="sa"> “वेदस्य प्रामाण्यं महाजनपरिग्रहादवधार्यते” इति मण्युक्तमाशङ्क्य निराह - न चेति ॥ “अपौरुषेयत्वाद्वेदस्य” इत्येतद्व्याख्यावसरे तत्वनिर्णयटीकोक्तखण्डनरीतिमनुसृत्य महत्वं विकल्प्य निराह — महत्वस्येति ॥ अद्यापीति ॥ पौरुषेयतया वेदप्रामाण्यविवादवेलायामेव न किन्तु माहजनपरिग्रहात्प्रामाण्यमित्युक्तिदशायामपीत्यर्थः— सन्दिग्धेति ॥ बौद्धेषु वा वैदिकेषु वा सङ्ख्याप्रकर्षस्यानिर्णयादिति भावः ॥<br>यत्तु कुसुमाञ्जलौ द्वितीयपरिच्छेदे “हेतुदर्शनशून्यैर्ग्रहणाध्ययनधारणार्थानुष्ठानादिरेव महाजनपरिग्रहः” इत्युक्त्वा सप्तघटिकान्तभोजनादिरूपजीविकारूपो हेतुर्बौद्धेष्वस्ति न वैदिकेष्वित्युक्तम् तदाशङ्क्यनिराह — सप्तेति ॥ सप्तघटिकाभ्यन्तरे सप्तघटिकामध्ये प्रातःकाले भोजनाभ्यञ्जादिरूजीविकाहेतुर्येषु न दृश्यते ते महान्त इत्यर्थः । जीविकादित्यादिपदेन रागकुहकवञ्जनादिरूपकुसुमाञ्जल्युक्तहेत्वन्तरग्रहः — बौद्धेति ॥</div></details>
+</div>
+<div class="mula" id="b7">
+  <span class="ref">TT <a class="cx" href="../tarkatandava-kadan.html#k1-2-20-3-3">科段 1.2.20.3.3</a> <span class="pgref">pp.256–257</span></span>
+  <p class="g"><span class="pill c">定説</span>医学・文法・諸学派・呪文による違い</p>
+  <div class="src deva" lang="sa">नापि सर्वसम्मतवैद्यशास्त्रपरिगृहीतार्थकत्वं महाजनपरिगृहीतत्वम्, वैद्यशास्त्रे रोगशान्त्यर्थं वैदिककर्मविशेषविधानादिति वाच्यम् । बौद्धानुसारिवैद्यशास्त्रे तच्छान्त्यर्थं बौद्धागमोक्तकर्मणोऽपि विधानात् ॥ नापि सर्वसम्मतव्याकरणपरिपालनीयत्वम् । जैनव्याकरणपरिपालनीयत्वस्य जैनागमेऽपि सत्त्वात् ॥ न च सर्वदर्शनानुमतार्थकत्वम् वेदोक्तसत्यभाषणादीनां धर्मत्वस्य सर्वदर्शनानुमतत्वादिति वाच्यम् । बौद्धोक्ताहिंसाधर्मत्वस्यापि सर्वैः स्वीकारात् । साङ्ख्यैर्वैदिकहिंसाया अधर्मत्वस्वीकाराच्च ॥ न च मन्त्रायुर्वेदादौ संवादित्वम् । एकदेशसंवादित्वस्य बौद्धोक्ताग्निस्तम्भादिकर्मस्वपि दर्शनात् । विसंवादाभावस्य च वेदेऽप्यभावात् ॥</div>
+  <div class="tr"><p>また、（4）「だれもが認める<b>医学書</b>が、その内容を取り入れていることが、大いなる人々に受け入れられていることである。医学書には、病をしずめるために、ヴェーダの特定の祭式が定められているから」と言うべきでもない。<b>仏教徒の医学書</b>には、病をしずめるために、仏典に説かれた行いも定められているからである。</p><p>（5）「だれもが認める<b>文法学</b>によって守られるべきこと」でもない。<b>ジャイナ教徒の文法学</b>によって守られるべきことは、ジャイナ教の聖典にもあるからである。</p><p>（6）「<b>あらゆる学派</b>の認める内容をもつこと。ヴェーダに説かれた、真実を語ることなどがダルマであることは、あらゆる学派が認めるから」と言うべきでもない。仏教徒の説く、<b>生き物を害さないことがダルマである</b>ことも、だれもが認めるからである。また、サーンキヤ学派は、ヴェーダの［供犠での］殺生はアダルマである、と認めているからである。</p><p>（7）「呪文や医学などにおいて、［事実と］合うこと」でもない。一部が合うことは、仏教徒の説く、<b>火をしずめる</b>行いなどにも見られるからである。また、まったく食い違わないことは、<b>ヴェーダにもない</b>からである。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>ここは、公平さが際立つ箇所です。著者は、ヴェーダの正統の側に立ちながら、「医学書に載っている」「文法学がある」「道徳が普遍的だ」「当たる」という論拠が、<b>すべて仏教やジャイナ教にも当てはまる</b>と認めます。最後には、「ヴェーダの祭式も、いつも果報が出るわけではない」とまで言います。</p><p>ジャイナ教徒の文法学について、注釈は、八人の文法家（インドラ、チャンドラ、パーニニ、アマラ、ジャイネーンドラなど）の名を挙げる詩を引きます。</p></div>
+<p class="nt"><b>注</b>「<i class="ia">vedokta satyabhāṣaṇādīnāṃ</i>」「<i class="ia">bauddhoktārhisādharmatvasya</i>」などの誤記を改めた。（1）〜（7）の番号は訳者による。</p>
+<details class="nd-comm"><summary>注釈『ニヤーヤディーパ』原文（電子テキストの自動変換・未校正・未訳）</summary><div lang="sa">महत्वं निरस्य तत्परिगृहीतत्वं विकल्प्य निराह — नापीति ॥ वैद्यशास्त्रपरिगृहीतार्थकत्वं व्यनक्ति — वैद्यशास्त्र इति ॥ १ धान्वन्तरमस्त्रारयुतयहोमजपादिरूपवैदिककर्मेत्यर्थः — बौद्धागमोक्तेति ॥ ज्वरादिशान्त्यर्थं बुद्धार्चनादिकर्मण इत्यर्थः — जैनेति ॥<br> “इन्द्रश्चन्द्रः काशकृत्स्नः पिशली शाकटायनः ।<br>पाणिन्यमरजैनेन्द्रा जयन्त्यष्टादिशाब्दिकाः ॥” <br>इति कविकल्पद्रुमोक्तेस्तस्यापि व्याकरणकर्तृत्वप्रसिद्धेरिति भावः । व्यभिचारासिद्धी क्रमेणाह — बौद्धेति ॥ साङ्ख्यैरिति ॥</div></details>
+</div>
+<div class="mula" id="b8">
+  <span class="ref">TT <a class="cx" href="../tarkatandava-kadan.html#k1-2-20-3-4">科段 1.2.20.3.4</a> <span class="pgref">p.257</span></span>
+  <p class="g"><span class="pill c">定説</span>向きが逆である。合言葉の読み（二）</p>
+  <div class="src deva" lang="sa">तस्मादपौरुषेयवेदपरिग्रहादेव वैदिकानां पूज्यत्वम् । न तु तत्परिग्रहाद्वेदस्य प्रामाण्यम् ॥ एतदप्युक्तं “गौरवदोषेण” इति । बुद्धाद्यागमतुल्यत्वेन विपरीतलक्षणया लाघवदोषेणेत्यर्थः । तस्मात्पौरुषेयत्वे वेदस्य बौद्धागमतौल्यमेवेति सुस्थ एवानुकूलतर्कः ॥</div>
+  <div class="tr"><p>それゆえ、人の作でないヴェーダを受け入れているからこそ、ヴェーダに従う人々は<b>尊敬に値する</b>のであって、その人々が受け入れているから、ヴェーダが<b>真である</b>のではない。</p><p>このことも、「煩雑（重さ）という難点のために」という句によって述べられている。ブッダなどの聖典と同じになるので、反対の意味を表す転義によって、「<b>軽さ</b>という難点のために」という意味である。それゆえ、人の作であれば、ヴェーダは仏典と同じになるだけである。よって、支えとなる帰謬論証は、しっかり立っている。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>gaurava は「重さ」で、論理学では「煩雑さ」のことですが、日常語では「重々しさ、尊さ」です。著者は、マドヴァの句を皮肉として読みかえます。人の作だとすると、ヴェーダは<b>重みを失う</b>、と。</p></div>
+<details class="nd-comm"><summary>注釈『ニヤーヤディーパ』原文（電子テキストの自動変換・未校正・未訳）</summary><div lang="sa">एतदपीति ॥ बौद्धाद्यागमसाम्यमित्येतदपीत्यर्थः । लाघवदोषेण अप्रयोजकतापत्तिरुपदोषेणेत्यर्थः ॥ तत्र हेतुः बौद्धद्यागमतुल्यत्वेनेति ॥</div></details>
+</div>
+</section>
+<section id="s4" class="wrap">
+  <div class="sec-head"><span class="sec-no">4</span><h2>聖典と伝承に反する<span class="pill c">定説</span></h2><span class="sub"><span class="ia" lang="sa">श्रुत्यादिविरोधः</span> <span class="pg">pp.258–259</span> <a href="../tarkatandava-kadan.html#k1-2-20-4">科段 1.2.20.4</a></span></div>
+<div class="mula" id="b9">
+  <span class="ref">TT <a class="cx" href="../tarkatandava-kadan.html#k1-2-20-4-1">科段 1.2.20.4.1</a> <span class="pgref">p.258</span></span>
+  <p class="g"><span class="pill c">定説</span>（六）「永遠の言葉」と、聖典自身が言う</p>
+  <div class="src deva" lang="sa">किञ्च “वाचा विरूप नित्यया । श्रुतिर्वाव नित्या । अनित्या वाव स्मृतयो याश्चान्या वाचः” इत्यादिश्रुत्या -- “अनादिनिधना नित्या वागुत्सृष्टा स्वयंभुवा ।” “नित्या वेदाः समस्ताश्च शाश्वता विष्णुबुद्धिगाः” इत्यादिस्मृत्या च विरोधः॥</div>
+  <div class="tr"><p>さらに、「ヴィルーパよ、<b>永遠の言葉によって</b>［讃えよ］」、「<b>シュルティこそは永遠である</b>。永遠でないのは、伝承と、そのほかの言葉である」などの聖典と、「始まりも終わりもない、永遠の言葉が、自ら生まれた者（梵天）によって発せられた」、「すべてのヴェーダは永遠であり、とこしえであり、<b>ヴィシュヌの知のうちにある</b>」などの伝承とに、矛盾する。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>はじめの句は『リグ・ヴェーダ』（8.75.6）の詩節で、注釈は「輝きに囲まれ、雨を降らせる神のために、ヴィルーパ仙よ、永遠のヴェーダの言葉で、美しい讃歌をささげよ」と解きます。</p><p>最後の句が、著者の説の要約になっています。ヴェーダが永遠であるとは、どこかに本があることではなく、<b>神がいつも、その並びを知っている</b>ことです（第19論題）。</p></div>
+<p class="nt"><b>注</b>「<i class="ia">anityā vā na smṛtayo</i>」を、文意によって「<i class="ia">anityā vāva smṛtayo</i>」と読んだ（試読）。</p>
+<details class="nd-comm"><summary>注釈『ニヤーヤディーパ』原文（電子テキストの自動変換・未校正・未訳）</summary><div lang="sa">वेदस्य पौरुषेयत्वे तत्वनिर्णयाद्युक्तश्रुत्यादिविरोधं च बाधकमाह — किञ्चेति ॥<br> “तस्मै नूनमभिद्यवे वाचा विरूपनित्यया ।<br>वृष्णे चोदस्व सुष्ठुतिं” <br>इति मन्त्रस्यायमर्थः । अभितो द्यौः प्रकाशो यस्यासावभिद्युः तस्मा अभिद्यवे वृष्णे वर्षित्रे नूनं निश्चितम् हे विरूप नित्यया वाचा वेदलक्षणया सुष्टुतिं शोभानां<br>स्तुतिं चोदयस्व प्रेरय कुर्विति विरूपमृषिं प्रत्युच्यते ॥<br>वाक्छब्दो वागिन्द्रियेपि प्रसिद्ध इति स्पष्टां वेदविषयां श्रुतिमाह — श्रुतिरिति ॥ आदिपदेन ॥<br> “विज्ञेयं परमं ब्रह्म ज्ञापिका परमा श्रुतिः ।<br>अनादिनित्या सा तच्च” <br>इत्यादि ग्रहः । उक्तश्रुतिद्वये नानादित्वानुक्तेर्देवताधिकरणभाष्योक्तस्मृतिं चाह — अनादीति ॥ आदिनिधनवर्जितत्वेन नित्येत्यर्थः ॥<br>ननु विधिः प्रेरणा नियोग इत्यनर्थान्तरत्वाद्विध्युद्देशानां लौकिकवत् स्वतन्त्रवक्तृकत्वमेवेत्यादिचोद्यनिरासाय तत्वनिर्णयोक्तं ब्रह्माण्डपुराणवाक्यं चाह — नित्य वेदाः समस्ताश्चेति ॥ समस्तपदेन विधिभाग स्यापि गृहीतेरिति भावः— विरोध इति ॥</div></details>
+</div>
+<div class="mula" id="b10">
+  <span class="ref">TT <a class="cx" href="../tarkatandava-kadan.html#k1-2-20-4-2">科段 1.2.20.4.2</a> <span class="pgref">p.259</span></span>
+  <p class="g"><span class="pill c">定説</span>「長く続いている」という比喩ではない</p>
+  <div class="src deva" lang="sa">न चेदं वाक्यं श्रुतीनां बहुकालीनत्वादुपचरितार्थम् । वावेत्यवधारणात् । तादृशीनामपि स्मृतीनामनित्यत्वोक्तेश्च । स्मृतौ वाक्यशेषे -- “सर्गे सर्गेऽमुनैवैत उद्गीर्यन्ते तथैव च । तत्क्रमेणैव तैर्वर्णैस्तैः स्वरैरेव नान्यथा” इति क्रमाद्यव्यत्यासोक्तेश्च ॥ “तदुत्पत्तिवचश्चैव भवेद्व्यक्तिमपेक्ष्य तु” इति वेदोत्पत्तिवाक्यगतिकीर्तनाच्च । “विज्ञेयं परमं ब्रह्म ज्ञापिका परमा श्रुतिः । अनादिनित्या सा तच्च विना तां न स गम्यते” इति श्रुत्यन्तरस्थानादिनित्यशब्दयोर्ब्रह्मणि मुख्यवृत्तिः वेदे त्वमुख्येति वृत्तिद्वयापाताच्च ॥ “यावद्ब्रह्म विष्ठितं तावती वाक्” इति श्रुत्यन्तरे ब्रह्मतुल्यत्वेन सर्वदेशकालव्याप्ततयावस्थित्युक्तेश्च । एतदप्युक्तं “गौरवदोषेण” इति । श्रुत्यादिविरुद्धक्रमवैजात्यरूपगौरवेणेत्यर्थः ॥ अपौरुषेयत्वेऽनुकूलतर्कः ॥ २० ॥</div>
+  <div class="tr"><p>また、この文は、聖典が<b>長い時を経ている</b>ことをいう、比喩的な意味のものではない。（1）「こそ」（vāva）と限定しているからである。（2）同じように［長い時を経ている］伝承が、「永遠でない」と言われているからである。</p><p>（3）伝承の、文の続きに、「創造のたびに、これらは、その方によって、同じように発せられる。<b>その順序のままに、その音で、その抑揚で</b>、ほかの仕方ではなく」と、順序などが入れ替わらないことが述べられているからである。（4）「それ（ヴェーダ）が生じるという言葉は、<b>現れること</b>を指すものであろう」と、ヴェーダが生じるという文の、読み方が示されているからである。</p><p>（5）「知られるべきは最高のブラフマンであり、知らせるものは最高のシュルティである。<b>それは始まりなく永遠であり、あれもまた［そうである］</b>。それなしには、かの方は知られない」という、ほかの聖典にある「始まりなく」「永遠」の語が、ブラフマンについては本来の意味で、ヴェーダについては比喩だ、と<b>二通りの働き</b>をすることになってしまうからである。（6）「ブラフマンの広がるかぎり、言葉も広がる」という、ほかの聖典に、ブラフマンと等しく、あらゆる場所と時に行きわたっていると述べられているからである。</p><p>このことも、「煩雑という難点のために」という句によって述べられている。聖典などに反して、順序が［劫ごとに］違うとする、煩雑さのために、という意味である。人の作でないことを支える帰謬論証［終わる］。（20）</p></div>
+<div class="exp"><span class="lbl">解説</span><p>（5）は、解釈の作法による論です。一つの文の「永遠」が、神については文字通り、ヴェーダについては「とても長い」という意味だ、とは読めません。一語は、一度に一つの働きをする、というのがミーマーンサー学派以来の原則です。</p><p>（6）は『リグ・ヴェーダ』10.114.8 の句です。</p></div>
+<p class="nt"><b>注</b>「<i class="ia">upacāritārtham</i>」「<i class="ia">tadṛśīmāma 1 pi</i>」「<i class="ia">vedotpatti…</i>」などの誤記を改めた。「<i class="ia">anādinityaśabdorbrahmaṇi mukhyavittiḥ</i>」は「<i class="ia">anādinityaśabdayorbrahmaṇi mukhyavṛttiḥ</i>」。</p>
+<details class="nd-comm"><summary>注釈『ニヤーヤディーパ』原文（電子テキストの自動変換・未校正・未訳）</summary><div lang="sa">वेदस्य पौरुषेयत्व इत्यापादकानुवृत्तिर्ज्ञेया । तादृशीनां बहुकालीनानामित्यर्थः — स्मृताविति ॥ नित्या वेदा इति स्मृतावित्यर्थः — तदुत्पत्तीति ॥ स्मृतो वाक्यशेषे इत्यनुकृष्यते । नोपचरतार्थमिति साध्येन पञ्चम्यन्तनामन्वयः । तच्च ब्रह्म चानादिनित्यमित्यर्थः । न स गम्यत इति तच्छब्दस्य ब्रह्मशब्दोक्तः परमात्मेत्यर्थः — यावदिति ॥<br> “सबस्रधा महिमानः सहस्रं यावद्ब्रह्म” <br>इति श्रुतौ यस्य सहस्रं अपरिमिता महिमानः प्रत्येकमपि सहस्रधा अपरिमितविधाः । तद्ब्रह्म यावत् देशकालव्यापितया विष्टितं विशेषण स्थितं वाक्वेदवागपि ताव द्देशकालव्यापनित्युक्तेरित्यर्थः । एतदपीति ।. पौरुषेयत्वे श्रुत्यादिविरोध इत्येतदपीत्यर्थः । तव्द्यनक्ति । श्रुत्यादीति ॥</div></details>
+</div>
+</section>
+
+<footer class="wrap">
+  <p><strong>テキストについて</strong>　『タルカターンダヴァ』と『ニヤーヤディーパ』の電子テキスト（GRETIL、CC BY-NC-SA 4.0）による。編者の異読注は省いた。</p>
+  <p>和訳と解説はこのページのためにサンスクリットから作成した。この冊は刊本第1巻 pp.251–260。底本の冒頭にある注釈の一部は、前の論題のもの。</p>
+</footer>
+</main>
+<p class="bt-nav" style="font-family:'Zen Kaku Gothic New',sans-serif;font-size:.9rem;margin:1rem max(1rem,calc(50% - 23rem));padding:0;display:flex;justify-content:space-between;margin-top:2rem;margin-bottom:2rem"><a href="part19.html">← 第19冊</a><a href="index.html">目次</a><a href="part21.html">第21冊 →</a></p>
+</body>
+</html>
