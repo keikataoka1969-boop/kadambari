@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tarkatāṇḍava 図解27　湿った薪という犯人</title>
+<meta name="description" content="ヴィヤーサティールタ『タルカターンダヴァ』第3篇 第7–14論題（刊本第4巻 pp.79–138）の図解。推論をこわす「付帯条件」とは何か、二つの知識をどう結びつけるのか。隠れた変数さがしに似た、インド論理学の道具を図で示す。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Noto+Serif:wght@600;700&family=Noto+Serif+JP:wght@600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121527);--ink:light-dark(#1b1d2b,#e9e9f2);--mute:light-dark(#5b5e70,#a7a9bd);
+--ind:light-dark(#23305e,#9fb0f0);--indbg:light-dark(#23305e,#1b2347);--on:#f4f1ea;
+--saf:light-dark(#c25a12,#ff9a4d);--line:light-dark(#dcdde6,#2d3150);--soft:light-dark(#f1f2f7,#1a1e36);--pp:light-dark(#fbe9db,#3a2618);--np:light-dark(#e3e8f7,#1f2a52);--ok:light-dark(#1d6b58,#7fd1b9);--okbg:light-dark(#e1f2ec,#16342c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:"Noto Serif","Noto Serif JP",serif;line-height:1.3;margin:0 0 .5em}
+h1{font-size:clamp(30px,5vw,48px)}
+h2{font-size:clamp(22px,3vw,30px);color:var(--ind)}
+h3{font-size:18px}
+p{margin:0 0 1em;max-width:72ch}
+a{color:var(--saf)}
+i{font-style:italic}
+.dv,[lang=sa]{font-family:"Noto Serif Devanagari",serif}
+.hero{background:var(--indbg);color:var(--on);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.5rem)}
+.hero .lead{font-size:17px;color:#d9dbea}
+.hero a{color:#ffb27a}
+.nav{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;padding:12px 0 2px}
+.nav a{flex:none;color:#f4f1ea;text-decoration:none;border:1px solid #ffffff40;border-radius:20px;padding:6px 14px;font-size:14px}
+.map{background:#ffffff0d;border-radius:14px;padding:12px;margin-top:20px;overflow-x:auto}
+.map svg{display:block;width:100%;min-width:760px;height:auto}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.card{background:var(--soft);border-radius:12px;padding:18px 20px}
+.band.alt .card{background:var(--bg)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:700;color:var(--mute);font-size:13px}
+td:first-child{font-weight:700;color:var(--ind);white-space:nowrap}
+td .dv{display:block;font-size:14px;color:var(--mute);margin-top:2px}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;margin-right:4px;font-weight:500;white-space:nowrap}
+.op{background:var(--pp);color:var(--saf)}.an{background:var(--np);color:var(--ind)}.ok{background:var(--okbg);color:var(--ok)}
+.bar{display:flex;height:50px;border-radius:8px;overflow:hidden;font-size:12px;margin:14px 0 6px}
+.bar div{display:flex;align-items:center;justify-content:center;text-align:center;padding:0 4px;line-height:1.2;border-right:2px solid var(--bg)}
+.ax{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.syl{display:grid;grid-template-columns:7em 1fr;border:2px solid var(--ind);border-radius:12px;overflow:hidden;align-self:start}
+.syl div{padding:10px 14px;border-bottom:1px solid var(--line)}
+.syl div:nth-child(odd){background:var(--ind);color:var(--on);font-weight:700;font-size:14px}
+.syl div:nth-last-child(-n+2){border-bottom:0}
+.q{overflow-wrap:anywhere;font-family:"Noto Serif Devanagari",serif;font-size:18px;color:var(--ind);margin:.4em 0;line-height:1.7}
+.q small{display:block;font-family:"Noto Sans","Noto Sans JP",sans-serif;font-size:13px;color:var(--mute)}
+.note{font-size:14px;color:var(--mute)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:10px}
+.steps div{border-top:4px solid var(--saf);background:var(--soft);padding:12px 14px;border-radius:0 0 10px 10px;font-size:15px}
+.band.alt .steps div{background:var(--bg)}
+.steps b{display:block;color:var(--ind)}
+.qa{display:grid;gap:10px;margin-top:6px}
+.qa div{display:grid;grid-template-columns:3.2em 1fr;gap:10px;align-items:start;padding:10px 14px;border-radius:10px}
+.qa .Q{background:var(--pp)}.qa .A{background:var(--np)}
+.qa div>b{font-size:13px;border-radius:6px;text-align:center;padding:2px 0}
+.qa .Q>b{background:var(--saf);color:#fff}.qa .A>b{background:var(--ind);color:var(--on)}
+svg text{font-family:"Noto Sans","Noto Sans JP",sans-serif}
+.fig{overflow-x:auto}.fig svg{display:block;width:100%;height:auto}
+.fig.w svg{min-width:700px}
+.hint{display:none;font-size:12px;color:var(--mute);margin:4px 0 0}@media(max-width:720px){.hint{display:block}}
+.caveat{border-left:4px solid var(--saf);padding:8px 14px;background:var(--soft);border-radius:0 8px 8px 0;font-size:15px}
+.alt{background:var(--soft)}
+.yes{color:var(--ok);font-weight:700}.no{color:var(--saf);font-weight:700}
+.su{font-family:"Noto Serif Devanagari",serif;color:var(--ind);font-size:15px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;white-space:normal;color:var(--mute);font-weight:400;font-size:12px}.stack td:empty{display:none}.syl{grid-template-columns:5.5em 1fr}.q{font-size:16px}}
+.kd-site a{color:#ffb27a}
+.pv{border-left:4px solid var(--ok);background:var(--okbg);padding:10px 16px;border-radius:0 10px 10px 0;margin:16px 0;font-size:15px}.pv>b:first-child{display:inline-block;background:var(--ok);color:var(--bg);font-size:12px;border-radius:6px;padding:0 8px;margin-right:8px}.pv p{margin:.4em 0 0}.steps div>b:not(:first-child){display:inline}.rf{font-size:.8em;white-space:nowrap;text-decoration:none;border-bottom:1px dotted}.svgl .rf{font-size:1em}.card.lk{margin-top:14px;border-left:4px solid var(--ind);color:var(--ink);font-size:14px}
+.steps div{line-height:1.7}.card ol li{margin:.2em 0}td .rf{font-weight:400}td:first-child{white-space:normal;min-width:7em}</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="kd-site" style="display:flex;flex-wrap:wrap;gap:4px 14px;font:13px/1.6 'Noto Sans','Noto Sans JP',sans-serif;padding:8px max(5vw,16px);background:#1b2347;color:#c8cbe0"><a style="color:#ffb27a" href="index.html">Tarkatāṇḍava 図解 目次</a><span>｜</span><a style="color:#ffb27a" href="zu26.html">← 図解26</a><span>｜</span><a style="color:#ffb27a" href="zu28.html">図解28 →</a><span>｜</span><a style="color:#ffb27a" href="../tarkatandava_taiyaku/index.html">対訳</a><span>｜</span><a style="color:#ffb27a" href="../tarkatandava-kadan.html">詳しい科段</a><span>｜</span><a style="color:#ffb27a" href="https://mandana1221.github.io/brahmasiddhi/index.html#vyasatirtha">原典研究の書庫</a></nav>
+<header class="band hero"><div class="in">
+<p style="margin:0 0 .4em;font-size:14px;color:#c8cbe0">Tarkatāṇḍava 図解 27 ／ 第3篇 推論 ／ 刊本第4巻 pp.79–138 ／ 第7–14論題</p>
+<h1>湿った薪という犯人<br><span style="font-size:.5em;font-weight:600" class="dv" lang="sa">उपाधिवादः</span></h1>
+<p class="lead">火のある所には、煙がある。……ほんとうに？　真っ赤に焼けた鉄には、煙がありません。煙を出していたのは、火ではなく、<b>湿った薪</b>でした。見かけの「いつも」の裏で働いている、本当の条件。それをさがす道具が、<b>付帯条件（ウパーディ）</b>です。</p>
+<nav class="nav"><a href="#hannin">犯人の条件</a><a href="#hana">赤い花</a><a href="#okazu">おかずの問題</a><a href="#kojiki">乞食の足</a><a href="#maeato">前か、後か</a><a href="#hikiwake">一生、敵ではない</a><a href="#futatsu">二つ知っていても</a><a href="#dochira">煙か、光か</a><a href="#kie">消えた煙</a><a href="#src">典拠</a></nav>
+<div class="map"><svg viewBox="0 0 1120 118" role="img" aria-label="付帯条件とは 湿った薪→定義の争い 花と、おかず→どう傷つけるか 前か、後か→考察 二つを、一つに→論証対象にはいつも、理由にはいつもは伴わないもの"><defs><marker id="mm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffb27a"/></marker></defs><g text-anchor="middle"><a href="#hannin"><rect x="6.0" y="10" width="201.0" height="96" rx="10" fill="#c25a12" stroke="none" stroke-width="1.5"/><text x="106.5" y="40" fill="#f4f1ea" font-weight="700" font-size="16">付帯条件とは</text><text x="106.5" y="64" fill="#f4f1ea" font-size="13.0">湿った薪</text><text x="106.5" y="88" fill="#f4f1ea" font-size="12">第125冊　pp.79–88</text></a><path d="M209.0 58H228.0" stroke="#ffb27a" stroke-width="1.8" fill="none" marker-end="url(#mm)"/><a href="#hana"><rect x="231.0" y="10" width="201.0" height="96" rx="10" fill="#c25a12" stroke="none" stroke-width="1.5"/><text x="331.5" y="40" fill="#f4f1ea" font-weight="700" font-size="16">定義の争い</text><text x="331.5" y="64" fill="#f4f1ea" font-size="13.0">花と、おかず</text><text x="331.5" y="88" fill="#f4f1ea" font-size="12">第126・127冊　pp.89–107</text></a><path d="M434.0 58H453.0" stroke="#ffb27a" stroke-width="1.8" fill="none" marker-end="url(#mm)"/><a href="#maeato"><rect x="456.0" y="10" width="201.0" height="96" rx="10" fill="#c25a12" stroke="none" stroke-width="1.5"/><text x="556.5" y="40" fill="#f4f1ea" font-weight="700" font-size="16">どう傷つけるか</text><text x="556.5" y="64" fill="#f4f1ea" font-size="13.0">前か、後か</text><text x="556.5" y="88" fill="#f4f1ea" font-size="12">第128冊　pp.107–120</text></a><path d="M659.0 58H678.0" stroke="#ffb27a" stroke-width="1.8" fill="none" marker-end="url(#mm)"/><a href="#futatsu"><rect x="681.0" y="10" width="201.0" height="96" rx="10" fill="#c25a12" stroke="none" stroke-width="1.5"/><text x="781.5" y="40" fill="#f4f1ea" font-weight="700" font-size="16">考察</text><text x="781.5" y="64" fill="#f4f1ea" font-size="13.0">二つを、一つに</text><text x="781.5" y="88" fill="#f4f1ea" font-size="12">第129–132冊　pp.120–138</text></a><path d="M884.0 58H903.0" stroke="#ffb27a" stroke-width="1.8" fill="none" marker-end="url(#mm)"/><rect x="906.0" y="22" width="208.0" height="72" rx="10" fill="#ffb27a"/><text x="1010.0" y="53" fill="#1b2347" font-weight="700" font-size="8.2">論証対象にはいつも、理由にはいつもは伴わないもの</text><text x="1010.0" y="75" fill="#1b2347" font-size="12.0">第125冊 pp.79–80</text></g></svg></div><p class="hint" style="color:#c8cbe0">図は横にスクロールできます。</p>
+</div></header>
+<section class="band" id="hannin"><div class="in">
+<h2>犯人の条件</h2>
+<p>「火があるから、煙がある」。この推論をこわすものは、二つの条件をみたします <a class="rf" href="../tarkatandava_taiyaku/part125.html#b1">第125冊 b1</a>。</p>
+<div class="fig w"><svg viewBox="0 0 1000 300" role="img" aria-label="三つの囲みの図。いちばん外側に火のある所、その中に湿った薪のある所、さらに内側に煙のある所。焼けた鉄は、火のある所の中だが、湿った薪の外にある。">
+<g text-anchor="middle" font-size="15" fill="var(--ink)">
+<rect x="60" y="20" width="880" height="260" rx="22" fill="none" stroke="var(--saf)" stroke-width="3"/>
+<rect x="330" y="60" width="580" height="195" rx="18" fill="var(--pp)" stroke="var(--ok)" stroke-width="3"/>
+<rect x="520" y="112" width="360" height="120" rx="14" fill="none" stroke="var(--mute)" stroke-width="3"/>
+<text x="180" y="52" font-weight="700">火（理由）のある所</text><text x="480" y="92" font-weight="700">湿った薪（付帯条件）のある所</text><text x="700" y="144" font-weight="700">煙（論証対象）のある所</text>
+<text x="700" y="190">台所、焚き火</text><circle cx="190" cy="165" r="9" fill="var(--saf)"/><text x="190" y="200">焼けた鉄</text>
+</g></svg></div><p class="hint">図は横にスクロールできます。</p>
+<div class="grid2"><div class="card"><h3>一、論証対象にはいつも伴う</h3><p>煙のある所には、かならず湿った薪がある。</p></div><div class="card"><h3>二、理由にはいつもは伴わない</h3><p>火があっても、湿った薪のない所がある。焼けた鉄が、そうだ。</p></div></div>
+<p>アイスが売れる日には、水の事故が多い。アイスのせいではなく、暑さのせいです。いまの統計でいう「隠れた変数」に、よく似ています。</p>
+</div></section>
+
+<section class="band alt" id="hana"><div class="in">
+<h2>水晶に映る、赤い花</h2>
+<p>「ウパーディ」は、もともと、水晶のそばに置かれた<b>赤い花</b>のこと。花は、自分の赤を、透明な水晶に貸します。ウダヤナは、それなら付帯条件も、自分のもつ「いつも」を、そばの理由に貸す者でなければならない、と考えました <a class="rf" href="../tarkatandava_taiyaku/part126.html#b1">第126冊 b1</a>。</p>
+<div class="pv"><b>著者の答え</b>学問が付帯条件を説くのは、世間の言葉づかいのためではなく、<b>推論の傷を見つけるため</b>である <a class="rf" href="../tarkatandava_taiyaku/part126.html#b2">第126冊 b2</a>。</div>
+</div></section>
+
+<section class="band" id="okazu"><div class="in">
+<h2>おかずの問題</h2>
+<p>ところが、「湿った薪」と同じ形で、おかしなものも当てはまります。</p>
+<div class="tw"><table class="stack"><thead><tr><th></th><th>湿った薪</th><th>おかず</th></tr></thead><tbody>
+<tr><td>こわす相手</td><td>火から煙を知る（<b>まちがい</b>）</td><td>煙から火を知る（<b>正しい</b>）</td></tr>
+<tr><td>論証対象に伴うか</td><td>煙に、いつも伴う</td><td><b>台所に限れば</b>、火に伴う</td></tr>
+<tr><td>理由に伴うか</td><td>火に、いつもは伴わない</td><td>煙に、いつもは伴わない</td></tr>
+<tr><td>言えること</td><td>「だから、煙があるとは限らない」</td><td>「山におかずはない。だから火もない」？</td></tr>
+</tbody></table></div>
+<div class="grid2"><div class="card"><h3>『マニ』と注釈家たち</h3><p>定義を長くして、おかずを<b>追い出す</b>。すると、追い出してはいけないものまで、出ていく <a class="rf" href="../tarkatandava_taiyaku/part127.html#b3">第127冊 b3</a>。</p></div><div class="card"><h3>著者</h3><p>追い出さなくていい。当てはまるけれど、<b>弱くて効かない</b>だけだから <a class="rf" href="../tarkatandava_taiyaku/part125.html#b4">第125冊 b4</a> <a class="rf" href="../tarkatandava_taiyaku/part127.html#b4">第127冊 b4</a>。</p></div></div>
+</div></section>
+
+<section class="band alt" id="kojiki"><div class="in">
+<h2>乞食の足</h2>
+<p>「実体に限れば」という但し書きつきの条件が、どうして、但し書きのない推論をこわせるのか。著者のたとえは、軒先で一夜を頼む<b>乞食の足</b>です <a class="rf" href="../tarkatandava_taiyaku/part125.html#b4">第125冊 b4</a>。はじめは足先だけ。だんだんのばして、しまいには部屋じゅうに寝ている。</p>
+<div class="grid3"><div class="card"><h3>足先</h3><p>風には「目に見えること」が無い</p></div><div class="card"><h3>ひざ</h3><p>だから「実体であって、肌で知られる」ことも無い</p></div><div class="card"><h3>からだ</h3><p>風が実体なのは確かだから、無いのは「<b>肌で知られる</b>」のほうだ</p></div></div>
+</div></section>
+
+<section class="band" id="maeato"><div class="in">
+<h2>前か、後か</h2>
+<p>付帯条件は、推論を<b>どうやって</b>こわすのでしょう。マドヴァの二つの書は、違うことを言っているように見えます。著者の答えは、「時が違う」 <a class="rf" href="../tarkatandava_taiyaku/part128.html#b1">第128冊 b1</a> <a class="rf" href="../tarkatandava_taiyaku/part128.html#b8">第128冊 b8</a>。</p>
+<div class="fig w"><svg viewBox="0 0 1000 190" role="img" aria-label="左から右への時間の線。真ん中に意見の対立。その前は、いつもとは言えない。後は、反対の証明ができる。">
+<g text-anchor="middle" font-size="15" fill="var(--ink)"><path d="M30 105H960" stroke="var(--mute)" stroke-width="3"/><path d="M958 96L976 105L958 114Z" fill="var(--mute)"/>
+<circle cx="500" cy="105" r="12" fill="var(--saf)"/><text x="500" y="146" font-weight="700">意見が対立する</text>
+<g fill="var(--pp)" stroke="var(--ok)" stroke-width="2"><rect x="110" y="18" width="290" height="66" rx="8"/><rect x="600" y="18" width="290" height="66" rx="8"/></g>
+<text x="255" y="45" font-weight="700">遍充の欠如を知らせる</text><text x="255" y="69" font-size="14">「いつも、とは言えない」</text>
+<text x="745" y="45" font-weight="700">対抗推論を知らせる</text><text x="745" y="69" font-size="14">「ここでは、反対の結論が出る」</text>
+<text x="255" y="134" font-size="14" fill="var(--mute)">法則を立てている時</text><text x="745" y="134" font-size="14" fill="var(--mute)">法則を当てはめる時</text>
+</g></svg></div><p class="hint">図は横にスクロールできます。</p>
+</div></section>
+
+<section class="band alt" id="hikiwake"><div class="in">
+<h2>一生、敵ではない</h2>
+<div class="pv"><b>本文</b>対抗推論は、<b>一生、対抗推論でいるのではない</b> <a class="rf" href="../tarkatandava_taiyaku/part128.html#b6">第128冊 b6</a>。</div>
+<p>どちらにも支えがない間は、引き分け。どちらかに支えの論証が現れた時、そちらが勝つ。引き分けは、試合の途中のことなのです。そして、疑わしいだけの付帯条件でも、相手を<b>引き分けに持ちこむ</b>力はあります <a class="rf" href="../tarkatandava_taiyaku/part128.html#b4">第128冊 b4</a>。</p>
+</div></section>
+
+<section class="band" id="futatsu"><div class="in">
+<h2>二つ知っていても、分からない</h2>
+<p>「煙には火が伴う」「山に煙がある」。この二つを知っていれば、火が分かる。プラバーカラ派は、そう言いました。著者は、<b>たがいの便りを知らない</b>二つの認識では足りない、と答えます <a class="rf" href="../tarkatandava_taiyaku/part130.html#b3">第130冊 b3</a>。</p>
+<div class="tw"><table class="stack"><thead><tr><th></th><th>要るもの</th><th>著者の評</th></tr></thead><tbody>
+<tr><td><b>プラバーカラ派</b></td><td>二つの認識だけ</td><td>結びついていない</td></tr>
+<tr><td><b>論理学派</b></td><td>かならず<b>三番目</b>に来る、結びついた認識</td><td>順番は、決まっていない <a class="rf" href="../tarkatandava_taiyaku/part129.html#b1">第129冊 b1</a></td></tr>
+<tr><td><b>著者</b></td><td>結びついた、<b>一つの</b>認識</td><td>「火の伴う、あの煙が、この山に」</td></tr>
+</tbody></table></div>
+<p>証拠は、じゃまをされた時にあります。「<b>この山の煙は、別ものだ</b>」と思いこんだ人は、二つを知っていても、火を推論しない。止められたのは、「この煙は、あれと同じだ」という認識だった、と分かります <a class="rf" href="../tarkatandava_taiyaku/part130.html#b5">第130冊 b5</a>。</p>
+</div></section>
+
+<section class="band alt" id="dochira"><div class="in">
+<h2>煙か、光か、どちらにしても</h2>
+<p>遠くの山に、ぼうっと見えるもの。煙か、光か。決められなくても、<b>どちらにしても火はある</b> <a class="rf" href="../tarkatandava_taiyaku/part131.html#b1">第131冊 b1</a>。「どちらか」は、あいまいな言葉のようで、ある問いには、きっぱりした答えになります。</p>
+<div class="pv"><b>本文</b>重たい（煩雑だ）というだけで、確かなものが、不確かになりはしない <a class="rf" href="../tarkatandava_taiyaku/part131.html#b1">第131冊 b1</a>。</div>
+</div></section>
+
+<section class="band" id="kie"><div class="in">
+<h2>煙は、もう消えているのに</h2>
+<p>「あの時、煙があった。だから、あの時、火があった」。いま、煙はどこにもない。それでも推論はできる。火を知らせるのは、<b>煙ではなく、煙の認識</b>だからです <a class="rf" href="../tarkatandava_taiyaku/part132.html#b1">第132冊 b1</a>。</p>
+<p>推論は、物の世界ではなく、考えの世界で起こっている。それなら、「<b>もし火がなければ</b>」という、起こっていないことも、推論の材料になれるのでは？　次の図解へ続きます。</p>
+</div></section>
+
+<section class="band alt" id="src"><div class="in">
+<h2>典拠と注意</h2>
+<p>この図解は<a href="../tarkatandava_taiyaku/index.html">対訳</a>の第125–132冊（刊本第4巻 pp.79–138）をもとに、論の筋を整理したものです。逐語訳ではありません。アイスと暑さの例、乞食の足の三段の図式は訳者の補足です（湿った薪、焼けた鉄、花と水晶、おかず、乞食の足のたとえは本文・注釈の例）。</p>
+<p><b>あわせて読む</b>　<a href="zu28.html">図解28　「もし火がなければ」の力</a>、<a href="zu26.html">図解26　煙は、どうして火を裏切らないのか</a>、<a href="zu25.html">図解25　先に言ったほうが、勝つのか</a></p>
+</div></section>
+</body></html>
