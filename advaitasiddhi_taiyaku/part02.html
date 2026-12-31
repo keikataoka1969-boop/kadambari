@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Advaitasiddhi 対訳（二）第一の定義：有でも非有でもないこと</title>
+<meta name="description" content="マドゥスーダナ・サラスヴァティー『アドヴァイタシッディ』第1パリッチェーダ（世界の虚偽性） 第2章（pp. 91–155）の原文・和訳・解説。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Devanagari:wght@400;600&display=swap">
+<style>
+
+/* Layout: 読み物の1カラム（約44em）。図と表は同じ幅の白いパネル。節はテキストの頁順に並べ、各節の頭に原典の頁番号を置く。 */
+:root{
+  --paper:#F2F4F6; --card:#FFFFFF; --ink:#17212B; --muted:#56616E; --line:#D3D9E0;
+  --accent:#0E6673; --accent-soft:#DCEEF0;
+  --jati:#B0432B; --jati-soft:#F8E2DB;
+  --ans:#2C7A4B; --ans-soft:#DDF0E3;
+  --gold:#8F6400; --gold-soft:#F6EBCF;
+  --band:#E5EAF0; --tz:#6A4C9C;
+  --f-display:"Gentium Book Plus","Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-body:"Gentium Book Plus","Zen Kaku Gothic New","Hiragino Sans","Yu Gothic","Noto Sans JP",serif;
+  --f-ia:"Gentium Book Plus","Noto Serif","Times New Roman",serif;
+  --measure:44em;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; --tz:#B9A2EE; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; --tz:#B9A2EE; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.9;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:var(--measure);margin-inline:auto}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.35;margin:0}
+h2{font-size:clamp(1.5rem,4.2vw,2rem);font-weight:800}
+h3{font-size:1.18rem;font-weight:800;margin-top:2.2em;margin-bottom:.5em}
+p{margin:0 0 1em}
+a{color:var(--accent)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+i,.ia{font-family:var(--f-ia)}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;color:var(--accent);font-weight:700}
+.muted{color:var(--muted)}
+.cap{font-size:.86rem;color:var(--muted);line-height:1.75}
+
+/* nav */
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line);
+  margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));
+  padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:auto;white-space:nowrap}
+nav.toc ol{list-style:none;margin:0 auto;padding:0;display:flex;gap:6px;max-width:var(--measure)}
+nav.toc a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-size:.84rem;
+  padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+nav.toc a b{font-family:var(--f-ia);color:var(--accent);font-weight:700}
+
+/* hero */
+header.hero{padding-block:44px 8px}
+.hero h1{font-size:clamp(2.3rem,8vw,3.6rem);font-weight:800;letter-spacing:.01em;margin-block:.2em .15em;font-family:var(--f-ia)}
+.hero .sub{font-family:var(--f-display);font-size:1.18rem;font-weight:600;margin-bottom:1.1em}
+.sample{display:inline-block;font-size:.8rem;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:6px;padding:2px 10px;margin-bottom:1em}
+
+section{padding-block:48px 8px;border-top:1px solid var(--line);margin-top:36px}
+section.first{border-top:0;margin-top:8px}
+.sec-head{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:baseline;margin-bottom:1em}
+.sec-no{font-family:var(--f-display);font-weight:800;font-size:2.4rem;line-height:1;color:var(--accent)}
+.sec-head .sub{grid-column:1 / -1;color:var(--muted);font-size:.92rem;margin-top:6px}
+.pg{font-family:var(--f-ia);font-size:.8rem;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:1px 7px;margin-right:6px;white-space:nowrap}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:12px;margin:0}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-width:0}
+.facts dt{font-size:.76rem;letter-spacing:.12em;color:var(--accent);font-weight:700}
+.facts dd{margin:4px 0 0;line-height:1.7}
+.facts small{color:var(--muted);font-size:.84rem}
+
+/* source text */
+.mula{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px 10px 10px 4px;padding:12px 16px;margin-block:1.2em}
+.mula .src{font-family:var(--f-ia);font-size:1.08rem;line-height:1.75}
+.mula .tr{font-size:.95rem;margin-top:6px;color:var(--ink)}
+.mula .ref{font-size:.76rem;letter-spacing:.08em;color:var(--muted);font-weight:700;display:block;margin-bottom:2px}
+.mula.sutra{border-left-color:var(--gold)}
+.mula.sutra .src{font-weight:700}
+
+/* tables */
+.tbl{overflow-x:auto;margin-block:1.2em 1.6em;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.65}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+thead th{font-size:.78rem;letter-spacing:.06em;color:var(--muted);background:var(--band);font-weight:700;white-space:nowrap}
+td.k{font-weight:700}
+td.k i{white-space:nowrap}
+td .sm{display:block;font-size:.8rem;color:var(--muted);font-weight:400}
+.tbl.min table{min-width:640px}
+tr.grp td{background:var(--band);font-weight:700;font-size:.8rem;letter-spacing:.04em}
+tr.here td{background:var(--gold-soft)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--f-ia)}
+
+/* pills */
+.pill{display:inline-block;font-size:.74rem;font-weight:700;padding:0 8px;border-radius:999px;white-space:nowrap;line-height:1.8}
+.pill.j{background:var(--jati-soft);color:var(--jati)}
+.pill.a{background:var(--ans-soft);color:var(--ans)}
+.pill.g{background:var(--gold-soft);color:var(--gold)}
+.pill.c{background:var(--accent-soft);color:var(--accent)}
+
+/* dialogue */
+.talk{display:grid;gap:10px;margin-block:1.2em}
+.talk .row{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;align-items:start}
+.talk .who{font-size:.8rem;font-weight:700;padding-top:10px;text-align:right;line-height:1.4}
+.talk .who i{display:block;font-weight:400;font-size:.78rem;color:var(--muted)}
+.talk .say{border-radius:10px;padding:10px 14px;font-size:.94rem;line-height:1.7;min-width:0}
+.talk .v .say{background:var(--accent-soft)} .talk .v .who{color:var(--accent)}
+.talk .j .say{background:var(--jati-soft)} .talk .j .who{color:var(--jati)}
+.talk .u .say{background:var(--ans-soft)} .talk .u .who{color:var(--ans)}
+@media (max-width:560px){.talk .row{grid-template-columns:minmax(0,1fr)}.talk .who{text-align:left;padding-top:0}}
+
+/* chart card */
+.karte{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);margin-block:1.2em}
+.karte div{padding:10px 14px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);min-width:0}
+.karte dt{font-size:.74rem;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.karte dt i{color:var(--accent);font-weight:700;margin-left:4px}
+.karte dd{margin:2px 0 0;font-size:.94rem;line-height:1.6}
+.karte-h{background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:10px 10px 0 0;font-weight:700;font-size:.9rem;margin-top:1.4em}
+.karte-h + .karte{border-radius:0 0 10px 10px;margin-top:0}
+
+/* figures */
+figure{margin:1.6em 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+figure .scroll{overflow-x:auto}
+figcaption{font-size:.86rem;color:var(--muted);margin-top:10px;line-height:1.75}
+figcaption b{color:var(--ink)}
+svg text{font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif}
+svg text.ia{font-family:var(--f-ia)}
+.s-ink{fill:var(--ink)} .s-muted{fill:var(--muted)} .s-acc{fill:var(--accent)} .s-jati{fill:var(--jati)} .s-ans{fill:var(--ans)} .s-gold{fill:var(--gold)}
+.s-card{fill:var(--card)} .s-paper{fill:var(--paper)} .s-accsoft{fill:var(--accent-soft)} .s-jatisoft{fill:var(--jati-soft)} .s-anssoft{fill:var(--ans-soft)} .s-goldsoft{fill:var(--gold-soft)} .s-band{fill:var(--band)}
+.st-line{stroke:var(--line)} .st-ink{stroke:var(--ink)} .st-muted{stroke:var(--muted)} .st-acc{stroke:var(--accent)} .st-jati{stroke:var(--jati)} .st-ans{stroke:var(--ans)} .st-gold{stroke:var(--gold)}
+.nofill{fill:none}
+
+/* callouts */
+.point{background:var(--gold-soft);border-radius:10px;padding:14px 18px;margin-block:1.4em}
+.point .lbl{font-size:.76rem;letter-spacing:.12em;font-weight:700;color:var(--gold);display:block;margin-bottom:2px}
+.point p:last-child{margin:0}
+
+/* quiz */
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-block:10px}
+summary{cursor:pointer;font-weight:700}
+details p{margin:.6em 0 0;font-size:.94rem}
+
+dl.gloss{display:grid;grid-template-columns:minmax(9em,auto) minmax(0,1fr);gap:0;margin:0;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+dl.gloss dt,dl.gloss dd{padding:7px 12px;border-bottom:1px solid var(--line);margin:0}
+dl.gloss dt{font-family:var(--f-ia);font-style:italic;font-weight:700;color:var(--accent)}
+dl.gloss dd{font-size:.93rem}
+@media (max-width:520px){dl.gloss{grid-template-columns:minmax(0,1fr)}dl.gloss dt{border-bottom:0;padding-bottom:0}}
+
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:.84rem;color:var(--muted)}
+footer p{margin-bottom:.6em}
+.vprose{font-weight:400;font-style:normal}
+.vind{display:inline-block;padding-left:2.5em}
+
+
+html,body{margin:0}
+body{overflow-x:clip}
+.mula .src.deva{font-family:"Noto Serif Devanagari","Sanskrit Text","Mangal",serif;font-size:1.12rem;line-height:2.05;overflow-wrap:anywhere}
+.mula.sutra .src.deva{font-weight:600}
+.mula .tr{font-size:.98rem;line-height:1.95;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.mula .exp{margin-top:12px;padding:12px 14px;background:var(--band);border-radius:8px;font-size:.92rem;line-height:1.9}
+.mula .exp .lbl{display:inline-block;font-size:.74rem;letter-spacing:.12em;font-weight:700;color:var(--accent);margin-bottom:4px}
+.mula .exp p{margin:0 0 .7em}
+.mula .exp p:last-child{margin-bottom:0}
+.mula .exp .stk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .stk .lbl{color:var(--gold)}
+.mula .exp .chk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .chk .lbl{color:var(--accent)}
+.mula .nt{font-size:.82rem;color:var(--muted);margin-top:6px;line-height:1.7}
+.mula .nt::before{content:"注　";font-weight:700;color:var(--gold)}
+.mula .ref{font-family:var(--f-ia)}
+.hero .deva-title{font-family:"Noto Serif Devanagari",serif;font-size:clamp(1.4rem,5vw,2rem);color:var(--accent);margin:0}
+.tbl td a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:10px;margin-block:1em}
+.howto div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.9rem;line-height:1.7}
+.howto b{display:block;font-size:.76rem;letter-spacing:.1em;color:var(--accent)}
+
+
+.mula.sutra .src.ia.vi,.mula .src.ia.vi{font-weight:400;font-style:italic;font-size:.98rem;color:var(--muted);line-height:1.7;margin-top:4px;overflow-wrap:anywhere}
+.kno{font-family:var(--f-ia);font-size:.72rem;font-style:normal;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:4px;padding:0 6px;margin:0 4px;white-space:nowrap}
+.mula .tr p,.mula .exp p{margin:0 0 .6em}
+.mula .tr p:last-child{margin-bottom:0}
+.sub-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+h5.sub-h{font-family:var(--f-display);font-size:.95rem;font-weight:700;margin:1.5em 0 .35em;color:var(--ink-2,var(--ink))}
+.kada ol{list-style:none;margin:0;padding-left:1.1em;border-left:1px solid var(--line)}
+.kada > ol{padding-left:0;border-left:0}
+.kada li{margin:.15em 0;line-height:1.6}
+.kada a{color:var(--ink);text-decoration:none}
+.kada a:hover{color:var(--accent);text-decoration:underline}
+.kada .n{font-family:var(--f-ia);font-size:.82rem;font-weight:700;color:var(--accent);margin-right:.5em}
+.kada .s{font-family:var(--f-ia);font-size:.8rem;font-style:italic;color:var(--muted);margin-left:.5em}
+.kada li.l1{margin-top:.7em}
+.kada li.l1 > a{font-weight:700}
+.kada details > summary{cursor:pointer;color:var(--muted);font-size:.9rem;margin-bottom:.4em}
+h4.sub-h{font-family:var(--f-display);font-size:1.02rem;font-weight:800;margin:1.8em 0 .4em;color:var(--ink)}
+.sub-h .snum{font-family:var(--f-ia);font-size:.85rem;font-weight:700;color:var(--accent)}
+.sub-h .sk{font-family:var(--f-ia);font-size:.85rem;font-weight:400;color:var(--muted)}
+.chapter-band{text-align:center;padding-block:64px 24px}
+.chapter-band .ch-title{font-size:clamp(1.9rem,6vw,2.6rem);margin-top:.2em}
+.mula .exp .stk.first{margin-top:0;padding-top:0;border-top:0}
+.point.stk-pt .lbl{color:var(--accent)}
+.mula .exp .stk.pv3 .lbl{color:var(--ans)}
+.mula .exp .stk.pv3 p{margin:0}
+.mula .exp .stk.tz .lbl,.howto b.tzb{color:var(--tz)}
+.mula .exp .stk.tz p{margin:0 0 .5em}
+.mula .exp .stk.tz p:last-child{margin-bottom:0}
+.mula .exp .stk.tz b{color:var(--tz);font-weight:700}
+.tznote{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--tz);border-radius:10px;padding:12px 16px;margin-top:1.2em;font-size:.92rem;line-height:1.85}
+.tznote h3{margin-top:0;color:var(--tz);font-size:1.05rem}
+.tznote ul{margin:.3em 0 0;padding-left:1.2em}
+.tznote li{margin-bottom:.35em}
+nav.toc a.chp{background:var(--accent);color:var(--card);border-color:var(--accent);font-weight:700}
+
+
+/* additions for the Tattvasaṃgraha page */
+.mula .tr blockquote.q{margin:.5em 0 .6em 1.2em;padding:2px 0 2px 12px;border-left:2px solid var(--line);color:var(--ink)}
+.mula .tr blockquote.q p{margin:0 0 .3em}
+.mula .tr p.cl{margin-top:-.3em}
+.mula .tr ol.lab{list-style:none;margin:.4em 0;padding:0 0 0 2.6em}
+.mula .tr ol.lab li{position:relative;margin:.2em 0}
+.mula .tr ol.lab li>.n{position:absolute;left:-2.6em;width:2.4em;text-align:right;color:var(--muted)}
+.mula .tw{overflow-x:auto;max-width:100%;margin:.5em 0}
+.mula .tr,.mula .exp{min-width:0;overflow-wrap:anywhere}
+.mula table.trt{width:auto;font-size:.86rem;border-collapse:collapse}
+.mula table.trt td{padding:2px 10px;border-bottom:0}
+.mula table.trt td.br{border-right:1px solid var(--line)}
+.mula table.trt td.bt{border-top:1px solid var(--line)}
+.mula table.trt td.bl{border-left:1px solid var(--line)}
+.mula table.trt td.ac{text-align:center} .mula table.trt td.ar{text-align:right}
+.mula .exp p{margin:0 0 .4em;line-height:1.85}
+.mula .exp p:last-child{margin-bottom:0}
+.mula :target{background:var(--gold-soft);border-radius:4px}
+.mula .ref a{color:var(--muted)}
+.mula .tr blockquote.trv,.mula .tr .vn{all:unset}
+
+
+.rel{border-left:4px solid var(--gold)}.rel ul{margin:4px 0 0;padding-left:1.2em}.rel li{margin:.25em 0}.rel .kk{font-size:.74rem;font-weight:700;color:var(--gold);margin-right:.5em;white-space:nowrap}.srel{grid-column:1/-1;margin:0 0 18px;padding:10px 14px;background:var(--band);border-left:4px solid var(--gold);border-radius:8px;font-size:.9rem;line-height:1.8}.srel b{color:var(--gold);font-size:.78rem;letter-spacing:.1em;margin-right:.6em}
+.nd-comm{margin-top:10px;border-top:1px dashed var(--line);padding-top:6px}.nd-comm summary{cursor:pointer;font-size:.8rem;color:var(--muted);font-weight:700}
+.nd-comm div{font-family:"Noto Serif Devanagari",serif;font-size:.92rem;line-height:1.85;color:var(--muted);margin-top:6px;overflow-wrap:anywhere}
+.nt{font-size:.82rem;color:var(--muted);line-height:1.7;margin:8px 0 0}.nt b{margin-right:.5em}
+.mula .g{font-size:.86rem;font-weight:700;margin:0 0 6px;line-height:1.6}.mula .g .pill{margin-right:6px}
+.mula .src{overflow-wrap:anywhere}.exp.uda p{line-height:1.9;overflow-wrap:anywhere}.nt i{overflow-wrap:anywhere}
+.sec-head .pill{margin-left:.4em;vertical-align:3px}
+.dev,.sub,h1,h2,p{overflow-wrap:anywhere}
+.mula,main section{scroll-margin-top:62px}
+</style>
+</head>
+<body>
+<p class="bt-nav" style="font-family:'Zen Kaku Gothic New',sans-serif;font-size:.9rem;margin:1rem max(1rem,calc(50% - 23rem));padding:0"><a href="index.html">対訳の目次</a>　｜　<a href="../advaitasiddhi-kadan.html#k1-2">目次と詳しい科段</a>　｜　<a href="../nyayamrta_taiyaku/part01.html">『ニヤーヤームリタ』の対応章</a>　｜　<a href="../index.html">資料一覧</a></p>
+<nav class="toc" aria-label="目次"><ol><li><a href="#intro">入口</a></li><li><a href="#map">全体の地図</a></li><li><a href="#kada">科段</a></li><li><a href="#s1"><b>1</b>相手の論難</a></li><li><a href="#s2"><b>2</b>矛盾はない</a></li><li><a href="#s3"><b>3</b>残る論難への答え</a></li></ol></nav>
+<header class="hero wrap">
+  <div class="eyebrow">不二一元論の答えを読む</div>
+  <h1>Advaitasiddhi 対訳（二）</h1>
+  <p class="deva-title" lang="sa">अद्वैतसिद्धिः — सामान्यतो मिथ्यात्वानुमानसाध्य-हेतुस्वरूपविचारः</p>
+  <p class="sub">マドゥスーダナ・サラスヴァティー『アドヴァイタシッディ』を、原文・和訳でテキスト順に読む</p>
+  <span class="sample">分冊2　第一の定義：有でも非有でもないこと（第1パリッチェーダ（世界の虚偽性） 第2章・pp. 91–155）</span>
+  <p>「虚偽」とは何か。第一の答えは、<strong>有でもなく、非有でもないこと</strong>です。相手はすぐに噛みつきます。有でなければ非有、非有でなければ有。両方を否定するのは矛盾ではないか。著者の答えは、「有」と「非有」の意味を定めなおすことでした。</p>
+  <p style="font-size:.92rem">『ニヤーヤームリタ』の対応章：<a href="../nyayamrta-kadan.html#k1-1">1.1 虚偽性の定義</a>（<a href="../nyayamrta_taiyaku/part01.html#b1">対訳</a>）</p>
+</header>
+<main>
+<section id="intro" class="first wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">まず30秒で</h2></div>
+  <dl class="facts">
+    <div><dt>本文</dt><dd>Madhusūdana Sarasvatī（マドゥスーダナ・サラスヴァティー）『アドヴァイタシッディ』（AS）<br><small>16世紀ごろの不二一元論の学匠。書名は「不二の確立」。マドヴァ派のヴィヤーサティールタ『ニヤーヤームリタ』の批判に、ほぼ章ごとに答える</small></dd></div>
+    <div><dt>底本</dt><dd>『ニヤーヤームリタ』と諸註を併せて組んだ刊本（<i>Nyāyāmṛtādvaitasiddhī</i>）の OCR から、本文だけを抜き出して校訂したテキスト<br><small>誤読が残っている可能性がある。刊本の画像と照合したのは一部の頁だけ。引用の際は刊本を確認してください</small></dd></div>
+    <div><dt>和訳</dt><dd>このページのためにサンスクリットから訳したもの<br><small>［　］は訳者の補い、（　）は言い換え・原語。【反論】【答え】は対論の話者の区別。註釈は参照していない。推定で読んだ箇所は、注に「試読」と記した</small></dd></div>
+    <div><dt>話者</dt><dd>【反論】は『ニヤーヤームリタ』の側、【答え】は著者（不二論）<br><small>『ニヤーヤームリタ』の対訳とは、立場が逆になる</small></dd></div>
+    <div><dt>この対訳</dt><dd>15の段<br><small>論の切れ目で分けた。本文は省略していない</small></dd></div>
+  </dl>
+  <h3>このページの読み方</h3>
+  <div class="howto">
+    <div><b>番号</b>「文」は、章ごとに本文の文へ順に付けた番号（0から始まる）。頁は、層別の刊本（『ニヤーヤームリタ』と諸註を併せた版）の頁。「科段」は<a href="../advaitasiddhi-kadan.html#k1-2">詳しい科段</a>の同じ箇所へのリンク</div>
+    <div><b>対応</b>「『ニヤーヤームリタ』との対応」は、著者が答えている、または引いている相手の箇所へのリンク。相手の対訳の側からも、ここへ戻れる</div>
+    <div><b>解説</b>灰色の欄。論の流れ、術語、典拠を短く説明した</div>
+  </div>
+</section>
+<section id="map" class="wrap"><div class="sec-head"><h2 style="grid-column:1/-1">全体の地図</h2></div>
+  <div class="tbl"><table><thead><tr><th>節</th><th>見出し</th><th>頁</th><th>内容</th></tr></thead><tbody><tr><td class="num">1</td><td class="k"><a href="#s1">相手の論難</a></td><td class="num">pp. 91–96</td><td class="sm">三つの解釈の区別・第一解は既成の論証、第二解は自己矛盾・別のことの論証・喩例の不備・答え：二つの属性という第二解に、過失はない</td></tr><tr><td class="num">2</td><td class="k"><a href="#s2">矛盾はない</a></td><td class="num">pp. 96–99</td><td class="sm">矛盾の三つの可能性：互いの欠如そのもの、互いの欠如を遍充する、互いの欠如に遍充される・第一でない：「有」は三時にわたって否定されないこと、「非有」はどこにも有として認識されないこと・論証対象は、「三時に否定されないものとは異なりながら、どこかの基体に有として認識されること」に帰着する・だから貝の銀にも論証対象は備わり、矛盾もないなど</td></tr><tr><td class="num">3</td><td class="k"><a href="#s3">残る論難への答え</a></td><td class="num">pp. 103–155</td><td class="sm">「世界はブラフマンのように、有性がなくても有を自体とする」という論難：ただ一つの有がすべてに随伴するとすれば足り、世界の一つ一つを有とする根拠がない・別の形：有と異なり、かつ、非有と異なること、という二つの差異を論証対象とする・「非有と異なることは既に認められているので、一部が既成の論証だ」という論難：二つを合わせた認識が目的である・まったくの非有には「見られるものであること」がないので、二つを合わせてはじめて理由の根拠となるなど</td></tr></tbody></table></div>
+</section>
+<section id="kada" class="wrap kada"><div class="sec-head"><h2 style="grid-column:1/-1">この冊の科段</h2><span class="sub">項目をクリックすると、本文のその箇所へ移る</span></div>
+  <details open><summary>科段を開く／閉じる</summary><ol><li class="l1"><a href="#s1"><span class="n">1</span>相手の論難</a><ol><li class="l2"><a href="#b1">三つの解釈の区別</a></li><li class="l2"><a href="#b2">第一解は既成の論証、第二解は自己矛盾・別のことの論証・喩例の不備</a></li><li class="l2"><a href="#b3">答え：二つの属性という第二解に、過失はない</a></li></ol></li><li class="l1"><a href="#s2"><span class="n">2</span>矛盾はない</a><ol><li class="l2"><a href="#b4">矛盾の三つの可能性：互いの欠如そのもの、互いの欠如を遍充する、互いの欠如に遍充される</a></li><li class="l2"><a href="#b5">第一でない：「有」は三時にわたって否定されないこと、「非有」はどこにも有として認識されないこと</a></li><li class="l2"><a href="#b5">論証対象は、「三時に否定されないものとは異なりながら、どこかの基体に有として認識されること」に帰着する</a></li><li class="l2"><a href="#b6">だから貝の銀にも論証対象は備わり、矛盾もない</a></li><li class="l2"><a href="#b7">第二でない：貝の銀には有性がないが、非有性もない</a></li><li class="l2"><a href="#b8">第三は、矛盾をもたらさない：牛性と馬性は互いの欠如に遍充されるが、駱駝には両方ともない</a></li></ol></li><li class="l1"><a href="#s3"><span class="n">3</span>残る論難への答え</a><ol><li class="l2"><a href="#b9">「世界はブラフマンのように、有性がなくても有を自体とする」という論難：ただ一つの有がすべてに随伴するとすれば足り、世界の一つ一つを有とする根拠がない</a></li><li class="l2"><a href="#b10">別の形：有と異なり、かつ、非有と異なること、という二つの差異を論証対象とする</a></li><li class="l2"><a href="#b11">「非有と異なることは既に認められているので、一部が既成の論証だ」という論難：二つを合わせた認識が目的である</a></li><li class="l2"><a href="#b12">まったくの非有には「見られるものであること」がないので、二つを合わせてはじめて理由の根拠となる</a></li><li class="l2"><a href="#b13">第三解（有性の非存在をもちつつ非有性の非存在をもつこと）も、正しい</a></li><li class="l2"><a href="#b14">「どこにも知られていない」という論難：兎と角の場合とは違い、貝の銀に知られている</a></li><li class="l2"><a href="#b15">ブラフマンには過大適用されない：有を自体とし、また、非存在という属性の基体でもないから</a></li></ol></li></ol></details>
+</section>
+
+<section id="s1" class="wrap"><div class="sec-head"><span class="sec-no">1</span><h2>相手の論難</h2><span class="sub"><span class="pg">pp. 91–96</span></span></div>
+<div class="mula" id="b1">
+  <span class="ref">AS 1.2 文0　<a class="cx" href="../advaitasiddhi-kadan.html#k1-2-1-1">科段 1.2.1.1</a> <span class="pgref">pp. 91–92</span></span>
+  <p class="g"><span class="pill g">反論</span>三つの解釈の区別</p>
+  <div class="src deva" lang="sa">ननु—किमिदं मिथ्यात्वं साध्यते? न तावद् “मिथ्याशब्दोऽनिर्वचनीयतावचनः” इति पञ्चपादिकावचनात् सदसत्त्वानधिकरणत्वरूपमनिर्वाच्यत्वम्; तद्धि किम्—असत्त्वविशिष्टसत्त्वाभावः? उत सत्त्वात्यन्ताभावासत्त्वात्यन्ताभावरूपं धर्मद्वयम्? आहोस्वित् सत्त्वात्यन्ताभाववत्त्वे सत्यसत्त्वात्यन्ताभावरूपं विशिष्टम्? नाद्यः;</div>
+  <div class="tr"><p>【反論】この、論証される虚偽性とは、何か。まず、「虚偽の語は、言い表せないことをいう」という『パンチャパーディカー』の言葉から、有と非有の基体でないこと、という形の、言い表せないことではない。というのも、それは、［1］非有性に限定された有性の非存在なのか、それとも、［2］有性の絶対的非存在と、非有性の絶対的非存在という、二つの属性なのか、あるいは、［3］有性の絶対的非存在をもちつつ、非有性の絶対的非存在をもつという、限定されたものなのか。第一ではない。</p></div>
+<div class="exp uda"><span class="lbl">『ニヤーヤームリタ』との対応</span><p>〔関連〕<a href="../nyayamrta_taiyaku/part02.html#b2">第2冊「第一の定義の検討」</a>（1.1章。三つの解釈を問う箇所）</p></div>
+</div>
+<div class="mula" id="b2">
+  <span class="ref">AS 1.2 文1　<a class="cx" href="../advaitasiddhi-kadan.html#k1-2-1-2">科段 1.2.1.2</a> <span class="pgref">pp. 92–96</span></span>
+  <p class="g"><span class="pill g">反論</span>第一解は既成の論証、第二解は自己矛盾・別のことの論証・喩例の不備</p>
+  <div class="src deva" lang="sa">सत्त्वमात्राधारे जगत्यसत्त्वविशिष्टसत्त्वानभ्युपगमात्, विशिष्टाभावसाधने सिद्धसाधनात्, न द्वितीयः; सत्त्वासत्त्वयोरेकाभावेऽपरसत्त्वावश्यकत्वेन व्याघातात्, निर्धर्मकब्रह्मवत् सत्त्वराहित्येऽपि सद्रूपत्वेनामिथ्यात्वोपपत्त्याऽर्थान्तराच्च, शुक्तिरूप्येऽबाध्यत्वरूपसत्त्वव्यतिरेकस्य सत्त्वेन बाध्यत्वरूपासत्त्वस्य व्यतिरेकासिद्ध्या साध्यवैकल्याच्च, अत एव न तृतीयः;</div>
+  <div class="tr"><p>ただ有性だけの基体である世界に、非有性に限定された有性は、認められていないので、［その］限定されたものの非存在を論証するなら、既成のものの論証だからである。第二でもない。有性と非有性の、一方がないとき、他方があるのは必然なので、矛盾するからである。また、属性をもたないブラフマンのように、有性を欠いていても、有を自体とすることによって、虚偽でないことが成り立つので、別のことの論証になるからである。また、貝の銀には、否定されないことという形の有性の欠如はあっても、否定されることという形の非有性の欠如は成立しないので、［喩例が］論証対象を欠くからである。まさにそれゆえに、第三でもない。</p></div>
+<div class="exp uda"><span class="lbl">『ニヤーヤームリタ』との対応</span><p>〔関連〕<a href="../nyayamrta_taiyaku/part02.html#b3">第2冊「第一解：有と無との結合体の否定なら、すでに認めていることの論証になる」</a>から<a href="../nyayamrta_taiyaku/part02.html#b6">第2冊「喩例にも論証対象が欠ける」</a>まで（1.1章。第一解と第二解を退ける箇所）</p></div>
+</div>
+<div class="mula" id="b3">
+  <span class="ref">AS 1.2 文2　<a class="cx" href="../advaitasiddhi-kadan.html#k1-2-2">科段 1.2.2</a> <span class="pgref">p. 96</span></span>
+  <p class="g"><span class="pill c">自説</span>答え：二つの属性という第二解に、過失はない</p>
+  <div class="src deva" lang="sa">पूर्ववद् व्याघातात्, अर्थान्तरात्, साध्यवैकल्याच्चेति—चेत्, मैवम्; सत्त्वात्यन्ताभावासत्त्वात्यन्ताभावरूपधर्मद्वयविवक्षायां दोषाभावात् ।</div>
+  <div class="tr"><p>前と同じように、矛盾するからであり、別のことの論証だからであり、論証対象を欠くからである、と。【答え】そうではない。有性の絶対的非存在と、非有性の絶対的非存在という、二つの属性を意図するとき、過失はないからである。</p></div>
+<div class="exp uda"><span class="lbl">『ニヤーヤームリタ』との対応</span><p>〔関連〕<a href="../nyayamrta_taiyaku/part02.html#b7">第2冊「第三解：結合体としても同じ難点がある」</a>（1.1章。第三解を退ける箇所）</p></div>
+</div>
+</section>
+
+<section id="s2" class="wrap"><div class="sec-head"><span class="sec-no">2</span><h2>矛盾はない</h2><span class="sub"><span class="pg">pp. 96–99</span></span></div>
+<div class="mula" id="b4">
+  <span class="ref">AS 1.2 文3　<a class="cx" href="../advaitasiddhi-kadan.html#k1-2-2-1">科段 1.2.2.1</a> <span class="pgref">p. 96</span></span>
+  <p class="g"><span class="pill c">答え</span>矛盾の三つの可能性：互いの欠如そのもの、互いの欠如を遍充する、互いの欠如に遍充される</p>
+  <div class="src deva" lang="sa">नच व्याहतिः; सा हि सत्त्वासत्त्वयोः परस्परविरहरूपतया वा? परस्परविरहव्यापकतया वा? परस्परविरहव्याप्यतया वा? तत्र नाद्यः; तदनङ्गीकारात् ।</div>
+  <div class="tr"><p>また、矛盾もない。というのも、それ（矛盾）は、［1］有性と非有性が、互いの欠如そのものであることによるのか、［2］互いの欠如を遍充するものであることによるのか、［3］互いの欠如に遍充されるものであることによるのか。そのうち、第一ではない。それは、認められていないからである。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>二つのものを両方とも否定して矛盾になるのは、どういう場合か。著者は三つに分けます。［1］「有の欠如＝非有」なら、両方の否定は矛盾です。［2］「有がなければ必ず非有がある」でも、矛盾です。［3］「有があれば非有がない」だけなら、両方がないことは可能です。</p></div>
+</div>
+<div class="mula" id="b5">
+  <span class="ref">AS 1.2 文4–5　<a class="cx" href="../advaitasiddhi-kadan.html#k1-2-2-1-1">科段 1.2.2.1.1</a> <span class="pgref">p. 97</span></span>
+  <p class="g"><span class="pill c">答え</span>第一でない：「有」は三時にわたって否定されないこと、「非有」はどこにも有として認識されないこと</p>
+  <p class="g"><span class="pill c">自説</span>論証対象は、「三時に否定されないものとは異なりながら、どこかの基体に有として認識されること」に帰着する</p>
+  <div class="src deva" lang="sa">तथा ह्यत्र त्रिकालाबाध्यत्वरूपसत्त्वव्यतिरेको नासत्त्वम्, किंतु क्वचिदप्युपाधौ सत्त्वेन प्रतीयमानत्वानधिकरणत्वम्; तद्व्यतिरेकश्च साध्यत्वेन विवक्षितः । तथाच त्रिकालाबाध्यविलक्षणत्वे सति क्वचिदप्युपाधौ सत्त्वेन प्रतीयमानत्वरूपं साध्यं पर्यवसितम् ।</div>
+  <div class="tr"><p>すなわち、ここで、三時にわたって否定されないこと、という形の有性の欠如が、非有性なのではない。そうではなく、［非有性とは］どこかの基体に、有として認識されることの、基体でないことである。そして、それの欠如が、論証対象として意図されている。そうすると、三時にわたって否定されないものと異なりながら、どこかの基体に有として認識されること、という形の論証対象に、帰着する。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>本書で最も重要な定義の一つです。「有」は、けっして打ち消されないこと。「非有」は、一度も有るように見えないこと。兎の角は後者です。すると、その中間に、<strong>有るように見えるが、いずれ打ち消されるもの</strong>の場所が開けます。貝の銀も、世界も、そこにあるというのです。</p></div>
+</div>
+<div class="mula" id="b6">
+  <span class="ref">AS 1.2 文6–7　<a class="cx" href="../advaitasiddhi-kadan.html#k1-2-2-1-2">科段 1.2.2.1.2</a> <span class="pgref">pp. 97–98</span></span>
+  <p class="g"><span class="pill c">答え</span>だから貝の銀にも論証対象は備わり、矛盾もない</p>
+  <div class="src deva" lang="sa">एवं च सति न शुक्तिरूप्ये साध्यवैकल्यमपि; बाध्यत्वरूपासत्त्वव्यतिरेकस्य साध्याप्रवेशात् । नापि व्याघातः; परस्परविरहरूपत्वाभावात् ।</div>
+  <div class="tr"><p>そして、そうであれば、貝の銀に論証対象が欠けることもない。否定されることという形の非有性の欠如は、論証対象に入っていないからである。矛盾もない。互いの欠如そのものではないからである。</p></div>
+</div>
+<div class="mula" id="b7">
+  <span class="ref">AS 1.2 文8　<a class="cx" href="../advaitasiddhi-kadan.html#k1-2-2-1-3">科段 1.2.2.1.3</a> <span class="pgref">pp. 98–99</span></span>
+  <p class="g"><span class="pill c">答え</span>第二でない：貝の銀には有性がないが、非有性もない</p>
+  <div class="src deva" lang="sa">अत एव न द्वितीयोऽपि; सत्त्वाभाववति शुक्तिरूप्ये विवक्षितासत्त्वव्यतिरेकस्य विद्यमानत्वेन व्यभिचारात् ।</div>
+  <div class="tr"><p>まさにそれゆえに、第二でもない。有性の非存在をもつ貝の銀に、意図された非有性の欠如が存在するので、［「有性がなければ非有性がある」という遍充は］逸脱するからである。</p></div>
+</div>
+<div class="mula" id="b8">
+  <span class="ref">AS 1.2 文9　<a class="cx" href="../advaitasiddhi-kadan.html#k1-2-2-1-4">科段 1.2.2.1.4</a> <span class="pgref">p. 99</span></span>
+  <p class="g"><span class="pill c">答え</span>第三は、矛盾をもたらさない：牛性と馬性は互いの欠如に遍充されるが、駱駝には両方ともない</p>
+  <div class="src deva" lang="sa">नापि तृतीयः; तस्य व्याघाताप्रयोजकत्वात्, गोत्वाश्वत्वयोः परस्परविरहव्याप्यत्वेऽपि तदभावयोरुष्ट्रादावेकत्र सहोपलम्भात् ॥</div>
+  <div class="tr"><p>第三でもない。それは、矛盾をもたらさないからである。牛性と馬性とは、互いの欠如に遍充されるものであっても、それらの非存在は、駱駝などの一つのところに、ともに認識されるからである。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>牛なら馬ではなく、馬なら牛ではない。だが、駱駝は牛でも馬でもありません。両方の否定が矛盾しない、分かりやすい例です。</p></div>
+</div>
+</section>
+
+<section id="s3" class="wrap"><div class="sec-head"><span class="sec-no">3</span><h2>残る論難への答え</h2><span class="sub"><span class="pg">pp. 103–155</span></span></div>
+<div class="mula" id="b9">
+  <span class="ref">AS 1.2 文10–11　<a class="cx" href="../advaitasiddhi-kadan.html#k1-2-2-2">科段 1.2.2.2</a> <span class="pgref">pp. 103–105</span></span>
+  <p class="g"><span class="pill c">答え</span>「世界はブラフマンのように、有性がなくても有を自体とする」という論難：ただ一つの有がすべてに随伴するとすれば足り、世界の一つ一つを有とする根拠がない</p>
+  <div class="src deva" lang="sa">यत्तु - निर्धर्मकस्य ब्रह्मणः सत्त्वराहित्येऽपि सद्रूपत्ववत् प्रपञ्चस्य सद्रूपत्वेनामिथ्यात्वोपपत्त्याऽर्थान्तरमुक्तम्, तन्न; एकेनैव सर्वानुगतेन सर्वत्र सत्प्रतीत्युपपत्तौ ब्रह्मवत् प्रपञ्चस्य प्रत्येकं सत्स्वभावताकल्पने मानाभावात् । अनुगतव्यवहाराभावप्रसङ्गाच्च ॥</div>
+  <div class="tr"><p>だが、「属性をもたないブラフマンが、有性を欠いていても、有を自体とするように、世界も、有を自体とすることによって、虚偽でないことが成り立つので、別のことの論証になる」と［相手が］述べたことは、正しくない。すべてに随伴する、ただ一つのもの（ブラフマン）によって、あらゆるところで、「有る」という認識が成り立つとき、ブラフマンのように、世界の一つ一つに、有を自らの本性とすることを想定することには、根拠がないからである。また、［そのように想定すれば］共通の言語活動がないことに、なってしまうからである。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>壺も布も「有る」と言えるのは、背後の一つの有が透けて見えているからだ、という考えです。個々のものが別々に有を本性とするなら、同じ「有る」という言葉でまとめられる理由がなくなります。</p></div>
+<div class="exp uda"><span class="lbl">『ニヤーヤームリタ』との対応</span><p>〔関連〕<a href="../nyayamrta_taiyaku/part02.html#b4">第2冊「第二解：二つの非存在とすると自己矛盾する」</a>（1.1章。「有性を欠いても有を自体とするので、虚偽でないことが成り立つ」という論難）</p></div>
+</div>
+<div class="mula" id="b10">
+  <span class="ref">AS 1.2 文12–13　<a class="cx" href="../advaitasiddhi-kadan.html#k1-2-2-3">科段 1.2.2.3</a> <span class="pgref">pp. 106–107</span></span>
+  <p class="g"><span class="pill c">自説</span>別の形：有と異なり、かつ、非有と異なること、という二つの差異を論証対象とする</p>
+  <div class="src deva" lang="sa">सत्प्रतियोगिकासत्प्रतियोगिकभेदद्वयं वा साध्यम् । तथाचोभयात्मकत्वेऽन्यतरात्मकत्वे वा तादृग्भेदासंभवेन ताभ्यामर्थान्तरतानवकाशः ।</div>
+  <div class="tr"><p>あるいは、有を反対項とする差異と、非有を反対項とする差異との、二つが、論証対象である。そうすると、［世界が有と非有の］両方を本質とする場合でも、いずれか一方を本質とする場合でも、そのような［二つの］差異はありえないので、それら（二つの場合）によって、別のことの論証となる余地がない。</p></div>
+</div>
+<div class="mula" id="b11">
+  <span class="ref">AS 1.2 文14　<a class="cx" href="../advaitasiddhi-kadan.html#k1-2-2-4">科段 1.2.2.4</a> <span class="pgref">pp. 107–141</span></span>
+  <p class="g"><span class="pill c">答え</span>「非有と異なることは既に認められているので、一部が既成の論証だ」という論難：二つを合わせた認識が目的である</p>
+  <div class="src deva" lang="sa">नच—असत्त्वव्यतिरेकांशस्यासद्भेदस्य च प्रपञ्चे सिद्धत्वेनांशतः सिद्धसाधनमिति - वाच्यम्; “गुणादिकं गुण्यादिना भिन्नाभिन्नं समानाधिकृतत्वादिति भेदाभेदवादिप्रयोगे तार्किकाद्यङ्गीकृतस्य भिन्नत्वस्य सिद्धावप्युद्देश्यप्रतीत्यसिद्धेर्यथा न सिद्धसाधनम्, तथा प्रकृतेऽपि मिलितप्रतीतेरुद्देश्यत्वाद् न सिद्धसाधनम् ।</div>
+  <div class="tr"><p>また、「非有性の欠如という部分と、非有との差異とは、世界について［われわれにも］成立しているので、部分的に、既成の論証である」と言ってもならない。「属性などは、属性をもつものなどと、異なりかつ異ならない。同じ基体をもつものだから」という、差異即無差異論者の推論式において、論理学者などが認める「異なること」は成立していても、意図された認識は成立していないので、既成の論証でないのと同じように、当面の場合も、合わせた認識が意図されているので、既成の論証ではない。</p></div>
+<div class="exp uda"><span class="lbl">『ニヤーヤームリタ』との対応</span><p>〔関連〕<a href="../nyayamrta_taiyaku/part02.html#b8">第2冊「知の対象として意図されているので無意味な限定にはならない、という弁明の検討」</a>、<a href="../nyayamrta_taiyaku/part02.html#b9">第2冊「五つの定義を退ける」文170–171</a>（1.1章。同じ「差異かつ無差異」の推論を挙げて論じる箇所）</p></div>
+</div>
+<div class="mula" id="b12">
+  <span class="ref">AS 1.2 文15　<a class="cx" href="../advaitasiddhi-kadan.html#k1-2-2-4-1">科段 1.2.2.4.1</a> <span class="pgref">pp. 141–142</span></span>
+  <p class="g"><span class="pill c">答え</span>まったくの非有には「見られるものであること」がないので、二つを合わせてはじめて理由の根拠となる</p>
+  <div class="src deva" lang="sa">यथा च तत्त्वाभेदे ”घटः कुम्भ“ इति सामानाधिकरण्यप्रतीतेरदर्शनेन मिलितसिद्धिरुद्देश्या, तथा प्रकृतेऽपि सत्त्वरहिते तुच्छे दृश्यत्वादर्शनेन मिलितस्य तत्प्रयोजकतया मिलितसिद्धिरुद्देश्येति समानम् ॥</div>
+  <div class="tr"><p>また、本質が異ならないときには、「壺は、かめである」という、同じ基体をもつという認識が見られないので、合わせた［「異なりかつ異ならない」ことの］成立が意図されるのと同じように、当面の場合も、有性を欠いた、まったくの非有には、「見られるものであること」が見られないので、合わせたものが、それをもたらすものとして、合わせた成立が意図されている、というのは、等しい。</p></div>
+<div class="exp uda"><span class="lbl">『ニヤーヤームリタ』との対応</span><p>〔関連〕<a href="../nyayamrta_taiyaku/part02.html#b10">第2冊「五つの定義を退ける」文172</a>（1.1章。相手がすでに「等しい」と認める箇所）</p></div>
+</div>
+<div class="mula" id="b13">
+  <span class="ref">AS 1.2 文16　<a class="cx" href="../advaitasiddhi-kadan.html#k1-2-2-5">科段 1.2.2.5</a> <span class="pgref">p. 143</span></span>
+  <p class="g"><span class="pill c">自説</span>第三解（有性の非存在をもちつつ非有性の非存在をもつこと）も、正しい</p>
+  <div class="src deva" lang="sa">अत एव सत्त्वात्यन्ताभाववत्त्वे सत्यसत्त्वात्यन्ताभावरूपं विशिष्टं साध्यमित्यपि साधु ।</div>
+  <div class="tr"><p>まさにそれゆえに、「有性の絶対的非存在をもちつつ、非有性の絶対的非存在をもつという形の、限定されたものが、論証対象である」というのも、正しい。</p></div>
+</div>
+<div class="mula" id="b14">
+  <span class="ref">AS 1.2 文17–18　<a class="cx" href="../advaitasiddhi-kadan.html#k1-2-2-5-1">科段 1.2.2.5.1</a> <span class="pgref">p. 143</span></span>
+  <p class="g"><span class="pill c">答え</span>「どこにも知られていない」という論難：兎と角の場合とは違い、貝の銀に知られている</p>
+  <div class="src deva" lang="sa">नच—मिलितस्य विशिष्टस्य वा साध्यत्वे तस्य कुत्राप्यप्रसिद्ध्याऽप्रसिद्धविशेषणत्वम्, प्रत्येकं सिद्ध्या मिलितस्य विशिष्टस्य वा साधने शश-शृङ्गयोः प्रत्येकं प्रसिद्ध्या शशीयशृङ्गसाधनमपि स्यादिति—वाच्यम्; तथाविधप्रसिद्धेः शुक्तिरूप्य एवोक्तत्वात् ॥</div>
+  <div class="tr"><p>また、「合わせたもの、あるいは限定されたものが、論証対象であるなら、それは、どこにも成立していないので、限定要素が知られていない［という過失がある］。一つずつ成立していることによって、合わせたもの、あるいは限定されたものを論証するなら、兎と角も、一つずつ成立しているので、兎の角の論証も、あることになる」と言ってもならない。そのような成立が、まさに貝の銀にあることが、述べられたからである。</p></div>
+<div class="exp uda"><span class="lbl">『ニヤーヤームリタ』との対応</span><p>〔関連〕<a href="../nyayamrta_taiyaku/part02.html#b11">第2冊「限定要素が別に知られていない」</a>（1.1章。「限定要素が知られていない」という論難）</p></div>
+</div>
+<div class="mula" id="b15">
+  <span class="ref">AS 1.2 文19–20　<a class="cx" href="../advaitasiddhi-kadan.html#k1-2-2-6">科段 1.2.2.6</a> <span class="pgref">pp. 144–155</span></span>
+  <p class="g"><span class="pill c">答え</span>ブラフマンには過大適用されない：有を自体とし、また、非存在という属性の基体でもないから</p>
+  <div class="src deva" lang="sa">नच—निर्धर्मकत्वाद् ब्रह्मणः सत्त्वासत्त्वरूपधर्मद्वयशून्यत्वेन तत्रातिव्याप्तिः; सद्रूपत्वेन ब्रह्मणः तदत्यन्ताभावानधिकरणत्वात् । निर्धर्मकत्वेनैवाभावरूपधर्मानधिकरणत्वाच्चेति दिक् ॥</div>
+  <div class="tr"><p>また、「ブラフマンは、属性をもたないので、有性と非有性という二つの属性を欠いており、それに過大適用する」［と言って］もならない。ブラフマンは、有を自体とするので、それ（有性）の絶対的非存在の基体ではないからである。また、まさに属性をもたないことによって、非存在という形の属性の、基体ではないからである。以上が、方向［を示したもの］である。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>属性がないなら「有性がない」という属性もない。相手の論法を、そのまま一段深く当てはめた答えです。</p></div>
+</div>
+</section>
+</main>
+<footer class="wrap"><p>和訳・解説・見出しは、このページのために作ったものです。引用の典拠は、解説に挙げたものも含めて、原典と未照合です。『ニヤーヤームリタ』との対応は、共通する字句の機械的な突き合わせと、内容とから選んだもので、網羅したものではありません。</p></footer>
+<p class="bt-nav" style="font-family:'Zen Kaku Gothic New',sans-serif;font-size:.9rem;margin:1rem max(1rem,calc(50% - 23rem));padding:0"><a href="part01.html">← 前の冊</a>　｜　<a href="part03.html">次の冊 →</a>　｜　<a href="index.html">対訳の目次</a>　｜　<a href="../advaitasiddhi-kadan.html#k1-2">目次と詳しい科段</a>　｜　<a href="../nyayamrta_taiyaku/part01.html">『ニヤーヤームリタ』の対応章</a>　｜　<a href="../index.html">資料一覧</a></p>
+</body>
+</html>
