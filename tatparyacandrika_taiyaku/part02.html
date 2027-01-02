@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tātparyacandrikā 対訳（二）</title>
+<meta name="description" content="ヴィヤーサティールタ『ターットパリヤチャンドリカー』対訳 第2冊。『バーマティー』の立てる論題を退ける（第1論題 ジジュニャーサーの論題・刊本第1巻 pp.28–37）。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Devanagari:wght@400;600&display=swap">
+<style>
+
+/* Layout: 読み物の1カラム（約44em）。図と表は同じ幅の白いパネル。節はテキストの頁順に並べ、各節の頭に原典の頁番号を置く。 */
+:root{
+  --paper:#F2F4F6; --card:#FFFFFF; --ink:#17212B; --muted:#56616E; --line:#D3D9E0;
+  --accent:#0E6673; --accent-soft:#DCEEF0;
+  --jati:#B0432B; --jati-soft:#F8E2DB;
+  --ans:#2C7A4B; --ans-soft:#DDF0E3;
+  --gold:#8F6400; --gold-soft:#F6EBCF;
+  --band:#E5EAF0; --tz:#6A4C9C;
+  --f-display:"Gentium Book Plus","Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-body:"Gentium Book Plus","Zen Kaku Gothic New","Hiragino Sans","Yu Gothic","Noto Sans JP",serif;
+  --f-ia:"Gentium Book Plus","Noto Serif","Times New Roman",serif;
+  --measure:44em;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; --tz:#B9A2EE; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; --tz:#B9A2EE; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.9;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:var(--measure);margin-inline:auto}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.35;margin:0}
+h2{font-size:clamp(1.5rem,4.2vw,2rem);font-weight:800}
+h3{font-size:1.18rem;font-weight:800;margin-top:2.2em;margin-bottom:.5em}
+p{margin:0 0 1em}
+a{color:var(--accent)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+i,.ia{font-family:var(--f-ia)}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;color:var(--accent);font-weight:700}
+.muted{color:var(--muted)}
+.cap{font-size:.86rem;color:var(--muted);line-height:1.75}
+
+/* nav */
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line);
+  margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));
+  padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:auto;white-space:nowrap}
+nav.toc ol{list-style:none;margin:0 auto;padding:0;display:flex;gap:6px;max-width:var(--measure)}
+nav.toc a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-size:.84rem;
+  padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+nav.toc a b{font-family:var(--f-ia);color:var(--accent);font-weight:700}
+
+/* hero */
+header.hero{padding-block:44px 8px}
+.hero h1{font-size:clamp(2.3rem,8vw,3.6rem);font-weight:800;letter-spacing:.01em;margin-block:.2em .15em;font-family:var(--f-ia)}
+.hero .sub{font-family:var(--f-display);font-size:1.18rem;font-weight:600;margin-bottom:1.1em}
+.sample{display:inline-block;font-size:.8rem;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:6px;padding:2px 10px;margin-bottom:1em}
+
+section{padding-block:48px 8px;border-top:1px solid var(--line);margin-top:36px}
+section.first{border-top:0;margin-top:8px}
+.sec-head{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:baseline;margin-bottom:1em}
+.sec-no{font-family:var(--f-display);font-weight:800;font-size:2.4rem;line-height:1;color:var(--accent)}
+.sec-head .sub{grid-column:1 / -1;color:var(--muted);font-size:.92rem;margin-top:6px}
+.pg{font-family:var(--f-ia);font-size:.8rem;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:1px 7px;margin-right:6px;white-space:nowrap}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:12px;margin:0}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-width:0}
+.facts dt{font-size:.76rem;letter-spacing:.12em;color:var(--accent);font-weight:700}
+.facts dd{margin:4px 0 0;line-height:1.7}
+.facts small{color:var(--muted);font-size:.84rem}
+
+/* source text */
+.mula{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px 10px 10px 4px;padding:12px 16px;margin-block:1.2em}
+.mula .src{font-family:var(--f-ia);font-size:1.08rem;line-height:1.75}
+.mula .tr{font-size:.95rem;margin-top:6px;color:var(--ink)}
+.mula .ref{font-size:.76rem;letter-spacing:.08em;color:var(--muted);font-weight:700;display:block;margin-bottom:2px}
+.mula.sutra{border-left-color:var(--gold)}
+.mula.sutra .src{font-weight:700}
+
+/* tables */
+.tbl{overflow-x:auto;margin-block:1.2em 1.6em;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.65}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+thead th{font-size:.78rem;letter-spacing:.06em;color:var(--muted);background:var(--band);font-weight:700;white-space:nowrap}
+td.k{font-weight:700}
+td.k i{white-space:nowrap}
+td .sm{display:block;font-size:.8rem;color:var(--muted);font-weight:400}
+.tbl.min table{min-width:640px}
+tr.grp td{background:var(--band);font-weight:700;font-size:.8rem;letter-spacing:.04em}
+tr.here td{background:var(--gold-soft)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--f-ia)}
+
+/* pills */
+.pill{display:inline-block;font-size:.74rem;font-weight:700;padding:0 8px;border-radius:999px;white-space:nowrap;line-height:1.8}
+.pill.j{background:var(--jati-soft);color:var(--jati)}
+.pill.a{background:var(--ans-soft);color:var(--ans)}
+.pill.g{background:var(--gold-soft);color:var(--gold)}
+.pill.c{background:var(--accent-soft);color:var(--accent)}
+
+/* dialogue */
+.talk{display:grid;gap:10px;margin-block:1.2em}
+.talk .row{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;align-items:start}
+.talk .who{font-size:.8rem;font-weight:700;padding-top:10px;text-align:right;line-height:1.4}
+.talk .who i{display:block;font-weight:400;font-size:.78rem;color:var(--muted)}
+.talk .say{border-radius:10px;padding:10px 14px;font-size:.94rem;line-height:1.7;min-width:0}
+.talk .v .say{background:var(--accent-soft)} .talk .v .who{color:var(--accent)}
+.talk .j .say{background:var(--jati-soft)} .talk .j .who{color:var(--jati)}
+.talk .u .say{background:var(--ans-soft)} .talk .u .who{color:var(--ans)}
+@media (max-width:560px){.talk .row{grid-template-columns:minmax(0,1fr)}.talk .who{text-align:left;padding-top:0}}
+
+/* chart card */
+.karte{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);margin-block:1.2em}
+.karte div{padding:10px 14px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);min-width:0}
+.karte dt{font-size:.74rem;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.karte dt i{color:var(--accent);font-weight:700;margin-left:4px}
+.karte dd{margin:2px 0 0;font-size:.94rem;line-height:1.6}
+.karte-h{background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:10px 10px 0 0;font-weight:700;font-size:.9rem;margin-top:1.4em}
+.karte-h + .karte{border-radius:0 0 10px 10px;margin-top:0}
+
+/* figures */
+figure{margin:1.6em 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+figure .scroll{overflow-x:auto}
+figcaption{font-size:.86rem;color:var(--muted);margin-top:10px;line-height:1.75}
+figcaption b{color:var(--ink)}
+svg text{font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif}
+svg text.ia{font-family:var(--f-ia)}
+.s-ink{fill:var(--ink)} .s-muted{fill:var(--muted)} .s-acc{fill:var(--accent)} .s-jati{fill:var(--jati)} .s-ans{fill:var(--ans)} .s-gold{fill:var(--gold)}
+.s-card{fill:var(--card)} .s-paper{fill:var(--paper)} .s-accsoft{fill:var(--accent-soft)} .s-jatisoft{fill:var(--jati-soft)} .s-anssoft{fill:var(--ans-soft)} .s-goldsoft{fill:var(--gold-soft)} .s-band{fill:var(--band)}
+.st-line{stroke:var(--line)} .st-ink{stroke:var(--ink)} .st-muted{stroke:var(--muted)} .st-acc{stroke:var(--accent)} .st-jati{stroke:var(--jati)} .st-ans{stroke:var(--ans)} .st-gold{stroke:var(--gold)}
+.nofill{fill:none}
+
+/* callouts */
+.point{background:var(--gold-soft);border-radius:10px;padding:14px 18px;margin-block:1.4em}
+.point .lbl{font-size:.76rem;letter-spacing:.12em;font-weight:700;color:var(--gold);display:block;margin-bottom:2px}
+.point p:last-child{margin:0}
+
+/* quiz */
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-block:10px}
+summary{cursor:pointer;font-weight:700}
+details p{margin:.6em 0 0;font-size:.94rem}
+
+dl.gloss{display:grid;grid-template-columns:minmax(9em,auto) minmax(0,1fr);gap:0;margin:0;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+dl.gloss dt,dl.gloss dd{padding:7px 12px;border-bottom:1px solid var(--line);margin:0}
+dl.gloss dt{font-family:var(--f-ia);font-style:italic;font-weight:700;color:var(--accent)}
+dl.gloss dd{font-size:.93rem}
+@media (max-width:520px){dl.gloss{grid-template-columns:minmax(0,1fr)}dl.gloss dt{border-bottom:0;padding-bottom:0}}
+
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:.84rem;color:var(--muted)}
+footer p{margin-bottom:.6em}
+.vprose{font-weight:400;font-style:normal}
+.vind{display:inline-block;padding-left:2.5em}
+
+
+html,body{margin:0}
+body{overflow-x:clip}
+.mula .src.deva{font-family:"Noto Serif Devanagari","Sanskrit Text","Mangal",serif;font-size:1.12rem;line-height:2.05;overflow-wrap:anywhere}
+.mula.sutra .src.deva{font-weight:600}
+.mula .tr{font-size:.98rem;line-height:1.95;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.mula .exp{margin-top:12px;padding:12px 14px;background:var(--band);border-radius:8px;font-size:.92rem;line-height:1.9}
+.mula .exp .lbl{display:inline-block;font-size:.74rem;letter-spacing:.12em;font-weight:700;color:var(--accent);margin-bottom:4px}
+.mula .exp p{margin:0 0 .7em}
+.mula .exp p:last-child{margin-bottom:0}
+.mula .exp .stk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .stk .lbl{color:var(--gold)}
+.mula .exp .chk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .chk .lbl{color:var(--accent)}
+.mula .nt{font-size:.82rem;color:var(--muted);margin-top:6px;line-height:1.7}
+.mula .nt::before{content:"注　";font-weight:700;color:var(--gold)}
+.mula .ref{font-family:var(--f-ia)}
+.hero .deva-title{font-family:"Noto Serif Devanagari",serif;font-size:clamp(1.4rem,5vw,2rem);color:var(--accent);margin:0}
+.tbl td a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:10px;margin-block:1em}
+.howto div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.9rem;line-height:1.7}
+.howto b{display:block;font-size:.76rem;letter-spacing:.1em;color:var(--accent)}
+
+
+.mula.sutra .src.ia.vi,.mula .src.ia.vi{font-weight:400;font-style:italic;font-size:.98rem;color:var(--muted);line-height:1.7;margin-top:4px;overflow-wrap:anywhere}
+.kno{font-family:var(--f-ia);font-size:.72rem;font-style:normal;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:4px;padding:0 6px;margin:0 4px;white-space:nowrap}
+.mula .tr p,.mula .exp p{margin:0 0 .6em}
+.mula .tr p:last-child{margin-bottom:0}
+.sub-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+h5.sub-h{font-family:var(--f-display);font-size:.95rem;font-weight:700;margin:1.5em 0 .35em;color:var(--ink-2,var(--ink))}
+.kada ol{list-style:none;margin:0;padding-left:1.1em;border-left:1px solid var(--line)}
+.kada > ol{padding-left:0;border-left:0}
+.kada li{margin:.15em 0;line-height:1.6}
+.kada a{color:var(--ink);text-decoration:none}
+.kada a:hover{color:var(--accent);text-decoration:underline}
+.kada .n{font-family:var(--f-ia);font-size:.82rem;font-weight:700;color:var(--accent);margin-right:.5em}
+.kada .s{font-family:var(--f-ia);font-size:.8rem;font-style:italic;color:var(--muted);margin-left:.5em}
+.kada li.l1{margin-top:.7em}
+.kada li.l1 > a{font-weight:700}
+.kada details > summary{cursor:pointer;color:var(--muted);font-size:.9rem;margin-bottom:.4em}
+h4.sub-h{font-family:var(--f-display);font-size:1.02rem;font-weight:800;margin:1.8em 0 .4em;color:var(--ink)}
+.sub-h .snum{font-family:var(--f-ia);font-size:.85rem;font-weight:700;color:var(--accent)}
+.sub-h .sk{font-family:var(--f-ia);font-size:.85rem;font-weight:400;color:var(--muted)}
+.chapter-band{text-align:center;padding-block:64px 24px}
+.chapter-band .ch-title{font-size:clamp(1.9rem,6vw,2.6rem);margin-top:.2em}
+.mula .exp .stk.first{margin-top:0;padding-top:0;border-top:0}
+.point.stk-pt .lbl{color:var(--accent)}
+.mula .exp .stk.pv3 .lbl{color:var(--ans)}
+.mula .exp .stk.pv3 p{margin:0}
+.mula .exp .stk.tz .lbl,.howto b.tzb{color:var(--tz)}
+.mula .exp .stk.tz p{margin:0 0 .5em}
+.mula .exp .stk.tz p:last-child{margin-bottom:0}
+.mula .exp .stk.tz b{color:var(--tz);font-weight:700}
+.tznote{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--tz);border-radius:10px;padding:12px 16px;margin-top:1.2em;font-size:.92rem;line-height:1.85}
+.tznote h3{margin-top:0;color:var(--tz);font-size:1.05rem}
+.tznote ul{margin:.3em 0 0;padding-left:1.2em}
+.tznote li{margin-bottom:.35em}
+nav.toc a.chp{background:var(--accent);color:var(--card);border-color:var(--accent);font-weight:700}
+
+
+/* additions for the Tattvasaṃgraha page */
+.mula .tr blockquote.q{margin:.5em 0 .6em 1.2em;padding:2px 0 2px 12px;border-left:2px solid var(--line);color:var(--ink)}
+.mula .tr blockquote.q p{margin:0 0 .3em}
+.mula .tr p.cl{margin-top:-.3em}
+.mula .tr ol.lab{list-style:none;margin:.4em 0;padding:0 0 0 2.6em}
+.mula .tr ol.lab li{position:relative;margin:.2em 0}
+.mula .tr ol.lab li>.n{position:absolute;left:-2.6em;width:2.4em;text-align:right;color:var(--muted)}
+.mula .tw{overflow-x:auto;max-width:100%;margin:.5em 0}
+.mula .tr,.mula .exp{min-width:0;overflow-wrap:anywhere}
+.mula table.trt{width:auto;font-size:.86rem;border-collapse:collapse}
+.mula table.trt td{padding:2px 10px;border-bottom:0}
+.mula table.trt td.br{border-right:1px solid var(--line)}
+.mula table.trt td.bt{border-top:1px solid var(--line)}
+.mula table.trt td.bl{border-left:1px solid var(--line)}
+.mula table.trt td.ac{text-align:center} .mula table.trt td.ar{text-align:right}
+.mula .exp p{margin:0 0 .4em;line-height:1.85}
+.mula .exp p:last-child{margin-bottom:0}
+.mula :target{background:var(--gold-soft);border-radius:4px}
+.mula .ref a{color:var(--muted)}
+.mula .tr blockquote.trv,.mula .tr .vn{all:unset}
+
+
+.rel{border-left:4px solid var(--gold)}.rel ul{margin:4px 0 0;padding-left:1.2em}.rel li{margin:.25em 0}.rel .kk{font-size:.74rem;font-weight:700;color:var(--gold);margin-right:.5em;white-space:nowrap}.srel{grid-column:1/-1;margin:0 0 18px;padding:10px 14px;background:var(--band);border-left:4px solid var(--gold);border-radius:8px;font-size:.9rem;line-height:1.8}.srel b{color:var(--gold);font-size:.78rem;letter-spacing:.1em;margin-right:.6em}
+.nd-comm{margin-top:10px;border-top:1px dashed var(--line);padding-top:6px}.nd-comm summary{cursor:pointer;font-size:.8rem;color:var(--muted);font-weight:700}
+.nd-comm div{font-family:"Noto Serif Devanagari",serif;font-size:.92rem;line-height:1.85;color:var(--muted);margin-top:6px;overflow-wrap:anywhere}
+.nt{font-size:.82rem;color:var(--muted);line-height:1.7;margin:8px 0 0}.nt b{margin-right:.5em}
+.mula .g{font-size:.86rem;font-weight:700;margin:0 0 6px;line-height:1.6}.mula .g .pill{margin-right:6px}
+.mula .src{overflow-wrap:anywhere}.exp.uda p{line-height:1.9;overflow-wrap:anywhere}.nt i{overflow-wrap:anywhere}
+.sec-head .pill{margin-left:.4em;vertical-align:3px}
+</style>
+</head>
+<body>
+<p class="bt-nav" style="font-family:'Zen Kaku Gothic New',sans-serif;font-size:.9rem;margin:1rem max(1rem,calc(50% - 23rem));padding:0"><a href="index.html">対訳の目次</a>　｜　<a href="../tatparyacandrika-kadan.html#k1-1-1-2">目次と詳しい科段</a>　｜　<a href="../tatparyacandrika_kaidai/index.html">図解</a>　｜　<a href="../index.html">資料一覧</a></p>
+<nav class="toc" aria-label="目次">
+  <ol>
+    <li><a href="#intro">入口</a></li><li><a href="#map">全体の地図</a></li><li><a href="#kada">科段</a></li><li><a href="#s1"><b>1</b>『バーマティー』の論題</a></li><li><a href="#s2"><b>2</b>「現れない」とは何が現れない…</a></li><li><a href="#s3"><b>3</b>たとえと補強を退ける</a></li>
+  </ol>
+</nav>
+
+<header class="hero wrap">
+  <div class="eyebrow">マドヴァ派の『ブラフマ・スートラ』解釈を読む</div>
+  <h1>Tātparyacandrikā 対訳（二）</h1>
+  <p class="deva-title" lang="sa">तात्पर्यचन्द्रिका — भामत्युक्ताधिकरणपरीक्षा</p>
+  <p class="sub">ヴィヤーサティールタ『ターットパリヤチャンドリカー』を，原文・和訳でテキスト順に読む</p>
+  <span class="sample">分冊2　『バーマティー』の立てる論題を退ける（第1論題 ジジュニャーサーの論題・刊本第1巻 pp.28–37）</span>
+  <p>第一スートラ「さて、それゆえ、ブラフマンの考察を」。ヴァーチャスパティの『バーマティー』は、この論題をこう組み立てます。自己がそのままブラフマンなら、自己は「わたし」としていつも輝いているのだから、いまさら調べることはない。いや、<b>清らかな自己は、輝いていない</b>のだ、と。著者は問い返します。「輝いていない」とは、いったい何が、なのか。三つの場合に分けて、逃げ道をふさいでいきます。</p>
+</header>
+
+<main>
+<section id="intro" class="first wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">まず30秒で</h2></div>
+  <dl class="facts">
+    <div><dt>本文</dt><dd>Vyāsatīrtha（ヴィヤーサティールタ）『ターットパリヤチャンドリカー』（TC）<br><small>「趣意の月光」。16世紀前半に没したマドヴァ派（二元論ヴェーダーンタ）の学匠の作。ジャヤティールタ『タットヴァプラカーシカー』（マドヴァ『ブラフマ・スートラ註』の復注）への注釈で、論題ごとに他派の解釈を検討する</small></dd></div>
+    <div><dt>注釈</dt><dd>Rāghavendratīrtha（ラーガヴェーンドラティールタ）『プラカーシャ』<br><small>17世紀。刊本に載る範囲の原文を、頁ごとに各段の折りたたみに収めた。和訳はしていない</small></dd></div>
+    <div><dt>底本</dt><dd>マイソール刊本 第1巻（1911年、R. Raghavendracharya 校訂）のOCR<br><small>明らかな読み取り誤りは、文脈と注釈によって正した。紙面の画像とは照合していないので、誤りが残っている。大きな推定は各段の「注」に「試読」と記した</small></dd></div>
+    <div><dt>相手方</dt><dd>不二一元論の『バーマティー』『ヴィヴァラナ』と、ラーマーヌジャ派<br><small>本文では、不二一元論は「ほかの者たち（anye, pare）」、ラーマーヌジャ派は「ある人々（kecit）」と呼ばれることが多い</small></dd></div>
+    <div><dt>和訳</dt><dd>このページのためにサンスクリットから訳したもの<br><small>［　］は訳者の補い，（　）は言い換え・原語</small></dd></div>
+    <div><dt>この対訳</dt><dd>14のブロック<br><small>論の切れ目で分けた。この範囲の『チャンドリカー』の本文は省略していない。刊本がともに載せる『註』『復注』の本文は含まない</small></dd></div>
+  </dl>
+
+  <h3>このページの読み方</h3>
+  <div class="howto">
+    <div><b>番号</b>各ブロック左上の <span class="ia">TC</span> は本文，<span class="pg">p.14</span> は刊本（第1巻）のページ。「科段」は<a href="../tatparyacandrika-kadan.html">詳しい科段</a>の同じ箇所へのリンク</div>
+    <div><b>原文</b>デーヴァナーガリー。偈は金色の線のブロック，散文は青緑の線</div>
+    <div><b>色の札</b><span class="pill g">反論</span> は論敵の主張や予想される反論，<span class="pill c">定説</span> は著者の答え</div>
+    <div><b>解説</b>灰色の欄。論の流れ，術語，論敵を短く説明した</div>
+    <div><b>図解</b>この冊に関わる図は<a href="../tatparyacandrika_kaidai/zu03.html">図解「「輝き」をめぐる三つの場合」</a>にある</div>
+  </div>
+</section>
+
+<section id="map" class="wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">全体の地図</h2><span class="sub">論の順にしたがって分けた。右の列はその節の段落</span></div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>節</th><th>見出し</th><th>刊本</th><th>段落</th></tr></thead>
+      <tbody><tr><td class="num">1</td><td class="k"><a href="#s1">『バーマティー』の論題</a></td><td class="num">pp.28–30</td><td class="sm">引用の方針／前主張：いつも輝いている自己は、調べるまでもない／定説：「わたし」の観念に、清らかな自己は現れない</td></tr><tr><td class="num">2</td><td class="k"><a href="#s2">「現れない」とは何が現れないのか</a></td><td class="num">pp.30–35</td><td class="sm">三つの場合に分ける／第一の場合：現れていない部分は何か／仮の区別で逃れられるか／第二の場合：自ら輝くものは、隠れない／「輝きは真実、輝かないことは仮」／心の働きが起こるまでは覆われている、という説／第三の場合：余分なものが現れていても</td></tr><tr><td class="num">3</td><td class="k"><a href="#s3">たとえと補強を退ける</a></td><td class="num">pp.35–37</td><td class="sm">音階のたとえ／論者の意見が割れているから、という説／聖典が知覚に譲るとき／結び：対象も、目的も、人もいない</td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="kada" class="wrap kada">
+  <div class="sec-head"><h2 style="grid-column:1/-1">この冊の科段</h2><span class="sub">このページのために立てた見出しを階層順に並べた。項目をクリックすると本文のその箇所へ移る</span></div>
+  <details open><summary>科段を開く／閉じる</summary>
+  <ol><li class="l1"><a href="#s1"><span class="n">1</span>『バーマティー』の論題</a><span class="s" lang="sa">भामतीमतानुवादः</span><ol><li class="l2"><a href="#b1"><span class="n">1.1</span>引用の方針</a></li><li class="l2"><a href="#b2"><span class="n">1.2</span>前主張：いつも輝いている自己は、調べるまでもない</a></li><li class="l2"><a href="#b3"><span class="n">1.3</span>定説：「わたし」の観念に、清らかな自己は現れない</a></li></ol></li><li class="l1"><a href="#s2"><span class="n">2</span>「現れない」とは何が現れないのか</a><span class="s" lang="sa">शुद्धो न भातीत्यस्य विकल्पाः</span><ol><li class="l2"><a href="#b4"><span class="n">2.1</span>三つの場合に分ける</a></li><li class="l2"><a href="#b5"><span class="n">2.2</span>第一の場合：現れていない部分は何か</a></li><li class="l2"><a href="#b6"><span class="n">2.3</span>仮の区別で逃れられるか</a></li><li class="l2"><a href="#b7"><span class="n">2.4</span>第二の場合：自ら輝くものは、隠れない</a></li><li class="l2"><a href="#b8"><span class="n">2.5</span>「輝きは真実、輝かないことは仮」</a></li><li class="l2"><a href="#b9"><span class="n">2.6</span>心の働きが起こるまでは覆われている、という説</a></li><li class="l2"><a href="#b10"><span class="n">2.7</span>第三の場合：余分なものが現れていても</a></li></ol></li><li class="l1"><a href="#s3"><span class="n">3</span>たとえと補強を退ける</a><span class="s" lang="sa">दृष्टान्तनिरासः</span><ol><li class="l2"><a href="#b11"><span class="n">3.1</span>音階のたとえ</a></li><li class="l2"><a href="#b12"><span class="n">3.2</span>論者の意見が割れているから、という説</a></li><li class="l2"><a href="#b13"><span class="n">3.3</span>聖典が知覚に譲るとき</a></li><li class="l2"><a href="#b14"><span class="n">3.4</span>結び：対象も、目的も、人もいない</a></li></ol></li></ol>
+  </details>
+</section>
+
+<section id="s1" class="wrap first">
+  <div class="sec-head"><span class="sec-no">1</span><h2>『バーマティー』の論題</h2><span class="sub"><span class="ia" lang="sa">भामतीमतानुवादः</span> <span class="pg">pp.28–30</span> <a href="../tatparyacandrika-kadan.html#k1-1-1-2-1">科段 1.1.1.2.1</a></span></div>
+<div class="mula sutra" id="b1">
+  <span class="ref">TC <a class="cx" href="../tatparyacandrika-kadan.html#k1-1-1-2-1-1">科段 1.1.1.2.1.1</a> <span class="pgref">p.28</span></span>
+  <p class="g">引用の方針</p>
+  <div class="src deva" lang="sa">परोक्ते दूष्य एवांशो मितैश्शब्दैरनूद्यते ।<br>दूषणं चापि हनुमद्भाष्यसूचितमुच्यते ॥</div>
+  <div class="tr"><p>相手の説のうち、退けるべき部分だけを、<b>わずかな言葉で</b>引く。それへの批判も、ハヌマーン（マドヴァ）の『註』が示唆しているものを述べる。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>マドヴァは、風神の三つの化身（ハヌマーン、ビーマ、マドヴァ）の一つとされます。自分の批判は新しい思いつきではなく、『註』にすでに含まれている、という宣言です。</p></div>
+<p class="nt">OCRは「<i>hanumadrāṣya</i>」。「<i>hanumadbhāṣya</i>」と読んだ。</p>
+<details class="nd-comm"><summary>注釈『プラカーシャ』原文（刊本のOCR・未校正・未訳）p.29</summary><div lang="sa"><b>［p.29］</b>क्तं अधिकरणप्रकारं दूषयितुमनुवदति—तत्रेति । दूष्येषु मध्य इत्यर्थः । प्रत्यगात्मन एवेति । अतिरिक्तब्रह्मसत्त्वे मानाभावादिति भावः । न विषयत्वमिति । न हि स्फीतालोकमध्यमध्यासीनं कश्चिज्जिज्ञासत इति भावः । नाविवक्षितार्थत्वं वेदान्तानामाशङ्कितुं शक्यम् । “स्वाध्यायोऽध्येतव्यः” इत्यध्ययनविधेर्दृष्टार्थत्वेन तेन सर्वस्य वेदस्य फलवदर्थावबोधनपरत्वापादनस्य “अथातो धर्मजिज्ञासा” इत्यत्र निर्णीतत्वादित्यत आह—अध्ययनेत्यादि । अविवक्षितार्थत्वे अध्ययनं व्यर्थमिच्यत आह—जपमात्रेति । क्रियासमभिहारेण पौनःपुन्येन । ज्ञानानन्दादिस्वरूपमात्मतत्त्वमभिदधानानि अतएव</div></details>
+</div>
+<div class="mula" id="b2">
+  <span class="ref">TC <a class="cx" href="../tatparyacandrika-kadan.html#k1-1-1-2-1-2">科段 1.1.1.2.1.2</a> <span class="pgref">p.29</span></span>
+  <p class="g"><span class="pill g">反論</span>前主張：いつも輝いている自己は、調べるまでもない</p>
+  <div class="src deva" lang="sa">तत्र भामत्युक्तमधिकरणं—प्रत्यगात्मन एव ब्रह्मत्वात्तस्य चाहमिति प्रकाशमानत्वेनासन्दिग्धत्वान्न विषयत्वम् । नाप्यविद्यानिवृत्तिः प्रयोजनम् । उक्तरीत्या आत्मनि भासमानेऽपि तदनिवृत्तेः । नच वाच्यमहंप्रत्ययः स्थूलोऽहं कर्ता भोक्ता दुःखीति गृह्णाति तद्विपरीतश्च वेदान्तप्रतिपाद्यः सन्दिग्ध इति विषयादिसिद्धिरिति । वेदान्तानामध्ययनविध्यापादितप्रयोजनवदर्थावबोधानामपि प्रबलाहंप्रत्ययबाधितत्वेन जपमात्रोपयोगित्वेन अविवक्षितार्थत्वादुपचरितार्थत्वाद्वा । तथा च वेदान्तविचारोऽनारब्धव्य इति पूर्वः पक्षः ।</div>
+  <div class="tr"><p>そのうち、『バーマティー』の説く論題は、こうである。「内なる自己こそがブラフマンである。そして、それは『わたし』として輝いているから、疑われることがない。だから、［考察の］<b>対象</b>にはならない。無明が止むことも、<b>目的</b>にはならない。いま述べたとおり、自己が輝いていても、無明は止んでいないからである。</p><p>『わたしという観念は、〈わたしは太っている〉〈行為者だ〉〈享受者だ〉〈苦しい〉と捉える。ヴェーダーンタの説く自己は、それと反対のもので、疑われている。だから、対象などは成り立つ』と言ってはならない。ヴェーダーンタは、学習の規定によって目的のある意味を知らせるものとされているけれども、<b>もっと強い『わたし』の観念に打ち消される</b>。だから、唱えるためだけに役立つもので、意味を伝えるつもりがないか、比喩的な意味をもつかである。したがって、ヴェーダーンタの考察は始めるべきでない」。これが前主張である。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>ある学問を始めてよいのは、調べるべき<b>対象</b>があり、それを知る<b>目的</b>があるときです。この論題の前主張は、対象も目的もないと言います。昼の光の中に座っている人を、だれも「どこにいるのか」と調べません。</p></div>
+</div>
+<div class="mula" id="b3">
+  <span class="ref">TC <a class="cx" href="../tatparyacandrika-kadan.html#k1-1-1-2-1-3">科段 1.1.1.2.1.3</a> <span class="pgref">pp.29–30</span></span>
+  <p class="g"><span class="pill g">反論</span>定説：「わたし」の観念に、清らかな自己は現れない</p>
+  <div class="src deva" lang="sa">सिद्धान्तस्तु—वेदान्तवाक्यैः ज्ञानानन्दैकरसाद्वितीयोदासीनस्वभाव आत्मा उपक्रमादिभिः प्रतिपाद्यते । न च क्रियासमभिहारेणेदृगात्मतत्त्वमभिदधति तत्पराणि सन्ति युक्तमुपचरितार्थानीति वक्तुम् । प्रत्यक्षं तु सम्भावितदोषमपौरुषेयेण निर्दोषेणागमेन बाध्यते । तेन वेदान्तवेद्यः शुद्धोऽहं प्रत्यये न भातीति विषयादिसिद्धिरिति—</div>
+  <div class="tr"><p>［『バーマティー』の］定説はこうである。「ヴェーダーンタの文は、知と喜びだけを本質とし、第二のものがなく、関わりをもたない自己を、冒頭［と結び］などによって説いている。くりかえしこのような自己の真相を語り、それを趣旨としている文を、比喩的な意味だと言うのは、ふさわしくない。他方、知覚は欠陥のありうるものだから、<b>人の作でなく、欠陥のない聖典によって打ち消される</b>。だから、ヴェーダーンタによって知られる清らかな自己は、『わたし』という観念には現れていない。こうして、対象などは成り立つ」と。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>不二一元論では、「わたしは太っている」という日常の自己意識は誤りを含みます。聖典が教える純粋な意識は、そこに現れていない。だから調べる意味がある、という理屈です。著者が狙うのは、この「現れていない」の一語です。</p></div>
+<details class="nd-comm"><summary>注釈『プラカーシャ』原文（刊本のOCR・未校正・未訳）p.30</summary><div lang="sa"><b>［p.30］</b>तत्र तात्पर्यवत्त्वेन विद्यमानानीत्यर्थः । प्रत्यक्षबाधाद्युक्तमित्युक्त* मित्यतआह—प्रत्यक्षं त्विति । शुक्तिरूप्यादौ व्यभिचारदर्शनादिति भावः । बाधकत्वे हेतुः—निर्दोषेणेति । तत्र हेतुः—अपौरुषेयेणेति । नन्वत्र—“शुद्धो न भाति” इत्यादिना सिद्धान्तांशस्यैवाग्रे दूष्यत्वेन तावन्मात्रमेवानुवदनीयं, न तु पूर्वपक्षोऽपि । तथा च—“परोक्ते दूष्य एवांशः” इति प्रतिज्ञाव्याकोप इति चेन्न, सिद्धान्तस्य पूर्वपक्षसापेक्षत्वेन तदननुवादे सिद्धान्तमात्रानुवादायोगात् । यद्वा सिद्धान्ते दूषिते पूर्वपक्षोऽपि दूषितप्राय इत्यभिप्रेत्य तदनुवादः । “निर्विशेषे स्वयं भाते किमज्ञानावृतं भवेत्” इत्यनुव्याख्यानं हृदि कृत्वाऽनूदितं दूषयति—तन्नेति । चतुर्विधोऽप्यभासमानोंऽशः आत्मभिन्नोऽभिन्नो वा, आद्ये सत्यो मिथ्या वा इति विकल्पान् हृदि नि*बाधादयुक्तमित्युक्तमित्यपि पाठः.</div></details>
+</div>
+</section>
+
+<section id="s2" class="wrap">
+  <div class="sec-head"><span class="sec-no">2</span><h2>「現れない」とは何が現れないのか<span class="pill c">定説</span></h2><span class="sub"><span class="ia" lang="sa">शुद्धो न भातीत्यस्य विकल्पाः</span> <span class="pg">pp.30–35</span> <a href="../tatparyacandrika-kadan.html#k1-1-1-2-2">科段 1.1.1.2.2</a></span></div>
+<div class="mula" id="b4">
+  <span class="ref">TC <a class="cx" href="../tatparyacandrika-kadan.html#k1-1-1-2-2-1">科段 1.1.1.2.2.1</a> <span class="pgref">p.30</span></span>
+  <p class="g"><span class="pill c">定説</span>三つの場合に分ける</p>
+  <div class="src deva" lang="sa">तन्न । तथा हि शुद्धो न भातीति कोऽर्थः । किमात्मस्वरूपे किञ्चिद्भाति किञ्चिन्न भातीति । किं वाऽऽत्मस्वरूपमेव न भातीति । यद्वाऽनात्माऽपि भातीति ।</div>
+  <div class="tr"><p>それは正しくない。なぜなら、「清らかな自己は現れていない」とは、どういう意味か。<b>（一）</b>自己の本体のうち、あるものは現れ、あるものは現れない、ということか。<b>（二）</b>自己の本体そのものが現れない、ということか。<b>（三）</b>自己でないものまでが現れている、ということか。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>相手の言葉の意味を、ありうるかぎりに分け、一つずつ崩していく論法です。この冊の残りは、この三つの分岐に沿って進みます。</p></div>
+</div>
+<div class="mula" id="b5">
+  <span class="ref">TC <a class="cx" href="../tatparyacandrika-kadan.html#k1-1-1-2-2-2">科段 1.1.1.2.2.2</a> <span class="pgref">pp.30–32</span></span>
+  <p class="g"><span class="pill c">定説</span>第一の場合：現れていない部分は何か</p>
+  <div class="src deva" lang="sa">आद्ये अभासमानोंशः शरीरादिभ्यो भेदो वा कर्तृत्वभोक्तृत्वाद्यभावो वा ब्रह्मात्माभेदो वा द्वितीयमात्राभावो वा । आत्मभिन्नस्सत्यश्चेदपसिद्धान्तः । अभावद्वैतं त्वन्यत्र निरस्तम् । मिथ्या चेन्न तत्त्वावेदकशास्त्रवेद्यः । आत्ममात्रत्वे तु द्वितीयपक्षान्तर्भावः ।</div>
+  <div class="tr"><p>第一の場合、現れていない部分とは、身体などとの<b>違い</b>か、行為者・享受者<b>でない</b>ことか、ブラフマンと自己の<b>同一</b>か、第二のものの<b>無い</b>ことか。それが自己と別で、実在するなら、［不二の］定説に反する。「不在だけは別にあってよい」という不二論は、ほかの所で退けた。虚偽であるなら、真実を知らせる学によって知られるものではない。自己そのものであるなら、第二の場合に含まれる。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>四つの候補のどれであっても、「自己と別で真実」「自己と別で虚偽」「自己そのもの」の三択に落ちます。どこへ行っても、不二一元論の枠の中では「隠れた部分」の居場所がありません。</p></div>
+<details class="nd-comm"><summary>注釈『プラカーシャ』原文（刊本のOCR・未校正・未訳）pp.31–32</summary><div lang="sa"><b>［p.31］</b>धाय क्रमेण निरस्यति—आत्मभिन्न इति । यद्यप्यात्मस्वरूपे अभासमानोशः क इति विकल्पितेष्वात्मभिन्नत्वकल्पो नावकल्पते । तथाऽपि तत्राप्यस्ति दूषणमित्यभिप्रेत्येदम्, अभासमानस्य च नात्मस्वरूपत्वमिति युक्तिसूचनाय वेति ध्येयम् । ननु भेदः, अन्योन्याभावः अभेदोऽपि भेदाभाव एवेति, चतुर्णामभावरूपत्वेनात्मभिन्नानामपि सत्यत्वे न काऽपि हानिः, भावद्वैतस्यैवाद्वैतविरोधित्वात् । उक्तं च—“अभावरूपा धर्माः नाद्वैतं निघ्नन्ति” इति । इत्यत आह— अभावद्वैतं त्विति । यद्वा—भेदाभेदयोर्भावत्वेऽपि अतिरिक्तकल्पद्वयविषयकशङ्कासमाधानार्थमिदमिति ध्येयम् । अन्यत्रेति । न्यायामृते अंशित्वादिहेतुभङ्गे । उपलक्षणमेतत् । एतावता वेदतन्मीमांसयोः द्वितीयाभावादिपरत्वमेव स्यात्, न त्वखण्डात्मपरत्वमित्यात्मविद्यात्वं भग्नं स्यात् । तथा च ‘अथातो द्वितीयाभावादिजिज्ञासा’ इत्येव सूत्रविन्यासस्स्यात्, न तु “ब्रह्मजिज्ञासा” इतीत्यपि ध्येयम् । द्वितीयं निराह—मिथ्येति । आत्मभिन्नो द्वितीयाभावादिर्मिथ्या चेदित्यर्थः । अन्यथा अतत्त्वावेदकं शास्त्रं प्रसज्येतेति भावः । अभेदपक्षस्तु आत्मस्वरूपमेव न भाति इति द्वितीयपक्षेऽन्तर्भूतः । तथा च तत्र स्वप्रकाशत्वेनाभानायोगात् इति वक्ष्य-<br><b>［p.32］</b>माण एव दोषोऽत्रापि प्रसरतीति भावेनाह—आत्ममात्रत्वे त्विति । ननु द्वितीयाभावादिरात्माभिन्न एव । न चोक्तदोषः । भातस्यापि तस्याविद्यकभेदेनाभातत्वारोपसम्भवादिति शङ्कते—तथाऽपीति । आत्ममात्रत्वेन गृहीतत्वेऽपीत्यर्थः । 'अधिष्ठाने' आत्मनीत्यर्थः । भेदेति । आत्मना द्वितीयाभावादेरित्यर्थः । तन्मूलाज्ञानस्यासम्भवादिति भावः । द्वितीयाभावादिरात्मातिरिक्तो मिथ्येति पक्षे उक्तदोषोद्धारमाशङ्क्य निरस्यति—न चेति । यद्यप्येषा शङ्का “मिथ्या चेत्” इति ग्रन्थानन्तरमेव कार्या । तथाऽपि आत्ममात्रं न शास्त्रवेद्यं, येन द्वितीयपक्षोक्तदोषस्स्यादिति अभेदपक्षोक्तदोषपरिहारार्थाऽपि भवतीति न दोषः । आत्मन्येव तात्पर्यमुपलक्षण एव वेति विकल्प्य क्रमेण निरस्यति— स्वप्रकाशत्वेनेति । आत्मस्वरूपमेव न भातीति द्वितीयं निराह—अत एव न द्वितीय इति । तथा च न विषयत्वमिति भावः । भाना-</div></details>
+</div>
+<div class="mula" id="b6">
+  <span class="ref">TC <a class="cx" href="../tatparyacandrika-kadan.html#k1-1-1-2-2-3">科段 1.1.1.2.2.3</a> <span class="pgref">p.32</span></span>
+  <p class="g"><span class="pill c">定説</span>仮の区別で逃れられるか</p>
+  <div class="src deva" lang="sa">तथाऽपि कल्पितेन भेदेनागृहीतइव भातीति चेन्न, तत्त्वतो गृह्यमाणेऽधिष्ठाने भेदकल्पनाया अगृहीतत्वारोपस्य चायोगात् । न च मिथ्याभूतेनापि तेनोपलक्षित आत्मा शास्त्रवेद्यः, स च सत्य इति वाच्यम् । स्वप्रकाशत्वेन नित्यसिद्धात्मावबोधनार्थमुपलक्षणोक्त्ययोगात् । उपलक्षण एव तात्पर्ये चाप्रामाण्यापातात् ।</div>
+  <div class="tr"><p>「それでも、仮に想定された区別によって、捉えられていない<b>かのように</b>現れるのだ」と言うなら、そうではない。真実のとおりに捉えられている基体の上に、区別を想定することも、「捉えられていない」という性質を上乗せすることも、ありえないからである。</p><p>「虚偽であるにしても、それによって間接に示される自己が、学によって知られる。そして、その自己は実在する」と言ってはならない。自ら輝くものとして、いつも成り立っている自己を知らせるために、<b>目じるしを語る</b>のは、筋が通らないからである。目じるしのほうに趣旨があるとすれば、［虚偽を説くのだから、聖典は］正しい認識の根拠ではなくなってしまう。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>貝が銀に見えるのは、貝が貝として捉えられていないからです。貝だとはっきり見えている所に、銀は現れません。同じように、自己が自己として輝いているなら、その上に誤りは乗らないはずです。</p><p>「目じるし」（upalakṣaṇa）は、「あのカラスのとまっている家」のように、本体に属さないもので本体を示すことです。すでに目の前にある家に、目じるしは要りません。</p></div>
+</div>
+<div class="mula" id="b7">
+  <span class="ref">TC <a class="cx" href="../tatparyacandrika-kadan.html#k1-1-1-2-2-4">科段 1.1.1.2.2.4</a> <span class="pgref">pp.32–33</span></span>
+  <p class="g"><span class="pill c">定説</span>第二の場合：自ら輝くものは、隠れない</p>
+  <div class="src deva" lang="sa">अत एव न द्वितीयः । तस्य स्वप्रकाशत्वेनाभानायोगात् । स्वप्रकाशस्याप्यविद्यावशादभानेऽविद्यादेर्दुःखादेश्च प्रकाशो न स्यात् । तस्य चैतन्यप्रकाशाधीनप्रकाशत्वोपगमात् ।</div>
+  <div class="tr"><p>だからこそ、第二の場合もありえない。それは自ら輝くものだから、輝かないことがありえない。自ら輝くものであっても、無明の力で輝かないのだとすれば、<b>無明などや、苦などの輝き</b>もなくなってしまう。それらは、意識の輝きによって輝く、と［そちらが］認めているからである。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>ランプに覆いをかけて真っ暗にしたら、その覆い自身も見えません。無明が自己の光を隠すのなら、「わたしは知らない」という、無明そのものの自覚も消えるはずです。『アヌヴィヤーキヤーナ』の「差別のない、自ら輝くものの、いったい何が無知に覆われるのか」を敷衍しています。</p></div>
+<details class="nd-comm"><summary>注釈『プラカーシャ』原文（刊本のOCR・未校正・未訳）p.33</summary><div lang="sa"><b>［p.33］</b>भानयोरुक्तदोषद्वयपरिहारमनूद्य अतिदेशेन दूषयति—एतेनेति । गृहीते अगृहीतत्वारोपायोगेनेत्यर्थः । न कोऽपि दोष इत्युक्तमेव विशदयति—स्फुरत्त्वादिति । एतेनेत्युक्तमेव व्यवहितत्वाद्विशदयति—स्फुरतीति । ननु शुद्धचितो भानेऽप्यविद्यावृतत्वेन विषयता युज्यते, तस्या अज्ञानसाधकत्वेन तदनिवर्तकत्वात्, अन्तःकरणवृत्तेः तन्निवर्तिकाया अद्याप्यभावात् । एकविषयकयोः वृत्तिचितोरज्ञानविरोधित्वाविरोधित्वे घटविषयकयोः सौरालोकज्ञानयोस्तमोविरोधित्वाविरोधित्ववद्युक्ते इत्याशङ्क्य निराह—न चेति । ‘तद्वेद्ये’ चिद्वेद्ये । तथा च नात्मन्यावृत्तत्वमिति भावः । न च सुखाद्यपि वृत्तिप्रतिबिम्बितचिता वेद्यं, न केवलया । केवला तु नाज्ञानविरोधिनीति वाच्यम् । सुखादेः ज्ञातैकसत्त्वाभावापातादिति भावः । किञ्च— ६</div></details>
+</div>
+<div class="mula" id="b8">
+  <span class="ref">TC <a class="cx" href="../tatparyacandrika-kadan.html#k1-1-1-2-2-5">科段 1.1.1.2.2.5</a> <span class="pgref">p.33</span></span>
+  <p class="g"><span class="pill c">定説</span>「輝きは真実、輝かないことは仮」</p>
+  <div class="src deva" lang="sa">एतेन—स्वप्रकाशत्वात्स्फुरति चैतन्यम् । अविद्यावृतत्वाच्च न स्फुरति । न च विरोधः । स्फुरणस्य तात्त्विकत्वादस्फुरणस्यातात्त्विकत्वात् । एवं च न कोऽपि दोषः, स्फुरत्त्वादज्ञानादिसाधकत्वस्य, अस्फुरत्त्वाद्विषयत्वस्य च सम्भवादिति निरस्तम् । स्फुरत्यस्फुरणारोपायोगस्योक्तत्वात् ।</div>
+  <div class="tr"><p>これによって、次の説も退けられた。「自ら輝くものだから、意識は輝いている。無明に覆われているから、輝いていない。矛盾はない。輝くことは真実で、輝かないことは真実でないからである。こうして、難点は一つもない。輝いているから無知などを照らし出すことができ、輝いていないから［考察の］対象になりうる」。なぜなら、輝いているものの上に、輝かないことを上乗せすることはありえない、とすでに述べたからである。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>一つの意識に「輝く」と「輝かない」を同時に認め、現実の度合いで分ける案です。しかし、輝いているのなら、その上に「輝かない」という誤りが生まれる余地がない、というのが前の段の要点でした。</p></div>
+</div>
+<div class="mula" id="b9">
+  <span class="ref">TC <a class="cx" href="../tatparyacandrika-kadan.html#k1-1-1-2-2-6">科段 1.1.1.2.2.6</a> <span class="pgref">pp.33–34</span></span>
+  <p class="g"><span class="pill c">定説</span>心の働きが起こるまでは覆われている、という説</p>
+  <div class="src deva" lang="sa">न च स्वरूपचितः प्रकाशेऽपि तस्याज्ञानाविरोधित्वात् विरोधिन्याश्च वृत्तेरभावेन अविद्यावृतत्वात्सन्दिग्धत्वमिति युक्तम् । स्वरूपचितोऽज्ञानाविरोधित्वे तद्वेद्ये दुःखादावज्ञानप्रसङ्गात्, त्वन्मतेऽयं घट इत्यपरोक्षवृत्तेरपि घटाद्यवच्छिन्नचिद्विषयत्वाच्च । श्रवणादिजनितसंस्कारसहकृतान्तःकरणवृत्तिनाश्यत्वे च, मिथ्यारूप्यादौ तददर्शनात्, सत्ये भ्रमरादिध्याननिवर्त्यकीटत्वादौ च तद्दर्शनादज्ञानस्य सत्यत्वं स्यात् ।</div>
+  <div class="tr"><p>「本体としての意識が輝いていても、それは無知と対立しない。対立する［心の］働きは起こっていない。だから、無明に覆われて、疑われうる」というのも正しくない。本体としての意識が無知と対立しないのなら、それによって知られる苦などについても、［知らないという］<b>無知があることになってしまう</b>からである。また、そちらの説では、「これは壺だ」という直接の働きも、壺などに限定された意識を対象としているからである。</p><p>聴聞などから生じた潜在印象に助けられた、内官の働き［だけ］によって無知が滅びるのだとすれば、虚偽の銀などには、そのような［念想による］消滅は見られず、<b>実在するもの</b>、たとえば、蜂などを念じつづけて［芋虫が］芋虫であることをやめる、という場合にこそ、それが見られる。だから、無知は実在することになってしまう。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>二段の批判です。まず、意識の光だけでは無知は消えない、と言うなら、自分の痛みについても「痛いのかどうか分からない」がありうることになります。</p><p>次に、特別な修行の知だけが無知を消すのだ、と言うとき。インドには、蜂に捕らえられた虫が、蜂を思いつめて蜂に変わるという言い伝えがあります。念想のくりかえしで消えるのは、そういう<b>現実の</b>状態です。貝の上の銀は、念想などしなくても、見れば消えます。</p></div>
+<details class="nd-comm"><summary>注釈『プラカーシャ』原文（刊本のOCR・未校正・未訳）p.34</summary><div lang="sa"><b>［p.34］</b>वृत्तिसामान्यस्याज्ञानविरोधित्वम् उत वृत्तिविशेषस्य । आद्येऽपि किं परोक्षवृत्तेरुतापरोक्षवृत्तेः । नाद्यः, त्वन्मते नित्यातीन्द्रिये परोक्षवृत्तौ सत्यामप्यज्ञानानिवृत्तेः । द्वितीये त्वात्मविषया सेदानीमप्यस्तीत्याह—त्वन्मत इति । न च घटावच्छिन्नचैतन्यविषया वृत्तिरज्ञानविषयचिदविषया सती तदज्ञानाविरोधिनीति वाच्यम् । दण्डी चैत्र इति वृत्त्या चैत्राज्ञानानिवृत्त्यापातात् । द्वितीयं निरस्यति— श्रवणादीति । अन्वयव्यतिरेकपूर्वं सत्यत्वमाह—मिथ्येति । ‘तददर्शनात्’ तादृशवृत्तिनाश्यत्वाऽदर्शनात् । उपलक्षणं चेदम् । भ्रमकालीनाऽपरोक्षज्ञानानधिकविषयज्ञानेन कारणान्तरजन्येनाप्यज्ञाननिवृत्तावतिप्रसङ्गात्, अनधिकविषये श्रवणादिवैयथर्चाच्चेत्यपि ध्येयम् । सत्य इति । अधिष्ठानसमसत्ताके इत्यर्थः । ‘सत्यत्वं’ अधिष्ठानसमसत्त्वम् । तृतीये अङ्गुलिद्वयवदात्मानात्मानावेकज्ञाने भासेते उत तादात्मेचनेति विकल्पौ हृदि कृत्वा क्रमेण निराह— अनात्मन इति । आत्मनो भानेऽपि शास्त्राविषयत्वं संजाघटीती-</div></details>
+</div>
+<div class="mula" id="b10">
+  <span class="ref">TC <a class="cx" href="../tatparyacandrika-kadan.html#k1-1-1-2-2-7">科段 1.1.1.2.2.7</a> <span class="pgref">pp.34–35</span></span>
+  <p class="g"><span class="pill c">定説</span>第三の場合：余分なものが現れていても</p>
+  <div class="src deva" lang="sa">न तृतीयः, अनात्मनोऽधिकस्य भानेऽप्यात्मनोऽसन्दिग्धत्वेनाविषयत्वतादवस्थ्यात् । अधिष्ठाने तत्त्वतः स्फुरति अनात्मारोपायोगाच्च ।</div>
+  <div class="tr"><p>第三の場合もありえない。自己でないものが余分に現れていても、<b>自己は疑われていない</b>のだから、対象にならないことは、もとのままである。また、基体が真実のとおりに輝いているとき、自己でないものの上乗せはありえないからでもある。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>「自己のほかに、身体なども自己として見えている」という案です。余計なものが混じっていても、自己が見えていることに変わりはありません。</p></div>
+<details class="nd-comm"><summary>注釈『プラカーシャ』原文（刊本のOCR・未校正・未訳）p.35</summary><div lang="sa"><b>［p.35］</b>त्याशङ्कामुक्तातिदेशेनानूद्य निरस्यति—एतेनेति । शास्त्रगम्यात्मनो निश्चितत्वेनेत्यर्थः । ‘तद्रूपेण’ षडुत्वादिना रूपेण । ‘तेन’ श्रोत्रेण । ‘तद्भावाभिव्यक्तिः’ ब्रह्मभावाभिव्यक्तिः । दृष्टान्तवैषम्यमाह—तत्रेति । ननु यथा घटे निश्चितेऽपि तज्ज्ञाने प्रामाण्यसन्देहेऽपि सः, तथाऽत्रापीत्याशङ्कां निरस्यति—एतेनैवेति । जातिविशेषाभावेनैवेत्यर्थः । एवं च अहंप्रत्यये शुद्धो न भातीत्येतदयुक्तमिति स्थितम् ॥ यदप्यवादि प्रत्यक्षं सम्भावितदोषमपौरुषेयेणागमेन बाध्यते इति । तदपि नेति भावेन, यजमानप्रस्तरत्वं यथा नार्थश्रुतेर्भवेत् । ब्रह्मत्वमपि जीवस्य प्रत्यक्षस्याविशेषतः ॥</div></details>
+</div>
+</section>
+
+<section id="s3" class="wrap">
+  <div class="sec-head"><span class="sec-no">3</span><h2>たとえと補強を退ける<span class="pill c">定説</span></h2><span class="sub"><span class="ia" lang="sa">दृष्टान्तनिरासः</span> <span class="pg">pp.35–37</span> <a href="../tatparyacandrika-kadan.html#k1-1-1-2-3">科段 1.1.1.2.3</a></span></div>
+<div class="mula" id="b11">
+  <span class="ref">TC <a class="cx" href="../tatparyacandrika-kadan.html#k1-1-1-2-3-1">科段 1.1.1.2.3.1</a> <span class="pgref">p.35</span></span>
+  <p class="g"><span class="pill c">定説</span>音階のたとえ</p>
+  <div class="src deva" lang="sa">एतेन—यथा षड्जादयः गान्धर्वशास्त्राभ्यासात्प्रागपि स्फुरन्तः तद्रूपेणानुल्लिखिता न श्रोत्रेण व्यज्यन्ते, व्यज्यन्ते च शास्त्रवासितेन तेन, एवं वेदान्तवाक्यजन्यब्रह्मैक्याकारवासनावासितान्तःकरणेन तद्भावाभिव्यक्तिः न प्रागिति भामत्युक्तं निरस्तम् । तत्र प्रागस्फुरतः पश्चाच्च स्फुरतः षड्जत्वादिजातिभेदस्येव प्रकृते तस्याभावात् ।</div>
+  <div class="tr"><p>これによって、『バーマティー』の次の説も退けられた。「シャドジャなどの音階の音は、音楽の学を習う前にも耳に響いている。しかし、その音として言い表されないので、耳はそれを［そうと］とらえない。学に染められた耳は、とらえる。同じように、ヴェーダーンタの文から生じた、ブラフマンとの一体という潜在印象に染められた内官によって、［自己が］ブラフマンであることが明らかになるのであって、それより前には明らかにならない」。なぜなら、音階の場合には、前には現れず後に現れる、シャドジャ性などの<b>種の違い</b>がある。今の場合には、そのようなものが無いからである。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>美しいたとえです。音は聞こえていた、ただ「ド」だと分からなかった。自己も聞こえていた、ただ「ブラフマン」だと分からなかった。著者の返しは簡潔です。「ド」には、あとから気づける<b>性質</b>がある。不二一元論の自己には、気づかれるべき性質が何もない。</p></div>
+<p class="nt">OCRは「<i>ṣaḍutvādi</i>」。「<i>ṣaḍjatvādi</i>」と読んだ。</p>
+</div>
+<div class="mula" id="b12">
+  <span class="ref">TC <a class="cx" href="../tatparyacandrika-kadan.html#k1-1-1-2-3-2">科段 1.1.1.2.3.2</a> <span class="pgref">pp.35–36</span></span>
+  <p class="g"><span class="pill c">定説</span>論者の意見が割れているから、という説</p>
+  <div class="src deva" lang="sa">एतेनैव—“तत्त्वमसि” इति वाक्यात् यद्यप्यात्मनो ब्रह्मत्वं ज्ञातम् । तथाऽपि वादिविप्रतिपत्त्या संशयात् तत्र जिज्ञासेति भामत्युक्तं निरस्तम् । चिन्मात्रे धर्मिणि निश्चिते तन्मात्रैक्ये संशयायोगात् ।</div>
+  <div class="tr"><p>まさにこれによって、『バーマティー』の次の説も退けられた。「『きみはそれである』という文から、自己がブラフマンであることは、すでに知られている。それでも、論者たちの見解が食い違うので疑いが起こり、考察が必要になる」。純粋な意識という主体が確かめられているなら、<b>それだけのもの</b>との同一について、疑いはありえないからである。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>同一の中身が「純粋な意識」以外に何もないなら、それが分かった時点で、同一も分かっています。疑いの残る隙間がありません。</p></div>
+<details class="nd-comm"><summary>注釈『プラカーシャ』原文（刊本のOCR・未校正・未訳）p.36</summary><div lang="sa"><b>［p.36］</b>इत्यनुव्याख्यानसूचितदूषणेन निरस्यति—युक्तं चेति । किञ्चेति चार्थः । यजमान इति । आद्यस्य चतुर्थे तत्सिद्धिपेटिकायां “यजमानः प्रस्तरः” इत्यत्राभेदस्य बाधात्प्रस्तरशब्दलक्षिते स्रुग्धारणादौ कार्ये यजमानलक्षणगुणो विधीयत इति प्राप्ते यजमानस्य प्रस्तरवत्सूक्तवाकेन प्रहरणादेककपालवच्च सर्वहुतकरणात्सर्वतन्त्रपरिलोपापातात् यजमानकार्यकरत्वं प्रस्तरेऽप्यस्तीति सिंहश्चैत्र इतिवद्गौण्या वृत्त्याऽयमभेदव्यपदेश इत्युक्तम् । तद्वदिहाप्युपचरितार्थत्वमिति । त्वयाऽपीति । सर्वज्ञत्वाल्पज्ञत्वविशिष्टयोरभेदस्य बाधेन चिन्मात्रलक्षाणाया अङ्गीकारादिभावः । अतोऽधिकारिविषयफलयोगादिवर्जितम् । अनन्तदोषदुष्टं च हेयं मायामतं शुभैः ॥ इत्यनुव्याख्यानं हृदि कृत्वोपसंहरति—तस्मादिति । अन्यस्य चेति । “पूर्वसिद्धतमसो हि पश्चिमो नाश्रयो भवति नापि गोचरः ।” इति विवरणोक्तेरिति भावः । अज्ञानासम्भवादिति । आवरणभू-</div></details>
+</div>
+<div class="mula" id="b13">
+  <span class="ref">TC <a class="cx" href="../tatparyacandrika-kadan.html#k1-1-1-2-3-3">科段 1.1.1.2.3.3</a> <span class="pgref">p.36</span></span>
+  <p class="g"><span class="pill c">定説</span>聖典が知覚に譲るとき</p>
+  <div class="src deva" lang="sa">युक्तं च अपौरुषेयस्याप्यागमस्य शङ्किततात्पर्यभ्रमरूपदोषस्य “यजमानः प्रस्तरः” इत्यादेरिव प्रत्यक्षविरोधेन प्रतीतार्थप्रच्यावनम् । उक्ता च त्वयाऽपि “तत्त्वमसि” इतिवाक्ये प्रत्यक्षाविरोधाय लक्षणा ।</div>
+  <div class="tr"><p>それに、人の作でない聖典であっても、趣旨を取り違えているという欠陥が疑われるときは、「祭主は草束である」などの文と同じように、知覚と矛盾することで、<b>見かけの意味から移される</b>のが、理にかなう。あなた自身も、「きみはそれである」という文について、知覚と矛盾しないように、<b>間接表示</b>を説いている。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>「祭主は草束である」は、祭主が文字どおり草の束だという意味ではなく、祭主と同じように祭りを成り立たせる、というほめ言葉と解されます。見た目の意味が知覚と合わないからです。</p><p>不二一元論は「聖典は知覚より強い」と言いながら、「きみはそれである」では、知覚に合わせて語の意味をずらしています。著者はこの二重基準を突きます。</p></div>
+</div>
+<div class="mula" id="b14">
+  <span class="ref">TC <a class="cx" href="../tatparyacandrika-kadan.html#k1-1-1-2-3-4">科段 1.1.1.2.3.4</a> <span class="pgref">pp.36–37</span></span>
+  <p class="g"><span class="pill c">定説</span>結び：対象も、目的も、人もいない</p>
+  <div class="src deva" lang="sa">तस्मात्परमते स्वरूपमात्रस्य स्वप्रकाशत्वेन नित्यसिद्धत्वात् अन्यस्य चाज्ञानकल्पितत्वेन अज्ञानविषयत्वायोगेन अज्ञानासम्भवात् अज्ञातो विषयः अज्ञाननिवृत्तिः फलं अज्ञानी चाधिकारी न युक्त इति शास्त्रमनारम्भणीयमेवेति, भामतीमतं तावदयुक्तम् ।</div>
+  <div class="tr"><p>したがって、他派の考えでは、本体だけのものは自ら輝くものとしていつも成り立っており、ほかのものは無知によって想定されたものだから、無知の対象になりえない。だから無知そのものがありえない。「知られていないもの」という<b>対象</b>も、「無知が止むこと」という<b>果</b>も、「無知な人」という<b>資格ある人</b>も、成り立たない。そうすると、学は始めるべきでない、ということになってしまう。まず『バーマティー』の説は、正しくない。</p></div>
+<div class="exp"><span class="lbl">解説</span><p>一つの学問には、対象・目的・資格ある人（とそれらの関係）がそろわなければならない、とされます（四つの前提、anubandha-catuṣṭaya）。不二一元論では、そのすべてが「無知」に頼っており、その無知が成り立たない。だから、みずからの学を始める理由を失う、というのが結論です。</p></div>
+<details class="nd-comm"><summary>注釈『プラカーシャ』原文（刊本のOCR・未校正・未訳）p.37</summary><div lang="sa"><b>［p.37］</b>ताज्ञानस्याव्रियमाणेन व्याप्तत्वात् व्यापकाऽसम्भवे व्याप्यासम्भवादितिभावः । त्रयाणां निरासे सम्बन्धोऽपि निरस्तप्राय एवेति तन्नोक्तम् । उक्तं च—“योगः शशनृशृङ्गयोः” इति । विवरणमतमप्युक्तातिदेशेन निराह—एतेनेति । आत्मभिन्नस्सत्यश्चेदपसिद्धान्त इत्यादिदूषणजातेनेत्यर्थः । तथा हि—ब्रह्मैक्यं हि विषय इति सिद्धान्त्यभिमतम् । तच्चात्मस्वरूपमुत भिन्नम् । आद्ये तस्य स्वप्रकाशत्वेन शास्त्रवैयथर्चम् । न च भेदभ्रमनिरासार्थं शास्त्रम् । अधिष्ठानप्रकाशं विना भेदभ्रमस्यैवायोगात् । स्वरूपे प्रकाशमानेऽप्यज्ञानविरोधिवृत्त्यन्तराभावाद्भ्रम इति त्वयुक्तम् । तद्वेद्येदुःखादावज्ञानप्रसङ्गात् । द्वितीये सत्यत्वेऽपसिद्धान्तः । अभावत्वेऽप्यभावद्वैतस्यान्यत्र निरासात् । मिथ्यात्वे तु न तत्त्वावेदकशास्त्रवेद्यतेत्यादि । प्रत्यगिति । जीवब्रह्मैक्यमित्यर्थः । विश्वकर्तृत्वसर्वज्ञत्वादेर्ब्रह्मधर्मस्याऽसर्वकर्तृत्वाल्पज्ञत्वादेर्जीवधर्मस्य सत्यत्वादित्यर्थः । यद्वा—कर्तृत्वभोक्तृत्वदुःखित्वादिजीवधर्मस्य ब्रह्मधर्मविरुद्धस्य सत्यत्वादित्यर्थः । ‘तन्निवृत्तिः’ कर्तृत्वभोक्तृत्वादिबन्धनिवृत्तिः । ज्ञानस्येति । यद्विपयकं हि ज्ञानं तद्विषयकमज्ञानमेव साक्षान्निवर्तयति । यदि कर्तृत्वा-</div></details>
+</div>
+</section>
+
+<footer class="wrap">
+  <p><strong>テキストについて</strong>　『ターットパリヤチャンドリカー』と『プラカーシャ』の原文は、マイソール刊本（第1巻、1911年）のOCRによる。</p>
+  <p>和訳と解説はこのページのためにサンスクリットから作成した。この冊は刊本第1巻 pp.28–37。次の冊は、『ヴィヴァラナ』とラーマーヌジャ派の論題を退ける。</p>
+</footer>
+</main>
+<p class="bt-nav" style="font-family:'Zen Kaku Gothic New',sans-serif;font-size:.9rem;margin:1rem max(1rem,calc(50% - 23rem));padding:0;display:flex;justify-content:space-between;margin-top:2rem;margin-bottom:2rem"><a href="part01.html">← 第1冊</a><a href="index.html">目次</a><a href="part03.html">第3冊 →</a></p>
+</body>
+</html>
